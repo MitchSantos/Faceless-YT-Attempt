@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -120,6 +121,17 @@ def main(tl_path: str, frames: str, out: str):
                "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", str(end), "-movflags", "+faststart", out]
         subprocess.run(cmd, check=True)
+    # single-pass loudnorm undershoots on short clips: measure and trim the gain to hit -14 LUFS
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", out, "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    if m and abs(float(m[-1]) + 14) > 0.5:
+        tmp_out = out + ".tmp.mp4"
+        gain = -14 - float(m[-1])
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-c:v", "copy", "-af",
+                        f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k",
+                        "-movflags", "+faststart", tmp_out], check=True)
+        Path(tmp_out).replace(out)
     print(out)
 
 

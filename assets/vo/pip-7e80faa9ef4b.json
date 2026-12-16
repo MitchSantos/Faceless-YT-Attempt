@@ -1,0 +1,45 @@
+{
+ "who": "pip",
+ "text": "[nervous] Bop! Eu não sou ninguém! Sou EU!",
+ "file": "assets/vo/pip-7e80faa9ef4b.mp3",
+ "duration": 2.351,
+ "speech_end": 2.32,
+ "words": [
+  {
+   "w": "Bop!",
+   "s": 0.248,
+   "e": 0.4
+  },
+  {
+   "w": "Eu",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "não",
+   "s": 0.68,
+   "e": 0.8
+  },
+  {
+   "w": "sou",
+   "s": 0.84,
+   "e": 0.96
+  },
+  {
+   "w": "ninguém!",
+   "s": 1.0,
+   "e": 1.68
+  },
+  {
+   "w": "Sou",
+   "s": 1.74,
+   "e": 1.92
+  },
+  {
+   "w": "EU!",
+   "s": 2.027,
+   "e": 2.32
+  }
+ ],
+ "caption": "Bop! Eu não sou ninguém! Sou EU!"
+}

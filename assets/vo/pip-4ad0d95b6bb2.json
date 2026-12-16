@@ -1,0 +1,25 @@
+{
+ "who": "pip",
+ "text": "[excited] Pequeno e PERIGOSO!",
+ "file": "assets/vo/pip-4ad0d95b6bb2.mp3",
+ "duration": 2.769,
+ "speech_end": 2.72,
+ "words": [
+  {
+   "w": "Pequeno",
+   "s": 0.208,
+   "e": 0.64
+  },
+  {
+   "w": "e",
+   "s": 0.76,
+   "e": 0.88
+  },
+  {
+   "w": "PERIGOSO!",
+   "s": 1.02,
+   "e": 2.72
+  }
+ ],
+ "caption": "Pequeno e PERIGOSO!"
+}

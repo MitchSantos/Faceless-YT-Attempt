@@ -1,0 +1,35 @@
+{
+ "who": "bento",
+ "text": "[shouting] Atenção! Nova regra: proibido estourar!",
+ "file": "assets/vo/bento-7a643b7f8817.mp3",
+ "duration": 4.754,
+ "speech_end": 4.72,
+ "words": [
+  {
+   "w": "Atenção!",
+   "s": 0.216,
+   "e": 1.28
+  },
+  {
+   "w": "Nova",
+   "s": 1.36,
+   "e": 1.68
+  },
+  {
+   "w": "regra:",
+   "s": 1.787,
+   "e": 2.8
+  },
+  {
+   "w": "proibido",
+   "s": 2.86,
+   "e": 3.68
+  },
+  {
+   "w": "estourar!",
+   "s": 3.78,
+   "e": 4.72
+  }
+ ],
+ "caption": "Atenção! Nova regra: proibido estourar!"
+}

@@ -153,6 +153,11 @@ def build(tl: dict, seed: int = 7):
     for n, s in enumerate(tl["shots"]):
         mid = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
         tgt = live_group(mid) if s["on"] == "group" else live_head(s["on"], mid)
+        if s["kind"] == "two" and s["on"] != "group":
+            others = [c for c in list(actors) + list(props) if c != s["on"]]
+            if others:
+                near = min(others, key=lambda c: (live_head(c, mid).xy - tgt.xy).length)
+                tgt = (tgt + live_head(near, mid)) / 2
         if s["kind"] in ("medium", "two", "wide") and s["on"] != "group":
             tgt = tgt - Vector((0, 0, 0.6))
         focus = actors[s["on"]].head if s["on"] in actors else (props[s["on"]].body if s["on"] in props else None)

@@ -502,9 +502,9 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     leaving the lower third free for captions.
     """
     # vertical frames: the sensor fits the HEIGHT, so horizontal field of view is narrow. Lenses are wide on purpose.
-    dist, lens, h, aim_dz = {"close": (2.9, 24, 2.15, -0.3), "reaction": (2.5, 26, 2.1, -0.28),
-                             "medium": (4.0, 20, 1.6, -0.3), "two": (4.4, 18, 1.5, -0.1),
-                             "wide": (4.9, 16, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
+    dist, lens, h, aim_dz = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
+                             "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
+                             "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
                              "down": (1.1, 24, 2.4, 0.0)}[kind]
     tgt = target if isinstance(target, Vector) else Vector(target)
     if kind == "down":   # top-down on a face lying on the ground (camera above the body, looking at the face)

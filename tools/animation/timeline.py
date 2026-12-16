@@ -2,7 +2,8 @@
 
 The staging plan says WHAT happens (lines, shots, actions). This module decides WHEN, from the real
 ElevenLabs audio, and enforces pacing so every Short is cut tight:
-  - no shot longer than MAX_SHOT; long lines get a reaction cutaway to a listener, then cut back for the punch word
+  - no shot longer than MAX_SHOT; long lines cut to a new angle of the speaker (a listener only if the stage says "react")
+  - a final reaction shot on a listener when the picture would otherwise sit still after the last word
   - leading silence in each voice clip is trimmed so lines butt up against each other
   - punch words get a snap zoom; impacts get camera shake; whip transitions get a whoosh
   - actions get their sound automatically (jump -> boing, pop -> pop, knock-down -> impact ...)
@@ -154,8 +155,15 @@ def plan(stage: dict) -> dict:
                    "side": -(sh.get("side") or 0.3), "whip_in": False}
             segs = [(s0, cut - 0.02, sh), (cut - 0.02, s1, alt)]
         elif s1 - s0 > (MAX_SHOT if not words else CUTAWAY_MIN):
-            listener = b.get("react") or next((c for c in chars if c != b.get("who")), None)
-            if words and listener and len(words) >= 4 and k > 0:
+            # cut to a listener only when the stage asks for it (frame review, twice: unrequested cutaways read as
+            # "the wrong character is talking" with captions on). Otherwise: a new angle on the speaker.
+            listener = b.get("react")
+            if words and not listener and len(words) >= 4:
+                cut = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + (s1 - s0) / 2)))["s"] - 0.02
+                alt = {**sh, "kind": "close" if sh.get("kind") in ("medium", "two", "wide") else "medium",
+                       "on": b.get("who") or sh.get("on"), "side": -(sh.get("side") or 0.3), "whip_in": False}
+                segs = [(s0, cut, sh), (cut, s1, alt)] if cut - s0 > 0.6 and s1 - cut > 0.6 else segs
+            elif words and listener and len(words) >= 4 and k > 0:
                 mid = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + MAX_SHOT * 0.7)))["s"]
                 back = words[-1]["s"] - 0.05 if punch_t else words[max(len(words) * 2 // 3, 1)]["s"]
                 if back - mid < 0.5:
@@ -184,6 +192,17 @@ def plan(stage: dict) -> dict:
             shots.append(shot)
             if spec.get("whip_in"):
                 sfx.append({"t": round(max(0, a - 0.12), 3), "name": "whoosh-short"})
+    # button: if the picture would sit still after the last word, cut to a listener's face for the tail
+    last = shots[-1] if shots else None
+    last_line = max(lines, key=lambda l: l["t1"]) if lines else None
+    if last and last_line and stage.get("end_react", True) and last["t1"] - last_line["t1"] > 0.5 \
+            and last_line["t1"] + 0.1 - last["t0"] > 0.6:
+        who = stage.get("end_react") if isinstance(stage.get("end_react"), str) else \
+            next((c for c in chars if c != last_line["who"]), None)
+        if who:
+            cut = round(last_line["t1"] + 0.1, 3)
+            shots.append({"t0": cut, "t1": last["t1"], "kind": "reaction", "on": who, "side": 0.3, "punch_at": round(cut + 0.15, 3)})
+            last["t1"] = cut
     # merge back-to-back shots of the same framing (a cut to the identical angle reads as a jump cut)
     merged = []
     for sh in shots:
