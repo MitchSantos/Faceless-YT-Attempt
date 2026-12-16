@@ -6,6 +6,7 @@ Coordinates: Z is up, characters face -Y (toward a camera placed at -Y) at rotat
 from __future__ import annotations
 
 import math
+import os
 import random
 
 import bpy
@@ -18,12 +19,74 @@ def sec(t: float) -> int:
     return int(round(t * FPS)) + 1
 
 
+# ---------------------------------------------------------------- art style
+# plastic: smooth toy-like boxes (original look) | pixel: blocky pixel-textured surfaces, sharp cubes |
+# toon: flat matte colours, ink outlines, bigger heads. Pick with env CUBO_STYLE or set_style().
+STYLE = os.environ.get("CUBO_STYLE", "plastic")
+
+
+def set_style(name: str):
+    global STYLE
+    STYLE = name
+    _MATS.clear()
+
+
 # ---------------------------------------------------------------- materials
 _MATS: dict[str, bpy.types.Material] = {}
 
 
+def _outline_mat() -> bpy.types.Material:
+    if "outline" in _MATS:
+        return _MATS["outline"]
+    m = bpy.data.materials.new("outline")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.03, 0.02, 0.03, 1)
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(geo.outputs["Backfacing"], mix.inputs["Fac"])
+    # hull a little bigger than the object: its near side faces the camera -> invisible; we see the inside of its
+    # far side (backfacing) -> ink, which only peeks out around the silhouette
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    _MATS["outline"] = m
+    return m
+
+
+def _pixelize(m, rgb):
+    """Per-texel brightness jitter on a 10-per-metre grid: reads as hand-made pixel art, not a game's textures."""
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeVectorMath")
+    mp.operation = "SCALE"
+    mp.inputs["Scale"].default_value = 10.0
+    sn = nt.nodes.new("ShaderNodeVectorMath")
+    sn.operation = "SNAP"
+    sn.inputs[1].default_value = (1, 1, 1)
+    wn = nt.nodes.new("ShaderNodeTexWhiteNoise")
+    wn.noise_dimensions = "3D"
+    rng = nt.nodes.new("ShaderNodeMapRange")
+    rng.inputs["To Min"].default_value = 0.86
+    rng.inputs["To Max"].default_value = 1.08
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "SCALE"
+    mul.inputs[0].default_value = rgb
+    nt.links.new(tc.outputs["Object"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], sn.inputs[0])
+    nt.links.new(sn.outputs[0], wn.inputs["Vector"])
+    nt.links.new(wn.outputs["Value"], rng.inputs["Value"])
+    nt.links.new(rng.outputs[0], mul.inputs["Scale"])
+    nt.links.new(mul.outputs[0], bsdf.inputs["Base Color"])
+
+
 def mat(hex_color: str, rough: float = 0.6, emit: float = 0.0) -> bpy.types.Material:
-    key = f"{hex_color}-{rough}-{emit}"
+    key = f"{STYLE}-{hex_color}-{rough}-{emit}"
     if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(key)
@@ -31,6 +94,15 @@ def mat(hex_color: str, rough: float = 0.6, emit: float = 0.0) -> bpy.types.Mate
     bsdf = m.node_tree.nodes.get("Principled BSDF")
     h = hex_color.lstrip("#")
     rgb = [((int(h[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4)]
+    if STYLE == "toon":   # flat, matte, a touch more saturated
+        mx = max(rgb)
+        rgb = [min(1.0, c + (c - mx) * -0.0 + (c - sum(rgb) / 3) * 0.25) for c in rgb]
+        rough = 1.0
+        bsdf.inputs["Specular IOR Level"].default_value = 0.1
+    if STYLE == "pixel":
+        rough = max(rough, 0.85)
+        if not emit:
+            _pixelize(m, rgb)
     bsdf.inputs["Base Color"].default_value = (*rgb, 1)
     bsdf.inputs["Roughness"].default_value = rough
     if emit:
@@ -54,6 +126,16 @@ def box(name: str, size, color: str, parent=None, loc=(0, 0, 0), anchor="center"
     ob = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(ob)
     ob.data.materials.append(mat(color, rough, emit))
+    if STYLE == "pixel":
+        bevel = min(bevel, 0.006)      # crisp cubes
+    if STYLE == "toon" and not emit and not name.startswith(("confetti", "cloud", "g", "d")) and min(size) > 0.025:
+        ob.data.materials.append(_outline_mat())
+        sol = ob.modifiers.new("ink", "SOLIDIFY")
+        sol.thickness = min(0.035, max(0.012, min(size) * 0.06))
+        sol.offset = 1.0
+        sol.use_rim = False
+        sol.use_flip_normals = False
+        sol.material_offset = 1
     if bevel:
         mod = ob.modifiers.new("bevel", "BEVEL")
         mod.width = min(bevel, min(size) * 0.45)
@@ -106,6 +188,8 @@ class Character:
             box(f"{leg.name}_shoe", (0.38, 0.46, 0.14), c["shoe"], leg, (0, -0.04, -0.75))
         self.torso = box(f"{key}_torso", (0.8 * w, 0.46, 0.9), c["shirt"], self.hips, (0, 0, 0), "bottom")
         self.neck = empty(f"{key}_neck", self.torso, (0, 0, 0.9))
+        if STYLE == "toon":
+            self.neck.scale = (1.22, 1.22, 1.22)   # chibi proportions: bigger heads read better on a phone
         self.head = box(f"{key}_head", (0.82, 0.8, 0.8), c["skin"], self.neck, (0, 0, 0), "bottom", bevel=0.06)
         self.arm_l = box(f"{key}_arm_l", (0.28, 0.32, 0.82), c["shirt"], self.torso, (-(0.4 * w + 0.15), 0, 0.86), "top")
         self.arm_r = box(f"{key}_arm_r", (0.28, 0.32, 0.82), c["shirt"], self.torso, ((0.4 * w + 0.15), 0, 0.86), "top")
@@ -643,7 +727,7 @@ def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 1
-    sc.cycles.transparent_max_bounces = 2
+    sc.cycles.transparent_max_bounces = 8 if STYLE == "toon" else 2
     sc.render.use_persistent_data = True
     sc.render.resolution_x, sc.render.resolution_y = width, height
     sc.render.fps = FPS
