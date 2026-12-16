@@ -54,11 +54,24 @@ def main(scene_path, frames, out):
         sub = Path(tmp) / "subs.ass"
         sub.write_text(ass(sc.LINES))
         inputs, filters = ["-f", "lavfi", "-t", str(sc.END), "-i", "anullsrc=r=48000:cl=stereo"], []
-        for i, (t, name) in enumerate(sc.SFX, start=2):
+        n, voices, sfx = 2, [], []
+        for t, f in getattr(sc, "VOICES", []):
+            inputs += ["-i", str(ROOT / f)]
+            filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(t * 1000)}|{int(t * 1000)}[v{n}]")
+            voices.append(f"[v{n}]")
+            n += 1
+        for t, name in sc.SFX:
             inputs += ["-i", str(SFX_DIR / f"{name}.wav")]
-            filters.append(f"[{i}:a]aresample=48000,adelay={int(t * 1000)}|{int(t * 1000)}[s{i}]")
-        mix = "[1:a]" + "".join(f"[s{i}]" for i in range(2, len(sc.SFX) + 2))
-        filters.append(f"{mix}amix=inputs={len(sc.SFX) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+            filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,adelay={int(t * 1000)}|{int(t * 1000)}[s{n}]")
+            sfx.append(f"[s{n}]")
+            n += 1
+        if voices:  # voice bus ducks the SFX bus (sidechain), so effects never bury a line
+            filters.append(f"{''.join(voices)}amix=inputs={len(voices)}:normalize=0,asplit=2[vo][vokey]")
+            filters.append(f"[1:a]{''.join(sfx)}amix=inputs={len(sfx) + 1}:normalize=0[fx]")
+            filters.append("[fx][vokey]sidechaincompress=threshold=0.05:ratio=6:attack=5:release=250[fxd]")
+            filters.append("[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+        else:
+            filters.append(f"[1:a]{''.join(sfx)}amix=inputs={len(sfx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
         filters.append(f"[0:v]subtitles={sub}[v]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{frames}/f_%04d.png", *inputs,
                "-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[a]",

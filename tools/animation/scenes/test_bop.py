@@ -13,15 +13,27 @@ from mathutils import Vector  # noqa: E402
 
 import blocky as B  # noqa: E402
 
-# (start, end, speaker, line) — the caption + lip-sync track
-LINES = [
-    (0.15, 1.6, "pip", "Moss! Olha meu pet novo!"),
-    (2.25, 3.0, "moss", "É um Popper."),
-    (3.45, 5.7, "pip", "O nome dele é Bop. Ele é super calmo."),
-    (9.4, 10.3, "moss", "Super calmo."),
-]
-END = 11.2
-SFX = [(6.05, "whoosh-reverse-1s"), (7.2, "pop-1"), (7.55, "impact-soft-1"), (8.6, "pop-2")]
+import voice  # noqa: E402
+
+# Audio first: every time below is derived from the real voice lengths.
+SCRIPT = [("pip", "Moss! Olha meu pet novo!"), ("moss", "É um Popper."),
+          ("pip", "O nome dele é Bop. Ele é super calmo."), ("moss", "Super calmo.")]
+VO = [voice.line(w, t) for w, t in SCRIPT]
+T = {}
+T["l1"] = 0.15
+T["l2"] = T["l1"] + VO[0]["speech_end"] + 0.45          # beat, then cut to Moss
+T["l3"] = T["l2"] + VO[1]["speech_end"] + 0.40
+T["puff"] = T["l3"] + VO[2]["speech_end"] + 0.25          # uh-oh
+T["pop"] = T["puff"] + 1.15
+T["back"] = T["pop"] + 1.4                                # poof rule: Bop returns
+T["l4"] = T["pop"] + 2.2
+END = round(T["l4"] + VO[3]["speech_end"] + 0.9, 2)       # hold on the deadpan
+STARTS = [T["l1"], T["l2"], T["l3"], T["l4"]]
+# (start, end, speaker, line): caption + lip-sync track
+LINES = [(s, round(s + v["speech_end"], 2), v["who"], v["text"]) for s, v in zip(STARTS, VO)]
+VOICES = [(s, v["file"]) for s, v in zip(STARTS, VO)]
+SFX = [(T["puff"] + 0.05, "whoosh-reverse-1s"), (T["pop"], "pop-1"), (T["pop"] + 0.35, "impact-soft-1"),
+       (T["back"], "pop-2")]
 
 
 def build():
@@ -34,37 +46,37 @@ def build():
     # performance
     pip.idle(0, END, energy=1.4)
     moss.idle(0, END, energy=0.5)
-    pip.pose(0.0, "present", hold=1.6)
+    pip.pose(0.0, "present", hold=LINES[0][1])
     pip.set_brows(0.0, "up")
-    moss.blink(2.0)
-    moss.blink(6.4)
-    pip.pose(3.3, "rest")
-    pip.pose(4.6, "point", hold=1.0)
-    pip.pose(5.9, "rest")
+    moss.blink(T["l2"] - 0.25)
+    moss.blink(T["puff"] + 0.3)
+    pip.pose(T["l3"] - 0.15, "rest")
+    pip.pose(T["l3"] + 1.2, "point", hold=1.0)
+    pip.pose(T["puff"] - 0.1, "rest")
     for t0, t1, who, text in LINES:
         {"pip": pip, "moss": moss}[who].talk(t0, t1, text, loud=(who == "pip"))
     # Bop: happy hop, then the puff, then the pop, then back like nothing happened
-    for t in (3.6, 4.3, 5.0):
+    for t in (T["l3"] + 0.15, T["l3"] + 0.85, T["l3"] + 1.55):
         bop.root.location = (-0.55, -0.95, 0)
         bop.root.keyframe_insert("location", frame=B.sec(t))
         bop.root.location = (-0.55, -0.95, 0.25)
         bop.root.keyframe_insert("location", frame=B.sec(t + 0.15))
         bop.root.location = (-0.55, -0.95, 0)
         bop.root.keyframe_insert("location", frame=B.sec(t + 0.3))
-    bop.puff(6.0, 7.15)
-    bop.pop(7.2, reappear=8.6)
-    pip.knocked_over(7.22)
-    pip.hair_frazzle(7.22)
-    moss.blink(9.0)
+    bop.puff(T["puff"], T["pop"] - 0.05)
+    bop.pop(T["pop"], reappear=T["back"])
+    pip.knocked_over(T["pop"] + 0.02)
+    pip.hair_frazzle(T["pop"] + 0.02)
+    moss.blink(T["l4"] - 0.4)
 
     head = lambda c: c.root.location + Vector((0, 0, 2.15 * c.root.scale.z))  # noqa: E731
     # shots: something new every 1.2-2.7 s, deadpan gets the tight push-in
-    B.shot("c1_pip_close", 0.0, 1.9, head(pip), "close", side=-0.25, focus=pip.head)
-    B.shot("c2_moss_react", 1.9, 3.3, head(moss), "reaction", side=0.35, focus=moss.head)
-    B.shot("c3_two_shot", 3.3, 6.0, Vector((-0.6, -0.4, 1.1)), "medium", side=-0.15, push=0.12)
-    B.shot("c4_bop_puff", 6.0, 7.2, Vector((-0.55, -0.95, 0.45)), "close", side=0.1, push=0.35, height=0.6)
-    B.shot("c5_pop_wide", 7.2, 9.0, Vector((0.4, 0.3, 1.0)), "wide", side=0.15, push=0.05)
-    B.shot("c6_moss_deadpan", 9.0, END, head(moss), "reaction", side=0.35, push=0.08, focus=moss.head)
+    B.shot("c1_pip_close", 0.0, T["l2"] - 0.25, head(pip), "close", side=-0.25, focus=pip.head)
+    B.shot("c2_moss_react", T["l2"] - 0.25, T["l3"] - 0.15, head(moss), "reaction", side=0.35, focus=moss.head)
+    B.shot("c3_two_shot", T["l3"] - 0.15, T["puff"], Vector((-0.6, -0.4, 1.1)), "medium", side=-0.15, push=0.12)
+    B.shot("c4_bop_puff", T["puff"], T["pop"], Vector((-0.55, -0.95, 0.45)), "close", side=0.1, push=0.35, height=0.6)
+    B.shot("c5_pop_wide", T["pop"], T["l4"] - 0.4, Vector((0.4, 0.3, 1.0)), "wide", side=0.15, push=0.05)
+    B.shot("c6_moss_deadpan", T["l4"] - 0.4, END, head(moss), "reaction", side=0.35, push=0.08, focus=moss.head)
     B.setup_render(t_end=END)
 
 
@@ -85,7 +97,7 @@ if __name__ == "__main__":
     if a.preview:
         out = Path("/tmp/claude-0/s/373530575819/scratchpad/preview")
         out.mkdir(parents=True, exist_ok=True)
-        for t in (0.8, 2.6, 4.5, 6.6, 7.5, 8.2, 8.9, 10.0):
+        for t in (0.8, T["l2"] + 0.4, T["l3"] + 1.0, T["puff"] + 0.6, T["pop"] + 0.3, T["pop"] + 1.0, T["back"] + 0.3, T["l4"] + 0.5):
             sc.frame_set(B.sec(t))
             sc.render.filepath = str(out / f"t{t:05.2f}.png")
             bpy.ops.render.render(write_still=True)

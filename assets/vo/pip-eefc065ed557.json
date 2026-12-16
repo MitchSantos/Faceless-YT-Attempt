@@ -1,0 +1,34 @@
+{
+ "who": "pip",
+ "text": "Moss! Olha meu pet novo!",
+ "file": "assets/vo/pip-eefc065ed557.mp3",
+ "duration": 1.62,
+ "speech_end": 1.579,
+ "words": [
+  {
+   "w": "Moss!",
+   "s": 0.0,
+   "e": 0.418
+  },
+  {
+   "w": "Olha",
+   "s": 0.441,
+   "e": 0.592
+  },
+  {
+   "w": "meu",
+   "s": 0.615,
+   "e": 0.697
+  },
+  {
+   "w": "pet",
+   "s": 0.731,
+   "e": 0.906
+  },
+  {
+   "w": "novo!",
+   "s": 0.975,
+   "e": 1.579
+  }
+ ]
+}

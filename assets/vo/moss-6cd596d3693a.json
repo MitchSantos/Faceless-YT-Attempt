@@ -1,0 +1,19 @@
+{
+ "who": "moss",
+ "text": "Super calmo.",
+ "file": "assets/vo/moss-6cd596d3693a.mp3",
+ "duration": 1.254,
+ "speech_end": 1.207,
+ "words": [
+  {
+   "w": "Super",
+   "s": 0.0,
+   "e": 0.406
+  },
+  {
+   "w": "calmo.",
+   "s": 0.464,
+   "e": 1.207
+  }
+ ]
+}
