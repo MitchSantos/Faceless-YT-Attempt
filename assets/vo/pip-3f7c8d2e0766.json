@@ -1,0 +1,30 @@
+{
+ "who": "pip",
+ "text": "[muffled, from the ground] ...ele é super calmo.",
+ "file": "assets/vo/pip-3f7c8d2e0766.mp3",
+ "duration": 1.646,
+ "speech_end": 1.6,
+ "words": [
+  {
+   "w": "...ele",
+   "s": 0.205,
+   "e": 0.24
+  },
+  {
+   "w": "é",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "super",
+   "s": 0.453,
+   "e": 0.72
+  },
+  {
+   "w": "calmo.",
+   "s": 0.82,
+   "e": 1.6
+  }
+ ],
+ "caption": "...ele é super calmo."
+}

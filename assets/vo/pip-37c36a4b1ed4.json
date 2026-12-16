@@ -1,0 +1,15 @@
+{
+ "who": "pip",
+ "text": "[nervous] ...Bop?",
+ "file": "assets/vo/pip-37c36a4b1ed4.mp3",
+ "duration": 1.149,
+ "speech_end": 1.12,
+ "words": [
+  {
+   "w": "...Bop?",
+   "s": 0.535,
+   "e": 1.12
+  }
+ ],
+ "caption": "...Bop?"
+}
