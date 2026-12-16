@@ -1,0 +1,10 @@
+.env
+*.env
+token*.json
+client_secret*.json
+node_modules/
+__pycache__/
+renders/
+out/
+*.mp4
+!vendor/**/*.mp4
