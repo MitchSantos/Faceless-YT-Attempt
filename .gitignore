@@ -9,3 +9,5 @@ out/
 *.mp4
 !vendor/**/*.mp4
 data/
+episodes/**/*.mp4
+episodes/**/*_frames/

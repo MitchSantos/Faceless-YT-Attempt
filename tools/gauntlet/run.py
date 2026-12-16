@@ -16,6 +16,11 @@ from pathlib import Path
 
 from . import gates, llm, pairwise, review, write
 
+ANGLES_CUBO = [
+    "Pip's confident plan escalates in three steps; Moss's tiny reaction (or silence) is the final punch.",
+    "Bop does exactly what Pip says, literally, and it backfires: the payoff is set up in the first line.",
+    "A status reversal: the one in charge (Pip or Bento) ends up the butt of the joke; Lumi is quietly right all along.",
+]
 ANGLES = [
     "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
     "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
@@ -29,7 +34,7 @@ def develop(premise: str, game: str, angle: str, rounds: int) -> dict:
     for r in range(rounds + 1):
         g = gates.run(script)
         text = gates.render(script)
-        rv = review.full(text) if g["passed"] or r == rounds else None
+        rv = review.full(text, lang=script.get("lang", "en")) if g["passed"] or r == rounds else None
         if rv is None:  # failed gates: cheap revision without spending on reviewers
             fb = "HARD GATE FAILURES:\n- " + "\n- ".join(g["fails"])
             history.append({"round": r, "script": script, "gates": g, "review": None, "decision": {"ship": False, "reasons": g["fails"]}})
@@ -52,7 +57,7 @@ def polish(w: dict, premise: str, game: str, n: int) -> dict:
         nxt = write.write(premise, game, review.feedback_for_writer(f["review"], f["gates"]),
                           json.dumps(f["script"]), angle=w["angle"])
         g = gates.run(nxt)
-        rv = review.full(gates.render(nxt)) if g["passed"] else None
+        rv = review.full(gates.render(nxt), lang=nxt.get("lang", "en")) if g["passed"] else None
         d = review.decide(rv, g) if rv else {"ship": False, "reasons": g["fails"]}
         entry = {"round": len(w["history"]), "polish": True, "script": nxt, "gates": g, "review": rv, "decision": d}
         w["history"].append(entry)
@@ -127,21 +132,15 @@ def report(premise: str, variants: list[dict], tour: dict | None, winner: int) -
     return "\n".join(L)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("premise")
-    ap.add_argument("--game", default="minecraft", choices=["minecraft", "roblox"])
-    ap.add_argument("--variants", type=int, default=3)
-    ap.add_argument("--rounds", type=int, default=2, help="max revisions per variant")
-    ap.add_argument("--polish", type=int, default=3, help="extra revision rounds for the tournament winner")
-    ap.add_argument("--resume", help="polish an existing scripts/<slug> folder instead of starting fresh")
-    a = ap.parse_args()
-    if a.resume:
-        print(resume(Path(a.resume), a.premise, a.game, a.polish) / "report.md")
-        return
-
+def gauntlet(premise: str, game: str = "cubopolis", n_variants: int = 3, rounds: int = 2, polish_n: int = 3) -> Path:
+    """Full script gauntlet. Returns the scripts/<slug> folder (final.json, report.md, history.json)."""
+    class A:  # keep the original body readable
+        pass
+    a = A()
+    a.premise, a.game, a.variants, a.rounds, a.polish = premise, game, n_variants, rounds, polish_n
     with ThreadPoolExecutor(a.variants) as ex:
-        variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds), ANGLES[:a.variants]))
+        angles = ANGLES_CUBO if a.game == "cubopolis" else ANGLES
+        variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds), angles[:a.variants]))
 
     tour = None
     if len(variants) > 1:
@@ -153,7 +152,23 @@ def main():
         winner = 0
 
     polish(variants[winner], a.premise, a.game, a.polish)
-    print(save(a.premise, variants, tour, winner) / "report.md")
+    return save(a.premise, variants, tour, winner)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("premise")
+    ap.add_argument("--game", default="cubopolis", choices=["cubopolis", "minecraft", "roblox"])
+    ap.add_argument("--variants", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=2, help="max revisions per variant")
+    ap.add_argument("--polish", type=int, default=3, help="extra revision rounds for the tournament winner")
+    ap.add_argument("--resume", help="polish an existing scripts/<slug> folder instead of starting fresh")
+    a = ap.parse_args()
+    if a.resume:
+        print(resume(Path(a.resume), a.premise, a.game, a.polish) / "report.md")
+        return
+
+    print(gauntlet(a.premise, a.game, a.variants, a.rounds, a.polish) / "report.md")
 
 
 if __name__ == "__main__":

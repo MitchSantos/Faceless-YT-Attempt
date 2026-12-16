@@ -1,0 +1,172 @@
+"""One command, premise -> finished Short, with a gate at every step.
+
+  python -m tools.gauntlet.make "Pip tenta ensinar o Bop a ficar parado"
+  python -m tools.gauntlet.make --from scripts/<slug>          # skip writing, use an approved script
+
+Steps (each one can stop the run; nothing is rendered unless the step before it passed):
+  1. script gauntlet (writer -> gates -> isolated editor + Brazilian kid/parent panel -> blind tournament)
+  2. stager (isolated) turns the approved script into shots/actions; words are copied by code, never rewritten
+  3. voices (ElevenLabs, cached) -> exact timeline -> pacing QC (cut by 1.6s, max 2s shots, no dead air)
+  4. render (Blender Cycles) + assemble (captions, SFX, music, -14 LUFS)
+  5. loudness check + frame review by a fresh reviewer that sees only contact sheets
+  6. if the frame review has fatal/major notes: re-stage with those notes and re-render (keeps the better cut)
+Output: episodes/<slug>/ with report.md (read this first), video.mp4, stage.json, timeline.json, reviews.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from . import frame_review, llm, run, stage
+
+sys.path.insert(0, str(llm.ROOT / "tools/animation"))
+import assemble  # noqa: E402
+import timeline as T  # noqa: E402
+
+PY = sys.executable
+
+
+def loudness(video: Path) -> float | None:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(m[-1]) if m else None
+
+
+def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
+    frames = out.parent / f"{out.stem}_frames"
+    subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
+                    "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)
+    assemble.main(str(tl_path), str(frames), str(out))
+    subprocess.run(["rm", "-rf", str(frames)], check=True)
+
+
+def build_timeline(st: dict, ep: Path, tag: str) -> tuple[dict, Path]:
+    tl = T.plan(st)              # generates (or reuses cached) ElevenLabs audio
+    tl["qc"] = T.qc(tl)
+    p = ep / f"timeline{tag}.json"
+    p.write_text(json.dumps(tl, indent=1, ensure_ascii=False))
+    return tl, p
+
+
+def make(script_dir: Path, res: str, samples: int, restage: int, log) -> Path:
+    script = json.loads((script_dir / "final.json").read_text())
+    ep = llm.ROOT / "episodes" / script_dir.name
+    ep.mkdir(parents=True, exist_ok=True)
+    R = {"script": str(script_dir.relative_to(llm.ROOT)), "attempts": []}
+
+    log("staging")
+    s = stage.stage(script)
+    if not s["stage"]:
+        R["stopped"] = "stager could not produce a valid stage: " + "; ".join(s["errors"])
+        return finish(ep, script, R)
+    st, R["unstageable"] = s["stage"], s["unstageable"]
+    (ep / "stage.json").write_text(json.dumps(st, indent=1, ensure_ascii=False))
+
+    log("voices + timeline")
+    tl, tl_path = build_timeline(st, ep, "")
+    if not tl["qc"]["passed"]:
+        log("pacing QC failed, re-staging once")
+        s = stage.stage(script, feedback="PACING QC FAILURES:\n- " + "\n- ".join(tl["qc"]["fails"]))
+        if s["stage"]:
+            st = s["stage"]
+            (ep / "stage.json").write_text(json.dumps(st, indent=1, ensure_ascii=False))
+            tl, tl_path = build_timeline(st, ep, "")
+    R["qc"] = tl["qc"]
+    if not tl["qc"]["passed"]:
+        R["stopped"] = "pacing QC failed: " + "; ".join(tl["qc"]["fails"])
+        return finish(ep, script, R)
+
+    best = None
+    for attempt in range(restage + 1):
+        out = ep / ("video.mp4" if attempt == 0 else f"video_r{attempt}.mp4")
+        log(f"render {attempt + 1}: {tl['end']:.1f}s at {res}, {samples} samples")
+        render(tl_path, out, res, samples)
+        lufs = loudness(out)
+        log("frame review")
+        fr = frame_review.review(out, tl)
+        (ep / f"frame_review{'' if attempt == 0 else f'_r{attempt}'}.json").write_text(json.dumps(fr, indent=1, ensure_ascii=False))
+        a = {"video": out.name, "lufs": lufs, "score": fr["score"], "swipe": fr["swipe_second"],
+             "blocking": len(fr["blocking"]), "review": fr}
+        R["attempts"].append(a)
+        if best is None or (a["blocking"], -a["score"]) < (best["blocking"], -best["score"]):
+            best = a
+        if not fr["blocking"] or attempt == restage:
+            break
+        log("re-staging from frame notes")
+        s = stage.stage(script, feedback=frame_review.as_feedback(fr, tl))
+        if not s["stage"]:
+            break
+        st = s["stage"]
+        (ep / f"stage_r{attempt + 1}.json").write_text(json.dumps(st, indent=1, ensure_ascii=False))
+        tl, tl_path = build_timeline(st, ep, f"_r{attempt + 1}")
+        if not tl["qc"]["passed"]:
+            break
+    R["best"] = best["video"]
+    return finish(ep, script, R)
+
+
+def finish(ep: Path, script: dict, R: dict) -> Path:
+    (ep / "make.json").write_text(json.dumps(R, indent=1, ensure_ascii=False))
+    L = [f"# {script['title']}", "", f"Script and its gauntlet report: `{R['script']}/report.md`", ""]
+    if R.get("stopped"):
+        L += [f"## STOPPED: {R['stopped']}", ""]
+    if R.get("unstageable"):
+        L += ["## Beats the engine can't show as written (staged as the closest version)"] + \
+             [f"- #{u['i']}: {u['reason']}" for u in R["unstageable"]] + [""]
+    if R.get("qc"):
+        q = R["qc"]
+        L += [f"## Pacing QC: {'pass' if q['passed'] else 'FAIL'}", f"{q['shots']} shots, average {q['avg_shot_s']}s, runtime {q['runtime_s']}s"] + \
+             [f"- {w}" for w in q["fails"] + q["warnings"]] + [""]
+    for a in R.get("attempts", []):
+        fr = a["review"]
+        ok = a["lufs"] is not None and -15.5 <= a["lufs"] <= -12.5
+        L += [f"## {a['video']}{' (best)' if a['video'] == R.get('best') else ''}: frame review {a['score']}/10, "
+              f"swipe at {a['swipe']}, loudness {a['lufs']} LUFS{'' if ok else ' (OFF TARGET)'}",
+              f"_First second: {fr['first_impression']}_"]
+        L += [f"- **{i['t']}s [{i['severity']}]** {i['problem']} → {i['fix']}" for i in fr["issues"]]
+        if fr.get("voided_issues"):
+            L.append(f"_{len(fr['voided_issues'])} note(s) voided for pointing at no sampled frame._")
+        L.append("")
+    if R.get("best"):
+        b = next(a for a in R["attempts"] if a["video"] == R["best"])
+        ready = b["blocking"] == 0 and b["score"] >= 7
+        L += [f"## Verdict: {'READY FOR HUMAN SPOT-CHECK' if ready else 'NEEDS WORK'}",
+              "A person still watches it once with sound before upload (lip-sync, audio and motion between sampled frames are not machine-reviewed)."]
+    (ep / "report.md").write_text("\n".join(L))
+    return ep
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("premise", nargs="?")
+    ap.add_argument("--from", dest="src", help="use an existing scripts/<slug> instead of writing one")
+    ap.add_argument("--allow-unshipped", action="store_true", help="render even if the script gauntlet said not good enough")
+    ap.add_argument("--variants", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=2)
+    ap.add_argument("--polish", type=int, default=3)
+    ap.add_argument("--res", default="720x1280")
+    ap.add_argument("--samples", type=int, default=12)
+    ap.add_argument("--restage", type=int, default=1)
+    a = ap.parse_args()
+    log = lambda m: print(f"[make] {m}", flush=True)  # noqa: E731
+    if a.src:
+        sd = Path(a.src).resolve()
+    else:
+        if not a.premise:
+            ap.error("give a premise or --from")
+        log("script gauntlet")
+        sd = run.gauntlet(a.premise, "cubopolis", a.variants, a.rounds, a.polish)
+    shipped = "SHIP CANDIDATE" in (sd / "report.md").read_text()
+    if not shipped and not a.allow_unshipped:
+        log(f"script not good enough yet, not rendering. See {sd / 'report.md'}")
+        return
+    print(make(sd, a.res, a.samples, a.restage, log) / "report.md")
+
+
+if __name__ == "__main__":
+    main()

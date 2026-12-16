@@ -90,7 +90,14 @@ def build(tl: dict, seed: int = 7):
         elif do == "shake_head":
             c.shake_head(t)
         elif do == "walk":
-            c.walk(t, a["to"], float(a.get("dur", 1.0)))
+            to = a.get("to")
+            if to is None:  # walk toward someone, stopping a metre short
+                goal = next(c2 for c2 in tl["cast"] if c2["id"] == a["arg"])
+                me = next(c2 for c2 in tl["cast"] if c2["id"] == who)
+                d = Vector((goal["x"] - me["x"], goal["y"] - me["y"], 0))
+                step = d - d.normalized() * 1.0 if d.length > 1.0 else Vector()
+                to = (me["x"] + step.x, me["y"] + step.y)
+            c.walk(t, to, float(a.get("dur", 1.0)))
         elif do == "turn":
             c.turn(t, float(a["arg"]))
         elif do == "blink":
@@ -122,9 +129,13 @@ def build(tl: dict, seed: int = 7):
             tgt = tgt - Vector((0, 0, 0.6))
         focus = actors[s["on"]].head if s["on"] in actors else (props[s["on"]].body if s["on"] in props else None)
         side = float(s.get("side", 0) or 0)
-        if s["on"] in actors and tgt.z < 0.8:   # character is lying down: shoot across the body, not along it
-            side = 2.25 if side >= 0 else -2.25
-        cam = B.shot(f"s{n:02d}_{s['kind']}_{s['on']}", s["t0"], s["t1"], tgt, s["kind"], side=side,
+        kind = s["kind"]
+        if s["on"] in actors and tgt.z < 0.8:   # lying down: close/low/reaction become a top-down on the face
+            if kind in ("close", "reaction", "low"):
+                kind, side = "down", 0.0
+            else:                                # wider shots go across the body, not along it
+                side = 2.25 if side >= 0 else -2.25
+        cam = B.shot(f"s{n:02d}_{kind}_{s['on']}", s["t0"], s["t1"], tgt, kind, side=side,
                      push=float(s.get("push", 0.12)), focus=focus, whip_in=bool(s.get("whip_in")))
         if s.get("punch_at") is not None:
             B.punch(cam, s["punch_at"])

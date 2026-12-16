@@ -1,0 +1,118 @@
+{
+  "title": "O Bop n\u00e3o deixa NINGU\u00c9M passar",
+  "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o Bento, a regra nova do Bento e o pr\u00f3prio Pip.",
+  "game": "cubopolis",
+  "cast": [
+    "Pip",
+    "Moss",
+    "Bento"
+  ],
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+      "action": "Frame 0, close-up de Pip na frente da casinha, apontando firme pro ch\u00e3o, peito estufado. O Bop, aos p\u00e9s dele, d\u00e1 um pulinho s\u00e9rio e se planta na frente da porta.",
+      "delivery": "[proud]",
+      "sfx": "guincho decidido do Bop",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Plano aberto: Bento passa andando em dire\u00e7\u00e3o \u00e0 porta. O Bop estufa rapidinho e ESTOURA em confete. Bento cai de costas na grama, bigode arrepiado. A c\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo, s\u00e9rio.",
+      "sfx": "bal\u00e3o enchendo r\u00e1pido + POP + chuva de confete + baque",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Ele \u00e9 pequeno.",
+      "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pequeno e PERIGOSO!",
+      "action": "Pip vira pro Moss e faz pose de apresentar, mostrando o Bento ca\u00eddo no fundo.",
+      "delivery": "[excited]"
+    },
+    {
+      "speaker": "Bento",
+      "line": "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+      "action": "Bento se levanta, ergue o dedo, pose de discurso, e d\u00e1 um passo empertigado em dire\u00e7\u00e3o \u00e0 casinha. Atr\u00e1s dele, o Bop j\u00e1 est\u00e1 estufando.",
+      "delivery": "[shouting]",
+      "sfx": "bal\u00e3o enchendo curtinho"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme, confete caindo em cima dele.",
+      "sfx": "POP + baque",
+      "visual_only_s": 0.8
+    },
+    {
+      "speaker": "Bento",
+      "line": "Regra cancelada.",
+      "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+      "delivery": "[sighs]",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "Relaxa, ele me obedece. Bop, pula!",
+      "action": "Plano de dois, Pip e Bop. Pip aponta pra cima, confiante.",
+      "delivery": "[proud]",
+      "sfx": ""
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "O Bop d\u00e1 um pulinho perfeito e para, comportado. Pip abre os bra\u00e7os, todo orgulhoso.",
+      "sfx": "boing + guincho fofo",
+      "visual_only_s": 0.7
+    },
+    {
+      "speaker": "Pip",
+      "line": "Viu? Um anjinho.",
+      "action": "Pip pisca pro Moss e d\u00e1 um passo tranquilo em dire\u00e7\u00e3o \u00e0 porta da casinha, passando pelo Bop.",
+      "delivery": "[proud]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Pip trava no meio do passo. Close-up em \u00e2ngulo baixo do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+      "sfx": "bal\u00e3o enchendo, mais grave e longo",
+      "visual_only_s": 0.8
+    },
+    {
+      "speaker": "Pip",
+      "line": "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+      "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, um passinho pra tr\u00e1s.",
+      "delivery": "[nervous]"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "O Bop solta um guincho feliz, d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+      "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+      "visual_only_s": 1.3
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Moss passa andando devagar entre os dois ca\u00eddos, em dire\u00e7\u00e3o \u00e0 porta. O Bop, inteiro de novo, s\u00f3 pisca pra ele e n\u00e3o estufa nada. Pip, deitado, acompanha s\u00f3 com os olhos.",
+      "sfx": "passos calmos + guincho fofo do Bop",
+      "visual_only_s": 1.4
+    },
+    {
+      "speaker": "Moss",
+      "line": "Um anjinho.",
+      "action": "Close-up de Moss parado na porta, olhos meio fechados, olhando pra c\u00e2mera. Ele se vira e entra na casinha. O Bop fica de guarda, s\u00e9rio de novo.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.7
+    }
+  ],
+  "ending": "button",
+  "lang": "pt-BR"
+}

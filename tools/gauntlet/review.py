@@ -40,9 +40,17 @@ PANEL_SCHEMA = {
 PANEL = {"swiper_11": "sonnet", "slapstick_8": "sonnet", "parent": "sonnet"}
 
 
-def editor(script_text: str, model: str = "opus") -> dict:
-    out = llm.call(llm.prompt("comedy_reviewer.md"), llm.fence("script", script_text) +
-                   "\nReview this script.", REVIEW_SCHEMA, model=model)
+PTBR_EDITOR = ("\n\nTHIS SCRIPT IS IN BRAZILIAN PORTUGUESE for Brazilian kids, set in an original blocky cartoon world "
+               "(not Minecraft/Roblox). Judge it as a Brazilian comedy editor. Any line that sounds translated, dubbed "
+               "or written by a foreigner is at least a MAJOR issue: quote it and give the line a Brazilian kid would say. "
+               "Write problem and fix in Portuguese. An ON SCREEN action that a simple blocky animation can't show clearly is a major issue.")
+PTBR_PANEL = ("\n\nVocê é brasileiro e assiste em português. Se uma fala soa traduzida, dublada ou 'de gringo', você pula ou acha cringe: "
+              "cite essa fala em 'confusing'. Responda em português. Cite as falas exatamente como estão no roteiro.")
+
+
+def editor(script_text: str, model: str = "opus", lang: str = "en") -> dict:
+    sysp = llm.prompt("comedy_reviewer.md") + (PTBR_EDITOR if lang == "pt-BR" else "")
+    out = llm.call(sysp, llm.fence("script", script_text) + "\nReview this script.", REVIEW_SCHEMA, model=model)
     kept, voided = checks.audit_issues(out["issues"], script_text)
     out["issues"], out["voided_issues"] = kept, voided
     if out["best_line"] and not checks.quote_in(out["best_line"], script_text):
@@ -52,18 +60,18 @@ def editor(script_text: str, model: str = "opus") -> dict:
     return out
 
 
-def panelist(name: str, script_text: str, model: str) -> dict:
-    out = llm.call(llm.prompt(f"panel/{name}.md"), llm.fence("script", script_text) +
+def panelist(name: str, script_text: str, model: str, lang: str = "en") -> dict:
+    out = llm.call(llm.prompt(f"panel/{name}.md") + (PTBR_PANEL if lang == "pt-BR" else ""), llm.fence("script", script_text) +
                    "\nWatch this (read the script) and react.", PANEL_SCHEMA, model=model)
     for k in ("laughs", "confusing", "block_flags"):
         out[k] = [q for q in out[k] if checks.quote_in(q, script_text)]
     return out
 
 
-def full(script_text: str, editor_model: str = "opus") -> dict:
+def full(script_text: str, editor_model: str = "opus", lang: str = "en") -> dict:
     with ThreadPoolExecutor(4) as ex:
-        ed = ex.submit(editor, script_text, editor_model)
-        pan = {n: ex.submit(panelist, n, script_text, m) for n, m in PANEL.items()}
+        ed = ex.submit(editor, script_text, editor_model, lang)
+        pan = {n: ex.submit(panelist, n, script_text, m, lang) for n, m in PANEL.items()}
         return {"editor": ed.result(), "panel": {n: f.result() for n, f in pan.items()}}
 
 

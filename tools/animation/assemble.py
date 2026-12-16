@@ -60,10 +60,12 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    for ln in tl["lines"]:
+    lines = sorted(tl["lines"], key=lambda l: l["t0"])
+    for li, ln in enumerate(lines):
         cs = chunks(ln["words"])
+        nxt = lines[li + 1]["t0"] - 0.02 if li + 1 < len(lines) else 1e9   # never overlap the next caption
         for ci, ch in enumerate(cs):
-            c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else ln["t1"] + 0.3
+            c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else min(ln["t1"] + 0.3, nxt)
             for wi, wd in enumerate(ch):
                 w_end = ch[wi + 1]["s"] if wi + 1 < len(ch) else c_end
                 txt = " ".join((f"{{\\c{HIGHLIGHT}}}{x['w'].upper()}{{\\r}}" if j == wi else x["w"].upper())

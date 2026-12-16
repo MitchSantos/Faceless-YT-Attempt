@@ -8,7 +8,8 @@ from __future__ import annotations
 import re
 
 WORDS_PER_SEC = 2.7          # energetic ElevenLabs delivery; measure ours and update
-RATE = {"en": 2.7, "pt-BR": 2.4}  # pt words run longer; hypothesis until we measure real renders
+RATE = {"en": 2.7, "pt-BR": 2.4}  # pt-BR measured 2.36 w/s on our first ElevenLabs v3 render (bop_v2)
+HOOK = {"en": (2.0, 8), "pt-BR": (2.5, 6)}  # (seconds, words) per language
 MIN_S, MAX_S = 18.0, 45.0    # total runtime window
 HOOK_MAX_S = 2.0             # first beat must land within this
 HOOK_MAX_WORDS = 8
@@ -42,7 +43,8 @@ def run(script: dict) -> dict:
     total = tl[-1][1] if tl else 0
     fails, warns = [], []
     first = script["beats"][0]
-    if tl[0][1] > HOOK_MAX_S or words(first.get("line", "")) > HOOK_MAX_WORDS:
+    hook_s, hook_w = HOOK.get(script.get("lang", "en"), (HOOK_MAX_S, HOOK_MAX_WORDS))
+    if tl[0][1] > hook_s or words(first.get("line", "")) > hook_w:
         fails.append(f"hook too slow: first beat ends at {tl[0][1]}s / {words(first.get('line',''))} words")
     if not (MIN_S <= total <= MAX_S):
         fails.append(f"runtime {total:.1f}s outside {MIN_S}-{MAX_S}s")

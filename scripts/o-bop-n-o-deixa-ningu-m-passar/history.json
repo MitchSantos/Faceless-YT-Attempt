@@ -1,0 +1,3262 @@
+{
+  "premise": "Pip tenta provar que o Bop \u00e9 um c\u00e3o de guarda",
+  "winner": 1,
+  "variants": [
+    {
+      "angle": "Pip's confident plan escalates in three steps; Moss's tiny reaction (or silence) is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar pro Moss que o Bop \u00e9 um c\u00e3o de guarda feroz, mas o Bop s\u00f3 fica feliz, e na hora do teste final quem ele derruba \u00e9 o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "O Bop \u00e9 c\u00e3o de guarda.",
+                "action": "Close-up em Pip na pra\u00e7a, pose 'present', mostrando o Bop no ch\u00e3o ao lado dele. Bop d\u00e1 um pulinho.",
+                "delivery": "[proud]",
+                "sfx": "squeak fofinho do Bop",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "\u00c9 um cubo.",
+                "action": "Corte seco para reaction shot do Moss, olhos meio fechados, im\u00f3vel.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Cubo de GUARDA. Bop, rosna!",
+                "action": "Two-shot Pip e Bop. Pip aponta para o Bop com tudo, snap zoom no Bop.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop: pisca, d\u00e1 um pulinho min\u00fasculo.",
+                "sfx": "squeak agudo e m\u00ednimo",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Isso a\u00ed \u00e9 rosnado em Popper. N\u00edvel m\u00e1ximo.",
+                "action": "Pip vira para a c\u00e2mera, sobrancelhas levantadas, totalmente convicto, pose 'present'.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "ELE T\u00c1 PEDINDO LANCHE!",
+                "action": "Whip pan para Lumi entrando em quadro, apontando para o Bop.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Cara de bravo!",
+                "action": "Pip se abaixa perto do Bop, pose 'point'. Bop come\u00e7a a inflar.",
+                "delivery": "[excited]",
+                "sfx": "som de inflar, borracha esticando",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Olha isso. F\u00faria pura.",
+                "action": "Low angle do Bop inflado e redondo, Pip ao fundo com pose 'arms_up'.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+                "action": "Reaction shot da Lumi, sobrancelhas baixas, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "F\u00faria feliz. Teste final: Moss, voc\u00ea \u00e9 um ladr\u00e3o. Tenta passar.",
+                "action": "Pip vira para o Moss e aponta para ele, pose 'point'. Bop inflado bem colado no p\u00e9 do Pip.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot do Moss: s\u00f3 encara. Pisca uma vez, devagar.",
+                "sfx": "",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pega, Bop... pega...",
+                "action": "Wide: Moss come\u00e7a a andar devagar em dire\u00e7\u00e3o \u00e0 casinha. Pip agachado coladinho no Bop inflado, sussurrando.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+                "sfx": "POP forte + chuva de confete + impacto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Viu? Ningu\u00e9m passou.",
+                "action": "Close-up em Pip deitado no ch\u00e3o, cabelo arrepiado, fazendo joia fraquinho. Bop reaparece ao lado dele, inteiro.",
+                "delivery": "[nervous]",
+                "sfx": "squeak feliz do Bop",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Passei.",
+                "action": "Corte seco: Moss j\u00e1 do lado da casinha, atr\u00e1s do Pip ca\u00eddo. Vira a cabe\u00e7a devagar para a c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 30.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ],
+            "warnings": [
+              "static beat 19.78-24.37s: nothing new on screen for 4.6s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar pro Moss que o Bop \u00e9 um c\u00e3o de guarda feroz, mas o Bop s\u00f3 fica feliz, e no teste final quem ele derruba \u00e9 o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop: c\u00e3o de guarda.",
+                "action": "Frame 0: close-up de Pip na pra\u00e7a, pose 'present', mostrando o Bop min\u00fasculo no ch\u00e3o. Bop d\u00e1 um pulinho fofo.",
+                "delivery": "[proud]",
+                "sfx": "squeak fofinho do Bop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "\u00c9 um cubo.",
+                "action": "Corte seco para reaction shot do Moss, olhos meio fechados, im\u00f3vel.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Cubo de GUARDA. Bop, rosna!",
+                "action": "Two-shot Pip e Bop. Pip aponta pro Bop com tudo, snap zoom no Bop.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop: pisca, d\u00e1 um pulinho min\u00fasculo.",
+                "sfx": "squeak agudo e m\u00ednimo",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.",
+                "action": "Pip vira pra c\u00e2mera, sobrancelhas levantadas, totalmente convicto, pose 'present'.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "ELE T\u00c1 PEDINDO LANCHE!",
+                "action": "Whip pan para Lumi entrando em quadro, apontando pro Bop.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Cara de bravo!",
+                "action": "Pip se abaixa perto do Bop, pose 'point'. Bop come\u00e7a a inflar.",
+                "delivery": "[excited]",
+                "sfx": "som de inflar, borracha esticando",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Olha isso. F\u00faria pura.",
+                "action": "Low angle do Bop inflado e redondo, Pip ao fundo com pose 'arms_up'.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+                "action": "Reaction shot da Lumi, sobrancelhas baixas, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar.",
+                "action": "Pip vira pro Moss e aponta, pose 'point'. Bop inflado bem colado no p\u00e9 do Pip.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot do Moss: s\u00f3 encara. Pisca uma vez, devagar.",
+                "sfx": "",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pega, Bop... pega...",
+                "action": "Wide: Moss anda devagar em dire\u00e7\u00e3o \u00e0 casinha. Pip agachado coladinho no Bop inflado, sussurrando.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+                "sfx": "POP forte + chuva de confete + impacto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Viu? Ningu\u00e9m passou.",
+                "action": "Close-up em Pip deitado no ch\u00e3o, cabelo arrepiado, pose 'hold_out' fraquinha. Bop reaparece ao lado dele, inteiro.",
+                "delivery": "[nervous]",
+                "sfx": "squeak feliz do Bop",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Passei.",
+                "action": "Corte seco: Moss j\u00e1 do lado da casinha, atr\u00e1s do Pip ca\u00eddo. Vira a cabe\u00e7a devagar pra c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 28.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o h\u00e1 swipe claro: o gancho visual (cubo min\u00fasculo vendido como c\u00e3o de guarda) e o \"\u00c9 um cubo.\" seco seguram. O maior risco \u00e9 em 6.2\u20139.3s, onde \"rosnado de Popper\" usa um termo de lore que a crian\u00e7a n\u00e3o conhece e trava o ritmo por 3s, mas o \"ELE T\u00c1 PEDINDO LANCHE!\" logo em seguida recupera.",
+              "issues": [
+                {
+                  "quote": "Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.",
+                  "problem": "Substantivo de lore n\u00e3o apresentado ('Popper'): a crian\u00e7a n\u00e3o sabe o que \u00e9, ent\u00e3o a piada n\u00e3o chega, e a fala ocupa 3,1s mortos no miolo do v\u00eddeo, o ponto mais prov\u00e1vel de swipe.",
+                  "fix": "\"Ouviu? Rosnado n\u00edvel m\u00e1ximo.\" (fala de ~1,5s, cortar o tempo que sobrar)",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Bop: c\u00e3o de guarda.",
+                  "problem": "Os dois-pontos fazem a frase soar como legenda ou dublagem, n\u00e3o como uma crian\u00e7a brasileira apresentando o bicho. O gancho perde naturalidade logo no primeiro segundo.",
+                  "fix": "\"Esse \u00e9 o Bop. Meu c\u00e3o de guarda.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Bop! Cara de bravo!",
+                  "problem": "Sem o verbo, soa como comando traduzido. A crian\u00e7a brasileira diria 'faz cara de mau', e a ordem fica mais natural de interpretar.",
+                  "fix": "\"Bop! Faz cara de mau!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "F\u00faria feliz.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Passei.",
+                  "Ele s\u00f3 fica assim quando t\u00e1 feliz."
+                ],
+                "confusing": [
+                  "Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Cara, curti. O Pip todo confiante e o Moss com cara de paisagem \u00e9 bom, e o \"Passei.\" no final fecha bem. S\u00f3 achei \"Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.\" meio solto, n\u00e3o entendi o que \u00e9 Popper. Mas n\u00e3o pulei, n\u00e3o. Mandar pra um amigo, talvez. Replay, n\u00e3o."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Passei.",
+                  "Ele s\u00f3 fica assim quando t\u00e1 feliz."
+                ],
+                "confusing": [
+                  "Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.",
+                  "Bop: c\u00e3o de guarda."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do Bop inflando e estourando em confete, e do Pip voando no ch\u00e3o. O Moss passando de boa no final foi engra\u00e7ado. S\u00f3 achei meio devagar no come\u00e7o e n\u00e3o entendi o \"Popper\"."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Passei.\"",
+                  "\"F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar.\""
+                ],
+                "confusing": [
+                  "\"Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.\"",
+                  "\"Cubo de GUARDA. Bop, rosna!\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Tranquilo: nada de maldade, susto de verdade nem venda. O Pip s\u00f3 se d\u00e1 mal com uma explos\u00e3o de confete, e o Bop volta inteiro. \u00c9 bobinho e curtinho, e o \"Passei.\" fecha bem. Mas \u00e9 meio filler de jogo de bloquinho. \"Popper\" e \"rosnado de Popper\" soam estranhos, como termo do jogo que ficou sem contexto. Deixaria passar na repeti\u00e7\u00e3o sem problema."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor has 2 fatal/major issue(s) open: \"Isso \u00e9 rosnado de Popper. N\u00edvel m\u00e1ximo.\"; \"Bop: c\u00e3o de guarda.\""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar pro Moss que o Bop \u00e9 um c\u00e3o de guarda feroz, mas o Bop s\u00f3 fica feliz, e no teste final quem ele derruba \u00e9 o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "O Bop \u00e9 meu c\u00e3o de guarda.",
+                "action": "Frame 0: close-up de Pip na pra\u00e7a, pose 'present', mostrando o Bop min\u00fasculo no ch\u00e3o. Bop d\u00e1 um pulinho fofo.",
+                "delivery": "[proud]",
+                "sfx": "squeak fofinho do Bop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "\u00c9 um cubo.",
+                "action": "Corte seco para reaction shot do Moss, olhos meio fechados, im\u00f3vel.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Cubo de GUARDA. Bop, rosna!",
+                "action": "Two-shot Pip e Bop. Pip aponta pro Bop com tudo, snap zoom no Bop.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop: pisca, d\u00e1 um pulinho min\u00fasculo.",
+                "sfx": "squeak agudo e m\u00ednimo",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+                "action": "Pip vira pra c\u00e2mera, sobrancelhas levantadas, totalmente convicto, pose 'present'.",
+                "delivery": "[proud]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Lumi",
+                "line": "ELE T\u00c1 PEDINDO LANCHE!",
+                "action": "Whip pan para Lumi entrando em quadro, apontando pro Bop.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Faz cara de mau!",
+                "action": "Pip se abaixa perto do Bop, pose 'point'. Bop come\u00e7a a inflar.",
+                "delivery": "[excited]",
+                "sfx": "som de inflar, borracha esticando",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Olha isso. F\u00faria pura.",
+                "action": "Low angle do Bop inflado e redondo, Pip ao fundo com pose 'arms_up'.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+                "action": "Reaction shot da Lumi, sobrancelhas baixas, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar.",
+                "action": "Pip vira pro Moss e aponta, pose 'point'. Bop inflado bem colado no p\u00e9 do Pip.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot do Moss: s\u00f3 encara. Pisca uma vez, devagar.",
+                "sfx": "",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pega, Bop... pega...",
+                "action": "Wide: Moss anda devagar em dire\u00e7\u00e3o \u00e0 casinha. Pip agachado coladinho no Bop inflado, sussurrando.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+                "sfx": "POP forte + chuva de confete + impacto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Viu? Ningu\u00e9m passou.",
+                "action": "Close-up em Pip deitado no ch\u00e3o, cabelo arrepiado, pose 'hold_out' fraquinha. Bop reaparece ao lado dele, inteiro.",
+                "delivery": "[nervous]",
+                "sfx": "squeak feliz do Bop",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Passei.",
+                "action": "Corte seco: Moss j\u00e1 do lado da casinha, atr\u00e1s do Pip ca\u00eddo. Vira a cabe\u00e7a devagar pra c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 28.2,
+            "fails": [
+              "hook too slow: first beat ends at 2.92s / 7 words"
+            ],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 15.1,
+              "swipe_reason": "Entre 11s e 18s o v\u00eddeo para de avan\u00e7ar. Bop infla, Pip diz que \u00e9 f\u00faria, e a Lumi corrige o Pip pela segunda vez com uma frase longa de 3 segundos que s\u00f3 explica. \u00c9 a mesma piada do \"LANCHE\", s\u00f3 que mais devagar. Quem ainda n\u00e3o tem motivo pra esperar o final arrasta aqui.",
+              "issues": [
+                {
+                  "quote": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+                  "problem": "A reviravolta j\u00e1 aparece antes da hora. O plano da explos\u00e3o j\u00e1 mostra o Moss passando ileso, ent\u00e3o quando ele diz \"Passei.\" o p\u00fablico j\u00e1 sabe. O \"...Viu? Ningu\u00e9m passou.\" do Pip perde a for\u00e7a porque a mentira dele n\u00e3o tem nada pra ser revelado depois. O final fica fraco.",
+                  "fix": "ON SCREEN 24.25: \"Bop d\u00e1 POP: explos\u00e3o de confete cobre a tela inteira. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o.\" N\u00e3o mostrar o Moss. Ele s\u00f3 aparece no corte seco final, j\u00e1 do lado da casinha, e a\u00ed a fala \"Passei.\" funciona como revela\u00e7\u00e3o.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+                  "problem": "Explica a piada, e \u00e9 a segunda vez que a Lumi corrige o Pip do mesmo jeito. A frase \u00e9 comprida, tem o mesmo ritmo do \"LANCHE\" e mata a escalada logo antes do \"F\u00faria feliz\", que \u00e9 a melhor resposta do Pip.",
+                  "fix": "Lumi [flat]: \"Isso a\u00ed \u00e9 ele feliz, Pip.\" Corta para \"F\u00faria feliz.\" em menos de 1,5s e economiza mais ou menos 1,5s no meio do v\u00eddeo.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Wide: Moss anda devagar em dire\u00e7\u00e3o \u00e0 casinha.",
+                  "problem": "A casinha nunca foi apresentada. A crian\u00e7a n\u00e3o sabe o que o Bop est\u00e1 guardando, ent\u00e3o o teste do \"ladr\u00e3o\" n\u00e3o tem objetivo claro e o \"Passei\" final n\u00e3o tem um lugar pra onde chegar.",
+                  "fix": "No Frame 0: \"Pip na pra\u00e7a, na frente da casinha dele, mostrando o Bop min\u00fasculo no ch\u00e3o.\" Pip [proud]: \"O Bop \u00e9 o c\u00e3o de guarda da minha casa.\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "\u00c9 um cubo.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "ELE T\u00c1 PEDINDO LANCHE!",
+                  "Passei."
+                ],
+                "confusing": [
+                  "Cubo de GUARDA. Bop, rosna!",
+                  "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "At\u00e9 que \u00e9 engra\u00e7adinho. O Pip todo confiante com o cubinho \u00e9 minha vibe, e o \"ELE T\u00c1 PEDINDO LANCHE!\" me pegou. O final do Moss falando \"Passei.\" com o Pip ca\u00eddo tamb\u00e9m \u00e9 bom. Mas o come\u00e7o \u00e9 um pouco lento e algumas falas soam meio traduzidas, tipo \"Cubo de GUARDA\". Eu at\u00e9 assisto at\u00e9 o fim, mas n\u00e3o revejo nem mando pra ningu\u00e9m."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "ELE T\u00c1 PEDINDO LANCHE!",
+                  "Passei."
+                ],
+                "confusing": [
+                  "Cubo de GUARDA. Bop, rosna!",
+                  "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+                  "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do Bop explodindo em confete e do Pip voando no ch\u00e3o! O Moss s\u00e9rio \u00e9 engra\u00e7ado. Mas no come\u00e7o demora um pouco pra acontecer coisa, quase pulei. \"F\u00faria feliz\" \u00e9 meio esquisito pra mim, mas o final com o \"Passei.\" foi legal."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "ELE T\u00c1 PEDINDO LANCHE!",
+                  "Passei."
+                ],
+                "confusing": [
+                  "Cubo de GUARDA. Bop, rosna!",
+                  "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+                  "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: sem viol\u00eancia de verdade, sem susto s\u00e9rio, sem empurrar compra. O Pip cai no confete e fica tudo bem, o Bop volta inteiro. O humor \u00e9 bobinho e de desenho animado, e o \"Passei.\" fecha direitinho. D\u00e1 pra deixar em repeti\u00e7\u00e3o sem problema. Mas \u00e9 um Short de joguinho bem gen\u00e9rico, tipo filler, e algumas falas (\"Cubo de GUARDA\", \"F\u00faria feliz\") soam meio traduzidas, de gringo."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "failed hard gates",
+              "editor: ship 6/10",
+              "editor predicts a swipe at 15.1s of 28.2s",
+              "editor has 2 fatal/major issue(s) open: \"Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera \"; \"Ele s\u00f3 fica assim quando t\u00e1 feliz.\""
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+          "premise": "Pip quer provar pro Moss que o Bop \u00e9 um c\u00e3o de guarda feroz, mas o Bop s\u00f3 fica feliz, e no teste final quem ele derruba \u00e9 o pr\u00f3prio Pip.",
+          "game": "cubopolis",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Lumi"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "O Bop \u00e9 meu c\u00e3o de guarda.",
+              "action": "Frame 0: close-up de Pip na pra\u00e7a, pose 'present', mostrando o Bop min\u00fasculo no ch\u00e3o. Bop d\u00e1 um pulinho fofo.",
+              "delivery": "[proud]",
+              "sfx": "squeak fofinho do Bop",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "\u00c9 um cubo.",
+              "action": "Corte seco para reaction shot do Moss, olhos meio fechados, im\u00f3vel.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Cubo de GUARDA. Bop, rosna!",
+              "action": "Two-shot Pip e Bop. Pip aponta pro Bop com tudo, snap zoom no Bop.",
+              "delivery": "[excited]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Close-up no Bop: pisca, d\u00e1 um pulinho min\u00fasculo.",
+              "sfx": "squeak agudo e m\u00ednimo",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+              "action": "Pip vira pra c\u00e2mera, sobrancelhas levantadas, totalmente convicto, pose 'present'.",
+              "delivery": "[proud]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Lumi",
+              "line": "ELE T\u00c1 PEDINDO LANCHE!",
+              "action": "Whip pan para Lumi entrando em quadro, apontando pro Bop.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Bop! Faz cara de mau!",
+              "action": "Pip se abaixa perto do Bop, pose 'point'. Bop come\u00e7a a inflar.",
+              "delivery": "[excited]",
+              "sfx": "som de inflar, borracha esticando",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Olha isso. F\u00faria pura.",
+              "action": "Low angle do Bop inflado e redondo, Pip ao fundo com pose 'arms_up'.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+              "action": "Reaction shot da Lumi, sobrancelhas baixas, bra\u00e7os em 'rest'.",
+              "delivery": "",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar.",
+              "action": "Pip vira pro Moss e aponta, pose 'point'. Bop inflado bem colado no p\u00e9 do Pip.",
+              "delivery": "[excited]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Reaction shot do Moss: s\u00f3 encara. Pisca uma vez, devagar.",
+              "sfx": "",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Pega, Bop... pega...",
+              "action": "Wide: Moss anda devagar em dire\u00e7\u00e3o \u00e0 casinha. Pip agachado coladinho no Bop inflado, sussurrando.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+              "sfx": "POP forte + chuva de confete + impacto",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Viu? Ningu\u00e9m passou.",
+              "action": "Close-up em Pip deitado no ch\u00e3o, cabelo arrepiado, pose 'hold_out' fraquinha. Bop reaparece ao lado dele, inteiro.",
+              "delivery": "[nervous]",
+              "sfx": "squeak feliz do Bop",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Moss",
+              "line": "Passei.",
+              "action": "Corte seco: Moss j\u00e1 do lado da casinha, atr\u00e1s do Pip ca\u00eddo. Vira a cabe\u00e7a devagar pra c\u00e2mera.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "punchline",
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": false,
+          "runtime_s": 28.2,
+          "fails": [
+            "hook too slow: first beat ends at 2.92s / 7 words"
+          ],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 15.1,
+            "swipe_reason": "Entre 11s e 18s o v\u00eddeo para de avan\u00e7ar. Bop infla, Pip diz que \u00e9 f\u00faria, e a Lumi corrige o Pip pela segunda vez com uma frase longa de 3 segundos que s\u00f3 explica. \u00c9 a mesma piada do \"LANCHE\", s\u00f3 que mais devagar. Quem ainda n\u00e3o tem motivo pra esperar o final arrasta aqui.",
+            "issues": [
+              {
+                "quote": "Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o. Moss continua andando, intacto.",
+                "problem": "A reviravolta j\u00e1 aparece antes da hora. O plano da explos\u00e3o j\u00e1 mostra o Moss passando ileso, ent\u00e3o quando ele diz \"Passei.\" o p\u00fablico j\u00e1 sabe. O \"...Viu? Ningu\u00e9m passou.\" do Pip perde a for\u00e7a porque a mentira dele n\u00e3o tem nada pra ser revelado depois. O final fica fraco.",
+                "fix": "ON SCREEN 24.25: \"Bop d\u00e1 POP: explos\u00e3o de confete cobre a tela inteira. C\u00e2mera treme. Pip \u00e9 jogado no ch\u00e3o.\" N\u00e3o mostrar o Moss. Ele s\u00f3 aparece no corte seco final, j\u00e1 do lado da casinha, e a\u00ed a fala \"Passei.\" funciona como revela\u00e7\u00e3o.",
+                "severity": "major"
+              },
+              {
+                "quote": "Ele s\u00f3 fica assim quando t\u00e1 feliz.",
+                "problem": "Explica a piada, e \u00e9 a segunda vez que a Lumi corrige o Pip do mesmo jeito. A frase \u00e9 comprida, tem o mesmo ritmo do \"LANCHE\" e mata a escalada logo antes do \"F\u00faria feliz\", que \u00e9 a melhor resposta do Pip.",
+                "fix": "Lumi [flat]: \"Isso a\u00ed \u00e9 ele feliz, Pip.\" Corta para \"F\u00faria feliz.\" em menos de 1,5s e economiza mais ou menos 1,5s no meio do v\u00eddeo.",
+                "severity": "major"
+              },
+              {
+                "quote": "Wide: Moss anda devagar em dire\u00e7\u00e3o \u00e0 casinha.",
+                "problem": "A casinha nunca foi apresentada. A crian\u00e7a n\u00e3o sabe o que o Bop est\u00e1 guardando, ent\u00e3o o teste do \"ladr\u00e3o\" n\u00e3o tem objetivo claro e o \"Passei\" final n\u00e3o tem um lugar pra onde chegar.",
+                "fix": "No Frame 0: \"Pip na pra\u00e7a, na frente da casinha dele, mostrando o Bop min\u00fasculo no ch\u00e3o.\" Pip [proud]: \"O Bop \u00e9 o c\u00e3o de guarda da minha casa.\"",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "\u00c9 um cubo.",
+            "score": 6,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "ELE T\u00c1 PEDINDO LANCHE!",
+                "Passei."
+              ],
+              "confusing": [
+                "Cubo de GUARDA. Bop, rosna!",
+                "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "At\u00e9 que \u00e9 engra\u00e7adinho. O Pip todo confiante com o cubinho \u00e9 minha vibe, e o \"ELE T\u00c1 PEDINDO LANCHE!\" me pegou. O final do Moss falando \"Passei.\" com o Pip ca\u00eddo tamb\u00e9m \u00e9 bom. Mas o come\u00e7o \u00e9 um pouco lento e algumas falas soam meio traduzidas, tipo \"Cubo de GUARDA\". Eu at\u00e9 assisto at\u00e9 o fim, mas n\u00e3o revejo nem mando pra ningu\u00e9m."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "ELE T\u00c1 PEDINDO LANCHE!",
+                "Passei."
+              ],
+              "confusing": [
+                "Cubo de GUARDA. Bop, rosna!",
+                "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+                "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Gostei do Bop explodindo em confete e do Pip voando no ch\u00e3o! O Moss s\u00e9rio \u00e9 engra\u00e7ado. Mas no come\u00e7o demora um pouco pra acontecer coisa, quase pulei. \"F\u00faria feliz\" \u00e9 meio esquisito pra mim, mas o final com o \"Passei.\" foi legal."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "ELE T\u00c1 PEDINDO LANCHE!",
+                "Passei."
+              ],
+              "confusing": [
+                "Cubo de GUARDA. Bop, rosna!",
+                "Ouviu? Rosnado n\u00edvel m\u00e1ximo.",
+                "F\u00faria feliz. Moss, voc\u00ea \u00e9 o ladr\u00e3o. Tenta passar."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Nada de mais: sem viol\u00eancia de verdade, sem susto s\u00e9rio, sem empurrar compra. O Pip cai no confete e fica tudo bem, o Bop volta inteiro. O humor \u00e9 bobinho e de desenho animado, e o \"Passei.\" fecha direitinho. D\u00e1 pra deixar em repeti\u00e7\u00e3o sem problema. Mas \u00e9 um Short de joguinho bem gen\u00e9rico, tipo filler, e algumas falas (\"Cubo de GUARDA\", \"F\u00faria feliz\") soam meio traduzidas, de gringo."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "failed hard gates",
+            "editor: ship 6/10",
+            "editor predicts a swipe at 15.1s of 28.2s",
+            "editor has 2 fatal/major issue(s) open: \"Bop d\u00e1 POP: explos\u00e3o de confete. C\u00e2mera \"; \"Ele s\u00f3 fica assim quando t\u00e1 feliz.\""
+          ]
+        }
+      }
+    },
+    {
+      "angle": "Bop does exactly what Pip says, literally, and it backfires: the payoff is set up in the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "O Bop leva a s\u00e9rio demais o trabalho de guarda",
+            "premise": "Pip quer provar que o Bop \u00e9 um c\u00e3o de guarda e manda ele n\u00e3o deixar ningu\u00e9m chegar perto da casa, mas o Bop leva a ordem ao p\u00e9 da letra e \"ningu\u00e9m\" inclui o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop, ningu\u00e9m chega perto da casa.",
+                "action": "Close-up de Pip na pra\u00e7a, apontando para a casinha atr\u00e1s dele. Bop est\u00e1 no ch\u00e3o, aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up baixo do Bop: ele d\u00e1 um pulinho firme e vira para encarar a c\u00e2mera, s\u00e9rio.",
+                "sfx": "boing curto + guincho decidido do Bop",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 quadrado.",
+                "action": "Plano de dois: Moss ao lado de Pip, olhos meio fechados, olhando para o Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "C\u00e3o de guarda n\u00e3o tem formato, Moss. C\u00e3o de guarda tem atitude.",
+                "action": "Pip se vira para Moss, pose de apresentar, com o queixo empinado.",
+                "delivery": "[excited]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Cidad\u00e3os! Como prefeito desta pra\u00e7a, venho inspecionar esta\u2014",
+                "action": "Plano aberto: Bento entra andando em dire\u00e7\u00e3o \u00e0 casa, com os bra\u00e7os abertos e pose de discurso. Bop estufa.",
+                "delivery": "[shouting]",
+                "sfx": "som de bal\u00e3o enchendo"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop ESTOURA em confete. Bento cai de costas no ch\u00e3o, com o bigode e o cabelo arrepiados. A c\u00e2mera treme.",
+                "sfx": "POP + chuva de confete + baque",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? Atitude.",
+                "action": "Close-up de Pip sorrindo e apontando para o Bento ca\u00eddo. O Bop j\u00e1 est\u00e1 inteiro de novo ao lado dele.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip, a m\u00e3e mandou voc\u00ea entrar pra\u2014",
+                "action": "Lumi vem andando r\u00e1pido em dire\u00e7\u00e3o \u00e0 casa, dando um aceno para o Pip. O Bop estufa de novo.",
+                "delivery": "",
+                "sfx": "som de bal\u00e3o enchendo"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Lumi cai sentada no ch\u00e3o, com o la\u00e7o arrepiado.",
+                "sfx": "POP + confete",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...jantar.",
+                "action": "Close-up de Lumi no ch\u00e3o, com cara de brava, olhando para o Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Eu sou o dono. O dono entra. Isso \u00e9 \u00f3bvio pra qualquer c\u00e3o de guarda profissional.",
+                "action": "Pip anda alguns passos confiantes em dire\u00e7\u00e3o \u00e0 casa, de peito estufado.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up do Bop estufando, enorme. Zoom r\u00e1pido no rosto de Pip, que ergue as sobrancelhas.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop. Sou eu. O Pip. Seu Pip.",
+                "action": "Pip estende as m\u00e3os para o Bop, sorrindo, nervoso.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz, como se reconhecesse o Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, com o cabelo arrepiado. Bento e Lumi continuam ca\u00eddos no ch\u00e3o.",
+                "sfx": "guincho feliz + POP gigante + baque",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bom cachorro.",
+                "action": "Corte seco para Moss, que continua no mesmo lugar e \u00e9 o \u00fanico em p\u00e9. O Bop volta inteiro aos p\u00e9s dele e pula de alegria.",
+                "delivery": "[deadpan]",
+                "sfx": "guincho feliz do Bop",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 34.9,
+            "fails": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ],
+            "warnings": [
+              "static beat 5.25-10.45s: nothing new on screen for 5.2s",
+              "long line at 20.85s (17 words): Relaxa. Eu sou o dono. O dono entra. Isso \u00e9 \u00f3bvio pra qualqu",
+              "static beat 20.85-27.93s: nothing new on screen for 7.1s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "O Bop leva a s\u00e9rio demais o trabalho de guarda",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda ele n\u00e3o deixar ningu\u00e9m passar, mas o Bop leva a ordem ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa daqui.",
+                "action": "Close-up de Pip na pra\u00e7a, na frente da casinha, apontando para o ch\u00e3o diante dele. O Bop est\u00e1 aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up em \u00e2ngulo baixo do Bop: ele d\u00e1 um pulinho firme e encara a c\u00e2mera, s\u00e9rio.",
+                "sfx": "boing curto + guincho decidido do Bop",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 quadrado.",
+                "action": "Plano de dois: Moss ao lado de Pip, olhos meio fechados, olhando para o Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "C\u00e3o de guarda n\u00e3o tem formato, Moss. Tem atitude.",
+                "action": "Pip se vira para Moss, pose de apresentar, queixo empinado.",
+                "delivery": "[excited]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Nova regra da pra\u00e7a: todo c\u00e3o de guarda paga uma taxa de\u2014",
+                "action": "Plano aberto: Bento entra andando em dire\u00e7\u00e3o \u00e0 casinha, com pose de discurso. O Bop come\u00e7a a estufar.",
+                "delivery": "[proud]",
+                "sfx": "som de bal\u00e3o enchendo"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop ESTOURA em confete. Bento cai de costas no ch\u00e3o, com o bigode arrepiado. C\u00e2mera treme. O Bop j\u00e1 est\u00e1 inteiro de novo.",
+                "sfx": "POP + chuva de confete + baque",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Taxa suspensa.",
+                "action": "Bento se levanta devagar, bigode ainda arrepiado, vira e sai andando do quadro.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? Atitude.",
+                "action": "Close-up de Pip sorrindo, apontando para onde o Bento caiu. O Bop ao lado dele.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip, a m\u00e3e mandou voc\u00ea entrar pra\u2014",
+                "action": "Lumi vem andando r\u00e1pido em dire\u00e7\u00e3o \u00e0 casinha, acenando para o Pip. O Bop estufa de novo.",
+                "delivery": "",
+                "sfx": "som de bal\u00e3o enchendo"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Lumi cai sentada no ch\u00e3o, com o la\u00e7o arrepiado.",
+                "sfx": "POP + confete",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...jantar.",
+                "action": "Close-up de Lumi no ch\u00e3o, emburrada, encarando o Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Eu sou o dono. Dono entra. Isso \u00e9 regra b\u00e1sica de c\u00e3o de guarda profissional.",
+                "action": "Pip anda alguns passos confiantes em dire\u00e7\u00e3o \u00e0 casinha, de peito estufado.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up do Bop estufando, enorme. Zoom r\u00e1pido no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop. Sou eu. Seu Pip.",
+                "action": "Pip estende as m\u00e3os para o Bop, sorrindo, nervoso.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz, como quem reconhece o Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado da Lumi ainda sentada no ch\u00e3o.",
+                "sfx": "guincho feliz + POP gigante + baque",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bom cachorro.",
+                "action": "Corte seco para Moss, parado no mesmo lugar, o \u00fanico em p\u00e9. O Bop volta inteiro aos p\u00e9s dele e d\u00e1 um pulinho de alegria.",
+                "delivery": "[deadpan]",
+                "sfx": "guincho feliz do Bop",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 34.1,
+            "fails": [],
+            "warnings": [
+              "static beat 8.17-13.17s: nothing new on screen for 5.0s",
+              "static beat 21.37-28.03s: nothing new on screen for 6.7s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 9.5,
+              "swipe_reason": "Do 4s ao 13s s\u00e3o quase 9 segundos s\u00f3 de fala: Pip explica o Bop por 4s e depois o Bento faz um discurso de 5s. A crian\u00e7a viu um cubo s\u00e9rio e ouviu \"ele \u00e9 quadrado\", mas n\u00e3o aconteceu nada na tela. O primeiro POP, que \u00e9 a gra\u00e7a do v\u00eddeo, s\u00f3 vem aos 13s, e muita gente j\u00e1 arrastou antes disso.",
+              "issues": [
+                {
+                  "quote": "Nova regra da pra\u00e7a: todo c\u00e3o de guarda paga uma taxa de\u2014",
+                  "severity": "major",
+                  "problem": "O gancho demora demais. S\u00e3o 5 segundos de discurso para uma interrup\u00e7\u00e3o que o p\u00fablico j\u00e1 espera. Somando com os 4s da fala anterior do Pip, o primeiro estouro s\u00f3 aparece aos 13s. O bal\u00e3o enchendo durante a fala avisa a piada, mas n\u00e3o segura a aten\u00e7\u00e3o por tanto tempo.",
+                  "fix": "Bento [proud]: \"Nova taxa pra c\u00e3o de guar\u2014\" (no m\u00e1ximo 1,5s). Encurtar tamb\u00e9m a fala do Pip para \"C\u00e3o de guarda n\u00e3o tem formato. Tem atitude.\" (2s). Assim o primeiro POP cai por volta dos 7s."
+                },
+                {
+                  "quote": "Relaxa. Eu sou o dono. Dono entra. Isso \u00e9 regra b\u00e1sica de c\u00e3o de guarda profissional.",
+                  "severity": "major",
+                  "problem": "S\u00e3o 6,6 segundos explicando a piada bem na hora da terceira vez, que \u00e9 o cl\u00edmax. A segunda metade da frase n\u00e3o traz gra\u00e7a nenhuma, s\u00f3 repete o que j\u00e1 tinha sido dito e deixa ainda mais \u00f3bvio que o Pip vai estourar. O ritmo cai justo quando deveria acelerar.",
+                  "fix": "Pip [excited]: \"Relaxa. Dono entra.\" (1,5s). Ele vai andando de peito estufado e o bal\u00e3o come\u00e7a a encher logo em seguida."
+                },
+                {
+                  "quote": "Bop. Sou eu. Seu Pip.",
+                  "severity": "major",
+                  "problem": "Parece tradu\u00e7\u00e3o de \"It's me. Your Pip.\" No Brasil, \"Seu Pip\" soa como \"Senhor Pip\", e a crian\u00e7a entende o Pip se chamando de senhor. Nenhuma crian\u00e7a brasileira fala assim com o pr\u00f3prio bicho.",
+                  "fix": "Pip [nervous]: \"Bop... sou eu, \u00f3. O Pip. Teu dono!\""
+                }
+              ],
+              "best_line": "Taxa suspensa.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bom cachorro.",
+                  "Bop. Sou eu. Seu Pip."
+                ],
+                "confusing": [
+                  "C\u00e3o de guarda n\u00e3o tem formato, Moss. Tem atitude.",
+                  "Nova regra da pra\u00e7a: todo c\u00e3o de guarda paga uma taxa de\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "T\u00e1, o come\u00e7o \u00e9 meio lento e o Pip falando \"Ningu\u00e9m passa daqui\" demora. Mas o Bento estourando e depois o Pip confiante levando o POP no final me pegou. O Moss falando \"Bom cachorro.\" todo de boa fechou bem. Mas \u00e9 longo, uns 34 segundos, e eu talvez tivesse pulado antes do primeiro POP. Mandar pra um amigo, talvez."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop. Sou eu. Seu Pip.",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "Nova regra da pra\u00e7a: todo c\u00e3o de guarda paga uma taxa de\u2014",
+                  "C\u00e3o de guarda n\u00e3o tem formato, Moss. Tem atitude.",
+                  "Taxa suspensa."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Eu ia ficar at\u00e9 o fim porque o Bop estoura e todo mundo cai, e isso \u00e9 engra\u00e7ado! O melhor foi o Pip achando que n\u00e3o ia estourar nele e estourou mesmo. A parte da \"taxa\" eu n\u00e3o entendi direito, e o come\u00e7o \u00e9 meio falado demais."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Ele \u00e9 quadrado.",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "C\u00e3o de guarda n\u00e3o tem formato, Moss. Tem atitude.",
+                  "Dono entra. Isso \u00e9 regra b\u00e1sica de c\u00e3o de guarda profissional."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Tranquilo: \u00e9 pastel\u00e3o de desenho, ningu\u00e9m se machuca, o Bop volta inteiro e a \"taxa\" do Bento \u00e9 s\u00f3 piada, sem press\u00e3o de compra nem susto de verdade. Tem cara de epis\u00f3dio de jogo (Cubopolis) meio gen\u00e9rico, mas o final com o Moss \u00e9 bem sacado e eu deixaria passar na repeti\u00e7\u00e3o."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 9.5s of 34.1s",
+              "editor has 3 fatal/major issue(s) open: \"Nova regra da pra\u00e7a: todo c\u00e3o de guarda \"; \"Relaxa. Eu sou o dono. Dono entra. Isso \"; \"Bop. Sou eu. Seu Pip.\""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "O Bop n\u00e3o deixa ningu\u00e9m passar, nem o Pip",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa daqui\", mas o Bop leva a ordem ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa daqui.",
+                "action": "Close-up de Pip na pra\u00e7a, na frente da casinha, apontando firme para o ch\u00e3o. O Bop est\u00e1 aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up em \u00e2ngulo baixo do Bop: ele d\u00e1 um pulinho firme e encara a c\u00e2mera, s\u00e9rio. Zoom r\u00e1pido.",
+                "sfx": "boing curto + guincho decidido do Bop",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 quadrado.",
+                "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando para o Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Formato n\u00e3o importa. Importa atitude.",
+                "action": "Pip se vira para Moss, pose de apresentar, queixo empinado.",
+                "delivery": "[excited]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Bento",
+                "line": "Nova taxa pra c\u00e3o de guar\u2014",
+                "action": "Whip pan: Bento entra andando em dire\u00e7\u00e3o \u00e0 casinha, dedo para cima, pose de discurso. Atr\u00e1s dele, o Bop come\u00e7a a estufar.",
+                "delivery": "[proud]",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop ESTOURA em confete. Bento cai de costas, bigode arrepiado. C\u00e2mera treme. O Bop j\u00e1 est\u00e1 inteiro de novo.",
+                "sfx": "POP + chuva de confete + baque",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Bento",
+                "line": "Taxa suspensa.",
+                "action": "Close-up de Bento deitado no ch\u00e3o, bigode arrepiado, olhando para o c\u00e9u.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? Atitude.",
+                "action": "Close-up de Pip sorrindo, apontando para o Bento ca\u00eddo.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Ent\u00e3o nova regra: proibido estour\u2014",
+                "action": "Bento se levanta num pulo, d\u00e1 dois passos em dire\u00e7\u00e3o \u00e0 casinha, bra\u00e7os para cima, discursando. O Bop estufa de novo.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Bento cai de cara no ch\u00e3o de novo. Plano aberto, c\u00e2mera treme.",
+                "sfx": "POP + confete + baque",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra suspensa tamb\u00e9m.",
+                "action": "Close-up de Bento no ch\u00e3o, bochecha na grama, bigode todo arrepiado.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Dono entra.",
+                "action": "Pip anda alguns passos em dire\u00e7\u00e3o \u00e0 casinha, de peito estufado, passando pelo Bop.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up do Bop estufando, enorme. Zoom r\u00e1pido no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop... sou eu, \u00f3. O Pip. Seu dono!",
+                "action": "Pip estende as m\u00e3os para o Bop, sorriso nervoso.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz, reconhece o Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+                "sfx": "guincho feliz + POP gigante + baque",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bom cachorro.",
+                "action": "Corte seco para Moss, parado no mesmo lugar, o \u00fanico em p\u00e9. O Bop volta inteiro aos p\u00e9s dele e d\u00e1 um pulinho de alegria.",
+                "delivery": "[deadpan]",
+                "sfx": "guincho feliz do Bop",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 5,
+              "swipe_reason": "Entre 2.57s e 6.30s s\u00f3 tem conversa expositiva: \"Ele \u00e9 quadrado\" n\u00e3o \u00e9 piada num mundo onde todo mundo \u00e9 bloco, e \"Formato n\u00e3o importa. Importa atitude\" soa dublado. O primeiro estouro s\u00f3 chega aos 8.8s; quem n\u00e3o est\u00e1 curtindo sai antes.",
+              "issues": [
+                {
+                  "quote": "Formato n\u00e3o importa. Importa atitude.",
+                  "problem": "Gancho fraco + fala traduzida. Num mundo de blocos, \"quadrado\" (a fala anterior) n\u00e3o diferencia o Bop de nada, ent\u00e3o n\u00e3o h\u00e1 piada; e \"Importa atitude\" \u00e9 constru\u00e7\u00e3o de dublagem, nenhuma crian\u00e7a brasileira fala assim. S\u00e3o 4 segundos mortos antes do primeiro estouro.",
+                  "fix": "Moss [deadpan]: \"Ele \u00e9 do tamanho de um tijolo.\" / Pip [excited]: \"Tamanho n\u00e3o \u00e9 documento!\" \u2014 e no 11.03s: Pip [proud]: \"Viu? Tamanho n\u00e3o \u00e9 documento.\" (vira callback)",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Relaxa. Dono entra.",
+                  "problem": "Fala telegr\u00e1fica, soa escrita por estrangeiro. Tamb\u00e9m desperdi\u00e7a o setup da virada: o p\u00fablico precisa ouvir a confian\u00e7a do Pip pra o estouro dele doer mais.",
+                  "fix": "Pip [excited]: \"Relaxa. Comigo ele \u00e9 um anjinho.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "O Bop solta um guincho feliz, reconhece o Pip... e estoura mesmo assim.",
+                  "problem": "\"Reconhece\" n\u00e3o \u00e9 desenh\u00e1vel numa anima\u00e7\u00e3o simples de blocos; sem sinal visual, a ironia de \"me reconheceu e estourou igual\" se perde.",
+                  "fix": "ON SCREEN: O Bop solta um guincho feliz, cora\u00e7\u00e3ozinho aparece sobre ele, balan\u00e7a o rabinho... e estoura mesmo assim.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Bom cachorro.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Taxa suspensa.",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "Formato n\u00e3o importa. Importa atitude."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Cara, at\u00e9 que \u00e9 engra\u00e7ado. O Bento caindo toda hora e falando \"Taxa suspensa.\" \u00e9 bom, e o final do Moss com \"Bom cachorro.\" foi o melhor. O come\u00e7o \u00e9 meio devagar e tem uns 'Pip' falando de atitude que soa meio for\u00e7ado, mas eu fiquei at\u00e9 o fim. Mandaria pra um amigo, talvez, mas n\u00e3o replay."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra suspensa tamb\u00e9m.",
+                  "Bop... sou eu, \u00f3. O Pip. Seu dono!"
+                ],
+                "confusing": [
+                  "Nova taxa pra c\u00e3o de guar\u2014",
+                  "Ent\u00e3o nova regra: proibido estour\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei! O Bop estoura e todo mundo cai, e o bigodudo caindo de novo \u00e9 engra\u00e7ado. S\u00f3 n\u00e3o entendi o que \u00e9 \"taxa\", mas deu pra seguir. O final do Pip caindo mesmo sendo o dono foi bom."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra suspensa tamb\u00e9m.",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "Formato n\u00e3o importa. Importa atitude.",
+                  "Nova taxa pra c\u00e3o de guar\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: \u00e9 pastel\u00e3o de desenho, o bichinho vira confete e volta inteiro, sem maldade nem venda empurrada. O ritmo \u00e9 repetitivo e meio f\u00f3rmula de jogo (Cubopolis), ent\u00e3o \u00e9 um pouco de enchimento, mas inofensivo. Aguento na repeti\u00e7\u00e3o. \"Formato n\u00e3o importa. Importa atitude.\" soa um pouco traduzido/de gringo, e \"taxa\" e \"regra suspensa\" s\u00e3o piadas mais de adulto."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 5s of 25.1s",
+              "editor has 2 fatal/major issue(s) open: \"Formato n\u00e3o importa. Importa atitude.\"; \"Relaxa. Dono entra.\""
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "polish": true,
+          "script": {
+            "title": "O Bop n\u00e3o deixa ningu\u00e9m passar, nem o Pip",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                "action": "Close-up de Pip na pra\u00e7a, na frente da casinha, apontando firme pro ch\u00e3o. O Bop est\u00e1 aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up em \u00e2ngulo baixo do Bop: ele d\u00e1 um pulinho firme e encara a c\u00e2mera, s\u00e9rio. Zoom r\u00e1pido.",
+                "sfx": "boing curto + guincho decidido do Bop",
+                "visual_only_s": 0.6
+              },
+              {
+                "speaker": "Moss",
+                "line": "Tamanho de chinelo.",
+                "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Tamanho n\u00e3o \u00e9 documento!",
+                "action": "Pip se vira pro Moss, pose de apresentar, queixo empinado.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Bento",
+                "line": "Aten\u00e7\u00e3o! Nova regra: proibido bicho na pra\u2014",
+                "action": "Whip pan: Bento entra andando em dire\u00e7\u00e3o \u00e0 casinha, bra\u00e7os pra cima, pose de discurso. Atr\u00e1s dele, o Bop come\u00e7a a estufar.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop ESTOURA em confete. Bento cai de costas, bigode arrepiado. C\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo.",
+                "sfx": "POP + chuva de confete + baque",
+                "visual_only_s": 0.9
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra cancelada.",
+                "action": "Close-up de Bento deitado na grama, bigode arrepiado, olhando pro c\u00e9u.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bento se levanta, d\u00e1 UM passo em dire\u00e7\u00e3o \u00e0 casinha. O Bop estufa na hora. POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme.",
+                "sfx": "bal\u00e3o enchendo curtinho + POP + baque",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Essa tamb\u00e9m.",
+                "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? Tamanho n\u00e3o \u00e9 documento.",
+                "action": "Close-up de Pip sorrindo, apontando pro Bento ca\u00eddo.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Comigo ele \u00e9 um anjinho.",
+                "action": "Pip anda alguns passos em dire\u00e7\u00e3o \u00e0 casinha, de peito estufado, passando pelo Bop.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 0.9
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, dando um passinho pra tr\u00e1s.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz e d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip, todo contente... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+                "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+                "visual_only_s": 1.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bom cachorro.",
+                "action": "Corte seco pro Moss, parado no mesmo lugar, o \u00fanico em p\u00e9. O Bop volta inteiro aos p\u00e9s dele e d\u00e1 um pulinho de alegria.",
+                "delivery": "[deadpan]",
+                "sfx": "guincho feliz do Bop",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 24.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "Ningu\u00e9m deve sair antes do fim. O primeiro POP chega em 8.4s e as quedas continuam at\u00e9 o final. O trecho mais fraco \u00e9 de 12.97 a 17.65s: s\u00e3o quase 5 segundos do Pip falando, e a primeira fala repete um bord\u00e3o j\u00e1 dito. A plateia j\u00e1 espera que o Pip vai estourar, porque o t\u00edtulo entrega isso. Esse \u00e9 o ponto de maior risco, mas a cena dura pouco e o POP gigante chega a tempo.",
+              "issues": [
+                {
+                  "quote": "O Bop n\u00e3o deixa ningu\u00e9m passar, nem o Pip",
+                  "severity": "major",
+                  "problem": "O t\u00edtulo entrega a virada. A gra\u00e7a do final \u00e9 o dono achar que est\u00e1 imune e levar o POP tamb\u00e9m. Com 'nem o Pip' no t\u00edtulo, a crian\u00e7a j\u00e1 sabe o que vai acontecer quando o Pip diz 'Comigo ele \u00e9 um anjinho', e a surpresa acaba.",
+                  "fix": "O Bop n\u00e3o deixa NINGU\u00c9M passar"
+                },
+                {
+                  "quote": "Essa tamb\u00e9m.",
+                  "severity": "major",
+                  "problem": "A fala n\u00e3o se refere a nada. O Bento s\u00f3 deu um passo e n\u00e3o criou nenhuma regra nova, ent\u00e3o o 'essa' fica sem sentido. A segunda queda vira s\u00f3 uma repeti\u00e7\u00e3o, sem uma piada nova.",
+                  "fix": "Bento se levanta, ergue o dedo e diz: \"Nova regra: proibido estour\u2014\" [POP + baque]. Depois, de bru\u00e7os: \"Essa tamb\u00e9m.\""
+                },
+                {
+                  "quote": "Bom cachorro.",
+                  "severity": "major",
+                  "problem": "A fala soa como tradu\u00e7\u00e3o direta de 'good dog' (crian\u00e7a brasileira diria 'bom menino' ou 'isso, garoto'). Al\u00e9m disso, o final ignora o melhor material do roteiro. O Pip j\u00e1 repetiu 'Viu? Tamanho n\u00e3o \u00e9 documento.' em 12.97s sem ganhar nada, e quem devia devolver esse bord\u00e3o era o Moss, com o Pip estatelado no ch\u00e3o.",
+                  "fix": "Cortar a fala do Pip em 12.97s e terminar com o Moss olhando pros dois ca\u00eddos: \"\u00c9... tamanho n\u00e3o \u00e9 documento.\" [hold 0.6s]"
+                }
+              ],
+              "best_line": "Regra cancelada.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "Tamanho n\u00e3o \u00e9 documento!",
+                  "Tamanho de chinelo."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, ficou legal. O Bop estourando todo mundo \u00e9 ca\u00f3tico e o Pip todo confiante se dando mal \u00e9 bom demais. O Moss falando \"Bom cachorro.\" no final fecha bem. O come\u00e7o \u00e9 meio devagar, mas eu n\u00e3o pulei porque o Bop j\u00e1 aparece logo. Eu mandaria pra um amigo, mas n\u00e3o ia rever sozinho."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bom cachorro.",
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!"
+                ],
+                "confusing": [
+                  "Tamanho n\u00e3o \u00e9 documento!",
+                  "Tamanho de chinelo.",
+                  "Viu? Tamanho n\u00e3o \u00e9 documento."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei quando o Bop estoura todo mundo e o Bento cai de cara, e o Pip se d\u00e1 mal no final. \"Tamanho n\u00e3o \u00e9 documento\" \u00e9 frase de gente grande, n\u00e3o entendi direito. Mas o Bop explodindo em confete \u00e9 engra\u00e7ado e eu ia ver at\u00e9 o fim."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra cancelada.",
+                  "Bom cachorro."
+                ],
+                "confusing": [
+                  "Tamanho n\u00e3o \u00e9 documento!",
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de perigoso, nada de mais: \u00e9 pastel\u00e3o de desenho, o bichinho estoura em confete e volta inteiro, sem maldade, sem susto e sem empurrar compra. S\u00f3 lembra um pouco aquele conte\u00fado de jogo feito em s\u00e9rie. A piada do \"Bom cachorro\" \u00e9 boa, e eu deixaria passar na repeti\u00e7\u00e3o. As falas soam naturais em portugu\u00eas, s\u00f3 \"Tamanho n\u00e3o \u00e9 documento\" fica um pouco for\u00e7ada pra uma crian\u00e7a de 9 anos."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor has 3 fatal/major issue(s) open: \"O Bop n\u00e3o deixa ningu\u00e9m passar, nem o Pi\"; \"Essa tamb\u00e9m.\"; \"Bom cachorro.\""
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "polish": true,
+          "script": {
+            "title": "O Bop n\u00e3o deixa NINGU\u00c9M passar",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                "action": "Close-up de Pip na pra\u00e7a, na frente da casinha, apontando firme pro ch\u00e3o. O Bop est\u00e1 aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up do Bop em \u00e2ngulo baixo: ele d\u00e1 um pulinho firme e encara a c\u00e2mera, s\u00e9rio. Snap zoom.",
+                "sfx": "boing curto + guincho decidido do Bop",
+                "visual_only_s": 0.6
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 pequeno.",
+                "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pequeno e PERIGOSO!",
+                "action": "Pip se vira pro Moss, pose de apresentar, queixo empinado.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Bento",
+                "line": "Aten\u00e7\u00e3o! Nova regra: proibido bicho na pra\u2014",
+                "action": "Whip pan: Bento entra andando em dire\u00e7\u00e3o \u00e0 casinha, bra\u00e7os pra cima, pose de discurso. Atr\u00e1s dele, o Bop come\u00e7a a estufar.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop ESTOURA em confete. Bento cai de costas, bigode arrepiado. C\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo.",
+                "sfx": "POP + chuva de confete + baque",
+                "visual_only_s": 0.9
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra cancelada.",
+                "action": "Close-up de Bento deitado na grama, bigode arrepiado, olhando pro c\u00e9u.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Bento",
+                "line": "Nova regra: proibido estour\u2014",
+                "action": "Bento se levanta, ergue o dedo e d\u00e1 um passo em dire\u00e7\u00e3o \u00e0 casinha. Atr\u00e1s dele, o Bop j\u00e1 estufa.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo curtinho"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme.",
+                "sfx": "POP + baque",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Bento",
+                "line": "Essa tamb\u00e9m.",
+                "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Comigo ele \u00e9 um anjinho.",
+                "action": "Pip anda alguns passos em dire\u00e7\u00e3o \u00e0 casinha, de peito estufado, passando pelo Bop.",
+                "delivery": "[proud]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 0.9
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, dando um passinho pra tr\u00e1s.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz e d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip, todo contente... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+                "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+                "visual_only_s": 1.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pequeno e perigoso.",
+                "action": "Corte seco pro Moss, parado no mesmo lugar, o \u00fanico em p\u00e9, olhando pros dois ca\u00eddos. O Bop volta inteiro aos p\u00e9s dele e d\u00e1 um pulinho de alegria.",
+                "delivery": "[deadpan]",
+                "sfx": "guincho feliz do Bop",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 23.2,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 4,
+              "swipe_reason": "Os primeiros 5 segundos s\u00e3o s\u00f3 conversa sobre um bichinho que ainda n\u00e3o fez nada. A crian\u00e7a n\u00e3o sabe que o Bop estoura, ent\u00e3o \"pequeno e perigoso\" \u00e9 s\u00f3 uma frase. O primeiro POP s\u00f3 vem em 7.98s, e quem tem pouca paci\u00eancia sai antes disso.",
+              "issues": [
+                {
+                  "quote": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                  "problem": "Gancho fraco: a abertura promete um guarda, mas n\u00e3o mostra o poder dele. O estouro, que \u00e9 o visual e o som mais forte do v\u00eddeo, fica guardado at\u00e9 quase 8s. At\u00e9 l\u00e1, o v\u00eddeo \u00e9 s\u00f3 gente falando.",
+                  "fix": "Abrir com o POP: [00.00] SFX bal\u00e3o enchendo + POP, um passante voa pra fora do quadro em meio a confete. Pip [proud]: \"Bop! Ningu\u00e9m passa. NINGU\u00c9M.\" Depois corta direto pro Moss: \"Ele \u00e9 pequeno.\" Assim a piada do \"pequeno e perigoso\" j\u00e1 vem provada.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Pequeno e perigoso.",
+                  "problem": "O final perde for\u00e7a. O Moss s\u00f3 repete o que a gente acabou de ver, e o callback confirma em vez de virar a situa\u00e7\u00e3o. O Bop pular aos p\u00e9s do Moss sugere uma reviravolta, mas ela n\u00e3o vira fala.",
+                  "fix": "Moss passa andando tranquilo at\u00e9 a porta da casinha, sem estouro nenhum. O Bop d\u00e1 um pulinho feliz do lado dele. Moss [deadpan]: \"Comigo ele \u00e9 um anjinho.\" Entra e fecha a porta.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                  "problem": "\"Modo de falar\" soa um pouco duro. Crian\u00e7a brasileira em p\u00e2nico fala mais curto e mais coloquial, e as aspas dentro da fala nem aparecem na grava\u00e7\u00e3o.",
+                  "fix": "Pip [nervous]: \"Bop, pera\u00ed! Eu n\u00e3o sou ningu\u00e9m, eu sou EU!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Nova regra: proibido estour\u2014",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                  "Pequeno e perigoso."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o prende r\u00e1pido, o Bop j\u00e1 aparece e o Pip todo confiante. O Bento levando pop duas vezes \u00e9 bom, mas o que me pega \u00e9 o Pip se achando e sendo estourado tamb\u00e9m. O final do Moss em p\u00e9 com o \"Pequeno e perigoso.\" \u00e9 bem de boa. N\u00e3o \u00e9 t\u00e3o \u00e9pico a ponto de eu rever, mas eu mandaria pra um amigo."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra cancelada.",
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!"
+                ],
+                "confusing": [
+                  "Pequeno e PERIGOSO!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Fiquei at\u00e9 o fim porque o bichinho estoura e todo mundo cai, kkk. O Bento caindo de cara foi bom, e o Pip se achando e levando o estouro tamb\u00e9m. S\u00f3 o come\u00e7o \u00e9 meio parado, mas depois fica legal."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop... \"ningu\u00e9m\" \u00e9 modo de falar!",
+                  "Pequeno e perigoso."
+                ],
+                "confusing": [
+                  "Aten\u00e7\u00e3o! Nova regra: proibido bicho na pra\u2014",
+                  "Relaxa. Comigo ele \u00e9 um anjinho."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: \u00e9 pastel\u00e3o de desenho, o bichinho vira confete, todo mundo cai e ningu\u00e9m se machoa. N\u00e3o tem venda, n\u00e3o tem susto e n\u00e3o tem ensinamento ruim. O Bop \u00e9 fofo e a piada das regras canceladas funciona bem pra crian\u00e7a. \u00c9 curtinho e d\u00e1 pra deixar repetir, mas \u00e9 um pouco de filler de joguinho. \"Anjinho\" e \"modo de falar\" soam naturais em portugu\u00eas."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 4s of 23.2s",
+              "editor has 2 fatal/major issue(s) open: \"Bop! Ningu\u00e9m passa. NINGU\u00c9M.\"; \"Pequeno e perigoso.\""
+            ]
+          }
+        },
+        {
+          "round": 5,
+          "polish": true,
+          "script": {
+            "title": "O Bop n\u00e3o deixa NINGU\u00c9M passar",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o Bento, as regras do Bento e o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Frame 0, plano aberto da pra\u00e7a: Bento anda em dire\u00e7\u00e3o \u00e0 casinha. O Bop, parado na frente da porta, estufa rapidinho e ESTOURA em confete. Bento cai de costas na grama, bigode arrepiado. A c\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo.",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido + POP + chuva de confete + baque",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                "action": "Close-up de Pip ao lado da casinha, apontando firme pro ch\u00e3o, peito estufado. O Bop d\u00e1 um pulinho s\u00e9rio aos p\u00e9s dele.",
+                "delivery": "[proud]",
+                "sfx": "guincho decidido do Bop",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 pequeno.",
+                "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pequeno e PERIGOSO!",
+                "action": "Pip vira pro Moss e faz pose de apresentar, mostrando o Bento ainda ca\u00eddo no fundo.",
+                "delivery": "[excited]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Bento",
+                "line": "Aten\u00e7\u00e3o! Nova regra: proibido estour\u2014",
+                "action": "Bento se levanta, ergue o dedo, pose de discurso, e d\u00e1 um passo em dire\u00e7\u00e3o \u00e0 casinha. Atr\u00e1s dele, o Bop j\u00e1 est\u00e1 estufando.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo curtinho"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme, confete caindo.",
+                "sfx": "POP + baque",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra cancelada.",
+                "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Comigo ele \u00e9 um anjinho.",
+                "action": "Pip anda uns passos em dire\u00e7\u00e3o \u00e0 porta da casinha, de peito estufado, passando pelo Bop.",
+                "delivery": "[proud]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up em \u00e2ngulo baixo do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 0.9
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop, pera\u00ed! Eu n\u00e3o sou ningu\u00e9m, eu sou EU!",
+                "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, dando um passinho pra tr\u00e1s.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz, d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+                "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+                "visual_only_s": 1.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss passa andando tranquilo entre os dois ca\u00eddos, em dire\u00e7\u00e3o \u00e0 porta da casinha. O Bop, inteiro de novo, d\u00e1 um pulinho feliz do lado dele e n\u00e3o estufa nada. Pip, deitado, s\u00f3 mexe os olhos acompanhando.",
+                "sfx": "passos calmos + guincho fofo do Bop",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Comigo, anjinho.",
+                "action": "Close-up de Moss parado na porta da casinha, olhos meio fechados, olhando pra c\u00e2mera. Ele se vira e entra na casinha. O Bop fica de guarda na porta, s\u00e9rio de novo.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 21.7,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 12.4,
+              "swipe_reason": "Quando o Pip diz \"Comigo ele \u00e9 um anjinho\" e anda at\u00e9 a porta, a crian\u00e7a j\u00e1 sabe que ele vai estourar. A tens\u00e3o acaba, e quem j\u00e1 viu o Bento cair duas vezes pode sair antes do estouro.",
+              "issues": [
+                {
+                  "quote": "Relaxa. Comigo ele \u00e9 um anjinho.",
+                  "problem": "Virada telegrafada: \u00e9 a fala cl\u00e1ssica de quem se ferra logo depois. Sem nenhuma engana\u00e7\u00e3o, o estouro do Pip \u00e9 o terceiro estouro igual e a risada do dono v\u00edtima se perde.",
+                  "fix": "Pip [proud]: \"Relaxa. Bop, senta!\" (Bop senta, todo obediente) Pip: \"Viu? Um anjinho.\" Ele d\u00e1 um passo pra porta e s\u00f3 ENT\u00c3O o Bop come\u00e7a a estufar. A prova falsa de obedi\u00eancia faz o estouro surpreender.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Comigo, anjinho.",
+                  "problem": "\u00c9 a fala do final, mas cortada fica dura, com cara de legenda e n\u00e3o de fala de crian\u00e7a brasileira. E o eco perde for\u00e7a: a piada \u00e9 o Moss repetir a frase do Pip palavra por palavra.",
+                  "fix": "Moss [deadpan]: \"Comigo ele \u00e9 um anjinho.\" Repete a frase inteira, igual \u00e0 do Pip, e segura o 'anjinho' no fim.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Bop, pera\u00ed! Eu n\u00e3o sou ningu\u00e9m, eu sou EU!",
+                  "problem": "A piada boa ('ningu\u00e9m' tomado ao p\u00e9 da letra) est\u00e1 espremida em quase 4 segundos (13.28-17.23). O ritmo cai justo antes do estouro maior.",
+                  "fix": "Encurtar o trecho para uns 2,2s. Pip [nervous]: \"Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!\" e cortar direto pro guincho feliz.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Regra cancelada.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop, pera\u00ed! Eu n\u00e3o sou ningu\u00e9m, eu sou EU!",
+                  "Comigo, anjinho."
+                ],
+                "confusing": [
+                  "Aten\u00e7\u00e3o! Nova regra: proibido estour\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Mano, come\u00e7a j\u00e1 com o bal\u00e3o estourando, n\u00e3o tem enrola\u00e7\u00e3o, a\u00ed fiquei. O Pip todo confiante e ficando com cara de tonto \u00e9 muito bom, e o Moss passando de boa no final com \"Comigo, anjinho.\" fechou bem. Mandaria pra um amigo, tipo pra rir do Pip."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra cancelada.",
+                  "Bop, pera\u00ed! Eu n\u00e3o sou ningu\u00e9m, eu sou EU!"
+                ],
+                "confusing": [
+                  "Comigo, anjinho."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "J\u00e1 come\u00e7a com o bal\u00e3o estourando e o cara caindo, ent\u00e3o eu fiquei. Gostei quando o Pip cai igual o Bento, e o Moss passa tranquilo no final. A \u00faltima fala eu entendi meio devagar, mas at\u00e9 que foi legal."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra cancelada.",
+                  "Comigo, anjinho."
+                ],
+                "confusing": [
+                  "Eu n\u00e3o sou ningu\u00e9m, eu sou EU!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: \u00e9 pastel\u00e3o inofensivo, com um bal\u00e3o que estoura em confete e personagens que caem sem se machucar. N\u00e3o vende nada, n\u00e3o assusta e n\u00e3o ensina nada perigoso. A piada final do \"anjinho\" \u00e9 bem-feita. S\u00f3 que o formato \u00e9 bem padr\u00e3o de Shorts de jogo, ent\u00e3o \u00e9 meio descart\u00e1vel. Eu deixaria passar, e repetir n\u00e3o me incomoda."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 12.4s of 21.7s",
+              "editor has 2 fatal/major issue(s) open: \"Relaxa. Comigo ele \u00e9 um anjinho.\"; \"Comigo, anjinho.\""
+            ]
+          }
+        },
+        {
+          "round": 6,
+          "polish": true,
+          "script": {
+            "title": "O Bop n\u00e3o deixa NINGU\u00c9M passar",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o Bento, a regra nova do Bento e o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Bento"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                "action": "Frame 0, close-up de Pip na frente da casinha, apontando firme pro ch\u00e3o, peito estufado. O Bop, aos p\u00e9s dele, d\u00e1 um pulinho s\u00e9rio e se planta na frente da porta.",
+                "delivery": "[proud]",
+                "sfx": "guincho decidido do Bop",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Plano aberto: Bento passa andando em dire\u00e7\u00e3o \u00e0 porta. O Bop estufa rapidinho e ESTOURA em confete. Bento cai de costas na grama, bigode arrepiado. A c\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo, s\u00e9rio.",
+                "sfx": "bal\u00e3o enchendo r\u00e1pido + POP + chuva de confete + baque",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ele \u00e9 pequeno.",
+                "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pequeno e PERIGOSO!",
+                "action": "Pip vira pro Moss e faz pose de apresentar, mostrando o Bento ca\u00eddo no fundo.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+                "action": "Bento se levanta, ergue o dedo, pose de discurso, e d\u00e1 um passo empertigado em dire\u00e7\u00e3o \u00e0 casinha. Atr\u00e1s dele, o Bop j\u00e1 est\u00e1 estufando.",
+                "delivery": "[shouting]",
+                "sfx": "bal\u00e3o enchendo curtinho"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme, confete caindo em cima dele.",
+                "sfx": "POP + baque",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra cancelada.",
+                "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa, ele me obedece. Bop, pula!",
+                "action": "Plano de dois, Pip e Bop. Pip aponta pra cima, confiante.",
+                "delivery": "[proud]",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop d\u00e1 um pulinho perfeito e para, comportado. Pip abre os bra\u00e7os, todo orgulhoso.",
+                "sfx": "boing + guincho fofo",
+                "visual_only_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? Um anjinho.",
+                "action": "Pip pisca pro Moss e d\u00e1 um passo tranquilo em dire\u00e7\u00e3o \u00e0 porta da casinha, passando pelo Bop.",
+                "delivery": "[proud]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip trava no meio do passo. Close-up em \u00e2ngulo baixo do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+                "sfx": "bal\u00e3o enchendo, mais grave e longo",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+                "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, um passinho pra tr\u00e1s.",
+                "delivery": "[nervous]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "O Bop solta um guincho feliz, d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+                "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss passa andando devagar entre os dois ca\u00eddos, em dire\u00e7\u00e3o \u00e0 porta. O Bop, inteiro de novo, s\u00f3 pisca pra ele e n\u00e3o estufa nada. Pip, deitado, acompanha s\u00f3 com os olhos.",
+                "sfx": "passos calmos + guincho fofo do Bop",
+                "visual_only_s": 1.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Um anjinho.",
+                "action": "Close-up de Moss parado na porta, olhos meio fechados, olhando pra c\u00e2mera. Ele se vira e entra na casinha. O Bop fica de guarda, s\u00e9rio de novo.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 22.4,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 10,
+              "swipe_reason": "O gancho funciona: o primeiro POP chega em 1,8s. Entre 5,6s e 9,8s, o Bento estoura de novo do mesmo jeito: mesmo som, mesma queda, mesmo plano aberto. Logo depois vem \"Relaxa, ele me obedece\", que entrega antes a virada. A crian\u00e7a j\u00e1 sacou que o Pip vai estourar e passa o v\u00eddeo por volta dos 10s.",
+              "issues": [
+                {
+                  "quote": "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+                  "problem": "Soa traduzido do ingl\u00eas (\"I'm not anybody!\"). Em portugu\u00eas, \"eu n\u00e3o sou ningu\u00e9m\" quer dizer \"sou um z\u00e9-ningu\u00e9m\", ou seja, o Pip acaba dizendo o contr\u00e1rio do que quer. \u00c9 a fala que dispara o cl\u00edmax e ela trope\u00e7a bem no jogo de palavras que poderia render a piada.",
+                  "fix": "Pip [nervoso]: \"Bop! Calma! \"Ningu\u00e9m\" s\u00e3o os OUTROS!\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+                  "problem": "Escalada sem varia\u00e7\u00e3o. O segundo estouro do Bento repete o primeiro: ele anda, ouve-se o POP, ele cai e a c\u00e2mera treme. S\u00e3o quase 3s de piada que j\u00e1 foi contada. Encher o bal\u00e3o ao fundo enquanto ele fala s\u00f3 avisa o que vem e o POP chega atrasado.",
+                  "fix": "Bento [gritando]: \"Aten\u00e7\u00e3o! Nova regra: proibido estou\u2014\" POP. O estouro corta a palavra no meio, sem som de bal\u00e3o antes, e o corte vai direto pro \"Regra cancelada.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Relaxa, ele me obedece. Bop, pula!",
+                  "problem": "Prepara\u00e7\u00e3o lenta e \u00f3bvia: s\u00e3o 2,5s de fala mais 0,7s de demonstra\u00e7\u00e3o. \"Ele me obedece\" anuncia a virada antes da hora, e o momento \"Viu? Um anjinho.\" j\u00e1 cumpre esse papel sozinho.",
+                  "fix": "Pip [orgulhoso]: \"Bop, senta!\" O Bop senta na hora. Pip: \"Viu? Um anjinho.\" Corta a fala de setup e a demonstra\u00e7\u00e3o do pulo.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Regra cancelada.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Regra cancelada.",
+                  "Um anjinho."
+                ],
+                "confusing": [
+                  "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, come\u00e7ou direto com o bichinho explodindo em confete e o Bento caindo, nem deu tempo de enjoar. O final do Moss passando de boa e falando \"Um anjinho.\" \u00e9 bom demais, porque o cara mais quieto se deu bem. Eu mandava pra um amigo, mas n\u00e3o ia ficar assistindo de novo."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+                  "Regra cancelada."
+                ],
+                "confusing": [
+                  "Aten\u00e7\u00e3o! Nova regra: proibido estourar!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do bichinho que vira bal\u00e3o e estoura em confete, e o Bento caindo de cara \u00e9 engra\u00e7ado. O Pip falando \"Eu n\u00e3o sou ningu\u00e9m! Sou EU!\" e estourando mesmo assim foi a melhor parte. O fim do Moss s\u00f3 entrando de boa foi meio parado pra mim, mas deu pra entender. Fiquei at\u00e9 o final."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pequeno e PERIGOSO!",
+                  "Um anjinho."
+                ],
+                "confusing": [
+                  "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                  "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+                  "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: pancada de desenho animado, confete e ningu\u00e9m se machuca de verdade, sem venda nem susto. \u00c9 inofensivo e at\u00e9 tem uma piadinha esperta no final (o Moss passa e o Bop deixa), mas segue a f\u00f3rmula do jogo, ent\u00e3o \u00e9 meio gen\u00e9rico. Pra deixar rodando, tudo bem. S\u00f3 a fala \"Ningu\u00e9m passa. NINGU\u00c9M.\" soa um pouco traduzida."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 10s of 22.4s",
+              "editor has 2 fatal/major issue(s) open: \"Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!\"; \"Aten\u00e7\u00e3o! Nova regra: proibido estourar!\""
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 6,
+        "polish": true,
+        "script": {
+          "title": "O Bop n\u00e3o deixa NINGU\u00c9M passar",
+          "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda e manda \"ningu\u00e9m passa\", mas o Bop obedece ao p\u00e9 da letra, e \"ningu\u00e9m\" inclui o Bento, a regra nova do Bento e o pr\u00f3prio Pip.",
+          "game": "cubopolis",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Bento"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+              "action": "Frame 0, close-up de Pip na frente da casinha, apontando firme pro ch\u00e3o, peito estufado. O Bop, aos p\u00e9s dele, d\u00e1 um pulinho s\u00e9rio e se planta na frente da porta.",
+              "delivery": "[proud]",
+              "sfx": "guincho decidido do Bop",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Plano aberto: Bento passa andando em dire\u00e7\u00e3o \u00e0 porta. O Bop estufa rapidinho e ESTOURA em confete. Bento cai de costas na grama, bigode arrepiado. A c\u00e2mera treme. Um segundo depois o Bop j\u00e1 est\u00e1 inteiro de novo, s\u00e9rio.",
+              "sfx": "bal\u00e3o enchendo r\u00e1pido + POP + chuva de confete + baque",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Ele \u00e9 pequeno.",
+              "action": "Corte seco: plano de dois, Moss ao lado de Pip, olhos meio fechados, olhando pro Bop.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Pequeno e PERIGOSO!",
+              "action": "Pip vira pro Moss e faz pose de apresentar, mostrando o Bento ca\u00eddo no fundo.",
+              "delivery": "[excited]"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+              "action": "Bento se levanta, ergue o dedo, pose de discurso, e d\u00e1 um passo empertigado em dire\u00e7\u00e3o \u00e0 casinha. Atr\u00e1s dele, o Bop j\u00e1 est\u00e1 estufando.",
+              "delivery": "[shouting]",
+              "sfx": "bal\u00e3o enchendo curtinho"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "POP. Bento cai de cara no ch\u00e3o. Plano aberto, c\u00e2mera treme, confete caindo em cima dele.",
+              "sfx": "POP + baque",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Bento",
+              "line": "Regra cancelada.",
+              "action": "Close-up de Bento de bru\u00e7os, bochecha na grama, bigode todo arrepiado.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Relaxa, ele me obedece. Bop, pula!",
+              "action": "Plano de dois, Pip e Bop. Pip aponta pra cima, confiante.",
+              "delivery": "[proud]",
+              "sfx": ""
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "O Bop d\u00e1 um pulinho perfeito e para, comportado. Pip abre os bra\u00e7os, todo orgulhoso.",
+              "sfx": "boing + guincho fofo",
+              "visual_only_s": 0.7
+            },
+            {
+              "speaker": "Pip",
+              "line": "Viu? Um anjinho.",
+              "action": "Pip pisca pro Moss e d\u00e1 um passo tranquilo em dire\u00e7\u00e3o \u00e0 porta da casinha, passando pelo Bop.",
+              "delivery": "[proud]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip trava no meio do passo. Close-up em \u00e2ngulo baixo do Bop estufando, enorme. Snap zoom no rosto de Pip, sobrancelhas l\u00e1 em cima.",
+              "sfx": "bal\u00e3o enchendo, mais grave e longo",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+              "action": "Pip estende as m\u00e3os pro Bop, sorriso nervoso, um passinho pra tr\u00e1s.",
+              "delivery": "[nervous]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "O Bop solta um guincho feliz, d\u00e1 tr\u00eas pulinhos alegres em dire\u00e7\u00e3o ao Pip... e estoura mesmo assim. Plano aberto: Pip cai estatelado, cabelo arrepiado, ao lado do Bento ainda no ch\u00e3o.",
+              "sfx": "guincho feliz + tr\u00eas boings + POP gigante + baque",
+              "visual_only_s": 1.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss passa andando devagar entre os dois ca\u00eddos, em dire\u00e7\u00e3o \u00e0 porta. O Bop, inteiro de novo, s\u00f3 pisca pra ele e n\u00e3o estufa nada. Pip, deitado, acompanha s\u00f3 com os olhos.",
+              "sfx": "passos calmos + guincho fofo do Bop",
+              "visual_only_s": 1.4
+            },
+            {
+              "speaker": "Moss",
+              "line": "Um anjinho.",
+              "action": "Close-up de Moss parado na porta, olhos meio fechados, olhando pra c\u00e2mera. Ele se vira e entra na casinha. O Bop fica de guarda, s\u00e9rio de novo.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.7
+            }
+          ],
+          "ending": "button",
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 22.4,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 10,
+            "swipe_reason": "O gancho funciona: o primeiro POP chega em 1,8s. Entre 5,6s e 9,8s, o Bento estoura de novo do mesmo jeito: mesmo som, mesma queda, mesmo plano aberto. Logo depois vem \"Relaxa, ele me obedece\", que entrega antes a virada. A crian\u00e7a j\u00e1 sacou que o Pip vai estourar e passa o v\u00eddeo por volta dos 10s.",
+            "issues": [
+              {
+                "quote": "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+                "problem": "Soa traduzido do ingl\u00eas (\"I'm not anybody!\"). Em portugu\u00eas, \"eu n\u00e3o sou ningu\u00e9m\" quer dizer \"sou um z\u00e9-ningu\u00e9m\", ou seja, o Pip acaba dizendo o contr\u00e1rio do que quer. \u00c9 a fala que dispara o cl\u00edmax e ela trope\u00e7a bem no jogo de palavras que poderia render a piada.",
+                "fix": "Pip [nervoso]: \"Bop! Calma! \"Ningu\u00e9m\" s\u00e3o os OUTROS!\"",
+                "severity": "major"
+              },
+              {
+                "quote": "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+                "problem": "Escalada sem varia\u00e7\u00e3o. O segundo estouro do Bento repete o primeiro: ele anda, ouve-se o POP, ele cai e a c\u00e2mera treme. S\u00e3o quase 3s de piada que j\u00e1 foi contada. Encher o bal\u00e3o ao fundo enquanto ele fala s\u00f3 avisa o que vem e o POP chega atrasado.",
+                "fix": "Bento [gritando]: \"Aten\u00e7\u00e3o! Nova regra: proibido estou\u2014\" POP. O estouro corta a palavra no meio, sem som de bal\u00e3o antes, e o corte vai direto pro \"Regra cancelada.\"",
+                "severity": "major"
+              },
+              {
+                "quote": "Relaxa, ele me obedece. Bop, pula!",
+                "problem": "Prepara\u00e7\u00e3o lenta e \u00f3bvia: s\u00e3o 2,5s de fala mais 0,7s de demonstra\u00e7\u00e3o. \"Ele me obedece\" anuncia a virada antes da hora, e o momento \"Viu? Um anjinho.\" j\u00e1 cumpre esse papel sozinho.",
+                "fix": "Pip [orgulhoso]: \"Bop, senta!\" O Bop senta na hora. Pip: \"Viu? Um anjinho.\" Corta a fala de setup e a demonstra\u00e7\u00e3o do pulo.",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "Regra cancelada.",
+            "score": 6,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Regra cancelada.",
+                "Um anjinho."
+              ],
+              "confusing": [
+                "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Mano, come\u00e7ou direto com o bichinho explodindo em confete e o Bento caindo, nem deu tempo de enjoar. O final do Moss passando de boa e falando \"Um anjinho.\" \u00e9 bom demais, porque o cara mais quieto se deu bem. Eu mandava pra um amigo, mas n\u00e3o ia ficar assistindo de novo."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!",
+                "Regra cancelada."
+              ],
+              "confusing": [
+                "Aten\u00e7\u00e3o! Nova regra: proibido estourar!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Gostei do bichinho que vira bal\u00e3o e estoura em confete, e o Bento caindo de cara \u00e9 engra\u00e7ado. O Pip falando \"Eu n\u00e3o sou ningu\u00e9m! Sou EU!\" e estourando mesmo assim foi a melhor parte. O fim do Moss s\u00f3 entrando de boa foi meio parado pra mim, mas deu pra entender. Fiquei at\u00e9 o final."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Pequeno e PERIGOSO!",
+                "Um anjinho."
+              ],
+              "confusing": [
+                "Bop! Ningu\u00e9m passa. NINGU\u00c9M.",
+                "Aten\u00e7\u00e3o! Nova regra: proibido estourar!",
+                "Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Nada de mais: pancada de desenho animado, confete e ningu\u00e9m se machuca de verdade, sem venda nem susto. \u00c9 inofensivo e at\u00e9 tem uma piadinha esperta no final (o Moss passa e o Bop deixa), mas segue a f\u00f3rmula do jogo, ent\u00e3o \u00e9 meio gen\u00e9rico. Pra deixar rodando, tudo bem. S\u00f3 a fala \"Ningu\u00e9m passa. NINGU\u00c9M.\" soa um pouco traduzida."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor: ship 6/10",
+            "editor predicts a swipe at 10s of 22.4s",
+            "editor has 2 fatal/major issue(s) open: \"Bop! Eu n\u00e3o sou ningu\u00e9m! Sou EU!\"; \"Aten\u00e7\u00e3o! Nova regra: proibido estourar!\""
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the one in charge (Pip or Bento) ends up the butt of the joke; Lumi is quietly right all along.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda fazendo os amigos de ladr\u00e3o, mas a Lumi avisa que o Bop s\u00f3 explode quando fica feliz, e ningu\u00e9m deixa o Bop mais feliz que o Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "O Bop \u00e9 c\u00e3o de guarda.",
+                "action": "Low angle, pra\u00e7a com a casinha atr\u00e1s. Pip faz pose 'present' apontando pro Bop, que est\u00e1 parado na frente da porta, min\u00fasculo.",
+                "delivery": "[proud]",
+                "sfx": "squeak curtinho do Bop",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 explode quando fica feliz.",
+                "action": "Close-up na Lumi, sobrancelha levantada, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Exatamente. Feliz de proteger a casa. Teste n\u00famero um: o Moss \u00e9 o ladr\u00e3o!",
+                "action": "Two-shot Pip e Lumi. Pip aponta pro Moss fora de quadro, Lumi pisca devagar.",
+                "delivery": "[excited]",
+                "sfx": "whoosh no whip pan pro Moss"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Sou ladr\u00e3o.",
+                "action": "Moss anda dois passos at\u00e9 a casinha, olhos meio fechados, zero esfor\u00e7o.",
+                "delivery": "[deadpan]",
+                "sfx": "passinhos"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop. Ele s\u00f3 pisca. Nada mais.",
+                "sfx": "blink 'plic'",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ele t\u00e1 analisando o inimigo. Teste dois: Lumi!",
+                "action": "Pip faz pose 'hold_out' pra Lumi, confian\u00e7a total.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Viu? Ele s\u00f3 me acha legal.",
+                "action": "Lumi anda at\u00e9 a casinha, o Bop d\u00e1 dois pulinhos do lado dela e fica calmo. Lumi d\u00e1 de ombros ('shrug') pra c\u00e2mera.",
+                "delivery": "",
+                "sfx": "dois boings pequenos",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom. Eu mesmo vou ser o ladr\u00e3o. Bop! Eu sou um ladr\u00e3o MUITO perigoso!",
+                "action": "Pip anda at\u00e9 a casinha com bra\u00e7os em 'arms_up', fazendo pose de monstro.",
+                "delivery": "[shouting]",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom no Bop: olhos brilham pro Pip, ele come\u00e7a a inchar.",
+                "sfx": "squeak subindo de tom, cada vez mais alto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "L\u00e1 vem.",
+                "action": "Reaction shot da Lumi, sem se mexer, sobrancelhas levantadas.",
+                "delivery": "[whispers]",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: Bop d\u00e1 POP em confete, Pip \u00e9 derrubado de costas no ch\u00e3o, cabelo arrepiado. C\u00e2mera treme. Bop reaparece inteiro um segundo depois.",
+                "sfx": "POP + chuva de confete + impacto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu?! Pegou o ladr\u00e3o!",
+                "action": "Close-up do Pip deitado no ch\u00e3o, cabelo frito, sorriso orgulhoso.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pegou o dono.",
+                "action": "Corte seco pro Moss, olhar parado na c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014",
+                "action": "Pip ainda no ch\u00e3o; o Bop pula em cima do peito dele e come\u00e7a a inchar de novo, feliz.",
+                "delivery": "[nervous]",
+                "sfx": "squeak subindo de tom"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: POP de confete de novo, corta no meio da explos\u00e3o.",
+                "sfx": "POP + stinger de fanfarra curtinho",
+                "visual_only_s": 0.8
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 35.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.8s / 6 words"
+            ],
+            "warnings": [
+              "static beat 5.3-11.13s: nothing new on screen for 5.8s",
+              "static beat 19.1-25.35s: nothing new on screen for 6.2s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.8s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda brincando de ladr\u00e3o com os amigos, mas a Lumi avisa que o Bop s\u00f3 estoura quando fica feliz, e ningu\u00e9m deixa o Bop mais feliz que o Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop. C\u00e3o de guarda.",
+                "action": "Low angle na pra\u00e7a, casinha atr\u00e1s. Pip em pose 'present' apontando pro Bop, min\u00fasculo, parado na frente da porta.",
+                "delivery": "[proud]",
+                "sfx": "squeak curtinho do Bop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 estoura quando fica feliz.",
+                "action": "Corte seco: close-up na Lumi, sobrancelha levantada, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Exato. Feliz de pegar ladr\u00e3o. Teste um: Moss, voc\u00ea \u00e9 o ladr\u00e3o!",
+                "action": "Two-shot Pip e Lumi. Pip aponta pra fora de quadro, Lumi pisca devagar.",
+                "delivery": "[excited]",
+                "sfx": "whoosh no whip pan pro Moss"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Sou ladr\u00e3o.",
+                "action": "Moss anda dois passos at\u00e9 a casinha, olhos meio fechados, zero esfor\u00e7o.",
+                "delivery": "[deadpan]",
+                "sfx": "passinhos lentos"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop. Ele s\u00f3 pisca. Nada mais.",
+                "sfx": "blink 'plic'",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Teste dois: Lumi!",
+                "action": "Pip em pose 'hold_out' pra Lumi, confian\u00e7a total.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Lumi anda at\u00e9 a casinha. O Bop d\u00e1 dois pulinhos do lado dela e fica calmo. Lumi faz 'shrug' pro Pip.",
+                "sfx": "dois boings pequenos",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1. Eu mesmo vou ser o ladr\u00e3o. Bop! Eu sou um ladr\u00e3o MUITO perigoso!",
+                "action": "Pip anda at\u00e9 a casinha com 'arms_up', pose de monstro.",
+                "delivery": "[shouting]",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom no Bop: olhos brilham pro Pip, ele come\u00e7a a inchar.",
+                "sfx": "squeak subindo de tom, cada vez mais alto",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "L\u00e1 vem.",
+                "action": "Reaction shot da Lumi, im\u00f3vel, sobrancelhas levantadas.",
+                "delivery": "[whispers]",
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: Bop d\u00e1 POP em confete, Pip cai de costas no ch\u00e3o, cabelo arrepiado. C\u00e2mera treme. Bop reaparece inteiro um segundo depois.",
+                "sfx": "POP + chuva de confete + impacto",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu?! Pegou o ladr\u00e3o!",
+                "action": "Close-up do Pip deitado no ch\u00e3o, cabelo frito, sorriso orgulhoso.",
+                "delivery": "[proud]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pegou o dono.",
+                "action": "Corte seco pro Moss, olhar parado na c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014",
+                "action": "Pip ainda no ch\u00e3o; o Bop pula no peito dele e come\u00e7a a inchar de novo, feliz.",
+                "delivery": "[nervous]",
+                "sfx": "squeak subindo de tom"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: POP de confete de novo, corta no meio da explos\u00e3o de confete.",
+                "sfx": "POP + stinger de fanfarra curtinho",
+                "visual_only_s": 0.8
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 32.0,
+            "fails": [],
+            "warnings": [
+              "static beat 4.17-9.17s: nothing new on screen for 5.0s",
+              "static beat 15.95-21.78s: nothing new on screen for 5.8s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 12,
+              "swipe_reason": "O teste 1 acaba em nada (Bop s\u00f3 pisca) e logo em seguida o Pip anuncia \"Teste dois\" \u2014 a crian\u00e7a percebe que vai ver o mesmo nada de novo. Entre 4s e 21s n\u00e3o h\u00e1 nenhuma escalada; a virada s\u00f3 chega aos 21.8s.",
+              "issues": [
+                {
+                  "quote": "Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Teste dois: Lumi!",
+                  "problem": "Escalada plana: o teste 2 repete o resultado do teste 1 (Bop n\u00e3o reage, s\u00f3 dois pulinhos). S\u00e3o ~5 segundos de batida repetida no meio do v\u00eddeo, exatamente onde o espectador decide sair.",
+                  "fix": "Cortar o teste da Lumi e ir direto: Pip: \"Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o! Bop! Eu sou MUITO perigoso!\" \u2014 economiza ~5s e leva a virada pra ~16s.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Exato. Feliz de pegar ladr\u00e3o. Teste um: Moss, voc\u00ea \u00e9 o ladr\u00e3o!",
+                  "problem": "Fala de 5 segundos com duas ideias empilhadas, bem quando o gancho precisa acelerar. Ritmo travado; \"voc\u00ea \u00e9 o ladr\u00e3o\" soa duro.",
+                  "fix": "Pip: \"Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!\" (~2.5s). Moss, zero esfor\u00e7o: \"T\u00f4 roubando.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Pip cai de costas no ch\u00e3o, cabelo arrepiado. C\u00e2mera treme. Bop reaparece inteiro um segundo depois.",
+                  "problem": "Tr\u00eas a\u00e7\u00f5es num plano de 1.2s; o Bop reaparecer \u00e9 essencial pro bot\u00e3o final e vai sumir no corte. E confete n\u00e3o frita cabelo \u2014 a imagem n\u00e3o bate com a causa.",
+                  "fix": "Mover o retorno pro close seguinte: \"Close-up do Pip deitado, cabelo cheio de confete, sorriso orgulhoso; o Bop se remonta 'plim' em cima da barriga dele.\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Pegou o dono.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono.",
+                  "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014"
+                ],
+                "confusing": [
+                  "Exato. Feliz de pegar ladr\u00e3o. Teste um: Moss, voc\u00ea \u00e9 o ladr\u00e3o!",
+                  "Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Teste dois: Lumi!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Os primeiros segundos s\u00e3o meio lentos, quase pulei, mas o Pip todo confiante sendo explodido pelo pr\u00f3prio c\u00e3o de guarda \u00e9 bom. O \"Pegou o dono.\" do Moss com a cara parada me pegou e o final com outro POP \u00e9 bom. Mandaria pra um amigo, mas n\u00e3o ia rever."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono.",
+                  "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014"
+                ],
+                "confusing": [
+                  "Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Teste dois: Lumi!",
+                  "Exato. Feliz de pegar ladr\u00e3o. Teste um: Moss, voc\u00ea \u00e9 o ladr\u00e3o!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "O come\u00e7o \u00e9 meio devagar, mas quando o Bop vira confete e o Pip cai de costas com o cabelo frito, eu ri. No final o Bop explode o Pip de novo, e isso foi legal."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono.",
+                  "Sou ladr\u00e3o."
+                ],
+                "confusing": [
+                  "Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Teste dois: Lumi!",
+                  "Ele s\u00f3 estoura quando fica feliz."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de errado: \u00e9 pastel\u00e3o de desenho, o Pip leva um susto de confete e ningu\u00e9m se machuca de verdade. N\u00e3o tem compra, nem coisa assustadora, nem maldade. O portugu\u00eas soa natural, s\u00f3 \"Teste dois\" soa meio roteirizado. \u00c9 um v\u00eddeo de jogo bonitinho, mas um pouco gen\u00e9rico, e eu deixaria passar na repeti\u00e7\u00e3o sem problema."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 12s of 32.0s",
+              "editor has 2 fatal/major issue(s) open: \"Ele t\u00e1 estudando o inimigo. Cl\u00e1ssico. Te\"; \"Exato. Feliz de pegar ladr\u00e3o. Teste um: \""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+            "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda, mas a Lumi avisa que o Bop s\u00f3 estoura quando fica feliz, e ningu\u00e9m deixa o Bop mais feliz que o pr\u00f3prio Pip.",
+            "game": "cubopolis",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop. C\u00e3o de guarda.",
+                "action": "Low angle na pra\u00e7a, casinha atr\u00e1s. Pip em pose 'present' apontando pro Bop, min\u00fasculo, parado na frente da porta.",
+                "delivery": "[proud]",
+                "sfx": "squeak curtinho do Bop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele s\u00f3 estoura quando t\u00e1 feliz.",
+                "action": "Corte seco: close-up na Lumi, sobrancelha levantada, bra\u00e7os em 'rest'.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+                "action": "Two-shot Pip e Lumi. Pip aponta pra fora de quadro; whip pan pro Moss.",
+                "delivery": "[excited]",
+                "sfx": "whoosh no whip pan"
+              },
+              {
+                "speaker": "Moss",
+                "line": "T\u00f4 roubando.",
+                "action": "Moss anda dois passos at\u00e9 a casinha, olhos meio fechados, zero esfor\u00e7o.",
+                "delivery": "[deadpan]",
+                "sfx": "passinhos lentos"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close-up no Bop. Ele s\u00f3 pisca. Nada mais.",
+                "sfx": "blink 'plic'",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+                "action": "Reaction shot do Pip: sobrancelhas descem, ele vira pra c\u00e2mera com 'hold_out', confian\u00e7a total.",
+                "delivery": "",
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bop! Eu sou MUITO perigoso!",
+                "action": "Wide: Pip anda at\u00e9 a casinha em pose 'arms_up' de monstro, pulando de lado.",
+                "delivery": "[shouting]",
+                "sfx": "boing a cada pulo"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom no Bop: olhos brilham pro Pip, ele come\u00e7a a inchar.",
+                "sfx": "squeak subindo de tom, cada vez mais alto",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "L\u00e1 vem.",
+                "action": "Two-shot Lumi e Moss: os dois d\u00e3o dois passos pra tr\u00e1s, ao mesmo tempo, sem tirar o olho.",
+                "delivery": "[whispers]",
+                "sfx": "dois passinhos sincronizados"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: Bop d\u00e1 POP em confete, Pip cai de costas no ch\u00e3o. C\u00e2mera treme.",
+                "sfx": "POP + chuva de confete + impacto",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu?! Pegou o ladr\u00e3o!",
+                "action": "Close-up do Pip deitado, cabelo cheio de confete, sorriso orgulhoso; o Bop se remonta em cima da barriga dele.",
+                "delivery": "[proud]",
+                "sfx": "'plim' do Bop se remontando",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pegou o dono.",
+                "action": "Corte seco pro Moss, olhar parado direto na c\u00e2mera.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014",
+                "action": "Close-up do Pip no ch\u00e3o; o Bop pula no peito dele, feliz, e come\u00e7a a inchar de novo.",
+                "delivery": "[nervous]",
+                "sfx": "squeak subindo de tom"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide: POP de confete de novo, corta no meio da explos\u00e3o.",
+                "sfx": "POP + stinger de fanfarra curtinho",
+                "visual_only_s": 0.8
+              }
+            ],
+            "ending": "button",
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.9,
+            "fails": [],
+            "warnings": [
+              "static beat 9.13-13.72s: nothing new on screen for 4.6s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 10.5,
+              "swipe_reason": "Depois que o Bop s\u00f3 pisca (08.33), o Pip fala por 4,6 segundos seguidos com duas ideias numa fala s\u00f3. \u00c9 o \u00fanico trecho em que nada acontece na tela e o pique cai. Uma crian\u00e7a entediada pode passar o v\u00eddeo antes de o Pip virar ladr\u00e3o. Quem passa desse ponto fica at\u00e9 o fim.",
+              "issues": [
+                {
+                  "quote": "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+                  "problem": "Ritmo arrastado. Duas falas est\u00e3o grudadas num bloco de 4,6s logo depois de um momento parado (o Bop piscando). A desculpa e a decis\u00e3o do Pip ficam com a mesma velocidade, e a virada 'EU sou o ladr\u00e3o' perde o impacto.",
+                  "fix": "Separar em dois cortes r\u00e1pidos. [09.13-10.60] Pip (meio sem gra\u00e7a, olhando pro Bop): \"Ele t\u00e1 estudando o inimigo.\" [10.60-12.30] Pip (vira pra c\u00e2mera, decidido): \"Sai da frente. EU sou o ladr\u00e3o.\" Com isso sobram uns 1,4s, que podem ir pra pausa antes do POP.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Ele s\u00f3 estoura quando t\u00e1 feliz.",
+                  "problem": "A planta\u00e7\u00e3o est\u00e1 certa, mas soa duro, como se fosse explica\u00e7\u00e3o. 'Estoura' sozinho, aos 2 segundos, deixa a crian\u00e7a sem entender se o Bop \u00e9 bal\u00e3o ou bicho. Tem uma express\u00e3o brasileira pronta que faz a planta\u00e7\u00e3o e a piada ao mesmo tempo, e a fala est\u00e1 desperdi\u00e7ando isso.",
+                  "fix": "Lumi (seca): \"O Bop s\u00f3 explode de alegria.\" Quando o POP vier, a express\u00e3o vira literal e o p\u00fablico ri por j\u00e1 conhecer o ditado.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+                  "problem": "'Feliz de pegar ladr\u00e3o' soa um pouco traduzido. Crian\u00e7a brasileira n\u00e3o fala assim. O pedido 'rouba a casa' tamb\u00e9m sai seco.",
+                  "fix": "Pip (empolgado): \"Ele fica feliz \u00e9 PEGANDO LADR\u00c3O! Moss, finge que vai roubar a casa!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Pegou o dono.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono."
+                ],
+                "confusing": [
+                  "Ele s\u00f3 estoura quando t\u00e1 feliz."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Cara, o come\u00e7o \u00e9 meio lento e eu n\u00e3o entendi o Bop de cara, mas o Pip todo confiante se ferrando \u00e9 bom. O \"Pegou o dono.\" do Moss com a cara parada me pegou, e o final com o POP de novo \u00e9 maneiro. Dava pra mandar pra um amigo, mas n\u00e3o ia ver de novo."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono.",
+                  "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014"
+                ],
+                "confusing": [
+                  "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+                  "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Foi legal! O Bop virando confete e o Pip caindo de costas foi massa, e o Moss falando \"Pegou o dono.\" com a cara parada foi engra\u00e7ado. O come\u00e7o \u00e9 meio devagar e \"Feliz de PEGAR LADR\u00c3O\" soa meio estranho, mas eu fiquei at\u00e9 o final."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pegou o dono.",
+                  "L\u00e1 vem."
+                ],
+                "confusing": [
+                  "Bop. C\u00e3o de guarda.",
+                  "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+                  "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Tranquilo, nada de viol\u00eancia de verdade, nada de compra, nada de susto: o bichinho vira confete e o Pip s\u00f3 cai de costas. A piada do \"Pegou o dono\" \u00e9 boa e o ritmo \u00e9 r\u00e1pido. Algumas falas soam meio truncadas ou \"de roteiro traduzido\", tipo \"Bop. C\u00e3o de guarda.\" e \"Moss, rouba a casa!\", mas nada que me fa\u00e7a pular. \u00c9 um desenho de jogo bem inofensivo, um pouco gen\u00e9rico, mas deixo passar na repeti\u00e7\u00e3o."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 10.5s of 25.9s",
+              "editor has 2 fatal/major issue(s) open: \"Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU s\"; \"Ele s\u00f3 estoura quando t\u00e1 feliz.\""
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip tenta provar que o Bop \u00e9 c\u00e3o de guarda",
+          "premise": "Pip quer provar que o Bop \u00e9 c\u00e3o de guarda, mas a Lumi avisa que o Bop s\u00f3 estoura quando fica feliz, e ningu\u00e9m deixa o Bop mais feliz que o pr\u00f3prio Pip.",
+          "game": "cubopolis",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Lumi"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Bop. C\u00e3o de guarda.",
+              "action": "Low angle na pra\u00e7a, casinha atr\u00e1s. Pip em pose 'present' apontando pro Bop, min\u00fasculo, parado na frente da porta.",
+              "delivery": "[proud]",
+              "sfx": "squeak curtinho do Bop",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Ele s\u00f3 estoura quando t\u00e1 feliz.",
+              "action": "Corte seco: close-up na Lumi, sobrancelha levantada, bra\u00e7os em 'rest'.",
+              "delivery": "",
+              "sfx": ""
+            },
+            {
+              "speaker": "Pip",
+              "line": "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+              "action": "Two-shot Pip e Lumi. Pip aponta pra fora de quadro; whip pan pro Moss.",
+              "delivery": "[excited]",
+              "sfx": "whoosh no whip pan"
+            },
+            {
+              "speaker": "Moss",
+              "line": "T\u00f4 roubando.",
+              "action": "Moss anda dois passos at\u00e9 a casinha, olhos meio fechados, zero esfor\u00e7o.",
+              "delivery": "[deadpan]",
+              "sfx": "passinhos lentos"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Close-up no Bop. Ele s\u00f3 pisca. Nada mais.",
+              "sfx": "blink 'plic'",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+              "action": "Reaction shot do Pip: sobrancelhas descem, ele vira pra c\u00e2mera com 'hold_out', confian\u00e7a total.",
+              "delivery": "",
+              "sfx": ""
+            },
+            {
+              "speaker": "Pip",
+              "line": "Bop! Eu sou MUITO perigoso!",
+              "action": "Wide: Pip anda at\u00e9 a casinha em pose 'arms_up' de monstro, pulando de lado.",
+              "delivery": "[shouting]",
+              "sfx": "boing a cada pulo"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Snap zoom no Bop: olhos brilham pro Pip, ele come\u00e7a a inchar.",
+              "sfx": "squeak subindo de tom, cada vez mais alto",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Lumi",
+              "line": "L\u00e1 vem.",
+              "action": "Two-shot Lumi e Moss: os dois d\u00e3o dois passos pra tr\u00e1s, ao mesmo tempo, sem tirar o olho.",
+              "delivery": "[whispers]",
+              "sfx": "dois passinhos sincronizados"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Wide: Bop d\u00e1 POP em confete, Pip cai de costas no ch\u00e3o. C\u00e2mera treme.",
+              "sfx": "POP + chuva de confete + impacto",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Viu?! Pegou o ladr\u00e3o!",
+              "action": "Close-up do Pip deitado, cabelo cheio de confete, sorriso orgulhoso; o Bop se remonta em cima da barriga dele.",
+              "delivery": "[proud]",
+              "sfx": "'plim' do Bop se remontando",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Moss",
+              "line": "Pegou o dono.",
+              "action": "Corte seco pro Moss, olhar parado direto na c\u00e2mera.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.7
+            },
+            {
+              "speaker": "Pip",
+              "line": "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014",
+              "action": "Close-up do Pip no ch\u00e3o; o Bop pula no peito dele, feliz, e come\u00e7a a inchar de novo.",
+              "delivery": "[nervous]",
+              "sfx": "squeak subindo de tom"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Wide: POP de confete de novo, corta no meio da explos\u00e3o.",
+              "sfx": "POP + stinger de fanfarra curtinho",
+              "visual_only_s": 0.8
+            }
+          ],
+          "ending": "button",
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 25.9,
+          "fails": [],
+          "warnings": [
+            "static beat 9.13-13.72s: nothing new on screen for 4.6s"
+          ]
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 10.5,
+            "swipe_reason": "Depois que o Bop s\u00f3 pisca (08.33), o Pip fala por 4,6 segundos seguidos com duas ideias numa fala s\u00f3. \u00c9 o \u00fanico trecho em que nada acontece na tela e o pique cai. Uma crian\u00e7a entediada pode passar o v\u00eddeo antes de o Pip virar ladr\u00e3o. Quem passa desse ponto fica at\u00e9 o fim.",
+            "issues": [
+              {
+                "quote": "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+                "problem": "Ritmo arrastado. Duas falas est\u00e3o grudadas num bloco de 4,6s logo depois de um momento parado (o Bop piscando). A desculpa e a decis\u00e3o do Pip ficam com a mesma velocidade, e a virada 'EU sou o ladr\u00e3o' perde o impacto.",
+                "fix": "Separar em dois cortes r\u00e1pidos. [09.13-10.60] Pip (meio sem gra\u00e7a, olhando pro Bop): \"Ele t\u00e1 estudando o inimigo.\" [10.60-12.30] Pip (vira pra c\u00e2mera, decidido): \"Sai da frente. EU sou o ladr\u00e3o.\" Com isso sobram uns 1,4s, que podem ir pra pausa antes do POP.",
+                "severity": "major"
+              },
+              {
+                "quote": "Ele s\u00f3 estoura quando t\u00e1 feliz.",
+                "problem": "A planta\u00e7\u00e3o est\u00e1 certa, mas soa duro, como se fosse explica\u00e7\u00e3o. 'Estoura' sozinho, aos 2 segundos, deixa a crian\u00e7a sem entender se o Bop \u00e9 bal\u00e3o ou bicho. Tem uma express\u00e3o brasileira pronta que faz a planta\u00e7\u00e3o e a piada ao mesmo tempo, e a fala est\u00e1 desperdi\u00e7ando isso.",
+                "fix": "Lumi (seca): \"O Bop s\u00f3 explode de alegria.\" Quando o POP vier, a express\u00e3o vira literal e o p\u00fablico ri por j\u00e1 conhecer o ditado.",
+                "severity": "major"
+              },
+              {
+                "quote": "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+                "problem": "'Feliz de pegar ladr\u00e3o' soa um pouco traduzido. Crian\u00e7a brasileira n\u00e3o fala assim. O pedido 'rouba a casa' tamb\u00e9m sai seco.",
+                "fix": "Pip (empolgado): \"Ele fica feliz \u00e9 PEGANDO LADR\u00c3O! Moss, finge que vai roubar a casa!\"",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "Pegou o dono.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Pegou o dono."
+              ],
+              "confusing": [
+                "Ele s\u00f3 estoura quando t\u00e1 feliz."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Cara, o come\u00e7o \u00e9 meio lento e eu n\u00e3o entendi o Bop de cara, mas o Pip todo confiante se ferrando \u00e9 bom. O \"Pegou o dono.\" do Moss com a cara parada me pegou, e o final com o POP de novo \u00e9 maneiro. Dava pra mandar pra um amigo, mas n\u00e3o ia ver de novo."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Pegou o dono.",
+                "N\u00e3o. Bop. Bop, n\u00e3o, n\u00e3o, n\u00e3\u2014"
+              ],
+              "confusing": [
+                "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!",
+                "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Foi legal! O Bop virando confete e o Pip caindo de costas foi massa, e o Moss falando \"Pegou o dono.\" com a cara parada foi engra\u00e7ado. O come\u00e7o \u00e9 meio devagar e \"Feliz de PEGAR LADR\u00c3O\" soa meio estranho, mas eu fiquei at\u00e9 o final."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Pegou o dono.",
+                "L\u00e1 vem."
+              ],
+              "confusing": [
+                "Bop. C\u00e3o de guarda.",
+                "Feliz de PEGAR LADR\u00c3O. Moss, rouba a casa!",
+                "Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU sou o ladr\u00e3o!"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Tranquilo, nada de viol\u00eancia de verdade, nada de compra, nada de susto: o bichinho vira confete e o Pip s\u00f3 cai de costas. A piada do \"Pegou o dono\" \u00e9 boa e o ritmo \u00e9 r\u00e1pido. Algumas falas soam meio truncadas ou \"de roteiro traduzido\", tipo \"Bop. C\u00e3o de guarda.\" e \"Moss, rouba a casa!\", mas nada que me fa\u00e7a pular. \u00c9 um desenho de jogo bem inofensivo, um pouco gen\u00e9rico, mas deixo passar na repeti\u00e7\u00e3o."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 10.5s of 25.9s",
+            "editor has 2 fatal/major issue(s) open: \"Ele t\u00e1 estudando o inimigo. T\u00e1 bom, EU s\"; \"Ele s\u00f3 estoura quando t\u00e1 feliz.\""
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V2",
+      "V3",
+      "V1"
+    ],
+    "points": {
+      "V1": 0.0,
+      "V2": 4.0,
+      "V3": 2.0
+    },
+    "inconsistent_rate": 0.0,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "x"
+      }
+    ]
+  }
+}

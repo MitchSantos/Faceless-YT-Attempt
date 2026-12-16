@@ -40,8 +40,10 @@ REVIEW_SCHEMA = {
     "properties": {
         "sounds": {"type": "string", "enum": ["natural", "traduzido"]},
         "issues": {"type": "array", "maxItems": 3, "items": {
-            "type": "object", "additionalProperties": False, "required": ["quote", "problem", "fix"],
-            "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"}}}},
+            "type": "object", "additionalProperties": False, "required": ["quote", "problem", "fix", "severity"],
+            "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"},
+                           "severity": {"type": "string", "enum": ["fatal", "major", "minor"],
+                                        "description": "fatal = a kid swipes or the joke dies in Portuguese; major = sounds translated or a laugh is lost; minor = polish"}}}},
         "score": {"type": "integer", "minimum": 1, "maximum": 10},
     },
 }
@@ -130,8 +132,9 @@ def decide(rv: dict, fit: dict) -> dict:
     ed, kid = rv["editor"], rv["kid"]
     if ed["sounds"] != "natural":
         r.append("Brazilian editor says it sounds translated")
-    if ed["issues"] and ed["score"] < 8:
-        r.append(f"Brazilian editor has {len(ed['issues'])} open issue(s) at {ed['score']}/10")
+    blocking = [i for i in ed["issues"] if i.get("severity") in ("fatal", "major")]
+    if blocking:
+        r.append(f"Brazilian editor has {len(blocking)} fatal/major issue(s) open (score {ed['score']}/10)")
     if kid["sounds_translated"]:
         r.append(f"kid flags translated-sounding lines: {kid['sounds_translated']}")
     if kid["swipe_second"] is not None and kid["swipe_second"] < 0.8 * fit["runtime_s"]:

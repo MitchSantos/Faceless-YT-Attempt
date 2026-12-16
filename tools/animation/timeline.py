@@ -19,6 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import voice  # noqa: E402
 
 MAX_SHOT = 2.0          # seconds; Shorts pacing (hypothesis, tune from retention)
+CUTAWAY_MIN = 2.6       # only cut away to a listener mid-line on lines longer than this (frame review: shorter
+                        # cutaways made kids think the listener was talking); never during the hook line
 FIRST_CUT_BY = 1.6      # the hook shot must cut by then
 GAP = 0.08              # default breath between lines
 CHARACTERS = {"pip", "moss", "lumi", "bento"}
@@ -63,6 +65,13 @@ def validate(stage: dict) -> list[str]:
                 errs.append(f"beat {i}: bad arg {a.get('arg')} for {a['do']}")
             if a.get("who") not in ids:
                 errs.append(f"beat {i}: act by {a.get('who')} not in cast")
+            if a.get("do") in ("look", "walk") and not a.get("to") and a.get("arg") not in ids:
+                errs.append(f"beat {i}: {a.get('do')} needs arg = a cast id (who to look at / walk to)")
+            if a.get("do") == "turn":
+                try:
+                    float(a.get("arg"))
+                except (TypeError, ValueError):
+                    errs.append(f"beat {i}: turn needs arg = degrees")
             if a.get("do") in ("puff", "pop", "hop") and a.get("who") not in PROPS:
                 errs.append(f"beat {i}: {a['do']} only works on a Popper")
         for s in b.get("sfx", []):
@@ -130,9 +139,15 @@ def plan(stage: dict) -> dict:
         words = beats[k]["words"]
         punch_t = words[-1]["s"] if (b.get("punch") and words) else None
         segs = [(s0, s1, sh)]
-        if s1 - s0 > MAX_SHOT:
+        if k == 0 and s1 - s0 > FIRST_CUT_BY and words:
+            # hook line: cut by FIRST_CUT_BY to a new angle of the SAME speaker (a cutaway here confuses who's talking)
+            cut = min((w["s"] for w in words if w["s"] > 0.7), key=lambda x: abs(x - 1.25), default=FIRST_CUT_BY)
+            alt = {**sh, "kind": "medium" if sh.get("kind") == "close" else "close",
+                   "side": -(sh.get("side") or 0.3), "whip_in": False}
+            segs = [(s0, cut - 0.02, sh), (cut - 0.02, s1, alt)]
+        elif s1 - s0 > (MAX_SHOT if not words else CUTAWAY_MIN):
             listener = b.get("react") or next((c for c in chars if c != b.get("who")), None)
-            if words and listener and len(words) >= 4:
+            if words and listener and len(words) >= 4 and k > 0:
                 mid = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + MAX_SHOT * 0.7)))["s"]
                 back = words[-1]["s"] - 0.05 if punch_t else words[max(len(words) * 2 // 3, 1)]["s"]
                 if back - mid < 0.5:

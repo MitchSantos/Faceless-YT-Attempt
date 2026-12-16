@@ -1,0 +1,77 @@
+{
+ "first_impression": "A static medium shot of Pip standing in an empty blocky yard, with no caption at all at 0.0. The pet isn't shown until 3.5s, and at 0.5 Pip is a motion-blurred smear. There's no hook. It's just a guy about to talk.",
+ "swipe_second": 3,
+ "issues": [
+  {
+   "t": 1.5,
+   "problem": "The cut to Moss lands in the middle of Pip's line. 'NOVO!' is Pip's word (his line runs to 2.2s), but it's captioned over Moss's silent face at 1.5 and 2.0. Kids will think Moss is talking, and there's no 'new pet' on screen to match the line.",
+   "fix": "Stay on Pip until 2.2s and cut to Moss right on 'É um Popper' (2.3s). Better still, open with an insert of Bop in Pip's hands on 'meu pet novo' so the pet is the hook in the first second.",
+   "severity": "major"
+  },
+  {
+   "t": 0,
+   "problem": "The first second is a static medium of Pip with nothing happening and no pet visible. At 0.5 the frame is a heavy motion blur. The viewer doesn't see the subject of the video (Bop) until 3.5s.",
+   "fix": "Open cold on a close-up of Bop's big eyes (like the 7.5 frame), then cut to Pip saying 'Olha meu pet novo!'. Drop the blurred whip frame.",
+   "severity": "major"
+  },
+  {
+   "t": 4,
+   "problem": "Pip's whole 3.3s line 'O nome dele é Bop. Ele é super calmo!' plays in a wide shot (3.5, 4.0, 5.5–6.5) where his face is tiny and Bop is a small white blob at his feet. The setup line for the gag ('super calmo') gets no face and no emphasis.",
+   "fix": "Play 'Ele é super calmo!' on a medium close of Pip with Bop in the bottom of the frame, so the setup line lands clearly before the payoff.",
+   "severity": "major"
+  },
+  {
+   "t": 9.5,
+   "problem": "The payoff explosion is staged as a tiny wide shot. The burst is a small speck in the middle of the frame, and at 10.0 Pip is on the ground among confetti. You can't tell that Bop popped or what hit Pip. Then at 10.5 Bop is back, unhurt, which muddies what happened.",
+   "fix": "Cut from Pip's '...Bop?' close to a tight shot on Bop swelling and popping, then to a wide of Pip flying back. Hold the pop for at least 0.5s with a clear frame.",
+   "severity": "fatal"
+  },
+  {
+   "t": 8,
+   "problem": "From 8.0 to 9.0 a huge out-of-focus white blob (Bop) covers the bottom third of the frame, and Pip's arm hides his torso. It reads as a camera glitch, not a pet about to blow.",
+   "fix": "Use an over-the-shoulder from behind Pip, with Bop sharp and starting to swell in the foreground, or cut between separate singles of Pip and Bop.",
+   "severity": "minor"
+  },
+  {
+   "t": 12,
+   "problem": "On the closing line '...ele é super calmo' (12.0–14.0), Pip lies face-down with his head cropped and turned away, so the punchline is delivered with no visible face. The caption at 12.0 is also broken, with overlapping text ('S!ELE É SUPER.'). The shot holds unchanged for almost 2s.",
+   "fix": "Use a low close-up from ground level on Pip's dazed face, with confetti falling and Bop calmly in the background. Fix the overlapping caption.",
+   "severity": "major"
+  }
+ ],
+ "best_moment": 7.5,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 1.5,
+   "problem": "The cut to Moss lands in the middle of Pip's line. 'NOVO!' is Pip's word (his line runs to 2.2s), but it's captioned over Moss's silent face at 1.5 and 2.0. Kids will think Moss is talking, and there's no 'new pet' on screen to match the line.",
+   "fix": "Stay on Pip until 2.2s and cut to Moss right on 'É um Popper' (2.3s). Better still, open with an insert of Bop in Pip's hands on 'meu pet novo' so the pet is the hook in the first second.",
+   "severity": "major"
+  },
+  {
+   "t": 0,
+   "problem": "The first second is a static medium of Pip with nothing happening and no pet visible. At 0.5 the frame is a heavy motion blur. The viewer doesn't see the subject of the video (Bop) until 3.5s.",
+   "fix": "Open cold on a close-up of Bop's big eyes (like the 7.5 frame), then cut to Pip saying 'Olha meu pet novo!'. Drop the blurred whip frame.",
+   "severity": "major"
+  },
+  {
+   "t": 4,
+   "problem": "Pip's whole 3.3s line 'O nome dele é Bop. Ele é super calmo!' plays in a wide shot (3.5, 4.0, 5.5–6.5) where his face is tiny and Bop is a small white blob at his feet. The setup line for the gag ('super calmo') gets no face and no emphasis.",
+   "fix": "Play 'Ele é super calmo!' on a medium close of Pip with Bop in the bottom of the frame, so the setup line lands clearly before the payoff.",
+   "severity": "major"
+  },
+  {
+   "t": 9.5,
+   "problem": "The payoff explosion is staged as a tiny wide shot. The burst is a small speck in the middle of the frame, and at 10.0 Pip is on the ground among confetti. You can't tell that Bop popped or what hit Pip. Then at 10.5 Bop is back, unhurt, which muddies what happened.",
+   "fix": "Cut from Pip's '...Bop?' close to a tight shot on Bop swelling and popping, then to a wide of Pip flying back. Hold the pop for at least 0.5s with a clear frame.",
+   "severity": "fatal"
+  },
+  {
+   "t": 12,
+   "problem": "On the closing line '...ele é super calmo' (12.0–14.0), Pip lies face-down with his head cropped and turned away, so the punchline is delivered with no visible face. The caption at 12.0 is also broken, with overlapping text ('S!ELE É SUPER.'). The shot holds unchanged for almost 2s.",
+   "fix": "Use a low close-up from ground level on Pip's dazed face, with confetti falling and Bop calmly in the background. Fix the overlapping caption.",
+   "severity": "major"
+  }
+ ]
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import secrets
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -30,12 +31,19 @@ def fence(label: str, text: str) -> str:
 
 
 def call(system: str, user: str, schema: dict | None = None, model: str = "sonnet",
-         timeout: int = 300) -> dict | str:
-    """Run one isolated call. Returns structured output (dict) if schema given, else text."""
+         timeout: int = 300, files: dict[str, Path] | None = None) -> dict | str:
+    """Run one isolated call. Returns structured output (dict) if schema given, else text.
+
+    files: {name: path} copied into the call's otherwise-empty working dir; the call then gets the Read tool
+    (and nothing else) so it can look at them, e.g. contact sheets of a render.
+    """
     with tempfile.TemporaryDirectory() as empty:
-        sys_file = Path(empty) / "system.md"
+        sys_file = Path(empty) / ".system.md"
         sys_file.write_text(system)
-        cmd = ["claude", "-p", user, "--model", model, "--tools", "", "--setting-sources", "",
+        for name, src in (files or {}).items():
+            shutil.copy(src, Path(empty) / name)
+        tools = ["--tools", "Read", "--allowedTools", "Read"] if files else ["--tools", ""]
+        cmd = ["claude", "-p", user, "--model", model, *tools, "--setting-sources", "",
                "--no-session-persistence", "--system-prompt-file", str(sys_file),
                "--output-format", "json"]
         if schema:
