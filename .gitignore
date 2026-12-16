@@ -8,3 +8,4 @@ renders/
 out/
 *.mp4
 !vendor/**/*.mp4
+data/

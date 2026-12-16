@@ -1,0 +1,101 @@
+"""Comedy reviewer + audience panel. Each reviewer is a separate isolated call."""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+
+from . import checks, llm
+
+ISSUE = {"type": "object", "additionalProperties": False,
+         "required": ["quote", "problem", "fix"],
+         "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"}}}
+
+REVIEW_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["swipe_second", "swipe_reason", "issues", "best_line", "score", "verdict"],
+    "properties": {
+        "swipe_second": {"type": ["number", "null"], "description": "null = would not swipe"},
+        "swipe_reason": {"type": "string"},
+        "issues": {"type": "array", "maxItems": 3, "items": ISSUE},
+        "best_line": {"type": ["string", "null"], "description": "exact quote or null"},
+        "score": {"type": "integer", "minimum": 1, "maximum": 10},
+        "verdict": {"type": "string", "enum": ["kill", "rewrite", "ship"]},
+    },
+}
+
+PANEL_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["swipe_second", "laughs", "confusing", "block_flags", "rewatch", "reaction"],
+    "properties": {
+        "swipe_second": {"type": ["number", "null"], "description": "null = watched to the end"},
+        "laughs": {"type": "array", "items": {"type": "string"}, "description": "exact quotes"},
+        "confusing": {"type": "array", "items": {"type": "string"}, "description": "exact quotes"},
+        "block_flags": {"type": "array", "items": {"type": "string"}, "description": "exact quotes that would get the channel blocked"},
+        "rewatch": {"type": "boolean"},
+        "reaction": {"type": "string", "description": "one or two sentences, in character"},
+    },
+}
+
+PANEL = {"swiper_11": "sonnet", "slapstick_8": "sonnet", "parent": "sonnet"}
+
+
+def editor(script_text: str, model: str = "opus") -> dict:
+    out = llm.call(llm.prompt("comedy_reviewer.md"), llm.fence("script", script_text) +
+                   "\nReview this script.", REVIEW_SCHEMA, model=model)
+    kept, voided = checks.audit_issues(out["issues"], script_text)
+    out["issues"], out["voided_issues"] = kept, voided
+    if out["best_line"] and not checks.quote_in(out["best_line"], script_text):
+        out["best_line_voided"], out["best_line"] = out["best_line"], None
+    # praise with no evidence is not trusted
+    out["unsupported_praise"] = out["verdict"] == "ship" and not out["best_line"]
+    return out
+
+
+def panelist(name: str, script_text: str, model: str) -> dict:
+    out = llm.call(llm.prompt(f"panel/{name}.md"), llm.fence("script", script_text) +
+                   "\nWatch this (read the script) and react.", PANEL_SCHEMA, model=model)
+    for k in ("laughs", "confusing", "block_flags"):
+        out[k] = [q for q in out[k] if checks.quote_in(q, script_text)]
+    return out
+
+
+def full(script_text: str, editor_model: str = "opus") -> dict:
+    with ThreadPoolExecutor(4) as ex:
+        ed = ex.submit(editor, script_text, editor_model)
+        pan = {n: ex.submit(panelist, n, script_text, m) for n, m in PANEL.items()}
+        return {"editor": ed.result(), "panel": {n: f.result() for n, f in pan.items()}}
+
+
+def decide(review: dict, gates: dict) -> dict:
+    ed, pan = review["editor"], review["panel"]
+    rt = gates["runtime_s"]
+    reasons = []
+    if not gates["passed"]:
+        reasons.append("failed hard gates")
+    if ed["verdict"] != "ship" or ed["score"] < 7:
+        reasons.append(f"editor: {ed['verdict']} {ed['score']}/10")
+    if ed.get("unsupported_praise"):
+        reasons.append("editor praised it without a valid quote (not trusted)")
+    sw = pan["swiper_11"]["swipe_second"]
+    if sw is not None and sw < 0.8 * rt:
+        reasons.append(f"11-year-old swipes at {sw}s of {rt}s")
+    if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
+        reasons.append("no kid on the panel laughed at a quotable line")
+    if pan["parent"]["block_flags"]:
+        reasons.append(f"parent would block: {pan['parent']['block_flags']}")
+    return {"ship": not reasons, "reasons": reasons}
+
+
+def feedback_for_writer(review: dict, gates: dict) -> str:
+    ed, pan = review["editor"], review["panel"]
+    parts = ["HARD GATE FAILURES:\n- " + "\n- ".join(gates["fails"])] if gates["fails"] else []
+    if gates["warnings"]:
+        parts.append("WARNINGS:\n- " + "\n- ".join(gates["warnings"]))
+    parts.append(f"EDITOR ({ed['verdict']}, {ed['score']}/10). Swipe at {ed['swipe_second']}s: {ed['swipe_reason']}")
+    for i in ed["issues"]:
+        parts.append(f'- "{i["quote"]}" -> {i["problem"]}. Fix: {i["fix"]}')
+    if ed["best_line"]:
+        parts.append(f'Best line (keep the energy of this): "{ed["best_line"]}"')
+    for n, p in pan.items():
+        parts.append(f"{n}: swipe={p['swipe_second']} laughs={p['laughs']} confused={p['confusing']} "
+                     f"block={p['block_flags']} | {p['reaction']}")
+    return "\n".join(parts)

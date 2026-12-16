@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "premise", "game", "cast", "beats", "ending"],
+  "properties": {
+    "title": {"type": "string", "description": "Working title, plain story sentence, <= 50 chars"},
+    "premise": {"type": "string", "description": "One sentence: who wants what, what goes wrong"},
+    "game": {"type": "string", "enum": ["minecraft", "roblox"]},
+    "cast": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4},
+    "beats": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["speaker", "line", "action"],
+        "properties": {
+          "speaker": {"type": "string", "description": "A cast name, or SFX for a no-dialogue beat"},
+          "line": {"type": "string", "description": "Exact spoken words; empty string for a silent/visual beat"},
+          "delivery": {"type": "string", "description": "ElevenLabs v3 audio tags, e.g. [whispers] [panicked] [laughs]"},
+          "action": {"type": "string", "description": "What is ON SCREEN during this beat: the gameplay shot to record"},
+          "sfx": {"type": "string"},
+          "hold_after_s": {"type": "number", "minimum": 0, "maximum": 2, "description": "Silence after the line (reaction hold)"},
+          "visual_only_s": {"type": "number", "minimum": 0, "maximum": 4, "description": "Seconds of pure visual with no line"}
+        }
+      }
+    },
+    "ending": {"type": "string", "enum": ["loop", "button", "cliffhanger", "punchline"], "description": "loop = last beat flows into first; button = final tag joke"}
+  }
+}

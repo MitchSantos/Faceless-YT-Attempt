@@ -1,0 +1,117 @@
+"""Write -> gate -> review -> revise, for several variants, then a blind tournament.
+
+  python -m tools.gauntlet.run "Pip tries to tame a creeper as a pet" --variants 3 --rounds 2
+
+Output: scripts/<slug>/ with report.md (read this), shotlist.md (what to record), final.json and history.json.
+Nothing here can mark a script as good except: gates pass AND editor ships with evidence
+AND the kid panel doesn't swipe early AND the parent doesn't block it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import gates, llm, pairwise, review, write
+
+ANGLES = [
+    "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+    "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+    "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+]
+
+
+def develop(premise: str, game: str, angle: str, rounds: int) -> dict:
+    history = []
+    script = write.write(premise, game, angle=angle)
+    for r in range(rounds + 1):
+        g = gates.run(script)
+        text = gates.render(script)
+        rv = review.full(text) if g["passed"] or r == rounds else None
+        if rv is None:  # failed gates: cheap revision without spending on reviewers
+            fb = "HARD GATE FAILURES:\n- " + "\n- ".join(g["fails"])
+            history.append({"round": r, "script": script, "gates": g, "review": None, "decision": {"ship": False, "reasons": g["fails"]}})
+            script = write.write(premise, game, fb, json.dumps(script), angle=angle)
+            continue
+        d = review.decide(rv, g)
+        history.append({"round": r, "script": script, "gates": g, "review": rv, "decision": d})
+        if d["ship"] or r == rounds or rv["editor"]["verdict"] == "kill":
+            break
+        script = write.write(premise, game, review.feedback_for_writer(rv, g), json.dumps(script), angle=angle)
+    return {"angle": angle, "history": history, "final": history[-1]}
+
+
+def shotlist(script: dict) -> str:
+    out = [f"# Shot list: {script['title']}", "", "Record each shot in order. Times are estimates from the script.", ""]
+    for i, (s, e, b) in enumerate(gates.timeline(script), 1):
+        out.append(f"{i}. **{s:.1f}–{e:.1f}s** {b['action']}" + (f"  _(sfx: {b['sfx']})_" if b.get("sfx") else ""))
+    return "\n".join(out)
+
+
+def report(premise: str, variants: list[dict], tour: dict | None, winner: int) -> str:
+    w = variants[winner]["final"]
+    ship = w["decision"]["ship"]
+    L = [f"# {w['script']['title']}", "", f"Premise: {premise}", "",
+         f"## Verdict: {'SHIP CANDIDATE' if ship else 'NOT GOOD ENOUGH YET'}", ""]
+    if not ship:
+        L += ["Blocking reasons:"] + [f"- {x}" for x in w["decision"]["reasons"]] + [""]
+    L += ["```", gates.render(w["script"]), "```", "", f"Runtime estimate: {w['gates']['runtime_s']}s",
+          "Gate warnings: " + ("; ".join(w["gates"]["warnings"]) or "none"), ""]
+    rv = w["review"]
+    if rv:
+        ed = rv["editor"]
+        L += [f"## Editor: {ed['verdict']} {ed['score']}/10", f"Swipe at: {ed['swipe_second']}s, {ed['swipe_reason']}"]
+        L += [f'- "{i["quote"]}": {i["problem"]} → {i["fix"]}' for i in ed["issues"]]
+        if ed["voided_issues"]:
+            L.append(f"_{len(ed['voided_issues'])} critique(s) voided for misquoting or being generic._")
+        L += ["", "## Panel"] + [f"- **{n}**: swipe={p['swipe_second']}, laughs={p['laughs']}, "
+                                   f"rewatch={p['rewatch']}, block={p['block_flags']}. _{p['reaction']}_"
+                                   for n, p in rv["panel"].items()]
+    L += ["", "## Variants"]
+    for i, v in enumerate(variants):
+        f = v["final"]
+        sc = f["review"]["editor"]["score"] if f["review"] else "-"
+        L.append(f"- V{i + 1}{' (winner)' if i == winner else ''}: {f['script']['title']} | rounds={len(v['history'])} | "
+                 f"editor={sc} | ship={f['decision']['ship']} | angle: {v['angle']}")
+    if tour:
+        L += ["", f"Blind tournament points: {tour['points']} (judge inconsistency rate {tour['inconsistent_rate']}; "
+                  "high values mean the judges couldn't tell them apart)"]
+    L += ["", "> Uncalibrated: until tools/gauntlet/calibrate.py shows the reviewers can rank real hits above real flops, "
+              "treat these scores as opinions, not predictions."]
+    return "\n".join(L)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("premise")
+    ap.add_argument("--game", default="minecraft", choices=["minecraft", "roblox"])
+    ap.add_argument("--variants", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=2, help="max revisions per variant")
+    a = ap.parse_args()
+
+    with ThreadPoolExecutor(a.variants) as ex:
+        variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds), ANGLES[:a.variants]))
+
+    tour = None
+    if len(variants) > 1:
+        tour = pairwise.tournament({f"V{i + 1}": gates.render(v["final"]["script"]) for i, v in enumerate(variants)})
+        ranked = [int(n[1:]) - 1 for n in tour["ranking"]]
+        shippers = [i for i in ranked if variants[i]["final"]["decision"]["ship"]]
+        winner = shippers[0] if shippers else ranked[0]
+    else:
+        winner = 0
+
+    slug = re.sub(r"[^a-z0-9]+", "-", variants[winner]["final"]["script"]["title"].lower()).strip("-")[:50]
+    out = llm.ROOT / "scripts" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "final.json").write_text(json.dumps(variants[winner]["final"]["script"], indent=2))
+    (out / "history.json").write_text(json.dumps({"variants": variants, "tournament": tour}, indent=2))
+    (out / "report.md").write_text(report(a.premise, variants, tour, winner))
+    (out / "shotlist.md").write_text(shotlist(variants[winner]["final"]["script"]))
+    print(out / "report.md")
+
+
+if __name__ == "__main__":
+    main()
