@@ -1,0 +1,18 @@
+{
+  "canon_facts": [
+    "Pip owns the Spark Cube from episode 1 onward; only things he BUILDS come alive, not things he draws or says",
+    "Bop is a Popper and Pip's pet; Bop pops when excited and reappears unharmed",
+    "Moss lives in the Tall Tree and naps in the afternoon",
+    "Bento's shop is in the town square; Bento calls himself mayor but nobody elected him",
+    "Anyone who gets 'poofed' reappears at home a second later"
+  ],
+  "running_gags": [
+    {"gag": "Moss answers in three words or fewer", "last_used_episode": null},
+    {"gag": "Bento announces a new rule; the rule backfires on Bento", "last_used_episode": null},
+    {"gag": "Bop pops at the worst possible moment", "last_used_episode": null}
+  ],
+  "open_threads": [
+    {"thread": "Where did the Spark Cube come from?", "opened": "S1E1", "pay_off_by": "S1E8"}
+  ],
+  "published": []
+}
