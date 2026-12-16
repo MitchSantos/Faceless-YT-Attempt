@@ -1,0 +1,529 @@
+{
+ "title": "O Bop não deixa NINGUÉM passar",
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "moss",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "bento",
+   "x": 0.5,
+   "y": 2.0,
+   "face": 5
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "who": "pip",
+   "line": "[proud] Bop! Ninguém passa. NINGUÉM.",
+   "hold": 0.1,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0,
+     "arg": "point",
+     "hold": 1.5
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "at": 0,
+     "arg": "down"
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.4,
+     "arg": "door"
+    },
+    {
+     "who": "bop",
+     "do": "brows",
+     "at": 0.9,
+     "arg": "down"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.5
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": null,
+   "dur": 1.2,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "walk",
+     "at": 0,
+     "arg": "door",
+     "dur": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.3,
+     "dur": 0.3
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.6,
+     "back": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "dry-thud",
+     "at": 0.8
+    }
+   ],
+   "shake": 0.6
+  },
+  {
+   "who": "moss",
+   "line": "[deadpan] Ele é pequeno.",
+   "hold": 0.1,
+   "shot": {
+    "kind": "two",
+    "on": "moss",
+    "side": -0.4,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "look",
+     "at": 0,
+     "arg": "bop"
+    },
+    {
+     "who": "moss",
+     "do": "brows",
+     "at": 0.1,
+     "arg": "flat"
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[excited] Pequeno e PERIGOSO!",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "turn",
+     "at": 0,
+     "arg": "-30"
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "at": 0,
+     "arg": "moss"
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0.3,
+     "arg": "present",
+     "hold": 1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "bento",
+   "line": "[shouting] Atenção! Nova regra: proibido estourar!",
+   "shot": {
+    "kind": "medium",
+    "on": "bento",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "at": 0.5,
+     "arg": "point",
+     "hold": 1
+    },
+    {
+     "who": "bento",
+     "do": "walk",
+     "at": 1.3,
+     "arg": "bop",
+     "dur": 0.7
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1,
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 0.8,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.1,
+     "back": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "dry-thud",
+     "at": 0.3
+    }
+   ],
+   "shake": 0.15
+  },
+  {
+   "who": "bento",
+   "line": "[sighs] Regra cancelada.",
+   "hold": 0.5,
+   "shot": {
+    "kind": "low",
+    "on": "bento",
+    "side": -0.5,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "brows",
+     "at": 0.3,
+     "arg": "flat"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "error-buzz-soft",
+     "at": 1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[proud] Relaxa, ele me obedece. Bop, pula!",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "at": 0,
+     "arg": "moss"
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "at": 1.4,
+     "arg": "bop"
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 1.6,
+     "arg": "point",
+     "hold": 0.8
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 0.7,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "jump",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0.35,
+     "arg": "arms_up",
+     "hold": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[proud] Viu? Um anjinho.",
+   "hold": 0.2,
+   "shot": {
+    "kind": "medium",
+    "on": "pip",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "wink",
+     "at": 0.1
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "at": 0.6,
+     "arg": "door",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 0.8,
+   "shot": {
+    "kind": "low",
+    "on": "bop",
+    "side": 0,
+    "push": 0.3,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0,
+     "dur": 0.8
+    },
+    {
+     "who": "bop",
+     "do": "brows",
+     "at": 0,
+     "arg": "down"
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "at": 0.1,
+     "arg": "up"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swell-soft-3s",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[nervous] Bop! Eu não sou ninguém! Sou EU!",
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.2,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0.2,
+     "arg": "hold_out",
+     "hold": 2
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "at": 0,
+     "arg": "up"
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": null,
+   "dur": 1.3,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0,
+     "arg": "pip"
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.25
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.5
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.8,
+     "back": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0
+    },
+    {
+     "name": "dry-thud",
+     "at": 1
+    }
+   ],
+   "shake": 0.8
+  },
+  {
+   "who": null,
+   "dur": 1.4,
+   "shot": {
+    "kind": "wide",
+    "on": "moss",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "walk",
+     "at": 0,
+     "arg": "door",
+     "dur": 1.4
+    },
+    {
+     "who": "bop",
+     "do": "look",
+     "at": 0.3,
+     "arg": "moss"
+    },
+    {
+     "who": "bop",
+     "do": "wink",
+     "at": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "at": 0,
+     "arg": "moss"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "who": "moss",
+   "line": "[deadpan] Um anjinho.",
+   "hold": 0.7,
+   "shot": {
+    "kind": "close",
+    "on": "moss",
+    "side": -0.1
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "brows",
+     "at": 0,
+     "arg": "flat"
+    },
+    {
+     "who": "moss",
+     "do": "turn",
+     "at": 0.9,
+     "arg": "180"
+    },
+    {
+     "who": "bop",
+     "do": "brows",
+     "at": 1,
+     "arg": "down"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-pizzicato-short",
+     "at": 1
+    }
+   ],
+   "punch": true
+  }
+ ],
+ "tail": 0.7,
+ "music": "music-energetic-jazz-funk"
+}

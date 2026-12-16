@@ -1,0 +1,232 @@
+{
+ "script": "scripts/o-bop-n-o-deixa-ningu-m-passar",
+ "attempts": [
+  {
+   "video": "video.mp4",
+   "lufs": -14.1,
+   "score": 4,
+   "swipe": 7.5,
+   "blocking": 6,
+   "review": {
+    "first_impression": "An angry blocky guy in goggles fills the frame while a pale blob gets cut off by the bottom edge. The face is readable, but nothing has happened yet. It's a fair hook but not a strong one. Then at 4s comes a confetti explosion that's hard to read.",
+    "swipe_second": 7.5,
+    "issues": [
+     {
+      "t": 6,
+      "problem": "Pip yells the 'PERIGOSO!' payoff while lying face-down with his head turned away. For 2.5s (5.0–7.5) we hold the same angle on the back of his head and his orange shirt, so we never see his face or what blew up.",
+      "fix": "Cut to a low close on Pip's face from the house side, dazed with soot, as he says 'PERIGOSO!'. Trim the hold to about 1s.",
+      "severity": "major"
+     },
+     {
+      "t": 4.5,
+      "problem": "Moss says 'Ele é pequeno' but only half his head shows, cut off at the right edge and soft. Confetti covers the frame, and Bop is a small blur on the left.",
+      "fix": "Use a medium two-shot of Moss on the left looking down at Bop on the right, with Moss's whole face in frame.",
+      "severity": "major"
+     },
+     {
+      "t": 15.5,
+      "problem": "Pip's 'Relaxa, ele me obedece' reuses the same angle on his back as 6.0, so it plays like a jump cut. Pip still doesn't show his face while he talks.",
+      "fix": "Shoot from the opposite side: a close on Pip propped on an elbow, with his face toward camera, smug, as he speaks.",
+      "severity": "major"
+     },
+     {
+      "t": 17,
+      "problem": "The caption 'BOP, PULA!' is Pip's line, but the shot is a tilted close on Bento lying down. Viewers will think Bento gave the command.",
+      "fix": "Cut to Pip pointing at Bop for the command, then go wide on Bop jumping.",
+      "severity": "major"
+     },
+     {
+      "t": 19,
+      "problem": "Pip's 'Viu? Um anjinho.' plays over an extreme close of Moss whose eyes are cut off at the top (by 19.5–20.0 only his mouth and torso fill the frame). It's the wrong speaker, and it's unreadable for about 1.5s.",
+      "fix": "Play the line on Pip in a medium close, with Bop sitting calmly beside him. Save Moss's reaction for the button at 26.5.",
+      "severity": "major"
+     },
+     {
+      "t": 25,
+      "problem": "The climax explosion is a busy wide shot. Moss blurs past, confetti fills the frame, and a figure in a cowboy hat appears that we've never seen. We can't tell who popped or who got hit. At 23.5, Pip's 'SOU EU!' also sits on Moss's shot.",
+      "fix": "Hold 'SOU EU!' on Pip. Then cut to a medium on Bop swelling, and a wide where Moss is clearly blasted. The surprise lands only if the cause is visible.",
+      "severity": "major"
+     }
+    ],
+    "best_moment": 27,
+    "score": 4,
+    "voided_issues": [],
+    "blocking": [
+     {
+      "t": 6,
+      "problem": "Pip yells the 'PERIGOSO!' payoff while lying face-down with his head turned away. For 2.5s (5.0–7.5) we hold the same angle on the back of his head and his orange shirt, so we never see his face or what blew up.",
+      "fix": "Cut to a low close on Pip's face from the house side, dazed with soot, as he says 'PERIGOSO!'. Trim the hold to about 1s.",
+      "severity": "major"
+     },
+     {
+      "t": 4.5,
+      "problem": "Moss says 'Ele é pequeno' but only half his head shows, cut off at the right edge and soft. Confetti covers the frame, and Bop is a small blur on the left.",
+      "fix": "Use a medium two-shot of Moss on the left looking down at Bop on the right, with Moss's whole face in frame.",
+      "severity": "major"
+     },
+     {
+      "t": 15.5,
+      "problem": "Pip's 'Relaxa, ele me obedece' reuses the same angle on his back as 6.0, so it plays like a jump cut. Pip still doesn't show his face while he talks.",
+      "fix": "Shoot from the opposite side: a close on Pip propped on an elbow, with his face toward camera, smug, as he speaks.",
+      "severity": "major"
+     },
+     {
+      "t": 17,
+      "problem": "The caption 'BOP, PULA!' is Pip's line, but the shot is a tilted close on Bento lying down. Viewers will think Bento gave the command.",
+      "fix": "Cut to Pip pointing at Bop for the command, then go wide on Bop jumping.",
+      "severity": "major"
+     },
+     {
+      "t": 19,
+      "problem": "Pip's 'Viu? Um anjinho.' plays over an extreme close of Moss whose eyes are cut off at the top (by 19.5–20.0 only his mouth and torso fill the frame). It's the wrong speaker, and it's unreadable for about 1.5s.",
+      "fix": "Play the line on Pip in a medium close, with Bop sitting calmly beside him. Save Moss's reaction for the button at 26.5.",
+      "severity": "major"
+     },
+     {
+      "t": 25,
+      "problem": "The climax explosion is a busy wide shot. Moss blurs past, confetti fills the frame, and a figure in a cowboy hat appears that we've never seen. We can't tell who popped or who got hit. At 23.5, Pip's 'SOU EU!' also sits on Moss's shot.",
+      "fix": "Hold 'SOU EU!' on Pip. Then cut to a medium on Bop swelling, and a wide where Moss is clearly blasted. The surprise lands only if the cause is visible.",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "video": "video_r1.mp4",
+   "lufs": -14.2,
+   "score": 4,
+   "swipe": 7,
+   "blocking": 6,
+   "review": {
+    "first_impression": "A close shot of an angry blocky kid with his arm out, blocking the way, and \"NINGUÉM PASSA\". The pose and expression are clear and work as a hook. Bop, the small blob, is half cut off at the bottom of the frame at 0.0, and the frame doesn't change much until the pop at 4.0.",
+    "swipe_second": 7,
+    "issues": [
+     {
+      "t": 6.5,
+      "problem": "Pip's punchline \"Pequeno e PERIGOSO!\" (5.0–7.5) plays over a huge foreground of Bento's purple legs. Pip lies behind them, his face blocked, and the shot stays nearly the same for 2.5 seconds. The joke has no face behind it, and the picture goes static.",
+      "fix": "Cut at 5.0 to a low close shot on Pip lying on the ground, face toward camera and covered in confetti, for \"PERIGOSO!\". Keep Bento's legs out of the frame or soft at the frame edge.",
+      "severity": "fatal"
+     },
+     {
+      "t": 9.5,
+      "problem": "Bento says \"NOVA REGRA:\" but he has walked out of frame. From 9.5 to 10.0 we see an empty house wall and a blurry hand in the foreground, so we hear a voice with no one on screen.",
+      "fix": "Pan with Bento as he walks, or cut at 9.3 straight to the medium close shot from 10.5, so he stays in frame for the whole announcement.",
+      "severity": "major"
+     },
+     {
+      "t": 16,
+      "problem": "Pip says \"Relaxa, ele me obedece\" (15.2–17) over the blurry green back of Moss's body. Pip isn't anywhere in the frame, and Bento is a small shape in the background.",
+      "fix": "Use a close shot of Pip, the one from 17.0 that has his face showing, starting at 15.2. Or use a two-shot over Moss's shoulder that shows Pip's face and Bop.",
+      "severity": "major"
+     },
+     {
+      "t": 20.5,
+      "problem": "The \"Bop, pula!\" payoff turns into a whip-pan blur from 20.0 to 20.5, then cuts to a wide shot where Pip is tiny (21.0). We can't see what Bop did or who it hit.",
+      "fix": "Use a locked wide shot from the side, held for about 1 second, so we see Bop jump and land. Then cut to Pip's reaction at 21.5.",
+      "severity": "major"
+     },
+     {
+      "t": 24.5,
+      "problem": "The second pop happens at the left frame edge as a blur of confetti, and from 25.0 to 26.0 a distant wide shot follows with Moss smeared by motion blur. The climax is hard to read: it isn't clear who or what popped.",
+      "fix": "Center the pop in a medium shot and let it hold for about 0.5 seconds before cutting to the aftermath.",
+      "severity": "major"
+     },
+     {
+      "t": 28,
+      "problem": "The ending (27.5–29.1) holds on Moss turned away, showing a blank, featureless head, and Pip's face is cut off by the left edge. It's a dead, static ending of almost 2 seconds that looks like his face is missing.",
+      "fix": "Cut at 27.7, right after \"Um anjinho\", while Moss's deadpan face (27.0) still faces the camera. Or end on a close shot of Pip's reaction instead.",
+      "severity": "major"
+     }
+    ],
+    "best_moment": 12.5,
+    "score": 4,
+    "voided_issues": [],
+    "blocking": [
+     {
+      "t": 6.5,
+      "problem": "Pip's punchline \"Pequeno e PERIGOSO!\" (5.0–7.5) plays over a huge foreground of Bento's purple legs. Pip lies behind them, his face blocked, and the shot stays nearly the same for 2.5 seconds. The joke has no face behind it, and the picture goes static.",
+      "fix": "Cut at 5.0 to a low close shot on Pip lying on the ground, face toward camera and covered in confetti, for \"PERIGOSO!\". Keep Bento's legs out of the frame or soft at the frame edge.",
+      "severity": "fatal"
+     },
+     {
+      "t": 9.5,
+      "problem": "Bento says \"NOVA REGRA:\" but he has walked out of frame. From 9.5 to 10.0 we see an empty house wall and a blurry hand in the foreground, so we hear a voice with no one on screen.",
+      "fix": "Pan with Bento as he walks, or cut at 9.3 straight to the medium close shot from 10.5, so he stays in frame for the whole announcement.",
+      "severity": "major"
+     },
+     {
+      "t": 16,
+      "problem": "Pip says \"Relaxa, ele me obedece\" (15.2–17) over the blurry green back of Moss's body. Pip isn't anywhere in the frame, and Bento is a small shape in the background.",
+      "fix": "Use a close shot of Pip, the one from 17.0 that has his face showing, starting at 15.2. Or use a two-shot over Moss's shoulder that shows Pip's face and Bop.",
+      "severity": "major"
+     },
+     {
+      "t": 20.5,
+      "problem": "The \"Bop, pula!\" payoff turns into a whip-pan blur from 20.0 to 20.5, then cuts to a wide shot where Pip is tiny (21.0). We can't see what Bop did or who it hit.",
+      "fix": "Use a locked wide shot from the side, held for about 1 second, so we see Bop jump and land. Then cut to Pip's reaction at 21.5.",
+      "severity": "major"
+     },
+     {
+      "t": 24.5,
+      "problem": "The second pop happens at the left frame edge as a blur of confetti, and from 25.0 to 26.0 a distant wide shot follows with Moss smeared by motion blur. The climax is hard to read: it isn't clear who or what popped.",
+      "fix": "Center the pop in a medium shot and let it hold for about 0.5 seconds before cutting to the aftermath.",
+      "severity": "major"
+     },
+     {
+      "t": 28,
+      "problem": "The ending (27.5–29.1) holds on Moss turned away, showing a blank, featureless head, and Pip's face is cut off by the left edge. It's a dead, static ending of almost 2 seconds that looks like his face is missing.",
+      "fix": "Cut at 27.7, right after \"Um anjinho\", while Moss's deadpan face (27.0) still faces the camera. Or end on a close shot of Pip's reaction instead.",
+      "severity": "major"
+     }
+    ]
+   }
+  }
+ ],
+ "unstageable": [
+  {
+   "i": 1,
+   "reason": "Confetti rain and the 'balloon inflating' / confetti SFX: no confetti effect or confetti sound in the vocabulary. Puff and pop carry their own automatic sounds. To make sure the pop reaches Bento, he walks up to Bop, who is standing in front of the door, instead of toward the door itself."
+  },
+  {
+   "i": 2,
+   "reason": "Moss's half-closed eyes: there is no eyelid control. I used brows down to suggest it."
+  },
+  {
+   "i": 5,
+   "reason": "Bento is supposed to fall face down, but knocked_over always lands him on his back, face up. There is also no confetti falling on him."
+  },
+  {
+   "i": 6,
+   "reason": "Close-up of Bento face down with his cheek on the grass: he is lying on his back from the knock-over. I shot it low on him lying face up."
+  },
+  {
+   "i": 10,
+   "reason": "The beat asks for two shots (a low-angle close-up of Bop, then a snap zoom on Pip's face). A beat gets only one shot, and punch only works on the last word of a dialogue line, so it can't be used on this silent beat. I staged only the low push-in on Bop; Pip's raised brows will not be seen up close. Pip 'freezing mid-step' is implied by giving him no movement."
+  },
+  {
+   "i": 11,
+   "reason": "I'm not sure Bop stays puffed up from #10 until he pops in #12. Splitting this beat or adding another puff there may be needed to keep the threat on screen."
+  },
+  {
+   "i": 13,
+   "reason": "'Pip follows him only with his eyes': look will probably turn his head, not just his eyes."
+  },
+  {
+   "i": 14,
+   "reason": "Moss can't go inside the house. He turns and walks to the door but stays visible at it. Half-closed eyes are suggested with brows down."
+  }
+ ],
+ "qc": {
+  "passed": true,
+  "fails": [],
+  "warnings": [
+   "shot 4.97-7.57s is 2.59s long",
+   "shot 7.57-10.23s is 2.66s long",
+   "shot 26.35-29.08s is 2.73s long"
+  ],
+  "shots": 18,
+  "avg_shot_s": 1.62,
+  "runtime_s": 29.079
+ },
+ "best": "video.mp4"
+}

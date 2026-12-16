@@ -1,0 +1,83 @@
+{
+ "first_impression": "A close shot of an angry blocky kid with his arm out, blocking the way, and \"NINGUÉM PASSA\". The pose and expression are clear and work as a hook. Bop, the small blob, is half cut off at the bottom of the frame at 0.0, and the frame doesn't change much until the pop at 4.0.",
+ "swipe_second": 7,
+ "issues": [
+  {
+   "t": 6.5,
+   "problem": "Pip's punchline \"Pequeno e PERIGOSO!\" (5.0–7.5) plays over a huge foreground of Bento's purple legs. Pip lies behind them, his face blocked, and the shot stays nearly the same for 2.5 seconds. The joke has no face behind it, and the picture goes static.",
+   "fix": "Cut at 5.0 to a low close shot on Pip lying on the ground, face toward camera and covered in confetti, for \"PERIGOSO!\". Keep Bento's legs out of the frame or soft at the frame edge.",
+   "severity": "fatal"
+  },
+  {
+   "t": 9.5,
+   "problem": "Bento says \"NOVA REGRA:\" but he has walked out of frame. From 9.5 to 10.0 we see an empty house wall and a blurry hand in the foreground, so we hear a voice with no one on screen.",
+   "fix": "Pan with Bento as he walks, or cut at 9.3 straight to the medium close shot from 10.5, so he stays in frame for the whole announcement.",
+   "severity": "major"
+  },
+  {
+   "t": 16,
+   "problem": "Pip says \"Relaxa, ele me obedece\" (15.2–17) over the blurry green back of Moss's body. Pip isn't anywhere in the frame, and Bento is a small shape in the background.",
+   "fix": "Use a close shot of Pip, the one from 17.0 that has his face showing, starting at 15.2. Or use a two-shot over Moss's shoulder that shows Pip's face and Bop.",
+   "severity": "major"
+  },
+  {
+   "t": 20.5,
+   "problem": "The \"Bop, pula!\" payoff turns into a whip-pan blur from 20.0 to 20.5, then cuts to a wide shot where Pip is tiny (21.0). We can't see what Bop did or who it hit.",
+   "fix": "Use a locked wide shot from the side, held for about 1 second, so we see Bop jump and land. Then cut to Pip's reaction at 21.5.",
+   "severity": "major"
+  },
+  {
+   "t": 24.5,
+   "problem": "The second pop happens at the left frame edge as a blur of confetti, and from 25.0 to 26.0 a distant wide shot follows with Moss smeared by motion blur. The climax is hard to read: it isn't clear who or what popped.",
+   "fix": "Center the pop in a medium shot and let it hold for about 0.5 seconds before cutting to the aftermath.",
+   "severity": "major"
+  },
+  {
+   "t": 28,
+   "problem": "The ending (27.5–29.1) holds on Moss turned away, showing a blank, featureless head, and Pip's face is cut off by the left edge. It's a dead, static ending of almost 2 seconds that looks like his face is missing.",
+   "fix": "Cut at 27.7, right after \"Um anjinho\", while Moss's deadpan face (27.0) still faces the camera. Or end on a close shot of Pip's reaction instead.",
+   "severity": "major"
+  }
+ ],
+ "best_moment": 12.5,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 6.5,
+   "problem": "Pip's punchline \"Pequeno e PERIGOSO!\" (5.0–7.5) plays over a huge foreground of Bento's purple legs. Pip lies behind them, his face blocked, and the shot stays nearly the same for 2.5 seconds. The joke has no face behind it, and the picture goes static.",
+   "fix": "Cut at 5.0 to a low close shot on Pip lying on the ground, face toward camera and covered in confetti, for \"PERIGOSO!\". Keep Bento's legs out of the frame or soft at the frame edge.",
+   "severity": "fatal"
+  },
+  {
+   "t": 9.5,
+   "problem": "Bento says \"NOVA REGRA:\" but he has walked out of frame. From 9.5 to 10.0 we see an empty house wall and a blurry hand in the foreground, so we hear a voice with no one on screen.",
+   "fix": "Pan with Bento as he walks, or cut at 9.3 straight to the medium close shot from 10.5, so he stays in frame for the whole announcement.",
+   "severity": "major"
+  },
+  {
+   "t": 16,
+   "problem": "Pip says \"Relaxa, ele me obedece\" (15.2–17) over the blurry green back of Moss's body. Pip isn't anywhere in the frame, and Bento is a small shape in the background.",
+   "fix": "Use a close shot of Pip, the one from 17.0 that has his face showing, starting at 15.2. Or use a two-shot over Moss's shoulder that shows Pip's face and Bop.",
+   "severity": "major"
+  },
+  {
+   "t": 20.5,
+   "problem": "The \"Bop, pula!\" payoff turns into a whip-pan blur from 20.0 to 20.5, then cuts to a wide shot where Pip is tiny (21.0). We can't see what Bop did or who it hit.",
+   "fix": "Use a locked wide shot from the side, held for about 1 second, so we see Bop jump and land. Then cut to Pip's reaction at 21.5.",
+   "severity": "major"
+  },
+  {
+   "t": 24.5,
+   "problem": "The second pop happens at the left frame edge as a blur of confetti, and from 25.0 to 26.0 a distant wide shot follows with Moss smeared by motion blur. The climax is hard to read: it isn't clear who or what popped.",
+   "fix": "Center the pop in a medium shot and let it hold for about 0.5 seconds before cutting to the aftermath.",
+   "severity": "major"
+  },
+  {
+   "t": 28,
+   "problem": "The ending (27.5–29.1) holds on Moss turned away, showing a blank, featureless head, and Pip's face is cut off by the left edge. It's a dead, static ending of almost 2 seconds that looks like his face is missing.",
+   "fix": "Cut at 27.7, right after \"Um anjinho\", while Moss's deadpan face (27.0) still faces the camera. Or end on a close shot of Pip's reaction instead.",
+   "severity": "major"
+  }
+ ]
+}
