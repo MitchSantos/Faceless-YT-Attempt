@@ -1,0 +1,83 @@
+{
+ "first_impression": "The first frame is a close-up of Pip walking toward the camera with Moss behind him. It's readable and the face is clear, but nothing happens yet. Bop is just a pale blur cut off at the bottom edge, so a kid sees a guy walking at them and doesn't know about the slime. The hook only shows up at 3.5s, when Bop fills the frame.",
+ "swipe_second": 14,
+ "issues": [
+  {
+   "t": 21,
+   "problem": "The whole frame is black after the whip-pan blur at 20.5s, right before Pip's 'Bop!' line. It looks like a broken render or a dropped clip.",
+   "fix": "Cut that frame. Go straight from the 20.0s ground shot to a medium shot of Pip at 21.5s, or end the whip pan on a frame that has an image in it.",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "For 2 seconds (13.5–15.0s) Bento says 'Regra cancelada' while we look at the back of his head as he lies face-down, filling the frame. We don't see his face, and the picture doesn't change. Before that, at 12.5–13.0s, the blast that knocked him over happens behind his fallen body, so we never see Bop pop him. This is the main gag and it's lost.",
+   "fix": "At 12.0s cut to a wide shot of Bop next to Bento, with Bento still standing, so we see the pop. Then use a low close-up of Bento's face, upside down on the grass, for 'Regra cancelada'.",
+   "severity": "fatal"
+  },
+  {
+   "t": 15.5,
+   "problem": "Pip says 'Relaxa, ele me obedece. Bop, pula!' (15.5–18.0s), but the shots are on Moss: first walking with his head cut off at the top, then a close-up of him at 17.0s. Pip is a tiny shape lying in the background. We're on the wrong speaker for 2.5s.",
+   "fix": "Use a close-up of Pip lying on the ground and talking with confidence, then cut to Bop on 'pula!'. Save the Moss close-up for his reaction.",
+   "severity": "major"
+  },
+  {
+   "t": 21.5,
+   "problem": "The speaker in 21.5–23.0s and again in 26.5–29.0s has a blank beige face with no eyes or mouth. It looks like a missing face or a model error, so his big 'Eu não sou ninguém! Sou EU!' line has no expression. At 23.0s his head is also blurred and cut off at the top.",
+   "fix": "Fix the face rig or re-render the shot. Frame a medium close-up from slightly lower so the whole head stays in frame while he leans in.",
+   "severity": "major"
+  },
+  {
+   "t": 9.5,
+   "problem": "Bento says 'Nova regra:' but at 9.5–10.0s the shot cuts back to Pip lying in the same tilted close-up as 5.0–7.5s. That's the wrong speaker, and it repeats a shot we've already seen. Just before it, at 9.0s, Bento is a motion blur with his head out of frame.",
+   "fix": "Stay on Bento for the whole announcement: a medium shot from 8.0s, then push in on 'proibido'. Make sure his head stays in frame while he steps forward.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "Moss says the closing line 'Um anjinho', but the shot is on the faceless guy in the foreground. Moss is hidden behind him with his face cut off. The shot holds without changing for 2.5s, to 29.0s, so the ending doesn't land. The payoff blast at 25.0s is also tiny and far away, with Bento's legs covering the foreground.",
+   "fix": "Get closer to the pop at 25.0s with a medium shot of Bop and the victim. Then use a close-up of Moss's deadpan face for 'Um anjinho' and cut out on it by 28.0s.",
+   "severity": "major"
+  }
+ ],
+ "best_moment": 11.5,
+ "score": 3,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 21,
+   "problem": "The whole frame is black after the whip-pan blur at 20.5s, right before Pip's 'Bop!' line. It looks like a broken render or a dropped clip.",
+   "fix": "Cut that frame. Go straight from the 20.0s ground shot to a medium shot of Pip at 21.5s, or end the whip pan on a frame that has an image in it.",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "For 2 seconds (13.5–15.0s) Bento says 'Regra cancelada' while we look at the back of his head as he lies face-down, filling the frame. We don't see his face, and the picture doesn't change. Before that, at 12.5–13.0s, the blast that knocked him over happens behind his fallen body, so we never see Bop pop him. This is the main gag and it's lost.",
+   "fix": "At 12.0s cut to a wide shot of Bop next to Bento, with Bento still standing, so we see the pop. Then use a low close-up of Bento's face, upside down on the grass, for 'Regra cancelada'.",
+   "severity": "fatal"
+  },
+  {
+   "t": 15.5,
+   "problem": "Pip says 'Relaxa, ele me obedece. Bop, pula!' (15.5–18.0s), but the shots are on Moss: first walking with his head cut off at the top, then a close-up of him at 17.0s. Pip is a tiny shape lying in the background. We're on the wrong speaker for 2.5s.",
+   "fix": "Use a close-up of Pip lying on the ground and talking with confidence, then cut to Bop on 'pula!'. Save the Moss close-up for his reaction.",
+   "severity": "major"
+  },
+  {
+   "t": 21.5,
+   "problem": "The speaker in 21.5–23.0s and again in 26.5–29.0s has a blank beige face with no eyes or mouth. It looks like a missing face or a model error, so his big 'Eu não sou ninguém! Sou EU!' line has no expression. At 23.0s his head is also blurred and cut off at the top.",
+   "fix": "Fix the face rig or re-render the shot. Frame a medium close-up from slightly lower so the whole head stays in frame while he leans in.",
+   "severity": "major"
+  },
+  {
+   "t": 9.5,
+   "problem": "Bento says 'Nova regra:' but at 9.5–10.0s the shot cuts back to Pip lying in the same tilted close-up as 5.0–7.5s. That's the wrong speaker, and it repeats a shot we've already seen. Just before it, at 9.0s, Bento is a motion blur with his head out of frame.",
+   "fix": "Stay on Bento for the whole announcement: a medium shot from 8.0s, then push in on 'proibido'. Make sure his head stays in frame while he steps forward.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "Moss says the closing line 'Um anjinho', but the shot is on the faceless guy in the foreground. Moss is hidden behind him with his face cut off. The shot holds without changing for 2.5s, to 29.0s, so the ending doesn't land. The payoff blast at 25.0s is also tiny and far away, with Bento's legs covering the foreground.",
+   "fix": "Get closer to the pop at 25.0s with a medium shot of Bop and the victim. Then use a close-up of Moss's deadpan face for 'Um anjinho' and cut out on it by 28.0s.",
+   "severity": "major"
+  }
+ ]
+}
