@@ -57,7 +57,7 @@ def box(name: str, size, color: str, parent=None, loc=(0, 0, 0), anchor="center"
     if bevel:
         mod = ob.modifiers.new("bevel", "BEVEL")
         mod.width = min(bevel, min(size) * 0.45)
-        mod.segments = 3
+        mod.segments = 2
         mod.limit_method = "NONE"
     for p in ob.data.polygons:
         p.use_smooth = True
@@ -169,21 +169,89 @@ class Character:
             self.key(self.torso, "rotation_euler", sec(t), (0, 0.012 * energy * math.sin(ph * 0.5), 0.02 * energy * math.sin(ph * 0.5)))
             t += 0.4
 
-    def talk(self, t0: float, t1: float, text: str, loud: bool = False):
+    def talk(self, t0: float, t1: float, text: str, loud: bool = False, words: list | None = None):
+        """Lip-sync. With ElevenLabs word timings the mouth opens per syllable inside each real word."""
         vow = "aeiouáéíóúâêôãõy"
-        syl = max(1, sum(1 for i, ch in enumerate(text.lower()) if ch in vow and (i == 0 or text.lower()[i - 1] not in vow)))
-        step = (t1 - t0) / syl
-        for i in range(syl):
-            ts = t0 + i * step
-            self.key(self.mouth, "scale", sec(ts), (1, 1, 1))
-            self.key(self.mouth, "scale", sec(ts + step * 0.45), (1.1 if loud else 1, 1, 3.2 if loud else 2.4))
-        self.key(self.mouth, "scale", sec(t1), (1, 1, 1))
-        # head nods on stressed beats
-        n = max(1, int((t1 - t0) / 0.6))
-        for i in range(n + 1):
-            ts = t0 + i * (t1 - t0) / n
-            self.key(self.neck, "rotation_euler", sec(ts), ((0.08 if i % 2 else -0.03) * (1.6 if loud else 1), 0, 0.03 * math.sin(i)))
-        self.key(self.neck, "rotation_euler", sec(t1 + 0.2), (0, 0, 0))
+        nsyl = lambda w: max(1, sum(1 for i, ch in enumerate(w.lower()) if ch in vow and (i == 0 or w.lower()[i - 1] not in vow)))  # noqa: E731
+        spans = [(t0 + w["s"], t0 + w["e"], w["w"]) for w in words] if words else [(t0, t1, text)]
+        open_z = 3.2 if loud else 2.4
+        for ws, we, w in spans:
+            n = nsyl(w)
+            step = max((we - ws) / n, 0.06)
+            for i in range(n):
+                ts = ws + i * step
+                self.key(self.mouth, "scale", sec(ts), (1, 1, 1.15))
+                self.key(self.mouth, "scale", sec(ts + step * 0.5), (1.1 if loud else 1, 1, open_z * (1.15 if i == n - 1 else 1)))
+            self.key(self.mouth, "scale", sec(we), (1, 1, 1.15))
+        self.key(self.mouth, "scale", sec(t1 + 0.05), (1, 1, 1))
+        # head nods land on word starts (X rotation only)
+        for k, (ws, _, _) in enumerate(spans[::2]):
+            self.neck.rotation_euler.x = (0.09 if k % 2 else -0.03) * (1.6 if loud else 1)
+            self.neck.keyframe_insert("rotation_euler", index=0, frame=sec(ws))
+        self.neck.rotation_euler.x = 0
+        self.neck.keyframe_insert("rotation_euler", index=0, frame=sec(t1 + 0.2))
+
+    def look(self, t: float, target, ease: float = 0.12):
+        """Turn the head toward a world point (Z only), plus a matching eye dart."""
+        here = self.root.matrix_world.translation
+        d = Vector(target) - here
+        yaw = math.atan2(d.x, -d.y) - self.root.rotation_euler.z
+        yaw = max(-0.9, min(0.9, yaw))
+        self.neck.keyframe_insert("rotation_euler", index=2, frame=sec(t))
+        self.neck.rotation_euler.z = yaw
+        self.neck.keyframe_insert("rotation_euler", index=2, frame=sec(t + ease))
+
+    def jump(self, t: float, height: float = 0.6, dur: float = 0.45):
+        """Anticipation squash, stretch on take-off, squash on landing."""
+        h = self.hips
+        base = h.location.z
+        for dt, z, sq in [(0, base, 1), (0.08, base - 0.08, 0.85), (0.14, base + 0.1, 1.15), (dur / 2 + 0.1, base + height, 1.05),
+                          (dur + 0.1, base, 0.85), (dur + 0.2, base, 1.0)]:
+            h.location.z = z
+            h.keyframe_insert("location", index=2, frame=sec(t + dt))
+            self.root.scale.z = self.root.scale.x * sq
+            self.root.keyframe_insert("scale", index=2, frame=sec(t + dt))
+        h.location.z = base
+
+    def nod(self, t: float, n: int = 2):
+        for i in range(n):
+            self.neck.rotation_euler.x = 0.25
+            self.neck.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * 0.25))
+            self.neck.rotation_euler.x = -0.05
+            self.neck.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * 0.25 + 0.12))
+        self.neck.rotation_euler.x = 0
+        self.neck.keyframe_insert("rotation_euler", index=0, frame=sec(t + n * 0.25 + 0.1))
+
+    def shake_head(self, t: float, n: int = 3):
+        base = self.neck.rotation_euler.z
+        self.neck.keyframe_insert("rotation_euler", index=2, frame=sec(t))
+        for i in range(n):
+            self.neck.rotation_euler.z = base + (0.35 if i % 2 == 0 else -0.35)
+            self.neck.keyframe_insert("rotation_euler", index=2, frame=sec(t + 0.1 + i * 0.13))
+        self.neck.rotation_euler.z = base
+        self.neck.keyframe_insert("rotation_euler", index=2, frame=sec(t + 0.1 + n * 0.13))
+
+    def walk(self, t: float, to, dur: float):
+        r = self.root
+        r.keyframe_insert("location", frame=sec(t))
+        start = r.location.copy()
+        r.location = (to[0], to[1], start.z)
+        r.keyframe_insert("location", frame=sec(t + dur))
+        steps = max(2, int(dur / 0.25))
+        for i in range(steps + 1):
+            a = 0.6 * (1 if i % 2 else -1) if i < steps else 0
+            self.leg_l.rotation_euler.x = a
+            self.leg_r.rotation_euler.x = -a
+            self.leg_l.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
+            self.leg_r.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
+            self.hips.location.z = 0.8 + (0.06 if i % 2 else 0)
+            self.hips.keyframe_insert("location", index=2, frame=sec(t + i * dur / steps))
+        self.hips.location.z = 0.8
+
+    def turn(self, t: float, facing_deg: float, ease: float = 0.2):
+        self.root.keyframe_insert("rotation_euler", index=2, frame=sec(t))
+        self.root.rotation_euler.z = math.radians(facing_deg)
+        self.root.keyframe_insert("rotation_euler", index=2, frame=sec(t + ease))
 
     def pose(self, t: float, name: str, hold: float = 0.0, ease: float = 0.15):
         poses = {
@@ -257,6 +325,16 @@ class Popper:
         for sx in (-0.15, 0.15):
             box(f"{name}_foot{sx}", (0.16, 0.2, 0.08), "#6fcfb2", self.root, (sx, -0.05, 0.02), bevel=0.03)
 
+    def hop(self, t: float, height: float = 0.3):
+        r = self.root
+        z = r.location.z
+        for dt, dz, sq in [(0, 0, 1), (0.06, 0, 0.8), (0.16, height, 1.15), (0.3, 0, 0.85), (0.38, 0, 1)]:
+            r.location.z = z + dz
+            r.keyframe_insert("location", index=2, frame=sec(t + dt))
+            self.body.scale = (1 / sq ** 0.5, 1 / sq ** 0.5, sq)
+            self.body.keyframe_insert("scale", frame=sec(t + dt))
+        r.location.z = z
+
     def puff(self, t0: float, t1: float):
         """Trembling inflation: the 'uh-oh' beat."""
         n = int((t1 - t0) / 0.08)
@@ -312,9 +390,21 @@ def world(seed: int = 1, size: int = 14):
     w = bpy.data.worlds.new("sky")
     sc.world = w
     w.use_nodes = True
-    bg = w.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.42, 0.66, 0.98, 1)
-    bg.inputs["Strength"].default_value = 0.9
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
+    bg.inputs["Strength"].default_value = 1.0
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    ramp.color_ramp.elements[0].position = 0.5
+    ramp.color_ramp.elements[0].color = (0.85, 0.92, 1.0, 1)   # pale horizon
+    ramp.color_ramp.elements[1].position = 0.85
+    ramp.color_ramp.elements[1].color = (0.18, 0.45, 0.95, 1)  # deep blue zenith
+    for i, (cx, cy, cz, sx) in enumerate([(-7, 16, 7, 4), (5, 20, 9, 6), (12, 14, 6, 3), (-14, 22, 10, 5)]):
+        box(f"cloud{i}", (sx, 1.5, 0.9), "#ffffff", None, (cx, cy, cz), bevel=0.3, rough=1.0, emit=0.4)
     # ground: a grid of blocks with two grass tones, on a floating island
     greens = ["#6fc24a", "#62b343", "#78cc52"]
     for x in range(-size // 2, size // 2):
@@ -352,22 +442,36 @@ def world(seed: int = 1, size: int = 14):
     fill.data.color = (0.75, 0.85, 1.0)
     fill.location = (-4, -6, 4)
     fill.rotation_euler = (math.radians(60), 0, math.radians(-35))
+    rim = bpy.data.objects.new("rim", bpy.data.lights.new("rim", "AREA"))
+    sc.collection.objects.link(rim)
+    rim.data.energy = 400
+    rim.data.size = 4
+    rim.data.color = (1.0, 0.9, 0.75)
+    rim.location = (3, 6, 4.5)
+    rim.rotation_euler = (math.radians(-60), 0, math.radians(150))
 
 
 # ---------------------------------------------------------------- cameras
 def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: float = 0.0,
-         push: float = 0.15, height: float | None = None, focus=None):
+         push: float = 0.15, height: float | None = None, focus=None, whip_in: bool = False, whip_out: bool = False):
     """One camera per shot; timeline markers cut between them.
 
-    kind: close | medium | wide | reaction (snappy push-in on a deadpan face)
-    side: -1..1 swings the camera around the subject for angle variety.
+    kind: close | medium | two | wide | reaction | low (hero angle, looking up).
+    Close framings aim BELOW the face so the face sits in the upper half of a vertical frame,
+    leaving the lower third free for captions.
     """
     # vertical frames: the sensor fits the HEIGHT, so horizontal field of view is narrow. Lenses are wide on purpose.
-    dist, lens, h = {"close": (3.0, 24, 2.15), "medium": (4.6, 20, 1.45), "wide": (5.6, 16, 1.9),
-                     "reaction": (2.6, 26, 2.1)}[kind]
+    dist, lens, h, aim_dz = {"close": (2.9, 24, 2.15, -0.3), "reaction": (2.5, 26, 2.1, -0.28),
+                             "medium": (4.0, 20, 1.6, -0.3), "two": (4.4, 18, 1.5, -0.1),
+                             "wide": (5.6, 16, 1.9, 0.0), "low": (3.2, 18, 0.5, 0.3)}[kind]
+    tgt = target if isinstance(target, Vector) else Vector(target)
+    if tgt.z < 1.2 and kind in ("close", "reaction", "low"):   # small or lying subject: get down to its level
+        h, aim_dz = tgt.z + (0.25 if kind == "low" else 0.55), 0.0
+        dist *= 0.8
+    elif kind in ("close", "reaction"):
+        h = tgt.z + 0.05
     if height is not None:
         h = height
-    tgt = target if isinstance(target, Vector) else Vector(target)
     ang = side * 0.6
     pos0 = tgt + Vector((math.sin(ang) * dist, -math.cos(ang) * dist, 0))
     pos0.z = h
@@ -375,24 +479,25 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     cam_data.lens = lens
     cam = bpy.data.objects.new(name, cam_data)
     bpy.context.scene.collection.objects.link(cam)
-    aim = tgt + Vector((0, 0, h * 0.25 if kind == "wide" else 0))
-    aim.z = max(aim.z, tgt.z)
+    aim = tgt + Vector((0, 0, aim_dz))
 
-    def look(p):
-        d = aim - p
-        cam.location = p
-        cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    def rot_for(p):
+        return (aim - p).to_track_quat("-Z", "Y").to_euler()
 
-    look(pos0)
-    cam.keyframe_insert("location", frame=sec(t0))
-    cam.keyframe_insert("rotation_euler", frame=sec(t0))
     pos1 = pos0 + (aim - pos0).normalized() * (dist * push)
-    look(pos1)
-    cam.keyframe_insert("location", frame=sec(t1))
-    cam.keyframe_insert("rotation_euler", frame=sec(t1))
-    for fc in cam.animation_data.action.fcurves if hasattr(cam.animation_data.action, "fcurves") else []:
-        for kp in fc.keyframe_points:
-            kp.interpolation = "SINE"
+    r0, r1 = rot_for(pos0), rot_for(pos1)
+    keys = [(t0, pos0, r0), (t1, pos1, r1)]
+    if whip_in:  # arrive with a fast pan that motion blur smears
+        keys.insert(0, (t0, pos0, (r0.x, r0.y, r0.z - 0.7)))
+        keys[1] = (t0 + 0.12, pos0, r0)
+    if whip_out:
+        keys[-1] = (t1 - 0.12, pos1, r1)
+        keys.append((t1, pos1, (r1.x, r1.y, r1.z + 0.7)))
+    for t, p, r in keys:
+        cam.location = p
+        cam.rotation_euler = r
+        cam.keyframe_insert("location", frame=sec(t))
+        cam.keyframe_insert("rotation_euler", frame=sec(t))
     cam_data.dof.use_dof = kind in ("close", "reaction")
     cam_data.dof.aperture_fstop = 2.8
     if focus is not None:
@@ -406,17 +511,51 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     return cam
 
 
+def punch(cam, t: float, amount: float = 1.22, attack: float = 0.14):
+    """Snap zoom on a punch word: focal length jumps, then holds."""
+    d = cam.data
+    d.keyframe_insert("lens", frame=sec(t))
+    base = d.lens
+    d.lens = base * amount
+    d.keyframe_insert("lens", frame=sec(t + attack))
+    d.lens = base
+
+
+def shake(cam, t: float, dur: float = 0.4, amp: float = 0.035, seed: int = 1):
+    """Impact shake via lens shift (2D, so it never fights the camera's own move)."""
+    rnd = random.Random(seed)
+    d = cam.data
+    f0, f1 = sec(t), sec(t + dur)
+    d.keyframe_insert("shift_x", frame=f0 - 1)
+    d.keyframe_insert("shift_y", frame=f0 - 1)
+    for f in range(f0, f1 + 1):
+        k = 1 - (f - f0) / max(f1 - f0, 1)
+        d.shift_x = rnd.uniform(-amp, amp) * k
+        d.shift_y = rnd.uniform(-amp, amp) * k
+        d.keyframe_insert("shift_x", frame=f)
+        d.keyframe_insert("shift_y", frame=f)
+    d.shift_x = d.shift_y = 0
+    d.keyframe_insert("shift_x", frame=f1 + 1)
+    d.keyframe_insert("shift_y", frame=f1 + 1)
+
+
 def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion_blur=True):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = samples
+    sc.cycles.use_adaptive_sampling = True
     sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 4
+    sc.cycles.diffuse_bounces = 2
+    sc.cycles.glossy_bounces = 1
+    sc.cycles.transparent_max_bounces = 2
+    sc.render.use_persistent_data = True
     sc.render.resolution_x, sc.render.resolution_y = width, height
     sc.render.fps = FPS
     sc.frame_start, sc.frame_end = 1, sec(t_end)
     sc.render.use_motion_blur = motion_blur
-    sc.render.motion_blur_shutter = 0.4
+    sc.render.motion_blur_shutter = 0.5
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.render.image_settings.file_format = "PNG"

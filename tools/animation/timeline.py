@@ -1,0 +1,216 @@
+"""Staging plan -> exact timeline (pure Python, no Blender), audio first.
+
+The staging plan says WHAT happens (lines, shots, actions). This module decides WHEN, from the real
+ElevenLabs audio, and enforces pacing so every Short is cut tight:
+  - no shot longer than MAX_SHOT; long lines get a reaction cutaway to a listener, then cut back for the punch word
+  - leading silence in each voice clip is trimmed so lines butt up against each other
+  - punch words get a snap zoom; impacts get camera shake; whip transitions get a whoosh
+  - actions get their sound automatically (jump -> boing, pop -> pop, knock-down -> impact ...)
+
+  python3 tools/animation/timeline.py STAGE.json OUT_timeline.json
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import voice  # noqa: E402
+
+MAX_SHOT = 2.0          # seconds; Shorts pacing (hypothesis, tune from retention)
+FIRST_CUT_BY = 1.6      # the hook shot must cut by then
+GAP = 0.08              # default breath between lines
+CHARACTERS = {"pip", "moss", "lumi", "bento"}
+PROPS = {"bop"}
+ACTS = {
+    "pose": {"present", "point", "shrug", "arms_up", "hold_out", "rest"},
+    "look": None, "jump": None, "nod": None, "shake_head": None, "walk": None, "turn": None,
+    "blink": None, "brows": {"up", "flat", "down"}, "knocked_over": None, "frazzle": None,
+    "puff": None, "pop": None, "hop": None,
+}
+AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
+            "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None}
+SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
+
+
+class StageError(ValueError):
+    pass
+
+
+def validate(stage: dict) -> list[str]:
+    errs = []
+    ids = {c["id"] for c in stage.get("cast", [])}
+    for c in stage.get("cast", []):
+        if c["id"] not in CHARACTERS | PROPS:
+            errs.append(f"unknown cast id {c['id']}")
+    for i, b in enumerate(stage.get("beats", [])):
+        if b.get("who") and b["who"] not in ids:
+            errs.append(f"beat {i}: speaker {b['who']} not in cast")
+        if b.get("who") and not b.get("line"):
+            errs.append(f"beat {i}: speaker without a line")
+        if not b.get("who") and not b.get("dur"):
+            errs.append(f"beat {i}: silent beat needs dur")
+        sh = b.get("shot", {})
+        if sh.get("kind") not in SHOT_KINDS:
+            errs.append(f"beat {i}: bad shot kind {sh.get('kind')}")
+        if sh.get("on") not in ids | {"group"}:
+            errs.append(f"beat {i}: shot subject {sh.get('on')} not in cast")
+        for a in b.get("acts", []):
+            if a.get("do") not in ACTS:
+                errs.append(f"beat {i}: unknown act {a.get('do')}")
+            elif ACTS[a["do"]] and a.get("arg") not in ACTS[a["do"]]:
+                errs.append(f"beat {i}: bad arg {a.get('arg')} for {a['do']}")
+            if a.get("who") not in ids:
+                errs.append(f"beat {i}: act by {a.get('who')} not in cast")
+            if a.get("do") in ("puff", "pop", "hop") and a.get("who") not in PROPS:
+                errs.append(f"beat {i}: {a['do']} only works on a Popper")
+        for s in b.get("sfx", []):
+            if not voice_sfx_exists(s["name"]):
+                errs.append(f"beat {i}: unknown sfx {s['name']}")
+    return errs
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SFX_DIRS = [ROOT / "assets/sfx", ROOT / "vendor/kmilo93sd__agent-video-editor/skills/editing-videos/library/sfx",
+            ROOT / "vendor/kmilo93sd__agent-video-editor/skills/editing-videos/library/music"]
+
+
+def sfx_path(name: str) -> Path | None:
+    for d in SFX_DIRS:
+        for ext in (".wav", ".mp3", ".ogg"):
+            p = d / f"{name}{ext}"
+            if p.exists():
+                return p
+    return None
+
+
+def voice_sfx_exists(name: str) -> bool:
+    return sfx_path(name) is not None
+
+
+def plan(stage: dict) -> dict:
+    errs = validate(stage)
+    if errs:
+        raise StageError("; ".join(errs))
+    ids = [c["id"] for c in stage["cast"]]
+    chars = [i for i in ids if i in CHARACTERS]
+    t = 0.05
+    beats, lines, sfx, acts, shots = [], [], [], [], []
+    for i, b in enumerate(stage["beats"]):
+        t += b.get("gap", GAP if i else 0)
+        if b.get("who"):
+            vo = voice.line(b["who"], b["line"])
+            lead = vo["words"][0]["s"] if vo["words"] else 0
+            dur = vo["speech_end"] - lead
+            words = [{"w": w["w"], "s": round(t + w["s"] - lead, 3), "e": round(t + w["e"] - lead, 3)} for w in vo["words"]]
+            lines.append({"who": b["who"], "t0": round(t, 3), "t1": round(t + dur, 3), "caption": vo["caption"],
+                          "words": words, "audio": vo["file"], "audio_at": round(t - lead, 3)})
+        else:
+            dur, words = float(b["dur"]), []
+        t0, t1 = t, t + dur
+        beats.append({"i": i, "t0": round(t0, 3), "t1": round(t1, 3), "who": b.get("who"), "words": words})
+        for a in b.get("acts", []):
+            at = t0 + (dur if a.get("at") == "end" else float(a.get("at", 0)))
+            acts.append({**a, "t": round(at, 3)})
+            if AUTO_SFX.get(a["do"]) and not a.get("silent"):
+                lead_in = 0.9 if a["do"] == "puff" else 0
+                sfx.append({"t": round(max(0, at - lead_in + (0.05 if a["do"] == "puff" else 0)), 3), "name": AUTO_SFX[a["do"]]})
+        for s in b.get("sfx", []):
+            at = t0 + (dur if s.get("at") == "end" else float(s.get("at", 0)))
+            sfx.append({"t": round(at, 3), "name": s["name"]})
+        t = t1 + b.get("hold", 0)
+    end = round(t + stage.get("tail", 0.6), 3)
+
+    # shots: one per beat, spanning to the next beat; split anything longer than MAX_SHOT
+    for k, b in enumerate(stage["beats"]):
+        sh = dict(b["shot"])
+        s0 = 0.0 if k == 0 else beats[k]["t0"] - 0.04   # cut a hair before the line: J-cut feel
+        s1 = beats[k + 1]["t0"] - 0.04 if k + 1 < len(beats) else end
+        words = beats[k]["words"]
+        punch_t = words[-1]["s"] if (b.get("punch") and words) else None
+        segs = [(s0, s1, sh)]
+        if s1 - s0 > MAX_SHOT:
+            listener = b.get("react") or next((c for c in chars if c != b.get("who")), None)
+            if words and listener and len(words) >= 4:
+                mid = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + MAX_SHOT * 0.7)))["s"]
+                back = words[-1]["s"] - 0.05 if punch_t else words[max(len(words) * 2 // 3, 1)]["s"]
+                if back - mid < 0.5:
+                    back = min(s1 - 0.3, mid + 0.8)
+                react = {"kind": "reaction", "on": listener, "side": -sh.get("side", 0) or 0.4}
+                alt = {**sh, "side": -(sh.get("side") or 0.3), "whip_in": False}
+                segs = [(s0, mid, sh), (mid, back, react), (back, s1, alt)]
+                if s1 - back < 0.6:      # no tiny tail shot: stay on the reaction
+                    segs = [(s0, mid, sh), (mid, s1, react)]
+                if mid - s0 < 0.6:       # no tiny head shot either
+                    segs = [(s0, segs[1][1], react)] + segs[2:] if len(segs) > 2 else [(s0, s1, sh)]
+            else:   # no listener/too few words: alternate angles every MAX_SHOT
+                n = int((s1 - s0) // MAX_SHOT) + 1
+                step = (s1 - s0) / n
+                segs = [(s0 + j * step, s0 + (j + 1) * step, {**sh, "side": (sh.get("side") or 0) * (-1) ** j + 0.15 * j,
+                                                             "whip_in": sh.get("whip_in") and j == 0})
+                        for j in range(n)]
+        for (a, c, spec) in segs:
+            shot = {"t0": round(a, 3), "t1": round(c, 3), **spec}
+            if punch_t and a <= punch_t < c:
+                shot["punch_at"] = round(punch_t, 3)
+            if b.get("shake") is not None:
+                st = beats[k]["t0"] + float(b["shake"]) if not isinstance(b["shake"], bool) else beats[k]["t0"]
+                if a <= st < c:
+                    shot["shake_at"] = round(st, 3)
+            shots.append(shot)
+            if spec.get("whip_in"):
+                sfx.append({"t": round(max(0, a - 0.12), 3), "name": "whoosh-short"})
+    # merge back-to-back shots of the same framing (a cut to the identical angle reads as a jump cut)
+    merged = []
+    for sh in shots:
+        if merged and merged[-1]["kind"] == sh["kind"] and merged[-1]["on"] == sh["on"] and not sh.get("whip_in"):
+            prev = merged[-1]
+            prev["t1"] = sh["t1"]
+            for k in ("punch_at", "shake_at"):
+                if sh.get(k) is not None and prev.get(k) is None:
+                    prev[k] = sh[k]
+            continue
+        merged.append(sh)
+    # vary repeated angles on the same subject so cutting back to someone never looks identical
+    seen = {}
+    for sh in merged:
+        key = (sh["kind"], sh["on"])
+        n = seen.get(key, 0)
+        if n:
+            base = float(sh.get("side") or 0.3)
+            sh["side"] = round([base, -base * 0.5, base * 0.4 + 0.2][n % 3], 2)
+        seen[key] = n + 1
+    shots = merged
+    return {"title": stage.get("title", ""), "end": end, "cast": stage["cast"], "beats": beats, "lines": lines,
+            "shots": shots, "acts": acts, "sfx": sorted(sfx, key=lambda s: s["t"]), "music": stage.get("music")}
+
+
+def qc(tl: dict) -> dict:
+    """Deterministic pacing checks on the planned edit."""
+    lens = [s["t1"] - s["t0"] for s in tl["shots"]]
+    fails, warns = [], []
+    if tl["shots"] and tl["shots"][0]["t1"] > FIRST_CUT_BY + 0.01:
+        fails.append(f"first cut at {tl['shots'][0]['t1']:.2f}s (hook shot must cut by {FIRST_CUT_BY}s)")
+    for s, d in zip(tl["shots"], lens):
+        if d > MAX_SHOT + 0.25:
+            warns.append(f"shot {s['t0']:.2f}-{s['t1']:.2f}s is {d:.2f}s long")
+        if d < 0.35:
+            warns.append(f"shot {s['t0']:.2f}s is only {d:.2f}s: may read as a glitch")
+    # dead air: gaps between lines with no sfx or action covering them
+    ls = sorted(tl["lines"], key=lambda l: l["t0"])
+    for a, b in zip(ls, ls[1:]):
+        gap0, gap1 = a["t1"], b["t0"]
+        busy = any(gap0 <= x["t"] <= gap1 for x in tl["sfx"]) or any(gap0 <= x["t"] <= gap1 for x in tl["acts"])
+        if gap1 - gap0 > 0.9 and not busy:
+            fails.append(f"dead air {gap0:.2f}-{gap1:.2f}s: nothing said, heard or happening")
+    return {"passed": not fails, "fails": fails, "warnings": warns, "shots": len(lens),
+            "avg_shot_s": round(sum(lens) / max(len(lens), 1), 2), "runtime_s": tl["end"]}
+
+
+if __name__ == "__main__":
+    st = json.loads(Path(sys.argv[1]).read_text())
+    tl = plan(st)
+    tl["qc"] = qc(tl)
+    Path(sys.argv[2]).write_text(json.dumps(tl, indent=1, ensure_ascii=False))
+    print(json.dumps(tl["qc"], indent=1))

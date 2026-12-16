@@ -1,9 +1,12 @@
 {
-  "_note": "One voice per character, locked. Premade ElevenLabs voices for the test; swap for Brazilian-accent library voices once the API key has voices_read permission.",
-  "model": "eleven_multilingual_v2",
+  "_note": "One voice per character, locked once approved. Brazilian Portuguese voices from the ElevenLabs library. eleven_v3 supports audio tags like [excited] [laughs] [sighs] [whispers].",
+  "model": "eleven_v3",
   "language_code": "pt",
   "cast": {
-    "pip":  {"voice_id": "bIHbv24MWmeRgasZH58o", "name": "Will (premade)", "settings": {"stability": 0.35, "similarity_boost": 0.8, "style": 0.6, "speed": 1.05}},
-    "moss": {"voice_id": "nPczCjzI2devNBz1zQrb", "name": "Brian (premade)", "settings": {"stability": 0.85, "similarity_boost": 0.8, "style": 0.0, "speed": 0.92}}
+    "pip":    {"voice_id": "O4zHchxaTYyyLhoM3tNt", "name": "Zel (young, excited, animation dubbing)", "settings": {"stability": 0.0, "similarity_boost": 0.8}},
+    "moss":   {"voice_id": "oSHjab50V5OS5WLcJC5j", "name": "Bane (calm, low-key, dry humor)", "settings": {"stability": 1.0, "similarity_boost": 0.8}},
+    "lumi":   {"voice_id": "2X9Z76WMMBAwEqPIZQjd", "name": "Nandinha (sweet youth voice)", "settings": {"stability": 0.5, "similarity_boost": 0.8}},
+    "bento":  {"voice_id": "RGbeQtiShYRDVCrd9b9w", "name": "Sergio (goofy grumpy old man)", "settings": {"stability": 0.0, "similarity_boost": 0.8}},
+    "glitch": {"voice_id": "E5C8Vu0jXy5PxnTjSgmn", "name": "Richard Castro (gentle, calm)", "settings": {"stability": 1.0, "similarity_boost": 0.8}}
   }
 }

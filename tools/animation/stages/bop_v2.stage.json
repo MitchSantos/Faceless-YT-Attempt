@@ -1,0 +1,35 @@
+{
+  "title": "Ele é super calmo",
+  "music": "music-happy-clap-17s",
+  "cast": [
+    {"id": "pip", "x": -0.9, "y": 0, "face": -15},
+    {"id": "moss", "x": 1.9, "y": 0.9, "face": 35},
+    {"id": "bop", "x": -0.55, "y": -0.95}
+  ],
+  "beats": [
+    {"who": "pip", "line": "[excited] Moss! Olha meu pet novo!",
+     "shot": {"kind": "close", "on": "pip", "side": -0.25},
+     "acts": [{"who": "pip", "do": "pose", "arg": "present", "hold": 1.0}, {"who": "pip", "do": "jump", "at": 0.0},
+              {"who": "bop", "do": "hop", "at": 0.5}]},
+    {"who": "moss", "line": "É um Popper.",
+     "shot": {"kind": "reaction", "on": "moss", "side": 0.35}, "punch": true},
+    {"who": "pip", "line": "[proud] O nome dele é Bop. Ele é super calmo!",
+     "shot": {"kind": "two", "on": "bop", "side": -0.15, "whip_in": true},
+     "acts": [{"who": "bop", "do": "hop", "at": 0.3}, {"who": "bop", "do": "hop", "at": 1.1}, {"who": "pip", "do": "pose", "arg": "point", "at": 0.9, "hold": 0.8}]},
+    {"who": null, "dur": 1.1,
+     "shot": {"kind": "close", "on": "bop", "side": 0.1, "push": 0.35},
+     "acts": [{"who": "bop", "do": "puff", "at": 0.0, "dur": 1.05}, {"who": "pip", "do": "brows", "arg": "up", "at": 0.2}]},
+    {"who": "pip", "line": "[nervous] ...Bop?",
+     "shot": {"kind": "close", "on": "pip", "side": -0.3}, "punch": true},
+    {"who": null, "dur": 1.5,
+     "shot": {"kind": "wide", "on": "group", "side": 0.15}, "shake": 0.0,
+     "acts": [{"who": "bop", "do": "pop", "at": 0.0, "back": 1.0}, {"who": "pip", "do": "knocked_over", "at": 0.02},
+              {"who": "pip", "do": "frazzle", "at": 0.02}],
+     "sfx": [{"name": "puff", "at": 0.05}, {"name": "squeak", "at": 1.0}]},
+    {"who": "moss", "line": "Super calmo.",
+     "shot": {"kind": "reaction", "on": "moss", "side": 0.35}, "punch": true, "gap": 0.15},
+    {"who": "pip", "line": "[muffled, from the ground] ...ele é super calmo.",
+     "shot": {"kind": "low", "on": "pip", "side": -0.2}, "gap": 0.2}
+  ],
+  "tail": 0.7
+}

@@ -1,33 +1,52 @@
-"""Frames -> vertical MP4 with styled captions and SFX (and voice tracks once ElevenLabs is connected).
+"""Frames + timeline -> vertical MP4: word-highlight captions, voices, SFX, ducked music bed.
 
-  python3 tools/animation/assemble.py tools/animation/scenes/test_bop.py FRAMES_DIR OUT.mp4
+  python3 tools/animation/assemble.py TIMELINE.json FRAMES_DIR OUT.mp4
 """
-import importlib.util
+from __future__ import annotations
+
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from timeline import sfx_path  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
-SFX_DIR = ROOT / "vendor/kmilo93sd__agent-video-editor/skills/editing-videos/library/sfx"
 FPS = 24
+COLORS = {"pip": "&H00FFFFFF", "moss": "&H0096F0C8", "lumi": "&H0080E6FF", "bento": "&H00F0B4D2", "glitch": "&H00FFFF80"}
+HIGHLIGHT = "&H0000E1FF"  # yellow (ASS is BGR)
 
 
-def load_scene(path):
-    spec = importlib.util.spec_from_file_location("scene", path)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def ts(t):
+def ts(t: float) -> str:
+    t = max(t, 0)
     h, r = divmod(t, 3600)
     m, s = divmod(r, 60)
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def ass(lines, w=720, h=1280):
-    # Big, bold, outlined, sitting above the Shorts UI (bottom ~20% is covered by buttons/title)
+def chunks(words: list[dict], max_words: int = 3, max_chars: int = 16) -> list[list[dict]]:
+    out, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= max_words or len(" ".join(x["w"] for x in cur + [w])) > max_chars):
+            out.append(cur)
+            cur = []
+        cur.append(w)
+        if w["w"][-1] in ".!?":
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def ass(tl: dict, w: int, h: int) -> str:
+    fs = int(h * 0.052)
+    mv = int(h * 0.25)  # sits above the Shorts title/buttons overlay, below the faces
+    styles = "\n".join(
+        f"Style: {k},Inter Display,{fs},{c},{c},&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,{max(3, fs // 11)},2,2,40,40,{mv},1"
+        for k, c in COLORS.items())
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -35,48 +54,69 @@ PlayResY: {h}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: pip,Inter Display,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,60,60,330,1
-Style: moss,Inter Display,58,&H0096F0C8,&H0096F0C8,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,60,60,330,1
+{styles}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    for t0, t1, who, text in lines:
-        # pop-in: start at 80% scale, settle to 100% in 80 ms
-        ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1 + 0.35)},{who},,0,0,0,,{{\\fscx80\\fscy80\\t(0,80,\\fscx100\\fscy100)}}{text.upper()}")
+    for ln in tl["lines"]:
+        cs = chunks(ln["words"])
+        for ci, ch in enumerate(cs):
+            c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else ln["t1"] + 0.3
+            for wi, wd in enumerate(ch):
+                w_end = ch[wi + 1]["s"] if wi + 1 < len(ch) else c_end
+                txt = " ".join((f"{{\\c{HIGHLIGHT}}}{x['w'].upper()}{{\\r}}" if j == wi else x["w"].upper())
+                               for j, x in enumerate(ch))
+                pop = "{\\fscx85\\fscy85\\t(0,70,\\fscx100\\fscy100)}" if wi == 0 else ""
+                ev.append(f"Dialogue: 0,{ts(wd['s'])},{ts(w_end)},{ln['who']},,0,0,0,,{pop}{txt}")
     return head + "\n".join(ev) + "\n"
 
 
-def main(scene_path, frames, out):
-    sc = load_scene(scene_path)
+def main(tl_path: str, frames: str, out: str):
+    tl = json.loads(Path(tl_path).read_text())
+    first = sorted(Path(frames).glob("f_*.png"))[0]
+    w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height",
+                                    "-of", "csv=p=0:s=x", str(first)], capture_output=True, text=True).stdout.strip().split("x"))
+    end = tl["end"]
     with tempfile.TemporaryDirectory() as tmp:
         sub = Path(tmp) / "subs.ass"
-        sub.write_text(ass(sc.LINES))
-        inputs, filters = ["-f", "lavfi", "-t", str(sc.END), "-i", "anullsrc=r=48000:cl=stereo"], []
-        n, voices, sfx = 2, [], []
-        for t, f in getattr(sc, "VOICES", []):
-            inputs += ["-i", str(ROOT / f)]
-            filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(t * 1000)}|{int(t * 1000)}[v{n}]")
-            voices.append(f"[v{n}]")
+        sub.write_text(ass(tl, w, h))
+        inputs = ["-f", "lavfi", "-t", str(end), "-i", "anullsrc=r=48000:cl=stereo"]
+        f, n, vo, fx = [], 2, [], []
+
+        def add(path, t, vol, label, bus):
+            nonlocal n
+            inputs.extend(["-i", str(path)])
+            ms = int(max(t, 0) * 1000)
+            f.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[{label}{n}]")
+            bus.append(f"[{label}{n}]")
             n += 1
-        for t, name in sc.SFX:
-            inputs += ["-i", str(SFX_DIR / f"{name}.wav")]
-            filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,adelay={int(t * 1000)}|{int(t * 1000)}[s{n}]")
-            sfx.append(f"[s{n}]")
+
+        for ln in tl["lines"]:
+            add(ROOT / ln["audio"], ln["audio_at"], 1.0, "v", vo)
+        for s in tl["sfx"]:
+            p = sfx_path(s["name"])
+            if p:
+                add(p, s["t"], s.get("vol", 0.6), "s", fx)
+        music = tl.get("music")
+        if music and sfx_path(music):
+            inputs.extend(["-stream_loop", "-1", "-i", str(sfx_path(music))])
+            f.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.16,atrim=0:{end},"
+                     f"afade=t=in:d=0.3,afade=t=out:st={max(end - 0.8, 0)}:d=0.8[mus]")
+            fx.append("[mus]")
             n += 1
-        if voices:  # voice bus ducks the SFX bus (sidechain), so effects never bury a line
-            filters.append(f"{''.join(voices)}amix=inputs={len(voices)}:normalize=0,asplit=2[vo][vokey]")
-            filters.append(f"[1:a]{''.join(sfx)}amix=inputs={len(sfx) + 1}:normalize=0[fx]")
-            filters.append("[fx][vokey]sidechaincompress=threshold=0.05:ratio=6:attack=5:release=250[fxd]")
-            filters.append("[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+        if vo:
+            f.append(f"{''.join(vo)}amix=inputs={len(vo)}:normalize=0,asplit=2[vo][key]")
+            f.append(f"[1:a]{''.join(fx)}amix=inputs={len(fx) + 1}:normalize=0[fxbus]")
+            f.append("[fxbus][key]sidechaincompress=threshold=0.04:ratio=5:attack=5:release=220[fxd]")
+            f.append("[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
         else:
-            filters.append(f"[1:a]{''.join(sfx)}amix=inputs={len(sfx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
-        filters.append(f"[0:v]subtitles={sub}[v]")
+            f.append(f"[1:a]{''.join(fx)}amix=inputs={len(fx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+        f.append(f"[0:v]subtitles={sub}[v]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{frames}/f_%04d.png", *inputs,
-               "-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[a]",
-               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
-               "-t", str(sc.END), "-movflags", "+faststart", out]
+               "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+               "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", str(end), "-movflags", "+faststart", out]
         subprocess.run(cmd, check=True)
     print(out)
 

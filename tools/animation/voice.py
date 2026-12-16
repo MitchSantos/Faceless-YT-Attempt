@@ -20,8 +20,17 @@ CACHE = ROOT / "assets/vo"
 
 
 def _words(text: str, al: dict) -> list[dict]:
-    words, cur, start = [], "", None
+    """Spoken words with times. v3 audio tags like [excited] are skipped: they are directions, not words."""
+    words, cur, start, prev_e, depth = [], "", None, 0.0, 0
     for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch == "[":
+            depth += 1
+            continue
+        if ch == "]":
+            depth = max(0, depth - 1)
+            continue
+        if depth:
+            continue
         if ch.isspace():
             if cur:
                 words.append({"w": cur, "s": start, "e": prev_e})
@@ -34,6 +43,12 @@ def _words(text: str, al: dict) -> list[dict]:
     if cur:
         words.append({"w": cur, "s": start, "e": prev_e})
     return words
+
+
+def spoken(text: str) -> str:
+    """Caption text: the line without audio tags."""
+    import re
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", text)).strip()
 
 
 def line(who: str, text: str) -> dict:
@@ -55,6 +70,7 @@ def line(who: str, text: str) -> dict:
                                capture_output=True, text=True).stdout)
     al = d["alignment"]
     meta = {"who": who, "text": text, "file": str(mp3.relative_to(ROOT)), "duration": round(dur, 3),
-            "speech_end": round(al["character_end_times_seconds"][-1], 3), "words": _words(text, al)}
+            "speech_end": round(max([w["e"] for w in _words(text, al)] or [al["character_end_times_seconds"][-1]]), 3),
+            "words": _words(text, al), "caption": spoken(text)}
     meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     return meta

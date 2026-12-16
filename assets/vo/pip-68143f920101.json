@@ -1,0 +1,55 @@
+{
+ "who": "pip",
+ "text": "[proud] O nome dele é Bop. Ele é super calmo!",
+ "file": "assets/vo/pip-68143f920101.mp3",
+ "duration": 3.474,
+ "speech_end": 3.44,
+ "words": [
+  {
+   "w": "O",
+   "s": 0.07,
+   "e": 0.08
+  },
+  {
+   "w": "nome",
+   "s": 0.144,
+   "e": 0.4
+  },
+  {
+   "w": "dele",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "é",
+   "s": 0.92,
+   "e": 1.04
+  },
+  {
+   "w": "Bop.",
+   "s": 1.12,
+   "e": 1.8
+  },
+  {
+   "w": "Ele",
+   "s": 1.87,
+   "e": 2.08
+  },
+  {
+   "w": "é",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "super",
+   "s": 2.333,
+   "e": 2.8
+  },
+  {
+   "w": "calmo!",
+   "s": 2.9,
+   "e": 3.44
+  }
+ ],
+ "caption": "O nome dele é Bop. Ele é super calmo!"
+}
