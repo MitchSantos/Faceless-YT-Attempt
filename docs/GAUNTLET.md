@@ -16,7 +16,9 @@ premise
 - the gates pass
 - the editor says ship with ≥7 *and* a valid best-line quote
 - neither the editor nor the 11-year-old predicts a swipe before 80% of the runtime
-- the editor has no quoted issues left open, unless it scores ≥8
+- the editor has no fatal or major issues left open (minor polish notes are allowed)
+
+The tournament winner then gets up to 3 polish rounds; a revision that scores lower than the previous version is never kept.
 - at least one kid laughs at a real line
 - the parent flags nothing
 

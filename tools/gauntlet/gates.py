@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 WORDS_PER_SEC = 2.7          # energetic ElevenLabs delivery; measure ours and update
+RATE = {"en": 2.7, "pt-BR": 2.4}  # pt words run longer; hypothesis until we measure real renders
 MIN_S, MAX_S = 18.0, 45.0    # total runtime window
 HOOK_MAX_S = 2.0             # first beat must land within this
 HOOK_MAX_WORDS = 8
@@ -15,21 +16,22 @@ MAX_LINE_WORDS = 16
 MAX_STATIC_S = 4.0           # longest single beat with no new action
 BANNED = re.compile(
     r"\b(subscribe|like and|smash that|free robux|little did|meanwhile|epic fail|"
-    r"kill yourself|die in real life|try this at home|lighter|knife|gun)\b", re.I)
+    r"kill yourself|die in real life|try this at home|lighter|knife|gun|inscreva|deixa o like|deixe seu like|robux gr[aá]tis|tente em casa|faca|arma)\b", re.I)
 
 
 def words(s: str) -> int:
     return len(re.findall(r"[\w']+", s or ""))
 
 
-def beat_seconds(b: dict) -> float:
-    return words(b.get("line", "")) / WORDS_PER_SEC + float(b.get("hold_after_s") or 0) + float(b.get("visual_only_s") or 0)
+def beat_seconds(b: dict, wps: float = WORDS_PER_SEC) -> float:
+    return words(b.get("line", "")) / wps + float(b.get("hold_after_s") or 0) + float(b.get("visual_only_s") or 0)
 
 
 def timeline(script: dict) -> list[tuple[float, float, dict]]:
+    wps = RATE.get(script.get("lang", "en"), WORDS_PER_SEC)
     t, out = 0.0, []
     for b in script["beats"]:
-        d = max(beat_seconds(b), 0.4)
+        d = max(beat_seconds(b, wps), 0.4)
         out.append((round(t, 2), round(t + d, 2), b))
         t += d
     return out

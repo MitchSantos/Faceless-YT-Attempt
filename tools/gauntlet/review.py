@@ -6,8 +6,10 @@ from concurrent.futures import ThreadPoolExecutor
 from . import checks, llm
 
 ISSUE = {"type": "object", "additionalProperties": False,
-         "required": ["quote", "problem", "fix"],
-         "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"}}}
+         "required": ["quote", "problem", "fix", "severity"],
+         "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"},
+                        "severity": {"type": "string", "enum": ["fatal", "major", "minor"],
+                                     "description": "fatal = viewers swipe or the joke fails; major = a laugh is clearly lost; minor = polish"}}}
 
 REVIEW_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -78,8 +80,9 @@ def decide(review: dict, gates: dict) -> dict:
     for who, sw in (("editor", ed["swipe_second"]), ("11-year-old", pan["swiper_11"]["swipe_second"])):
         if sw is not None and sw < 0.8 * rt:
             reasons.append(f"{who} predicts a swipe at {sw}s of {rt}s")
-    if ed["issues"] and ed["score"] < 8:
-        reasons.append(f"editor still has {len(ed['issues'])} quoted issue(s) open at {ed['score']}/10")
+    blocking = [i for i in ed["issues"] if i.get("severity") in ("fatal", "major")]
+    if blocking:
+        reasons.append(f"editor has {len(blocking)} fatal/major issue(s) open: " + "; ".join(f'"{i["quote"][:40]}"' for i in blocking))
     if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
         reasons.append("no kid on the panel laughed at a quotable line")
     if pan["parent"]["block_flags"]:
@@ -94,7 +97,7 @@ def feedback_for_writer(review: dict, gates: dict) -> str:
         parts.append("WARNINGS:\n- " + "\n- ".join(gates["warnings"]))
     parts.append(f"EDITOR ({ed['verdict']}, {ed['score']}/10). Swipe at {ed['swipe_second']}s: {ed['swipe_reason']}")
     for i in ed["issues"]:
-        parts.append(f'- "{i["quote"]}" -> {i["problem"]}. Fix: {i["fix"]}')
+        parts.append(f'- [{i.get("severity", "?")}] "{i["quote"]}" -> {i["problem"]}. Fix: {i["fix"]}')
     if ed["best_line"]:
         parts.append(f'Best line (keep the energy of this): "{ed["best_line"]}"')
     for n, p in pan.items():

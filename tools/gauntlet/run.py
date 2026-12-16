@@ -43,10 +43,54 @@ def develop(premise: str, game: str, angle: str, rounds: int) -> dict:
     return {"angle": angle, "history": history, "final": history[-1]}
 
 
+def polish(w: dict, premise: str, game: str, n: int) -> dict:
+    """Keep revising the winner until it ships or runs out of rounds; never keep a regression."""
+    for _ in range(n):
+        f = w["final"]
+        if f["decision"]["ship"] or not f["review"] or f["review"]["editor"]["verdict"] == "kill":
+            break
+        nxt = write.write(premise, game, review.feedback_for_writer(f["review"], f["gates"]),
+                          json.dumps(f["script"]), angle=w["angle"])
+        g = gates.run(nxt)
+        rv = review.full(gates.render(nxt)) if g["passed"] else None
+        d = review.decide(rv, g) if rv else {"ship": False, "reasons": g["fails"]}
+        entry = {"round": len(w["history"]), "polish": True, "script": nxt, "gates": g, "review": rv, "decision": d}
+        w["history"].append(entry)
+        if rv and (d["ship"] or rv["editor"]["score"] >= f["review"]["editor"]["score"]):
+            w["final"] = entry
+    return w
+
+
+def save(premise: str, variants: list[dict], tour: dict | None, winner: int, out: Path | None = None) -> Path:
+    if out is None:
+        slug = re.sub(r"[^a-z0-9]+", "-", variants[winner]["final"]["script"]["title"].lower()).strip("-")[:50]
+        out = llm.ROOT / "scripts" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "final.json").write_text(json.dumps(variants[winner]["final"]["script"], indent=2))
+    (out / "history.json").write_text(json.dumps({"premise": premise, "winner": winner, "variants": variants,
+                                                  "tournament": tour}, indent=2))
+    (out / "report.md").write_text(report(premise, variants, tour, winner))
+    (out / "shotlist.md").write_text(shotlist(variants[winner]["final"]["script"]))
+    return out
+
+
+def resume(folder: Path, premise: str, game: str, n: int) -> Path:
+    """Polish an existing run in place."""
+    h = json.loads((folder / "history.json").read_text())
+    final = json.loads((folder / "final.json").read_text())
+    winner = h.get("winner")
+    if winner is None:
+        winner = next(i for i, v in enumerate(h["variants"]) if v["final"]["script"] == final)
+    polish(h["variants"][winner], premise, game, n)
+    return save(premise, h["variants"], h["tournament"], winner, folder)
+
+
 def shotlist(script: dict) -> str:
     out = [f"# Shot list: {script['title']}", "", "Record each shot in order. Times are estimates from the script.", ""]
     for i, (s, e, b) in enumerate(gates.timeline(script), 1):
-        out.append(f"{i}. **{s:.1f}–{e:.1f}s** {b['action']}" + (f"  _(sfx: {b['sfx']})_" if b.get("sfx") else ""))
+        txt = re.search(r"\b(sign|name ?tag|chat|message|text|book|title)\b", b["action"], re.I)
+        out.append(f"{i}. **{s:.1f}–{e:.1f}s** {b['action']}" + (f"  _(sfx: {b['sfx']})_" if b.get("sfx") else "")
+                   + ("\n   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)" if txt else ""))
     return "\n".join(out)
 
 
@@ -89,7 +133,12 @@ def main():
     ap.add_argument("--game", default="minecraft", choices=["minecraft", "roblox"])
     ap.add_argument("--variants", type=int, default=3)
     ap.add_argument("--rounds", type=int, default=2, help="max revisions per variant")
+    ap.add_argument("--polish", type=int, default=3, help="extra revision rounds for the tournament winner")
+    ap.add_argument("--resume", help="polish an existing scripts/<slug> folder instead of starting fresh")
     a = ap.parse_args()
+    if a.resume:
+        print(resume(Path(a.resume), a.premise, a.game, a.polish) / "report.md")
+        return
 
     with ThreadPoolExecutor(a.variants) as ex:
         variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds), ANGLES[:a.variants]))
@@ -103,14 +152,8 @@ def main():
     else:
         winner = 0
 
-    slug = re.sub(r"[^a-z0-9]+", "-", variants[winner]["final"]["script"]["title"].lower()).strip("-")[:50]
-    out = llm.ROOT / "scripts" / slug
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "final.json").write_text(json.dumps(variants[winner]["final"]["script"], indent=2))
-    (out / "history.json").write_text(json.dumps({"variants": variants, "tournament": tour}, indent=2))
-    (out / "report.md").write_text(report(a.premise, variants, tour, winner))
-    (out / "shotlist.md").write_text(shotlist(variants[winner]["final"]["script"]))
-    print(out / "report.md")
+    polish(variants[winner], a.premise, a.game, a.polish)
+    print(save(a.premise, variants, tour, winner) / "report.md")
 
 
 if __name__ == "__main__":
