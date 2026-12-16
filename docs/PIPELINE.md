@@ -21,4 +21,7 @@ Every arrow below is a gate. A failed gate either loops back once with concrete 
 - **The reviewers are uncalibrated.** Until `calibrate.py` shows they rank real hits above real flops, read their scores as opinions.
 - **Frame review sees stills, not motion.** It catches framing, readability, broken geometry and repeated angles. It cannot judge comic timing in motion.
 - **The engine has one set** (the square), four characters and one prop (Bop). The writer is told this list, and gags outside it get reported as unstageable. New sets and props are the main lever for variety: each one we add is added to `timeline.ACTS` and `prompts/writer_cubopolis.md` together.
-- **Render cost** on this CPU container: about 5 s per frame at 540×960 with 8 samples, so roughly 30 min for a 15 s Short. A GPU or the home PC is much faster.
+- **Render cost.** The cloud container runs about 5 s per frame at 540×960 on CPU (around 30 min for a 15 s Short).
+  - On the home PC (RTX 5090), `director.py` picks OptiX automatically (`--device auto`), and `make.py` defaults to 1080×1920 with 48 samples. Expect a few minutes per Short (estimate; time the first one).
+  - `--engine eevee` is near real-time on that card, but it has not been tested yet. Compare one Eevee render against Cycles before switching to it.
+  - Blender's pip package (`pip install bpy`) needs a recent NVIDIA driver for the 50-series. If it reports `device=CPU`, update the driver first.

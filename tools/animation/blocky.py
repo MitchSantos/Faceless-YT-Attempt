@@ -583,6 +583,35 @@ def shake(cam, t: float, dur: float = 0.4, amp: float = 0.035, seed: int = 1):
     d.keyframe_insert("shift_y", frame=f1 + 1)
 
 
+def use_gpu(prefer: str = "auto") -> str:
+    """Switch Cycles to the best GPU backend available (OptiX > CUDA > HIP > Metal > oneAPI). Returns what it chose.
+
+    On an RTX card OptiX is fastest and also gives the OptiX denoiser. Falls back to CPU silently (e.g. in the cloud).
+    """
+    if prefer == "cpu":
+        return "CPU"
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+    except KeyError:
+        return "CPU"
+    for backend in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        try:
+            prefs.compute_device_type = backend
+            prefs.refresh_devices()
+        except (TypeError, AttributeError):
+            continue
+        gpus = [d for d in prefs.devices if d.type == backend]
+        if gpus:
+            for d in prefs.devices:
+                d.use = d.type == backend
+            sc = bpy.context.scene
+            sc.cycles.device = "GPU"
+            if backend == "OPTIX":
+                sc.cycles.denoiser = "OPTIX"
+            return backend
+    return "CPU"
+
+
 def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion_blur=True):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"

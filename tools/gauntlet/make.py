@@ -149,8 +149,8 @@ def main():
     ap.add_argument("--variants", type=int, default=3)
     ap.add_argument("--rounds", type=int, default=2)
     ap.add_argument("--polish", type=int, default=3)
-    ap.add_argument("--res", default="720x1280")
-    ap.add_argument("--samples", type=int, default=12)
+    ap.add_argument("--res", default="1080x1920", help="final upload size; use 540x960 for quick drafts")
+    ap.add_argument("--samples", type=int, default=48, help="Cycles samples; 48 + OptiX denoise is clean on an RTX card")
     ap.add_argument("--restage", type=int, default=1)
     a = ap.parse_args()
     log = lambda m: print(f"[make] {m}", flush=True)  # noqa: E731

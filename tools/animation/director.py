@@ -185,12 +185,23 @@ if __name__ == "__main__":
     ap.add_argument("--render")
     ap.add_argument("--res", default="540x960")
     ap.add_argument("--samples", type=int, default=8)
+    ap.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"],
+                    help="auto/gpu: use OptiX/CUDA/HIP/Metal if present, else CPU")
+    ap.add_argument("--engine", default="cycles", choices=["cycles", "eevee"],
+                    help="eevee: near real-time on a desktop GPU (needs a GPU; does not work headless in the cloud)")
     a = ap.parse_args()
     tl = json.loads(Path(a.timeline).read_text())
     build(tl)
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = map(int, a.res.split("x"))
     sc.cycles.samples = a.samples
+    dev = B.use_gpu(a.device)
+    if a.device == "gpu" and dev == "CPU":
+        sys.exit("--device gpu asked for, but Blender found no GPU backend")
+    if a.engine == "eevee":
+        sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in {e.identifier for e in
+                                                bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items} else "BLENDER_EEVEE"
+    print(f"[director] engine={sc.render.engine} device={dev} res={a.res} samples={a.samples}", flush=True)
     if a.preview:
         out = Path(a.preview)
         out.mkdir(parents=True, exist_ok=True)
