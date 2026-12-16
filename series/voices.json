@@ -1,12 +1,55 @@
 {
-  "_note": "One voice per character, locked once approved. Brazilian Portuguese voices from the ElevenLabs library. eleven_v3 supports audio tags like [excited] [laughs] [sighs] [whispers].",
-  "model": "eleven_v3",
-  "language_code": "pt",
-  "cast": {
-    "pip":    {"voice_id": "O4zHchxaTYyyLhoM3tNt", "name": "Zel (young, excited, animation dubbing)", "settings": {"stability": 0.0, "similarity_boost": 0.8}},
-    "moss":   {"voice_id": "oSHjab50V5OS5WLcJC5j", "name": "Bane (calm, low-key, dry humor)", "settings": {"stability": 1.0, "similarity_boost": 0.8}},
-    "lumi":   {"voice_id": "2X9Z76WMMBAwEqPIZQjd", "name": "Nandinha (sweet youth voice)", "settings": {"stability": 0.5, "similarity_boost": 0.8}},
-    "bento":  {"voice_id": "RGbeQtiShYRDVCrd9b9w", "name": "Sergio (goofy grumpy old man)", "settings": {"stability": 0.0, "similarity_boost": 0.8}},
-    "glitch": {"voice_id": "E5C8Vu0jXy5PxnTjSgmn", "name": "Richard Castro (gentle, calm)", "settings": {"stability": 1.0, "similarity_boost": 0.8}}
+ "_note": "Pip, Moss, Lumi: custom voices from ElevenLabs Voice Design (tools/animation/design_voices.py), option A, approved by ear. Bento and Glitch still use library voices until the account has more custom-voice slots. eleven_v3 supports audio tags like [excited] [laughs] [sighs] [whispers].",
+ "model": "eleven_v3",
+ "language_code": "pt",
+ "cast": {
+  "pip": {
+   "voice_id": "1x1VbFZlgDSEgOBaFesp",
+   "name": "Designed pip A (energetic overconfident hero)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  "moss": {
+   "voice_id": "8ftZxWdT39BbPH1oLts3",
+   "name": "Designed moss A (deadpan, sleepy, dry)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  "lumi": {
+   "voice_id": "ETRsWFGkeyOCrPOj5Ze4",
+   "name": "Designed lumi A (bright, cheeky, blunt)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  "bento": {
+   "voice_id": "RGbeQtiShYRDVCrd9b9w",
+   "name": "Sergio (goofy grumpy old man)",
+   "settings": {
+    "stability": 0.0,
+    "similarity_boost": 0.8
+   },
+   "pending_design": {
+    "A_generated_voice_id": "JClRd9dnTZvLhJKpNffs",
+    "why": "ElevenLabs plan allows 3 custom voices (3/3 used). Save with design_voices.save_voice() after raising the limit."
+   }
+  },
+  "glitch": {
+   "voice_id": "E5C8Vu0jXy5PxnTjSgmn",
+   "name": "Richard Castro (gentle, calm)",
+   "settings": {
+    "stability": 1.0,
+    "similarity_boost": 0.8
+   },
+   "pending_design": {
+    "A_generated_voice_id": "8LkfK7LgP5sKGmSKjpzc",
+    "why": "ElevenLabs plan allows 3 custom voices (3/3 used). Save with design_voices.save_voice() after raising the limit."
+   }
   }
+ }
 }

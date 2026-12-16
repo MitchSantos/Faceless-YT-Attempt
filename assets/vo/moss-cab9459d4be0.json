@@ -1,0 +1,25 @@
+{
+ "who": "moss",
+ "text": "É um Popper.",
+ "file": "assets/vo/moss-cab9459d4be0.mp3",
+ "duration": 1.228,
+ "speech_end": 1.2,
+ "words": [
+  {
+   "w": "É",
+   "s": 0.0,
+   "e": 0.08
+  },
+  {
+   "w": "um",
+   "s": 0.107,
+   "e": 0.16
+  },
+  {
+   "w": "Popper.",
+   "s": 0.26,
+   "e": 1.2
+  }
+ ],
+ "caption": "É um Popper."
+}
