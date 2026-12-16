@@ -1,0 +1,87 @@
+{
+ "pip": [
+  {
+   "label": "A",
+   "generated_voice_id": "1x1VbFZlgDSEgOBaFesp",
+   "file": "assets/voice_design/pip_A.mp3"
+  },
+  {
+   "label": "B",
+   "generated_voice_id": "Feav9mugMY9iVtAOqaQF",
+   "file": "assets/voice_design/pip_B.mp3"
+  },
+  {
+   "label": "C",
+   "generated_voice_id": "FtcZRPipwbhgySKYcXFs",
+   "file": "assets/voice_design/pip_C.mp3"
+  }
+ ],
+ "moss": [
+  {
+   "label": "A",
+   "generated_voice_id": "8ftZxWdT39BbPH1oLts3",
+   "file": "assets/voice_design/moss_A.mp3"
+  },
+  {
+   "label": "B",
+   "generated_voice_id": "JdEAkzIcUt8HPxtv3Spc",
+   "file": "assets/voice_design/moss_B.mp3"
+  },
+  {
+   "label": "C",
+   "generated_voice_id": "YLorTOz3gv48FDbZqybR",
+   "file": "assets/voice_design/moss_C.mp3"
+  }
+ ],
+ "lumi": [
+  {
+   "label": "A",
+   "generated_voice_id": "ETRsWFGkeyOCrPOj5Ze4",
+   "file": "assets/voice_design/lumi_A.mp3"
+  },
+  {
+   "label": "B",
+   "generated_voice_id": "F5StdKYYsxwSLITFTy22",
+   "file": "assets/voice_design/lumi_B.mp3"
+  },
+  {
+   "label": "C",
+   "generated_voice_id": "zqrTia71GQAFAuXwOORB",
+   "file": "assets/voice_design/lumi_C.mp3"
+  }
+ ],
+ "bento": [
+  {
+   "label": "A",
+   "generated_voice_id": "JClRd9dnTZvLhJKpNffs",
+   "file": "assets/voice_design/bento_A.mp3"
+  },
+  {
+   "label": "B",
+   "generated_voice_id": "QP3ytuJE3NkMbMhMHAiA",
+   "file": "assets/voice_design/bento_B.mp3"
+  },
+  {
+   "label": "C",
+   "generated_voice_id": "5bNQoCWzmxO6CVjIDURH",
+   "file": "assets/voice_design/bento_C.mp3"
+  }
+ ],
+ "glitch": [
+  {
+   "label": "A",
+   "generated_voice_id": "8LkfK7LgP5sKGmSKjpzc",
+   "file": "assets/voice_design/glitch_A.mp3"
+  },
+  {
+   "label": "B",
+   "generated_voice_id": "WvOczdzmewkrxiwP2FYV",
+   "file": "assets/voice_design/glitch_B.mp3"
+  },
+  {
+   "label": "C",
+   "generated_voice_id": "fgerhGDKqR0pKts6wzVb",
+   "file": "assets/voice_design/glitch_C.mp3"
+  }
+ ]
+}
