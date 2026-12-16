@@ -2,22 +2,27 @@
 
 Record each shot in order. Times are estimates from the script.
 
-1. **0.0–1.7s** Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing toward Moss, who wears a brown-dyed leather chestplate as an apron. Sign above: 'GRAMBLE'S FINE GOODS'.
-2. **1.7–2.4s** Close on Moss, blank face, empty hands.
-3. **2.4–3.8s** Door swings open, Pip bursts in and slaps the counter. Item frame behind the counter holds a glinting enchanted wooden sword.
-4. **3.8–5.3s** Gramble spreads his arms grandly toward the item frame.
-5. **5.3–6.6s** Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'.
+1. **0.0–1.7s** Frame 0: inside a small oak-plank shop. Gramble (villager) stands behind the counter and jabs toward Moss, who wears a brown-dyed leather chestplate as an apron. The sign above reads 'GRAMBLE'S FINE GOODS'. A one-block gap in the ceiling is visible above the counter.
+   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)
+2. **1.7–2.4s** Close on Moss: blank face, empty hands.
+3. **2.4–3.8s** The door swings open. Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted sword.
+4. **3.8–5.3s** Gramble throws his arms out grandly toward the item frame.
+5. **5.3–6.6s** Moss pulls the sword out of the frame and holds it to camera. The hover text clearly reads 'Wooden Sword'.
+   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)
 6. **6.6–8.0s** Pip points at a second item frame holding an item named 'Golden Apple'.
-7. **8.0–10.0s** Moss holds it up toward camera: hover text reads 'Golden Apple', item is clearly a potato. Stay on this shot for the whole hold.
-8. **10.0–10.6s** Hard cut: Gramble jumping in place behind the counter.
-9. **10.6–13.2s** Pip leans over the counter right into Moss's face.
-10. **13.2–14.7s** Moss slowly looks straight up.
-11. **14.7–16.1s** Gramble turns to protest, standing under a gap in the ceiling.
-12. **16.1–17.3s** A water block pours through the ceiling gap onto Gramble's head, pushing him back a block.  _(sfx: water splash)_
-13. **17.3–18.5s** Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.  _(sfx: item drop clink x2)_
-14. **18.5–20.4s** Soaked Gramble lunging for the sign.
-15. **20.4–21.4s** Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip behind the counter. Gramble in front of it, wearing the brown leather apron, still dripping. Moss in the doorway.  _(sfx: record scratch)_
-16. **21.4–23.1s** Pip jabs toward Gramble, exact same framing and pose as frame 0.
-17. **23.1–23.9s** Close on Gramble, dripping, defeated.
-18. **23.9–25.0s** Moss walks up to the counter as a customer, completely straight-faced.
-19. **25.0–28.0s** Gramble spreads his arms grandly toward the item frame, same move as before, then his arms drop halfway through. Pip turns slowly to stare at him.
+7. **8.0–10.0s** Moss holds it up to camera. The hover text reads 'Golden Apple', but the item is clearly a potato. Hold on this shot.
+   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)
+8. **10.0–11.8s** Hard cut: Gramble jumps in place behind the counter, pointing desperately at the potato.
+9. **11.8–14.0s** Pip leans over the counter right into Moss's face.
+10. **14.0–16.2s** Moss slowly looks straight up at the gap in the ceiling.
+11. **16.2–17.7s** Gramble steps forward to protest and ends up directly under the ceiling gap.
+12. **17.7–18.7s** A water block pours through the gap onto Gramble's head and pushes him back one block.  _(sfx: water splash)_
+13. **18.7–19.7s** Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.  _(sfx: item drop clink x2)_
+   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)
+14. **19.7–20.5s** Cut: the same shop with a new sign reading 'PIP'S LEGENDARY GOODS'. Pip stands proudly behind the counter, right under the ceiling gap. Gramble stands in front, wearing the brown leather apron and still dripping.  _(sfx: record scratch)_
+   - ⚠ in-game text: also record a take with the game language set to Português (Brasil)
+15. **20.5–22.0s** Pip jabs at Gramble with the same framing and pose as frame 0.
+16. **22.0–22.6s** Close on Gramble: dripping and defeated.
+17. **22.6–23.7s** Moss walks in through the door as a customer, completely straight-faced.
+18. **23.7–27.4s** Gramble throws his arms out grandly toward the item frame, the same big move as before. With no pause he drops them flat and glances up at the ceiling gap above Pip.
+19. **27.4–29.2s** A water block drops through the gap onto Pip behind the counter and pushes him back against the wall. Hold on Pip, dripping, mouth open. Moss doesn't blink.  _(sfx: water splash)_

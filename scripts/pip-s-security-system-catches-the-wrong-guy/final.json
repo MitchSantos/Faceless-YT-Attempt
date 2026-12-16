@@ -1,0 +1,120 @@
+{
+  "title": "Pip's security system catches the wrong guy",
+  "premise": "Pip wants to show Moss his three-level redstone security system, and it works great right up until it traps the one person it should let in.",
+  "game": "minecraft",
+  "cast": [
+    "Pip",
+    "Moss"
+  ],
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Nobody gets in. Ever.",
+      "action": "Frame 0: wide shot of a small oak house covered in redstone dust, with repeaters and dispensers sticking out of every wall. The front is an iron door with a red carpet welcome mat. A plain wooden back door with no redstone is clearly visible on the side. Pip stands in front with his arms out.",
+      "delivery": "",
+      "sfx": "redstone ticking hum",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "You have a back door.",
+      "action": "Moss slowly turns his head. Quick pan to the plain wooden back door.",
+      "delivery": "[deadpan]",
+      "sfx": "",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Back doors are for cowards. Level one!",
+      "action": "Pip throws an egg. A chicken spawns and waddles onto a stone pressure plate on the path.",
+      "delivery": "",
+      "sfx": "egg throw, chicken cluck",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Click. A dispenser fires one arrow and it misses the chicken by a block. The chicken looks at the arrow, then lays an egg right on the pressure plate.",
+      "delivery": "",
+      "sfx": "pressure plate click, arrow thunk, egg plop",
+      "visual_only_s": 1.3,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "Warning arrow. She's been warned. Level two!",
+      "action": "Pip pulls a lever. A zombie from a spawn egg shuffles onto a slime block pad by the door.",
+      "delivery": "",
+      "sfx": "lever click, zombie groan",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A sticky piston shoves the slime block up and the zombie launches into the sky and out of frame. The camera tilts up after it, then back down.",
+      "delivery": "",
+      "sfx": "piston BOING, fading zombie groan",
+      "visual_only_s": 1.5,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "Okay.",
+      "action": "Close on Moss. He blinks once.",
+      "delivery": "[deadpan]",
+      "sfx": "",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Pip",
+      "line": "Level three only hits strangers. It knows my footsteps. We're close.",
+      "action": "Pip pats the iron door like a pet and strolls onto the red carpet welcome mat.",
+      "delivery": "",
+      "sfx": "footsteps on wool",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Click. Iron bars drop around Pip and cage him in. A dispenser above dumps a water bucket on his head. Four dispensers rapid-fire snowballs at him from every side.",
+      "delivery": "",
+      "sfx": "iron bars clank, water splash, rapid snowball thwaps",
+      "visual_only_s": 2.5,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "We are not close.",
+      "action": "Pip in the cage, soaked, with snowballs bouncing off his face.",
+      "delivery": "[sighs]",
+      "sfx": "snowball thwap",
+      "hold_after_s": 0.6
+    },
+    {
+      "speaker": "Pip",
+      "line": "Moss! Off lever's inside! Hurr\u2014",
+      "action": "Pip presses his face to the bars. A snowball hits him mid-word.",
+      "delivery": "[panicked]",
+      "sfx": "thwap",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Moss calmly walks around the side, opens the plain wooden back door and steps in. Cut to the front window: Moss sits inside at a table with a placed cake, takes a bite, and looks out at Pip.",
+      "delivery": "",
+      "sfx": "wooden door creak, cake munch",
+      "visual_only_s": 3,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "Coward.",
+      "action": "Close on Moss in the window, chewing, with one cake slice missing. Behind him the off lever sits on the wall, untouched. Outside, one more snowball hits Pip.",
+      "delivery": "[deadpan]",
+      "sfx": "munch, distant thwap",
+      "hold_after_s": 0.8
+    }
+  ],
+  "ending": "punchline"
+}

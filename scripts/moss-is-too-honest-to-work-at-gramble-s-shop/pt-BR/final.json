@@ -1,0 +1,162 @@
+{
+  "title": "Moss is too honest to work at Gramble's shop",
+  "premise": "Gramble hires Moss with one rule, lie, but Moss's honesty kills every sale until Pip buys the leaky shop for two emeralds, and then Gramble's own new honesty soaks his new boss.",
+  "game": "minecraft",
+  "cast": [
+    "Gramble",
+    "Moss",
+    "Pip"
+  ],
+  "beats": [
+    {
+      "speaker": "Gramble",
+      "line": "Regra um: mentir!",
+      "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) stands behind the counter and jabs toward Moss, who wears a brown-dyed leather chestplate as an apron. The sign above reads 'GRAMBLE'S FINE GOODS'. A one-block gap in the ceiling is visible above the counter.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0.2,
+      "rerecord_pt_text": "Placa: LOJA FINA DO GRAMBLE"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Tá bom.",
+      "action": "Close on Moss: blank face, empty hands.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Quero a espada lendária!",
+      "action": "The door swings open. Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted sword.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Ah! Forjada por—",
+      "action": "Gramble throws his arms out grandly toward the item frame.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "É madeira.",
+      "action": "Moss pulls the sword out of the frame and holds it to camera. The hover text clearly reads 'Wooden Sword'.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5,
+      "rerecord_pt_text": "Espada de Madeira"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Tá. A maçã dourada!",
+      "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+      "delivery": "",
+      "hold_after_s": 0,
+      "rerecord_pt_text": "Maçã Dourada"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Renomeou uma batata.",
+      "action": "Moss holds it up to camera. The hover text reads 'Golden Apple', but the item is clearly a potato. Hold on this shot.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5,
+      "rerecord_pt_text": "Maçã Dourada"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "É batata DOURADA!",
+      "action": "Hard cut: Gramble jumps in place behind the counter, pointing desperately at the potato.",
+      "delivery": "[panicked]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Aff. Qual é o mais BARATO?",
+      "action": "Pip leans over the counter right into Moss's face.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "A loja. Duas esmeraldas. Goteira.",
+      "action": "Moss slowly looks straight up at the gap in the ceiling.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "NÃO tem gotei—",
+      "action": "Gramble steps forward to protest and ends up directly under the ceiling gap.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A water block pours through the gap onto Gramble's head and pushes him back one block.",
+      "sfx": "water splash",
+      "visual_only_s": 1,
+      "hold_after_s": 0,
+      "delivery": ""
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+      "sfx": "item drop clink x2",
+      "visual_only_s": 1,
+      "hold_after_s": 0,
+      "delivery": "",
+      "rerecord_pt_text": "Placa: LOJA FINA DO GRAMBLE"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Cut: the same shop with a new sign reading 'PIP'S LEGENDARY GOODS'. Pip stands proudly behind the counter, right under the ceiling gap. Gramble stands in front, wearing the brown leather apron and still dripping.",
+      "sfx": "record scratch",
+      "visual_only_s": 0.8,
+      "hold_after_s": 0,
+      "delivery": "",
+      "rerecord_pt_text": "Placa: LOJA LENDÁRIA DO PIP"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Regra um: mentir!",
+      "action": "Pip jabs at Gramble with the same framing and pose as frame 0.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0,
+      "rerecord_pt_text": "Placa: LOJA LENDÁRIA DO PIP"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "...Tá bom.",
+      "action": "Close on Gramble: dripping and defeated.",
+      "delivery": "[sighs]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Quero a espada lendária!",
+      "action": "Moss walks in through the door as a customer, completely straight-faced.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Ah! Forjada por— é madeira. Tem goteira.",
+      "action": "Gramble throws his arms out grandly toward the item frame, the same big move as before. With no pause he drops them flat and glances up at the ceiling gap above Pip.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A water block drops through the gap onto Pip behind the counter and pushes him back against the wall. Hold on Pip, dripping, mouth open. Moss doesn't blink.",
+      "sfx": "water splash",
+      "visual_only_s": 1.2,
+      "hold_after_s": 0.6,
+      "delivery": ""
+    }
+  ],
+  "ending": "button",
+  "lang": "pt-BR"
+}

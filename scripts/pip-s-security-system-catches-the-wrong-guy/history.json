@@ -1,0 +1,2500 @@
+{
+  "variants": [
+    {
+      "angle": "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip's security system works a little too well",
+            "premise": "Pip wants to show Moss his three-level redstone security system, and it works perfectly until it catches the one person it was supposed to let in.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "My house is officially un-robbable.",
+                "action": "Frame 0: wide shot of a small oak house covered in redstone dust, repeaters, dispensers poking out of the walls, an iron door with a red carpet 'welcome mat' in front. Pip stands proudly in front of it, arms out.",
+                "delivery": "[proud]",
+                "sfx": "redstone ticking hum",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "You have a back door.",
+                "action": "Moss, beside him, slowly turns his head toward the side of the house. Quick pan: a plain wooden back door, no redstone at all.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Back doors are for cowards. Level one!",
+                "action": "Pip ignores it, throws an egg; a chicken spawns and waddles onto a stone pressure plate by the path.",
+                "delivery": "",
+                "sfx": "egg throw, chicken cluck",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. A dispenser fires one arrow. It misses the chicken by a block. The chicken keeps pecking, unbothered.",
+                "delivery": "",
+                "sfx": "pressure plate click, single arrow thunk",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's a warning arrow. Level two!",
+                "action": "Pip pulls a lever. A zombie (spawned with an egg) shuffles toward the door onto a slime block pad.",
+                "delivery": "[fast]",
+                "sfx": "lever click, zombie groan",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Sticky piston fires the slime block up; the zombie launches high into the sky and out of frame. Camera tilts up to follow, then back down.",
+                "delivery": "",
+                "sfx": "piston BOING, fading zombie groan",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss. He blinks once.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "And level three only works on strangers. It knows my footsteps.",
+                "action": "Pip strolls confidently onto the red carpet welcome mat in front of the iron door.",
+                "delivery": "[over-confident]",
+                "sfx": "footsteps on wool",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. Iron bars drop around Pip from above, caging him in. A water bucket dispenser above dumps water on his head. Four dispensers rapid-fire snowballs at him from every side.",
+                "delivery": "",
+                "sfx": "clank of iron bars, water splash, rapid snowball thwaps",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "It does not know my footsteps.",
+                "action": "Pip in the cage, soaked, still getting pelted, snowballs bouncing off his face.",
+                "delivery": "[flat, defeated]",
+                "sfx": "snowball thwap",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss, the off lever's inside. Hurry!",
+                "action": "Pip presses his face to the bars. Snowball hits him mid-sentence.",
+                "delivery": "[panicked]",
+                "sfx": "thwap",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss calmly walks around the side of the house, opens the plain wooden back door, steps in. Door closes. Cut to the front window: Moss is inside, at a placed cake on a table, taking a bite. He looks out the window at Pip.",
+                "delivery": "",
+                "sfx": "wooden door creak, cake munch",
+                "visual_only_s": 3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Back door.",
+                "action": "Close on Moss in the window, cake slice missing, chewing.",
+                "delivery": "[deadpan]",
+                "sfx": "munch",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Coward.",
+                "action": "Pip in the cage, dripping, one last snowball hits him.",
+                "delivery": "[mutters]",
+                "sfx": "thwap",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 29.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ],
+            "warnings": [
+              "static beat 12.86-16.93s: nothing new on screen for 4.1s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip's security system catches the wrong guy",
+            "premise": "Pip wants to show Moss his three-level redstone security system, and it works perfectly until it traps the one person it should let in.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody gets in. Ever.",
+                "action": "Frame 0: wide shot of a small oak house covered in redstone dust, repeaters and dispensers sticking out of every wall, an iron door with a red carpet welcome mat. A plain wooden back door is clearly visible on the side. Pip stands in front, arms out.",
+                "delivery": "",
+                "sfx": "redstone ticking hum",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "You have a back door.",
+                "action": "Moss slowly turns his head. Quick pan to the plain wooden back door with no redstone on it.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Back doors are for cowards. Level one!",
+                "action": "Pip throws an egg. A chicken spawns and waddles onto a stone pressure plate on the path.",
+                "delivery": "",
+                "sfx": "egg throw, chicken cluck",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. A dispenser fires one arrow. It misses the chicken by a block. The chicken keeps pecking.",
+                "delivery": "",
+                "sfx": "pressure plate click, single arrow thunk",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Warning arrow. Level two!",
+                "action": "Pip pulls a lever. A zombie from a spawn egg shuffles onto a slime block pad by the door.",
+                "delivery": "",
+                "sfx": "lever click, zombie groan",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A sticky piston fires the slime block up and the zombie launches into the sky and out of frame. Camera tilts up after it, then back down.",
+                "delivery": "",
+                "sfx": "piston BOING, fading zombie groan",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss. He blinks once.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Level three only hits strangers. It knows my footsteps.",
+                "action": "Pip strolls onto the red carpet welcome mat in front of the iron door.",
+                "delivery": "",
+                "sfx": "footsteps on wool",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. Iron bars drop around Pip and cage him in. A dispenser above dumps a water bucket on his head. Four dispensers rapid-fire snowballs at him from every side.",
+                "delivery": "",
+                "sfx": "iron bars clank, water splash, rapid snowball thwaps",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "It does not know my footsteps.",
+                "action": "Pip in the cage, soaked, snowballs bouncing off his face.",
+                "delivery": "[sighs]",
+                "sfx": "snowball thwap",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss! Off lever's inside! Hurr\u2014",
+                "action": "Pip presses his face to the bars. A snowball hits him mid-word.",
+                "delivery": "[panicked]",
+                "sfx": "thwap",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss calmly walks around the side, opens the plain wooden back door, steps in. Cut to the front window: Moss inside at a table with a placed cake, taking a bite, looking out at Pip.",
+                "delivery": "",
+                "sfx": "wooden door creak, cake munch",
+                "visual_only_s": 3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Coward.",
+                "action": "Close on Moss in the window, chewing, one cake slice missing. Behind him, the off lever on the wall, untouched. Pip gets hit by one more snowball outside.",
+                "delivery": "[deadpan]",
+                "sfx": "munch, distant thwap",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.9,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 6.5,
+              "swipe_reason": "Level one is a chicken that's completely fine after a slow arrow misses it. Nothing goes wrong or gets bigger, so it's the one stretch where a bored kid swipes. Most will stay because they're waiting for the back door to pay off.",
+              "issues": [
+                {
+                  "quote": "Warning arrow. Level two!",
+                  "problem": "Major: flat opening beat. The first trap does nothing and the line is just a fix for it, so the build starts with a failure instead of something getting bigger.",
+                  "fix": "Cut Level one and open on the zombie launch. Or keep it and make the miss funny: the arrow misses, the chicken lays an egg on the plate, and Pip says \"Warning arrow. She's been warned. Level two!\""
+                },
+                {
+                  "quote": "Level three only hits strangers. It knows my footsteps.",
+                  "problem": "Minor: the twist is easy to see coming. This is the standard \"this definitely won't backfire\" line. The big payoff saves the laugh, but the setup line could get a laugh of its own.",
+                  "fix": "\"Level three only hits strangers. It knows my footsteps. We're close.\""
+                }
+              ],
+              "best_line": "Coward.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip [sighs]: \"It does not know my footsteps.\"",
+                  "Moss [deadpan]: \"Coward.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the zombie getting yeeted into the sky kept me, and Pip being SO confident then getting caged and soaked is good. Moss eating cake in the back door and then saying \"Coward.\" is a solid payback on Pip's own line. I'd probably send it to one friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip [sighs]: \"It does not know my footsteps.\"",
+                  "A sticky piston fires the slime block up and the zombie launches into the sky and out of frame."
+                ],
+                "confusing": [
+                  "Level three only hits strangers. It knows my footsteps."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The zombie flying into the sky was awesome, and Pip getting soaked and snowballed in his own cage was funny. Moss eating cake while Pip is stuck was a good mean-ish ending. The start is a bit slow with all the talking, but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "It does not know my footsteps.",
+                  "Coward."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless slapstick: snowballs, a launched zombie, and a friend who lets his buddy get pelted, all cartoonish with no real meanness or scares, and nothing is being sold. It has a clean setup and payoff (the unguarded back door), so it's a cut above generic filler. Moss eating cake while Pip yells for help is a little smug, but it reads as a joke. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 6.5s of 25.9s",
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip's security system catches the wrong guy",
+            "premise": "Pip wants to show Moss his three-level redstone security system, and it works great right up until it traps the one person it should let in.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody gets in. Ever.",
+                "action": "Frame 0: wide shot of a small oak house covered in redstone dust, with repeaters and dispensers sticking out of every wall. The front is an iron door with a red carpet welcome mat. A plain wooden back door with no redstone is clearly visible on the side. Pip stands in front with his arms out.",
+                "delivery": "",
+                "sfx": "redstone ticking hum",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "You have a back door.",
+                "action": "Moss slowly turns his head. Quick pan to the plain wooden back door.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Back doors are for cowards. Level one!",
+                "action": "Pip throws an egg. A chicken spawns and waddles onto a stone pressure plate on the path.",
+                "delivery": "",
+                "sfx": "egg throw, chicken cluck",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. A dispenser fires one arrow and it misses the chicken by a block. The chicken looks at the arrow, then lays an egg right on the pressure plate.",
+                "delivery": "",
+                "sfx": "pressure plate click, arrow thunk, egg plop",
+                "visual_only_s": 1.3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Warning arrow. She's been warned. Level two!",
+                "action": "Pip pulls a lever. A zombie from a spawn egg shuffles onto a slime block pad by the door.",
+                "delivery": "",
+                "sfx": "lever click, zombie groan",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A sticky piston shoves the slime block up and the zombie launches into the sky and out of frame. The camera tilts up after it, then back down.",
+                "delivery": "",
+                "sfx": "piston BOING, fading zombie groan",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss. He blinks once.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Level three only hits strangers. It knows my footsteps. We're close.",
+                "action": "Pip pats the iron door like a pet and strolls onto the red carpet welcome mat.",
+                "delivery": "",
+                "sfx": "footsteps on wool",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Click. Iron bars drop around Pip and cage him in. A dispenser above dumps a water bucket on his head. Four dispensers rapid-fire snowballs at him from every side.",
+                "delivery": "",
+                "sfx": "iron bars clank, water splash, rapid snowball thwaps",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "We are not close.",
+                "action": "Pip in the cage, soaked, with snowballs bouncing off his face.",
+                "delivery": "[sighs]",
+                "sfx": "snowball thwap",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss! Off lever's inside! Hurr\u2014",
+                "action": "Pip presses his face to the bars. A snowball hits him mid-word.",
+                "delivery": "[panicked]",
+                "sfx": "thwap",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss calmly walks around the side, opens the plain wooden back door and steps in. Cut to the front window: Moss sits inside at a table with a placed cake, takes a bite, and looks out at Pip.",
+                "delivery": "",
+                "sfx": "wooden door creak, cake munch",
+                "visual_only_s": 3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Coward.",
+                "action": "Close on Moss in the window, chewing, with one cake slice missing. Behind him the off lever sits on the wall, untouched. Outside, one more snowball hits Pip.",
+                "delivery": "[deadpan]",
+                "sfx": "munch, distant thwap",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.1,
+            "fails": [],
+            "warnings": [
+              "static beat 12.39-16.46s: nothing new on screen for 4.1s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "The hook works: the back door is visible and called out at 1.5s, which makes viewers ask \"will that matter?\" A new trap fires every 2\u20133 seconds with a different result each time (miss, launch, self-own), and the setup pays off at the end. The weakest spot is the dead \"Okay.\" beat at 11.62s, but it's only 0.8s and the 'knows my footsteps' setup follows right after.",
+              "issues": [
+                {
+                  "quote": "Okay.",
+                  "problem": "Major. This is a flat, generic reaction right after the biggest visual laugh so far (the zombie launch). Moss's deadpan adds nothing here and burns a beat where a second laugh could go.",
+                  "fix": "Moss [deadpan, still looking up]: \"He lives up there now.\""
+                },
+                {
+                  "quote": "Level three only hits strangers. It knows my footsteps. We're close.",
+                  "problem": "Minor. It explains the joke twice: 'only hits strangers' and 'knows my footsteps' say the same thing. That slows the setup and delays 'We're close,' the line that 'We are not close.' pays off.",
+                  "fix": "Pip: \"Level three knows my footsteps. We're close.\""
+                },
+                {
+                  "quote": "Coward.",
+                  "problem": "Minor. The callback lands, but it's unclear whether Moss is insulting Pip or proudly claiming the label after using the back door. The cake, which is the real image of the ending, isn't part of the punchline.",
+                  "fix": "Moss [deadpan, raises cake slice]: \"Cowards get cake.\""
+                }
+              ],
+              "best_line": "We are not close.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip [sighs]: \"We are not close.\"",
+                  "Moss [deadpan]: \"Coward.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the zombie getting yeeted into the sky and Pip being SO confident then getting caged is pretty good, and Moss just eating cake in the back door is a solid payoff. Start is a little slow with the setup, but I'd have stayed and probably sent it to one friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Okay.",
+                  "Coward."
+                ],
+                "confusing": [
+                  "Level three only hits strangers. It knows my footsteps."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The zombie flying into the sky and Pip getting caged and splashed and snowballed was funny. Moss eating cake while Pip got pelted was the best part. I'd probably stay to the end."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Warning arrow. She's been warned. Level two!",
+                  "Coward."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless cartoon Minecraft slapstick: snowballs, a launched zombie and a smug friend eating cake. Pip's own trap catches him, so it's more silly than mean. There's no scare, no buying pitch and nothing dumb to copy. The setup and payoff are tidy, but it's still pretty standard Minecraft filler. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip's security system catches the wrong guy",
+          "premise": "Pip wants to show Moss his three-level redstone security system, and it works great right up until it traps the one person it should let in.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Nobody gets in. Ever.",
+              "action": "Frame 0: wide shot of a small oak house covered in redstone dust, with repeaters and dispensers sticking out of every wall. The front is an iron door with a red carpet welcome mat. A plain wooden back door with no redstone is clearly visible on the side. Pip stands in front with his arms out.",
+              "delivery": "",
+              "sfx": "redstone ticking hum",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "You have a back door.",
+              "action": "Moss slowly turns his head. Quick pan to the plain wooden back door.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Back doors are for cowards. Level one!",
+              "action": "Pip throws an egg. A chicken spawns and waddles onto a stone pressure plate on the path.",
+              "delivery": "",
+              "sfx": "egg throw, chicken cluck",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Click. A dispenser fires one arrow and it misses the chicken by a block. The chicken looks at the arrow, then lays an egg right on the pressure plate.",
+              "delivery": "",
+              "sfx": "pressure plate click, arrow thunk, egg plop",
+              "visual_only_s": 1.3,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Warning arrow. She's been warned. Level two!",
+              "action": "Pip pulls a lever. A zombie from a spawn egg shuffles onto a slime block pad by the door.",
+              "delivery": "",
+              "sfx": "lever click, zombie groan",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A sticky piston shoves the slime block up and the zombie launches into the sky and out of frame. The camera tilts up after it, then back down.",
+              "delivery": "",
+              "sfx": "piston BOING, fading zombie groan",
+              "visual_only_s": 1.5,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay.",
+              "action": "Close on Moss. He blinks once.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Level three only hits strangers. It knows my footsteps. We're close.",
+              "action": "Pip pats the iron door like a pet and strolls onto the red carpet welcome mat.",
+              "delivery": "",
+              "sfx": "footsteps on wool",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Click. Iron bars drop around Pip and cage him in. A dispenser above dumps a water bucket on his head. Four dispensers rapid-fire snowballs at him from every side.",
+              "delivery": "",
+              "sfx": "iron bars clank, water splash, rapid snowball thwaps",
+              "visual_only_s": 2.5,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "We are not close.",
+              "action": "Pip in the cage, soaked, with snowballs bouncing off his face.",
+              "delivery": "[sighs]",
+              "sfx": "snowball thwap",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Pip",
+              "line": "Moss! Off lever's inside! Hurr\u2014",
+              "action": "Pip presses his face to the bars. A snowball hits him mid-word.",
+              "delivery": "[panicked]",
+              "sfx": "thwap",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss calmly walks around the side, opens the plain wooden back door and steps in. Cut to the front window: Moss sits inside at a table with a placed cake, takes a bite, and looks out at Pip.",
+              "delivery": "",
+              "sfx": "wooden door creak, cake munch",
+              "visual_only_s": 3,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Coward.",
+              "action": "Close on Moss in the window, chewing, with one cake slice missing. Behind him the off lever sits on the wall, untouched. Outside, one more snowball hits Pip.",
+              "delivery": "[deadpan]",
+              "sfx": "munch, distant thwap",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "punchline"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 27.1,
+          "fails": [],
+          "warnings": [
+            "static beat 12.39-16.46s: nothing new on screen for 4.1s"
+          ]
+        },
+        "review": {
+          "editor": {
+            "swipe_second": null,
+            "swipe_reason": "The hook works: the back door is visible and called out at 1.5s, which makes viewers ask \"will that matter?\" A new trap fires every 2\u20133 seconds with a different result each time (miss, launch, self-own), and the setup pays off at the end. The weakest spot is the dead \"Okay.\" beat at 11.62s, but it's only 0.8s and the 'knows my footsteps' setup follows right after.",
+            "issues": [
+              {
+                "quote": "Okay.",
+                "problem": "Major. This is a flat, generic reaction right after the biggest visual laugh so far (the zombie launch). Moss's deadpan adds nothing here and burns a beat where a second laugh could go.",
+                "fix": "Moss [deadpan, still looking up]: \"He lives up there now.\""
+              },
+              {
+                "quote": "Level three only hits strangers. It knows my footsteps. We're close.",
+                "problem": "Minor. It explains the joke twice: 'only hits strangers' and 'knows my footsteps' say the same thing. That slows the setup and delays 'We're close,' the line that 'We are not close.' pays off.",
+                "fix": "Pip: \"Level three knows my footsteps. We're close.\""
+              },
+              {
+                "quote": "Coward.",
+                "problem": "Minor. The callback lands, but it's unclear whether Moss is insulting Pip or proudly claiming the label after using the back door. The cake, which is the real image of the ending, isn't part of the punchline.",
+                "fix": "Moss [deadpan, raises cake slice]: \"Cowards get cake.\""
+              }
+            ],
+            "best_line": "We are not close.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip [sighs]: \"We are not close.\"",
+                "Moss [deadpan]: \"Coward.\""
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the zombie getting yeeted into the sky and Pip being SO confident then getting caged is pretty good, and Moss just eating cake in the back door is a solid payoff. Start is a little slow with the setup, but I'd have stayed and probably sent it to one friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Okay.",
+                "Coward."
+              ],
+              "confusing": [
+                "Level three only hits strangers. It knows my footsteps."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The zombie flying into the sky and Pip getting caged and splashed and snowballed was funny. Moss eating cake while Pip got pelted was the best part. I'd probably stay to the end."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Warning arrow. She's been warned. Level two!",
+                "Coward."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless cartoon Minecraft slapstick: snowballs, a launched zombie and a smug friend eating cake. Pip's own trap catches him, so it's more silly than mean. There's no scare, no buying pitch and nothing dumb to copy. The setup and payoff are tidy, but it's still pretty standard Minecraft filler. I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip's security system catches Pip",
+            "premise": "Pip wants a house no intruder can get into, but his pressure-plate trap system grabs anything that moves, including the guy who lives there.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Anything that moves gets the pit.",
+                "action": "Frame 0: Pip stands proudly at the doorway of his oak house. The entry floor is covered in stone pressure plates over trapdoors, with redstone dust running everywhere. Moss stands beside him.",
+                "delivery": "[proud]",
+                "sfx": "redstone torch fizz",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anything?",
+                "action": "Close on Moss, not blinking.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A chicken wanders onto a pressure plate. Click. The trapdoor drops and the chicken falls into a 3-block-deep water pit.",
+                "sfx": "plate click, trapdoor clack, splash, cluck",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Chicken: handled.",
+                "action": "Pip crouch-spams (a Minecraft 'nod') beside the pit.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer two. Tripwire. Pistons slam the door.",
+                "action": "Pan across a tripwire strung over the door frame and sticky pistons holding stone blocks on both sides.",
+                "delivery": "[fast]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble the villager walks up holding bread, hits the tripwire. The pistons fire, the stone slams shut, and Gramble gets shoved back two blocks.",
+                "sfx": "tripwire twang, double piston thunk, villager 'hrmm'",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I was delivering your BREAD.",
+                "action": "Gramble glares at Pip, bread still in hand.",
+                "delivery": "[offended]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bread is suspicious.",
+                "action": "Pip squints at the bread.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer three. At night, the WHOLE floor arms itself.",
+                "action": "Pip points to a daylight sensor on the roof. Cut to inside: every floor block is a trapdoor over the pit, with the bed in the far corner.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where do you sleep?",
+                "action": "Moss looks at the bed, then at the floor, then at Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Inside. Obviously.",
+                "action": "Pip walks in and the door shuts behind him.",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Time-lapse sunset. The daylight sensor flips and redstone lights up all over the house.",
+                "sfx": "low redstone hum, cricket chirps",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ha. Totally saf\u2014",
+                "action": "Pip takes one step toward the bed. Click. The entire floor drops at once and Pip falls straight down.",
+                "delivery": "[smug]",
+                "sfx": "plate click, twenty trapdoors clacking at once, splash",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Looking down into the pit: Pip bobs in the water next to the chicken. The chicken turns to look at him.",
+                "sfx": "single cluck",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Intruder handled.",
+                "action": "Moss's face appears at the pit edge, looking down.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread. Twelve emeralds.",
+                "action": "Gramble leans over the edge beside Moss, holding out the bread.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "TWELVE?",
+                "action": "Pip jumps in place in the water, outraged.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pit delivery.",
+                "action": "Gramble drops the bread. It lands on Pip's head with a plop.",
+                "delivery": "[deadpan]",
+                "sfx": "item plop, cluck",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 27.4,
+            "fails": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip's security system catches Pip",
+            "premise": "Pip wants a house no intruder can get into, but his pressure-plate trap system grabs anything that moves, including the guy who lives there.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Anything moves? Pit.",
+                "action": "Frame 0: tight shot of Pip at the doorway of his oak house. The entry floor is covered in stone pressure plates over trapdoors, with redstone dust everywhere. Moss stands beside him.",
+                "sfx": "redstone torch fizz",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anything?",
+                "action": "Close on Moss, not blinking.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A chicken wanders onto a pressure plate. Click. The trapdoor drops and the chicken falls into a 3-block-deep water pit.",
+                "sfx": "plate click, trapdoor clack, splash, cluck",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Chicken: handled.",
+                "action": "Pip crouch-spams (a Minecraft 'nod') beside the pit.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer two. Tripwire. Pistons slam the door.",
+                "action": "Pan across a tripwire strung over the door frame and sticky pistons holding stone blocks on both sides.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble the villager walks up holding bread and hits the tripwire. The pistons fire, the stone slams shut, and Gramble gets shoved back two blocks.",
+                "sfx": "tripwire twang, double piston thunk, villager 'hrmm'",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I was delivering your BREAD.",
+                "action": "Gramble glares at Pip, bread still in hand.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bread is suspicious.",
+                "action": "Pip squints at the bread.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer three. At night, the WHOLE floor arms itself.",
+                "action": "Pip points to a daylight sensor on the roof. Cut inside: every floor block is a trapdoor over the pit, with the bed in the far corner.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where do you sleep?",
+                "action": "Moss looks at the bed, then the floor, then Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Inside. Obviously.",
+                "action": "Pip walks in and the door shuts behind him.",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Time-lapse sunset. The daylight sensor flips and redstone lights up all over the house.",
+                "sfx": "low redstone hum, cricket chirps",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ha. Totally saf\u2014",
+                "action": "Pip takes one step toward the bed. Click. The entire floor drops at once and Pip falls straight down.",
+                "sfx": "plate click, twenty trapdoors clacking at once, splash",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Looking down into the pit: Pip bobs in the water next to the chicken. The chicken turns to look at him.",
+                "sfx": "single cluck",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Intruder handled.",
+                "action": "Moss's face appears at the pit edge, looking down.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread. Twelve emeralds.",
+                "action": "Gramble leans over the edge beside Moss, holding out the bread.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "TWELVE?",
+                "action": "Pip jumps in place in the water, outraged.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pit delivery.",
+                "action": "Gramble drops the bread. It lands on Pip's head with a plop.",
+                "delivery": "[deadpan]",
+                "sfx": "item plop, cluck",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 26.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 17.5,
+              "swipe_reason": "By 17s the title and the bed-in-the-far-corner shot have already given away that Pip falls. Then \"Inside. Obviously.\" doesn't land and a 1.2s silent time-lapse follows. The viewer knows the ending and has no laugh to wait for, so they swipe.",
+              "issues": [
+                {
+                  "quote": "Pip: \"Inside. Obviously.\"",
+                  "problem": "Major. The pivot line is a non-joke with no false belief for the trap to break. Pip just shrugs, so his fall has nothing to make it ironic.",
+                  "fix": "Pip: \"It knows me. I'm the owner.\" [hold 0.3s], then change the fall line to Pip: \"It knows m\u2014\" so the trap cuts off the exact claim it just proved wrong."
+                },
+                {
+                  "quote": "Pip: \"Layer three. At night, the WHOLE floor arms itself.\"",
+                  "problem": "Major. This is 3.3s of explaining the joke before it happens. With the bed shot and the title, the twist is completely telegraphed and the middle drags.",
+                  "fix": "Pip: \"Layer three. The floor.\" Then cut inside and let the trapdoor floor and the bed in the corner speak for themselves."
+                },
+                {
+                  "quote": "Pip: \"Layer two. Tripwire. Pistons slam the door.\"",
+                  "problem": "Minor. Pip describes the trap right before we see it fire, which takes away the surprise of Gramble getting shoved and wastes 2.6s.",
+                  "fix": "Pip: \"Layer two.\" Then Gramble walks straight into the tripwire."
+                }
+              ],
+              "best_line": "Bread is suspicious.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Bread. Twelve emeralds.",
+                  "Pit delivery."
+                ],
+                "confusing": [
+                  "Anything moves? Pit."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is kinda slow and \"Anything moves? Pit.\" made no sense, I almost swiped. But the guy trapping himself in his own base is a classic, and the villager charging him twelve emeralds while he's in the pit is funny. The bread landing on his head is a good ending. I'd watch it once and probably not send it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pit delivery.",
+                  "Bread is suspicious."
+                ],
+                "confusing": [
+                  "Anything moves? Pit.",
+                  "Intruder handled."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ooh, the trap got Pip himself and the bread landed on his head, that's funny! The start was a little slow with all the trap explaining, but the chicken falling and the whole floor dropping kept me watching."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pit delivery.",
+                  "Intruder handled."
+                ],
+                "confusing": [
+                  "Anything moves? Pit."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft slapstick: the trap-happy guy falls in his own pit, and the villager's price-gouging gag is mild. Nothing scary, mean or pushy, and I'd be fine with it on repeat. It's a bit of a formula, but the characters have personality and a real button ending, so it's a notch above generic filler."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 17.5s of 26.0s",
+              "editor still has 3 quoted issue(s) open at 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip builds a totally safe house",
+            "premise": "Pip wants a house nobody can get into, but pressure plates can't tell who the owner is, so his traps catch everyone, including Pip.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody gets into my house. Nobody.",
+                "action": "Frame 0: tight shot of Pip proudly blocking the doorway of his oak house. The doorstep is a row of stone pressure plates on top of trapdoors, with redstone dust everywhere. Moss stands beside him.",
+                "sfx": "redstone torch fizz",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Nobody?",
+                "action": "Close on Moss, not blinking.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A chicken wanders onto a pressure plate. Click. The trapdoor drops and the chicken falls into a 3-block-deep water pit.",
+                "sfx": "plate click, trapdoor clack, splash, cluck",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Chicken: handled.",
+                "action": "Pip crouch-spams beside the pit like he's nodding.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer two.",
+                "action": "Pip gestures at the door frame. A tripwire is barely visible across it.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble the villager walks up holding bread and hits the tripwire. Sticky pistons on both sides slam stone shut, and Gramble gets shoved back two blocks.",
+                "sfx": "tripwire twang, double piston thunk, villager 'hrmm'",
+                "visual_only_s": 1.4
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I was delivering your BREAD.",
+                "action": "Gramble glares at Pip, bread still in hand.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bread is suspicious.",
+                "action": "Pip squints at the bread.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Layer three. The floor.",
+                "action": "Hard cut inside: every floor block is a trapdoor with a pressure plate on it, all the way to the bed in the far corner.",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where do you sleep?",
+                "action": "Moss looks at the bed, then the floor, then Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "It knows me. I'm the owner.",
+                "action": "Pip pats the wall like it's a good dog.",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "It knows m\u2014",
+                "action": "Pip takes one step inside. Click. The entire floor drops at once and Pip falls straight down.",
+                "sfx": "plate click, twenty trapdoors clacking at once, splash",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Looking down into the pit: Pip bobs in the water next to the chicken. The chicken slowly turns to look at him.",
+                "sfx": "single cluck",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Owner: handled.",
+                "action": "Moss's face appears at the pit edge, looking down.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread. Twelve emeralds.",
+                "action": "Gramble leans over the edge beside Moss, holding out the bread.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "TWELVE?",
+                "action": "Pip jumps in place in the water, outraged.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pit delivery.",
+                "action": "Gramble drops the bread. It lands on Pip's head with a plop.",
+                "delivery": "[deadpan]",
+                "sfx": "item plop, cluck",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 23.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.22s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 15,
+              "swipe_reason": "At 11.14s the hard cut shows a floor made entirely of trapdoors, so any kid who has played Minecraft knows Pip is going to fall. Moss then says the setup out loud and Pip stalls with a 2.5s wall-pat line before stepping in. A bored 11-year-old who has already guessed the payoff might swipe around 15s, before the fall at 17s. Viewers who stay get the strongest stretch of the video.",
+              "issues": [
+                {
+                  "quote": "It knows me. I'm the owner.",
+                  "problem": "Major: flat escalation and a repeated rhythm. This 2.5s line plus the repeat in \"It knows m\u2014\" gives about 3.6s of stalling between a payoff everyone can predict and the payoff itself. The repeat is the same line in the same rhythm, so it adds no laugh. It only delays the fall.",
+                  "fix": "Combine them into one beat: Pip [smug]: \"Relax. I'm the owner.\" Then he steps in on the word \"owner\" and the floor drops right away. Cut the separate \"It knows m\u2014\" line, and the fall lands around 15.5s instead of 17s."
+                },
+                {
+                  "quote": "Where do you sleep?",
+                  "problem": "Major: this explains the joke ahead of time. The hard cut has already shown that the floor is a trap. Moss naming the problem tells the audience the punchline, so the fall becomes a confirmation, not a surprise. It also wastes Moss's deadpan, which works better saved for \"Owner: handled.\"",
+                  "fix": "Replace it with a silent reaction: Moss looks at the floor, then at Pip, then at the floor again. No line. [hold 0.4s] The audience gets the idea without being told, and Pip's \"Relax. I'm the owner.\" becomes his answer to the look."
+                },
+                {
+                  "quote": "Pip bobs in the water next to the chicken.",
+                  "problem": "Minor: a continuity problem. The chicken fell into a pit under the outside doorstep, but Pip falls through the floor inside. Unless both are the same pit, the 'reunited with the chicken' shot doesn't make sense, and sharp viewers will notice.",
+                  "fix": "Add this to the 11.14 shot: \"Every floor block is a trapdoor with a pressure plate on it, all draining into the same water pit as the doorstep.\" Show the chicken visible below through one open trapdoor gap."
+                }
+              ],
+              "best_line": "Owner: handled.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pit delivery.",
+                  "Owner: handled."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the overconfident guy walking into his own trap is solid, and \"Bread is suspicious\" kept me past the start. \"Pit delivery\" with the bread landing on his head is a good button. It's a bit predictable since you know the floor's gonna drop, so I'd probably just watch it once and maybe send it to my friend who plays redstone."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip takes one step inside. Click. The entire floor drops at once and Pip falls straight down.",
+                  "Bread. Twelve emeralds."
+                ],
+                "confusing": [
+                  "Owner: handled."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, the whole floor drops and Pip falls in with the chicken! I liked the bread landing on his head at the end too. The start was a little slow with all the trap talk, but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "It knows me. I'm the owner.",
+                  "Bread. Twelve emeralds."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft slapstick: Pip's over-engineered trap gets him, and the villager's bread joke is cute. Nothing scary, mean or pushy, and I'm fine with it on repeat. It's still pretty standard Minecraft filler, but the setup and payoff are tidy and it doesn't feel like AI junk."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "failed hard gates",
+              "editor predicts a swipe at 15s of 23.8s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip builds a totally safe house",
+          "premise": "Pip wants a house nobody can get into, but pressure plates can't tell who the owner is, so his traps catch everyone, including Pip.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Gramble"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Nobody gets into my house. Nobody.",
+              "action": "Frame 0: tight shot of Pip proudly blocking the doorway of his oak house. The doorstep is a row of stone pressure plates on top of trapdoors, with redstone dust everywhere. Moss stands beside him.",
+              "sfx": "redstone torch fizz",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Nobody?",
+              "action": "Close on Moss, not blinking.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A chicken wanders onto a pressure plate. Click. The trapdoor drops and the chicken falls into a 3-block-deep water pit.",
+              "sfx": "plate click, trapdoor clack, splash, cluck",
+              "visual_only_s": 1.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Chicken: handled.",
+              "action": "Pip crouch-spams beside the pit like he's nodding.",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Layer two.",
+              "action": "Pip gestures at the door frame. A tripwire is barely visible across it.",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Gramble the villager walks up holding bread and hits the tripwire. Sticky pistons on both sides slam stone shut, and Gramble gets shoved back two blocks.",
+              "sfx": "tripwire twang, double piston thunk, villager 'hrmm'",
+              "visual_only_s": 1.4
+            },
+            {
+              "speaker": "Gramble",
+              "line": "I was delivering your BREAD.",
+              "action": "Gramble glares at Pip, bread still in hand.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Bread is suspicious.",
+              "action": "Pip squints at the bread.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Pip",
+              "line": "Layer three. The floor.",
+              "action": "Hard cut inside: every floor block is a trapdoor with a pressure plate on it, all the way to the bed in the far corner.",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Moss",
+              "line": "Where do you sleep?",
+              "action": "Moss looks at the bed, then the floor, then Pip.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "It knows me. I'm the owner.",
+              "action": "Pip pats the wall like it's a good dog.",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "It knows m\u2014",
+              "action": "Pip takes one step inside. Click. The entire floor drops at once and Pip falls straight down.",
+              "sfx": "plate click, twenty trapdoors clacking at once, splash",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Looking down into the pit: Pip bobs in the water next to the chicken. The chicken slowly turns to look at him.",
+              "sfx": "single cluck",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Owner: handled.",
+              "action": "Moss's face appears at the pit edge, looking down.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Bread. Twelve emeralds.",
+              "action": "Gramble leans over the edge beside Moss, holding out the bread.",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "TWELVE?",
+              "action": "Pip jumps in place in the water, outraged.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Pit delivery.",
+              "action": "Gramble drops the bread. It lands on Pip's head with a plop.",
+              "delivery": "[deadpan]",
+              "sfx": "item plop, cluck",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": false,
+          "runtime_s": 23.8,
+          "fails": [
+            "hook too slow: first beat ends at 2.22s / 6 words"
+          ],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 15,
+            "swipe_reason": "At 11.14s the hard cut shows a floor made entirely of trapdoors, so any kid who has played Minecraft knows Pip is going to fall. Moss then says the setup out loud and Pip stalls with a 2.5s wall-pat line before stepping in. A bored 11-year-old who has already guessed the payoff might swipe around 15s, before the fall at 17s. Viewers who stay get the strongest stretch of the video.",
+            "issues": [
+              {
+                "quote": "It knows me. I'm the owner.",
+                "problem": "Major: flat escalation and a repeated rhythm. This 2.5s line plus the repeat in \"It knows m\u2014\" gives about 3.6s of stalling between a payoff everyone can predict and the payoff itself. The repeat is the same line in the same rhythm, so it adds no laugh. It only delays the fall.",
+                "fix": "Combine them into one beat: Pip [smug]: \"Relax. I'm the owner.\" Then he steps in on the word \"owner\" and the floor drops right away. Cut the separate \"It knows m\u2014\" line, and the fall lands around 15.5s instead of 17s."
+              },
+              {
+                "quote": "Where do you sleep?",
+                "problem": "Major: this explains the joke ahead of time. The hard cut has already shown that the floor is a trap. Moss naming the problem tells the audience the punchline, so the fall becomes a confirmation, not a surprise. It also wastes Moss's deadpan, which works better saved for \"Owner: handled.\"",
+                "fix": "Replace it with a silent reaction: Moss looks at the floor, then at Pip, then at the floor again. No line. [hold 0.4s] The audience gets the idea without being told, and Pip's \"Relax. I'm the owner.\" becomes his answer to the look."
+              },
+              {
+                "quote": "Pip bobs in the water next to the chicken.",
+                "problem": "Minor: a continuity problem. The chicken fell into a pit under the outside doorstep, but Pip falls through the floor inside. Unless both are the same pit, the 'reunited with the chicken' shot doesn't make sense, and sharp viewers will notice.",
+                "fix": "Add this to the 11.14 shot: \"Every floor block is a trapdoor with a pressure plate on it, all draining into the same water pit as the doorstep.\" Show the chicken visible below through one open trapdoor gap."
+              }
+            ],
+            "best_line": "Owner: handled.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Pit delivery.",
+                "Owner: handled."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the overconfident guy walking into his own trap is solid, and \"Bread is suspicious\" kept me past the start. \"Pit delivery\" with the bread landing on his head is a good button. It's a bit predictable since you know the floor's gonna drop, so I'd probably just watch it once and maybe send it to my friend who plays redstone."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip takes one step inside. Click. The entire floor drops at once and Pip falls straight down.",
+                "Bread. Twelve emeralds."
+              ],
+              "confusing": [
+                "Owner: handled."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Ha, the whole floor drops and Pip falls in with the chicken! I liked the bread landing on his head at the end too. The start was a little slow with all the trap talk, but I stayed."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "It knows me. I'm the owner.",
+                "Bread. Twelve emeralds."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft slapstick: Pip's over-engineered trap gets him, and the villager's bread joke is cute. Nothing scary, mean or pushy, and I'm fine with it on repeat. It's still pretty standard Minecraft filler, but the setup and payoff are tidy and it doesn't feel like AI junk."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "failed hard gates",
+            "editor predicts a swipe at 15s of 23.8s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip gets locked out by his own security system",
+            "premise": "Pip puts redstone security on his dirt hut and refuses to share the password, but he wrote the password on a sign inside, so his own trapdoor drops him in the pit while Gramble takes over guarding the door.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody enters without the password. Nobody.",
+                "action": "Frame 0: a tiny 3x3 dirt hut with an iron door, a wall of 4 levers beside it, and 12 dispensers poking out of the dirt. Pip stands in front, arms out, very proud.",
+                "delivery": "[confident]",
+                "hold_after_s": 0.3,
+                "sfx": "redstone torch click"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's a dirt hut.",
+                "action": "Cut to Moss standing on the grass, holding a carrot, not moving.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's a dirt FORTRESS. Watch.",
+                "action": "Pip points at a pressure plate in front of the door. A zombie shuffles toward it.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The zombie steps on the pressure plate, the trapdoor under it flips open, and it drops into a 4-block water pit. Splash.",
+                "sfx": "piston + trapdoor clack + splash",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Trapdoor. Water pit. Gone.",
+                "action": "Pip dusts off his hands. Moss chews his carrot.",
+                "delivery": "[smug]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread delivery. Fourteen loaves.",
+                "action": "Gramble the villager walks up the path carrying bread and stops next to the dispensers.",
+                "delivery": "[fussy]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Password?",
+                "action": "Pip steps between Gramble and the door.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I don't need a passw\u2014",
+                "action": "Gramble takes one step. All 12 dispensers fire snowballs and the knockback pushes him three blocks back down the path.",
+                "delivery": "[indignant]",
+                "sfx": "dispenser rapid-fire + snowball thwaps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "This violates delivery code.",
+                "action": "Gramble on his back in the grass, snow particles still falling on him.",
+                "delivery": "[outraged]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "What IS the password?",
+                "action": "Moss looks at Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Top secret. I wrote it on a sign.",
+                "action": "Pip taps his head like a genius.",
+                "delivery": "[confident]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where's the sign?",
+                "action": "Close on Moss.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Inside.",
+                "action": "Close on Pip. His smile freezes.",
+                "delivery": "",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Easy. I'll just guess. Left, right, left\u2014",
+                "action": "Pip flips the levers fast, one after another. A redstone dust line lights up under his feet.",
+                "delivery": "[fast, nervous]",
+                "sfx": "lever clicks",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The trapdoor opens under Pip and he drops into the water pit next to the zombie. They float side by side.",
+                "sfx": "trapdoor clack + splash",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Small bug!",
+                "action": "Pip in the pit, only his head above the water. The zombie turns to look at him.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot: Moss walks around the side of the hut and climbs in through an open window with no glass. Gramble gets up, dusts himself off, and climbs in after him with the bread.",
+                "sfx": "footsteps, villager 'hmm'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hey! It's MY house!",
+                "action": "Pip climbs up the pit's ladder, dripping, and runs to the iron door. Gramble's head appears in the window. He is holding Pip's sign and eating a loaf of bread.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Nobody enters without the password. Nobody.",
+                "action": "Close on Gramble in the window, arms crossed, in the same pose Pip had in frame 0. Hard cut back to the opening shot.",
+                "delivery": "[smug]",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "loop"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 32.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.52s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.52s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip gets locked out by his own security system",
+            "premise": "Pip guards his dirt hut with a redstone trap and a secret password, but the password sign is inside, so his own trapdoor drops him in the pit while Gramble takes over the door.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody gets in.",
+                "action": "Frame 0: a tiny 3x3 dirt hut with an iron door, a row of 4 levers beside it, and 12 dispensers sticking out of the dirt. Pip stands in front of the door with his arms out, blocking it.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "redstone torch click"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's a dirt hut.",
+                "action": "Cut to Moss on the grass, holding a carrot, not moving.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's a dirt FORTRESS. Watch.",
+                "action": "Pip points at a pressure plate in front of the door. A zombie shuffles toward it.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The zombie steps on the pressure plate. The trapdoor under it flips open and it drops into a 4-block-deep water pit. Splash.",
+                "sfx": "trapdoor clack + splash",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Trapdoor. Water pit. Gone.",
+                "action": "Pip dusts off his hands. Moss chews his carrot.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread delivery. Fourteen loaves.",
+                "action": "Gramble the villager walks up the path carrying bread and stops next to the dispensers.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Password?",
+                "action": "Pip steps between Gramble and the door.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I don't need a passw\u2014",
+                "action": "Gramble takes one step. All 12 dispensers fire snowballs, and the knockback pushes him three blocks back down the path.",
+                "delivery": "",
+                "sfx": "dispenser rapid-fire + snowball thwaps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "This violates delivery code.",
+                "action": "Gramble on his back in the grass, snow particles still falling on him.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "What IS the password?",
+                "action": "Moss looks at Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Top secret. I wrote it on a sign.",
+                "action": "Pip taps his head like a genius.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where's the sign?",
+                "action": "Close on Moss.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Inside.",
+                "action": "Close on Pip. His smile freezes.",
+                "delivery": "",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Easy. I'll guess. Left, right, left\u2014",
+                "action": "Pip flips the levers fast, one after another. A line of redstone dust lights up under his feet.",
+                "delivery": "[panicked]",
+                "sfx": "lever clicks",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The trapdoor opens under Pip and he drops into the water pit next to the zombie. They float side by side.",
+                "sfx": "trapdoor clack + splash",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Small bug!",
+                "action": "Pip in the pit with only his head above the water. The zombie turns to look at him.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot: Moss walks around the side of the hut and climbs in through an open window with no glass. Gramble gets up, dusts himself off, and climbs in after him with the bread.",
+                "sfx": "footsteps, villager 'hmm'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hey! It's MY house!",
+                "action": "Pip climbs the pit's ladder, dripping, and runs to the iron door. Gramble's head appears in the window. He is holding Pip's sign and eating a loaf of bread.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Nobody gets in.",
+                "action": "Close on Gramble in the window with his arms out, in the same pose Pip had in frame 0. Hard cut back to the opening shot.",
+                "delivery": "",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "loop"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 30.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "I don't think a bored 11-year-old swipes. It opens with a boast and a deadpan put-down in the first 3 seconds, and there's a visual gag about every 2\u20134 seconds after that. The riskiest stretch is 15.12\u201318.09s, where 'Top secret. I wrote it on a sign' is a 3-second line that only sets up a joke. But 'Inside.' lands 2 seconds later and pays it off.",
+              "issues": [
+                {
+                  "quote": "He is holding Pip's sign and eating a loaf of bread.",
+                  "problem": "Major. The sign never pays off. The script spends about 7 seconds on the password and the sign, and then the sign is just something Gramble holds. Viewers never find out the password, so a laugh is lost.",
+                  "fix": "Insert a 1-second close-up of the sign before Gramble's last line. The sign reads: \"PASSWORD: PASSWORD\". Gramble's line stays: \"Nobody gets in.\" This also makes Gramble's earlier \"I don't need a passw\u2014\" look accidentally right."
+                },
+                {
+                  "quote": "Small bug!",
+                  "problem": "Major. The pit button is a generic line. Pip floating next to the zombie he trapped, with the zombie turning to look at him, is the best visual in the script, and a throwaway line sits on top of it.",
+                  "fix": "Pip turns to the zombie, pauses, and asks: \"...Password?\" It calls back his own gatekeeping, and he's now asking the guy he trapped."
+                },
+                {
+                  "quote": "Hey! It's MY house!",
+                  "problem": "Minor. A stock line just before the ending. It's generic and slows the run-up to the final line.",
+                  "fix": "Pip: \"Hey! You didn't say the password!\" It keeps the password running joke going, so Gramble's \"Nobody gets in.\" hits harder."
+                }
+              ],
+              "best_line": "Inside.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Gramble: \"This violates delivery code.\"",
+                  "Gramble: \"Nobody gets in.\""
+                ],
+                "confusing": [
+                  "Pip: \"Trapdoor. Water pit. Gone.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay the dirt hut with 12 dispensers hooked me right away, and Pip being so sure of himself then locking himself out is exactly my kind of chaos. The ending where Gramble steals his pose and his line got me. The middle drags a little, but I'd stay for it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Small bug!",
+                  "Where's the sign?"
+                ],
+                "confusing": [
+                  "This violates delivery code.",
+                  "Password?"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The zombie falling in the water and Pip falling in next to it was funny, and the snowballs knocking the villager back were good too. I liked \"Small bug!\" because he fell in his own trap. The start was a bit talky, but I stayed. The ending was cool, though I probably wouldn't watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Inside.",
+                  "Gramble: \"Nobody gets in.\""
+                ],
+                "confusing": [
+                  "Gramble: \"This violates delivery code.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless slapstick: snowballs, a water pit and a guy locked out of his own house. Nobody gets hurt, nothing is scary, and there's no selling. The loop ending is a neat touch, and I'd be fine with it on repeat. It's still pretty standard Minecraft skit filler, though the sign punchline is cute and it's clearly written with some care."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip gets locked out by his own security system",
+            "premise": "Pip guards his dirt hut with a redstone trap and a secret password, but the password sign is inside, so his own trapdoor drops him in the pit while Gramble takes over the door.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Nobody gets in.",
+                "action": "Frame 0: a tiny 3x3 dirt hut with an iron door, a row of 4 levers beside it, and 12 dispensers sticking out of the dirt. Pip stands in front of the door with his arms out, blocking it.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "redstone torch click"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's a dirt hut.",
+                "action": "Cut to Moss on the grass, holding a carrot, not moving.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's a dirt FORTRESS. Watch.",
+                "action": "Pip points at a pressure plate in front of the door. A zombie shuffles toward it.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The zombie steps on the pressure plate. The trapdoor under it flips open and it drops into a 4-block-deep water pit. Splash.",
+                "sfx": "trapdoor clack + splash",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "One zombie. Gone.",
+                "action": "Pip dusts off his hands. Moss chews his carrot.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Bread delivery. Fourteen loaves.",
+                "action": "Gramble the villager walks up the path carrying bread and stops next to the dispensers.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Password?",
+                "action": "Pip steps between Gramble and the door.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I don't need a passw\u2014",
+                "action": "Gramble takes one step. All 12 dispensers fire snowballs, and the knockback pushes him three blocks back down the path.",
+                "delivery": "",
+                "sfx": "dispenser rapid-fire + snowball thwaps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "This violates delivery code.",
+                "action": "Gramble on his back in the grass, snow particles still falling on him.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "What IS the password?",
+                "action": "Moss looks at Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Top secret. I wrote it on a sign.",
+                "action": "Pip taps his head like a genius.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Where's the sign?",
+                "action": "Close on Moss.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Inside.",
+                "action": "Close on Pip. His smile freezes.",
+                "delivery": "",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Easy. I'll guess. Left, right, left\u2014",
+                "action": "Pip flips the levers fast, one after another. A line of redstone dust lights up under his feet.",
+                "delivery": "[panicked]",
+                "sfx": "lever clicks",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The trapdoor opens under Pip and he drops into the water pit next to the zombie. They float side by side.",
+                "sfx": "trapdoor clack + splash",
+                "visual_only_s": 1.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Password?",
+                "action": "Pip in the pit with only his head above the water. He slowly turns to the zombie. The zombie turns to look at him.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.7,
+                "sfx": "zombie groan"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot: Moss walks around the side of the hut and climbs in through an open window with no glass. Gramble gets up, dusts himself off, and climbs in after him with the bread.",
+                "sfx": "footsteps, villager 'hmm'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hey! You didn't say the password!",
+                "action": "Pip climbs the pit's ladder, dripping, and runs to the iron door. Gramble's head appears in the window, eating a loaf of bread.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble holds up Pip's sign. Close-up on the sign. It reads: \"PASSWORD: PASSWORD\".",
+                "sfx": "villager 'hrmm'",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Nobody gets in.",
+                "action": "Close on Gramble in the window with his arms out, in the same pose Pip had in frame 0. Hard cut back to the opening shot.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "loop"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 31.7,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 16.5,
+              "swipe_reason": "From 13.27 to 20.00 it's almost 7 seconds of standing and talking with nothing moving, after a strong run of trap gags. The 3-second \"Top secret. I wrote it on a sign.\" is the slowest part, and an 11-year-old can guess \"Inside\" before it's said. Only a few viewers would leave here, because the earlier gags built enough momentum.",
+              "issues": [
+                {
+                  "quote": "Pip: \"Top secret. I wrote it on a sign.\"",
+                  "problem": "MAJOR. It's a slow, telegraphed setup that drags the pace. The line runs 3 seconds when the setup only needs one. The 'taps his head like a genius' action also contradicts the words: a head-tap means 'it's in my brain,' but he says he wrote it on a sign. That muddies the 'Inside' payoff.",
+                  "fix": "Pip: \"Top secret. It's on a sign.\" (under 1.5s). Change the action to Pip proudly pointing at the iron door, so 'Inside' turns his own gesture against him. Then Moss: \"Where?\" Pip: \"...Inside.\""
+                },
+                {
+                  "quote": "Pip flips the levers fast, one after another. A line of redstone dust lights up under his feet.",
+                  "problem": "MINOR. The cause and effect is unclear. The trap was shown as pressure plate to trapdoor, and the levers sit beside the door, not over the pit. Kids will wonder why the levers dropped him. A clear 'he triggered his own trap' moment hits harder than redstone dust lighting up.",
+                  "fix": "Pip flips the levers fast, backing up as he panics: \"Left, right, left\u2014\" On his last step back, his foot lands on the pressure plate. [sfx: plate click] He looks down. Trapdoor clack, splash."
+                },
+                {
+                  "quote": "climbs in through an open window with no glass",
+                  "problem": "MINOR. The window is the twist, but frame 0 never shows it. Without it, the reveal feels made up on the spot rather than 'it was there the whole time,' and that version gets the bigger groan-laugh on a rewatch of the loop.",
+                  "fix": "Add to frame 0: \"...12 dispensers sticking out of the dirt, and one empty window hole in the side wall, in plain view.\""
+                }
+              ],
+              "best_line": "Pip [whispers]: \"...Password?\"",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "PASSWORD: PASSWORD"
+                ],
+                "confusing": [
+                  "Gramble: \"This violates delivery code.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay the opening is a tiny dirt hut with 12 dispensers and Pip being way too confident, so I stayed. The sign saying \"PASSWORD: PASSWORD\" got me, and Gramble copying the \"Nobody gets in.\" pose at the end is a good loop. Moss just walking in through the open window is peak getting one over on Pip. It's a bit long, but I'd send it to my friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip [panicked]: \"Easy. I'll guess. Left, right, left\u2014\"",
+                  "Gramble: \"This violates delivery code.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The zombie falling in the water and the snowballs knocking Gramble over were good, and Pip falling in his own trap was funny. The start was a bit talky, so I might have almost swiped. I'd stay for the splashes, but I wouldn't watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Close-up on the sign. It reads: \"PASSWORD: PASSWORD\"",
+                  "Inside.\" [hold 0.8s]"
+                ],
+                "confusing": [
+                  "Gramble: \"This violates delivery code.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft slapstick: snowballs, a water pit, and a guy locked out by his own dumb setup. Nobody is really hurt or mocked cruelly, and there's no scary content and no buying pitch. The \"PASSWORD: PASSWORD\" gag even works as a tiny lesson about bad passwords. It's still pretty standard formulaic filler with a loop ending, but I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 16.5s of 31.7s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip gets locked out by his own security system",
+          "premise": "Pip guards his dirt hut with a redstone trap and a secret password, but the password sign is inside, so his own trapdoor drops him in the pit while Gramble takes over the door.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Gramble"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Nobody gets in.",
+              "action": "Frame 0: a tiny 3x3 dirt hut with an iron door, a row of 4 levers beside it, and 12 dispensers sticking out of the dirt. Pip stands in front of the door with his arms out, blocking it.",
+              "delivery": "",
+              "hold_after_s": 0.2,
+              "sfx": "redstone torch click"
+            },
+            {
+              "speaker": "Moss",
+              "line": "It's a dirt hut.",
+              "action": "Cut to Moss on the grass, holding a carrot, not moving.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "It's a dirt FORTRESS. Watch.",
+              "action": "Pip points at a pressure plate in front of the door. A zombie shuffles toward it.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The zombie steps on the pressure plate. The trapdoor under it flips open and it drops into a 4-block-deep water pit. Splash.",
+              "sfx": "trapdoor clack + splash",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "One zombie. Gone.",
+              "action": "Pip dusts off his hands. Moss chews his carrot.",
+              "delivery": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Bread delivery. Fourteen loaves.",
+              "action": "Gramble the villager walks up the path carrying bread and stops next to the dispensers.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Password?",
+              "action": "Pip steps between Gramble and the door.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "I don't need a passw\u2014",
+              "action": "Gramble takes one step. All 12 dispensers fire snowballs, and the knockback pushes him three blocks back down the path.",
+              "delivery": "",
+              "sfx": "dispenser rapid-fire + snowball thwaps",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "This violates delivery code.",
+              "action": "Gramble on his back in the grass, snow particles still falling on him.",
+              "delivery": "",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Moss",
+              "line": "What IS the password?",
+              "action": "Moss looks at Pip.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Top secret. I wrote it on a sign.",
+              "action": "Pip taps his head like a genius.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Where's the sign?",
+              "action": "Close on Moss.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Inside.",
+              "action": "Close on Pip. His smile freezes.",
+              "delivery": "",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Easy. I'll guess. Left, right, left\u2014",
+              "action": "Pip flips the levers fast, one after another. A line of redstone dust lights up under his feet.",
+              "delivery": "[panicked]",
+              "sfx": "lever clicks",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The trapdoor opens under Pip and he drops into the water pit next to the zombie. They float side by side.",
+              "sfx": "trapdoor clack + splash",
+              "visual_only_s": 1.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Password?",
+              "action": "Pip in the pit with only his head above the water. He slowly turns to the zombie. The zombie turns to look at him.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0.7,
+              "sfx": "zombie groan"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Wide shot: Moss walks around the side of the hut and climbs in through an open window with no glass. Gramble gets up, dusts himself off, and climbs in after him with the bread.",
+              "sfx": "footsteps, villager 'hmm'",
+              "visual_only_s": 2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Hey! You didn't say the password!",
+              "action": "Pip climbs the pit's ladder, dripping, and runs to the iron door. Gramble's head appears in the window, eating a loaf of bread.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Gramble holds up Pip's sign. Close-up on the sign. It reads: \"PASSWORD: PASSWORD\".",
+              "sfx": "villager 'hrmm'",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Nobody gets in.",
+              "action": "Close on Gramble in the window with his arms out, in the same pose Pip had in frame 0. Hard cut back to the opening shot.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            }
+          ],
+          "ending": "loop"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 31.7,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 16.5,
+            "swipe_reason": "From 13.27 to 20.00 it's almost 7 seconds of standing and talking with nothing moving, after a strong run of trap gags. The 3-second \"Top secret. I wrote it on a sign.\" is the slowest part, and an 11-year-old can guess \"Inside\" before it's said. Only a few viewers would leave here, because the earlier gags built enough momentum.",
+            "issues": [
+              {
+                "quote": "Pip: \"Top secret. I wrote it on a sign.\"",
+                "problem": "MAJOR. It's a slow, telegraphed setup that drags the pace. The line runs 3 seconds when the setup only needs one. The 'taps his head like a genius' action also contradicts the words: a head-tap means 'it's in my brain,' but he says he wrote it on a sign. That muddies the 'Inside' payoff.",
+                "fix": "Pip: \"Top secret. It's on a sign.\" (under 1.5s). Change the action to Pip proudly pointing at the iron door, so 'Inside' turns his own gesture against him. Then Moss: \"Where?\" Pip: \"...Inside.\""
+              },
+              {
+                "quote": "Pip flips the levers fast, one after another. A line of redstone dust lights up under his feet.",
+                "problem": "MINOR. The cause and effect is unclear. The trap was shown as pressure plate to trapdoor, and the levers sit beside the door, not over the pit. Kids will wonder why the levers dropped him. A clear 'he triggered his own trap' moment hits harder than redstone dust lighting up.",
+                "fix": "Pip flips the levers fast, backing up as he panics: \"Left, right, left\u2014\" On his last step back, his foot lands on the pressure plate. [sfx: plate click] He looks down. Trapdoor clack, splash."
+              },
+              {
+                "quote": "climbs in through an open window with no glass",
+                "problem": "MINOR. The window is the twist, but frame 0 never shows it. Without it, the reveal feels made up on the spot rather than 'it was there the whole time,' and that version gets the bigger groan-laugh on a rewatch of the loop.",
+                "fix": "Add to frame 0: \"...12 dispensers sticking out of the dirt, and one empty window hole in the side wall, in plain view.\""
+              }
+            ],
+            "best_line": "Pip [whispers]: \"...Password?\"",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "PASSWORD: PASSWORD"
+              ],
+              "confusing": [
+                "Gramble: \"This violates delivery code.\""
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Okay the opening is a tiny dirt hut with 12 dispensers and Pip being way too confident, so I stayed. The sign saying \"PASSWORD: PASSWORD\" got me, and Gramble copying the \"Nobody gets in.\" pose at the end is a good loop. Moss just walking in through the open window is peak getting one over on Pip. It's a bit long, but I'd send it to my friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip [panicked]: \"Easy. I'll guess. Left, right, left\u2014\"",
+                "Gramble: \"This violates delivery code.\""
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The zombie falling in the water and the snowballs knocking Gramble over were good, and Pip falling in his own trap was funny. The start was a bit talky, so I might have almost swiped. I'd stay for the splashes, but I wouldn't watch it again."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Close-up on the sign. It reads: \"PASSWORD: PASSWORD\"",
+                "Inside.\" [hold 0.8s]"
+              ],
+              "confusing": [
+                "Gramble: \"This violates delivery code.\""
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft slapstick: snowballs, a water pit, and a guy locked out by his own dumb setup. Nobody is really hurt or mocked cruelly, and there's no scary content and no buying pitch. The \"PASSWORD: PASSWORD\" gag even works as a tiny lesson about bad passwords. It's still pretty standard formulaic filler with a loop ending, but I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 16.5s of 31.7s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "points": {
+      "V1": 2.5,
+      "V2": 2.0,
+      "V3": 1.5
+    },
+    "inconsistent_rate": 0.83,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      }
+    ]
+  }
+}

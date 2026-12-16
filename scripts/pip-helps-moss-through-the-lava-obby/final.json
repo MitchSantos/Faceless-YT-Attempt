@@ -1,0 +1,140 @@
+{
+  "title": "Pip helps Moss through the lava obby",
+  "premise": "Moss wants to finish a lava obby himself, but Pip keeps \"helping\" with tricks Roblox physics takes too literally, until a gravity coil that won't unequip floats Moss past the finish and Pip's rescue sends him back to stage one.",
+  "game": "roblox",
+  "cast": [
+    "Pip",
+    "Moss"
+  ],
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Moss! Stand on my head!",
+      "action": "Frame 0: Stage 1 of a neon lava obby. Moss stands at the edge of a wide gap over a red kill-brick floor. Pip sprints in, waving both arms.",
+      "delivery": "[shouting]",
+      "sfx": "lava bubbling loop"
+    },
+    {
+      "speaker": "Moss",
+      "line": "I can jump it mysel\u2014",
+      "action": "Pip walks under Moss and stands up into him. Moss gets bumped up and is suddenly standing on Pip's head.",
+      "delivery": "[deadpan]"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Teamwork jump! GO!",
+      "action": "Pip jumps over the gap with Moss riding on his head.",
+      "delivery": "[shouting]"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Pip lands safely on the far platform. Moss slides off the back of Pip's head and drops straight into the lava. Moss's avatar breaks into pieces.",
+      "sfx": "Roblox death 'oof'",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Stage one.",
+      "action": "Moss respawns on the Stage 1 checkpoint pad. A big floating '1' sign hangs behind him.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "Speed coil. Trust me.",
+      "action": "Pip is already on the pad and shoves a speed coil gear at Moss. Moss equips it and the coil pops into his hand.",
+      "sfx": "item pickup ding"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Moss takes one step and rockets forward way too fast. He clears the gap, skids onto the spinning-bar stage, and the bar smacks him off the map. He keeps flying.",
+      "sfx": "whoosh, then a metal clang",
+      "visual_only_s": 1.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "He's so far ahead!",
+      "action": "Pip shades his eyes and watches Moss shrink into a dot in the skybox.",
+      "delivery": "[laughs]",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Moss",
+      "line": "Stage one.",
+      "action": "Moss respawns on the Stage 1 pad under the '1' sign. He just stands there.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Pip",
+      "line": "Gravity coil. You literally can't fall.",
+      "action": "A gravity coil gear bonks Moss in the face and drops into his hand. Pip's throwing arm is still out. Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it.",
+      "sfx": "bonk, item pickup ding"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Moss jumps once and floats in a slow arc over the lava and the spinning bars. The stage signs slide past under him: 10, 40, 99.",
+      "sfx": "soft floaty chime",
+      "visual_only_s": 2.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "YES! Land, Moss, land!",
+      "action": "Wide shot: Moss drifts over the gold WINNER platform and doesn't come down. He keeps rising past it.",
+      "delivery": "[shouting]"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Close on Moss's hotbar. He clicks the gravity coil to unequip. The padlock flashes red. He clicks again. Nothing.",
+      "sfx": "error buzz x2",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Pip. It won't unequip.",
+      "action": "Moss is tiny against the sky, slowly spinning with the coil in his hand. The obby is a speck below.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.8
+    },
+    {
+      "speaker": "Pip",
+      "line": "Hold on, buddy! Gravity coil!",
+      "action": "Pip equips his own gravity coil (no padlock) and floats straight up after Moss.",
+      "delivery": "[panicked]",
+      "sfx": "soft floaty chime"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Got you! Stand on my head!",
+      "action": "Pip floats up under Moss and stands up into him. Moss is bumped onto Pip's head again, high in the sky.",
+      "delivery": "[shouting]"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Pip unequips his coil. He drops like a rock with Moss riding his head, and lands perfectly on the gold WINNER platform. Moss slides off the back of Pip's head, off the platform, into the lava below. Oof.",
+      "sfx": "falling whistle, thud, Roblox death 'oof'",
+      "visual_only_s": 2
+    },
+    {
+      "speaker": "Pip",
+      "line": "I won!",
+      "action": "Pip throws his arms up on the WINNER pad as confetti bursts around him.",
+      "delivery": "[laughs]",
+      "sfx": "victory jingle",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Moss",
+      "line": "Stage one.",
+      "action": "Cut to Moss respawning on the Stage 1 pad under the '1' sign. Same spot as frame 0.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.7
+    }
+  ],
+  "ending": "button"
+}

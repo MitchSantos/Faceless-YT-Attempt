@@ -1,0 +1,675 @@
+[
+  {
+    "round": 0,
+    "script": {
+      "title": "Moss is too honest to work at Gramble's shop",
+      "premise": "Gramble hires Moss with one rule, lie, but Moss's honesty kills every sale until Pip buys the leaky shop for two emeralds, and then Gramble's own new honesty soaks his new boss.",
+      "game": "minecraft",
+      "cast": [
+        "Gramble",
+        "Moss",
+        "Pip"
+      ],
+      "beats": [
+        {
+          "speaker": "Gramble",
+          "line": "Regra um: mentir.",
+          "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) stands behind the counter and jabs toward Moss, who wears a brown-dyed leather chestplate as an apron. The sign above reads 'GRAMBLE'S FINE GOODS'. A one-block gap in the ceiling is visible above the counter.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0.2,
+          "rerecord_pt_text": "Sign: 'LOJA CHIQUE / DO GRAMBLE'"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Tá bom.",
+          "action": "Close on Moss: blank face, empty hands.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Quero a espada lendária!",
+          "action": "The door swings open. Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted sword.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por antigos—",
+          "action": "Gramble throws his arms out grandly toward the item frame.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "Madeira.",
+          "action": "Moss pulls the sword out of the frame and holds it to camera. The hover text clearly reads 'Wooden Sword'.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Hover text: 'Espada de Madeira'"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Tá. A maçã dourada!",
+          "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+          "delivery": "",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Item frame item name: 'Maçã Dourada'"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Renomeou batata.",
+          "action": "Moss holds it up to camera. The hover text reads 'Golden Apple', but the item is clearly a potato. Hold on this shot.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Hover text (potato renamed): 'Maçã Dourada'"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "É batata DOURADA!",
+          "action": "Hard cut: Gramble jumps in place behind the counter, pointing desperately at the potato.",
+          "delivery": "[panicked]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Aff. Qual é o mais BARATO?",
+          "action": "Pip leans over the counter right into Moss's face.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "Loja. Duas esmeraldas. Goteira.",
+          "action": "Moss slowly looks straight up at the gap in the ceiling.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "NÃO tem gotei—",
+          "action": "Gramble steps forward to protest and ends up directly under the ceiling gap.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block pours through the gap onto Gramble's head and pushes him back one block.",
+          "sfx": "water splash",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+          "sfx": "item drop clink x2",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "Sign being taken down: 'LOJA CHIQUE / DO GRAMBLE'"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Cut: the same shop with a new sign reading 'PIP'S LEGENDARY GOODS'. Pip stands proudly behind the counter, right under the ceiling gap. Gramble stands in front, wearing the brown leather apron and still dripping.",
+          "sfx": "record scratch",
+          "visual_only_s": 0.8,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "New sign: 'LOJA LENDÁRIA / DO PIP'"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Regra um: mentir.",
+          "action": "Pip jabs at Gramble with the same framing and pose as frame 0.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Sign above counter (same framing as beat 0): 'LOJA LENDÁRIA / DO PIP'"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "...Tá bom.",
+          "action": "Close on Gramble: dripping and defeated.",
+          "delivery": "[sighs]",
+          "hold_after_s": 0.2
+        },
+        {
+          "speaker": "Moss",
+          "line": "A espada lendária.",
+          "action": "Moss walks in through the door as a customer, completely straight-faced.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por antigos— madeira. E tem goteira.",
+          "action": "Gramble throws his arms out grandly toward the item frame, the same big move as before. With no pause he drops them flat and glances up at the ceiling gap above Pip.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block drops through the gap onto Pip behind the counter and pushes him back against the wall. Hold on Pip, dripping, mouth open. Moss doesn't blink.",
+          "sfx": "water splash",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.6,
+          "delivery": ""
+        }
+      ],
+      "ending": "button",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "There was no English wordplay to swap out. 'Golden potato' becomes 'batata DOURADA', which works because it matches the official pt-BR item name 'Maçã Dourada' on screen.",
+      "'Roof leaks' / 'It does NOT lea—' became 'Goteira' / 'NÃO tem gotei—'. A word cut off partway still reads in Portuguese. 'Goteira' also gives Gramble the last word in beat 17 ('E tem goteira.'). I didn't use 'vaza', because Brazilian kids also hear it as 'get out of here'.",
+      "'Rule one: we lie' became 'Regra um: mentir.' I picked it over 'a gente mente' to keep the same 5 syllables.",
+      "I kept Moss's lines very short: 'It's wood' became just 'Madeira.' to match the 'Espada de Madeira' hover text. 'He renamed a potato' became the clipped 'Renomeou batata.'",
+      "Beat 9 runs about 10 spoken syllables against 8 in English. That's the edge of the limit, but it's the shortest version that keeps the shop, the two-emerald price and the leaky roof. Moss should say it fast and flat."
+    ],
+    "fit": {
+      "passed": true,
+      "fails": [],
+      "warnings": [],
+      "runtime_s": 28.3,
+      "source_runtime_s": 29.2
+    },
+    "review": {
+      "editor": {
+        "sounds": "natural",
+        "issues": [
+          {
+            "quote": "Renomeou batata.",
+            "problem": "Telegráfico, sem sujeito e sem artigo: parece legenda de máquina. A fala foi encurtada para 1,33s sem necessidade (no original tinha ~2s).",
+            "fix": "Ele renomeou uma batata."
+          },
+          {
+            "quote": "Loja. Duas esmeraldas. Goteira.",
+            "problem": "Sem artigo, 'Loja' soa como rótulo e a criança pode não entender que a coisa mais barata à venda é a própria loja, que é a virada central da piada. A pergunta anterior 'Qual é o mais BARATO?' também ficou vaga e não prepara a resposta.",
+            "fix": "Pip: \"Aff. Qual a coisa mais BARATA daqui?\" / Moss: \"A loja. Duas esmeraldas. Tem goteira.\""
+          },
+          {
+            "quote": "Regra um: mentir.",
+            "problem": "Tradução literal de 'Rule one: we lie'. No infinitivo soa como item de manual, não como chefe gritando com o funcionário. Vale também para a repetição na fala de Pip.",
+            "fix": "Regra número um: aqui a gente mente. (ou 'Regra um: a gente mente.' para caber em 1,45s)"
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Regra um: mentir.",
+          "Ah! Forjada por antigos— madeira. E tem goteira."
+        ],
+        "sounds_translated": [
+          "Renomeou batata.",
+          "Loja. Duas esmeraldas. Goteira."
+        ],
+        "send_to_friend": true,
+        "reaction": "Cara, não pulei. Já abre com o vilão gritando \"Regra um: mentir\" e eu já fiquei tipo \"ahn?\", e o Moss sem expressão me prendeu. A batata com nome de maçã dourada é boa. O melhor é a virada: o Pip vira o dono, o Gramble vira empregado e leva a mesma água na cabeça. Aí o Gramble fala \"madeira. E tem goteira\" do nada, igualzinho ao Moss, e a água cai no Pip. Final perfeito. Só achei meio estranho \"Renomeou batata\" e \"Loja. Duas esmeraldas. Goteira.\", que parecem frase de tradução, tipo robô falando. Mandaria pro meu amigo que joga Minecraft comigo."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['Renomeou batata.', 'Loja. Duas esmeraldas. Goteira.']"
+      ]
+    }
+  },
+  {
+    "round": 1,
+    "script": {
+      "title": "Moss is too honest to work at Gramble's shop",
+      "premise": "Gramble hires Moss with one rule, lie, but Moss's honesty kills every sale until Pip buys the leaky shop for two emeralds, and then Gramble's own new honesty soaks his new boss.",
+      "game": "minecraft",
+      "cast": [
+        "Gramble",
+        "Moss",
+        "Pip"
+      ],
+      "beats": [
+        {
+          "speaker": "Gramble",
+          "line": "Regra um: mente!",
+          "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) stands behind the counter and jabs toward Moss, who wears a brown-dyed leather chestplate as an apron. The sign above reads 'GRAMBLE'S FINE GOODS'. A one-block gap in the ceiling is visible above the counter.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0.2,
+          "rerecord_pt_text": "Sign: 'ARTIGOS FINOS DO GRAMBLE' (on three sign lines: ARTIGOS FINOS / DO / GRAMBLE)"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Tá bom.",
+          "action": "Close on Moss: blank face, empty hands.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Quero a espada lendária!",
+          "action": "The door swings open. Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted sword.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por antigos—",
+          "action": "Gramble throws his arms out grandly toward the item frame.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "Madeira.",
+          "action": "Moss pulls the sword out of the frame and holds it to camera. The hover text clearly reads 'Wooden Sword'.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Hover text: 'Espada de Madeira' (official pt-BR item name)"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Tá. A maçã dourada!",
+          "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+          "delivery": "",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Item name in the item frame: 'Maçã Dourada' (official pt-BR name)"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Renomeou uma batata.",
+          "action": "Moss holds it up to camera. The hover text reads 'Golden Apple', but the item is clearly a potato. Hold on this shot.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Hover text: 'Maçã Dourada' (potato renamed on the anvil)"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "É batata DOURADA!",
+          "action": "Hard cut: Gramble jumps in place behind the counter, pointing desperately at the potato.",
+          "delivery": "[panicked]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Aff. O que é mais BARATO aqui?",
+          "action": "Pip leans over the counter right into Moss's face.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "A loja. Por duas. Tem goteira.",
+          "action": "Moss slowly looks straight up at the gap in the ceiling.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "NÃO tem gotei—",
+          "action": "Gramble steps forward to protest and ends up directly under the ceiling gap.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block pours through the gap onto Gramble's head and pushes him back one block.",
+          "sfx": "water splash",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+          "sfx": "item drop clink x2",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "Sign taken down: 'ARTIGOS FINOS DO GRAMBLE'"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Cut: the same shop with a new sign reading 'PIP'S LEGENDARY GOODS'. Pip stands proudly behind the counter, right under the ceiling gap. Gramble stands in front, wearing the brown leather apron and still dripping.",
+          "sfx": "record scratch",
+          "visual_only_s": 0.8,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "New sign: 'ARTIGOS LENDÁRIOS DO PIP' (on three sign lines: ARTIGOS / LENDÁRIOS / DO PIP)"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Regra um: mente!",
+          "action": "Pip jabs at Gramble with the same framing and pose as frame 0.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Sign in the background (same framing as frame 0): 'ARTIGOS LENDÁRIOS DO PIP'"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "...Tá bom.",
+          "action": "Close on Gramble: dripping and defeated.",
+          "delivery": "[sighs]",
+          "hold_after_s": 0.2
+        },
+        {
+          "speaker": "Moss",
+          "line": "A espada lendária.",
+          "action": "Moss walks in through the door as a customer, completely straight-faced.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por antigos— madeira. E tem goteira.",
+          "action": "Gramble throws his arms out grandly toward the item frame, the same big move as before. With no pause he drops them flat and glances up at the ceiling gap above Pip.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block drops through the gap onto Pip behind the counter and pushes him back against the wall. Hold on Pip, dripping, mouth open. Moss doesn't blink.",
+          "sfx": "water splash",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.6,
+          "delivery": ""
+        }
+      ],
+      "ending": "button",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "I changed beats 0 and 14 from 'Regra um: mentir' to 'Regra um: mente!'. Now it's an order the boss shouts at the worker, not a line from a manual. The editor's version, 'Regra um: a gente mente', runs about 7 syllables against 4 in English, which is over the 20% limit. 'Mente!' fits and keeps the punch word last.",
+      "In beat 6 I added the missing article: 'Renomeou uma batata' (about 7 syllables, 6 in English). That fixes the robot sound without getting much longer. I left out 'Ele' because it would go over the limit, and dropping the subject is normal in spoken Brazilian Portuguese.",
+      "Beat 8 is now 'O que é mais BARATO aqui?', a clearer question that sets up the answer 'a loja'. The editor's suggestion, 'Qual a coisa mais BARATA daqui?', ran too long (11 syllables against 8).",
+      "Beat 9 is now 'A loja. Por duas. Tem goteira.' The article and the 'tem' make it sound like real speech, not a label. I shortened 'duas esmeraldas' to 'por duas' to stay near the English length (10 syllables against 8). Emeralds are the game's currency and Pip slaps down two emeralds on screen in beat 12, so the meaning stays clear. 'Tem goteira' sets up the callback in beat 10 ('NÃO tem gotei—') and Gramble's repeat in beat 17.",
+      "I kept everything both reviewers liked: 'Madeira', the 'batata DOURADA' line, and the whole final turnaround in beat 17."
+    ],
+    "fit": {
+      "passed": true,
+      "fails": [],
+      "warnings": [],
+      "runtime_s": 29.9,
+      "source_runtime_s": 29.2
+    },
+    "review": {
+      "editor": {
+        "sounds": "natural",
+        "issues": [
+          {
+            "quote": "A loja. Por duas. Tem goteira.",
+            "problem": "Piada perdida na adaptação. \"Por duas\" não diz duas o quê, e a piada visual do Pip pagando exatamente duas esmeraldas depende de o preço ter sido dito com clareza. A fala parece cortada.",
+            "fix": "A loja. Duas esmeraldas. Tem goteira."
+          },
+          {
+            "quote": "Regra um: mente!",
+            "problem": "Soa traduzido. \"Regra um\" é decalque do inglês (aqui se diz \"regra número um\"), e \"mente!\" sozinho é ambíguo, pode ser lido como \"a mente\". A fala abre o vídeo e volta no final.",
+            "fix": "Regra número um: a gente mente!"
+          },
+          {
+            "quote": "A espada lendária.",
+            "problem": "Repetição quebrada. No original o Moss repete a fala do Pip palavra por palavra, e a mudança enfraquece o reconhecimento da cena se repetindo. \"Madeira.\" seco também soa pouco natural.",
+            "fix": "Quero a espada lendária! (e trocar \"Madeira.\" por \"É de madeira.\" nas duas vezes)"
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Renomeou uma batata.",
+          "Ah! Forjada por antigos— madeira. E tem goteira."
+        ],
+        "sounds_translated": [
+          "A loja. Por duas. Tem goteira.",
+          "Renomeou uma batata."
+        ],
+        "send_to_friend": true,
+        "reaction": "Começou com o vilager gritando \"Regra um: mente!\" e o Moss falando \"Tá bom\" na cara de paisagem, já fiquei. A batata renomeada é boa e o final, com o Gramble virando o funcionário honesto e a água caindo no Pip, fecha certinho. Eu mandaria pra um amigo. Só a fala \"A loja. Por duas.\" ficou meio estranha, parece traduzida. Ninguém fala assim, seria \"Por duas esmeraldas, a loja\" ou \"A loja. Duas esmeraldas.\" Mas não me fez pular."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['A loja. Por duas. Tem goteira.', 'Renomeou uma batata.']"
+      ]
+    }
+  },
+  {
+    "round": 2,
+    "script": {
+      "title": "Moss is too honest to work at Gramble's shop",
+      "premise": "Gramble hires Moss with one rule, lie, but Moss's honesty kills every sale until Pip buys the leaky shop for two emeralds, and then Gramble's own new honesty soaks his new boss.",
+      "game": "minecraft",
+      "cast": [
+        "Gramble",
+        "Moss",
+        "Pip"
+      ],
+      "beats": [
+        {
+          "speaker": "Gramble",
+          "line": "Regra um: mentir!",
+          "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) stands behind the counter and jabs toward Moss, who wears a brown-dyed leather chestplate as an apron. The sign above reads 'GRAMBLE'S FINE GOODS'. A one-block gap in the ceiling is visible above the counter.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0.2,
+          "rerecord_pt_text": "Placa: LOJA FINA DO GRAMBLE"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Tá bom.",
+          "action": "Close on Moss: blank face, empty hands.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Quero a espada lendária!",
+          "action": "The door swings open. Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted sword.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por—",
+          "action": "Gramble throws his arms out grandly toward the item frame.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "É madeira.",
+          "action": "Moss pulls the sword out of the frame and holds it to camera. The hover text clearly reads 'Wooden Sword'.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Espada de Madeira"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Tá. A maçã dourada!",
+          "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+          "delivery": "",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Maçã Dourada"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Renomeou uma batata.",
+          "action": "Moss holds it up to camera. The hover text reads 'Golden Apple', but the item is clearly a potato. Hold on this shot.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0.5,
+          "rerecord_pt_text": "Maçã Dourada"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "É batata DOURADA!",
+          "action": "Hard cut: Gramble jumps in place behind the counter, pointing desperately at the potato.",
+          "delivery": "[panicked]",
+          "hold_after_s": 0.3
+        },
+        {
+          "speaker": "Pip",
+          "line": "Aff. Qual é o mais BARATO?",
+          "action": "Pip leans over the counter right into Moss's face.",
+          "delivery": "",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Moss",
+          "line": "A loja. Duas esmeraldas. Goteira.",
+          "action": "Moss slowly looks straight up at the gap in the ceiling.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "NÃO tem gotei—",
+          "action": "Gramble steps forward to protest and ends up directly under the ceiling gap.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block pours through the gap onto Gramble's head and pushes him back one block.",
+          "sfx": "water splash",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+          "sfx": "item drop clink x2",
+          "visual_only_s": 1,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "Placa: LOJA FINA DO GRAMBLE"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Cut: the same shop with a new sign reading 'PIP'S LEGENDARY GOODS'. Pip stands proudly behind the counter, right under the ceiling gap. Gramble stands in front, wearing the brown leather apron and still dripping.",
+          "sfx": "record scratch",
+          "visual_only_s": 0.8,
+          "hold_after_s": 0,
+          "delivery": "",
+          "rerecord_pt_text": "Placa: LOJA LENDÁRIA DO PIP"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Regra um: mentir!",
+          "action": "Pip jabs at Gramble with the same framing and pose as frame 0.",
+          "delivery": "[shouting]",
+          "hold_after_s": 0,
+          "rerecord_pt_text": "Placa: LOJA LENDÁRIA DO PIP"
+        },
+        {
+          "speaker": "Gramble",
+          "line": "...Tá bom.",
+          "action": "Close on Gramble: dripping and defeated.",
+          "delivery": "[sighs]",
+          "hold_after_s": 0.2
+        },
+        {
+          "speaker": "Moss",
+          "line": "Quero a espada lendária!",
+          "action": "Moss walks in through the door as a customer, completely straight-faced.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "Gramble",
+          "line": "Ah! Forjada por— é madeira. Tem goteira.",
+          "action": "Gramble throws his arms out grandly toward the item frame, the same big move as before. With no pause he drops them flat and glances up at the ceiling gap above Pip.",
+          "delivery": "[deadpan]",
+          "hold_after_s": 0
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A water block drops through the gap onto Pip behind the counter and pushes him back against the wall. Hold on Pip, dripping, mouth open. Moss doesn't blink.",
+          "sfx": "water splash",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.6,
+          "delivery": ""
+        }
+      ],
+      "ending": "button",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "Beats 0/14: the editor suggested 'Regra número um: a gente mente!', but that's 11 syllables against 4 in English and would overrun the shot. I went with 'Regra um: mentir!' instead. The infinitive reads as a rule, the way a sign would put it, it can't be misheard as 'a mente', and the punch word 'mentir' stays last at about 5 syllables. Both beats use the same line, so the callback still works.",
+      "Beat 9: I added 'esmeraldas' back so the price is clear and Pip's two-emerald payment in beat 12 makes sense. To stay near the English length I dropped 'Tem' and ended on a flat 'Goteira.', which suits Moss's deadpan list. It's still about 30% longer than the English, so Moss needs to say it fast.",
+      "Beat 3 (and the first half of 17): I cut it to 'Ah! Forjada por—'. Gramble gets interrupted anyway, and the old 'Forjada por antigos—' was about 60% longer than the English.",
+      "Beat 4: 'Madeira.' alone sounded stiff, but 'É de madeira' runs too long. 'É madeira.' sounds natural and matches the pt-BR hover text 'Espada de Madeira'. Beat 17 repeats it word for word so the callback lands.",
+      "Beat 16: Moss now repeats Pip's line from beat 2 word for word ('Quero a espada lendária!'), as the editor asked, so the scene clearly replays.",
+      "Beat 8: changed to 'Aff. Qual é o mais BARATO?'. It's shorter, and the stressed word now comes last.",
+      "Beat 17: dropped the 'E' so it echoes Moss's beat 9 and stays within about 20% of the English length, ending on 'goteira'.",
+      "Beats 5/6: the item isn't really a golden apple, it's a potato renamed on an anvil. In the pt-BR take, rename it 'Maçã Dourada' (the official pt-BR name) so the fake matches the dialogue."
+    ],
+    "fit": {
+      "passed": true,
+      "fails": [],
+      "warnings": [],
+      "runtime_s": 29.1,
+      "source_runtime_s": 29.2
+    },
+    "review": {
+      "editor": {
+        "sounds": "natural",
+        "issues": [
+          {
+            "quote": "A loja. Duas esmeraldas. Goteira.",
+            "problem": "\"Goteira.\" sozinho fica telegráfico e solto, parece anotação, não uma fala. Também não bate com o callback do final (\"Tem goteira.\"). Esse eco é a piada do final, então as duas falas precisam ser iguais para a criança ligar uma à outra.",
+            "fix": "A loja. Duas esmeraldas. Tem goteira."
+          },
+          {
+            "quote": "Regra um: mentir!",
+            "problem": "\"Regra um\" soa a tradução literal de \"Rule one\". Brasileiro fala \"regra número um\" ou \"primeira regra\". O infinitivo solto também fica duro. Essa fala abre o vídeo e volta no meio dele, então ela precisa grudar na cabeça.",
+            "fix": "Regra número um: aqui a gente mente!"
+          },
+          {
+            "quote": "[22.72-24.38] Moss [deadpan]: \"Quero a espada lendária!\"",
+            "problem": "O exclamativo contradiz o [deadpan]. No original o Moss repete o pedido sem emoção (\"One legendary sword.\"), e a graça vem desse contraste com a empolgação do Pip. Copiar a fala do Pip com exclamação apaga a diferença entre os dois personagens.",
+            "fix": "Uma espada lendária, por favor."
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Renomeou uma batata.",
+          "Ah! Forjada por— é madeira. Tem goteira."
+        ],
+        "sounds_translated": [
+          "Regra um: mentir!",
+          "A loja. Duas esmeraldas. Goteira.",
+          "Aff. Qual é o mais BARATO?"
+        ],
+        "send_to_friend": true,
+        "reaction": "Os primeiros 3 segundos já têm um vilager gritando e o cara responde \"Tá bom\" sem expressão, então não pulei. A batata dourada me pegou. Comprar a loja inteira por 2 esmeraldas por causa da goteira é caos. O final, em que o Gramble vira o Moss e a água cai no Pip, é bom demais. \"Regra um: mentir!\" é meio esquisito, tipo tradução de \"rule one: lie\". \"A loja. Duas esmeraldas. Goteira.\" também ficou meio seco, e eu não entendi de primeira. Mandaria pro meu amigo."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['Regra um: mentir!', 'A loja. Duas esmeraldas. Goteira.', 'Aff. Qual é o mais BARATO?']"
+      ]
+    }
+  }
+]

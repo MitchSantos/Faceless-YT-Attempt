@@ -1,6 +1,6 @@
 {
   "title": "Pip enters a building contest with zero competition",
-  "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but each bigger build breaks more of Gramble's rules, until the flower pot Moss put down out of boredom wins instead.",
+  "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but each bigger build breaks a bigger rule, until the flower pot bored Moss put down wins instead.",
   "game": "minecraft",
   "cast": [
     "Pip",
@@ -11,38 +11,46 @@
     {
       "speaker": "Pip",
       "line": "Only contestant. Can't lose.",
-      "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Gramble the villager is behind him at a small wooden market stall holding a book and quill. Moss is slumped on a fence post nearby.",
+      "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Behind him, Gramble the villager stands at a small wooden market stall holding a book and quill. Moss is slumped on a fence post.",
       "delivery": "",
       "hold_after_s": 0.2,
       "sfx": "villager 'hmm'"
     },
     {
       "speaker": "Gramble",
-      "line": "No dirt.",
-      "action": "Smash cut: a single dirt block on the grass. A red X made of red wool appears over it.",
+      "line": "Contest rules. One: no dirt.",
+      "action": "Gramble opens the book. Smash cut: a single dirt block on grass. A red wool X slaps down over it.",
       "delivery": "[deadpan]",
       "hold_after_s": 0.1,
-      "sfx": "page flip"
+      "sfx": "page flip, thunk"
     },
     {
       "speaker": "Gramble",
-      "line": "Nothing taller than my shop.",
-      "action": "Quick tilt up the stall to its little roof. The camera bonks to a stop at the top.",
+      "line": "Two: nothing taller than my shop. Three: don't touch my shop.",
+      "action": "Quick tilt up the stall to its little roof, bonk stop. Cut back as Gramble taps his counter twice.",
       "delivery": "[deadpan]",
-      "hold_after_s": 0.1
+      "hold_after_s": 0.1,
+      "sfx": "two wood taps"
     },
     {
-      "speaker": "Gramble",
-      "line": "Don't touch my shop.",
-      "action": "Wide shot. Gramble taps his counter. In the background, a bored Moss places a flower pot on his fence post, plants a poppy in it and keeps staring at nothing. It stays in the corner of the frame and the camera never cuts to it.",
+      "speaker": "Pip",
+      "line": "Moss. Watch a legend.",
+      "action": "Pip points at Moss. Moss, not looking, places a flower pot on his fence post and plants a poppy in it. The pot stays in the corner of every wide shot from now on. The camera never cuts to it.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "Okay.",
+      "action": "Moss keeps staring at nothing next to his poppy.",
       "delivery": "[deadpan]",
       "hold_after_s": 0.2,
       "sfx": "faint block place pop"
     },
     {
       "speaker": "Pip",
-      "line": "Behold! The Dirt Palace.",
-      "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof.",
+      "line": "Behold! The Palace!",
+      "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof, arms out.",
       "delivery": "[shouting]",
       "hold_after_s": 0.2,
       "sfx": "rapid block placing"
@@ -64,7 +72,7 @@
     {
       "speaker": "Gramble",
       "line": "Two out of ten.",
-      "action": "Gramble closes the book.",
+      "action": "Gramble snaps the book shut.",
       "delivery": "",
       "hold_after_s": 0.4,
       "sfx": "villager 'hrmm'"
@@ -72,17 +80,18 @@
     {
       "speaker": "Pip",
       "line": "Fine. Tallest tower in the world!",
-      "action": "Timelapse: Pip pillars a huge cobblestone tower up right beside the stall. The camera tilts up 60 blocks. The tower's shadow falls over the stall.",
+      "action": "Timelapse: Pip pillars a huge cobblestone tower right beside the stall. Camera tilts up 60 blocks. The tower's shadow swallows the stall.",
       "delivery": "[shouting]",
       "hold_after_s": 0.2,
       "sfx": "rapid block placing, wind"
     },
     {
       "speaker": "Gramble",
-      "line": "I can't see my emeralds.",
-      "action": "Inside the dark stall, only Gramble's face is lit. He pats around on the counter.",
-      "delivery": "[sighs]",
-      "hold_after_s": 0.2
+      "line": "It's night in my shop.",
+      "action": "Inside the pitch-dark stall, only Gramble's face is visible. A cat on the counter has curled up to sleep.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3,
+      "sfx": "single cricket chirp"
     },
     {
       "speaker": "Gramble",
@@ -94,7 +103,7 @@
     {
       "speaker": "Pip",
       "line": "Okay okay. What if your shop is IN the castle?",
-      "action": "Pip jumps down and quickly builds stone brick walls around the whole stall, sealing it in. He leaves one 1x1 window.",
+      "action": "Pip jumps down and rapidly builds stone brick walls around the whole stall, sealing it in, leaving one 1x1 window.",
       "delivery": "[panicked]",
       "hold_after_s": 0.2,
       "sfx": "block placing, final block thunk"
@@ -117,22 +126,22 @@
     {
       "speaker": "Gramble",
       "line": "Winner: the flower.",
-      "action": "Whip pan from the window across the whole mess of dirt hut, tower and walls, landing on Moss's poppy in its pot on the fence post. It's the only clean, tidy thing in the shot.",
+      "action": "Whip pan from the window across the dirt hut, the tower and the walls, landing on Moss's poppy in its pot. It's the only tidy thing in the shot.",
       "delivery": "[deadpan]",
       "hold_after_s": 0.3,
       "sfx": "tiny fanfare"
     },
     {
       "speaker": "Pip",
-      "line": "That's not even an entry!",
-      "action": "Pip spins back and forth between the window and the flower pot.",
+      "line": "It's a FLOWER!",
+      "action": "Pip spins to face the pot, arms flung out.",
       "delivery": "[shouting]",
-      "hold_after_s": 0.1
+      "hold_after_s": 0
     },
     {
       "speaker": "SFX",
       "line": "",
-      "action": "A gold block trophy pops into Moss's hand. Moss looks down at it without moving.",
+      "action": "A gold block trophy pops into Moss's hand. Moss looks down at it without moving anything else.",
       "delivery": "",
       "visual_only_s": 0.8,
       "sfx": "item pickup pop"

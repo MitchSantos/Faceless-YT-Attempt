@@ -1,0 +1,2579 @@
+{
+  "variants": [
+    {
+      "angle": "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip helps Moss lose 48 stages of an obby",
+            "premise": "Moss just wants to clear stage 49 of an obby, but each time Pip \"helps\" it gets worse, until Pip hits the free button and sends Moss back to stage 1.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Forty deaths? Okay. I'm helping.",
+                "action": "Open on Moss respawning on a glowing STAGE 49 checkpoint pad. A spinning red kill-bar sweeps the narrow path ahead. Death counter on the leaderboard reads 40. Pip jumps onto the pad right next to him.",
+                "delivery": "",
+                "sfx": "Roblox respawn chime",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Please don't.",
+                "action": "Close on Moss's avatar, not moving, facing the kill-bar.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Easy. Jump on my beep. Beep... beep... NOW!",
+                "action": "Wide shot of the spinning red bar. Moss jumps exactly on 'NOW' and the bar smacks straight into him mid-air.",
+                "delivery": "[confident]",
+                "sfx": "classic oof death sound",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "That was a late beep.",
+                "action": "Moss respawns on the STAGE 49 pad. Death counter ticks to 41.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Take my gravity coil.",
+                "action": "Pip drops a gravity coil gear on the pad. Moss equips it.",
+                "delivery": "",
+                "sfx": "item equip click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once. He floats way over the kill-bar, way over the next platform, and keeps rising, then slowly drifts sideways into the void. Camera tilts up to follow him.",
+                "delivery": "",
+                "sfx": "low-gravity boing, then a distant oof",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Too much help. Noted.",
+                "action": "Moss respawns on STAGE 49. Death counter ticks to 42.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final plan. The shop.",
+                "action": "Pip opens the obby shop menu. Two big buttons fill the screen: green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+                "delivery": "",
+                "sfx": "UI pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Skip's a hundred. You have ninety-nine.",
+                "action": "Hold on the menu. Pip's cursor hovers between the two buttons.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "So we use the free one.",
+                "action": "Pip's cursor slides over to the red RESET button.",
+                "delivery": "[confident]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip, no, wai\u2014",
+                "action": "Click. The red button flashes.",
+                "delivery": "[panicked]",
+                "sfx": "button click, teleport whoosh",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss is standing on the grey spawn pad under a huge 'STAGE 1' sign, next to the very first beginner jump. No lasers anywhere. Silent hold on him.",
+                "delivery": "",
+                "sfx": "cheerful lobby music",
+                "visual_only_s": 1.3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Good news. Stage one has zero lasers. Okay, let me help.",
+                "action": "Pip resets too and spawns right next to Moss on the STAGE 1 pad, then gets ready to give tips.",
+                "delivery": "[confident]",
+                "sfx": "respawn chime",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bye.",
+                "action": "Moss's avatar disappears. The chat box pops up: 'Moss has left the game.'",
+                "delivery": "[deadpan]",
+                "sfx": "player-leave blip",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip stands alone on the STAGE 1 pad, still facing where Moss was. Lobby music keeps playing. Cut.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 29.1,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": [
+              "static beat 23.18-27.55s: nothing new on screen for 4.4s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip helps Moss lose 48 stages of an obby",
+            "premise": "Moss just wants to clear stage 49 of an obby, but every time Pip \"helps\" it gets worse, until Pip clicks the free button and sends Moss back to stage 1.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Forty deaths? I'm helping.",
+                "action": "Frame 0: Moss respawns on a glowing STAGE 49 checkpoint pad. A spinning red kill-bar sweeps the narrow path ahead. Leaderboard death counter reads 40. Pip is already landing on the pad next to him.",
+                "delivery": "[confident]",
+                "sfx": "Roblox respawn chime",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Please don't.",
+                "action": "Close on Moss's avatar standing still, facing the kill-bar.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Jump on my beep. Beep... beep... NOW!",
+                "action": "Wide shot of the spinning red bar. Moss jumps exactly on 'NOW' and the bar smacks into him in mid-air.",
+                "delivery": "[confident]",
+                "sfx": "classic oof death sound",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "That was a late beep.",
+                "action": "Moss respawns on the STAGE 49 pad. Death counter ticks to 41.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Take my gravity coil.",
+                "action": "Pip drops a gravity coil gear on the pad. Moss equips it.",
+                "delivery": "",
+                "sfx": "item equip click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once. He floats high over the kill-bar, past the next platform, and keeps rising, then slowly drifts sideways into the void. Camera tilts up to follow him.",
+                "delivery": "",
+                "sfx": "low-gravity boing, then a distant oof",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Too much help. Noted.",
+                "action": "Moss respawns on STAGE 49. Death counter ticks to 42.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final plan. The shop.",
+                "action": "Pip opens the obby shop menu. Two big buttons fill the screen: green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+                "delivery": "",
+                "sfx": "UI pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Skip's a hundred. You have ninety-nine.",
+                "action": "Hold on the menu. Pip's cursor hovers between the two buttons.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "So we use the free one.",
+                "action": "Pip's cursor slides over to the red RESET button.",
+                "delivery": "[confident]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip, no, wai\u2014",
+                "action": "Click. The red button flashes.",
+                "delivery": "[panicked]",
+                "sfx": "button click, teleport whoosh",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss stands on the grey spawn pad under a huge 'STAGE 1' sign, next to the very first beginner jump. No kill-bars anywhere. Silent hold on him.",
+                "delivery": "",
+                "sfx": "cheerful lobby music",
+                "visual_only_s": 1.3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Good news. Zero lasers. Okay. I'm helping.",
+                "action": "Pip resets too and spawns right next to Moss on the STAGE 1 pad, cracking his knuckles with an emote.",
+                "delivery": "[confident]",
+                "sfx": "respawn chime",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bye.",
+                "action": "Moss's avatar disappears. The chat box pops up: 'Moss has left the game.'",
+                "delivery": "[deadpan]",
+                "sfx": "player-leave blip",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip stands alone on the STAGE 1 pad, still facing the spot where Moss was. Lobby music keeps playing. Cut.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 26.7,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "A kid wouldn't swipe. There's a new bit of physical comedy about every 3\u20135 seconds: hit by the bar in mid-air, floating off into the void, the shop menu. Each one gets a death-counter tick as a payoff. The weakest stretch is 13.53\u201317.60, where the shop menu needs reading. But the 99 vs 100 coin numbers are big and simple, and it's over in 4 seconds. The real risk is before the video plays: the title tells you Moss loses 48 stages, so anyone who reads it already knows the reset is coming.",
+              "issues": [
+                {
+                  "quote": "Pip helps Moss lose 48 stages of an obby",
+                  "problem": "Major: the title gives away the twist. The reset is the main joke, and the title tells you about it before the video starts. Now 'So we use the free one' lands as something you saw coming, not a surprise.",
+                  "fix": "Pip helps Moss beat stage 49"
+                },
+                {
+                  "quote": "Good news. Zero lasers. Okay. I'm helping.",
+                  "problem": "Minor: wrong word and a cluttered line. The obstacles were spinning kill-bars, not lasers, so 'lasers' is a careless noun. 'Okay' is filler that pads out the callback, and the line is 3 seconds long, which delays Moss's 'Bye.'",
+                  "fix": "Pip [confident]: \"Good news. No kill-bars.\" [hold 0.3s] \"...I'm helping.\""
+                },
+                {
+                  "quote": "That was a late beep.",
+                  "problem": "Minor: Pip shouted 'NOW', not 'beep', so the line is a little muddy and works more as an observation than a joke. It's the softest of the three excuses. It should blame Moss so it matches 'Too much help. Noted.'",
+                  "fix": "Pip: \"You jumped on the beep. I said jump on NOW.\""
+                }
+              ],
+              "best_line": "So we use the free one.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "So we use the free one.",
+                  "Good news. Zero lasers. Okay. I'm helping."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start hooks me because Pip is way too confident, and the gravity coil bit is fine. Then he hits RESET with 99 coins and it's actually funny. \"Bye.\" and Moss leaving is a good ending. I'd stay to the end and maybe send it to a friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Good news. Zero lasers. Okay. I'm helping."
+                ],
+                "confusing": [
+                  "Skip's a hundred. You have ninety-nine."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, Pip is so dumb! He floated Moss into space and then reset ALL his stages. Moss leaving was funny. The start was a little slow, but I stayed because of the kill-bar and the gravity coil."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Skip's a hundred. You have ninety-nine.",
+                  "Good news. Zero lasers. Okay. I'm helping."
+                ],
+                "confusing": [
+                  "Forty deaths? I'm helping."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Harmless Roblox slapstick. Pip's \"help\" backfires and Moss ends up back at stage 1 and leaves, and it's silly rather than cruel. The shop menu shows a coin price, but it's a gag and nobody pushes the kid to buy anything. It's fine on repeat, though it feels like generic gaming filler that I'd forget right away."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip helps Moss beat stage 49",
+            "premise": "Moss just wants to clear stage 49 of an obby, but every time Pip \"helps\" it gets worse, until Pip clicks the free button and sends Moss back to stage 1.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Forty deaths on one stage? I'm helping.",
+                "action": "Frame 0: Moss respawns on a glowing STAGE 49 checkpoint pad. A spinning red kill-bar sweeps the narrow path ahead. Big on-screen death counter above Moss reads 40. Pip is already landing on the pad next to him.",
+                "delivery": "[confident]",
+                "sfx": "Roblox respawn chime",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Please don't.",
+                "action": "Close on Moss's avatar standing still, facing the kill-bar.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Jump on my beep. Beep... beep... NOW!",
+                "action": "Wide shot of the spinning red bar. Moss jumps on the second 'beep' and the bar smacks into him in mid-air.",
+                "delivery": "[confident]",
+                "sfx": "classic oof death sound",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "You jumped on beep. I said NOW.",
+                "action": "Moss respawns on the STAGE 49 pad. Death counter ticks to 41. Pip turns to face him.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Take my gravity coil.",
+                "action": "Pip drops a gravity coil gear on the pad. Moss equips it.",
+                "delivery": "",
+                "sfx": "item equip click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once. He floats high over the kill-bar, past the next platform, and keeps rising, then slowly drifts sideways into the void. Camera tilts up to follow him.",
+                "delivery": "",
+                "sfx": "low-gravity boing, then a distant oof",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Too much help. Noted.",
+                "action": "Moss respawns on STAGE 49. Death counter ticks to 42.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final plan. The shop.",
+                "action": "Pip opens the obby shop menu. Two big buttons fill the screen: green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+                "delivery": "",
+                "sfx": "UI pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Skip costs a hundred. You have ninety-nine.",
+                "action": "Zoom in on the '100' price, then on Pip's '99' coin counter. Pip's cursor hovers between the two buttons.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "So we use the free one.",
+                "action": "Pip's cursor slides over to the red RESET button.",
+                "delivery": "[confident]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip, no, wai\u2014",
+                "action": "Click. The red button flashes.",
+                "delivery": "[panicked]",
+                "sfx": "button click, teleport whoosh",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss stands on the grey spawn pad under a huge 'STAGE 1' sign, next to the very first beginner jump. No kill-bars anywhere. Silent hold on him.",
+                "delivery": "",
+                "sfx": "cheerful lobby music",
+                "visual_only_s": 1.3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Good news. No kill-bars.",
+                "action": "Pip resets too and spawns right next to Moss on the STAGE 1 pad.",
+                "delivery": "[confident]",
+                "sfx": "respawn chime",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "...I'm helping.",
+                "action": "Pip does a knuckle-crack emote next to Moss.",
+                "delivery": "[confident]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Bye.",
+                "action": "Moss's avatar disappears. The chat box pops up: 'Moss has left the game.'",
+                "delivery": "[deadpan]",
+                "sfx": "player-leave blip",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip stands alone on the STAGE 1 pad, still facing the spot where Moss was. Lobby music keeps playing. Cut.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 29.2,
+            "fails": [
+              "hook too slow: first beat ends at 2.59s / 7 words"
+            ],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 16.9,
+              "swipe_reason": "At 15.4s the shop shows a red 'RESET PROGRESS \u2013 FREE' button next to a 99-coin counter, so the ending is obvious. Then Moss spends 3 seconds reading out prices the viewer has already seen, with zooms on them too. That's dead air before the payoff.",
+              "issues": [
+                {
+                  "quote": "green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+                  "problem": "Major: telegraphed twist. Showing the free RESET button next to 99 coins gives away the punchline almost 7 seconds before the click, so the reset has no surprise.",
+                  "fix": "Show only the green SKIP button and the 99 counter at first. Keep the red RESET button hidden at the bottom of the menu. Pip says \"So we use the free one,\" and only then does the cursor scroll down to reveal it."
+                },
+                {
+                  "quote": "\"Skip costs a hundred. You have ninety-nine.\"",
+                  "problem": "Major: explaining the joke. Moss reads out numbers already on screen, which are also zoomed in on. Three seconds of re-explaining at the point where pacing matters most.",
+                  "fix": "Give it to Pip: \"Ninety-nine coins. One short. Classic.\" Then Moss [deadpan]: \"Pip.\" This keeps the information but makes it part of Pip's confidence and leaves room for Moss to panic."
+                },
+                {
+                  "quote": "\"Good news. No kill-bars.\"",
+                  "problem": "Minor: the death counter (40\u219241\u219242) is the best visual running gag, but it disappears right when it could pay off.",
+                  "fix": "Add on screen: the death counter rolls back to 0 next to the STAGE 1 sign while Pip says \"Good news. No kill-bars.\""
+                }
+              ],
+              "best_line": "\"Good news. No kill-bars.\"",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "So we use the free one.",
+                  "Good news. No kill-bars."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is kinda slow, but \"Forty deaths on one stage? I'm helping.\" hooked me enough to stay. Pip being SO confident while wrecking everything is my kind of thing. Resetting him to stage 1 and then saying \"Good news. No kill-bars.\" was actually funny. I'd probably send it to my friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss jumps once. He floats high over the kill-bar, past the next platform, and keeps rising, then slowly drifts sideways into the void.",
+                  "Good news. No kill-bars."
+                ],
+                "confusing": [
+                  "Jump on my beep. Beep... beep... NOW!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the gravity coil part where Moss floats away into space was funny, and Pip pressing the reset button was dumb in a good way. It's a bit talky at the start, but I stayed. Moss saying \"Bye\" and leaving was kinda funny too."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Good news. No kill-bars.",
+                  "Skip costs a hundred. You have ninety-nine."
+                ],
+                "confusing": [
+                  "Jump on my beep. Beep... beep... NOW!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Harmless Roblox slapstick: a well-meaning friend's \"help\" keeps backfiring, and nobody is mean or scared. The shop menu is just in-game and isn't pushy. It's a bit formulaic, but the \"Good news. No kill-bars.\" reset joke is a decent button. I'd be fine with it on repeat, though it's mostly forgettable filler."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "failed hard gates",
+              "editor predicts a swipe at 16.9s of 29.2s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip helps Moss beat stage 49",
+          "premise": "Moss just wants to clear stage 49 of an obby, but every time Pip \"helps\" it gets worse, until Pip clicks the free button and sends Moss back to stage 1.",
+          "game": "roblox",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Forty deaths on one stage? I'm helping.",
+              "action": "Frame 0: Moss respawns on a glowing STAGE 49 checkpoint pad. A spinning red kill-bar sweeps the narrow path ahead. Big on-screen death counter above Moss reads 40. Pip is already landing on the pad next to him.",
+              "delivery": "[confident]",
+              "sfx": "Roblox respawn chime",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Please don't.",
+              "action": "Close on Moss's avatar standing still, facing the kill-bar.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Jump on my beep. Beep... beep... NOW!",
+              "action": "Wide shot of the spinning red bar. Moss jumps on the second 'beep' and the bar smacks into him in mid-air.",
+              "delivery": "[confident]",
+              "sfx": "classic oof death sound",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "You jumped on beep. I said NOW.",
+              "action": "Moss respawns on the STAGE 49 pad. Death counter ticks to 41. Pip turns to face him.",
+              "delivery": "",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Take my gravity coil.",
+              "action": "Pip drops a gravity coil gear on the pad. Moss equips it.",
+              "delivery": "",
+              "sfx": "item equip click",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss jumps once. He floats high over the kill-bar, past the next platform, and keeps rising, then slowly drifts sideways into the void. Camera tilts up to follow him.",
+              "delivery": "",
+              "sfx": "low-gravity boing, then a distant oof",
+              "visual_only_s": 2.5,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Too much help. Noted.",
+              "action": "Moss respawns on STAGE 49. Death counter ticks to 42.",
+              "delivery": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Final plan. The shop.",
+              "action": "Pip opens the obby shop menu. Two big buttons fill the screen: green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+              "delivery": "",
+              "sfx": "UI pop",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Skip costs a hundred. You have ninety-nine.",
+              "action": "Zoom in on the '100' price, then on Pip's '99' coin counter. Pip's cursor hovers between the two buttons.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "So we use the free one.",
+              "action": "Pip's cursor slides over to the red RESET button.",
+              "delivery": "[confident]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Pip, no, wai\u2014",
+              "action": "Click. The red button flashes.",
+              "delivery": "[panicked]",
+              "sfx": "button click, teleport whoosh",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss stands on the grey spawn pad under a huge 'STAGE 1' sign, next to the very first beginner jump. No kill-bars anywhere. Silent hold on him.",
+              "delivery": "",
+              "sfx": "cheerful lobby music",
+              "visual_only_s": 1.3,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Good news. No kill-bars.",
+              "action": "Pip resets too and spawns right next to Moss on the STAGE 1 pad.",
+              "delivery": "[confident]",
+              "sfx": "respawn chime",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "...I'm helping.",
+              "action": "Pip does a knuckle-crack emote next to Moss.",
+              "delivery": "[confident]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Moss",
+              "line": "Bye.",
+              "action": "Moss's avatar disappears. The chat box pops up: 'Moss has left the game.'",
+              "delivery": "[deadpan]",
+              "sfx": "player-leave blip",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip stands alone on the STAGE 1 pad, still facing the spot where Moss was. Lobby music keeps playing. Cut.",
+              "delivery": "",
+              "visual_only_s": 1.2,
+              "hold_after_s": 0
+            }
+          ],
+          "ending": "punchline"
+        },
+        "gates": {
+          "passed": false,
+          "runtime_s": 29.2,
+          "fails": [
+            "hook too slow: first beat ends at 2.59s / 7 words"
+          ],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 16.9,
+            "swipe_reason": "At 15.4s the shop shows a red 'RESET PROGRESS \u2013 FREE' button next to a 99-coin counter, so the ending is obvious. Then Moss spends 3 seconds reading out prices the viewer has already seen, with zooms on them too. That's dead air before the payoff.",
+            "issues": [
+              {
+                "quote": "green 'SKIP STAGE \u2013 100 coins' and red 'RESET PROGRESS \u2013 FREE'. Pip's coin counter reads 99.",
+                "problem": "Major: telegraphed twist. Showing the free RESET button next to 99 coins gives away the punchline almost 7 seconds before the click, so the reset has no surprise.",
+                "fix": "Show only the green SKIP button and the 99 counter at first. Keep the red RESET button hidden at the bottom of the menu. Pip says \"So we use the free one,\" and only then does the cursor scroll down to reveal it."
+              },
+              {
+                "quote": "\"Skip costs a hundred. You have ninety-nine.\"",
+                "problem": "Major: explaining the joke. Moss reads out numbers already on screen, which are also zoomed in on. Three seconds of re-explaining at the point where pacing matters most.",
+                "fix": "Give it to Pip: \"Ninety-nine coins. One short. Classic.\" Then Moss [deadpan]: \"Pip.\" This keeps the information but makes it part of Pip's confidence and leaves room for Moss to panic."
+              },
+              {
+                "quote": "\"Good news. No kill-bars.\"",
+                "problem": "Minor: the death counter (40\u219241\u219242) is the best visual running gag, but it disappears right when it could pay off.",
+                "fix": "Add on screen: the death counter rolls back to 0 next to the STAGE 1 sign while Pip says \"Good news. No kill-bars.\""
+              }
+            ],
+            "best_line": "\"Good news. No kill-bars.\"",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "So we use the free one.",
+                "Good news. No kill-bars."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the start is kinda slow, but \"Forty deaths on one stage? I'm helping.\" hooked me enough to stay. Pip being SO confident while wrecking everything is my kind of thing. Resetting him to stage 1 and then saying \"Good news. No kill-bars.\" was actually funny. I'd probably send it to my friend, but I wouldn't replay it."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Moss jumps once. He floats high over the kill-bar, past the next platform, and keeps rising, then slowly drifts sideways into the void.",
+                "Good news. No kill-bars."
+              ],
+              "confusing": [
+                "Jump on my beep. Beep... beep... NOW!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the gravity coil part where Moss floats away into space was funny, and Pip pressing the reset button was dumb in a good way. It's a bit talky at the start, but I stayed. Moss saying \"Bye\" and leaving was kinda funny too."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Good news. No kill-bars.",
+                "Skip costs a hundred. You have ninety-nine."
+              ],
+              "confusing": [
+                "Jump on my beep. Beep... beep... NOW!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Harmless Roblox slapstick: a well-meaning friend's \"help\" keeps backfiring, and nobody is mean or scared. The shop menu is just in-game and isn't pushy. It's a bit formulaic, but the \"Good news. No kill-bars.\" reset joke is a decent button. I'd be fine with it on repeat, though it's mostly forgettable filler."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "failed hard gates",
+            "editor predicts a swipe at 16.9s of 29.2s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip helps Moss through the lava obby",
+            "premise": "Moss wants to finish a lava obby himself, but Pip keeps \"helping\" with tricks that Roblox physics takes way too literally, until his last trick floats Moss right past the finish into the sky.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss! Stand on my head!",
+                "action": "Frame 0: Stage 1 of a neon lava obby. Moss stands at the edge of a wide gap over a red kill-brick floor. Pip runs in and stops under him, waving.",
+                "delivery": "[shouting]",
+                "sfx": "lava bubbling loop"
+              },
+              {
+                "speaker": "Moss",
+                "line": "I can jump it mysel\u2014",
+                "action": "Moss looks at the gap. Pip has already jumped up so Moss is standing on Pip's head.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Teamwork jump! Three, two\u2014",
+                "action": "Pip crouches with Moss on his head, then jumps toward the gap.",
+                "delivery": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands safely on the far platform. Moss slides off Pip's head and drops straight into the lava. Moss's avatar breaks into pieces.",
+                "sfx": "Roblox death 'oof'",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 checkpoint pad. The big floating sign behind him says 1.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, okay. Speed coil! You'll go so fast the lava can't catch you.",
+                "action": "Pip runs back and drops a speed coil gear next to Moss. Moss equips it. A coil appears in his hand.",
+                "delivery": "",
+                "sfx": "item pickup ding"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss takes one step and shoots forward way too fast. He clears the gap, skids onto the spinning-bar stage, and gets hit by the bar. He flies off the map and keeps going.",
+                "sfx": "whoosh, then a metal clang",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's so far ahead!",
+                "action": "Pip shades his eyes and watches Moss shrink into a dot in the skybox.",
+                "delivery": "[laughs]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 pad again with the same sign behind him. He's still holding the speed coil.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Last one. Gravity coil. Low gravity means you can't fall. Science.",
+                "action": "Pip drops a gravity coil gear. Moss unequips the speed coil and equips the gravity coil.",
+                "delivery": "",
+                "sfx": "item pickup ding"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once. He floats in a slow arc over the lava, over the spinning bars, over every stage. The stage signs pass under him: 10, 40, 99.",
+                "sfx": "soft floaty chime",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "YES! He's gonna win! Land, Moss, land!",
+                "action": "Wide shot: Moss drifts over the gold WINNER platform at the end of the obby and doesn't come down. He keeps rising past it.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip. I don't come down.",
+                "action": "Close on Moss, small against the sky, slowly turning and still holding the coil. The obby is tiny below him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hold on, buddy, I'm coming!",
+                "action": "Pip sprints toward the first gap with no coil and jumps.",
+                "delivery": "[panicked]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip falls short and drops into the very first lava pit. Oof. He respawns on the Stage 1 pad.",
+                "sfx": "Roblox death 'oof'",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Cut to Moss far up in the sky, calling down to the tiny Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 33.2,
+            "fails": [],
+            "warnings": [
+              "static beat 7.63-12.44s: nothing new on screen for 4.8s",
+              "static beat 17.06-21.14s: nothing new on screen for 4.1s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 18,
+              "swipe_reason": "The second item handoff (17.06\u201321.14) repeats the speed coil setup almost beat for beat (Pip explains, drops the item, ding, Moss equips). Four seconds of a pattern the viewer already knows, with no gag, is where a bored kid leaves. Most stay for the floating payoff.",
+              "issues": [
+                {
+                  "quote": "\"Pip. I don't come down.\"",
+                  "problem": "Logic hole kills the twist. Every 8\u201314 Roblox kid knows you unequip the gravity coil to drop, and the script says he's still holding it. Comments will say 'just unequip it.'",
+                  "fix": "ON SCREEN: Moss taps unequip and nothing happens. Line: \"Pip. It won't unequip.\""
+                },
+                {
+                  "quote": "Pip has already jumped up so Moss is standing on Pip's head.",
+                  "problem": "Unrecordable action. Pip can't jump up and end up under Moss; the opening gag's staging is backwards and muddled.",
+                  "fix": "ON SCREEN: \"Pip walks under Moss and stands up into him. Moss gets bumped up and is suddenly standing on Pip's head.\""
+                },
+                {
+                  "quote": "\"Okay, okay. Speed coil! You'll go so fast the lava can't catch you.\"",
+                  "problem": "Over-explained setup that runs 4.8s. It tells the joke before we see it and slows the middle.",
+                  "fix": "\"Okay! Speed coil. Trust me.\" Trim the gravity line the same way: \"Gravity coil. You can't fall. Science.\""
+                }
+              ],
+              "best_line": "\"He's so far ahead!\"",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I don't come down.",
+                  "Hold on, buddy, I'm coming!"
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Starting with Pip yelling \"Stand on my head!\" hooked me right away, and Moss dropping into the lava was funny. The \"Stage one.\" bit is a good running joke. Moss floating up into the sky was the best part, and then Pip fails the first jump. I'd watch to the end, but I wouldn't replay it. I might send it to a friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss slides off Pip's head and drops straight into the lava."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay that was kinda funny! Moss getting launched into the sky and Pip being a bad helper was good. I'd probably stay because stuff keeps going wrong, but the \"Stage one\" part got a bit samey."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip: \"Last one. Gravity coil. Low gravity means you can't fall. Science.\"",
+                  "Moss [deadpan]: \"Pip. I don't come down.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Roblox slapstick. Nobody is mean, nothing is scary, and there's no buying pressure. The \"respawn\" deaths are cartoonish, and the friends are goofy but supportive. The \"Science\" line about low gravity is an obvious joke, so it won't teach anything wrong. It's still pretty standard formula filler (the deadpan \"Stage one\" gag, then the escalating gear), but it's cute and fine on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 18s of 33.2s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip helps Moss through the lava obby",
+            "premise": "Moss wants to finish a lava obby himself, but Pip keeps \"helping\" with tricks that Roblox physics takes way too literally, until a gravity coil Pip \"locked on\" floats Moss past the finish and into the sky.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss! Stand on my head!",
+                "action": "Frame 0: Stage 1 of a neon lava obby. Moss stands at the edge of a wide gap over a red kill-brick floor. Pip sprints in, waving both arms.",
+                "delivery": "[shouting]",
+                "sfx": "lava bubbling loop"
+              },
+              {
+                "speaker": "Moss",
+                "line": "I can jump it mysel\u2014",
+                "action": "Pip walks under Moss and stands up into him. Moss gets bumped up and is suddenly standing on Pip's head.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Teamwork jump! Three, two\u2014",
+                "action": "Pip jumps toward the gap with Moss riding on his head.",
+                "delivery": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands safely on the far platform. Moss slides off the back of Pip's head and drops straight into the lava. Moss's avatar breaks into pieces.",
+                "sfx": "Roblox death 'oof'",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 checkpoint pad. A big floating '1' sign hangs behind him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Speed coil. Trust me.",
+                "action": "Pip is already standing on the pad and shoves a speed coil gear at Moss. Moss equips it and the coil pops into his hand.",
+                "delivery": "",
+                "sfx": "item pickup ding"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss takes one step and rockets forward way too fast. He clears the gap, skids onto the spinning-bar stage, and the bar smacks him off the map. He keeps flying.",
+                "sfx": "whoosh, then a metal clang",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's so far ahead!",
+                "action": "Pip shades his eyes and watches Moss shrink into a dot in the skybox.",
+                "delivery": "[laughs]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 pad. Before he can move, a gravity coil gear hits him in the face and drops into his hand.",
+                "delivery": "[sighs]",
+                "sfx": "bonk, item pickup ding"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Gravity coil. Locked on. You can't fall.",
+                "action": "Pip stands with his throwing arm still out. Moss's hotbar shows the gravity coil with a little padlock icon on it.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once and floats in a slow arc over the lava and the spinning bars. The stage signs slide past under him: 10, 40, 99.",
+                "sfx": "soft floaty chime",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "YES! Land, Moss, land!",
+                "action": "Wide shot: Moss drifts over the gold WINNER platform and doesn't come down. He keeps rising past it.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close on Moss's hotbar. He clicks the gravity coil to unequip it. The padlock icon flashes red and nothing happens. He clicks again. Still nothing.",
+                "sfx": "error buzz x2",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip. It won't unequip.",
+                "action": "Moss is tiny against the sky, slowly spinning with the coil still in his hand. The whole obby is a speck below him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hold on, buddy, I'm coming!",
+                "action": "Pip sprints at the very first gap with no coil and jumps.",
+                "delivery": "[panicked]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip falls way short into the first lava pit. Oof. He respawns on the Stage 1 pad under the '1' sign.",
+                "sfx": "Roblox death 'oof'",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Cut to Moss high in the sky, looking down and calling to the tiny Pip.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.7,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 14,
+              "swipe_reason": "The second Stage 1 respawn plus a line that explains the padlock already visible on screen makes ~13\u201315s the slowest stretch. Some bored viewers leave before the float payoff at 15.92 brings everyone else back.",
+              "issues": [
+                {
+                  "quote": "Gravity coil. Locked on. You can't fall.",
+                  "problem": "Major: explains the joke and telegraphs the twist. The padlock icon already plants the payoff, so saying 'Locked on' out loud gives it away. At 2.8s it's also the longest line in the script.",
+                  "fix": "Pip: \"Gravity coil. You literally can't fall.\" (let the padlock icon do the setup silently)"
+                },
+                {
+                  "quote": "Stage one.",
+                  "problem": "Major: stepped-on laugh. The second rep at 12.39\u201313.13 crams a sigh, the line, a bonk, a ding and a coil to the face into 0.74s, so the middle of the rule-of-three gets rushed.",
+                  "fix": "Moss [deadpan, no sigh]: \"Stage one.\" [hold 0.4s], THEN the gravity coil hits his face. Push the timings back about 0.5s."
+                },
+                {
+                  "quote": "Hold on, buddy, I'm coming!",
+                  "problem": "Minor: Pip falling into the very first gap is predictable. It still works because the last 'Stage one' lands on him, but the ending could be bigger.",
+                  "fix": "Pip [panicked]: \"Hold on, buddy! Gravity coil!\" He grabs a second locked coil and floats up after Moss; Moss's last line becomes \"...Stage one.\" as both drift away."
+                }
+              ],
+              "best_line": "He's so far ahead!",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip: \"Gravity coil. Locked on. You can't fall.\"",
+                  "Moss [deadpan]: \"Pip. It won't unequip.\""
+                ],
+                "confusing": [
+                  "Pip: \"Teamwork jump! Three, two\u2014\""
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is quick and Pip being way too confident is good. Moss floating up forever and Pip trying to rescue him and just dying again is funny. I'd probably stay to the end, but I wouldn't replay it. Maybe I'd send it to a friend who plays obbys."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "I can jump it mysel\u2014",
+                  "Pip. It won't unequip."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, Moss keeps dying and Pip keeps being dumb. The speed coil smacking him off the map and the floating forever part were funny. Pip failing the first jump at the end was good too. I'd watch it to the end, but I wouldn't replay it."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip walks under Moss and stands up into him.",
+                  "Moss [deadpan]: \"Pip. It won't unequip.\""
+                ],
+                "confusing": [
+                  "Pip: \"Gravity coil. Locked on. You can't fall.\""
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Harmless Roblox slapstick: nobody's mean, nothing scary, no buying pitch, and the \"deaths\" are just cartoon respawns. Pip's friendly \"help\" keeps backfiring in a gentle way. It's still pretty generic gaming filler. The ending is a bit of a shrug, and I'd be fine with it on the tablet but wouldn't go looking for more."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 14s of 27.7s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip helps Moss through the lava obby",
+            "premise": "Moss wants to finish a lava obby himself, but Pip keeps \"helping\" with tricks Roblox physics takes too literally, until a gravity coil that won't unequip floats Moss past the finish and Pip's rescue sends him back to stage one.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss! Stand on my head!",
+                "action": "Frame 0: Stage 1 of a neon lava obby. Moss stands at the edge of a wide gap over a red kill-brick floor. Pip sprints in, waving both arms.",
+                "delivery": "[shouting]",
+                "sfx": "lava bubbling loop"
+              },
+              {
+                "speaker": "Moss",
+                "line": "I can jump it mysel\u2014",
+                "action": "Pip walks under Moss and stands up into him. Moss gets bumped up and is suddenly standing on Pip's head.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Teamwork jump! GO!",
+                "action": "Pip jumps over the gap with Moss riding on his head.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands safely on the far platform. Moss slides off the back of Pip's head and drops straight into the lava. Moss's avatar breaks into pieces.",
+                "sfx": "Roblox death 'oof'",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 checkpoint pad. A big floating '1' sign hangs behind him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Speed coil. Trust me.",
+                "action": "Pip is already on the pad and shoves a speed coil gear at Moss. Moss equips it and the coil pops into his hand.",
+                "sfx": "item pickup ding"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss takes one step and rockets forward way too fast. He clears the gap, skids onto the spinning-bar stage, and the bar smacks him off the map. He keeps flying.",
+                "sfx": "whoosh, then a metal clang",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's so far ahead!",
+                "action": "Pip shades his eyes and watches Moss shrink into a dot in the skybox.",
+                "delivery": "[laughs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Moss respawns on the Stage 1 pad under the '1' sign. He just stands there.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Gravity coil. You literally can't fall.",
+                "action": "A gravity coil gear bonks Moss in the face and drops into his hand. Pip's throwing arm is still out. Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it.",
+                "sfx": "bonk, item pickup ding"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss jumps once and floats in a slow arc over the lava and the spinning bars. The stage signs slide past under him: 10, 40, 99.",
+                "sfx": "soft floaty chime",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "YES! Land, Moss, land!",
+                "action": "Wide shot: Moss drifts over the gold WINNER platform and doesn't come down. He keeps rising past it.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Close on Moss's hotbar. He clicks the gravity coil to unequip. The padlock flashes red. He clicks again. Nothing.",
+                "sfx": "error buzz x2",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip. It won't unequip.",
+                "action": "Moss is tiny against the sky, slowly spinning with the coil in his hand. The obby is a speck below.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hold on, buddy! Gravity coil!",
+                "action": "Pip equips his own gravity coil (no padlock) and floats straight up after Moss.",
+                "delivery": "[panicked]",
+                "sfx": "soft floaty chime"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Got you! Stand on my head!",
+                "action": "Pip floats up under Moss and stands up into him. Moss is bumped onto Pip's head again, high in the sky.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip unequips his coil. He drops like a rock with Moss riding his head, and lands perfectly on the gold WINNER platform. Moss slides off the back of Pip's head, off the platform, into the lava below. Oof.",
+                "sfx": "falling whistle, thud, Roblox death 'oof'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Pip",
+                "line": "I won!",
+                "action": "Pip throws his arms up on the WINNER pad as confetti bursts around him.",
+                "delivery": "[laughs]",
+                "sfx": "victory jingle",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Stage one.",
+                "action": "Cut to Moss respawning on the Stage 1 pad under the '1' sign. Same spot as frame 0.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 31.5,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "No swipe. The hook at 0s is weird and visual (\"Stand on my head!\"), the first death lands by 5s, and \"Stage one.\" makes it a running gag. The third round builds properly (floats past the finish, locked coil, the head callback, Pip wins, Moss dies again). The weakest stretch is about 10.2-12.1s, where the middle round repeats the first one and Pip's line adds nothing, but attention dips rather than drops.",
+              "issues": [
+                {
+                  "quote": "He's so far ahead!",
+                  "problem": "Major: this line loses a laugh. It describes a death the viewer just watched, and Pip wanting to win never comes up until \"I won!\", so the ending feels random instead of revealing Pip's selfishness.",
+                  "fix": "Pip [laughs]: \"He's gonna beat me! GO MOSS!\""
+                },
+                {
+                  "quote": "Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it.",
+                  "problem": "Minor: telegraphed twist. The close-up at 19.46 already explains the stuck coil, so showing the padlock early only weakens the surprise.",
+                  "fix": "Cut the close-up and replace it with: \"ON SCREEN: A gravity coil gear bonks Moss in the face and drops into his hand. Pip's throwing arm is still out.\" Reveal the padlock for the first time at 19.46."
+                }
+              ],
+              "best_line": "Stage one.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [],
+                "confusing": [
+                  "Pip [shouting]: \"Teamwork jump! GO!\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay Pip being SO confident while just betraying Moss every time is funny, and Moss saying \"Stage one.\" over and over is a good running joke. The Pip \"I won!\" part after dropping him in lava again got me, and the ending loops back to the same spot. I'd send it to my friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss takes one step and rockets forward way too fast."
+                ],
+                "confusing": [
+                  "Close on Moss's hotbar: the gravity coil slot has a tiny padlock icon."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, Pip keeps winning and Moss keeps falling in lava! The speed coil zoom and Moss flying into the sky was the best part. The padlock thing was kinda small to see, but I liked that Pip is a bad helper."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss [deadpan]: \"Pip. It won't unequip.\"",
+                  "Pip [shouting]: \"Got you! Stand on my head!\""
+                ],
+                "confusing": [
+                  "Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Roblox slapstick: nobody gets hurt, there's no buying pressure, and it's not scary. The \"Stage one\" loop is a cute running gag. Pip is a bit of a goof who keeps dropping his friend in lava, but it's clearly friendly and Moss shrugs it off. It's fine on repeat, though it's still pretty standard Roblox gag filler. The padlock detail might go over a 9-year-old's head, but I wouldn't block the channel."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip helps Moss through the lava obby",
+          "premise": "Moss wants to finish a lava obby himself, but Pip keeps \"helping\" with tricks Roblox physics takes too literally, until a gravity coil that won't unequip floats Moss past the finish and Pip's rescue sends him back to stage one.",
+          "game": "roblox",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Moss! Stand on my head!",
+              "action": "Frame 0: Stage 1 of a neon lava obby. Moss stands at the edge of a wide gap over a red kill-brick floor. Pip sprints in, waving both arms.",
+              "delivery": "[shouting]",
+              "sfx": "lava bubbling loop"
+            },
+            {
+              "speaker": "Moss",
+              "line": "I can jump it mysel\u2014",
+              "action": "Pip walks under Moss and stands up into him. Moss gets bumped up and is suddenly standing on Pip's head.",
+              "delivery": "[deadpan]"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Teamwork jump! GO!",
+              "action": "Pip jumps over the gap with Moss riding on his head.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip lands safely on the far platform. Moss slides off the back of Pip's head and drops straight into the lava. Moss's avatar breaks into pieces.",
+              "sfx": "Roblox death 'oof'",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Stage one.",
+              "action": "Moss respawns on the Stage 1 checkpoint pad. A big floating '1' sign hangs behind him.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Speed coil. Trust me.",
+              "action": "Pip is already on the pad and shoves a speed coil gear at Moss. Moss equips it and the coil pops into his hand.",
+              "sfx": "item pickup ding"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss takes one step and rockets forward way too fast. He clears the gap, skids onto the spinning-bar stage, and the bar smacks him off the map. He keeps flying.",
+              "sfx": "whoosh, then a metal clang",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "He's so far ahead!",
+              "action": "Pip shades his eyes and watches Moss shrink into a dot in the skybox.",
+              "delivery": "[laughs]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Moss",
+              "line": "Stage one.",
+              "action": "Moss respawns on the Stage 1 pad under the '1' sign. He just stands there.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Gravity coil. You literally can't fall.",
+              "action": "A gravity coil gear bonks Moss in the face and drops into his hand. Pip's throwing arm is still out. Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it.",
+              "sfx": "bonk, item pickup ding"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss jumps once and floats in a slow arc over the lava and the spinning bars. The stage signs slide past under him: 10, 40, 99.",
+              "sfx": "soft floaty chime",
+              "visual_only_s": 2.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "YES! Land, Moss, land!",
+              "action": "Wide shot: Moss drifts over the gold WINNER platform and doesn't come down. He keeps rising past it.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Close on Moss's hotbar. He clicks the gravity coil to unequip. The padlock flashes red. He clicks again. Nothing.",
+              "sfx": "error buzz x2",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Pip. It won't unequip.",
+              "action": "Moss is tiny against the sky, slowly spinning with the coil in his hand. The obby is a speck below.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Hold on, buddy! Gravity coil!",
+              "action": "Pip equips his own gravity coil (no padlock) and floats straight up after Moss.",
+              "delivery": "[panicked]",
+              "sfx": "soft floaty chime"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Got you! Stand on my head!",
+              "action": "Pip floats up under Moss and stands up into him. Moss is bumped onto Pip's head again, high in the sky.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip unequips his coil. He drops like a rock with Moss riding his head, and lands perfectly on the gold WINNER platform. Moss slides off the back of Pip's head, off the platform, into the lava below. Oof.",
+              "sfx": "falling whistle, thud, Roblox death 'oof'",
+              "visual_only_s": 2
+            },
+            {
+              "speaker": "Pip",
+              "line": "I won!",
+              "action": "Pip throws his arms up on the WINNER pad as confetti bursts around him.",
+              "delivery": "[laughs]",
+              "sfx": "victory jingle",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Moss",
+              "line": "Stage one.",
+              "action": "Cut to Moss respawning on the Stage 1 pad under the '1' sign. Same spot as frame 0.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.7
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 31.5,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": null,
+            "swipe_reason": "No swipe. The hook at 0s is weird and visual (\"Stand on my head!\"), the first death lands by 5s, and \"Stage one.\" makes it a running gag. The third round builds properly (floats past the finish, locked coil, the head callback, Pip wins, Moss dies again). The weakest stretch is about 10.2-12.1s, where the middle round repeats the first one and Pip's line adds nothing, but attention dips rather than drops.",
+            "issues": [
+              {
+                "quote": "He's so far ahead!",
+                "problem": "Major: this line loses a laugh. It describes a death the viewer just watched, and Pip wanting to win never comes up until \"I won!\", so the ending feels random instead of revealing Pip's selfishness.",
+                "fix": "Pip [laughs]: \"He's gonna beat me! GO MOSS!\""
+              },
+              {
+                "quote": "Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it.",
+                "problem": "Minor: telegraphed twist. The close-up at 19.46 already explains the stuck coil, so showing the padlock early only weakens the surprise.",
+                "fix": "Cut the close-up and replace it with: \"ON SCREEN: A gravity coil gear bonks Moss in the face and drops into his hand. Pip's throwing arm is still out.\" Reveal the padlock for the first time at 19.46."
+              }
+            ],
+            "best_line": "Stage one.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [],
+              "confusing": [
+                "Pip [shouting]: \"Teamwork jump! GO!\""
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Okay Pip being SO confident while just betraying Moss every time is funny, and Moss saying \"Stage one.\" over and over is a good running joke. The Pip \"I won!\" part after dropping him in lava again got me, and the ending loops back to the same spot. I'd send it to my friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Moss takes one step and rockets forward way too fast."
+              ],
+              "confusing": [
+                "Close on Moss's hotbar: the gravity coil slot has a tiny padlock icon."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Ha, Pip keeps winning and Moss keeps falling in lava! The speed coil zoom and Moss flying into the sky was the best part. The padlock thing was kinda small to see, but I liked that Pip is a bad helper."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Moss [deadpan]: \"Pip. It won't unequip.\"",
+                "Pip [shouting]: \"Got you! Stand on my head!\""
+              ],
+              "confusing": [
+                "Quick close on Moss's hotbar: the gravity coil slot has a tiny padlock icon. Nobody mentions it."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Roblox slapstick: nobody gets hurt, there's no buying pressure, and it's not scary. The \"Stage one\" loop is a cute running gag. Pip is a bit of a goof who keeps dropping his friend in lava, but it's clearly friendly and Moss shrugs it off. It's fine on repeat, though it's still pretty standard Roblox gag filler. The padlock detail might go over a 9-year-old's head, but I wouldn't block the channel."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor still has 2 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip guides Moss through an obby and ends up last",
+            "premise": "Pip makes himself Moss's obby guide and orders him to follow exactly, but every move Pip shows him kills Pip, until Moss wins by doing none of it.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss. Follow me. Exactly.",
+                "action": "Frame 0: neon obby, STAGE 12 checkpoint flag. Pip stands in front with a custom nametag reading 'GUIDE'. Moss is behind him on the checkpoint pad.",
+                "delivery": "[confident]",
+                "hold_after_s": 0.2,
+                "sfx": "obby lobby music, low"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, totally still.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: never touch red.",
+                "action": "Pip jumps toward the next platform and lands right on a glowing red kill brick. He breaks into pieces.",
+                "hold_after_s": 0,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip respawns on the Stage 12 pad next to Moss. Moss hasn't moved.",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Don't follow that part.",
+                "action": "Pip dusts himself off, still sounding sure of himself.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "This lava's fake. Watch.",
+                "action": "Wide shot: a strip of orange lava floor. Pip walks onto it with his chest puffed out.",
+                "hold_after_s": 0,
+                "sfx": "sizzle"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip breaks into pieces two steps in and respawns beside Moss again.",
+                "visual_only_s": 0.6,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's real.",
+                "action": "Close on Moss.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's real.",
+                "action": "Close on Pip, nodding slowly.",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, secret shortcut. I saw it in a video.",
+                "action": "Pip runs at a wall with a cracked texture, goes straight through it, and drops into a dark tube.",
+                "delivery": "[excited]",
+                "hold_after_s": 0,
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands on the STAGE 1 spawn. A big sign above him reads 'TROLL WALL - BACK TO START'.",
+                "visual_only_s": 1,
+                "sfx": "sad trombone sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "[whispers] That was the secret.",
+                "action": "Pip stares up at the sign.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Quick montage: Pip hopping through stages 2, 3, 4 while the stage counter ticks up slowly. A chat message pops up: 'Moss has completed the obby!' Fireworks go off in the distance.",
+                "visual_only_s": 1.5,
+                "sfx": "victory jingle, far away"
+              },
+              {
+                "speaker": "Pip",
+                "line": "How?!",
+                "action": "Cut to the finish podium. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "I didn't follow you.",
+                "action": "Close on Moss with the trophy.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay, Pip. Follow me. Exactly.",
+                "action": "New obby, STAGE 1 flag. Moss now has the 'GUIDE' nametag and Pip stands behind him. Same framing as frame 0, with the roles swapped.",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait, do I touch red?",
+                "action": "Pip leans toward a red kill brick with one foot hovering over it.",
+                "delivery": "[nervous]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "No.",
+                "action": "Moss doesn't turn around. Pip slowly pulls his foot back.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 24.5,
+              "swipe_reason": "The setup works well. Pip dies on red right after \"never touch red,\" and that is a laugh by second 4. The troll wall escalates nicely, and \"I didn't follow you\" pays off the Moss-never-moved running gag. After that, the role swap starts a new scene and asks \"do I touch red?\" Nothing is at stake in that question. The kid already got the payoff, can see the ending will be quiet, and swipes before \"No.\"",
+              "issues": [
+                {
+                  "quote": "Pip [nervous]: \"Wait, do I touch red?\"",
+                  "problem": "The ending fizzles. The button is a soft question answered with \"No,\" so there's no fail and no callback. The script's best line is sitting right there and goes unused.",
+                  "fix": "Pip [confident]: \"Got it. Never touch red.\" [steps straight onto the red kill brick, sfx: Roblox oof, breaks into pieces] / Moss [deadpan, doesn't turn around]: \"Don't follow that part.\" [hold 0.6s]"
+                },
+                {
+                  "quote": "Pip: \"This lava's fake. Watch.\"",
+                  "problem": "The escalation is flat. Death #2 has the same shape as death #1 (confident claim, walk on, oof), and it has nothing to do with the rule he just broke. The \"It's real.\" / \"It's real.\" echo just repeats the beat when it should move it forward.",
+                  "fix": "Pip: \"Okay. Red's bad. Orange is fine.\" [walks onto lava, oof] \u2014 then cut the Pip echo line and keep only Moss [deadpan]: \"It's real.\""
+                },
+                {
+                  "quote": "Quick montage: Pip hopping through stages 2, 3, 4 while the stage counter ticks up slowly. A chat message pops up: 'Moss has completed the obby!' Fireworks go off in the distance.",
+                  "problem": "Too much for 1.5 seconds. The counter, the chat pop-up and the distant fireworks all compete with each other, so the reveal that Moss won gets lost. That reveal is the setup for \"How?!\"",
+                  "fix": "Drop the stage counter and the fireworks. Hold on Pip on Stage 2 and put the chat line big and centered: 'Moss has completed the obby!' [sfx: victory jingle]. Give it 1.5s by itself."
+                }
+              ],
+              "best_line": "Don't follow that part.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss [deadpan]: \"I didn't follow you.\"",
+                  "Moss [deadpan]: \"No.\""
+                ],
+                "confusing": [
+                  "Pip [confident]: \"Moss. Follow me. Exactly.\""
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is kinda slow-ish, but Pip being super confident and dying instantly kept me. Moss just winning by not listening is actually funny, and the swap at the end with \"No.\" got me. I'd maybe send it to a friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip breaks into pieces two steps in and respawns beside Moss again.",
+                  "\"I didn't follow you.\""
+                ],
+                "confusing": [
+                  "Rule one: never touch red.",
+                  "The stage counter ticks up slowly"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, Pip keeps dying right after he acts so sure, and the oof sound is funny. Moss just standing there and winning is the best part. The ending where Moss is the guide is cool, but I'd probably only watch it once."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip: \"[whispers] That was the secret.\""
+                ],
+                "confusing": [
+                  "Pip: \"It's real.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "It's harmless. Pip is overconfident and keeps failing, and Moss quietly wins. Nobody is mean, nothing is scary, and nobody tries to sell anything. The Roblox oof and respawns are cartoonish. The role swap at the end is a decent little payoff, and the \"do what I say, not what I do\" idea is fine for a kid. It's still a pretty standard Roblox obby gag, so it's mostly filler, but it's the harmless kind and I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor still has 3 quoted issue(s) open at 6/10"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip guides Moss through an obby and loses",
+            "premise": "Pip makes himself Moss's obby guide and orders him to copy him exactly, but every move Pip shows him gets Pip killed, and Moss wins by ignoring all of it.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss. Follow me. Exactly.",
+                "action": "Frame 0: neon obby with a STAGE 12 checkpoint flag. Pip stands in front wearing a custom nametag that reads 'GUIDE'. Moss stands behind him on the checkpoint pad.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "obby lobby music, low"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, completely still.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: never touch red.",
+                "action": "Pip jumps to the next platform and lands right on a glowing red kill brick. His avatar breaks into pieces.",
+                "hold_after_s": 0,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip respawns on the Stage 12 pad next to Moss. Moss hasn't moved.",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Don't follow that part.",
+                "action": "Pip turns to Moss. He still sounds completely sure of himself.",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay. Red's bad. Orange is fine.",
+                "action": "Wide shot of a strip of orange lava floor. Pip puffs out his chest and walks onto it.",
+                "hold_after_s": 0,
+                "sfx": "sizzle"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two steps in, Pip breaks into pieces. He respawns beside Moss again, in the same spot.",
+                "visual_only_s": 0.6,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's lava.",
+                "action": "Close on Moss, still not moving.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Secret shortcut. I saw it in a video.",
+                "action": "Pip runs at a wall with a cracked texture, passes straight through it, and drops into a dark tube.",
+                "hold_after_s": 0,
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands on the STAGE 1 spawn. A big sign above him reads 'TROLL WALL - BACK TO START'.",
+                "visual_only_s": 1,
+                "sfx": "sad trombone sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "That was the secret.",
+                "action": "Pip stares up at the sign.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Hold on Pip mid-jump on Stage 2. A single chat message fills the center of the screen in big text: 'Moss has completed the obby!' Nothing else is on screen.",
+                "visual_only_s": 1.5,
+                "sfx": "victory jingle"
+              },
+              {
+                "speaker": "Pip",
+                "line": "How?!",
+                "action": "Cut to the finish podium. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "I didn't follow you.",
+                "action": "Close on Moss holding the trophy.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay, Pip. Follow me. Exactly.",
+                "action": "New obby with a STAGE 1 flag. Moss now wears the 'GUIDE' nametag and Pip stands behind him. Same framing as frame 0, with the roles swapped.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Got it. Never touch red.",
+                "action": "Pip nods hard and steps straight onto the red kill brick next to him. His avatar breaks into pieces.",
+                "hold_after_s": 0,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Don't follow that part.",
+                "action": "Moss doesn't turn around. Behind him, Pip respawns on the pad.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 9.1,
+              "swipe_reason": "The orange lava death at 9.1s is a repeat of the first one: Pip states a rule, steps on it, breaks apart and respawns. A bored kid who has seen that once may swipe as the second identical oof plays. Moss's \"It's lava.\" and the troll wall at 11-14s win most of them back, so the risk is soft.",
+              "issues": [
+                {
+                  "quote": "Okay. Red's bad. Orange is fine.",
+                  "problem": "Major, flat escalation. It's the same setup and the same death as the first beat, and Pip's logic is no dumber than before, so the second death gets a smaller laugh than the first.",
+                  "fix": "Pip: \"Okay. Red's bad. Orange is basically yellow.\" (Moss's \"It's lava.\" then lands harder.)"
+                },
+                {
+                  "quote": "I didn't follow you.",
+                  "problem": "Major, explaining the joke. The audience already worked out that Moss won by not copying Pip. Saying it out loud gets no laugh and just leads into the swap.",
+                  "fix": "Moss [deadpan]: \"I just went where you didn't die.\""
+                },
+                {
+                  "quote": "Cut to the finish podium. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.",
+                  "problem": "Minor, continuity gap. Pip was on Stage 2 at 18.29s and is at the finish podium half a second later, with nothing showing the time that passed.",
+                  "fix": "ON SCREEN: \"Cut to the finish podium. Caption: '47 MINUTES LATER'. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.\""
+                }
+              ],
+              "best_line": "Don't follow that part.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Don't follow that part.\"",
+                  "\"That was the secret.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay Pip being super confident and dying instantly is kinda funny, and Moss just winning by not listening is a good twist. The \"Don't follow that part\" at the end hit because it's the same joke flipped. It's a little long, but I stayed. I'd probably send it to one friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip [whispers]: \"That was the secret.\"",
+                  "Pip: \"Got it. Never touch red.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Pip messing up and breaking into pieces over and over is funny, and the TROLL WALL sending him back to the start got me. The ending where he steps on red again was dumb in a good way. Moss is kinda slow and flat, but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Okay, Pip. Follow me. Exactly.",
+                  "Don't follow that part."
+                ],
+                "confusing": [
+                  "Pip runs at a wall with a cracked texture, passes straight through it, and drops into a dark tube."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Roblox slapstick: nobody's mean, there's no scary stuff, and there's no sales pitch. The deadpan role-swap ending is a tidy little joke, and the lesson (don't blindly follow a confident guide) is mildly positive. It's still pretty standard gaming-skit content, so it's fine on repeat but not memorable."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 9.1s of 27.0s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip guides Moss through an obby and loses",
+            "premise": "Pip makes himself Moss's obby guide and orders him to copy him exactly, but every move Pip shows him gets Pip killed, and Moss wins by ignoring all of it.",
+            "game": "roblox",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss. Follow me. Exactly.",
+                "action": "Frame 0: neon obby with a STAGE 12 checkpoint flag. Pip stands in front wearing a custom nametag that reads 'GUIDE'. Moss stands behind him on the checkpoint pad.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "obby lobby music, low"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, completely still.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: never touch red.",
+                "action": "Pip jumps to the next platform and lands right on a glowing red kill brick. His avatar breaks into pieces.",
+                "hold_after_s": 0,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip respawns on the Stage 12 pad next to Moss. Moss hasn't moved.",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Don't follow that part.",
+                "action": "Pip turns to Moss. He still sounds completely sure of himself.",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay. Red's bad. Orange is basically yellow.",
+                "action": "Wide shot of a strip of bubbling orange lava floor. Pip puffs out his chest and walks onto it like it's a carpet.",
+                "hold_after_s": 0,
+                "sfx": "sizzle"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two steps in, Pip breaks into pieces. He respawns beside Moss again, in the same spot.",
+                "visual_only_s": 0.6,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's lava.",
+                "action": "Close on Moss, still not moving.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Secret shortcut. I saw it in a video.",
+                "action": "Pip runs at a wall with a cracked-brick texture. It's a fake wall: he passes straight through it and drops down a dark slide tube.",
+                "hold_after_s": 0,
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip lands on the STAGE 1 spawn. A big sign above him reads 'TROLL WALL - BACK TO START'.",
+                "visual_only_s": 1,
+                "sfx": "sad trombone sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "That was the secret.",
+                "action": "Pip stares up at the sign.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Hold on Pip mid-jump on Stage 2. A single chat message fills the center of the screen in big text: 'Moss has completed the obby!' Nothing else is on screen.",
+                "visual_only_s": 1.5,
+                "sfx": "victory jingle"
+              },
+              {
+                "speaker": "Pip",
+                "line": "How?!",
+                "action": "Cut to the finish podium. Caption: '47 MINUTES LATER'. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "I just went where you didn't die.",
+                "action": "Close on Moss holding the trophy.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay, Pip. Follow me. Exactly.",
+                "action": "New obby with a STAGE 1 flag. Moss now wears the 'GUIDE' nametag and Pip stands behind him. Same framing as frame 0, with the roles swapped.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Got it. Never touch red.",
+                "action": "Pip nods hard and steps straight onto the red kill brick next to him. His avatar breaks into pieces.",
+                "hold_after_s": 0,
+                "sfx": "Roblox oof"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Don't follow that part.",
+                "action": "Moss doesn't turn around. Behind him, Pip respawns on the pad.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 28.5,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 22.5,
+              "swipe_reason": "The biggest laugh ('I just went where you didn't die') has already landed, and the role-swap shows Pip standing next to red, so kids can guess he'll die on it. It's the first moment the video is predictable, and some will swipe there.",
+              "issues": [
+                {
+                  "quote": "It's lava.",
+                  "problem": "Explaining the joke (major): Moss says it after Pip has already died on screen, so it tells the audience something they just saw. It should be a warning Pip ignores.",
+                  "fix": "At 06.89, as Pip steps onto the lava: Moss [deadpan]: \"It's lava.\" Pip: \"It's *orange*.\" Then the oof. Cut the line after the death."
+                },
+                {
+                  "quote": "That was the secret.",
+                  "problem": "Explaining the joke (minor): the TROLL WALL sign already tells the joke. The whisper and hold are just filler.",
+                  "fix": "Pip [whispers]: \"...Still faster.\""
+                }
+              ],
+              "best_line": "I just went where you didn't die.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [
+                {
+                  "quote": "How?!",
+                  "problem": "Stepped-on laugh (major): Pip shouts it over the '47 MINUTES LATER' cut to the podium, so he seems to react 47 minutes late. The beat gets muddy and the chat-message hold is wasted.",
+                  "fix": "Put Pip [shouting]: \"How?!\" right on the chat-message shot at 17.16 while he's stuck on Stage 2, then cut to the podium with the caption and no dialogue.",
+                  "void_reason": "quote not found in script"
+                }
+              ],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Okay. Red's bad. Orange is basically yellow.",
+                  "I just went where you didn't die."
+                ],
+                "confusing": [
+                  "Pip: \"Don't follow that part.\""
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ok the guide dying on the first red brick right away is kinda funny, and \"Orange is basically yellow\" is peak overconfident guy. Moss just standing there deadpan is good, and the swap at the end is a decent button. It's a little long, but I'd stay. I'd probably send it to my friend who always gets us killed in obbies."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Orange is basically yellow.",
+                  "That was the secret."
+                ],
+                "confusing": [
+                  "Moss has completed the obby!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, Pip keeps dying and walking on lava like it's a carpet, that's dumb in a good way. The sad trombone and the troll wall were funny too. The ending where Pip dies on red again was kinda cool, but Moss is a little too quiet for me."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Okay, Pip. Follow me. Exactly.",
+                  "I just went where you didn't die."
+                ],
+                "confusing": [
+                  "Hold on Pip mid-jump on Stage 2. A single chat message fills the center of the screen in big text: 'Moss has completed the obby!'"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Roblox slapstick: nobody's cruel, there's nothing scary, and there's no buying pitch. Pip's overconfidence gets him in trouble, and Moss wins by being patient, which is a decent takeaway. The role-swap ending is a cute callback. It's still a pretty standard Roblox gag short with a template feel, but I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 22.5s of 28.5s",
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip guides Moss through an obby and loses",
+          "premise": "Pip makes himself Moss's obby guide and orders him to copy him exactly, but every move Pip shows him gets Pip killed, and Moss wins by ignoring all of it.",
+          "game": "roblox",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Moss. Follow me. Exactly.",
+              "action": "Frame 0: neon obby with a STAGE 12 checkpoint flag. Pip stands in front wearing a custom nametag that reads 'GUIDE'. Moss stands behind him on the checkpoint pad.",
+              "delivery": "",
+              "hold_after_s": 0.2,
+              "sfx": "obby lobby music, low"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay.",
+              "action": "Close on Moss, completely still.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Rule one: never touch red.",
+              "action": "Pip jumps to the next platform and lands right on a glowing red kill brick. His avatar breaks into pieces.",
+              "hold_after_s": 0,
+              "sfx": "Roblox oof"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip respawns on the Stage 12 pad next to Moss. Moss hasn't moved.",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Don't follow that part.",
+              "action": "Pip turns to Moss. He still sounds completely sure of himself.",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Okay. Red's bad. Orange is basically yellow.",
+              "action": "Wide shot of a strip of bubbling orange lava floor. Pip puffs out his chest and walks onto it like it's a carpet.",
+              "hold_after_s": 0,
+              "sfx": "sizzle"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Two steps in, Pip breaks into pieces. He respawns beside Moss again, in the same spot.",
+              "visual_only_s": 0.6,
+              "sfx": "Roblox oof"
+            },
+            {
+              "speaker": "Moss",
+              "line": "It's lava.",
+              "action": "Close on Moss, still not moving.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Secret shortcut. I saw it in a video.",
+              "action": "Pip runs at a wall with a cracked-brick texture. It's a fake wall: he passes straight through it and drops down a dark slide tube.",
+              "hold_after_s": 0,
+              "sfx": "whoosh"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip lands on the STAGE 1 spawn. A big sign above him reads 'TROLL WALL - BACK TO START'.",
+              "visual_only_s": 1,
+              "sfx": "sad trombone sting"
+            },
+            {
+              "speaker": "Pip",
+              "line": "That was the secret.",
+              "action": "Pip stares up at the sign.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Hold on Pip mid-jump on Stage 2. A single chat message fills the center of the screen in big text: 'Moss has completed the obby!' Nothing else is on screen.",
+              "visual_only_s": 1.5,
+              "sfx": "victory jingle"
+            },
+            {
+              "speaker": "Pip",
+              "line": "How?!",
+              "action": "Cut to the finish podium. Caption: '47 MINUTES LATER'. Moss stands on it holding a gold trophy. Pip finally arrives, out of breath.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "I just went where you didn't die.",
+              "action": "Close on Moss holding the trophy.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.7
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay, Pip. Follow me. Exactly.",
+              "action": "New obby with a STAGE 1 flag. Moss now wears the 'GUIDE' nametag and Pip stands behind him. Same framing as frame 0, with the roles swapped.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Got it. Never touch red.",
+              "action": "Pip nods hard and steps straight onto the red kill brick next to him. His avatar breaks into pieces.",
+              "hold_after_s": 0,
+              "sfx": "Roblox oof"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Don't follow that part.",
+              "action": "Moss doesn't turn around. Behind him, Pip respawns on the pad.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 28.5,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 22.5,
+            "swipe_reason": "The biggest laugh ('I just went where you didn't die') has already landed, and the role-swap shows Pip standing next to red, so kids can guess he'll die on it. It's the first moment the video is predictable, and some will swipe there.",
+            "issues": [
+              {
+                "quote": "It's lava.",
+                "problem": "Explaining the joke (major): Moss says it after Pip has already died on screen, so it tells the audience something they just saw. It should be a warning Pip ignores.",
+                "fix": "At 06.89, as Pip steps onto the lava: Moss [deadpan]: \"It's lava.\" Pip: \"It's *orange*.\" Then the oof. Cut the line after the death."
+              },
+              {
+                "quote": "That was the secret.",
+                "problem": "Explaining the joke (minor): the TROLL WALL sign already tells the joke. The whisper and hold are just filler.",
+                "fix": "Pip [whispers]: \"...Still faster.\""
+              }
+            ],
+            "best_line": "I just went where you didn't die.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [
+              {
+                "quote": "How?!",
+                "problem": "Stepped-on laugh (major): Pip shouts it over the '47 MINUTES LATER' cut to the podium, so he seems to react 47 minutes late. The beat gets muddy and the chat-message hold is wasted.",
+                "fix": "Put Pip [shouting]: \"How?!\" right on the chat-message shot at 17.16 while he's stuck on Stage 2, then cut to the podium with the caption and no dialogue.",
+                "void_reason": "quote not found in script"
+              }
+            ],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Okay. Red's bad. Orange is basically yellow.",
+                "I just went where you didn't die."
+              ],
+              "confusing": [
+                "Pip: \"Don't follow that part.\""
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Ok the guide dying on the first red brick right away is kinda funny, and \"Orange is basically yellow\" is peak overconfident guy. Moss just standing there deadpan is good, and the swap at the end is a decent button. It's a little long, but I'd stay. I'd probably send it to my friend who always gets us killed in obbies."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Orange is basically yellow.",
+                "That was the secret."
+              ],
+              "confusing": [
+                "Moss has completed the obby!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Ha, Pip keeps dying and walking on lava like it's a carpet, that's dumb in a good way. The sad trombone and the troll wall were funny too. The ending where Pip dies on red again was kinda cool, but Moss is a little too quiet for me."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Okay, Pip. Follow me. Exactly.",
+                "I just went where you didn't die."
+              ],
+              "confusing": [
+                "Hold on Pip mid-jump on Stage 2. A single chat message fills the center of the screen in big text: 'Moss has completed the obby!'"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Roblox slapstick: nobody's cruel, there's nothing scary, and there's no buying pitch. Pip's overconfidence gets him in trouble, and Moss wins by being patient, which is a decent takeaway. The role-swap ending is a cute callback. It's still a pretty standard Roblox gag short with a template feel, but I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 22.5s of 28.5s",
+            "editor still has 2 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V2",
+      "V3",
+      "V1"
+    ],
+    "points": {
+      "V1": 1.0,
+      "V2": 3.5,
+      "V3": 1.5
+    },
+    "inconsistent_rate": 0.17,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      }
+    ]
+  }
+}

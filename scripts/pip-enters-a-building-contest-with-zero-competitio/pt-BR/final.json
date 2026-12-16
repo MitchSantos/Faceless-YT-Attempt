@@ -1,0 +1,160 @@
+{
+  "title": "Pip enters a building contest with zero competition",
+  "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but each bigger build breaks a bigger rule, until the flower pot bored Moss put down wins instead.",
+  "game": "minecraft",
+  "cast": [
+    "Pip",
+    "Moss",
+    "Gramble"
+  ],
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Só eu? Já ganhei.",
+      "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Behind him, Gramble the villager stands at a small wooden market stall holding a book and quill. Moss is slumped on a fence post.",
+      "delivery": "[smug, fast]",
+      "hold_after_s": 0.2,
+      "sfx": "villager 'hmm'",
+      "rerecord_pt_text": "CONCURSO DE CONSTRUÇÃO - 1 INSCRITO"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Regra um: sem terra.",
+      "action": "Gramble opens the book. Smash cut: a single dirt block on grass. A red wool X slaps down over it.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.1,
+      "sfx": "page flip, thunk"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Dois: nada mais alto que a loja. Três: não toca nela.",
+      "action": "Quick tilt up the stall to its little roof, bonk stop. Cut back as Gramble taps his counter twice.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.1,
+      "sfx": "two wood taps"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Moss, olha e aprende.",
+      "action": "Pip points at Moss. Moss, not looking, places a flower pot on his fence post and plants a poppy in it. The pot stays in the corner of every wide shot from now on. The camera never cuts to it.",
+      "delivery": "[cocky]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "Tá.",
+      "action": "Moss keeps staring at nothing next to his poppy.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.2,
+      "sfx": "faint block place pop"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Olha só! O Palácio!",
+      "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof, arms out.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0.2,
+      "sfx": "rapid block placing"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Terra.",
+      "action": "Gramble stares at the hut and slowly writes in the book.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "É terra premium.",
+      "action": "Pip pats the dirt wall proudly.",
+      "delivery": "[proud]",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Nota dois.",
+      "action": "Gramble snaps the book shut.",
+      "delivery": "[flat]",
+      "hold_after_s": 0.4,
+      "sfx": "villager 'hrmm'"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Tá. A maior torre do mundo!",
+      "action": "Timelapse: Pip pillars a huge cobblestone tower right beside the stall. Camera tilts up 60 blocks. The tower's shadow swallows the stall.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0.2,
+      "sfx": "rapid block placing, wind"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Aqui virou noite.",
+      "action": "Inside the pitch-dark stall, only Gramble's face is visible. A cat on the counter has curled up to sleep.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3,
+      "sfx": "single cricket chirp"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Um.",
+      "action": "Gramble holds the book up in the dark.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "Calma! E se a loja ficar DENTRO do castelo?",
+      "action": "Pip jumps down and rapidly builds stone brick walls around the whole stall, sealing it in, leaving one 1x1 window.",
+      "delivery": "[panicked]",
+      "hold_after_s": 0.2,
+      "sfx": "block placing, final block thunk"
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Pip. Já moro na parede.",
+      "action": "Close-up: Gramble's face fills the 1x1 window in the castle wall. He doesn't blink.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.7,
+      "sfx": "muffled villager 'hrm'"
+    },
+    {
+      "speaker": "Pip",
+      "line": "E… a nota?",
+      "action": "Pip leans in toward the tiny window, hopeful.",
+      "delivery": "[hopeful]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Quem ganhou foi a flor.",
+      "action": "Whip pan from the window across the dirt hut, the tower and the walls, landing on Moss's poppy in its pot. It's the only tidy thing in the shot.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3,
+      "sfx": "tiny fanfare"
+    },
+    {
+      "speaker": "Pip",
+      "line": "É uma FLOR!",
+      "action": "Pip spins to face the pot, arms flung out.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A gold block trophy pops into Moss's hand. Moss looks down at it without moving anything else.",
+      "delivery": "[SFX: trophy pop, sparkle chime]",
+      "visual_only_s": 0.8,
+      "sfx": "item pickup pop"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Já ganhei.",
+      "action": "Close-up on Moss holding the gold block. Pip is frozen behind him, mouth open.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.8
+    }
+  ],
+  "ending": "loop",
+  "lang": "pt-BR"
+}
