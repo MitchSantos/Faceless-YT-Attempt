@@ -27,7 +27,7 @@ PANEL_SCHEMA = {
     "required": ["swipe_second", "laughs", "confusing", "block_flags", "rewatch", "reaction"],
     "properties": {
         "swipe_second": {"type": ["number", "null"], "description": "null = watched to the end"},
-        "laughs": {"type": "array", "items": {"type": "string"}, "description": "exact quotes"},
+        "laughs": {"type": "array", "maxItems": 2, "items": {"type": "string"}, "description": "exact quotes, real laughs only"},
         "confusing": {"type": "array", "items": {"type": "string"}, "description": "exact quotes"},
         "block_flags": {"type": "array", "items": {"type": "string"}, "description": "exact quotes that would get the channel blocked"},
         "rewatch": {"type": "boolean"},
@@ -75,9 +75,11 @@ def decide(review: dict, gates: dict) -> dict:
         reasons.append(f"editor: {ed['verdict']} {ed['score']}/10")
     if ed.get("unsupported_praise"):
         reasons.append("editor praised it without a valid quote (not trusted)")
-    sw = pan["swiper_11"]["swipe_second"]
-    if sw is not None and sw < 0.8 * rt:
-        reasons.append(f"11-year-old swipes at {sw}s of {rt}s")
+    for who, sw in (("editor", ed["swipe_second"]), ("11-year-old", pan["swiper_11"]["swipe_second"])):
+        if sw is not None and sw < 0.8 * rt:
+            reasons.append(f"{who} predicts a swipe at {sw}s of {rt}s")
+    if ed["issues"] and ed["score"] < 8:
+        reasons.append(f"editor still has {len(ed['issues'])} quoted issue(s) open at {ed['score']}/10")
     if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
         reasons.append("no kid on the panel laughed at a quotable line")
     if pan["parent"]["block_flags"]:

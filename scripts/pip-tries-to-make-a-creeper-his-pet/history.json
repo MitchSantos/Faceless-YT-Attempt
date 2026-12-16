@@ -1,0 +1,2482 @@
+{
+  "variants": [
+    {
+      "angle": "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip tries to make a creeper his pet",
+            "premise": "Pip wants a creeper for a pet and uses three taming plans that each blow up something bigger, while Moss sits safely next to his cat the whole time.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss! I'm taming a creeper!",
+                "action": "Frame 0: Pip walks backwards across a grassy yard. A creeper follows him a few blocks behind. His small wooden house and wheat farm are in the background.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "creeper footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "No.",
+                "action": "Cut to Moss sitting on a stair-block bench by the fence. A tamed orange cat sits beside him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4,
+                "sfx": "cat purr"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wolves love bones. Creepers are basically green wolves.",
+                "action": "Pip holds up a bone and tosses it at the creeper. The bone bounces off.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "item toss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The creeper hisses and flashes. Pip sprints off. The explosion leaves a hole in the oak fence.",
+                "delivery": "",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0.3,
+                "sfx": "creeper hiss, explosion"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two. Every pet needs a name.",
+                "action": "A second creeper walks up. Pip uses a name tag on it, and 'Mr. Snuggles' floats above its head.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "name tag ding"
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's still a creeper.",
+                "action": "Moss doesn't move. The cat blinks.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0,
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mr. Snuggles would never\u2014",
+                "action": "Pip crouches to hug Mr. Snuggles next to the wheat farm. The creeper starts to hiss.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The explosion blows up the whole wheat farm. Loose wheat and seeds float in a crater.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0.3,
+                "sfx": "explosion, item pops"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step three. Pets sleep inside. Mr. Snuggles the Second!",
+                "action": "Pip walks backwards through his front door. A third creeper named 'Mr. Snuggles the Second' follows him in, right up to his bed.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "door creak"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Goodnight, buddy.",
+                "action": "Inside shot: Pip puts a flower pot by the bed. The creeper stands next to him.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+                "delivery": "",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0.4,
+                "sfx": "explosion, then a single falling block"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss, how is yours so calm?",
+                "action": "Pip stands in the crater holding one gunpowder, his hair covered in dust particles. He looks over at Moss.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2,
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+                "delivery": "",
+                "visual_only_s": 2,
+                "hold_after_s": 0,
+                "sfx": "cat meow, creeper footsteps fading"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Cat.",
+                "action": "Close on Moss petting the cat. He doesn't look up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8,
+                "sfx": "cat purr"
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 26.2,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip tries to make a creeper his pet",
+            "premise": "Pip wants a creeper for a pet and tries three taming plans that each blow up something bigger, while Moss sits safely next to his cat the whole time.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "My pet creeper!",
+                "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard. A creeper follows him two blocks behind. His small wooden house and wheat farm are in the background.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0,
+                "sfx": "creeper footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "No.",
+                "action": "Hard cut to Moss sitting on a stair-block bench by the fence. A tamed orange cat sits beside him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4,
+                "sfx": "cat purr"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wolves love bones. Creepers are basically green wolves.",
+                "action": "Pip holds up a bone and tosses it at the creeper. The bone bounces off its head.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "item toss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The creeper hisses and flashes. Pip sprints away. The explosion leaves a hole in the oak fence.",
+                "delivery": "",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0.3,
+                "sfx": "creeper hiss, explosion"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two. Every pet needs a name.",
+                "action": "A second creeper walks up. Pip uses a name tag on it, and 'Mr. Snuggles' floats above its head.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "name tag ding"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Still a creeper.",
+                "action": "Moss doesn't move. The cat blinks.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0,
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mr. Snuggles would never\u2014",
+                "action": "Pip crouches to hug Mr. Snuggles next to the wheat farm. The creeper starts to hiss.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in a crater.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0.3,
+                "sfx": "explosion, item pops"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step three. Pets sleep inside. Mr. Snuggles the Second!",
+                "action": "Pip walks backwards through his front door. A third creeper named 'Mr. Snuggles the Second' follows him in, right up to his bed.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "door creak"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Goodnight, buddy.",
+                "action": "Inside shot: Pip lies in bed. The creeper stands right beside it.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+                "delivery": "",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0.4,
+                "sfx": "explosion, then a single falling block"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss, how is yours so calm?",
+                "action": "Pip stands in the crater holding one gunpowder, covered in smoke particles. He looks over at Moss.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2,
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+                "delivery": "",
+                "visual_only_s": 2,
+                "hold_after_s": 0,
+                "sfx": "cat meow, creeper footsteps fading"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Cat.",
+                "action": "Close on Moss petting the cat. He doesn't look up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8,
+                "sfx": "cat purr"
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 24.9,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 13.3,
+              "swipe_reason": "By \"Step three\" the beat has repeated twice: Pip says something hopeful, the creeper hisses, it explodes. The viewer now knows the house will blow up, so the third beat confirms a guess rather than surprising them.",
+              "issues": [
+                {
+                  "quote": "Mr. Snuggles would never\u2014",
+                  "problem": "Telegraphed twist and same rhythm. The cut-off line followed by a hiss is the exact shape of the first explosion beat, so the middle beat only escalates the blast size, not the form.",
+                  "fix": "Let the expected explosion not happen, then hit them late. Pip: \"See? He loves me.\" [hold 0.6s, no hiss] Moss [deadpan]: \"Wait for it.\" [sfx: creeper hiss] Then the farm explodes."
+                },
+                {
+                  "quote": "Moss, how is yours so calm?",
+                  "problem": "Explaining the joke. Pip asks the exact question the punchline answers, so \"Cat.\" is announced before it lands.",
+                  "fix": "Pip [sighs]: \"Step four. Find a calmer creeper.\" Then the fourth creeper walks toward Moss, sees the cat and leaves. Moss: \"Cat.\""
+                },
+                {
+                  "quote": "Goodnight, buddy.",
+                  "problem": "Generic line on the biggest setup. It skips the joke real players would recognise: Minecraft won't let you sleep with a mob nearby.",
+                  "fix": "ON SCREEN text: \"You may not rest now; there are monsters nearby.\" Pip [whispers]: \"He's not a monster. He's family.\" [sfx: creeper hiss]"
+                }
+              ],
+              "best_line": "Creepers are basically green wolves.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Creepers are basically green wolves.\"",
+                  "\"Still a creeper.\"",
+                  "\"Goodnight, buddy.\"",
+                  "\"Moss, how is yours so calm?\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay, I didn't swipe. It starts right away with the creeper following him, and Pip is SO confident for no reason. \\\"Creepers are basically green wolves\\\" got me. The house blowing up with only the doorframe left is funny, and then Moss just says \\\"Cat.\\\" and doesn't even look up. That's the best part. I'd send it to my friend who always builds dumb stuff."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Wolves love bones. Creepers are basically green wolves.",
+                  "Mr. Snuggles would never\u2014",
+                  "Goodnight, buddy.",
+                  "Moss, how is yours so calm?"
+                ],
+                "confusing": [
+                  "Still a creeper."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Haha, Pip is so dumb and everything blows up! The house going boom after the quiet part was the best. And the cat scaring the creeper away is so funny because creepers are scared of cats, and Moss just says \"Cat.\" like it's easy!"
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss [deadpan]: \"Still a creeper.\"",
+                  "Pip: \"Wolves love bones. Creepers are basically green wolves.\"",
+                  "Moss [deadpan]: \"Cat.\"",
+                  "Pip [whispers]: \"Goodnight, buddy.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "This is fine by me. It's cartoon Minecraft explosions with no people hurt, no mean streak and no buying pitch, and it even slips in a real game fact (cats scare creepers). The jokes follow a tidy pattern, so it feels like someone planned it and not like AI filler. I'd be fine with it on repeat. The only thing I'd watch for is my kid trying to hug a creeper in real life, and that's a very low risk."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip tries to make a creeper his pet",
+            "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "My pet creeper!",
+                "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0,
+                "sfx": "creeper footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "No.",
+                "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4,
+                "sfx": "cat purr"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wolves love bones. Creepers are basically green wolves.",
+                "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "item toss, soft bonk"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+                "delivery": "",
+                "visual_only_s": 1.3,
+                "hold_after_s": 0.3,
+                "sfx": "creeper hiss, explosion"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two. Every pet needs a name.",
+                "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "name tag ding"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Still a creeper.",
+                "action": "Moss doesn't move. The cat blinks.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3,
+                "sfx": ""
+              },
+              {
+                "speaker": "Pip",
+                "line": "See? He loves me.",
+                "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+                "delivery": "",
+                "hold_after_s": 0.6,
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Wait for it.",
+                "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0.3,
+                "sfx": "explosion, item pops"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step three. Pets sleep inside. Mr. Snuggles the Second!",
+                "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+                "delivery": "",
+                "hold_after_s": 0,
+                "sfx": "door creak"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+                "delivery": "",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0,
+                "sfx": "bed click"
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's not a monster. He's family.",
+                "action": "Pip turns to face the creeper standing beside the bed.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0,
+                "sfx": "creeper hiss"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+                "delivery": "",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0.4,
+                "sfx": "explosion, then a single falling block"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step four. Find a calmer creeper.",
+                "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2,
+                "sfx": ""
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+                "delivery": "",
+                "visual_only_s": 2,
+                "hold_after_s": 0,
+                "sfx": "cat meow, creeper footsteps fading"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Cat.",
+                "action": "Close on Moss petting the cat. He doesn't look up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8,
+                "sfx": "cat purr"
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 29.6,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 12.5,
+              "swipe_reason": "The name-tag beat repeats beat one's structure (Pip trusts creeper, creeper explodes), and the 0.6s hold on \"See? He loves me\" followed by Moss literally saying \"Wait for it\" announces the explosion. A kid who's already seen one creeper blow up has no reason to stay for an identical second one, and leaves just before the bed beat, which is the best part of the script.",
+              "issues": [
+                {
+                  "quote": "Wait for it.",
+                  "problem": "Telegraphed twist / explaining the joke. Moss tells the audience the explosion is coming, which kills the surprise on the weakest beat and breaks his unbothered character.",
+                  "fix": "Cut Moss's line. Replace with Pip: \"Mr. Snuggles. Sit.\" and let the creeper hiss be the only reply. Keep the cut to the cat turning its head toward the farm."
+                },
+                {
+                  "quote": "Step two. Every pet needs a name.",
+                  "problem": "Flat structure. The 'steps' running bit starts at step two with no step one, so the pattern that frames the whole video only shows up around 6 seconds in.",
+                  "fix": "Change the bone line to: \"Step one: treats. Creepers are basically green wolves.\""
+                }
+              ],
+              "best_line": "He's not a monster. He's family.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Wolves love bones. Creepers are basically green wolves.",
+                  "Still a creeper.",
+                  "Wait for it.",
+                  "He's not a monster. He's family."
+                ],
+                "confusing": [
+                  "Step two. Every pet needs a name."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay, this one's actually good. Pip being way too confident while everything blows up is my favorite, and the house just disappearing with only the doorframe left was funny. The ending with the cat scaring off the creeper, then Moss saying \"Cat.\" without even looking up, got me. I'd send it to my friend who always tries dumb stuff in survival."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Creepers are basically green wolves.\"",
+                  "\"He's not a monster. He's family.\"",
+                  "\"Still a creeper.\"",
+                  "\"Wait for it.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Haha, creepers keep blowing up his stuff and he never learns! The house exploding and only the door being left was my favorite. And the creeper running away from the cat at the end is so funny, I'd watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Creepers are basically green wolves.",
+                  "He's not a monster. He's family.",
+                  "Still a creeper."
+                ],
+                "confusing": [
+                  "Wait for it."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "This is fine. It's cartoon Minecraft slapstick where the only one who gets \"hurt\" is Pip's own stuff, and nobody is mocked. The explosions are blocky and not scary. There's no selling, no pushy upsell and no dumb real-world advice, since nobody would try to tame a creeper in real life. It has a clear joke structure and a consistent cat gag, so it doesn't feel like AI junk. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": true,
+            "reasons": []
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip tries to make a creeper his pet",
+          "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "My pet creeper!",
+              "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0,
+              "sfx": "creeper footsteps"
+            },
+            {
+              "speaker": "Moss",
+              "line": "No.",
+              "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4,
+              "sfx": "cat purr"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Wolves love bones. Creepers are basically green wolves.",
+              "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+              "delivery": "",
+              "hold_after_s": 0,
+              "sfx": "item toss, soft bonk"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+              "delivery": "",
+              "visual_only_s": 1.3,
+              "hold_after_s": 0.3,
+              "sfx": "creeper hiss, explosion"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Step two. Every pet needs a name.",
+              "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+              "delivery": "",
+              "hold_after_s": 0,
+              "sfx": "name tag ding"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Still a creeper.",
+              "action": "Moss doesn't move. The cat blinks.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3,
+              "sfx": ""
+            },
+            {
+              "speaker": "Pip",
+              "line": "See? He loves me.",
+              "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+              "delivery": "",
+              "hold_after_s": 0.6,
+              "sfx": ""
+            },
+            {
+              "speaker": "Moss",
+              "line": "Wait for it.",
+              "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2,
+              "sfx": "creeper hiss"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+              "delivery": "",
+              "visual_only_s": 1.2,
+              "hold_after_s": 0.3,
+              "sfx": "explosion, item pops"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Step three. Pets sleep inside. Mr. Snuggles the Second!",
+              "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+              "delivery": "",
+              "hold_after_s": 0,
+              "sfx": "door creak"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+              "delivery": "",
+              "visual_only_s": 1.2,
+              "hold_after_s": 0,
+              "sfx": "bed click"
+            },
+            {
+              "speaker": "Pip",
+              "line": "He's not a monster. He's family.",
+              "action": "Pip turns to face the creeper standing beside the bed.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0,
+              "sfx": "creeper hiss"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+              "delivery": "",
+              "visual_only_s": 1.5,
+              "hold_after_s": 0.4,
+              "sfx": "explosion, then a single falling block"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Step four. Find a calmer creeper.",
+              "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.2,
+              "sfx": ""
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+              "delivery": "",
+              "visual_only_s": 2,
+              "hold_after_s": 0,
+              "sfx": "cat meow, creeper footsteps fading"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Cat.",
+              "action": "Close on Moss petting the cat. He doesn't look up.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8,
+              "sfx": "cat purr"
+            }
+          ],
+          "ending": "punchline"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 29.6,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 12.5,
+            "swipe_reason": "The name-tag beat repeats beat one's structure (Pip trusts creeper, creeper explodes), and the 0.6s hold on \"See? He loves me\" followed by Moss literally saying \"Wait for it\" announces the explosion. A kid who's already seen one creeper blow up has no reason to stay for an identical second one, and leaves just before the bed beat, which is the best part of the script.",
+            "issues": [
+              {
+                "quote": "Wait for it.",
+                "problem": "Telegraphed twist / explaining the joke. Moss tells the audience the explosion is coming, which kills the surprise on the weakest beat and breaks his unbothered character.",
+                "fix": "Cut Moss's line. Replace with Pip: \"Mr. Snuggles. Sit.\" and let the creeper hiss be the only reply. Keep the cut to the cat turning its head toward the farm."
+              },
+              {
+                "quote": "Step two. Every pet needs a name.",
+                "problem": "Flat structure. The 'steps' running bit starts at step two with no step one, so the pattern that frames the whole video only shows up around 6 seconds in.",
+                "fix": "Change the bone line to: \"Step one: treats. Creepers are basically green wolves.\""
+              }
+            ],
+            "best_line": "He's not a monster. He's family.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Wolves love bones. Creepers are basically green wolves.",
+                "Still a creeper.",
+                "Wait for it.",
+                "He's not a monster. He's family."
+              ],
+              "confusing": [
+                "Step two. Every pet needs a name."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Okay, this one's actually good. Pip being way too confident while everything blows up is my favorite, and the house just disappearing with only the doorframe left was funny. The ending with the cat scaring off the creeper, then Moss saying \"Cat.\" without even looking up, got me. I'd send it to my friend who always tries dumb stuff in survival."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "\"Creepers are basically green wolves.\"",
+                "\"He's not a monster. He's family.\"",
+                "\"Still a creeper.\"",
+                "\"Wait for it.\""
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Haha, creepers keep blowing up his stuff and he never learns! The house exploding and only the door being left was my favorite. And the creeper running away from the cat at the end is so funny, I'd watch it again."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Creepers are basically green wolves.",
+                "He's not a monster. He's family.",
+                "Still a creeper."
+              ],
+              "confusing": [
+                "Wait for it."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "This is fine. It's cartoon Minecraft slapstick where the only one who gets \"hurt\" is Pip's own stuff, and nobody is mocked. The explosions are blocky and not scary. There's no selling, no pushy upsell and no dumb real-world advice, since nobody would try to tame a creeper in real life. It has a clear joke structure and a consistent cat gag, so it doesn't feel like AI junk. I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": true,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "angle": "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip names a creeper and calls it a pet",
+            "premise": "Pip puts a name tag on a creeper and thinks that makes it his pet, but every normal creeper behavior (stopping its fuse, getting charged by lightning, running from cats) only proves him wrong, and it ends with the creeper blowing up Pip's house.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss! I adopted a creeper!",
+                "action": "Frame 0: close-up as Pip right-clicks a creeper with a name tag. The tag 'Sir Fluffington' pops up over its head. Pip's small oak house is behind them.",
+                "delivery": "[shouting]",
+                "sfx": "name tag click",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's a name tag.",
+                "action": "Moss walks into frame, stops well back from the creeper and stares.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Named things are pets. That's science. Watch him obey.",
+                "action": "Pip walks up to the creeper. It starts to swell and flash white.",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Stay!",
+                "action": "Pip steps backward fast. The creeper stops flashing and shrinks back to normal.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "See? He knows 'stay.'",
+                "action": "Pip turns to Moss and does a proud little crouch-spam.",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's just how creepers work.",
+                "action": "Moss doesn't move. Tight shot of his face.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Who wants a treat? Gunpowder! It's your favorite. You're made of it.",
+                "action": "Pip holds out gunpowder and inches forward. The creeper hisses again and Pip jumps back again.",
+                "sfx": "creeper hiss, then it stops",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's shy.",
+                "action": "Pip puts the gunpowder away and nods like he understands.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The sky goes dark with rain (use /weather thunder). Lightning hits Sir Fluffington, who now glows blue with the charged-creeper aura.",
+                "sfx": "thunder crack",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Whoa. He got a glow-up!",
+                "action": "Pip with his face pressed up to the blue sparkly creeper. It's still raining.",
+                "delivery": "[gasps]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's worse.",
+                "action": "Moss takes one slow step backward.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "He just needs a friend. Moss, bring your cat!",
+                "action": "Moss's tamed cat walks into frame and sits next to Pip.",
+                "sfx": "cat meow",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Mob AI: the charged creeper turns and runs away from the cat, straight through the open door of Pip's house.",
+                "sfx": "quick footsteps, door creak",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait wai\u2014 not in the hou\u2014",
+                "action": "Pip reaches toward the door. Inside you can see the creeper next to the house's only chest.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A charged-creeper explosion blows the house into a huge crater. A single bed floats down onto the edge of the crater.",
+                "sfx": "big boom, then quiet rain",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Well. He went home.",
+                "action": "Wide shot: Pip, Moss and the cat at the edge of the crater, in the rain.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sir Fluffington the Second.",
+                "action": "Button: a new creeper wanders up behind them. Pip slowly lifts another name tag toward it, and Moss's cat hisses at it.",
+                "delivery": "[whispers]",
+                "sfx": "creeper hiss starts",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 36.2,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": [
+              "static beat 12.34-17.09s: nothing new on screen for 4.8s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip names a creeper and calls it a pet",
+            "premise": "Pip puts a name tag on a creeper and decides that makes it his pet, but normal creeper behavior (the fuse stopping, getting charged by lightning, running from cats) keeps proving him wrong until it blows up his house.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Meet my pet creeper!",
+                "action": "Frame 0: close-up of Pip right-clicking a creeper with a name tag. The tag 'Sir Fluffington' pops up over its head, and Pip's small oak house is right behind them.",
+                "delivery": "[shouting]",
+                "sfx": "name tag click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's a name tag.",
+                "action": "Moss walks into frame, stops well back from the creeper and stares.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Named things are pets. That's science. Watch him obey.",
+                "action": "Pip walks up to the creeper. It starts to swell and flash white.",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Stay!",
+                "action": "Pip steps backward fast. The creeper stops flashing and shrinks back to normal.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "See? He knows 'stay.'",
+                "action": "Pip turns to Moss and does a proud little crouch-spam.",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's just how creepers work.",
+                "action": "Moss doesn't move. Tight shot of his face.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Treat time! Gunpowder! You're literally made of it.",
+                "action": "Pip holds out gunpowder and inches forward. The creeper hisses again and Pip jumps back again.",
+                "sfx": "creeper hiss, then it stops",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "He's shy.",
+                "action": "Pip puts the gunpowder away and nods like he understands.",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The sky goes dark and rainy (/weather thunder). Lightning hits Sir Fluffington, who now glows blue with the charged-creeper aura.",
+                "sfx": "thunder crack",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Whoa. He leveled up!",
+                "action": "Pip with his face pressed right up to the sparkly blue creeper. It's still raining.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's worse.",
+                "action": "Moss takes one slow step backward.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "He needs a friend. Moss, bring your cat!",
+                "action": "Moss's tamed cat walks into frame and sits next to Pip.",
+                "sfx": "cat meow",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Mob AI: the charged creeper turns and runs from the cat, straight through the open door of Pip's house.",
+                "sfx": "quick footsteps, door creak",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait wai\u2014 not in the hou\u2014",
+                "action": "Pip reaches toward the door. Inside, the creeper is standing next to the house's only chest.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A charged-creeper explosion leaves a huge crater where the house was. A single bed drops onto the edge of the crater.",
+                "sfx": "big boom, then quiet rain",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Well. He went home.",
+                "action": "Wide shot: Pip, Moss and the cat at the edge of the crater in the rain.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sir Fluffington the Second.",
+                "action": "Button: a new creeper wanders up behind them. Pip slowly raises another name tag toward it, and Moss's cat hisses at it.",
+                "delivery": "[whispers]",
+                "sfx": "creeper hiss starts",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 33.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 13,
+              "swipe_reason": "At 11.77 the treat beat repeats the gag from 3.26\u20137.37: Pip walks up, the creeper hisses, Pip backs off. The kid has already seen that joke once, and nothing new happens until the lightning at 16.17. A bored 11-year-old reads \"same thing again\" and swipes in the middle of the gunpowder line.",
+              "issues": [
+                {
+                  "quote": "Treat time! Gunpowder! You're literally made of it.",
+                  "problem": "Flat escalation. The action under this line is the same hiss-and-retreat as the 'Stay!' beat, so the middle of the video goes in a circle. The line also says its own joke out loud ('literally made of it') instead of letting Pip realize it.",
+                  "fix": "Pip: \"Treat time! Gunpowder!\" [looks at gunpowder, looks at creeper, hold 0.4s] \"...wait. Is this your cousin?\" Pip slowly puts it away. Cut the second hiss and the \"He's shy.\" line, and go straight to the thunder."
+                },
+                {
+                  "quote": "That's just how creepers work.",
+                  "problem": "Explaining the joke. The audience already saw that the creeper calmed down because Pip stepped back. Moss spelling out the mechanic kills the laugh, and it's the slowest of his deadpan lines.",
+                  "fix": "Moss [deadpan]: \"You walked away.\""
+                },
+                {
+                  "quote": "Inside, the creeper is standing next to the house's only chest.",
+                  "problem": "Unrecordable stakes. A viewer can't tell that a chest is the 'only' chest, so the explosion takes out nothing the audience cares about. The boom is spectacle with no personal loss.",
+                  "fix": "Pip [panicked]: \"Wait wai\u2014 not my diamond chest\u2014\" (keep the chest in a tight shot so the line points at it)"
+                }
+              ],
+              "best_line": "That's worse.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Well. He went home.\"",
+                  "\"He's shy.\"",
+                  "\"Whoa. He leveled up!\"",
+                  "\"Named things are pets. That's science. Watch him obey.\"",
+                  "\"Sir Fluffington the Second.\""
+                ],
+                "confusing": [
+                  "\"Wait wai\u2014 not in the hou\u2014\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay, Pip being SO confident while the creeper is literally exploding is funny. \\\"He's shy.\\\" got me, and \\\"Well. He went home.\\\" is a good payoff. The ending with a new creeper and another name tag is chaos, so I'd send it to a friend. The start is a little slow with the name tag talk, but it never got boring enough to swipe."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Stay!\"",
+                  "\"He's shy.\"",
+                  "\"Whoa. He leveled up!\"",
+                  "\"He needs a friend. Moss, bring your cat!\"",
+                  "\"Wait wai\u2014 not in the hou\u2014\"",
+                  "\"Well. He went home.\"",
+                  "\"Sir Fluffington the Second.\""
+                ],
+                "confusing": [
+                  "\"Named things are pets. That's science.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Ha, the creeper blowing up the house was the best part! Pip is so dumb and keeps naming creepers, and the new creeper at the end made me laugh. The middle with Moss just standing there was a little slow, but I stayed to the end."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Named things are pets. That's science. Watch him obey.\"",
+                  "\"He's shy.\"",
+                  "\"Well. He went home.\"",
+                  "\"Whoa. He leveled up!\"",
+                  "\"Treat time! Gunpowder! You're literally made of it.\""
+                ],
+                "confusing": [
+                  "\"That's just how creepers work.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "This is fine. It's cartoonish Minecraft slapstick, and nobody's mean to anyone. Pip's \"science\" is obviously wrong, and Moss's deadpan corrections make that clear, so I'm not worried about it teaching anything dumb. The explosion is a game explosion with no gore, and the cat hissing at the end is mild. There's no buying pressure and no \"like and subscribe\" shouting. It has real jokes and a clear setup and payoff, so it doesn't feel like AI junk. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip names a creeper and calls it a pet",
+            "premise": "Pip puts a name tag on a creeper and decides that makes it his pet, but normal creeper behavior (the fuse stopping, getting charged by lightning, running from cats) keeps proving him wrong until it blows up his diamond chest.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Meet my pet creeper!",
+                "action": "Frame 0: close-up of Pip right-clicking a creeper with a name tag. The tag 'Sir Fluffington' pops up over its head. Pip's small oak house is behind them with its door open.",
+                "delivery": "[shouting]",
+                "sfx": "name tag click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's a name tag.",
+                "action": "Moss walks into frame, stops well back from the creeper and stares.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Named things are pets. That's science. Watch him obey.",
+                "action": "Pip walks up to the creeper. It starts to swell and flash white.",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Stay!",
+                "action": "Pip steps backward fast. The creeper stops flashing and shrinks back to normal.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "See? He knows 'stay.'",
+                "action": "Pip turns to Moss and does a proud little crouch-spam.",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "You walked away.",
+                "action": "Moss doesn't move. Tight shot of his face.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Treat time! Gunpowder!",
+                "action": "Pip pulls out gunpowder and holds it up toward the creeper. He keeps his distance this time.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip's camera looks down at the gunpowder in his hand, then up at the creeper, then back down at the gunpowder.",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "...wait. Is this your cousin?",
+                "action": "Pip slowly puts the gunpowder away behind his back.",
+                "delivery": "[whispers]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The sky goes dark and rainy (/weather thunder). Lightning hits Sir Fluffington, who now glows blue with the charged-creeper aura.",
+                "sfx": "thunder crack",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Whoa. He leveled up!",
+                "action": "Pip with his face pressed right up to the sparkly blue creeper. It's still raining.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's worse.",
+                "action": "Moss takes one slow step backward.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "He needs a friend. Moss, bring your cat!",
+                "action": "Moss's tamed cat walks into frame and sits next to Pip.",
+                "sfx": "cat meow",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Mob AI: the charged creeper turns and runs from the cat, straight through the open door of Pip's house.",
+                "sfx": "quick footsteps",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Aw, he's shy\u2014",
+                "action": "Pip watches it go, touched, for one second.",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait wai\u2014 not my diamond chest\u2014",
+                "action": "Tight shot through the doorway: the glowing creeper stands right next to an open chest stacked with diamonds, swelling and flashing.",
+                "delivery": "[panicked]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A charged-creeper explosion leaves a huge crater where the house was. A single diamond pops out and lands in the cat's spot. The cat sits on it.",
+                "sfx": "big boom, then quiet rain",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Well. He went home.",
+                "action": "Wide shot: Pip, Moss and the cat at the edge of the crater in the rain.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sir Fluffington the Second.",
+                "action": "Button: a new creeper wanders up behind them. Pip slowly raises another name tag toward it. Moss's cat hisses at it.",
+                "delivery": "[whispers]",
+                "sfx": "creeper hiss starts",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 33.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 15.3,
+              "swipe_reason": "The gunpowder/cousin beat just landed, and then the weather changes for no reason. For the first time the story moves because something happens to Pip, not because he does something dumb. With nothing Pip did driving the next beat, the viewer has no reason to wait for it.",
+              "issues": [
+                {
+                  "quote": "The sky goes dark and rainy (/weather thunder).",
+                  "problem": "The biggest step up (the charged creeper) comes from a random weather command, not from a choice Pip makes. Escalation is driven by luck instead of by the character.",
+                  "fix": "[15.29] Pip [shouting]: \"He's bored. Bath time!\" Pip throws a Channeling trident at Sir Fluffington. [sfx: thunder crack] He glows blue."
+                },
+                {
+                  "quote": "Named things are pets. That's science. Watch him obey.",
+                  "problem": "Three flat sentences in the same rhythm fill 3.3s and set nothing up. The 'diamond chest' payoff at 25s was never planted, so the explosion hits a random object instead of something the viewer was waiting to see destroyed.",
+                  "fix": "\"Named things are pets. My diamond chest is named Kevin.\" (Show the open diamond chest through the doorway.) Then at 25.09: \"Wait wai\u2014 not KEVIN\u2014\""
+                }
+              ],
+              "best_line": "...wait. Is this your cousin?",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Named things are pets. That's science. Watch him obey.",
+                  "You walked away.",
+                  "...wait. Is this your cousin?",
+                  "Whoa. He leveled up!",
+                  "Well. He went home.",
+                  "Aw, he's shy\u2014"
+                ],
+                "confusing": [
+                  "Wait wai\u2014 not my diamond chest\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Ok this one's actually good. Pip being SO confident about a creeper named Sir Fluffington is exactly my kind of chaos, and \"You walked away.\" got me. The lightning \"He leveled up!\" then the creeper running into the diamond house was dumb in a good way. The ending with another name tag is a solid button, so I'd send it to my friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Stay!\"",
+                  "\"See? He knows 'stay.'\"",
+                  "\"You walked away.\"",
+                  "\"...wait. Is this your cousin?\"",
+                  "\"Whoa. He leveled up!\"",
+                  "\"That's worse.\"",
+                  "\"Wait wai\u2014 not my diamond chest\u2014\"",
+                  "\"Well. He went home.\"",
+                  "\"Sir Fluffington the Second.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Ha, the creeper blew up the house and Pip kept making new pets! The cat scaring the creeper into the diamond chest was the best part. Moss's flat voice is funny. I'd watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Named things are pets. That's science. Watch him obey.\"",
+                  "\"See? He knows 'stay.'\"",
+                  "\"You walked away.\"",
+                  "\"...wait. Is this your cousin?\"",
+                  "\"Well. He went home.\""
+                ],
+                "confusing": [
+                  "\"Whoa. He leveled up!\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Totally fine. It's cartoon Minecraft slapstick, and the only thing that gets hurt is a pixel house. Nobody is mocked, nothing is scary, and there's no pitch to buy anything. The \"named things are pets\" bit is obviously a joke, and the creeper never hurts anyone. The jokes have actual setups and payoffs, so it doesn't feel like AI filler. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip names a creeper and calls it a pet",
+          "premise": "Pip puts a name tag on a creeper and decides that makes it his pet, but normal creeper behavior (the fuse stopping, getting charged by lightning, running from cats) keeps proving him wrong until it blows up his diamond chest.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Meet my pet creeper!",
+              "action": "Frame 0: close-up of Pip right-clicking a creeper with a name tag. The tag 'Sir Fluffington' pops up over its head. Pip's small oak house is behind them with its door open.",
+              "delivery": "[shouting]",
+              "sfx": "name tag click",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "That's a name tag.",
+              "action": "Moss walks into frame, stops well back from the creeper and stares.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Named things are pets. That's science. Watch him obey.",
+              "action": "Pip walks up to the creeper. It starts to swell and flash white.",
+              "sfx": "creeper hiss",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Stay!",
+              "action": "Pip steps backward fast. The creeper stops flashing and shrinks back to normal.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "See? He knows 'stay.'",
+              "action": "Pip turns to Moss and does a proud little crouch-spam.",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "You walked away.",
+              "action": "Moss doesn't move. Tight shot of his face.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Treat time! Gunpowder!",
+              "action": "Pip pulls out gunpowder and holds it up toward the creeper. He keeps his distance this time.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip's camera looks down at the gunpowder in his hand, then up at the creeper, then back down at the gunpowder.",
+              "visual_only_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "...wait. Is this your cousin?",
+              "action": "Pip slowly puts the gunpowder away behind his back.",
+              "delivery": "[whispers]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The sky goes dark and rainy (/weather thunder). Lightning hits Sir Fluffington, who now glows blue with the charged-creeper aura.",
+              "sfx": "thunder crack",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Whoa. He leveled up!",
+              "action": "Pip with his face pressed right up to the sparkly blue creeper. It's still raining.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "That's worse.",
+              "action": "Moss takes one slow step backward.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Pip",
+              "line": "He needs a friend. Moss, bring your cat!",
+              "action": "Moss's tamed cat walks into frame and sits next to Pip.",
+              "sfx": "cat meow",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Mob AI: the charged creeper turns and runs from the cat, straight through the open door of Pip's house.",
+              "sfx": "quick footsteps",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Aw, he's shy\u2014",
+              "action": "Pip watches it go, touched, for one second.",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Wait wai\u2014 not my diamond chest\u2014",
+              "action": "Tight shot through the doorway: the glowing creeper stands right next to an open chest stacked with diamonds, swelling and flashing.",
+              "delivery": "[panicked]",
+              "sfx": "creeper hiss",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A charged-creeper explosion leaves a huge crater where the house was. A single diamond pops out and lands in the cat's spot. The cat sits on it.",
+              "sfx": "big boom, then quiet rain",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Moss",
+              "line": "Well. He went home.",
+              "action": "Wide shot: Pip, Moss and the cat at the edge of the crater in the rain.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "Sir Fluffington the Second.",
+              "action": "Button: a new creeper wanders up behind them. Pip slowly raises another name tag toward it. Moss's cat hisses at it.",
+              "delivery": "[whispers]",
+              "sfx": "creeper hiss starts",
+              "hold_after_s": 0.5
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 33.1,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 15.3,
+            "swipe_reason": "The gunpowder/cousin beat just landed, and then the weather changes for no reason. For the first time the story moves because something happens to Pip, not because he does something dumb. With nothing Pip did driving the next beat, the viewer has no reason to wait for it.",
+            "issues": [
+              {
+                "quote": "The sky goes dark and rainy (/weather thunder).",
+                "problem": "The biggest step up (the charged creeper) comes from a random weather command, not from a choice Pip makes. Escalation is driven by luck instead of by the character.",
+                "fix": "[15.29] Pip [shouting]: \"He's bored. Bath time!\" Pip throws a Channeling trident at Sir Fluffington. [sfx: thunder crack] He glows blue."
+              },
+              {
+                "quote": "Named things are pets. That's science. Watch him obey.",
+                "problem": "Three flat sentences in the same rhythm fill 3.3s and set nothing up. The 'diamond chest' payoff at 25s was never planted, so the explosion hits a random object instead of something the viewer was waiting to see destroyed.",
+                "fix": "\"Named things are pets. My diamond chest is named Kevin.\" (Show the open diamond chest through the doorway.) Then at 25.09: \"Wait wai\u2014 not KEVIN\u2014\""
+              }
+            ],
+            "best_line": "...wait. Is this your cousin?",
+            "score": 6,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Named things are pets. That's science. Watch him obey.",
+                "You walked away.",
+                "...wait. Is this your cousin?",
+                "Whoa. He leveled up!",
+                "Well. He went home.",
+                "Aw, he's shy\u2014"
+              ],
+              "confusing": [
+                "Wait wai\u2014 not my diamond chest\u2014"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Ok this one's actually good. Pip being SO confident about a creeper named Sir Fluffington is exactly my kind of chaos, and \"You walked away.\" got me. The lightning \"He leveled up!\" then the creeper running into the diamond house was dumb in a good way. The ending with another name tag is a solid button, so I'd send it to my friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "\"Stay!\"",
+                "\"See? He knows 'stay.'\"",
+                "\"You walked away.\"",
+                "\"...wait. Is this your cousin?\"",
+                "\"Whoa. He leveled up!\"",
+                "\"That's worse.\"",
+                "\"Wait wai\u2014 not my diamond chest\u2014\"",
+                "\"Well. He went home.\"",
+                "\"Sir Fluffington the Second.\""
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Ha, the creeper blew up the house and Pip kept making new pets! The cat scaring the creeper into the diamond chest was the best part. Moss's flat voice is funny. I'd watch it again."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "\"Named things are pets. That's science. Watch him obey.\"",
+                "\"See? He knows 'stay.'\"",
+                "\"You walked away.\"",
+                "\"...wait. Is this your cousin?\"",
+                "\"Well. He went home.\""
+              ],
+              "confusing": [
+                "\"Whoa. He leveled up!\""
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Totally fine. It's cartoon Minecraft slapstick, and the only thing that gets hurt is a pixel house. Nobody is mocked, nothing is scary, and there's no pitch to buy anything. The \"named things are pets\" bit is obviously a joke, and the creeper never hurts anyone. The jokes have actual setups and payoffs, so it doesn't feel like AI filler. I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor: ship 6/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip tries to train his pet creeper",
+            "premise": "Pip insists he's the boss of his new pet creeper, but every hiss makes him back off until it's obvious the creeper is the one training Pip.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Moss, meet my pet creeper. Sit.",
+                "action": "Frame 0: Pip stands inside a small oak-fence pen with a creeper, pointing at it. Moss watches from outside the fence. The creeper starts flashing white and swelling.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay okay!",
+                "action": "Pip backpedals three blocks to the fence. The creeper stops flashing and returns to normal size.",
+                "delivery": "[panicked]",
+                "sfx": "hiss cuts off",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's a creeper.",
+                "action": "Close-up on Moss, not moving.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one of pets: show who's boss.",
+                "action": "Pip holds up a bone in his hand and walks toward the creeper.",
+                "delivery": "",
+                "sfx": "footsteps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Creeper flashes and hisses. Pip spins around and sprints back to the fence. Hissing stops.",
+                "delivery": "",
+                "sfx": "creeper hiss, cut off",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bones are for wolves. Duh.",
+                "action": "Pip switches his held item to a raw cod and walks in again, slower this time.",
+                "delivery": "",
+                "sfx": "item swap click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Creeper hisses. Pip backs away fast, still holding the fish out in front of him.",
+                "delivery": "",
+                "sfx": "creeper hiss, cut off",
+                "visual_only_s": 1,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Who keeps backing up?",
+                "action": "Wide shot: the creeper takes one step forward and Pip takes one step back, twice.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Him! Obviously!",
+                "action": "Pip points at the creeper while backing into the fence.",
+                "delivery": "[shouting]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "He's training you.",
+                "action": "Close-up on Moss. Behind him, the creeper stands perfectly still in the center of the pen.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ridiculous. I'm the boss. I say the commands. Like\u2014 Sit!",
+                "action": "Pip storms to the middle of the pen and points at the creeper, who starts flashing.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip instantly crouches (sneaks) in place. The hissing stops. The creeper stares at him.",
+                "delivery": "",
+                "sfx": "hiss cuts off",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Good boy.",
+                "action": "Moss leans on the fence and watches crouched Pip.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Thanks.",
+                "action": "Moss tosses a bone over the fence. Still crouched, Pip picks it up and holds it.",
+                "delivery": "[sighs]",
+                "sfx": "item pickup pop",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 23.4,
+            "fails": [
+              "hook too slow: first beat ends at 2.22s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.22s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip tries to train his pet creeper",
+            "premise": "Pip insists he's the boss of his new pet creeper, but every hiss makes him back off until it's obvious the creeper is the one training Pip.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Fluffy. Sit.",
+                "action": "Frame 0: Pip stands inside a small oak-fence pen pointing at a creeper wearing a name tag that reads 'Fluffy'. A dog bowl (cauldron) sits in the corner. Moss watches from outside the fence. The creeper starts flashing white and swelling.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay okay!",
+                "action": "Pip backpedals three blocks to the fence. The creeper stops flashing and returns to normal size.",
+                "delivery": "[panicked]",
+                "sfx": "hiss cuts off",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Fluffy's a creeper.",
+                "action": "Close-up on Moss, not moving.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one of pets: show who's boss.",
+                "action": "Pip holds up a bone and walks toward the creeper.",
+                "delivery": "",
+                "sfx": "footsteps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Creeper flashes and hisses. Pip spins around and sprints back to the fence. Hissing stops.",
+                "delivery": "",
+                "sfx": "creeper hiss, cut off",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bones are for wolves. Duh.",
+                "action": "Pip switches his held item to a raw cod and walks in again, slower.",
+                "delivery": "",
+                "sfx": "item swap click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Creeper hisses. Pip backs away fast, still holding the fish out in front of him.",
+                "delivery": "",
+                "sfx": "creeper hiss, cut off",
+                "visual_only_s": 1,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Who keeps backing up?",
+                "action": "Wide shot: the creeper takes one step forward and Pip takes one step back, twice.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Him! Obviously!",
+                "action": "Pip points at the creeper while backing into the fence.",
+                "delivery": "[shouting]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "He's training you.",
+                "action": "Close-up on Moss. Behind him, the creeper stands perfectly still in the center of the pen.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ridiculous. I'm the boss. I give the commands. Like\u2014 Sit!",
+                "action": "Pip storms to the middle of the pen and points at the creeper, which starts flashing.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip instantly crouches (sneaks) in place. The hissing stops. The creeper stares down at him.",
+                "delivery": "",
+                "sfx": "hiss cuts off",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Good boy.",
+                "action": "Moss leans on the fence and watches crouched Pip.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Thanks.",
+                "action": "Moss tosses a bone over the fence. Still crouched, Pip picks it up and holds it.",
+                "delivery": "[sighs]",
+                "sfx": "item pickup pop",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 22.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 9.5,
+              "swipe_reason": "The hook works: a creeper named Fluffy flashing at \"Sit\" gets the premise across in under a second. But the bone beat (03.66\u201307.46) and the cod beat (07.46\u201310.31) are the same joke twice: walk in, hiss, run back. By the second hiss at about 9.5s, the 11-year-old has already seen it and nothing new has happened, so they swipe before the \"He's training you\" turn at 13s.",
+              "issues": [
+                {
+                  "quote": "Bones are for wolves. Duh.",
+                  "problem": "Flat escalation. The cod attempt plays the exact walk-in, hiss, retreat beat that the bone attempt just did. It costs about 3 seconds and sits right in front of the twist, so the twist lands after the viewer has already left.",
+                  "fix": "Cut the bone beat entirely (03.66\u201307.46). Open the second beat with Pip already holding raw cod: Pip [confident]: \"Rule one of pets: treats.\" Then hiss and retreat once, and go straight to the wide shot of step forward, step back. That gets \"He's training you\" to about 9s."
+                },
+                {
+                  "quote": "Who keeps backing up?",
+                  "problem": "Explaining the joke. The wide shot of creeper step, Pip step, twice, is already the joke. Moss saying it out loud, then Pip's denial, then \"He's training you\" makes three lines doing one job, and that weakens the reveal.",
+                  "fix": "Cut \"Who keeps backing up?\" and \"Him! Obviously!\" Play the wide shot with no dialogue for 1.5s, then Moss [deadpan]: \"He's training you.\""
+                },
+                {
+                  "quote": "Ridiculous. I'm the boss. I give the commands. Like\u2014 Sit!",
+                  "problem": "Too wordy right before the payoff. Spending 3.7s on four phrases delays the crouch, and \"I give the commands\" tells the viewer what's coming.",
+                  "fix": "Pip [confident]: \"Ridiculous. Watch. SIT!\" Then the hiss, and the instant crouch."
+                }
+              ],
+              "best_line": "Good boy.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Fluffy's a creeper.\"",
+                  "\"Who keeps backing up?\"",
+                  "\"Him! Obviously!\"",
+                  "\"He's training you.\"",
+                  "\"Good boy.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay, starting with \"Fluffy. Sit.\" and a creeper about to blow is a good hook, and Pip being SO confident then panicking is funny. \"He's training you\" and then Pip crouching on command and getting called \"Good boy\" is the best part. The bone at the end is a solid button. I'd send it to my friend who has a creeper pet in his world."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Fluffy's a creeper.",
+                  "Who keeps backing up?",
+                  "Him! Obviously!",
+                  "He's training you.",
+                  "Good boy.",
+                  "Bones are for wolves. Duh."
+                ],
+                "confusing": [
+                  "Rule one of pets: show who's boss."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Hehe, Pip named a creeper Fluffy and then the creeper trains HIM! I loved when he got scared and crouched, and \"Good boy\" was so funny. I wish the creeper actually exploded though!"
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Who keeps backing up?",
+                  "Him! Obviously!",
+                  "He's training you.",
+                  "Good boy."
+                ],
+                "confusing": [
+                  "Pip instantly crouches (sneaks) in place. The hissing stops."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Totally fine. It's cartoon Minecraft slapstick with no meanness, no scary stuff, no product pushing and no bad lessons. Pip gets outsmarted by a creeper, and Moss's teasing is gentle and friendly. It's tightly written and doesn't feel like AI filler, so I'd be fine with it on repeat. The only thing that might confuse a kid is the sneaking mechanic, and only if they don't play Minecraft."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip tries to train his pet creeper",
+            "premise": "Pip insists he's the boss of his new pet creeper, but every hiss makes him back off until it's obvious the creeper is the one training Pip.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Fluffy. Sit.",
+                "action": "Frame 0: Pip stands inside a small oak-fence pen and points at a creeper with a name tag that reads 'Fluffy'. A cauldron 'dog bowl' sits in the corner. Moss watches from outside the fence. The creeper starts flashing white and swelling.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay okay!",
+                "action": "Pip backpedals three blocks to the fence. The creeper stops flashing and goes back to normal size.",
+                "delivery": "[panicked]",
+                "sfx": "hiss cuts off",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Fluffy's a creeper.",
+                "action": "Close-up on Moss, who doesn't move.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one of pets: treats.",
+                "action": "Pip is already holding a raw cod out in front of him and walks toward the creeper.",
+                "delivery": "[confident]",
+                "sfx": "footsteps",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The creeper flashes and hisses. Pip backs away fast, still holding the fish out, until he hits the fence. The hissing stops.",
+                "delivery": "",
+                "sfx": "creeper hiss, cut off",
+                "visual_only_s": 1,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot from above the pen: the creeper takes one step forward and Pip takes one step back along the fence. It happens again: creeper steps, Pip steps.",
+                "delivery": "",
+                "sfx": "two soft footstep pairs",
+                "visual_only_s": 1.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "He's training you.",
+                "action": "Close-up on Moss leaning on the fence. Behind him, the creeper stands perfectly still in the middle of the pen.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Ridiculous. Watch. SIT!",
+                "action": "Pip storms to the middle of the pen and points at the creeper, which starts flashing and swelling.",
+                "delivery": "[confident]",
+                "sfx": "creeper hiss",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip instantly crouches low (sneak) right where he stands, sitting on command. The hissing stops. The creeper stares down at him.",
+                "delivery": "",
+                "sfx": "hiss cuts off",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Good boy.",
+                "action": "Moss leans on the fence and watches Pip, who is still crouched.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.7
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Thanks.",
+                "action": "Moss tosses a bone over the fence. Still crouched, Pip picks it up and holds it, with the creeper looming over him.",
+                "delivery": "[sighs]",
+                "sfx": "item pickup pop",
+                "hold_after_s": 0.5
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 14.3,
+            "fails": [
+              "runtime 14.3s outside 18.0-45.0s"
+            ],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 6.5,
+              "swipe_reason": "By 6.5s Pip has backed away from a hiss three times in a row (0.74s, 5.51s, then the step-for-step bit) with no new outcome. The gag repeats before the 'He's training you' turn arrives, so a bored kid who saw it in the first second leaves.",
+              "issues": [
+                {
+                  "quote": "Pip backs away fast, still holding the fish out, until he hits the fence. The hissing stops.",
+                  "problem": "Flat escalation: this is the same hiss/retreat/hiss-stops beat as 0.74s. The fish adds no new outcome, so this is the swipe point.",
+                  "fix": "Make the treat backfire: the creeper hisses, Pip panics and tosses the cod, and it lands in the creeper's 'dog bowl' cauldron. Hiss stops. Pip: \"...Okay, that's *his* fish now.\" Then go straight into the step-for-step bit."
+                },
+                {
+                  "quote": "Fluffy's a creeper.",
+                  "problem": "Explaining the joke: viewers can already see the creeper and the name tag in frame 0. The line wastes Moss's first 1.4 seconds.",
+                  "fix": "Moss [deadpan]: \"You put a name tag on a bomb.\""
+                },
+                {
+                  "quote": "...Thanks.",
+                  "problem": "Ending fizzles: the peak laugh is 'Good boy.' and a sighed 'Thanks' lets the air out. The bone toss repeats the joke instead of topping it.",
+                  "fix": "Keep the bone toss, then add: Pip [whispering, to creeper]: \"...Can I stand up?\" [sfx: tiny hiss]. Pip stays crouched and drops the bone."
+                }
+              ],
+              "best_line": "Good boy.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Fluffy's a creeper.",
+                  "He's training you.",
+                  "Good boy.",
+                  "Ridiculous. Watch. SIT!"
+                ],
+                "confusing": [
+                  "Rule one of pets: treats."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay ngl this one's actually good. It starts right away with \"Fluffy. Sit.\" and the creeper already swelling. Pip being way too confident and then getting trained by the creeper is funny. Then he crouches and Moss goes \"Good boy.\" and tosses him a bone. I'd send it to my friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Fluffy's a creeper.",
+                  "He's training you.",
+                  "Good boy.",
+                  "Pip instantly crouches low (sneak) right where he stands, sitting on command."
+                ],
+                "confusing": [
+                  "Rule one of pets: treats."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Haha, the creeper makes Pip back up and then Pip sits down like a dog! \"Good boy\" got me. I wanted the creeper to explode though, but it was still funny."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Fluffy's a creeper.",
+                  "He's training you.",
+                  "Good boy."
+                ],
+                "confusing": [
+                  "Pip instantly crouches low (sneak) right where he stands, sitting on command."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Totally fine. It's cartoon Minecraft slapstick with a creeper that never actually explodes, so nothing scary, mean or pushy. The jokes are gentle, and Moss's \"Good boy\" teases Pip without being cruel. I'd be fine with it on repeat, and it's actually well made."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "failed hard gates",
+              "editor: ship 6/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip tries to train his pet creeper",
+          "premise": "Pip insists he's the boss of his new pet creeper, but every hiss makes him back off until it's obvious the creeper is the one training Pip.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Fluffy. Sit.",
+              "action": "Frame 0: Pip stands inside a small oak-fence pen and points at a creeper with a name tag that reads 'Fluffy'. A cauldron 'dog bowl' sits in the corner. Moss watches from outside the fence. The creeper starts flashing white and swelling.",
+              "delivery": "[confident]",
+              "sfx": "creeper hiss",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Okay okay okay!",
+              "action": "Pip backpedals three blocks to the fence. The creeper stops flashing and goes back to normal size.",
+              "delivery": "[panicked]",
+              "sfx": "hiss cuts off",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Moss",
+              "line": "Fluffy's a creeper.",
+              "action": "Close-up on Moss, who doesn't move.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Rule one of pets: treats.",
+              "action": "Pip is already holding a raw cod out in front of him and walks toward the creeper.",
+              "delivery": "[confident]",
+              "sfx": "footsteps",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The creeper flashes and hisses. Pip backs away fast, still holding the fish out, until he hits the fence. The hissing stops.",
+              "delivery": "",
+              "sfx": "creeper hiss, cut off",
+              "visual_only_s": 1,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Wide shot from above the pen: the creeper takes one step forward and Pip takes one step back along the fence. It happens again: creeper steps, Pip steps.",
+              "delivery": "",
+              "sfx": "two soft footstep pairs",
+              "visual_only_s": 1.5,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "He's training you.",
+              "action": "Close-up on Moss leaning on the fence. Behind him, the creeper stands perfectly still in the middle of the pen.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Pip",
+              "line": "Ridiculous. Watch. SIT!",
+              "action": "Pip storms to the middle of the pen and points at the creeper, which starts flashing and swelling.",
+              "delivery": "[confident]",
+              "sfx": "creeper hiss",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip instantly crouches low (sneak) right where he stands, sitting on command. The hissing stops. The creeper stares down at him.",
+              "delivery": "",
+              "sfx": "hiss cuts off",
+              "visual_only_s": 1.2,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Good boy.",
+              "action": "Moss leans on the fence and watches Pip, who is still crouched.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.7
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Thanks.",
+              "action": "Moss tosses a bone over the fence. Still crouched, Pip picks it up and holds it, with the creeper looming over him.",
+              "delivery": "[sighs]",
+              "sfx": "item pickup pop",
+              "hold_after_s": 0.5
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": false,
+          "runtime_s": 14.3,
+          "fails": [
+            "runtime 14.3s outside 18.0-45.0s"
+          ],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 6.5,
+            "swipe_reason": "By 6.5s Pip has backed away from a hiss three times in a row (0.74s, 5.51s, then the step-for-step bit) with no new outcome. The gag repeats before the 'He's training you' turn arrives, so a bored kid who saw it in the first second leaves.",
+            "issues": [
+              {
+                "quote": "Pip backs away fast, still holding the fish out, until he hits the fence. The hissing stops.",
+                "problem": "Flat escalation: this is the same hiss/retreat/hiss-stops beat as 0.74s. The fish adds no new outcome, so this is the swipe point.",
+                "fix": "Make the treat backfire: the creeper hisses, Pip panics and tosses the cod, and it lands in the creeper's 'dog bowl' cauldron. Hiss stops. Pip: \"...Okay, that's *his* fish now.\" Then go straight into the step-for-step bit."
+              },
+              {
+                "quote": "Fluffy's a creeper.",
+                "problem": "Explaining the joke: viewers can already see the creeper and the name tag in frame 0. The line wastes Moss's first 1.4 seconds.",
+                "fix": "Moss [deadpan]: \"You put a name tag on a bomb.\""
+              },
+              {
+                "quote": "...Thanks.",
+                "problem": "Ending fizzles: the peak laugh is 'Good boy.' and a sighed 'Thanks' lets the air out. The bone toss repeats the joke instead of topping it.",
+                "fix": "Keep the bone toss, then add: Pip [whispering, to creeper]: \"...Can I stand up?\" [sfx: tiny hiss]. Pip stays crouched and drops the bone."
+              }
+            ],
+            "best_line": "Good boy.",
+            "score": 6,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Fluffy's a creeper.",
+                "He's training you.",
+                "Good boy.",
+                "Ridiculous. Watch. SIT!"
+              ],
+              "confusing": [
+                "Rule one of pets: treats."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Okay ngl this one's actually good. It starts right away with \"Fluffy. Sit.\" and the creeper already swelling. Pip being way too confident and then getting trained by the creeper is funny. Then he crouches and Moss goes \"Good boy.\" and tosses him a bone. I'd send it to my friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Fluffy's a creeper.",
+                "He's training you.",
+                "Good boy.",
+                "Pip instantly crouches low (sneak) right where he stands, sitting on command."
+              ],
+              "confusing": [
+                "Rule one of pets: treats."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Haha, the creeper makes Pip back up and then Pip sits down like a dog! \"Good boy\" got me. I wanted the creeper to explode though, but it was still funny."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Fluffy's a creeper.",
+                "He's training you.",
+                "Good boy."
+              ],
+              "confusing": [
+                "Pip instantly crouches low (sneak) right where he stands, sitting on command."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Totally fine. It's cartoon Minecraft slapstick with a creeper that never actually explodes, so nothing scary, mean or pushy. The jokes are gentle, and Moss's \"Good boy\" teases Pip without being cruel. I'd be fine with it on repeat, and it's actually well made."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "failed hard gates",
+            "editor: ship 6/10"
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V1",
+      "V3",
+      "V2"
+    ],
+    "points": {
+      "V1": 3.0,
+      "V2": 1.0,
+      "V3": 2.0
+    },
+    "inconsistent_rate": 0.5,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      }
+    ]
+  }
+}

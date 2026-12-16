@@ -1,0 +1,145 @@
+{
+  "title": "Pip tries to make a creeper his pet",
+  "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+  "game": "minecraft",
+  "cast": [
+    "Pip",
+    "Moss"
+  ],
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "My pet creeper!",
+      "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0,
+      "sfx": "creeper footsteps"
+    },
+    {
+      "speaker": "Moss",
+      "line": "No.",
+      "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.4,
+      "sfx": "cat purr"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Wolves love bones. Creepers are basically green wolves.",
+      "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+      "delivery": "",
+      "hold_after_s": 0,
+      "sfx": "item toss, soft bonk"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+      "delivery": "",
+      "visual_only_s": 1.3,
+      "hold_after_s": 0.3,
+      "sfx": "creeper hiss, explosion"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Step two. Every pet needs a name.",
+      "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+      "delivery": "",
+      "hold_after_s": 0,
+      "sfx": "name tag ding"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Still a creeper.",
+      "action": "Moss doesn't move. The cat blinks.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3,
+      "sfx": ""
+    },
+    {
+      "speaker": "Pip",
+      "line": "See? He loves me.",
+      "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+      "delivery": "",
+      "hold_after_s": 0.6,
+      "sfx": ""
+    },
+    {
+      "speaker": "Moss",
+      "line": "Wait for it.",
+      "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.2,
+      "sfx": "creeper hiss"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+      "delivery": "",
+      "visual_only_s": 1.2,
+      "hold_after_s": 0.3,
+      "sfx": "explosion, item pops"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Step three. Pets sleep inside. Mr. Snuggles the Second!",
+      "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+      "delivery": "",
+      "hold_after_s": 0,
+      "sfx": "door creak"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+      "delivery": "",
+      "visual_only_s": 1.2,
+      "hold_after_s": 0,
+      "sfx": "bed click"
+    },
+    {
+      "speaker": "Pip",
+      "line": "He's not a monster. He's family.",
+      "action": "Pip turns to face the creeper standing beside the bed.",
+      "delivery": "[whispers]",
+      "hold_after_s": 0,
+      "sfx": "creeper hiss"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+      "delivery": "",
+      "visual_only_s": 1.5,
+      "hold_after_s": 0.4,
+      "sfx": "explosion, then a single falling block"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Step four. Find a calmer creeper.",
+      "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+      "delivery": "[sighs]",
+      "hold_after_s": 0.2,
+      "sfx": ""
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+      "delivery": "",
+      "visual_only_s": 2,
+      "hold_after_s": 0,
+      "sfx": "cat meow, creeper footsteps fading"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Cat.",
+      "action": "Close on Moss petting the cat. He doesn't look up.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.8,
+      "sfx": "cat purr"
+    }
+  ],
+  "ending": "punchline"
+}

@@ -15,7 +15,8 @@ premise
 **Ship candidate** only if all of these hold:
 - the gates pass
 - the editor says ship with ≥7 *and* a valid best-line quote
-- the 11-year-old doesn't swipe before 80% of the runtime
+- neither the editor nor the 11-year-old predicts a swipe before 80% of the runtime
+- the editor has no quoted issues left open, unless it scores ≥8
 - at least one kid laughs at a real line
 - the parent flags nothing
 
