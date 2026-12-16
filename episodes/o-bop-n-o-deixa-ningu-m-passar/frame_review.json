@@ -1,0 +1,83 @@
+{
+ "first_impression": "A close shot of the orange kid with goggles walking toward the camera and talking, with the little slime at the bottom of the frame. It works as an opening. By 1.0s the camera has pulled back to a medium-wide, his face is small, and the caption sits right on Bop.",
+ "swipe_second": 8,
+ "issues": [
+  {
+   "t": 5,
+   "problem": "The punchline 'Pequeno e PERIGOSO!' plays over a low, tilted shot of Pip lying flat. His head is turned away and pushed to the edge of the frame, so we never see his face. The shot holds with almost no change from 5.0s to 7.5s, and the bottom half of the frame is empty grass.",
+   "fix": "Cut to a close shot of Pip's face from ground level as he lifts his head and says 'PERIGOSO!', with the confetti still settling around him. Cut away by 6.0s.",
+   "severity": "major"
+  },
+  {
+   "t": 8,
+   "problem": "For 'Atenção! Nova regra', the camera is pressed against the green character's face. Only one eye and part of the mouth are in frame, and at 9.0s it is half a mouth. Then at 9.5s the shot cuts to Pip lying down while the line is still going, so it's unclear who is making the rule.",
+   "fix": "Use a medium close shot of the speaker from the front, with the full face in frame and the eyes in the upper third. Hold it for the whole 'Atenção! Nova regra: proibido' line.",
+   "severity": "fatal"
+  },
+  {
+   "t": 10.5,
+   "problem": "The camera ends up inside or right against the green character's head, so 10.5s to 11.0s is a flat pale-green slab. Then 11.5s to 12.0s is a full black frame under 'ESTOURAR!'. About 1.5s of blank picture lands right on the setup line, and that is where viewers swipe.",
+   "fix": "Remove the clipped camera move and the black frames. Cut straight from the speaker's close shot on 'proibido' to a wide shot of Bop popping on 'ESTOURAR!' (move the 12.5s pop earlier).",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "For 'Regra cancelada.' we see a character from behind with the back of his head to camera, low and centered, for 1.5s. No face and no expression, so the deadpan reversal doesn't land.",
+   "fix": "Put the camera on the other side for a close shot of the speaker's face with a flat, resigned expression. Optionally put the confetti from the explosion in the background.",
+   "severity": "major"
+  },
+  {
+   "t": 21.5,
+   "problem": "Pip's angry line 'Eu não sou ninguém! Sou EU!' is covered by another character's back from 21.5s to 23.0s. Pip's orange collar and hair seem to be clipping into that body, so his face is never visible on the emotional peak.",
+   "fix": "Cut to a close shot of Pip from the front for this line, and move the other character out of the way or show him over Pip's shoulder.",
+   "severity": "fatal"
+  },
+  {
+   "t": 26.5,
+   "problem": "The ending is broken. The orange and purple characters intersect (one body inside the other), the shot is out of focus and too close, and the faces are cut off at the top. The payoff line 'Um anjinho.' has no readable face, and 28.0s to 29.0s is a static held frame with nothing happening.",
+   "fix": "Fix the overlap. Use a two-shot that shows both soot-covered faces after the explosion for 'Um anjinho.', then cut out at about 28.0s.",
+   "severity": "fatal"
+  }
+ ],
+ "best_moment": 4,
+ "score": 2,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 5,
+   "problem": "The punchline 'Pequeno e PERIGOSO!' plays over a low, tilted shot of Pip lying flat. His head is turned away and pushed to the edge of the frame, so we never see his face. The shot holds with almost no change from 5.0s to 7.5s, and the bottom half of the frame is empty grass.",
+   "fix": "Cut to a close shot of Pip's face from ground level as he lifts his head and says 'PERIGOSO!', with the confetti still settling around him. Cut away by 6.0s.",
+   "severity": "major"
+  },
+  {
+   "t": 8,
+   "problem": "For 'Atenção! Nova regra', the camera is pressed against the green character's face. Only one eye and part of the mouth are in frame, and at 9.0s it is half a mouth. Then at 9.5s the shot cuts to Pip lying down while the line is still going, so it's unclear who is making the rule.",
+   "fix": "Use a medium close shot of the speaker from the front, with the full face in frame and the eyes in the upper third. Hold it for the whole 'Atenção! Nova regra: proibido' line.",
+   "severity": "fatal"
+  },
+  {
+   "t": 10.5,
+   "problem": "The camera ends up inside or right against the green character's head, so 10.5s to 11.0s is a flat pale-green slab. Then 11.5s to 12.0s is a full black frame under 'ESTOURAR!'. About 1.5s of blank picture lands right on the setup line, and that is where viewers swipe.",
+   "fix": "Remove the clipped camera move and the black frames. Cut straight from the speaker's close shot on 'proibido' to a wide shot of Bop popping on 'ESTOURAR!' (move the 12.5s pop earlier).",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "For 'Regra cancelada.' we see a character from behind with the back of his head to camera, low and centered, for 1.5s. No face and no expression, so the deadpan reversal doesn't land.",
+   "fix": "Put the camera on the other side for a close shot of the speaker's face with a flat, resigned expression. Optionally put the confetti from the explosion in the background.",
+   "severity": "major"
+  },
+  {
+   "t": 21.5,
+   "problem": "Pip's angry line 'Eu não sou ninguém! Sou EU!' is covered by another character's back from 21.5s to 23.0s. Pip's orange collar and hair seem to be clipping into that body, so his face is never visible on the emotional peak.",
+   "fix": "Cut to a close shot of Pip from the front for this line, and move the other character out of the way or show him over Pip's shoulder.",
+   "severity": "fatal"
+  },
+  {
+   "t": 26.5,
+   "problem": "The ending is broken. The orange and purple characters intersect (one body inside the other), the shot is out of focus and too close, and the faces are cut off at the top. The payoff line 'Um anjinho.' has no readable face, and 28.0s to 29.0s is a static held frame with nothing happening.",
+   "fix": "Fix the overlap. Use a two-shot that shows both soot-covered faces after the explosion for 'Um anjinho.', then cut out at about 28.0s.",
+   "severity": "fatal"
+  }
+ ]
+}
