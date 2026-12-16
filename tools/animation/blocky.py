@@ -493,22 +493,20 @@ def world(seed: int = 1, size: int = 14):
 
 
 # ---------------------------------------------------------------- cameras
-def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: float = 0.0,
-         push: float = 0.15, height: float | None = None, focus=None, whip_in: bool = False, whip_out: bool = False):
-    """One camera per shot; timeline markers cut between them.
+SHOT_SPECS = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
+              "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
+              "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
+              "down": (1.1, 24, 2.4, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
 
-    kind: close | medium | two | wide | reaction | low (hero angle, looking up).
-    Close framings aim BELOW the face so the face sits in the upper half of a vertical frame,
-    leaving the lower third free for captions.
-    """
-    # vertical frames: the sensor fits the HEIGHT, so horizontal field of view is narrow. Lenses are wide on purpose.
-    dist, lens, h, aim_dz = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
-                             "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
-                             "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
-                             "down": (1.1, 24, 2.4, 0.0)}[kind]
+
+def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float | None = None):
+    """Where a shot's camera starts and what it aims at. yaw = direction the camera sits in (0 = world front, -Y)."""
+    dist, lens, h, aim_dz = SHOT_SPECS[kind]
     tgt = target if isinstance(target, Vector) else Vector(target)
     if kind == "down":   # top-down on a face lying on the ground (camera above the body, looking at the face)
         h = tgt.z + 2.4
+    elif kind == "floor":  # ground level, beyond the head, for someone face-down in the grass
+        h = 0.35
     elif tgt.z < 1.2 and kind in ("close", "reaction", "low"):   # small or lying subject: get down to its level
         h, aim_dz = tgt.z + (0.25 if kind == "low" else 0.55), 0.0
         dist *= 0.8
@@ -516,14 +514,27 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
         h = tgt.z + 0.05
     if height is not None:
         h = height
-    ang = side * 0.6
+    ang = yaw + side * 0.6
     pos0 = tgt + Vector((math.sin(ang) * dist, -math.cos(ang) * dist, 0))
     pos0.z = h
+    return pos0, tgt + Vector((0, 0, aim_dz)), lens, dist
+
+
+def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: float = 0.0,
+         push: float = 0.15, height: float | None = None, focus=None, whip_in: bool = False, whip_out: bool = False,
+         yaw: float = 0.0):
+    """One camera per shot; timeline markers cut between them.
+
+    kind: close | medium | two | wide | reaction | low (hero angle, looking up).
+    Close framings aim BELOW the face so the face sits in the upper half of a vertical frame,
+    leaving the lower third free for captions.
+    """
+    # vertical frames: the sensor fits the HEIGHT, so horizontal field of view is narrow. Lenses are wide on purpose.
+    pos0, aim, lens, dist = place(target, kind, side, yaw, height)
     cam_data = bpy.data.cameras.new(name)
     cam_data.lens = lens
     cam = bpy.data.objects.new(name, cam_data)
     bpy.context.scene.collection.objects.link(cam)
-    aim = tgt + Vector((0, 0, aim_dz))
 
     def rot_for(p):
         return (aim - p).to_track_quat("-Z", "Y").to_euler()

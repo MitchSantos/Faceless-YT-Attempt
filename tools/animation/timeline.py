@@ -33,7 +33,7 @@ ACTS = {
     "puff": None, "pop": None, "hop": None,
     "get_up": None, "step_back": None, "wink": None,
 }
-PLACES = {"door": (1.6, 4.9), "center": (0.4, 0.8)}   # named spots on the square set
+PLACES = {"door": (1.6, 4.2), "center": (0.4, 0.8)}   # door spot leaves room in front of the wall for a camera   # named spots on the square set
 AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
             "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None}
 SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
@@ -74,8 +74,6 @@ def validate(stage: dict) -> list[str]:
                 errs.append(f"beat {i}: walk needs arg = a cast id or a place {sorted(PLACES)}")
             if a.get("do") == "hop" and a.get("arg") and a["arg"] not in ids | set(PLACES):
                 errs.append(f"beat {i}: hop arg must be a cast id or place to hop toward")
-            if a.get("do") == "knocked_over" and a.get("arg") not in (None, "", "back", "front"):
-                errs.append(f"beat {i}: knocked_over arg is back or front")
             if a.get("do") == "turn":
                 try:
                     float(a.get("arg"))
@@ -143,6 +141,11 @@ def plan(stage: dict) -> dict:
     # shots: one per beat, spanning to the next beat; split anything longer than MAX_SHOT
     for k, b in enumerate(stage["beats"]):
         sh = dict(b["shot"])
+        # while someone talks the camera is on them (frame review: "wrong speaker" twice); listeners only via "react"
+        if b.get("who") and sh.get("on") not in (b["who"], "group") and sh.get("kind") in ("close", "reaction", "medium", "low"):
+            sh["on"] = b["who"]
+            if sh["kind"] == "reaction":
+                sh["kind"] = "close"
         s0 = 0.0 if k == 0 else beats[k]["t0"] - 0.04   # cut a hair before the line: J-cut feel
         s1 = beats[k + 1]["t0"] - 0.04 if k + 1 < len(beats) else end
         words = beats[k]["words"]

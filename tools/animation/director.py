@@ -114,12 +114,23 @@ def build(tl: dict, seed: int = 7):
                 gx, gy = spot(a["arg"])
                 here = c.root.location
                 d = Vector((gx - here.x, gy - here.y, 0))
-                stop = 0.0 if a["arg"] in PLACES else 1.0
+                stop = 0.0 if a["arg"] in PLACES else 1.4
                 step = d - d.normalized() * stop if d.length > stop else Vector()
                 to = (here.x + step.x, here.y + step.y)
                 if d.length > 0.1:
                     c.turn(t, math.degrees(math.atan2(d.x, -d.y)), ease=0.15)
+            goal = Vector((to[0], to[1], 0))
+            for oid, other in actors.items():
+                if other is c:
+                    continue
+                d2 = goal.xy - other.root.location.xy
+                if d2.length < 1.3:   # someone's there: stop beside them, not inside them
+                    push = d2.normalized() if d2.length > 0.05 else Vector((1, 0))
+                    goal.xy = other.root.location.xy + push * 1.3
+            to = (goal.x, goal.y)
             c.walk(t, to, float(a.get("dur", 1.0)))
+            if a.get("arg") in PLACES:   # arrive and turn back toward the square, like a stage actor
+                c.turn(t + float(a.get("dur", 1.0)), 0.0, ease=0.25)
         elif do == "turn":
             c.turn(t, float(a["arg"]))
         elif do == "blink":
@@ -127,7 +138,7 @@ def build(tl: dict, seed: int = 7):
         elif do == "brows":
             c.set_brows(t, a["arg"])
         elif do == "knocked_over":
-            c.knocked_over(t, back=a.get("arg") != "front")
+            c.knocked_over(t)   # always on the back: a face in the grass can't be seen from anywhere
         elif do == "get_up":
             c.get_up(t)
         elif do == "step_back":
@@ -150,6 +161,84 @@ def build(tl: dict, seed: int = 7):
         pts = [live_head(c, t) for c in list(actors) + list(props)]
         return sum(pts, Vector()) / len(pts)
 
+    people = list(actors) + list(props)
+
+    def facing_yaw(cid):
+        """Yaw that puts the camera in front of this character's face right now."""
+        if cid not in actors:
+            return 0.0
+        f = actors[cid].head.matrix_world.to_3x3() @ Vector((0, -1, 0))
+        if f.xy.length < 0.3:          # looking straight up/down (lying): no useful facing
+            return 0.0
+        return math.atan2(f.x, -f.y)
+
+    import re as _re
+    GROUND = _re.compile(r"^(g-?\d+_-?\d+|d-?\d+)$")
+
+    def ok_hit(name, subjects):
+        return name.startswith("confetti") or any(name.startswith(f"{s}_") for s in subjects)
+
+    def clear(pos, aim, subjects):
+        """True if the center line is clear (nothing but the subjects between camera and aim, camera not inside
+        anything) AND no wall/tree/other body fills the edges of the frame close to the lens."""
+        if not center_clear(pos, aim, subjects):
+            return False
+        dg = bpy.context.evaluated_depsgraph_get()
+        fwd = (aim - pos).normalized()
+        right = fwd.cross(Vector((0, 0, 1))).normalized()
+        up = right.cross(fwd).normalized()
+        reach = (aim - pos).length * 0.75
+        for d in (fwd + right * 0.28, fwd - right * 0.28, fwd + up * 0.45, fwd - up * 0.3):
+            hit, hl, _n, _i, ob, _m = sc.ray_cast(dg, pos, d.normalized(), distance=reach)
+            if hit and not GROUND.match(ob.name) and not ob.name.startswith("confetti"):
+                if not ok_hit(ob.name, subjects) or (hl - pos).length < 0.4 * (aim - pos).length:
+                    return False   # a wall/tree in frame, or anyone (even a subject) right against the lens
+        return True
+
+    def center_clear(pos, aim, subjects):
+        dg = bpy.context.evaluated_depsgraph_get()
+        d = pos - aim
+        dist, o = d.length, aim.copy()
+        d.normalize()
+        travelled = 0.0
+        for _ in range(12):
+            hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, o, d, distance=dist - travelled)
+            if not hit:
+                return True
+            if not ok_hit(ob.name, subjects):
+                return False
+            if len(subjects) > 1 and not ob.name.startswith("confetti") and (loc - aim).length > 0.6 * dist:
+                return False   # a body right in front of the lens blocks a group shot
+            step = (loc - o).length + 0.01
+            travelled += step
+            o = loc + d * 0.01
+        return False
+
+    def clear_throughout(pos, aim, subjects, s):
+        """Clear at the start, middle and end of the shot: people walk into frames."""
+        for ts in sorted({s["t0"] + 0.05, s["t0"] + (s["t1"] - s["t0"]) / 2, s["t1"] - 0.05}):
+            sc.frame_set(B.sec(ts))
+            if not clear(pos, aim, subjects):
+                return False
+        return True
+
+    def best_yaw(s, kind, tgt, side, subjects, base=None):
+        """First clear camera direction near the ideal one, or None if every candidate is blocked."""
+        if base is None:
+            base = 0.0 if s["on"] == "group" or kind in ("wide", "down") else facing_yaw(s["on"])
+            if kind == "two":
+                base *= 0.5
+        for dy in (0.0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.2, -2.2, math.pi):
+            pos, aim, _, _ = B.place(tgt, kind, side, base + dy)
+            if clear_throughout(pos, aim, subjects, s):
+                return base + dy
+        return None
+
+    def head_axis_yaw(cid):
+        """For a character lying face-down: direction from the body toward the top of the head."""
+        u = actors[cid].head.matrix_world.to_3x3() @ Vector((0, 0, 1))
+        return math.atan2(-u.x, u.y) if u.xy.length > 0.3 else 0.0
+
     for n, s in enumerate(tl["shots"]):
         mid = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
         tgt = live_group(mid) if s["on"] == "group" else live_head(s["on"], mid)
@@ -163,13 +252,31 @@ def build(tl: dict, seed: int = 7):
         focus = actors[s["on"]].head if s["on"] in actors else (props[s["on"]].body if s["on"] in props else None)
         side = float(s.get("side", 0) or 0)
         kind = s["kind"]
-        if s["on"] in actors and tgt.z < 0.8:   # lying down: close/low/reaction become a top-down on the face
+        if s["on"] in actors and tgt.z < 0.8:   # lying down: close/low/reaction show the face
+            sc.frame_set(B.sec(mid))
             if kind in ("close", "reaction", "low"):
                 kind, side = "down", 0.0
             else:                                # wider shots go across the body, not along it
                 side = 2.25 if side >= 0 else -2.25
+        subjects = people if s["on"] == "group" or kind in ("two", "wide") else [s["on"]]
+        sc.frame_set(B.sec(mid))
+        yaw = best_yaw(s, kind, tgt, side, subjects,
+                       base=head_axis_yaw(s["on"]) + math.pi if kind == "floor" else None)
+        # nothing clear at this size (walls, other bodies): step wider until something is
+        for wider in ("medium", "two", "wide"):
+            if yaw is not None:
+                break
+            order = ["close", "reaction", "medium", "two", "wide"]
+            if order.index(wider) <= (order.index(kind) if kind in order else 1):
+                continue
+            kind, side = wider, side * 0.5
+            subjects = people if wider in ("two", "wide") else subjects
+            yaw = best_yaw(s, kind, tgt, side, subjects)
+        if yaw is None:
+            kind, yaw = "wide", 0.0
+        print(f"[camera] {s['t0']:6.2f} {s['kind']:>8}->{kind:<8} on={s['on']:<6} yaw={math.degrees(yaw):5.0f}", flush=True)
         cam = B.shot(f"s{n:02d}_{kind}_{s['on']}", s["t0"], s["t1"], tgt, kind, side=side,
-                     push=float(s.get("push", 0.12)), focus=focus, whip_in=bool(s.get("whip_in")))
+                     push=float(s.get("push", 0.12)), focus=focus, whip_in=bool(s.get("whip_in")), yaw=yaw)
         if s.get("punch_at") is not None:
             B.punch(cam, s["punch_at"])
         if s.get("shake_at") is not None:
