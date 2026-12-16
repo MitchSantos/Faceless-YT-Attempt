@@ -7,6 +7,7 @@ Options: --res 540x960 (draft) | 720x1280 | 1080x1920 (final), --samples 8
 from __future__ import annotations
 
 import argparse
+import math
 import json
 import random
 import sys
@@ -17,6 +18,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import blocky as B  # noqa: E402
+from timeline import PLACES  # noqa: E402
 
 
 def build(tl: dict, seed: int = 7):
@@ -67,16 +69,30 @@ def build(tl: dict, seed: int = 7):
             sp.pose(ln["t0"] + 0.1, "shrug" if "?" in ln["caption"] else "point", hold=min(1.2, ln["t1"] - ln["t0"] - 0.4))
             sp.pose(ln["t1"] + 0.05, "rest")
     # scripted acts
-    for a in tl["acts"]:
+    def spot(name):
+        """A place or the current position of a cast member, as (x, y)."""
+        if name in PLACES:
+            return PLACES[name]
+        ob = props[name].root if name in props else actors[name].root
+        return (ob.location.x, ob.location.y)
+
+    for a in sorted(tl["acts"], key=lambda x: x["t"]):
         who, do, t = a["who"], a["do"], a["t"]
         if who in props:
             p = props[who]
             if do == "hop":
-                p.hop(t)
+                p.hop(t, toward=spot(a["arg"]) if a.get("arg") else None)
             elif do == "puff":
                 p.puff(t, t + float(a.get("dur", 1.1)))
             elif do == "pop":
                 p.pop(t, reappear=(t + float(a["back"])) if a.get("back") else None)
+                # the poof rule: anyone close gets knocked flat (unless the stage already says so)
+                for cid, ch in actors.items():
+                    near = (ch.root.location.xy - p.root.location.xy).length < 1.6
+                    told = any(x["who"] == cid and x["do"] == "knocked_over" and abs(x["t"] - t) < 0.4 for x in tl["acts"])
+                    if near and not told and not getattr(ch, "_stand", None):
+                        ch.knocked_over(t + 0.03)
+                        ch.hair_frazzle(t + 0.03)
             continue
         c = actors[who]
         if do == "pose":
@@ -90,13 +106,19 @@ def build(tl: dict, seed: int = 7):
         elif do == "shake_head":
             c.shake_head(t)
         elif do == "walk":
+            if getattr(c, "_stand", None):   # can't walk while lying down: scramble up first
+                c.get_up(t)
+                t += 0.45
             to = a.get("to")
-            if to is None:  # walk toward someone, stopping a metre short
-                goal = next(c2 for c2 in tl["cast"] if c2["id"] == a["arg"])
-                me = next(c2 for c2 in tl["cast"] if c2["id"] == who)
-                d = Vector((goal["x"] - me["x"], goal["y"] - me["y"], 0))
-                step = d - d.normalized() * 1.0 if d.length > 1.0 else Vector()
-                to = (me["x"] + step.x, me["y"] + step.y)
+            if to is None:  # walk toward someone (stopping a metre short) or to a place
+                gx, gy = spot(a["arg"])
+                here = c.root.location
+                d = Vector((gx - here.x, gy - here.y, 0))
+                stop = 0.0 if a["arg"] in PLACES else 1.0
+                step = d - d.normalized() * stop if d.length > stop else Vector()
+                to = (here.x + step.x, here.y + step.y)
+                if d.length > 0.1:
+                    c.turn(t, math.degrees(math.atan2(d.x, -d.y)), ease=0.15)
             c.walk(t, to, float(a.get("dur", 1.0)))
         elif do == "turn":
             c.turn(t, float(a["arg"]))
@@ -105,7 +127,13 @@ def build(tl: dict, seed: int = 7):
         elif do == "brows":
             c.set_brows(t, a["arg"])
         elif do == "knocked_over":
-            c.knocked_over(t)
+            c.knocked_over(t, back=a.get("arg") != "front")
+        elif do == "get_up":
+            c.get_up(t)
+        elif do == "step_back":
+            c.step_back(t)
+        elif do == "wink":
+            c.wink(t)
         elif do == "frazzle":
             c.hair_frazzle(t)
     # cameras: aim where the subject actually IS at that moment (after jumps, walks, falls)

@@ -289,6 +289,7 @@ class Character:
     def knocked_over(self, t: float, back: bool = True):
         """Cartoon fall: anticipation squash, then flat on the back with legs up."""
         r = self.root
+        self._stand = (r.location.copy(), r.rotation_euler.copy())
         self.key(r, "rotation_euler", sec(t), r.rotation_euler.copy())
         self.key(r, "location", sec(t), r.location.copy())
         tip = r.rotation_euler.copy()
@@ -302,6 +303,38 @@ class Character:
         self.pose(t, "arms_up", ease=0.15)
         self.key(self.leg_l, "rotation_euler", sec(t + 0.3), (0.5, 0, 0))
         self.key(self.leg_r, "rotation_euler", sec(t + 0.3), (0.2, 0, 0))
+
+    def get_up(self, t: float, dur: float = 0.45):
+        """Scramble back up after a fall: a little bounce, then the standing pose."""
+        if not getattr(self, "_stand", None):
+            return
+        r = self.root
+        loc, rot = self._stand
+        self.key(r, "rotation_euler", sec(t), r.rotation_euler.copy())
+        self.key(r, "location", sec(t), r.location.copy())
+        self.key(r, "location", sec(t + dur * 0.6), (loc.x, loc.y, loc.z + 0.25))
+        self.key(r, "rotation_euler", sec(t + dur), rot)
+        self.key(r, "location", sec(t + dur), loc)
+        self.key(self.leg_l, "rotation_euler", sec(t + dur), (0, 0, 0))
+        self.key(self.leg_r, "rotation_euler", sec(t + dur), (0, 0, 0))
+        self.pose(t + dur * 0.5, "rest", ease=0.15)
+        self._stand = None
+
+    def forward(self) -> Vector:
+        yaw = self.root.rotation_euler.z
+        return Vector((math.sin(yaw), -math.cos(yaw), 0))
+
+    def step_back(self, t: float, dist: float = 0.7, dur: float = 0.45):
+        """Startled step backwards, away from whatever is in front."""
+        to = self.root.location - self.forward() * dist
+        self.walk(t, (to.x, to.y), dur)
+
+    def wink(self, t: float, hold: float = 0.35):
+        e = self.eyes[-1]
+        self.key(e, "scale", sec(t), (1, 1, 1))
+        self.key(e, "scale", sec(t + 0.06), (1, 1, 0.1))
+        self.key(e, "scale", sec(t + 0.06 + hold), (1, 1, 0.1))
+        self.key(e, "scale", sec(t + 0.14 + hold), (1, 1, 1))
 
     def hair_frazzle(self, t: float):
         for ob in bpy.data.objects:
@@ -325,12 +358,20 @@ class Popper:
         for sx in (-0.15, 0.15):
             box(f"{name}_foot{sx}", (0.16, 0.2, 0.08), "#6fcfb2", self.root, (sx, -0.05, 0.02), bevel=0.03)
 
-    def hop(self, t: float, height: float = 0.3):
+    def hop(self, t: float, height: float = 0.3, toward=None, step: float = 0.6):
+        """A hop in place, or a hop `step` metres toward a world point."""
         r = self.root
         z = r.location.z
+        p0 = r.location.copy()
+        p1 = p0.copy()
+        if toward is not None:
+            d = Vector((toward[0] - p0.x, toward[1] - p0.y, 0))
+            if d.length > 0.6:
+                p1 = p0 + d.normalized() * min(step, d.length - 0.5)
         for dt, dz, sq in [(0, 0, 1), (0.06, 0, 0.8), (0.16, height, 1.15), (0.3, 0, 0.85), (0.38, 0, 1)]:
-            r.location.z = z + dz
-            r.keyframe_insert("location", index=2, frame=sec(t + dt))
+            f = min(max((dt - 0.06) / 0.24, 0), 1)
+            r.location = (p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f, z + dz)
+            r.keyframe_insert("location", frame=sec(t + dt))
             self.body.scale = (1 / sq ** 0.5, 1 / sq ** 0.5, sq)
             self.body.keyframe_insert("scale", frame=sec(t + dt))
         r.location.z = z

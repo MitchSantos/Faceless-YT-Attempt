@@ -30,7 +30,9 @@ ACTS = {
     "look": None, "jump": None, "nod": None, "shake_head": None, "walk": None, "turn": None,
     "blink": None, "brows": {"up", "flat", "down"}, "knocked_over": None, "frazzle": None,
     "puff": None, "pop": None, "hop": None,
+    "get_up": None, "step_back": None, "wink": None,
 }
+PLACES = {"door": (1.6, 4.9), "center": (0.4, 0.8)}   # named spots on the square set
 AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
             "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None}
 SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
@@ -65,8 +67,14 @@ def validate(stage: dict) -> list[str]:
                 errs.append(f"beat {i}: bad arg {a.get('arg')} for {a['do']}")
             if a.get("who") not in ids:
                 errs.append(f"beat {i}: act by {a.get('who')} not in cast")
-            if a.get("do") in ("look", "walk") and not a.get("to") and a.get("arg") not in ids:
-                errs.append(f"beat {i}: {a.get('do')} needs arg = a cast id (who to look at / walk to)")
+            if a.get("do") == "look" and a.get("arg") not in ids:
+                errs.append(f"beat {i}: look needs arg = a cast id")
+            if a.get("do") == "walk" and not a.get("to") and a.get("arg") not in ids | set(PLACES):
+                errs.append(f"beat {i}: walk needs arg = a cast id or a place {sorted(PLACES)}")
+            if a.get("do") == "hop" and a.get("arg") and a["arg"] not in ids | set(PLACES):
+                errs.append(f"beat {i}: hop arg must be a cast id or place to hop toward")
+            if a.get("do") == "knocked_over" and a.get("arg") not in (None, "", "back", "front"):
+                errs.append(f"beat {i}: knocked_over arg is back or front")
             if a.get("do") == "turn":
                 try:
                     float(a.get("arg"))
