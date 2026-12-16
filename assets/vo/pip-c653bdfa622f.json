@@ -1,0 +1,40 @@
+{
+ "who": "pip",
+ "text": "[proud] Relaxa, ele me obedece. Bop, pula!",
+ "file": "assets/vo/pip-c653bdfa622f.mp3",
+ "duration": 2.586,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "Relaxa,",
+   "s": 0.38,
+   "e": 0.56
+  },
+  {
+   "w": "ele",
+   "s": 0.58,
+   "e": 0.64
+  },
+  {
+   "w": "me",
+   "s": 0.667,
+   "e": 0.72
+  },
+  {
+   "w": "obedece.",
+   "s": 0.773,
+   "e": 1.48
+  },
+  {
+   "w": "Bop,",
+   "s": 1.54,
+   "e": 1.92
+  },
+  {
+   "w": "pula!",
+   "s": 1.96,
+   "e": 2.56
+  }
+ ],
+ "caption": "Relaxa, ele me obedece. Bop, pula!"
+}

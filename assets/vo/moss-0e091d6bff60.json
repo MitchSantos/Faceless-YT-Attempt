@@ -1,0 +1,20 @@
+{
+ "who": "moss",
+ "text": "[deadpan] Um anjinho.",
+ "file": "assets/vo/moss-0e091d6bff60.mp3",
+ "duration": 1.306,
+ "speech_end": 1.28,
+ "words": [
+  {
+   "w": "Um",
+   "s": 0.139,
+   "e": 0.16
+  },
+  {
+   "w": "anjinho.",
+   "s": 0.267,
+   "e": 1.28
+  }
+ ],
+ "caption": "Um anjinho."
+}

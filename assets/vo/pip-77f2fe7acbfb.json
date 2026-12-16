@@ -1,0 +1,30 @@
+{
+ "who": "pip",
+ "text": "[proud] Bop! Ninguém passa. NINGUÉM.",
+ "file": "assets/vo/pip-77f2fe7acbfb.mp3",
+ "duration": 2.351,
+ "speech_end": 2.32,
+ "words": [
+  {
+   "w": "Bop!",
+   "s": 0.07,
+   "e": 0.48
+  },
+  {
+   "w": "Ninguém",
+   "s": 0.56,
+   "e": 0.96
+  },
+  {
+   "w": "passa.",
+   "s": 1.04,
+   "e": 1.56
+  },
+  {
+   "w": "NINGUÉM.",
+   "s": 1.62,
+   "e": 2.32
+  }
+ ],
+ "caption": "Bop! Ninguém passa. NINGUÉM."
+}

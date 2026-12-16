@@ -1,0 +1,25 @@
+{
+ "who": "pip",
+ "text": "[proud] Viu? Um anjinho.",
+ "file": "assets/vo/pip-3dc0f0208b55.mp3",
+ "duration": 1.567,
+ "speech_end": 1.52,
+ "words": [
+  {
+   "w": "Viu?",
+   "s": 0.24,
+   "e": 0.64
+  },
+  {
+   "w": "Um",
+   "s": 0.693,
+   "e": 0.8
+  },
+  {
+   "w": "anjinho.",
+   "s": 0.88,
+   "e": 1.52
+  }
+ ],
+ "caption": "Viu? Um anjinho."
+}

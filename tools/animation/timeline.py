@@ -126,8 +126,15 @@ def plan(stage: dict) -> dict:
             dur, words = float(b["dur"]), []
         t0, t1 = t, t + dur
         beats.append({"i": i, "t0": round(t0, 3), "t1": round(t1, 3), "who": b.get("who"), "words": words})
-        for a in b.get("acts", []):
+        b_acts = list(b.get("acts", []))
+        for a in list(b_acts):   # every pop is set up by a visible puff (frame review: "the explosion comes out of nowhere")
+            if a.get("do") == "pop" and not any(x.get("do") == "puff" and x.get("who") == a["who"] for x in b_acts):
+                already = any(x["do"] == "puff" and x["who"] == a["who"] and x["t"] > t0 - 1.5 for x in acts)
+                if not already:
+                    b_acts.append({"who": a["who"], "do": "puff", "at": float(a.get("at", 0)) - 0.7, "dur": 0.68})
+        for a in b_acts:
             at = t0 + (dur if a.get("at") == "end" else float(a.get("at", 0)))
+            at = max(at, 0.0)
             acts.append({**a, "t": round(at, 3)})
             if AUTO_SFX.get(a["do"]) and not a.get("silent"):
                 lead_in = 0.9 if a["do"] == "puff" else 0
@@ -142,7 +149,10 @@ def plan(stage: dict) -> dict:
     for k, b in enumerate(stage["beats"]):
         sh = dict(b["shot"])
         # while someone talks the camera is on them (frame review: "wrong speaker" twice); listeners only via "react"
-        if b.get("who") and sh.get("on") not in (b["who"], "group") and sh.get("kind") in ("close", "reaction", "medium", "low"):
+        if any(a.get("do") == "pop" for a in b.get("acts", [])) and sh.get("kind") == "wide":
+            # the pop is the gag: frame the Popper and whoever it hits, not the whole square
+            sh = {**sh, "kind": "two", "on": next(a["who"] for a in b["acts"] if a.get("do") == "pop")}
+        if b.get("who") and sh.get("on") not in (b["who"], "group") and sh.get("kind") in ("close", "reaction", "medium", "low", "two"):
             sh["on"] = b["who"]
             if sh["kind"] == "reaction":
                 sh["kind"] = "close"

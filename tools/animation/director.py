@@ -275,8 +275,14 @@ def build(tl: dict, seed: int = 7):
         if yaw is None:
             kind, yaw = "wide", 0.0
         print(f"[camera] {s['t0']:6.2f} {s['kind']:>8}->{kind:<8} on={s['on']:<6} yaw={math.degrees(yaw):5.0f}", flush=True)
+        end_pt = None
+        if s["on"] in actors or s["on"] in props:   # does the subject travel during this shot?
+            a_pt, b_pt = live_head(s["on"], s["t0"] + 0.02), live_head(s["on"], s["t1"] - 0.02)
+            if (b_pt.xy - a_pt.xy).length > 0.4:
+                end_pt = tgt + (b_pt - live_head(s["on"], mid))
         cam = B.shot(f"s{n:02d}_{kind}_{s['on']}", s["t0"], s["t1"], tgt, kind, side=side,
-                     push=float(s.get("push", 0.12)), focus=focus, whip_in=bool(s.get("whip_in")), yaw=yaw)
+                     push=float(s.get("push", 0.12)), focus=focus, whip_in=bool(s.get("whip_in")), yaw=yaw,
+                     target_end=end_pt)
         if s.get("punch_at") is not None:
             B.punch(cam, s["punch_at"])
         if s.get("shake_at") is not None:

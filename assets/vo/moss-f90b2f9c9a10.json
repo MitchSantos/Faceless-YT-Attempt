@@ -1,0 +1,25 @@
+{
+ "who": "moss",
+ "text": "[deadpan] Ele é pequeno.",
+ "file": "assets/vo/moss-f90b2f9c9a10.mp3",
+ "duration": 1.567,
+ "speech_end": 1.52,
+ "words": [
+  {
+   "w": "Ele",
+   "s": 0.272,
+   "e": 0.32
+  },
+  {
+   "w": "é",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "pequeno.",
+   "s": 0.544,
+   "e": 1.52
+  }
+ ],
+ "caption": "Ele é pequeno."
+}

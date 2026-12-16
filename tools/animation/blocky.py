@@ -9,7 +9,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 FPS = 24
 
@@ -357,6 +357,12 @@ class Popper:
             self.eyes.append(e)
         for sx in (-0.15, 0.15):
             box(f"{name}_foot{sx}", (0.16, 0.2, 0.08), "#6fcfb2", self.root, (sx, -0.05, 0.02), bevel=0.03)
+        # bake a size-up into the meshes (frame review: Bop read as "a tiny dot"); object scales stay free for puff/hop
+        size = 1.45
+        for ob in [c for c in bpy.data.objects if c.name.startswith(f"{name}_") and c.type == "MESH"]:
+            ob.data.transform(Matrix.Scale(size, 4))
+            if ob.parent is not None:
+                ob.location = ob.location * size
 
     def hop(self, t: float, height: float = 0.3, toward=None, step: float = 0.6):
         """A hop in place, or a hop `step` metres toward a world point."""
@@ -522,7 +528,7 @@ def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float 
 
 def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: float = 0.0,
          push: float = 0.15, height: float | None = None, focus=None, whip_in: bool = False, whip_out: bool = False,
-         yaw: float = 0.0):
+         yaw: float = 0.0, target_end=None):
     """One camera per shot; timeline markers cut between them.
 
     kind: close | medium | two | wide | reaction | low (hero angle, looking up).
@@ -536,11 +542,15 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     cam = bpy.data.objects.new(name, cam_data)
     bpy.context.scene.collection.objects.link(cam)
 
-    def rot_for(p):
-        return (aim - p).to_track_quat("-Z", "Y").to_euler()
+    def rot_for(p, a=None):
+        return ((a if a is not None else aim) - p).to_track_quat("-Z", "Y").to_euler()
 
-    pos1 = pos0 + (aim - pos0).normalized() * (dist * push)
-    r0, r1 = rot_for(pos0), rot_for(pos1)
+    # follow a subject that moves during the shot (walks): the camera travels with it, keeping the framing
+    move = (Vector(target_end) - Vector(target)) if target_end is not None else Vector()
+    move.z = 0
+    aim1 = aim + move
+    pos1 = pos0 + move + (aim - pos0).normalized() * (dist * push)
+    r0, r1 = rot_for(pos0), rot_for(pos1, aim1)
     keys = [(t0, pos0, r0), (t1, pos1, r1)]
     if whip_in:  # arrive with a fast pan that motion blur smears
         keys.insert(0, (t0, pos0, (r0.x, r0.y, r0.z - 0.7)))
