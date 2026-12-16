@@ -1,0 +1,2435 @@
+{
+  "variants": [
+    {
+      "angle": "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip loses a building contest with one contestant",
+            "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but every bigger build breaks more of Gramble's rules, until a flower pot Moss put down without thinking wins instead.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "One contestant. I literally cannot lose.",
+                "action": "Open on Pip in front of an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Gramble the villager stands at his small wooden market stall holding a book and quill. Moss stands off to the side.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "villager 'hmm'"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Rules. No dirt. Nothing taller than my shop. Don't touch my shop.",
+                "action": "Close-up on Gramble. Cut to his stall on each rule: a dirt block with a red X, the stall's roof, the stall's front counter.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2,
+                "sfx": "page flip"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot. In the background, Moss puts a flower pot on a fence post next to the stall and plants one poppy in it. He doesn't look at it. Nobody reacts.",
+                "delivery": "",
+                "visual_only_s": 1,
+                "sfx": "block place pop"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold! The Dirt Palace.",
+                "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Dirt.",
+                "action": "Gramble stares at the hut and slowly writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's palace dirt.",
+                "action": "Pip pats the dirt wall proudly.",
+                "delivery": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Two out of ten.",
+                "action": "Gramble closes the book.",
+                "delivery": "",
+                "hold_after_s": 0.4,
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Tallest tower in the world!",
+                "action": "Timelapse: Pip pillars up a huge cobblestone tower right next to the stall. The camera tilts up until it's 60 blocks high. Its shadow covers the stall.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing, wind"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I can't see my emeralds.",
+                "action": "Inside the stall, now in darkness, only Gramble's face is lit. He feels around on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble holds up the book in the dark.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay okay. What if your shop is IN the castle?",
+                "action": "Pip jumps down and quickly builds stone brick walls all the way around the stall, sealing it in. He leaves one 1x1 window.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.2,
+                "sfx": "block placing, final block thunk"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pip. I live in your wall now.",
+                "action": "Close-up: Gramble's face fills the 1x1 window in the castle wall. He doesn't blink.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7,
+                "sfx": "muffled villager 'hrm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "So\u2026 what's my score?",
+                "action": "Pip leans in toward the tiny window, hopeful.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "The winner is that.",
+                "action": "A villager arm can't point, so cut to a quick zoom from the window over to Moss's flower pot on the fence post, the only thing left untouched.",
+                "delivery": "",
+                "hold_after_s": 0.3,
+                "sfx": "tiny fanfare"
+              },
+              {
+                "speaker": "Pip",
+                "line": "That's not even an entry!",
+                "action": "Pip spins between the window and the flower pot.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It followed the rules.",
+                "action": "Gramble's face in the window.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss. Say something.",
+                "action": "Pip turns to Moss. Moss walks up and looks down at the flower pot.",
+                "delivery": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Neat.",
+                "action": "Close-up on Moss looking at the poppy. A gold block trophy pops into his hand.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8,
+                "sfx": "item pickup pop"
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 36.1,
+            "fails": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ],
+            "warnings": [
+              "static beat 2.42-7.07s: nothing new on screen for 4.7s",
+              "static beat 18.76-23.03s: nothing new on screen for 4.3s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.42s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip loses a building contest with one contestant",
+            "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but every bigger build breaks more of Gramble's rules, until a flower pot Moss put down without thinking wins instead.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Only contestant. Can't lose.",
+                "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Gramble the villager is behind him at a small wooden market stall holding a book and quill. Moss stands off to the side.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "villager 'hmm'"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Rules. No dirt. Nothing taller than my shop. Don't touch my shop.",
+                "action": "Close-up on Gramble. Quick cut on each rule: a dirt block with a red X, the stall's roof, the stall's front counter.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2,
+                "sfx": "page flip"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Wide shot. In the background, Moss puts a flower pot on a fence post next to the stall and plants one poppy in it. He doesn't look at it. Nobody reacts.",
+                "delivery": "",
+                "visual_only_s": 1,
+                "sfx": "block place pop"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold! The Dirt Palace.",
+                "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Dirt.",
+                "action": "Gramble stares at the hut and slowly writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's palace dirt.",
+                "action": "Pip pats the dirt wall proudly.",
+                "delivery": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Two out of ten.",
+                "action": "Gramble closes the book.",
+                "delivery": "",
+                "hold_after_s": 0.4,
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Tallest tower in the world!",
+                "action": "Timelapse: Pip pillars up a huge cobblestone tower right next to the stall. Camera tilts up until it's 60 blocks high. Its shadow covers the stall.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing, wind"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I can't see my emeralds.",
+                "action": "Inside the stall, now dark, only Gramble's face is lit. He feels around on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble holds up the book in the dark.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay. What if your shop is IN the castle?",
+                "action": "Pip jumps down and quickly builds stone brick walls all the way around the stall, sealing it in. He leaves one 1x1 window.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.2,
+                "sfx": "block placing, final block thunk"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pip. I live in your wall now.",
+                "action": "Close-up: Gramble's face fills the 1x1 window in the castle wall. He doesn't blink.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7,
+                "sfx": "muffled villager 'hrm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "So\u2026 my score?",
+                "action": "Pip leans in toward the tiny window, hopeful.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "The winner is that.",
+                "action": "Villagers can't point, so cut to a quick zoom from the window over to Moss's flower pot on the fence post, the only thing left untouched.",
+                "delivery": "",
+                "hold_after_s": 0.3,
+                "sfx": "tiny fanfare"
+              },
+              {
+                "speaker": "Pip",
+                "line": "That's not even an entry!",
+                "action": "Pip spins between the window and the flower pot.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It followed the rules.",
+                "action": "Gramble's face in the window.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss. Say something.",
+                "action": "Pip turns to Moss. Moss walks up and looks down at the flower pot.",
+                "delivery": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Neat.",
+                "action": "Close-up on Moss looking at the poppy. A gold block trophy pops into his hand.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8,
+                "sfx": "item pickup pop"
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 34.6,
+            "fails": [],
+            "warnings": [
+              "static beat 1.68-6.33s: nothing new on screen for 4.7s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 31,
+              "swipe_reason": "The joke lands at 28.30, when the flower pot wins. Then \"It followed the rules\" explains it again and \"Moss. Say something.\" is just a bridge line, so a viewer who already got the joke leaves before the \"Neat.\" ending.",
+              "issues": [
+                {
+                  "quote": "It followed the rules.",
+                  "problem": "Explaining the joke. The visual already showed the pot as the only thing left untouched, so this line repeats the joke out loud and kills the momentum before the ending.",
+                  "fix": "Cut 30.26\u201333.45. Go straight from Pip's \"That's not even an entry!\" to Moss stepping over to the pot, the trophy popping into his hand, and Moss [deadpan]: \"Neat.\""
+                },
+                {
+                  "quote": "Pip loses a building contest with one contestant",
+                  "problem": "Telegraphed twist. The title gives away that a lone contestant somehow loses, so viewers start looking for the trick and spot the 'Nobody reacts' plant early.",
+                  "fix": "Retitle: \"Pip enters a building contest with zero competition\""
+                }
+              ],
+              "best_line": "Pip. I live in your wall now.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now.",
+                  "That's not even an entry!"
+                ],
+                "confusing": [
+                  "Villagers can't point, so cut to a quick zoom from the window over to Moss's flower pot"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start hooks me, \"Only contestant. Can't lose.\" is a good setup and Pip losing anyway is funny. Gramble being deadpan and stuck in the wall got a real laugh. The flower pot ending is kinda random and Moss saying \"Neat.\" is just okay, so I'd probably just watch it once and not replay."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now.",
+                  "That's not even an entry!"
+                ],
+                "confusing": [
+                  "Villagers can't point, so cut to a quick zoom from the window over to Moss's flower pot",
+                  "The winner is that."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the giant tower and Gramble stuck in the wall was funny, and Pip yelling about the flower pot was good. The first few seconds are slow with all the rules, and I almost swiped. Moss just saying \"Neat.\" was kinda random but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now.",
+                  "It followed the rules."
+                ],
+                "confusing": [
+                  "Villagers can't point, so cut to a quick zoom from the window over to Moss's flower pot"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft banter. Pip's silly overreach backfires, and there's no meanness, no scares and no pushing to buy anything. Walling Gramble in is a little rude, but it's played as a gag. It's a bit above generic filler because the flower pot twist and Gramble's dry delivery have some personality. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip enters a building contest with zero competition",
+            "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but each bigger build breaks more of Gramble's rules, until the flower pot Moss put down out of boredom wins instead.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Only contestant. Can't lose.",
+                "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Gramble the villager is behind him at a small wooden market stall holding a book and quill. Moss is slumped on a fence post nearby.",
+                "delivery": "",
+                "hold_after_s": 0.2,
+                "sfx": "villager 'hmm'"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "No dirt.",
+                "action": "Smash cut: a single dirt block on the grass. A red X made of red wool appears over it.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.1,
+                "sfx": "page flip"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Nothing taller than my shop.",
+                "action": "Quick tilt up the stall to its little roof. The camera bonks to a stop at the top.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Don't touch my shop.",
+                "action": "Wide shot. Gramble taps his counter. In the background, a bored Moss places a flower pot on his fence post, plants a poppy in it and keeps staring at nothing. It stays in the corner of the frame and the camera never cuts to it.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2,
+                "sfx": "faint block place pop"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold! The Dirt Palace.",
+                "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Dirt.",
+                "action": "Gramble stares at the hut and slowly writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's palace dirt.",
+                "action": "Pip pats the dirt wall proudly.",
+                "delivery": "",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Two out of ten.",
+                "action": "Gramble closes the book.",
+                "delivery": "",
+                "hold_after_s": 0.4,
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Tallest tower in the world!",
+                "action": "Timelapse: Pip pillars a huge cobblestone tower up right beside the stall. The camera tilts up 60 blocks. The tower's shadow falls over the stall.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2,
+                "sfx": "rapid block placing, wind"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I can't see my emeralds.",
+                "action": "Inside the dark stall, only Gramble's face is lit. He pats around on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble holds the book up in the dark.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay okay. What if your shop is IN the castle?",
+                "action": "Pip jumps down and quickly builds stone brick walls around the whole stall, sealing it in. He leaves one 1x1 window.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.2,
+                "sfx": "block placing, final block thunk"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Pip. I live in your wall now.",
+                "action": "Close-up: Gramble's face fills the 1x1 window in the castle wall. He doesn't blink.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.7,
+                "sfx": "muffled villager 'hrm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "So\u2026 my score?",
+                "action": "Pip leans in toward the tiny window, hopeful.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Winner: the flower.",
+                "action": "Whip pan from the window across the whole mess of dirt hut, tower and walls, landing on Moss's poppy in its pot on the fence post. It's the only clean, tidy thing in the shot.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3,
+                "sfx": "tiny fanfare"
+              },
+              {
+                "speaker": "Pip",
+                "line": "That's not even an entry!",
+                "action": "Pip spins back and forth between the window and the flower pot.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A gold block trophy pops into Moss's hand. Moss looks down at it without moving.",
+                "delivery": "",
+                "visual_only_s": 0.8,
+                "sfx": "item pickup pop"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Can't lose.",
+                "action": "Close-up on Moss holding the gold block. Pip is frozen behind him, mouth open.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "loop"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 31.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 14.5,
+              "swipe_reason": "By the tower beat the pattern is obvious (three rules, broken in order), and \"I can't see my emeralds\" is the softest line in the script, landing just when a bored kid is ready to leave. The castle and \"wall\" beat pulls most viewers back, so many won't swipe.",
+              "issues": [
+                {
+                  "quote": "Gramble [sighs]: \"I can't see my emeralds.\"",
+                  "problem": "Weak punch on the tower beat. The visual of the dark stall is the joke, but the line is wordy and 'emeralds' is a generic noun. This beat should be the second step up, and it's the weakest of the three.",
+                  "fix": "Gramble [deadpan]: \"It's night in my shop.\""
+                },
+                {
+                  "quote": "Pip [shouting]: \"Behold! The Dirt Palace.\"",
+                  "problem": "Pip says the punch word before Gramble can. Pip says 'Dirt' first, so Gramble's 'Dirt.' repeats it instead of revealing it.",
+                  "fix": "Pip [shouting]: \"Behold! The Palace!\" so Gramble's \"Dirt.\" is the first time anyone names it."
+                },
+                {
+                  "quote": "Pip [shouting]: \"That's not even an entry!\"",
+                  "problem": "Dead line between the payoff and the final line. 'Winner: the flower' has already landed. This line explains why it's unfair and delays Moss's 'Can't lose' by two seconds.",
+                  "fix": "Pip [shouting]: \"It's a FLOWER!\" (under a second), or cut the line and go straight to the trophy pop."
+                }
+              ],
+              "best_line": "Pip. I live in your wall now.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now.",
+                  "Can't lose."
+                ],
+                "confusing": [
+                  "No dirt.",
+                  "Nothing taller than my shop."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Okay the start hooks me because Pip is so confident and then he loses to a flower. Gramble being a sad wall-dweller is funny, and Moss stealing \"Can't lose.\" at the end is a good loop. The rules part is a little slow, but I'd send it to a friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now."
+                ],
+                "confusing": [
+                  "Winner: the flower."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "It's kinda funny when Pip builds a wall around the shop and Gramble's face is stuck in the little window. The start has a lot of talking about rules, but the tall tower and the flower winning kept me watching. I didn't totally get why Moss was in it, but \"Can't lose\" at the end was a good callback."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip. I live in your wall now.",
+                  "Winner: the flower."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft skit: no meanness beyond mild teasing, nothing scary, no sales pitch, and the lesson (don't wall in your neighbor) is fine. The \"Can't lose\" callback ending is a clean little payoff, and the deadpan villager is a bit above generic filler. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 14.5s of 31.1s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip enters a building contest with zero competition",
+          "premise": "Pip is the only entry in Gramble's building contest and is sure he'll win, but each bigger build breaks more of Gramble's rules, until the flower pot Moss put down out of boredom wins instead.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Gramble"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Only contestant. Can't lose.",
+              "action": "Frame 0: tight on Pip grinning next to an oak sign reading 'BUILD CONTEST - 1 ENTRY'. Gramble the villager is behind him at a small wooden market stall holding a book and quill. Moss is slumped on a fence post nearby.",
+              "delivery": "",
+              "hold_after_s": 0.2,
+              "sfx": "villager 'hmm'"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "No dirt.",
+              "action": "Smash cut: a single dirt block on the grass. A red X made of red wool appears over it.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.1,
+              "sfx": "page flip"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Nothing taller than my shop.",
+              "action": "Quick tilt up the stall to its little roof. The camera bonks to a stop at the top.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Don't touch my shop.",
+              "action": "Wide shot. Gramble taps his counter. In the background, a bored Moss places a flower pot on his fence post, plants a poppy in it and keeps staring at nothing. It stays in the corner of the frame and the camera never cuts to it.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2,
+              "sfx": "faint block place pop"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Behold! The Dirt Palace.",
+              "action": "Timelapse: Pip builds a lumpy 5x5 dirt hut in about 2 seconds, then poses on its roof.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2,
+              "sfx": "rapid block placing"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Dirt.",
+              "action": "Gramble stares at the hut and slowly writes in the book.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "It's palace dirt.",
+              "action": "Pip pats the dirt wall proudly.",
+              "delivery": "",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Two out of ten.",
+              "action": "Gramble closes the book.",
+              "delivery": "",
+              "hold_after_s": 0.4,
+              "sfx": "villager 'hrmm'"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Fine. Tallest tower in the world!",
+              "action": "Timelapse: Pip pillars a huge cobblestone tower up right beside the stall. The camera tilts up 60 blocks. The tower's shadow falls over the stall.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2,
+              "sfx": "rapid block placing, wind"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "I can't see my emeralds.",
+              "action": "Inside the dark stall, only Gramble's face is lit. He pats around on the counter.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "One.",
+              "action": "Gramble holds the book up in the dark.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Okay okay. What if your shop is IN the castle?",
+              "action": "Pip jumps down and quickly builds stone brick walls around the whole stall, sealing it in. He leaves one 1x1 window.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0.2,
+              "sfx": "block placing, final block thunk"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Pip. I live in your wall now.",
+              "action": "Close-up: Gramble's face fills the 1x1 window in the castle wall. He doesn't blink.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.7,
+              "sfx": "muffled villager 'hrm'"
+            },
+            {
+              "speaker": "Pip",
+              "line": "So\u2026 my score?",
+              "action": "Pip leans in toward the tiny window, hopeful.",
+              "delivery": "",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Winner: the flower.",
+              "action": "Whip pan from the window across the whole mess of dirt hut, tower and walls, landing on Moss's poppy in its pot on the fence post. It's the only clean, tidy thing in the shot.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3,
+              "sfx": "tiny fanfare"
+            },
+            {
+              "speaker": "Pip",
+              "line": "That's not even an entry!",
+              "action": "Pip spins back and forth between the window and the flower pot.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A gold block trophy pops into Moss's hand. Moss looks down at it without moving.",
+              "delivery": "",
+              "visual_only_s": 0.8,
+              "sfx": "item pickup pop"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Can't lose.",
+              "action": "Close-up on Moss holding the gold block. Pip is frozen behind him, mouth open.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "loop"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 31.1,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 14.5,
+            "swipe_reason": "By the tower beat the pattern is obvious (three rules, broken in order), and \"I can't see my emeralds\" is the softest line in the script, landing just when a bored kid is ready to leave. The castle and \"wall\" beat pulls most viewers back, so many won't swipe.",
+            "issues": [
+              {
+                "quote": "Gramble [sighs]: \"I can't see my emeralds.\"",
+                "problem": "Weak punch on the tower beat. The visual of the dark stall is the joke, but the line is wordy and 'emeralds' is a generic noun. This beat should be the second step up, and it's the weakest of the three.",
+                "fix": "Gramble [deadpan]: \"It's night in my shop.\""
+              },
+              {
+                "quote": "Pip [shouting]: \"Behold! The Dirt Palace.\"",
+                "problem": "Pip says the punch word before Gramble can. Pip says 'Dirt' first, so Gramble's 'Dirt.' repeats it instead of revealing it.",
+                "fix": "Pip [shouting]: \"Behold! The Palace!\" so Gramble's \"Dirt.\" is the first time anyone names it."
+              },
+              {
+                "quote": "Pip [shouting]: \"That's not even an entry!\"",
+                "problem": "Dead line between the payoff and the final line. 'Winner: the flower' has already landed. This line explains why it's unfair and delays Moss's 'Can't lose' by two seconds.",
+                "fix": "Pip [shouting]: \"It's a FLOWER!\" (under a second), or cut the line and go straight to the trophy pop."
+              }
+            ],
+            "best_line": "Pip. I live in your wall now.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip. I live in your wall now.",
+                "Can't lose."
+              ],
+              "confusing": [
+                "No dirt.",
+                "Nothing taller than my shop."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Okay the start hooks me because Pip is so confident and then he loses to a flower. Gramble being a sad wall-dweller is funny, and Moss stealing \"Can't lose.\" at the end is a good loop. The rules part is a little slow, but I'd send it to a friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip. I live in your wall now."
+              ],
+              "confusing": [
+                "Winner: the flower."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "It's kinda funny when Pip builds a wall around the shop and Gramble's face is stuck in the little window. The start has a lot of talking about rules, but the tall tower and the flower winning kept me watching. I didn't totally get why Moss was in it, but \"Can't lose\" at the end was a good callback."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip. I live in your wall now.",
+                "Winner: the flower."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft skit: no meanness beyond mild teasing, nothing scary, no sales pitch, and the lesson (don't wall in your neighbor) is fine. The \"Can't lose\" callback ending is a clean little payoff, and the deadpan villager is a bit above generic filler. I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 14.5s of 31.1s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Pip loses a building contest he entered alone",
+            "premise": "Pip is the only entrant in Gramble's building contest and can't lose, until his iron statue of Gramble turns into an iron golem and walks off before judging.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Pip. You are the only contestant.",
+                "action": "Village square. Gramble (villager) stands behind a judging table: a fence post with a pressure plate on top and a gold block trophy beside it. Pip stands alone in a roped-off fence area. Moss sits on a hay bale off to the side.",
+                "delivery": "[deadpan]",
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Pip",
+                "line": "So I literally can't lose.",
+                "action": "Pip spins around in place and jumps.",
+                "delivery": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Rule one. The build must be present for judging.",
+                "action": "Close on Gramble's face. He holds up a book and quill.",
+                "delivery": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold. You. In solid iron.",
+                "action": "Fast cut: Pip places four iron blocks in a T shape and holds a carved pumpkin over the top.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Don't put the pumpkin on\u2014",
+                "action": "Moss half-stands up off the hay bale.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip places the pumpkin. The blocks vanish and an iron golem spawns where they were. It looks at Gramble, turns around, and walks out of the square.",
+                "sfx": "iron golem spawn clank, heavy footsteps",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Your statue has left. Zero points.",
+                "action": "Gramble writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine! I'll build faster than it can walk!",
+                "action": "Sped-up shot: Pip slams down four more iron blocks and a pumpkin. A second golem spawns and walks off right away, following the first one.",
+                "delivery": "[panicked]",
+                "sfx": "golem spawn clank"
+              },
+              {
+                "speaker": "Moss",
+                "line": "You're making employees.",
+                "action": "Moss watches the two golems wander off past the houses.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay. No pumpkin. It can't escape without a head.",
+                "action": "Pip places a headless iron T and steps back proudly. It's just four iron blocks.",
+                "delivery": ""
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It has no head.",
+                "action": "Gramble steps up to the T and looks it up and down.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's MODERN, Gramble.",
+                "action": "Pip waves both arms at the blocks.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Both iron golems walk back into the square. One stops in front of Gramble and holds out a poppy. Gramble looks at the poppy.",
+                "sfx": "soft golem footsteps, tiny flower 'pop'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "First place goes to the statue.",
+                "action": "Gramble puts the gold block trophy down in front of the golem.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "I MADE the statue!",
+                "action": "Pip jumps up and down next to the golem.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "The statue brought me a flower.",
+                "action": "Gramble holds the poppy and turns away from Pip.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Congrats, Pip. Second place.",
+                "action": "Moss gives Pip a single bread.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Out of ONE.",
+                "action": "Close on Pip holding the bread. Behind him, the second golem picks up the headless iron T. Hard cut.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 38.8,
+            "fails": [
+              "hook too slow: first beat ends at 2.22s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.22s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Pip loses a building contest he entered alone",
+            "premise": "Pip is the only entrant in Gramble's building contest and can't lose, until his iron statue of Gramble turns into an iron golem and walks off before judging.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Only contestant. Can't lose!",
+                "action": "Frame 0: village square. A sign reads 'BUILD CONTEST'. Pip stands alone in a roped-off fence area, jumping. Gramble (villager) is behind a judging table made of a fence post and pressure plate, with a gold block trophy next to it. Moss sits on a hay bale.",
+                "delivery": "[shouting]",
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Rule one. The build must stay for judging.",
+                "action": "Close on Gramble holding up a book and quill.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold. You. In solid iron.",
+                "action": "Fast cut: Pip places four iron blocks in a T shape and holds a carved pumpkin over the top.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Don't put the pumpkin on\u2014",
+                "action": "Moss starts to get up off the hay bale.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip places the pumpkin. The blocks vanish and an iron golem spawns. It looks at Gramble, turns around, and walks out of the square.",
+                "sfx": "iron golem spawn clank, heavy footsteps",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Your statue has left. Zero points.",
+                "action": "Gramble writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine! I'll build faster than it can walk!",
+                "action": "Sped-up shot: Pip slams down four more iron blocks and a pumpkin. A second golem spawns and walks off right away after the first one.",
+                "delivery": "[panicked]",
+                "sfx": "golem spawn clank"
+              },
+              {
+                "speaker": "Moss",
+                "line": "You're making employees.",
+                "action": "Moss watches the two golems wander off past the houses.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "No pumpkin. It can't escape without a head.",
+                "action": "Pip places a headless iron T and steps back proudly. It's just four iron blocks.",
+                "delivery": ""
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It has no head.",
+                "action": "Gramble walks up to the T and looks it up and down.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's MODERN, Gramble.",
+                "action": "Pip waves both arms at the blocks.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Both iron golems walk back into the square. One stops in front of Gramble and holds out a poppy. Gramble stares at the poppy.",
+                "sfx": "soft golem footsteps, tiny flower 'pop'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "First place goes to the statue.",
+                "action": "Gramble sets the gold block trophy down in front of the golem.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "I MADE the statue!",
+                "action": "Pip jumps up and down next to the golem.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "The statue brought me a flower.",
+                "action": "Gramble holds the poppy and turns his back on Pip.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Congrats, Pip. Second place.",
+                "action": "Moss hands Pip a single bread.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Out of ONE.",
+                "action": "Close on Pip holding the bread. Behind him, the second golem picks up the headless iron T. Hard cut.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 35.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 17,
+              "swipe_reason": "The headless-T beat (17.14\u201323.00) adds nothing new after two golem gags. Gramble's \"It has no head.\" just repeats what's on screen, so nothing escalates for about 6 seconds until the golems come back.",
+              "issues": [
+                {
+                  "quote": "It has no head.",
+                  "problem": "Explaining the joke and flat escalation: the line describes what's on screen right when the bit should build after two golems.",
+                  "fix": "Gramble [deadpan]: \"That's the letter T. One point for spelling.\" [hold 0.3s]. This gives Pip's \"It's MODERN, Gramble.\" something to push back against."
+                },
+                {
+                  "quote": "You're making employees.",
+                  "problem": "Wrong noun: the golems are leaving, not working, so the line doesn't match the picture and kids won't get it. It wastes the escalation beat after the second golem.",
+                  "fix": "Moss [deadpan]: \"Pip. Your art keeps quitting.\" [hold 0.6s]"
+                },
+                {
+                  "quote": "Behind him, the second golem picks up the headless iron T.",
+                  "problem": "Stepped-on laugh: the background action runs during the 0.8s hold on the punch line and pulls eyes away from it. Golems can't pick up blocks in the game, so this has to be faked in editing.",
+                  "fix": "Hold \"Out of ONE.\" clean for 0.8s, then cut to a 1s wide shot: the golem shoves the headless T over [sfx: thud], then hard cut."
+                }
+              ],
+              "best_line": "Out of ONE.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "You're making employees.",
+                  "It's MODERN, Gramble."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ok the golem just walking out on him is kinda funny, and \"You're making employees\" got me. The golem bringing a flower and winning is a good twist, and Pip being too confident helps. Some parts in the middle are a bit slow, so I'd probably send it to one friend and that's it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "It's MODERN, Gramble.",
+                  "The statue brought me a flower."
+                ],
+                "confusing": [
+                  "You're making employees.",
+                  "Out of ONE."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, the golem walking away is funny and Pip is so dumb. The golem giving the flower and winning was my favorite. Some talking was slow at the start, but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "It's MODERN, Gramble.",
+                  "You're making employees."
+                ],
+                "confusing": [
+                  "Out of ONE."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Totally harmless: no meanness, no scares, nothing pushing me to buy anything, and the only \"lesson\" is don't put a pumpkin on iron blocks. Pip is a goofball who loses, and the golems bringing a flower is sweet. It's still pretty standard Minecraft skit filler, but it's tidy, has a real joke structure, and I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 17s of 35.1s",
+              "editor still has 3 quoted issue(s) open at 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Pip loses a building contest he entered alone",
+            "premise": "Pip is the only entrant in Gramble's building contest and can't lose, until his iron statue of Gramble turns into an iron golem and walks off before judging.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Only contestant. Can't lose!",
+                "action": "Frame 0: village square. A sign reads 'BUILD CONTEST'. Pip stands alone in a roped-off fence area, jumping. Gramble (villager) is behind a judging table made of a fence post and pressure plate, with a gold block trophy next to it. Moss sits on a hay bale.",
+                "delivery": "[shouting]",
+                "sfx": "villager 'hrmm'"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Rule one. The build must stay for judging.",
+                "action": "Close on Gramble holding up a book and quill.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Behold. You. In solid iron.",
+                "action": "Fast cut: Pip places four iron blocks in a T shape and holds a carved pumpkin over the top.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Don't put the pumpkin on\u2014",
+                "action": "Moss starts to get up off the hay bale.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip places the pumpkin. The blocks vanish and an iron golem spawns. It looks at Gramble, turns around, and walks out of the square.",
+                "sfx": "iron golem spawn clank, heavy footsteps",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Your statue has left. Zero points.",
+                "action": "Gramble writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine! I'll build faster than it can walk!",
+                "action": "Sped-up shot: Pip slams down four more iron blocks and a pumpkin. A second golem spawns and immediately walks off after the first one.",
+                "delivery": "[panicked]",
+                "sfx": "golem spawn clank"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Pip. Your art keeps quitting.",
+                "action": "Moss watches the two golems wander off past the houses.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "No pumpkin. Can't escape without a head.",
+                "action": "Pip places a headless iron T and steps back proudly. It's just four iron blocks.",
+                "delivery": ""
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That's the letter T. One point for spelling.",
+                "action": "Gramble walks up to the T, looks it up and down, and writes in the book.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "It's MODERN, Gramble.",
+                "action": "Pip waves both arms at the blocks.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Both iron golems walk back into the square. One stops in front of Gramble and holds out a poppy. Gramble stares at the poppy.",
+                "sfx": "soft golem footsteps, tiny flower 'pop'",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "First place goes to the statue.",
+                "action": "Gramble sets the gold block trophy down in front of the golem.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "I MADE the statue!",
+                "action": "Pip jumps up and down next to the golem.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "The statue brought me a flower.",
+                "action": "Gramble holds the poppy and turns his back on Pip.",
+                "delivery": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Moss",
+                "line": "Congrats, Pip. Second place.",
+                "action": "Moss hands Pip a single bread.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Second place. Out of ONE.",
+                "action": "Close on Pip holding the bread, nothing moving behind him. Hold clean.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "1s wide shot: a golem walks up to the headless iron T and swings its arms at it. The blocks pop off one by one (record Pip breaking them from off-camera, then cut it in time with the swing). Hard cut.",
+                "sfx": "golem swing, heavy thud",
+                "visual_only_s": 1
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 39.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 13.5,
+              "swipe_reason": "The golem walking off at 9s is the big laugh. At 12.47 the second golem walks off in the exact same way, so the kid has already seen this joke. The next new joke (\"letter T\") doesn't arrive until 20s, and a bored 11-year-old who just saw a repeat won't wait that long.",
+              "issues": [
+                {
+                  "quote": "Rule one. The build must stay for judging.",
+                  "problem": "This gives away the twist. Nobody states a rule about the build staying unless the build is about to leave, so any kid who knows Minecraft sees the golem coming. It's also 3 seconds of explanation in the hook window, and it gives Pip no time pressure.",
+                  "fix": "Gramble [deadpan]: \"Judging in ten seconds. Impress me.\" (This adds a countdown and hides the golem joke.)"
+                },
+                {
+                  "quote": "Fine! I'll build faster than it can walk!",
+                  "problem": "The escalation is flat. The second golem is the same joke with the same picture, just sped up. Pip tries nothing new, so the bit stops building.",
+                  "fix": "Pip [panicked]: \"Fine! This one gets a FENCE!\" Action: Pip fences in the second golem. It stares at Gramble. Moss walks over and silently opens the gate. The golem leaves. Then Moss's \"Pip. Your art keeps quitting.\" plays over that, and Moss gets a betrayal laugh."
+                },
+                {
+                  "quote": "a golem walks up to the headless iron T and swings its arms at it. The blocks pop off one by one (record Pip breaking them from off-camera, then cut it in time with the swing).",
+                  "problem": "This tag steps on the laugh from the 'Out of ONE' hold. It's also hard to record, since iron golems don't break blocks and it needs a fiddly off-camera fake. And it's a fourth golem joke after the ending already landed, so the ending fizzles.",
+                  "fix": "Cut the beat. End on the 0.8s hold of Pip holding the bread. Or, if you want a stinger, have the golem walk past Pip in the background with the gold block trophy and no sound."
+                }
+              ],
+              "best_line": "Pip. Your art keeps quitting.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Your statue has left. Zero points.",
+                  "Second place. Out of ONE."
+                ],
+                "confusing": [
+                  "Rule one. The build must stay for judging."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ok the golem leaving and the dude winning \"second out of ONE\" is actually kinda funny, and Pip being so confident is my kind of guy. Starts a bit slow with the shouting, but I stayed. I'd maybe send it to a friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Gramble: \"The statue brought me a flower.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The golem walking away was funny and the flower part was cute. Pip getting second place out of one was good. The start is a bit talky, and I didn't get the \"spelling\" and \"modern\" jokes. I wish something exploded or Pip fell in water."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Congrats, Pip. Second place.",
+                  "Second place. Out of ONE."
+                ],
+                "confusing": [
+                  "(record Pip breaking them from off-camera, then cut it in time with the swing)"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "This one's harmless: it's mild Minecraft slapstick, and Pip's overconfidence gets him a bread. There's no scary stuff and no buying pressure, and the golem smashing the T at the end is cartoonish. It's a cute, tidy little joke, though it's still pretty standard kid-gaming content. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 13.5s of 39.0s",
+              "editor still has 3 quoted issue(s) open at 6/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Pip loses a building contest he entered alone",
+          "premise": "Pip is the only entrant in Gramble's building contest and can't lose, until his iron statue of Gramble turns into an iron golem and walks off before judging.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Gramble"
+          ],
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Only contestant. Can't lose!",
+              "action": "Frame 0: village square. A sign reads 'BUILD CONTEST'. Pip stands alone in a roped-off fence area, jumping. Gramble (villager) is behind a judging table made of a fence post and pressure plate, with a gold block trophy next to it. Moss sits on a hay bale.",
+              "delivery": "[shouting]",
+              "sfx": "villager 'hrmm'"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Rule one. The build must stay for judging.",
+              "action": "Close on Gramble holding up a book and quill.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Behold. You. In solid iron.",
+              "action": "Fast cut: Pip places four iron blocks in a T shape and holds a carved pumpkin over the top.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Don't put the pumpkin on\u2014",
+              "action": "Moss starts to get up off the hay bale.",
+              "delivery": "[deadpan]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip places the pumpkin. The blocks vanish and an iron golem spawns. It looks at Gramble, turns around, and walks out of the square.",
+              "sfx": "iron golem spawn clank, heavy footsteps",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Your statue has left. Zero points.",
+              "action": "Gramble writes in the book.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Fine! I'll build faster than it can walk!",
+              "action": "Sped-up shot: Pip slams down four more iron blocks and a pumpkin. A second golem spawns and immediately walks off after the first one.",
+              "delivery": "[panicked]",
+              "sfx": "golem spawn clank"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Pip. Your art keeps quitting.",
+              "action": "Moss watches the two golems wander off past the houses.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Pip",
+              "line": "No pumpkin. Can't escape without a head.",
+              "action": "Pip places a headless iron T and steps back proudly. It's just four iron blocks.",
+              "delivery": ""
+            },
+            {
+              "speaker": "Gramble",
+              "line": "That's the letter T. One point for spelling.",
+              "action": "Gramble walks up to the T, looks it up and down, and writes in the book.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "It's MODERN, Gramble.",
+              "action": "Pip waves both arms at the blocks.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Both iron golems walk back into the square. One stops in front of Gramble and holds out a poppy. Gramble stares at the poppy.",
+              "sfx": "soft golem footsteps, tiny flower 'pop'",
+              "visual_only_s": 2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "First place goes to the statue.",
+              "action": "Gramble sets the gold block trophy down in front of the golem.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "I MADE the statue!",
+              "action": "Pip jumps up and down next to the golem.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "Gramble",
+              "line": "The statue brought me a flower.",
+              "action": "Gramble holds the poppy and turns his back on Pip.",
+              "delivery": "",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Moss",
+              "line": "Congrats, Pip. Second place.",
+              "action": "Moss hands Pip a single bread.",
+              "delivery": "[deadpan]"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Second place. Out of ONE.",
+              "action": "Close on Pip holding the bread, nothing moving behind him. Hold clean.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "1s wide shot: a golem walks up to the headless iron T and swings its arms at it. The blocks pop off one by one (record Pip breaking them from off-camera, then cut it in time with the swing). Hard cut.",
+              "sfx": "golem swing, heavy thud",
+              "visual_only_s": 1
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 39.0,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 13.5,
+            "swipe_reason": "The golem walking off at 9s is the big laugh. At 12.47 the second golem walks off in the exact same way, so the kid has already seen this joke. The next new joke (\"letter T\") doesn't arrive until 20s, and a bored 11-year-old who just saw a repeat won't wait that long.",
+            "issues": [
+              {
+                "quote": "Rule one. The build must stay for judging.",
+                "problem": "This gives away the twist. Nobody states a rule about the build staying unless the build is about to leave, so any kid who knows Minecraft sees the golem coming. It's also 3 seconds of explanation in the hook window, and it gives Pip no time pressure.",
+                "fix": "Gramble [deadpan]: \"Judging in ten seconds. Impress me.\" (This adds a countdown and hides the golem joke.)"
+              },
+              {
+                "quote": "Fine! I'll build faster than it can walk!",
+                "problem": "The escalation is flat. The second golem is the same joke with the same picture, just sped up. Pip tries nothing new, so the bit stops building.",
+                "fix": "Pip [panicked]: \"Fine! This one gets a FENCE!\" Action: Pip fences in the second golem. It stares at Gramble. Moss walks over and silently opens the gate. The golem leaves. Then Moss's \"Pip. Your art keeps quitting.\" plays over that, and Moss gets a betrayal laugh."
+              },
+              {
+                "quote": "a golem walks up to the headless iron T and swings its arms at it. The blocks pop off one by one (record Pip breaking them from off-camera, then cut it in time with the swing).",
+                "problem": "This tag steps on the laugh from the 'Out of ONE' hold. It's also hard to record, since iron golems don't break blocks and it needs a fiddly off-camera fake. And it's a fourth golem joke after the ending already landed, so the ending fizzles.",
+                "fix": "Cut the beat. End on the 0.8s hold of Pip holding the bread. Or, if you want a stinger, have the golem walk past Pip in the background with the gold block trophy and no sound."
+              }
+            ],
+            "best_line": "Pip. Your art keeps quitting.",
+            "score": 6,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Your statue has left. Zero points.",
+                "Second place. Out of ONE."
+              ],
+              "confusing": [
+                "Rule one. The build must stay for judging."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Ok the golem leaving and the dude winning \"second out of ONE\" is actually kinda funny, and Pip being so confident is my kind of guy. Starts a bit slow with the shouting, but I stayed. I'd maybe send it to a friend, but I wouldn't replay it."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Gramble: \"The statue brought me a flower.\""
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The golem walking away was funny and the flower part was cute. Pip getting second place out of one was good. The start is a bit talky, and I didn't get the \"spelling\" and \"modern\" jokes. I wish something exploded or Pip fell in water."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Congrats, Pip. Second place.",
+                "Second place. Out of ONE."
+              ],
+              "confusing": [
+                "(record Pip breaking them from off-camera, then cut it in time with the swing)"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "This one's harmless: it's mild Minecraft slapstick, and Pip's overconfidence gets him a bread. There's no scary stuff and no buying pressure, and the golem smashing the T at the end is cartoonish. It's a cute, tidy little joke, though it's still pretty standard kid-gaming content. I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor: ship 6/10",
+            "editor predicts a swipe at 13.5s of 39.0s",
+            "editor still has 3 quoted issue(s) open at 6/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Gramble judges a contest that Pip can't lose",
+            "premise": "Gramble runs a building contest with his own shop as the prize and is sure nobody will win, but Pip is the only contestant, so a score of zero still puts him in first place.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Prize is my shop. Nobody ever wins.",
+                "action": "Frame 0: Gramble (villager) stands on a 3-block quartz podium next to a sign reading 'BUILD CONTEST - PRIZE: GRAMBLE'S SHOP'. His shop is in the background. Pip stands alone in a roped-off grass plot below.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Get ready for the greatest build in history.",
+                "action": "Close on Pip cracking his knuckles while holding a stack of 64 dirt.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's dirt.",
+                "action": "Moss leans on the fence by the plot, standing still.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Sped-up timelapse: Pip puts together a 5x5 dirt box with one oak door.",
+                "sfx": "rapid block placing",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A box. Three.",
+                "action": "Gramble holds up a sign that says '3'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, okay, every masterpiece needs a fountain!",
+                "action": "Pip climbs onto the box roof holding a water bucket.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip pours the water. It runs off the roof, across the grass, and straight onto Gramble's podium. Gramble ends up standing in the water source and gets pushed a block sideways.",
+                "sfx": "water splash, villager 'hmm'",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble, soaked, swaps his sign to say '1'.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final round. A tribute to the judge!",
+                "action": "Wide shot timelapse: Pip builds a 15-block-tall Gramble statue out of dirt and cobblestone. The nose is one big lumpy block of brown wool, and it's clearly crooked.",
+                "delivery": "[shouting]",
+                "sfx": "dramatic build music sting",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble slowly looks up at the statue's huge crooked nose, then crosses his arms. His real villager nose sits right under it in the same frame.",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Zero. Lowest score in contest history.",
+                "action": "Gramble holds up a '0' sign and smirks. Pip's shoulders drop.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Still first place.",
+                "action": "Close on Moss, who still hasn't moved from the fence.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble looks at the empty contestant area. Then at the prize sign. Then at Pip. His '0' sign slowly drops.",
+                "sfx": "single cricket chirp",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Wait, wai\u2014",
+                "action": "Hard cut: Pip is behind the shop counter wearing a gold helmet as a crown. Gramble is now outside on the customer side.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I'd like to buy my shop back.",
+                "action": "Gramble puts one emerald on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hmm. Two out of ten.",
+                "action": "Pip studies the emerald, then holds up Gramble's old scoring sign, now showing '2'. Moss is visible behind Pip, holding the statue's wool nose.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 30.4,
+            "fails": [
+              "hook too slow: first beat ends at 2.79s / 7 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.79s / 7 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Gramble judges a contest that Pip can't lose",
+            "premise": "Gramble puts his own shop up as the prize in a building contest he's sure nobody can win, but Pip is the only contestant, so even a score of zero puts him in first place.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Nobody ever wins my shop.",
+                "action": "Frame 0: Gramble (villager) stands on a 3-block quartz podium next to a sign reading 'BUILD CONTEST - PRIZE: GRAMBLE'S SHOP'. His shop is in the background. Pip stands alone in a roped-off grass plot below.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Get ready for the greatest build in history.",
+                "action": "Close on Pip cracking his knuckles while holding a stack of 64 dirt.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's dirt.",
+                "action": "Moss leans on the fence by the plot, standing still.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Sped-up timelapse: Pip puts together a 5x5 dirt box with one oak door.",
+                "sfx": "rapid block placing",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A box. Three.",
+                "action": "Gramble holds up a sign that says '3'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, okay, every masterpiece needs a fountain!",
+                "action": "Pip climbs onto the box roof holding a water bucket.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip pours the water. It runs off the roof, across the grass, and straight onto Gramble's podium. Gramble ends up standing in the water and gets pushed a block sideways.",
+                "sfx": "water splash, villager 'hmm'",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble, soaked, swaps his sign to say '1'.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final round. A tribute to the judge!",
+                "action": "Wide timelapse: Pip builds a 15-block-tall Gramble statue out of dirt and cobblestone. The nose is one big lumpy block of brown wool, and it's clearly crooked.",
+                "delivery": "[shouting]",
+                "sfx": "dramatic build music sting",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble slowly looks up at the statue's huge crooked nose, then crosses his arms. His real villager nose sits right under it in the same frame.",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Zero. Lowest score in contest history.",
+                "action": "Gramble holds up a '0' sign and smirks. Pip's shoulders drop.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Still first place.",
+                "action": "Close on Moss, who still hasn't moved from the fence.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble looks at the empty contestant area. Then at the prize sign. Then at Pip. His '0' sign slowly drops.",
+                "sfx": "single cricket chirp",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Wait, wai\u2014",
+                "action": "Hard cut: Pip is behind the shop counter wearing a gold helmet as a crown. Gramble is now outside on the customer side.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I'd like to buy my shop back.",
+                "action": "Gramble puts one emerald on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hmm. Two out of ten.",
+                "action": "Pip studies the emerald, then holds up Gramble's old scoring sign, now showing '2'. Moss is visible behind Pip, holding the statue's wool nose.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 29.6,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Gramble judges a contest Pip can't lose",
+            "premise": "Gramble offers his own shop as the prize in a building contest he thinks nobody can win, but Pip is the only contestant, so even a score of zero puts him in first place.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Pip",
+              "Moss"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "My shop? Unwinnable.",
+                "action": "Frame 0: Gramble (villager) stands on a 3-block quartz podium beside a sign reading 'BUILD CONTEST - PRIZE: GRAMBLE'S SHOP'. His shop is behind him. Pip stands alone in a roped-off grass plot below, the only contestant.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Get ready for the greatest build in history.",
+                "action": "Close on Pip cracking his knuckles, holding a stack of 64 dirt.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's dirt.",
+                "action": "Moss leans on the fence by the plot and doesn't move.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Sped-up timelapse: Pip builds a 5x5 dirt box with one oak door.",
+                "sfx": "rapid block placing",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A box. Three.",
+                "action": "Gramble holds up a sign that says '3'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, okay, every masterpiece needs a fountain!",
+                "action": "Pip climbs onto the box roof holding a water bucket.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip pours the water. It runs off the roof, across the grass and straight onto Gramble's podium. Gramble is left standing in the water and gets pushed one block sideways.",
+                "sfx": "water splash, villager 'hmm'",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "One.",
+                "action": "Gramble, soaked, swaps his sign to '1'.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Final round. A tribute to the judge!",
+                "action": "Wide timelapse: Pip builds a 15-block-tall Gramble statue out of dirt and cobblestone. The nose is one huge lumpy block of brown wool, and it's clearly crooked.",
+                "delivery": "[shouting]",
+                "sfx": "dramatic build music sting",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble slowly looks up at the statue's giant crooked nose, then crosses his arms. His real villager nose sits right under it in the same frame.",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Zero. Lowest score in contest history.",
+                "action": "Gramble holds up a '0' sign and smirks. Pip's shoulders drop.",
+                "delivery": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "Still first place.",
+                "action": "Close on Moss, still in the same spot at the fence.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Gramble looks at the empty contestant area. Then at the prize sign. Then at Pip. His '0' sign slowly lowers.",
+                "sfx": "single cricket chirp",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Wait, wai\u2014",
+                "action": "Hard cut: Pip stands behind the shop counter wearing a gold helmet as a crown. Gramble is now outside, on the customer side.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "I'd like to buy my shop back.",
+                "action": "Gramble puts one emerald on the counter.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Hmm. Two out of ten.",
+                "action": "Pip studies the emerald, then holds up Gramble's old scoring sign, now showing '2'. Behind Pip, Moss holds the statue's wool nose.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 28.8,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 3,
+              "swipe_reason": "The hook works. \"Unwinnable\" plus Pip standing alone in the plot sets up the irony in frame 0. Then Pip spends almost 3 seconds on a stock hype line with no stakes and no joke. A kid who's only half watching is gone before Moss's \"That's dirt.\" saves it at 4.17. After that, most kids stay to the end: the flood at 10.8, the nose at 16 and the turn at 19.7.",
+              "issues": [
+                {
+                  "quote": "Gramble judges a contest Pip can't lose",
+                  "problem": "The title gives away the twist. The whole payoff is the realisation at 19.70 that Pip is the only contestant, and the title says it before the video starts. Since the title appears above the Short, \"Still first place.\" becomes a line the viewer was waiting for instead of a surprise.",
+                  "fix": "TITLE: Gramble's build contest is IMPOSSIBLE to win"
+                },
+                {
+                  "quote": "Get ready for the greatest build in history.",
+                  "problem": "This is a generic hype line with no clear want. It's the longest line in the first 5 seconds (about 3 s), it's what every Minecraft build Short says, and it never mentions the prize. The viewer doesn't know Pip wants the shop, and that want is what drives the ending.",
+                  "fix": "Pip [cracking knuckles]: \"That shop is MINE, old man.\" (about 1.5 s, then cut straight to Moss: \"That's dirt.\")"
+                },
+                {
+                  "quote": "Behind Pip, Moss holds the statue's wool nose.",
+                  "problem": "This steps on the laugh. The final punch is Pip scoring the emerald \"2\", and the 0.8 s hold should go to Gramble's face. A second, unexplained prop gag in the background splits the viewer's eye right when the button lands.",
+                  "fix": "Cut the Moss action. Use the hold for: ON SCREEN: Gramble slowly takes back his emerald. Pip flips the sign to '1'."
+                }
+              ],
+              "best_line": "Still first place.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Still first place.",
+                  "I'd like to buy my shop back."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the first second hooked me, \"My shop? Unwinnable.\" and then Pip is the only contestant, so I knew he'd win. Moss saying \"Still first place.\" got me, and Pip rating Gramble \"Two out of ten\" at the end was a good payback. The middle is a little slow with all the sign scores, but I'd send it to a friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Hmm. Two out of ten.",
+                  "Pip pours the water. It runs off the roof, across the grass and straight onto Gramble's podium."
+                ],
+                "confusing": [
+                  "Still first place.",
+                  "Wait, wai\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The water splashing Gramble was funny and the giant crooked nose was silly. Then Pip got the shop and gave the mean guy a 2, which was a good payback. The start was kind of slow and talky, but I stayed because I wanted to see what happened."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Still first place.",
+                  "Hmm. Two out of ten."
+                ],
+                "confusing": [
+                  "Hard cut: Pip stands behind the shop counter wearing a gold helmet as a crown."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft silliness. The only jab is the nose gag, and it's mild and goes both ways, since Gramble ends up the butt of the joke. There's no scary stuff, no buying pitch and nothing dangerous. The \"only contestant wins\" twist is a decent button for a kid, and the repeated score signs are cute. It's still pretty standard Shorts filler, but I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 3s of 28.8s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Gramble judges a contest Pip can't lose",
+          "premise": "Gramble offers his own shop as the prize in a building contest he thinks nobody can win, but Pip is the only contestant, so even a score of zero puts him in first place.",
+          "game": "minecraft",
+          "cast": [
+            "Gramble",
+            "Pip",
+            "Moss"
+          ],
+          "beats": [
+            {
+              "speaker": "Gramble",
+              "line": "My shop? Unwinnable.",
+              "action": "Frame 0: Gramble (villager) stands on a 3-block quartz podium beside a sign reading 'BUILD CONTEST - PRIZE: GRAMBLE'S SHOP'. His shop is behind him. Pip stands alone in a roped-off grass plot below, the only contestant.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Get ready for the greatest build in history.",
+              "action": "Close on Pip cracking his knuckles, holding a stack of 64 dirt.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "That's dirt.",
+              "action": "Moss leans on the fence by the plot and doesn't move.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Sped-up timelapse: Pip builds a 5x5 dirt box with one oak door.",
+              "sfx": "rapid block placing",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Gramble",
+              "line": "A box. Three.",
+              "action": "Gramble holds up a sign that says '3'.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Okay, okay, every masterpiece needs a fountain!",
+              "action": "Pip climbs onto the box roof holding a water bucket.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip pours the water. It runs off the roof, across the grass and straight onto Gramble's podium. Gramble is left standing in the water and gets pushed one block sideways.",
+              "sfx": "water splash, villager 'hmm'",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Gramble",
+              "line": "One.",
+              "action": "Gramble, soaked, swaps his sign to '1'.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Final round. A tribute to the judge!",
+              "action": "Wide timelapse: Pip builds a 15-block-tall Gramble statue out of dirt and cobblestone. The nose is one huge lumpy block of brown wool, and it's clearly crooked.",
+              "delivery": "[shouting]",
+              "sfx": "dramatic build music sting",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Gramble slowly looks up at the statue's giant crooked nose, then crosses his arms. His real villager nose sits right under it in the same frame.",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Zero. Lowest score in contest history.",
+              "action": "Gramble holds up a '0' sign and smirks. Pip's shoulders drop.",
+              "delivery": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Moss",
+              "line": "Still first place.",
+              "action": "Close on Moss, still in the same spot at the fence.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Gramble looks at the empty contestant area. Then at the prize sign. Then at Pip. His '0' sign slowly lowers.",
+              "sfx": "single cricket chirp",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Wait, wai\u2014",
+              "action": "Hard cut: Pip stands behind the shop counter wearing a gold helmet as a crown. Gramble is now outside, on the customer side.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "I'd like to buy my shop back.",
+              "action": "Gramble puts one emerald on the counter.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Hmm. Two out of ten.",
+              "action": "Pip studies the emerald, then holds up Gramble's old scoring sign, now showing '2'. Behind Pip, Moss holds the statue's wool nose.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 28.8,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 3,
+            "swipe_reason": "The hook works. \"Unwinnable\" plus Pip standing alone in the plot sets up the irony in frame 0. Then Pip spends almost 3 seconds on a stock hype line with no stakes and no joke. A kid who's only half watching is gone before Moss's \"That's dirt.\" saves it at 4.17. After that, most kids stay to the end: the flood at 10.8, the nose at 16 and the turn at 19.7.",
+            "issues": [
+              {
+                "quote": "Gramble judges a contest Pip can't lose",
+                "problem": "The title gives away the twist. The whole payoff is the realisation at 19.70 that Pip is the only contestant, and the title says it before the video starts. Since the title appears above the Short, \"Still first place.\" becomes a line the viewer was waiting for instead of a surprise.",
+                "fix": "TITLE: Gramble's build contest is IMPOSSIBLE to win"
+              },
+              {
+                "quote": "Get ready for the greatest build in history.",
+                "problem": "This is a generic hype line with no clear want. It's the longest line in the first 5 seconds (about 3 s), it's what every Minecraft build Short says, and it never mentions the prize. The viewer doesn't know Pip wants the shop, and that want is what drives the ending.",
+                "fix": "Pip [cracking knuckles]: \"That shop is MINE, old man.\" (about 1.5 s, then cut straight to Moss: \"That's dirt.\")"
+              },
+              {
+                "quote": "Behind Pip, Moss holds the statue's wool nose.",
+                "problem": "This steps on the laugh. The final punch is Pip scoring the emerald \"2\", and the 0.8 s hold should go to Gramble's face. A second, unexplained prop gag in the background splits the viewer's eye right when the button lands.",
+                "fix": "Cut the Moss action. Use the hold for: ON SCREEN: Gramble slowly takes back his emerald. Pip flips the sign to '1'."
+              }
+            ],
+            "best_line": "Still first place.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Still first place.",
+                "I'd like to buy my shop back."
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the first second hooked me, \"My shop? Unwinnable.\" and then Pip is the only contestant, so I knew he'd win. Moss saying \"Still first place.\" got me, and Pip rating Gramble \"Two out of ten\" at the end was a good payback. The middle is a little slow with all the sign scores, but I'd send it to a friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Hmm. Two out of ten.",
+                "Pip pours the water. It runs off the roof, across the grass and straight onto Gramble's podium."
+              ],
+              "confusing": [
+                "Still first place.",
+                "Wait, wai\u2014"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The water splashing Gramble was funny and the giant crooked nose was silly. Then Pip got the shop and gave the mean guy a 2, which was a good payback. The start was kind of slow and talky, but I stayed because I wanted to see what happened."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Still first place.",
+                "Hmm. Two out of ten."
+              ],
+              "confusing": [
+                "Hard cut: Pip stands behind the shop counter wearing a gold helmet as a crown."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft silliness. The only jab is the nose gag, and it's mild and goes both ways, since Gramble ends up the butt of the joke. There's no scary stuff, no buying pitch and nothing dangerous. The \"only contestant wins\" twist is a decent button for a kid, and the repeated score signs are cute. It's still pretty standard Shorts filler, but I'd be fine with it on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 3s of 28.8s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V1",
+      "V3",
+      "V2"
+    ],
+    "points": {
+      "V1": 3.0,
+      "V2": 1.0,
+      "V3": 2.0
+    },
+    "inconsistent_rate": 0.5,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "title": "Moss is too honest to work at Gramble's shop",
+  "premise": "Gramble hires Moss with one rule, lie to customers, but Moss's honesty kills every sale until Gramble loses his whole shop to Pip for two emeralds.",
+  "game": "minecraft",
+  "cast": [
+    "Gramble",
+    "Moss",
+    "Pip"
+  ],
+  "beats": [
+    {
+      "speaker": "Gramble",
+      "line": "Rule one: we lie.",
+      "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing toward Moss, who wears a brown-dyed leather chestplate as an apron. Sign above: 'GRAMBLE'S FINE GOODS'.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Okay.",
+      "action": "Close on Moss, blank face, empty hands.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "One legendary sword, please!",
+      "action": "Door swings open, Pip bursts in and slaps the counter. Item frame behind the counter holds a glinting enchanted wooden sword.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Ah! Forged by ancient\u2014",
+      "action": "Gramble spreads his arms grandly toward the item frame.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "It's wood.",
+      "action": "Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "Fine. The golden apple!",
+      "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "He renamed a potato.",
+      "action": "Moss holds it up toward camera: hover text reads 'Golden Apple', item is clearly a potato. Stay on this shot for the whole hold.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Gramble",
+      "line": "MOSS!",
+      "action": "Hard cut: Gramble jumping in place behind the counter.",
+      "delivery": "[panicked]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "Forget the apple. What's the SHOP worth?",
+      "action": "Pip leans over the counter right into Moss's face.",
+      "delivery": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Moss",
+      "line": "Two emeralds. Roof leaks.",
+      "action": "Moss slowly looks straight up.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "It does NOT lea\u2014",
+      "action": "Gramble turns to protest, standing under a gap in the ceiling.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "A water block pours through the ceiling gap onto Gramble's head, pushing him back a block.",
+      "sfx": "water splash",
+      "visual_only_s": 1.2,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+      "sfx": "item drop clink x2",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Gramble",
+      "line": "You can't sell MY sh\u2014",
+      "action": "Soaked Gramble lunging for the sign.",
+      "delivery": "[panicked]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip behind the counter. Gramble in front of it, wearing the brown leather apron, still dripping. Moss in the doorway.",
+      "sfx": "record scratch",
+      "visual_only_s": 1
+    },
+    {
+      "speaker": "Pip",
+      "line": "Rule one: we lie.",
+      "action": "Pip jabs toward Gramble, exact same framing and pose as frame 0.",
+      "delivery": "[shouting]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Gramble",
+      "line": "...Okay.",
+      "action": "Close on Gramble, dripping, defeated.",
+      "delivery": "[sighs]",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Moss",
+      "line": "One legendary sword.",
+      "action": "Moss walks up to the counter as a customer, completely straight-faced.",
+      "delivery": "[deadpan]",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Gramble",
+      "line": "Ah! Forged by ancient\u2014 ...it's wood.",
+      "action": "Gramble spreads his arms grandly toward the item frame, same move as before, then his arms drop halfway through. Pip turns slowly to stare at him.",
+      "delivery": "[sighs]",
+      "hold_after_s": 0.8
+    }
+  ],
+  "ending": "button"
+}

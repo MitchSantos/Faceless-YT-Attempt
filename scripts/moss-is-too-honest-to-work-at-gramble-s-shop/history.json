@@ -1,0 +1,2703 @@
+{
+  "variants": [
+    {
+      "angle": "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Moss can't lie, so Pip makes the sword amazing",
+            "premise": "Moss has to sell one item at Gramble's shop or get fired, but he's too honest to hype anything, so Pip's sales plans keep getting bigger until Pip makes the sword actually worth buying.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Thirty days. Zero sales. Zero!",
+                "action": "Frame 0: inside a small oak shop. Gramble (villager) stands nose to nose with Moss behind the counter. Behind them, item frames hold a wooden sword, a bucket and a stack of dirt. A sign on the wall says 'SALES: 0'.",
+                "delivery": "[shouting]",
+                "sfx": "villager angry 'hrmm'",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Sell one thing today or you're fired.",
+                "action": "Gramble jabs toward the counter, then turns and walks out the door.",
+                "delivery": "",
+                "sfx": "door slam",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, who doesn't move at all.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relax. I'm basically a sales wizard.",
+                "action": "Pip pops up from behind the counter, where he was hiding, and leans on it with his arms out.",
+                "delivery": "",
+                "sfx": "pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step one: hype! This sword slays the Ender Dragon!",
+                "action": "A villager customer walks in. Pip grabs the wooden sword from the item frame and waves it in front of the villager's face.",
+                "delivery": "",
+                "sfx": "villager 'hmm?'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood. Breaks after fifty-nine hits.",
+                "action": "Moss leans in beside the villager. The villager looks at Moss, then at the sword.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The villager turns and walks out. Pip's arm is still in the air holding the sword.",
+                "delivery": "",
+                "sfx": "villager 'hrmm', door creak",
+                "visual_only_s": 1,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two: a sale!",
+                "action": "Pip slaps a sign on the counter that says 'MEGA SALE 50% OFF'. A second villager walks in right away.",
+                "delivery": "",
+                "sfx": "block place, villager 'hmm!'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "He doubled the price first.",
+                "action": "Moss points at Pip. Pip freezes halfway through a thumbs-up.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The second villager leaves. As it goes, the door swings shut on Pip's face.",
+                "delivery": "",
+                "sfx": "door slam",
+                "visual_only_s": 0.8,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Step three: make it TRUE.",
+                "action": "Close on Pip's face. He's determined. He opens his own chest, which holds four diamonds.",
+                "delivery": "[shouting]",
+                "sfx": "chest open",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Quick montage. Pip crafts a diamond sword, puts it in the enchanting table, then uses the anvil: Sharpness V, Unbreaking III, Mending. His XP bar drains from 30 to 0. The chest is empty now.",
+                "delivery": "",
+                "sfx": "crafting, enchant shimmer, anvil clang x3, XP drain",
+                "visual_only_s": 3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Every diamond I own. Say something nice.",
+                "action": "Pip, out of breath, puts the glowing enchanted diamond sword in the item frame. A third villager walks in.",
+                "delivery": "[sighs]",
+                "sfx": "item frame click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Best sword in the world.",
+                "action": "Moss gestures at the glowing sword. The villager's trade window opens: 1 emerald for the enchanted diamond sword. The trade goes through.",
+                "delivery": "[deadpan]",
+                "sfx": "trade ding, villager 'hmm!' happy",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A SALE! Moss, you're promoted!",
+                "action": "Gramble bursts back in. Happy-villager particles float around him, and he changes the wall sign to 'SALES: 1'.",
+                "delivery": "[shouting]",
+                "sfx": "door bang, happy villager particles",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "That sword cost me everything.",
+                "action": "Pip slumps against the counter with his XP bar at 0. One emerald sits on the counter between Pip and Moss.",
+                "delivery": "",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Honestly?",
+                "action": "Moss looks down at the single emerald.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Yeah?",
+                "action": "Pip looks up, hoping for something kind.",
+                "delivery": "",
+                "sfx": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "You got robbed.",
+                "action": "Close on Moss. He doesn't blink. Behind him, Gramble does a happy dance.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 35.7,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Moss can't lie, so Pip makes the sword amazing",
+            "premise": "Moss has to sell one item at Gramble's shop or get fired, but he's too honest to hype anything, so Pip's sales plans keep getting bigger until Pip makes the sword actually worth buying.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Moss",
+                "line": "Don't buy that.",
+                "action": "Frame 0: inside a small oak shop. A villager customer reaches toward the wooden sword in an item frame. Moss stands behind the counter and puts his hand flat in front of the sword. A wall sign reads 'SALES: 0'.",
+                "delivery": "[deadpan]",
+                "sfx": "villager 'hmm?'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Moss! One sale or you're FIRED!",
+                "action": "The customer walks out. Gramble (villager) bursts out of the back room right up to Moss's face, jabs a finger at the 'SALES: 0' sign, then storms out the front door.",
+                "delivery": "[shouting]",
+                "sfx": "villager angry 'hrmm', door slam",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss. He doesn't move at all.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relax. I'm basically a sales wizard.",
+                "action": "Pip pops up from behind the counter, where he was hiding, and leans on it with his arms spread wide.",
+                "delivery": "",
+                "sfx": "pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step one: hype! This sword slays dragons!",
+                "action": "A second villager walks in. Pip grabs the wooden sword from the frame and waves it in front of the villager's face.",
+                "delivery": "",
+                "sfx": "villager 'hmm?'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood. Breaks after fifty-nine hits.",
+                "action": "Moss leans in next to the villager. The villager looks at Moss, then at the sword.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The villager turns and walks out. Pip's arm is still up in the air, holding the sword.",
+                "delivery": "",
+                "sfx": "villager 'hrmm', door creak",
+                "visual_only_s": 1,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two: half-price sale!",
+                "action": "Pip slaps a sign on the counter that says 'MEGA SALE 50% OFF'. A third villager walks in right away.",
+                "delivery": "",
+                "sfx": "block place, villager 'hmm!'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "He doubled the price first.",
+                "action": "Moss points at Pip. Pip freezes halfway through a thumbs-up.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The villager leaves, and the door swings shut on Pip's face.",
+                "delivery": "",
+                "sfx": "door slam",
+                "visual_only_s": 0.8,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Step three: make it TRUE.",
+                "action": "Close on Pip, looking determined. He opens his own chest, which holds four diamonds.",
+                "delivery": "[shouting]",
+                "sfx": "chest open",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Quick montage. Pip crafts a diamond sword, enchants it at the enchanting table, then uses the anvil: Sharpness V, Unbreaking III, Mending. His XP bar drains from 30 to 0, and the chest is now empty.",
+                "delivery": "",
+                "sfx": "crafting, enchant shimmer, anvil clang x3, XP drain",
+                "visual_only_s": 3,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Every diamond I own. Say something nice.",
+                "action": "Pip, out of breath, puts the glowing enchanted diamond sword in the item frame. A fourth villager walks in.",
+                "delivery": "[sighs]",
+                "sfx": "item frame click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Best sword in the world.",
+                "action": "Moss gestures at the glowing sword. The trade window opens: 1 emerald for the enchanted diamond sword. The trade goes through.",
+                "delivery": "[deadpan]",
+                "sfx": "trade ding, happy villager 'hmm!'",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A SALE! Moss, you're promoted!",
+                "action": "Gramble bursts back in with happy-villager particles around him and changes the wall sign to 'SALES: 1'.",
+                "delivery": "[shouting]",
+                "sfx": "door bang, happy villager particles",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "That sword cost me everything.",
+                "action": "Pip slumps against the counter with his XP bar at 0. One emerald sits on the counter between Pip and Moss.",
+                "delivery": "",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Honestly?",
+                "action": "Moss looks down at the single emerald.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Yeah?",
+                "action": "Pip looks up, hoping for something kind.",
+                "delivery": "",
+                "sfx": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "You got robbed.",
+                "action": "Close on Moss. He doesn't blink. Behind him, Gramble does a happy dance.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 34.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 14.5,
+              "swipe_reason": "Step two follows the same pattern as step one, and its punchline is about a price change the viewer never saw. The joke doesn't land, the pattern feels like a repeat, and the kid leaves. Anyone still watching at 17s when Pip says \"make it TRUE\" stays to the end.",
+              "issues": [
+                {
+                  "quote": "He doubled the price first.",
+                  "problem": "Explaining the joke: no price is shown before the sale sign goes up, so the viewer has to work out what Moss means and the scene stalls.",
+                  "fix": "At 12.61, make the sign read '~~2~~ \u2192 1 EMERALD! 50% OFF!' Then Moss says: \"It was one emerald this morning.\""
+                },
+                {
+                  "quote": "Breaks after fifty-nine hits.",
+                  "problem": "Punch word buried: the strongest word is a durability number, so the line informs instead of landing on a picture.",
+                  "fix": "\"It's wood. It lost a fight to a chicken.\" Or keep the stat: \"Fifty-nine hits. Then it's a stick.\""
+                },
+                {
+                  "quote": "...Yeah?",
+                  "problem": "Unrecordable timing: 0.4s per line is too short for the pause, so the beat before the punchline gets rushed. The trade window at 25.23 also shows '1 emerald', which gives away the ending early.",
+                  "fix": "Give \"Honestly?\" and \"...Yeah?\" 0.8s each. Take the price out of the 25.23 trade window so the emerald first appears on the counter at 29.23."
+                }
+              ],
+              "best_line": "You got robbed.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss [deadpan]: \"He doubled the price first.\"",
+                  "Moss [deadpan]: \"You got robbed.\""
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the opening \\\"Don't buy that.\\\" hooked me right away, and Moss being a guy who can't lie is kind of funny. The ending is good because Pip spends every diamond and gets one emerald, so Moss's \\\"You got robbed.\\\" is the real punchline. It's a little long at 34 seconds and the montage drags a bit, but I stayed. I'd probably send it to one friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": 12,
+                "laughs": [
+                  "You got robbed."
+                ],
+                "confusing": [
+                  "He doubled the price first.",
+                  "Honestly?"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "It's a lot of talking and no explosions, so I'd probably swipe when the villagers just keep walking out. The diamond sword part was cool, and \"You got robbed.\" was kinda funny because Pip spent everything for one emerald."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [],
+                "confusing": [
+                  "Step two: half-price sale!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "It's harmless: a grumpy boss yells about sales, and a deadpan shopkeeper who won't lie gets a gentle joke about honesty. Pip's fake hype and fake sale get called out, and the ending is a mild \"you got robbed\" burn that isn't really mean. Nothing scary or pushy, and nothing is being sold to my kid. Pip's \"every diamond I own\" sacrifice is a bit silly, but it's fine. It's pretty tidy for a Minecraft short, though the setup is still a standard villager-shop gag, so it's a little generic. I'd be fine with it on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 14.5s of 34.0s",
+              "editor still has 3 quoted issue(s) open at 6/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Moss can't lie, so Pip makes the sword amazing",
+            "premise": "Moss has to make one sale at Gramble's shop or get fired, but he's too honest to hype anything, so Pip's sales plans keep getting bigger until Pip makes the sword actually worth buying.",
+            "game": "minecraft",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Gramble"
+            ],
+            "beats": [
+              {
+                "speaker": "Moss",
+                "line": "Don't buy that.",
+                "action": "Frame 0: inside a small oak shop. A villager customer reaches toward a wooden sword in an item frame. A sign under the frame reads 'WOOD SWORD: 1 EMERALD'. Moss stands behind the counter and puts his hand flat in front of the sword. A wall sign reads 'SALES: 0'.",
+                "delivery": "[deadpan]",
+                "sfx": "villager 'hmm?'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Moss! One sale or you're FIRED!",
+                "action": "The customer walks out. Gramble (villager) bursts out of the back room right up to Moss's face, jabs a finger at the 'SALES: 0' sign, then storms out the front door.",
+                "delivery": "[shouting]",
+                "sfx": "villager angry 'hrmm', door slam",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss. He doesn't move at all.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relax. I'm basically a sales wizard.",
+                "action": "Pip pops up from behind the counter, where he was hiding, and leans on it with his arms spread wide.",
+                "delivery": "",
+                "sfx": "pop",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step one: hype! This sword slays dragons!",
+                "action": "A second villager walks in. Pip grabs the wooden sword from the frame and swings it in front of the villager's face.",
+                "delivery": "",
+                "sfx": "sword swish, villager 'hmm?'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood. It lost to a chicken.",
+                "action": "Moss leans in next to the villager. Outside the shop window, a chicken wanders past. The villager looks at the chicken, then at the sword.",
+                "delivery": "[deadpan]",
+                "sfx": "chicken cluck",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The villager walks out. Pip's arm is still up in the air, holding the sword.",
+                "delivery": "",
+                "sfx": "villager 'hrmm', door creak",
+                "visual_only_s": 0.8,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Step two: HALF-PRICE SALE!",
+                "action": "Pip slaps a new sign over the old one. It reads '2 \u2192 1 EMERALD! 50% OFF!' with the 2 crossed out. A third villager hurries in.",
+                "delivery": "[shouting]",
+                "sfx": "sign place, villager 'hmm!'",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It was one emerald this morning.",
+                "action": "Moss lifts the new sign. The old sign underneath still reads 'WOOD SWORD: 1 EMERALD'. Pip freezes mid thumbs-up.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "The villager leaves and the door swings shut right into Pip's face. Pip takes knockback and the red damage tint flashes.",
+                "delivery": "",
+                "sfx": "door slam, player hurt 'oof'",
+                "visual_only_s": 0.8,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. Step three: make it TRUE.",
+                "action": "Close on Pip, looking determined. He opens his own chest, which holds four diamonds.",
+                "delivery": "[shouting]",
+                "sfx": "chest open",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Fast montage. Pip crafts a diamond sword, hits the enchanting table, then the anvil three times. The tooltip shows Sharpness V, Unbreaking III, Mending. His XP bar drains from 30 to 0 and the chest is now empty.",
+                "delivery": "",
+                "sfx": "crafting, enchant shimmer, anvil clang x3, XP drain",
+                "visual_only_s": 2.5,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "Every diamond I own. Say something nice.",
+                "action": "Pip, out of breath, puts the glowing enchanted diamond sword in the item frame. A fourth villager walks in.",
+                "delivery": "[sighs]",
+                "sfx": "item frame click",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Best sword in the world.",
+                "action": "Moss gestures at the glowing sword. The villager trade window opens and closes fast (no price visible). The villager walks off holding the sword.",
+                "delivery": "[deadpan]",
+                "sfx": "trade ding, happy villager 'hmm!'",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Gramble",
+                "line": "A SALE! Moss, you're promoted!",
+                "action": "Gramble bursts back in with happy-villager particles around him and changes the wall sign to 'SALES: 1'.",
+                "delivery": "[shouting]",
+                "sfx": "door bang, happy villager particles",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "So what'd I get for it?",
+                "action": "Pip slumps against the counter with his XP bar at 0. Moss drops one single emerald on the counter between them. This is the first time we see the price.",
+                "delivery": "",
+                "sfx": "item drop 'plink'",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Moss",
+                "line": "Honestly?",
+                "action": "Moss looks down at the single emerald.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Yeah?",
+                "action": "Pip looks up, hoping for something kind.",
+                "delivery": "",
+                "sfx": "",
+                "hold_after_s": 0.8
+              },
+              {
+                "speaker": "Moss",
+                "line": "You got robbed.",
+                "action": "Close on Moss. He doesn't blink. Behind him, Gramble does a happy dance.",
+                "delivery": "[deadpan]",
+                "sfx": "",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "punchline"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 36.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 32.9,
+              "swipe_reason": "The single-emerald drop at 29.2s is the real payoff, and the price was on screen from frame 0. Then come three back-to-back 0.8s holds (\"Honestly?\" / \"...Yeah?\") stalling before a punchline the viewer already guessed. Everything before that point moves fast enough to hold.",
+              "issues": [
+                {
+                  "quote": "Moss [deadpan]: \"Honestly?\" [hold 0.8s]",
+                  "problem": "Ending fizzles from too much setup. The emerald drop already set up the laugh, and two stalling lines with long holds add about 2.4s of dead air before a punch the audience can predict.",
+                  "fix": "Cut the \"Honestly?\" and \"...Yeah?\" beats. Right after the plink, Moss [deadpan]: \"One emerald. You got robbed.\" [hold 0.4s], with Gramble dancing behind him."
+                },
+                {
+                  "quote": "Pip: \"Relax. I'm basically a sales wizard.\"",
+                  "problem": "No clear want or rule. The premise (Moss can't lie) is never stated on the page, so \"Don't buy that.\" reads as laziness and step three's logic isn't set up.",
+                  "fix": "Pip: \"Relax. You can't lie. Lucky for you, I can.\""
+                }
+              ],
+              "best_line": "It's wood. It lost to a chicken.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "It's wood. It lost to a chicken.",
+                  "You got robbed."
+                ],
+                "confusing": [
+                  "Moss drops one single emerald on the counter between them."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the opening \"Don't buy that.\" hooked me fast, and Moss being a deadpan honest guy is kinda funny. \"It lost to a chicken\" got me. The ending is good, but it's a bit long and the diamond montage dragged. I'd stay to the end, but I probably wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "It's wood. It lost to a chicken.",
+                  "You got robbed."
+                ],
+                "confusing": [
+                  "Step one: hype! This sword slays dragons!",
+                  "It was one emerald this morning."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the chicken part was funny and the door smacking Pip was good too. The ending got me because he spent ALL his diamonds and only got one emerald, lol. The half-price sign part was kinda confusing, but I stayed."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "It's wood. It lost to a chicken.",
+                  "You got robbed."
+                ],
+                "confusing": [
+                  "Step two: HALF-PRICE SALE!",
+                  "Moss! One sale or you're FIRED!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nothing scary or pushy, and there's no ask to buy anything. It's a harmless Minecraft skit with a mild lesson that lying to make a sale backfires. The \"fired\" yelling from the boss is a bit much, and the half-price sign trick is a little shady, but Moss calls it out. The ending is a decent punchline. It's pretty standard Shorts filler, but it's clean and fine on repeat."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Moss can't lie, so Pip makes the sword amazing",
+          "premise": "Moss has to make one sale at Gramble's shop or get fired, but he's too honest to hype anything, so Pip's sales plans keep getting bigger until Pip makes the sword actually worth buying.",
+          "game": "minecraft",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Gramble"
+          ],
+          "beats": [
+            {
+              "speaker": "Moss",
+              "line": "Don't buy that.",
+              "action": "Frame 0: inside a small oak shop. A villager customer reaches toward a wooden sword in an item frame. A sign under the frame reads 'WOOD SWORD: 1 EMERALD'. Moss stands behind the counter and puts his hand flat in front of the sword. A wall sign reads 'SALES: 0'.",
+              "delivery": "[deadpan]",
+              "sfx": "villager 'hmm?'",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Moss! One sale or you're FIRED!",
+              "action": "The customer walks out. Gramble (villager) bursts out of the back room right up to Moss's face, jabs a finger at the 'SALES: 0' sign, then storms out the front door.",
+              "delivery": "[shouting]",
+              "sfx": "villager angry 'hrmm', door slam",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay.",
+              "action": "Close on Moss. He doesn't move at all.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Relax. I'm basically a sales wizard.",
+              "action": "Pip pops up from behind the counter, where he was hiding, and leans on it with his arms spread wide.",
+              "delivery": "",
+              "sfx": "pop",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Step one: hype! This sword slays dragons!",
+              "action": "A second villager walks in. Pip grabs the wooden sword from the frame and swings it in front of the villager's face.",
+              "delivery": "",
+              "sfx": "sword swish, villager 'hmm?'",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "It's wood. It lost to a chicken.",
+              "action": "Moss leans in next to the villager. Outside the shop window, a chicken wanders past. The villager looks at the chicken, then at the sword.",
+              "delivery": "[deadpan]",
+              "sfx": "chicken cluck",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The villager walks out. Pip's arm is still up in the air, holding the sword.",
+              "delivery": "",
+              "sfx": "villager 'hrmm', door creak",
+              "visual_only_s": 0.8,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Step two: HALF-PRICE SALE!",
+              "action": "Pip slaps a new sign over the old one. It reads '2 \u2192 1 EMERALD! 50% OFF!' with the 2 crossed out. A third villager hurries in.",
+              "delivery": "[shouting]",
+              "sfx": "sign place, villager 'hmm!'",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "It was one emerald this morning.",
+              "action": "Moss lifts the new sign. The old sign underneath still reads 'WOOD SWORD: 1 EMERALD'. Pip freezes mid thumbs-up.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "The villager leaves and the door swings shut right into Pip's face. Pip takes knockback and the red damage tint flashes.",
+              "delivery": "",
+              "sfx": "door slam, player hurt 'oof'",
+              "visual_only_s": 0.8,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Fine. Step three: make it TRUE.",
+              "action": "Close on Pip, looking determined. He opens his own chest, which holds four diamonds.",
+              "delivery": "[shouting]",
+              "sfx": "chest open",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Fast montage. Pip crafts a diamond sword, hits the enchanting table, then the anvil three times. The tooltip shows Sharpness V, Unbreaking III, Mending. His XP bar drains from 30 to 0 and the chest is now empty.",
+              "delivery": "",
+              "sfx": "crafting, enchant shimmer, anvil clang x3, XP drain",
+              "visual_only_s": 2.5,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "Every diamond I own. Say something nice.",
+              "action": "Pip, out of breath, puts the glowing enchanted diamond sword in the item frame. A fourth villager walks in.",
+              "delivery": "[sighs]",
+              "sfx": "item frame click",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Best sword in the world.",
+              "action": "Moss gestures at the glowing sword. The villager trade window opens and closes fast (no price visible). The villager walks off holding the sword.",
+              "delivery": "[deadpan]",
+              "sfx": "trade ding, happy villager 'hmm!'",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Gramble",
+              "line": "A SALE! Moss, you're promoted!",
+              "action": "Gramble bursts back in with happy-villager particles around him and changes the wall sign to 'SALES: 1'.",
+              "delivery": "[shouting]",
+              "sfx": "door bang, happy villager particles",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Pip",
+              "line": "So what'd I get for it?",
+              "action": "Pip slumps against the counter with his XP bar at 0. Moss drops one single emerald on the counter between them. This is the first time we see the price.",
+              "delivery": "",
+              "sfx": "item drop 'plink'",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Moss",
+              "line": "Honestly?",
+              "action": "Moss looks down at the single emerald.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Yeah?",
+              "action": "Pip looks up, hoping for something kind.",
+              "delivery": "",
+              "sfx": "",
+              "hold_after_s": 0.8
+            },
+            {
+              "speaker": "Moss",
+              "line": "You got robbed.",
+              "action": "Close on Moss. He doesn't blink. Behind him, Gramble does a happy dance.",
+              "delivery": "[deadpan]",
+              "sfx": "",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "punchline"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 36.0,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 32.9,
+            "swipe_reason": "The single-emerald drop at 29.2s is the real payoff, and the price was on screen from frame 0. Then come three back-to-back 0.8s holds (\"Honestly?\" / \"...Yeah?\") stalling before a punchline the viewer already guessed. Everything before that point moves fast enough to hold.",
+            "issues": [
+              {
+                "quote": "Moss [deadpan]: \"Honestly?\" [hold 0.8s]",
+                "problem": "Ending fizzles from too much setup. The emerald drop already set up the laugh, and two stalling lines with long holds add about 2.4s of dead air before a punch the audience can predict.",
+                "fix": "Cut the \"Honestly?\" and \"...Yeah?\" beats. Right after the plink, Moss [deadpan]: \"One emerald. You got robbed.\" [hold 0.4s], with Gramble dancing behind him."
+              },
+              {
+                "quote": "Pip: \"Relax. I'm basically a sales wizard.\"",
+                "problem": "No clear want or rule. The premise (Moss can't lie) is never stated on the page, so \"Don't buy that.\" reads as laziness and step three's logic isn't set up.",
+                "fix": "Pip: \"Relax. You can't lie. Lucky for you, I can.\""
+              }
+            ],
+            "best_line": "It's wood. It lost to a chicken.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "It's wood. It lost to a chicken.",
+                "You got robbed."
+              ],
+              "confusing": [
+                "Moss drops one single emerald on the counter between them."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the opening \"Don't buy that.\" hooked me fast, and Moss being a deadpan honest guy is kinda funny. \"It lost to a chicken\" got me. The ending is good, but it's a bit long and the diamond montage dragged. I'd stay to the end, but I probably wouldn't replay it."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "It's wood. It lost to a chicken.",
+                "You got robbed."
+              ],
+              "confusing": [
+                "Step one: hype! This sword slays dragons!",
+                "It was one emerald this morning."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the chicken part was funny and the door smacking Pip was good too. The ending got me because he spent ALL his diamonds and only got one emerald, lol. The half-price sign part was kinda confusing, but I stayed."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "It's wood. It lost to a chicken.",
+                "You got robbed."
+              ],
+              "confusing": [
+                "Step two: HALF-PRICE SALE!",
+                "Moss! One sale or you're FIRED!"
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Nothing scary or pushy, and there's no ask to buy anything. It's a harmless Minecraft skit with a mild lesson that lying to make a sale backfires. The \"fired\" yelling from the boss is a bit much, and the half-price sign trick is a little shady, but Moss calls it out. The ending is a decent punchline. It's pretty standard Shorts filler, but it's clean and fine on repeat."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor still has 2 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Moss tells customers the truth about the stock",
+            "premise": "Gramble needs Moss to sell his anvil-renamed junk, but Moss keeps telling customers what it really is. When Gramble yells \"make it all disappear,\" Moss throws the stock on the floor and Pip walks over it and picks everything up for free.",
+            "game": "minecraft",
+            "cast": [
+              "Moss",
+              "Gramble",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Moss! Three days. Zero sales.",
+                "action": "Inside a small wooden village shop. Moss stands behind a counter wearing a leather chestplate as an apron. Behind him: item frames holding items with floating custom names. Gramble (villager) stands beside him, glaring at the camera.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager 'hrmm'",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Your stuff is bad.",
+                "action": "Close on Moss, totally still. He doesn't look at Gramble.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "One Diamond Sword, please! The legendary one!",
+                "action": "Door bursts open, Pip sprints in and points at an item frame. Hover shows the name tag text 'Diamond Sword', but it's clearly an iron sword.",
+                "delivery": "[excited]",
+                "sfx": "door creak, running footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's iron. He renamed it on an anvil.",
+                "action": "Moss looks at the sword in the frame, then at Pip. Cut to an anvil in the corner of the shop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Oh.",
+                "action": "Pip slowly backs out of the door. Gramble turns his head toward Moss.",
+                "hold_after_s": 0.3,
+                "sfx": "door close"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay! The Golden Apple then!",
+                "action": "Door flies open again right away. Pip points at a frame labeled 'Golden Apple' that holds a normal red apple.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Regular apple.",
+                "action": "Moss doesn't move.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "But it's literally called Golden Ap\u2014",
+                "action": "Pip waves at the floating name tag text."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Hard cut to the anvil again, same angle as before.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "ENOUGH! Make all this stock disappear by sundown!",
+                "action": "Gramble gets right in Moss's face. Angry villager particles pop off him. Through the window the sun is setting.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager particles"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Moss shrugs.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss opens both chests and Q-drops every stack onto the floor. Swords, apples, 'Mystery Box' chests and a 'Dragon Egg' that is really a turtle egg all spill out and bob in a pile.",
+                "visual_only_s": 2,
+                "sfx": "rapid item-drop pops"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That is NOT what I mea\u2014",
+                "action": "Gramble stares at the item pile, then at Moss.",
+                "delivery": "[panicked]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip walks in through the door and across the pile. Every item zips into his inventory with the pickup sound. The floor is clean in one second.",
+                "visual_only_s": 1.5,
+                "sfx": "machine-gun item pickup pops"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait. It's FREE?!",
+                "action": "Pip's hotbar is full. He spins around, overjoyed.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "It disappeared.",
+                "action": "Moss turns to Gramble, perfectly calm.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "You're FIRED.",
+                "action": "Gramble shakes his head and angry particles pour out.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Finally.",
+                "action": "Moss takes off the leather chestplate and walks out the door.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5,
+                "sfx": "door close"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss! I got a DIAMOND sword!",
+                "action": "Outside the shop. Pip runs up to Moss holding the 'Diamond Sword' (iron) high.",
+                "delivery": "[excited]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Moss keeps walking without turning around. Pip looks down at the sword.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 33.3,
+            "fails": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.05s / 5 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Moss tells customers the truth about the stock",
+            "premise": "Gramble needs Moss to sell his anvil-renamed junk, but Moss keeps telling customers what it really is. When Gramble yells \"make it all disappear,\" Moss dumps the stock on the floor and Pip's item pickup takes it all for free.",
+            "game": "minecraft",
+            "cast": [
+              "Moss",
+              "Gramble",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Zero sales, Moss!",
+                "action": "Frame 0: Gramble (villager) already nose-to-nose with Moss behind a wooden shop counter. Moss wears a leather chestplate as an apron. Item frames on the wall behind them hold items with floating custom names.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager 'hrmm'",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Your stuff is bad.",
+                "action": "Close on Moss, totally still. He doesn't look at Gramble.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "One Diamond Sword! The legendary one!",
+                "action": "Door bursts open and Pip sprints in, pointing at an item frame. The hover name reads 'Diamond Sword', but it's clearly an iron sword.",
+                "sfx": "door creak, running footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's iron. He renamed it on an anvil.",
+                "action": "Moss looks at the sword, then at Pip. Cut to an anvil in the corner of the shop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Oh.",
+                "action": "Pip slowly backs out the door. Gramble turns his head toward Moss.",
+                "hold_after_s": 0.3,
+                "sfx": "door close"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay! The Golden Apple then!",
+                "action": "Door flies open again right away. Pip points at a frame labeled 'Golden Apple' that holds a normal red apple."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Regular apple.",
+                "action": "Moss doesn't move.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "But it's literally called Golden Ap\u2014",
+                "action": "Pip waves at the floating name text."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Hard cut to the anvil, same angle as before.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "ENOUGH! Make this stock disappear by sundown!",
+                "action": "Gramble gets in Moss's face with angry villager particles. Through the window the sun is setting.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager particles"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Moss shrugs.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss opens both chests and Q-drops every stack onto the floor. Swords, apples, 'Mystery Box' chests and a 'Dragon Egg' (really a turtle egg) spill out and bob in a pile.",
+                "visual_only_s": 2,
+                "sfx": "rapid item-drop pops"
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That is NOT what I mea\u2014",
+                "action": "Gramble stares at the pile, then at Moss.",
+                "delivery": "[panicked]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip walks back in through the door and across the pile. Every item zips into his inventory with the pickup sound. The floor is clean in one second.",
+                "visual_only_s": 1.5,
+                "sfx": "machine-gun item pickup pops"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait. It's FREE?!",
+                "action": "Pip's hotbar is full. He spins around, overjoyed."
+              },
+              {
+                "speaker": "Moss",
+                "line": "It disappeared.",
+                "action": "Moss turns to Gramble, perfectly calm.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "You're FIRED.",
+                "action": "Gramble shakes his head and angry particles pour out.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Finally.",
+                "action": "Moss takes off the leather chestplate and walks out the door.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5,
+                "sfx": "door close"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss! I got a DIAMOND sword!",
+                "action": "Outside the shop. Pip runs up to Moss holding the 'Diamond Sword' (iron) high."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Moss keeps walking without turning around. Pip looks down at the sword.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 31.8,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 12.1,
+              "swipe_reason": "At \"Regular apple.\" the viewer gets the same joke as the sword, but smaller. An apple renamed \"Golden Apple\" is a weaker fake than an iron sword renamed \"Diamond Sword,\" so the second beat goes down when it should go up. A bored 11-year-old has already guessed the pattern and leaves before the stock dump at 18.6s.",
+              "issues": [
+                {
+                  "quote": "Okay! The Golden Apple then!",
+                  "problem": "Flat escalation. The second fake is less impressive than the first, so the runner shrinks instead of growing. The best fake in the script, the turtle egg renamed 'Dragon Egg,' is wasted in a background pile.",
+                  "fix": "Pip: \"Okay! The DRAGON EGG then!\" (points at a frame holding a turtle egg) / Moss [deadpan]: \"Turtle egg.\" / Pip: \"But it's literally called Dragon Eg\u2014\" / Moss [deadpan]: \"Anvil.\" Replace the turtle egg in the 18.6s dump with the apple."
+                },
+                {
+                  "quote": "That's iron. He renamed it on an anvil.",
+                  "problem": "Explains the joke. It takes 3.4 seconds and over-states the setup, while the cut to the anvil already shows it. This is also the slowest stretch of the first 10 seconds, which is where retention is decided.",
+                  "fix": "Moss [deadpan]: \"That's iron. Anvil.\" Then hard cut to the anvil. This puts the runner word in place from the first use and cuts the beat to about 1.5s."
+                }
+              ],
+              "best_line": "It disappeared.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Moss [deadpan]: \"Your stuff is bad.\"",
+                  "Pip: \"Wait. It's FREE?!\""
+                ],
+                "confusing": [
+                  "Moss [deadpan]: \"That's iron. He renamed it on an anvil.\""
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ok the start is good, Moss just saying \"Your stuff is bad.\" to his boss is funny and gets me in right away. The anvil thing is a solid running joke, and the ending \"Anvil.\" button works. It's a bit long and the middle drags, but I'd probably stick around. I'd maybe send it to a friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Wait. It's FREE?!",
+                  "Moss [deadpan]: \"Anvil.\""
+                ],
+                "confusing": [
+                  "That's iron. He renamed it on an anvil.",
+                  "Make this stock disappear by sundown!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The grumpy villager yelling got me to stay, and the part where Pip grabs everything and it's FREE was funny. The anvil thing took a bit to get, but Moss saying 'Anvil.' again at the end was kinda funny."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [],
+                "confusing": [
+                  "Pip: \"Wait. It's FREE?!\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft shop sketch. The shouting is cartoonish, and the only \"scam\" is a renamed iron sword that gets called out. There's no scary content and no pushy buying. The deadpan \"Anvil.\" gag is a decent running joke, and it's fine on repeat. Moss is a bit snarky to his boss, but it's mild. It's slightly above generic filler because of the callback structure."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 12.1s of 31.8s",
+              "editor still has 2 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Moss tells customers the truth about the stock",
+            "premise": "Gramble needs Moss to sell his anvil-renamed junk, but Moss keeps telling customers what it really is. When Gramble yells \"make it disappear,\" Moss dumps the stock on the floor and Pip's item pickup takes all of it for free.",
+            "game": "minecraft",
+            "cast": [
+              "Moss",
+              "Gramble",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Zero sales, Moss!",
+                "action": "Frame 0: Gramble (a villager) is already nose-to-nose with Moss behind a wooden shop counter. Moss wears a leather chestplate as an apron. Item frames on the wall behind them hold items with floating custom names.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager 'hrmm'",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Your stuff is bad.",
+                "action": "Close on Moss, totally still. He doesn't look at Gramble.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "One Diamond Sword! The legendary one!",
+                "action": "The door bursts open and Pip sprints in, pointing at an item frame. The hover name reads 'Diamond Sword', but it's clearly an iron sword.",
+                "sfx": "door creak, running footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "That's iron. Anvil.",
+                "action": "Moss glances at the sword. Hard cut to an anvil in the corner of the shop.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Oh.",
+                "action": "Pip slowly backs out the door. Gramble turns his head toward Moss.",
+                "sfx": "door close",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay! The DRAGON EGG then!",
+                "action": "The door flies open again right away. Pip points at a frame labeled 'Dragon Egg' that holds a small turtle egg.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Turtle egg.",
+                "action": "Moss doesn't move.",
+                "delivery": "[deadpan]"
+              },
+              {
+                "speaker": "Pip",
+                "line": "But it's literally called Dragon Eg\u2014",
+                "action": "Pip waves at the floating name text."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Hard cut to the anvil from the same angle as before.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "ENOUGH! Make this stock DISAPPEAR!",
+                "action": "Gramble gets in Moss's face with angry villager particles, waving at both chests behind the counter.",
+                "delivery": "[shouting]",
+                "sfx": "angry villager particles"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Moss shrugs.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss opens both chests and Q-drops every stack onto the floor. Fake swords, 'Golden Apples' (red apples), 'Mystery Box' chests and the 'Dragon Egg' spill out and bob in a pile.",
+                "sfx": "rapid item-drop pops",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That is NOT what I mea\u2014",
+                "action": "Gramble stares at the pile, then at Moss.",
+                "delivery": "[panicked]"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip walks back in through the door and across the pile. Every item zips into his inventory with the pickup sound. The floor is clean in one second.",
+                "sfx": "machine-gun item pickup pops",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Wait. It's FREE?!",
+                "action": "Pip's hotbar is full. He spins around, overjoyed."
+              },
+              {
+                "speaker": "Moss",
+                "line": "It disappeared.",
+                "action": "Moss turns to Gramble, perfectly calm.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Gramble",
+                "line": "You're FIRED.",
+                "action": "Gramble shakes his head and angry particles pour out.",
+                "delivery": "[shouting]"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Finally.",
+                "action": "Moss takes off the leather chestplate and walks out the door.",
+                "delivery": "[deadpan]",
+                "sfx": "door close",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Moss! I got a DRAGON EGG!",
+                "action": "Outside the shop, Pip runs up to Moss holding the turtle egg high over his head."
+              },
+              {
+                "speaker": "Moss",
+                "line": "Anvil.",
+                "action": "Moss keeps walking without turning around. Pip looks down at the tiny egg.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 29.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 18,
+              "swipe_reason": "The item dump hooks attention, then Gramble's 2.2s clich\u00e9 cut-off line 'That is NOT what I mea\u2014' stalls momentum right before the vacuum payoff.",
+              "issues": [
+                {
+                  "quote": "Your stuff is bad.",
+                  "problem": "Weak hook / generic line: vague, doesn't establish the premise or Moss's want in the first 3 seconds, and leaves 'Finally.' with no setup.",
+                  "fix": "Moss [deadpan]: \"Because I won't lie to them.\""
+                },
+                {
+                  "quote": "That is NOT what I mea\u2014",
+                  "problem": "Clich\u00e9 filler that steps on the visual: 2.2s of dead reaction before the best gag.",
+                  "fix": "Gramble [panicked]: \"NOT LIKE TH\u2014\" (0.8s), hard cut to Pip walking in."
+                },
+                {
+                  "quote": "It disappeared.",
+                  "problem": "Explaining the joke: it recaps what the audience just watched instead of reframing it.",
+                  "fix": "Moss [deadpan]: \"Zero stock.\" (calls back to 'Zero sales, Moss!' as a bookend)"
+                }
+              ],
+              "best_line": "Anvil.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "It disappeared.",
+                  "Wait. It's FREE?!"
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is instantly in your face, and Moss saying \"Your stuff is bad.\" with zero energy got me to stay. Dumping all the stock on the floor because the boss said \"disappear\" is so petty, and \"It disappeared.\" is the best line. The anvil thing works as a running joke, and the ending \"Anvil.\" was fine. I'd probably send it to one friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Wait. It's FREE?!",
+                  "Anvil."
+                ],
+                "confusing": [
+                  "That's iron. Anvil."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The yelling at the start got me, and Pip is funny when he runs in and grabs everything. I didn't get why \"Anvil\" means fix it at first, but the ending was good when Pip had the tiny egg. I'd probably stay, but I wouldn't watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Wait. It's FREE?!",
+                  "It disappeared."
+                ],
+                "confusing": [
+                  "Make this stock DISAPPEAR!",
+                  "Anvil."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft sketch. There's no scary stuff, no buying pitch, and the yelling is cartoonish. Moss is a bit snippy (\"Your stuff is bad\") and the boss gets fired, but nobody gets hurt. The deadpan \"Anvil\" gag is repetitive, and a few jokes will go over a 9-year-old's head. The \"Anvil\" bit seems to mean repairing or combining items, which doesn't match the scam-stock joke, so the premise is a little muddled. It's decent filler, and I'd be fine with it on repeat, but I wouldn't remember it."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 18s of 29.0s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Moss tells customers the truth about the stock",
+          "premise": "Gramble needs Moss to sell his anvil-renamed junk, but Moss keeps telling customers what it really is. When Gramble yells \"make it disappear,\" Moss dumps the stock on the floor and Pip's item pickup takes all of it for free.",
+          "game": "minecraft",
+          "cast": [
+            "Moss",
+            "Gramble",
+            "Pip"
+          ],
+          "beats": [
+            {
+              "speaker": "Gramble",
+              "line": "Zero sales, Moss!",
+              "action": "Frame 0: Gramble (a villager) is already nose-to-nose with Moss behind a wooden shop counter. Moss wears a leather chestplate as an apron. Item frames on the wall behind them hold items with floating custom names.",
+              "delivery": "[shouting]",
+              "sfx": "angry villager 'hrmm'",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Your stuff is bad.",
+              "action": "Close on Moss, totally still. He doesn't look at Gramble.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "One Diamond Sword! The legendary one!",
+              "action": "The door bursts open and Pip sprints in, pointing at an item frame. The hover name reads 'Diamond Sword', but it's clearly an iron sword.",
+              "sfx": "door creak, running footsteps"
+            },
+            {
+              "speaker": "Moss",
+              "line": "That's iron. Anvil.",
+              "action": "Moss glances at the sword. Hard cut to an anvil in the corner of the shop.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Oh.",
+              "action": "Pip slowly backs out the door. Gramble turns his head toward Moss.",
+              "sfx": "door close",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Okay! The DRAGON EGG then!",
+              "action": "The door flies open again right away. Pip points at a frame labeled 'Dragon Egg' that holds a small turtle egg.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Turtle egg.",
+              "action": "Moss doesn't move.",
+              "delivery": "[deadpan]"
+            },
+            {
+              "speaker": "Pip",
+              "line": "But it's literally called Dragon Eg\u2014",
+              "action": "Pip waves at the floating name text."
+            },
+            {
+              "speaker": "Moss",
+              "line": "Anvil.",
+              "action": "Hard cut to the anvil from the same angle as before.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Gramble",
+              "line": "ENOUGH! Make this stock DISAPPEAR!",
+              "action": "Gramble gets in Moss's face with angry villager particles, waving at both chests behind the counter.",
+              "delivery": "[shouting]",
+              "sfx": "angry villager particles"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay.",
+              "action": "Moss shrugs.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Moss opens both chests and Q-drops every stack onto the floor. Fake swords, 'Golden Apples' (red apples), 'Mystery Box' chests and the 'Dragon Egg' spill out and bob in a pile.",
+              "sfx": "rapid item-drop pops",
+              "visual_only_s": 2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "That is NOT what I mea\u2014",
+              "action": "Gramble stares at the pile, then at Moss.",
+              "delivery": "[panicked]"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip walks back in through the door and across the pile. Every item zips into his inventory with the pickup sound. The floor is clean in one second.",
+              "sfx": "machine-gun item pickup pops",
+              "visual_only_s": 1.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Wait. It's FREE?!",
+              "action": "Pip's hotbar is full. He spins around, overjoyed."
+            },
+            {
+              "speaker": "Moss",
+              "line": "It disappeared.",
+              "action": "Moss turns to Gramble, perfectly calm.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Gramble",
+              "line": "You're FIRED.",
+              "action": "Gramble shakes his head and angry particles pour out.",
+              "delivery": "[shouting]"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Finally.",
+              "action": "Moss takes off the leather chestplate and walks out the door.",
+              "delivery": "[deadpan]",
+              "sfx": "door close",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Moss! I got a DRAGON EGG!",
+              "action": "Outside the shop, Pip runs up to Moss holding the turtle egg high over his head."
+            },
+            {
+              "speaker": "Moss",
+              "line": "Anvil.",
+              "action": "Moss keeps walking without turning around. Pip looks down at the tiny egg.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 29.0,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 18,
+            "swipe_reason": "The item dump hooks attention, then Gramble's 2.2s clich\u00e9 cut-off line 'That is NOT what I mea\u2014' stalls momentum right before the vacuum payoff.",
+            "issues": [
+              {
+                "quote": "Your stuff is bad.",
+                "problem": "Weak hook / generic line: vague, doesn't establish the premise or Moss's want in the first 3 seconds, and leaves 'Finally.' with no setup.",
+                "fix": "Moss [deadpan]: \"Because I won't lie to them.\""
+              },
+              {
+                "quote": "That is NOT what I mea\u2014",
+                "problem": "Clich\u00e9 filler that steps on the visual: 2.2s of dead reaction before the best gag.",
+                "fix": "Gramble [panicked]: \"NOT LIKE TH\u2014\" (0.8s), hard cut to Pip walking in."
+              },
+              {
+                "quote": "It disappeared.",
+                "problem": "Explaining the joke: it recaps what the audience just watched instead of reframing it.",
+                "fix": "Moss [deadpan]: \"Zero stock.\" (calls back to 'Zero sales, Moss!' as a bookend)"
+              }
+            ],
+            "best_line": "Anvil.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "It disappeared.",
+                "Wait. It's FREE?!"
+              ],
+              "confusing": [],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay the start is instantly in your face, and Moss saying \"Your stuff is bad.\" with zero energy got me to stay. Dumping all the stock on the floor because the boss said \"disappear\" is so petty, and \"It disappeared.\" is the best line. The anvil thing works as a running joke, and the ending \"Anvil.\" was fine. I'd probably send it to one friend, but I wouldn't replay it."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Wait. It's FREE?!",
+                "Anvil."
+              ],
+              "confusing": [
+                "That's iron. Anvil."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The yelling at the start got me, and Pip is funny when he runs in and grabs everything. I didn't get why \"Anvil\" means fix it at first, but the ending was good when Pip had the tiny egg. I'd probably stay, but I wouldn't watch it again."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Wait. It's FREE?!",
+                "It disappeared."
+              ],
+              "confusing": [
+                "Make this stock DISAPPEAR!",
+                "Anvil."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft sketch. There's no scary stuff, no buying pitch, and the yelling is cartoonish. Moss is a bit snippy (\"Your stuff is bad\") and the boss gets fired, but nobody gets hurt. The deadpan \"Anvil\" gag is repetitive, and a few jokes will go over a 9-year-old's head. The \"Anvil\" bit seems to mean repairing or combining items, which doesn't match the scam-stock joke, so the premise is a little muddled. It's decent filler, and I'd be fine with it on repeat, but I wouldn't remember it."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 18s of 29.0s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A status reversal: the character who is in charge ends up the butt of the joke, set up from the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "Moss is too honest to work at Gramble's shop",
+            "premise": "Gramble hires Moss and tells him to never tell customers the truth, but Moss's honesty stops every sale until Gramble loses the whole shop to Pip for two emeralds.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Moss",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Rule one: never tell them the truth.",
+                "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing a finger at Moss, who wears a leather chestplate dyed brown as an apron. A sign above reads 'GRAMBLE'S FINE GOODS'.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, blank face, holding nothing.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "One legendary sword, please!",
+                "action": "Door swings open, Pip bursts in and slaps the counter. An item frame behind the counter holds a glinting enchanted wooden sword.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Ah! Forged by ancient\u2014",
+                "action": "Gramble spreads his arms dramatically toward the item frame.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood.",
+                "action": "Moss takes the sword out of the frame, hover text shows 'Wooden Sword, Unbreaking I'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. The golden apple!",
+                "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Potato. He renamed it.",
+                "action": "Moss holds it up, the hover text reads 'Golden Apple' but the item is clearly a potato. Cut to an anvil in the corner.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Gramble",
+                "line": "MOSS!",
+                "action": "Gramble jumps in place behind the counter.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, what's this whole shop worth?",
+                "action": "Pip leans on the counter, squinting around the room.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Honestly? Two emeralds. Roof leaks.",
+                "action": "Moss looks straight up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It does NOT lea\u2014",
+                "action": "Gramble turns to protest.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A water block flows down through a gap in the ceiling and lands on Gramble's head, pushing him back a block.",
+                "sfx": "water splash",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip slaps exactly two emeralds onto the counter. Moss calmly hands Pip the 'GRAMBLE'S FINE GOODS' sign.",
+                "sfx": "item drop clink x2",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That's not how shops wor\u2014",
+                "action": "Soaked Gramble reaching for the sign.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip stands behind the counter. Gramble is now in front of it wearing the brown leather apron. Moss leans in the doorway.",
+                "sfx": "record scratch",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: never tell them the truth.",
+                "action": "Pip jabs a finger at Gramble, same pose Gramble had in frame 0.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "...Okay.",
+                "action": "Close on Gramble, dripping, defeated.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Moss",
+                "line": "One golden apple.",
+                "action": "Moss steps up to the counter as a customer.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It's a potato.",
+                "action": "Gramble holds up the renamed potato without thinking, then freezes. Pip slowly turns to stare at him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 29.2,
+            "fails": [
+              "hook too slow: first beat ends at 2.79s / 7 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.79s / 7 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "Moss is too honest to work at Gramble's shop",
+            "premise": "Gramble hires Moss with one rule, lie to customers, but Moss's honesty kills every sale until Gramble loses the whole shop to Pip for two emeralds.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Moss",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Rule one: we lie.",
+                "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing a finger at Moss, who wears a brown-dyed leather chestplate as an apron. Sign above: 'GRAMBLE'S FINE GOODS'.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, blank face, holding nothing.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "One legendary sword, please!",
+                "action": "Door swings open, Pip bursts in and slaps the counter. Item frame behind the counter holds a glinting enchanted wooden sword.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Ah! Forged by ancient\u2014",
+                "action": "Gramble spreads his arms dramatically toward the item frame.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood.",
+                "action": "Moss takes the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. The golden apple!",
+                "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "He renamed a potato.",
+                "action": "Moss holds it up: hover text reads 'Golden Apple' but the item is clearly a potato. Quick cut to an anvil in the corner.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Gramble",
+                "line": "MOSS!",
+                "action": "Gramble jumps in place behind the counter.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Okay, what's this whole shop worth?",
+                "action": "Pip leans on the counter, squinting around the room.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Two emeralds. Roof leaks.",
+                "action": "Moss looks straight up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It does NOT lea\u2014",
+                "action": "Gramble turns to protest.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A water block flows down through a gap in the ceiling onto Gramble's head, pushing him back a block.",
+                "sfx": "water splash",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip slaps exactly two emeralds onto the counter. Moss calmly hands Pip the 'GRAMBLE'S FINE GOODS' sign.",
+                "sfx": "item drop clink x2",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "That's not how shops wor\u2014",
+                "action": "Soaked Gramble reaching for the sign.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip behind the counter. Gramble in front of it wearing the brown leather apron. Moss leans in the doorway.",
+                "sfx": "record scratch",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: we lie.",
+                "action": "Pip jabs a finger at Gramble, exact same pose as frame 0.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "...Okay.",
+                "action": "Close on Gramble, dripping, defeated.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Moss",
+                "line": "One golden apple.",
+                "action": "Moss steps up to the counter as a customer.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It's a potato.",
+                "action": "Gramble holds up the renamed potato without thinking, then freezes. Pip slowly turns to stare at him.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 26.6,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "\"Rule one: we lie.\" is a clear, funny hook that lands before 2s. Each joke is bigger than the last (the sword is wood, the apple is a renamed potato, then the whole shop gets sold), and the role flip at 20s gives a reason to stay. The weakest spot is 10.49\u201312.71, where Pip's line takes 2.2s and nothing funny happens. That's the only place a swipe is likely.",
+              "issues": [
+                {
+                  "quote": "Gramble [deadpan]: \"It's a potato.\"",
+                  "problem": "The last line is a guessable twist with no reason behind it. Once the roles flip, kids will expect Gramble to tell the truth, and he has lied for the whole video, so blurting it out 'without thinking' doesn't make sense. The ending works but is flat.",
+                  "fix": "Gramble [grandly]: \"Ah! Forged by ancient\u2014\" [beat, deflates] \"...it's a potato.\" (He starts his old lie and gives up halfway, reusing his own line from 03.83. Then Pip turns slowly to stare.)"
+                },
+                {
+                  "quote": "Pip: \"Okay, what's this whole shop worth?\"",
+                  "problem": "The jump to buying the whole shop is slow and has no reason. The line takes 2.2s, matches the rhythm of Pip's earlier lines, and nothing makes Pip want the shop. This is the swipe risk.",
+                  "fix": "Pip: \"Forget the apple. What's the SHOP worth?\""
+                },
+                {
+                  "quote": "Quick cut to an anvil in the corner.",
+                  "problem": "The anvil cut explains a joke that's already landed. The hover text and the line already make the joke, and the cut eats into the 0.3s hold where the laugh should happen.",
+                  "fix": "Cut the anvil shot. Stay on Moss holding up the potato for the full hold, then hard cut to Gramble [panicked]: \"MOSS!\""
+                }
+              ],
+              "best_line": "Two emeralds. Roof leaks.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "He renamed a potato.",
+                  "It's a potato."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay the start is kinda slow, but \"Rule one: we lie\" with Moss just going \"Okay\" hooked me enough. The ending where Gramble gets flipped and says \"It's a potato.\" is actually good, it's the same setup coming back around. I'd probably send it to one friend, but I wouldn't replay it."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "He renamed a potato.",
+                  "It's a potato."
+                ],
+                "confusing": [
+                  "That's not how shops wor\u2014"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Ha, the potato one is funny, and the water falling on grumpy Gramble is good. Then Gramble has to lie at the end and gets it wrong, which is a good ending. I watched it all the way through but I wouldn't watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "He renamed a potato.",
+                  "It's a potato."
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft skit: a lying shopkeeper gets out-honested and loses his shop, with a neat callback ending. \"Rule one: we lie\" is a cartoon gag, and the honest kid is the one who wins, so I'm not worried. Nothing scary, nothing mean, and no buy-this pushing. It's tidy and a bit clever for a Short, so I'd be fine with it on repeat. It's still mostly a quick Minecraft gag, so I'd forget it soon."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "Moss is too honest to work at Gramble's shop",
+            "premise": "Gramble hires Moss with one rule, lie to customers, but Moss's honesty kills every sale until Gramble loses his whole shop to Pip for two emeralds.",
+            "game": "minecraft",
+            "cast": [
+              "Gramble",
+              "Moss",
+              "Pip"
+            ],
+            "beats": [
+              {
+                "speaker": "Gramble",
+                "line": "Rule one: we lie.",
+                "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing toward Moss, who wears a brown-dyed leather chestplate as an apron. Sign above: 'GRAMBLE'S FINE GOODS'.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Moss",
+                "line": "Okay.",
+                "action": "Close on Moss, blank face, empty hands.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "One legendary sword, please!",
+                "action": "Door swings open, Pip bursts in and slaps the counter. Item frame behind the counter holds a glinting enchanted wooden sword.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Ah! Forged by ancient\u2014",
+                "action": "Gramble spreads his arms grandly toward the item frame.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "It's wood.",
+                "action": "Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Pip",
+                "line": "Fine. The golden apple!",
+                "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "He renamed a potato.",
+                "action": "Moss holds it up toward camera: hover text reads 'Golden Apple', item is clearly a potato. Stay on this shot for the whole hold.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Gramble",
+                "line": "MOSS!",
+                "action": "Hard cut: Gramble jumping in place behind the counter.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Forget the apple. What's the SHOP worth?",
+                "action": "Pip leans over the counter right into Moss's face.",
+                "delivery": "",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Moss",
+                "line": "Two emeralds. Roof leaks.",
+                "action": "Moss slowly looks straight up.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "It does NOT lea\u2014",
+                "action": "Gramble turns to protest, standing under a gap in the ceiling.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "A water block pours through the ceiling gap onto Gramble's head, pushing him back a block.",
+                "sfx": "water splash",
+                "visual_only_s": 1.2,
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+                "sfx": "item drop clink x2",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "You can't sell MY sh\u2014",
+                "action": "Soaked Gramble lunging for the sign.",
+                "delivery": "[panicked]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip behind the counter. Gramble in front of it, wearing the brown leather apron, still dripping. Moss in the doorway.",
+                "sfx": "record scratch",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Rule one: we lie.",
+                "action": "Pip jabs toward Gramble, exact same framing and pose as frame 0.",
+                "delivery": "[shouting]",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Gramble",
+                "line": "...Okay.",
+                "action": "Close on Gramble, dripping, defeated.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Moss",
+                "line": "One legendary sword.",
+                "action": "Moss walks up to the counter as a customer, completely straight-faced.",
+                "delivery": "[deadpan]",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Gramble",
+                "line": "Ah! Forged by ancient\u2014 ...it's wood.",
+                "action": "Gramble spreads his arms grandly toward the item frame, same move as before, then his arms drop halfway through. Pip turns slowly to stare at him.",
+                "delivery": "[sighs]",
+                "hold_after_s": 0.8
+              }
+            ],
+            "ending": "button"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 28.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 10.6,
+              "swipe_reason": "After \"MOSS!\", Pip pivots to a question nothing set up (\"What's the SHOP worth?\"). It's the longest line in the script at 2.6s and gets no laugh, so the honesty-per-item rhythm stalls for a beat.",
+              "issues": [
+                {
+                  "quote": "Forget the apple. What's the SHOP worth?",
+                  "problem": "Unmotivated pivot. Pip has no reason to ask about the shop, so the setup for the \"two emeralds\" joke isn't connected to anything before it and the line just sits there.",
+                  "fix": "Pip: \"Ugh. What's the CHEAPEST thing in here?\" / Moss [deadpan]: \"The shop. Two emeralds. Roof leaks.\""
+                },
+                {
+                  "quote": "Gramble [sighs]: \"Ah! Forged by ancient\u2014 ...it's wood.\"",
+                  "problem": "Wrong delivery tag. If he sighs from the start, the payoff is gone. The joke only works if he goes fully grand, matching Gramble's earlier pitch, and then deflates.",
+                  "fix": "Gramble [grand, then flat]: \"Ah! Forged by ancient\u2014\" [beat] [deadpan] \"...it's wood.\""
+                },
+                {
+                  "quote": "You can't sell MY sh\u2014",
+                  "problem": "With a record scratch right after \"sh\u2014\", viewers will hear it as a bleeped swear. That's a brand-safety risk for 8\u201314-year-olds and it pulls attention away from the cut to the new shop.",
+                  "fix": "Gramble [panicked]: \"That's MY SIG\u2014\""
+                }
+              ],
+              "best_line": "He renamed a potato.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"He renamed a potato.\"",
+                  "\"Ah! Forged by ancient\u2014 ...it's wood.\""
+                ],
+                "confusing": [
+                  "Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Okay, \\\"Rule one: we lie\\\" with a deadpan \\\"Okay.\\\" hooked me enough to stay. The potato line got me, and the ending where Gramble becomes Moss and says \\\"it's wood\\\" is a good payoff. It's a bit long, though, and I wouldn't replay it. I might send it to one friend."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "He renamed a potato.",
+                  "Ah! Forged by ancient\u2014 ...it's wood."
+                ],
+                "confusing": [
+                  "Two emeralds. Roof leaks.",
+                  "Rule one: we lie."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "The potato part was funny, and the water falling on grumpy Gramble was even better. Then he got stuck wearing the apron, and that felt like the mean guy getting what he had coming. I stayed to the end, but I wouldn't watch it again."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "He renamed a potato.",
+                  "Ah! Forged by ancient\u2014 ...it's wood."
+                ],
+                "confusing": [
+                  "Rule one: we lie."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Harmless Minecraft shop gag with a tidy callback ending. The \"rule one: we lie\" scam-shop premise is played as a joke, and the liar gets his comeuppance. Nothing scary, mean, or pushy about buying things. It's still a pretty standard, formulaic Minecraft skit, so it's fine on repeat but forgettable."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor predicts a swipe at 10.6s of 28.0s",
+              "editor still has 3 quoted issue(s) open at 7/10"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "Moss is too honest to work at Gramble's shop",
+          "premise": "Gramble hires Moss with one rule, lie to customers, but Moss's honesty kills every sale until Gramble loses his whole shop to Pip for two emeralds.",
+          "game": "minecraft",
+          "cast": [
+            "Gramble",
+            "Moss",
+            "Pip"
+          ],
+          "beats": [
+            {
+              "speaker": "Gramble",
+              "line": "Rule one: we lie.",
+              "action": "Frame 0: inside a small oak-plank shop. Gramble (villager) behind the counter, jabbing toward Moss, who wears a brown-dyed leather chestplate as an apron. Sign above: 'GRAMBLE'S FINE GOODS'.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Moss",
+              "line": "Okay.",
+              "action": "Close on Moss, blank face, empty hands.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "One legendary sword, please!",
+              "action": "Door swings open, Pip bursts in and slaps the counter. Item frame behind the counter holds a glinting enchanted wooden sword.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Ah! Forged by ancient\u2014",
+              "action": "Gramble spreads his arms grandly toward the item frame.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "It's wood.",
+              "action": "Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Pip",
+              "line": "Fine. The golden apple!",
+              "action": "Pip points at a second item frame holding an item named 'Golden Apple'.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "He renamed a potato.",
+              "action": "Moss holds it up toward camera: hover text reads 'Golden Apple', item is clearly a potato. Stay on this shot for the whole hold.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Gramble",
+              "line": "MOSS!",
+              "action": "Hard cut: Gramble jumping in place behind the counter.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Forget the apple. What's the SHOP worth?",
+              "action": "Pip leans over the counter right into Moss's face.",
+              "delivery": "",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Moss",
+              "line": "Two emeralds. Roof leaks.",
+              "action": "Moss slowly looks straight up.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "It does NOT lea\u2014",
+              "action": "Gramble turns to protest, standing under a gap in the ceiling.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "A water block pours through the ceiling gap onto Gramble's head, pushing him back a block.",
+              "sfx": "water splash",
+              "visual_only_s": 1.2,
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Pip slaps exactly two emeralds on the counter. Moss calmly takes down the 'GRAMBLE'S FINE GOODS' sign and hands it to Pip.",
+              "sfx": "item drop clink x2",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "You can't sell MY sh\u2014",
+              "action": "Soaked Gramble lunging for the sign.",
+              "delivery": "[panicked]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Cut: same shop, new sign reads 'PIP'S LEGENDARY GOODS'. Pip behind the counter. Gramble in front of it, wearing the brown leather apron, still dripping. Moss in the doorway.",
+              "sfx": "record scratch",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Pip",
+              "line": "Rule one: we lie.",
+              "action": "Pip jabs toward Gramble, exact same framing and pose as frame 0.",
+              "delivery": "[shouting]",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Gramble",
+              "line": "...Okay.",
+              "action": "Close on Gramble, dripping, defeated.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Moss",
+              "line": "One legendary sword.",
+              "action": "Moss walks up to the counter as a customer, completely straight-faced.",
+              "delivery": "[deadpan]",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "Gramble",
+              "line": "Ah! Forged by ancient\u2014 ...it's wood.",
+              "action": "Gramble spreads his arms grandly toward the item frame, same move as before, then his arms drop halfway through. Pip turns slowly to stare at him.",
+              "delivery": "[sighs]",
+              "hold_after_s": 0.8
+            }
+          ],
+          "ending": "button"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 28.0,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 10.6,
+            "swipe_reason": "After \"MOSS!\", Pip pivots to a question nothing set up (\"What's the SHOP worth?\"). It's the longest line in the script at 2.6s and gets no laugh, so the honesty-per-item rhythm stalls for a beat.",
+            "issues": [
+              {
+                "quote": "Forget the apple. What's the SHOP worth?",
+                "problem": "Unmotivated pivot. Pip has no reason to ask about the shop, so the setup for the \"two emeralds\" joke isn't connected to anything before it and the line just sits there.",
+                "fix": "Pip: \"Ugh. What's the CHEAPEST thing in here?\" / Moss [deadpan]: \"The shop. Two emeralds. Roof leaks.\""
+              },
+              {
+                "quote": "Gramble [sighs]: \"Ah! Forged by ancient\u2014 ...it's wood.\"",
+                "problem": "Wrong delivery tag. If he sighs from the start, the payoff is gone. The joke only works if he goes fully grand, matching Gramble's earlier pitch, and then deflates.",
+                "fix": "Gramble [grand, then flat]: \"Ah! Forged by ancient\u2014\" [beat] [deadpan] \"...it's wood.\""
+              },
+              {
+                "quote": "You can't sell MY sh\u2014",
+                "problem": "With a record scratch right after \"sh\u2014\", viewers will hear it as a bleeped swear. That's a brand-safety risk for 8\u201314-year-olds and it pulls attention away from the cut to the new shop.",
+                "fix": "Gramble [panicked]: \"That's MY SIG\u2014\""
+              }
+            ],
+            "best_line": "He renamed a potato.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "\"He renamed a potato.\"",
+                "\"Ah! Forged by ancient\u2014 ...it's wood.\""
+              ],
+              "confusing": [
+                "Moss pulls the sword out of the frame; hover text shows 'Wooden Sword, Unbreaking I'."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Okay, \\\"Rule one: we lie\\\" with a deadpan \\\"Okay.\\\" hooked me enough to stay. The potato line got me, and the ending where Gramble becomes Moss and says \\\"it's wood\\\" is a good payoff. It's a bit long, though, and I wouldn't replay it. I might send it to one friend."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "He renamed a potato.",
+                "Ah! Forged by ancient\u2014 ...it's wood."
+              ],
+              "confusing": [
+                "Two emeralds. Roof leaks.",
+                "Rule one: we lie."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "The potato part was funny, and the water falling on grumpy Gramble was even better. Then he got stuck wearing the apron, and that felt like the mean guy getting what he had coming. I stayed to the end, but I wouldn't watch it again."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "He renamed a potato.",
+                "Ah! Forged by ancient\u2014 ...it's wood."
+              ],
+              "confusing": [
+                "Rule one: we lie."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Harmless Minecraft shop gag with a tidy callback ending. The \"rule one: we lie\" scam-shop premise is played as a joke, and the liar gets his comeuppance. Nothing scary, mean, or pushy about buying things. It's still a pretty standard, formulaic Minecraft skit, so it's fine on repeat but forgettable."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor predicts a swipe at 10.6s of 28.0s",
+            "editor still has 3 quoted issue(s) open at 7/10"
+          ]
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V3",
+      "V1",
+      "V2"
+    ],
+    "points": {
+      "V1": 2.5,
+      "V2": 0.5,
+      "V3": 3.0
+    },
+    "inconsistent_rate": 0.17,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "inconsistent"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      }
+    ]
+  }
+}

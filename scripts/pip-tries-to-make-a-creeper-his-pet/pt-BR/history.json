@@ -1,0 +1,644 @@
+[
+  {
+    "round": 0,
+    "script": {
+      "title": "Pip tries to make a creeper his pet",
+      "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+      "game": "minecraft",
+      "cast": [
+        "Pip",
+        "Moss"
+      ],
+      "beats": [
+        {
+          "speaker": "Pip",
+          "line": "[shouting] Meu pet creeper!",
+          "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+          "delivery": "Excited, proud, building to the last word.",
+          "hold_after_s": 0,
+          "sfx": "creeper footsteps"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Não.",
+          "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+          "delivery": "Flat, instant, no emotion.",
+          "hold_after_s": 0.4,
+          "sfx": "cat purr"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Lobo ama osso. Creeper é um lobo verde.",
+          "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+          "delivery": "Confident, like he's explaining something obvious. Small hit on 'verde'.",
+          "hold_after_s": 0,
+          "sfx": "item toss, soft bonk"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+          "delivery": "SFX: creeper hiss, then explosion.",
+          "visual_only_s": 1.3,
+          "hold_after_s": 0.3,
+          "sfx": "creeper hiss, explosion"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Passo dois: pet tem que ter nome.",
+          "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+          "delivery": "Unbothered, upbeat, carrying on as if nothing happened.",
+          "hold_after_s": 0,
+          "sfx": "name tag ding"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Ainda é creeper.",
+          "action": "Moss doesn't move. The cat blinks.",
+          "delivery": "Flat, unimpressed.",
+          "hold_after_s": 0.3,
+          "sfx": ""
+        },
+        {
+          "speaker": "Pip",
+          "line": "Viu? Ele me ama.",
+          "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+          "delivery": "Soft, proud, a little smug.",
+          "hold_after_s": 0.6,
+          "sfx": ""
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Espera.",
+          "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+          "delivery": "Flat, calm, knowing.",
+          "hold_after_s": 0.2,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+          "delivery": "SFX: explosion wipes out the wheat farm.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.3,
+          "sfx": "explosion, item pops"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Passo três: pet dorme dentro. Mr. Snuggles Segundo!",
+          "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+          "delivery": "Cheerful, grandly introduces the name like a show host.",
+          "hold_after_s": 0,
+          "sfx": "door creak"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+          "delivery": "SFX: bed click, in-game message appears.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0,
+          "sfx": "bed click"
+        },
+        {
+          "speaker": "Pip",
+          "line": "[whispers] Não é monstro. É família.",
+          "action": "Pip turns to face the creeper standing beside the bed.",
+          "delivery": "Tender, emotional whisper, dramatic pause before 'família'.",
+          "hold_after_s": 0,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+          "delivery": "SFX: silence, then explosion destroys the house.",
+          "visual_only_s": 1.5,
+          "hold_after_s": 0.4,
+          "sfx": "explosion, then a single falling block"
+        },
+        {
+          "speaker": "Pip",
+          "line": "[sighs] Passo quatro: creeper mais calmo.",
+          "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+          "delivery": "Defeated, but still not giving up.",
+          "hold_after_s": 0.2,
+          "sfx": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+          "delivery": "SFX: cat meow, creeper footsteps walking away.",
+          "visual_only_s": 2,
+          "hold_after_s": 0,
+          "sfx": "cat meow, creeper footsteps fading"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Gato.",
+          "action": "Close on Moss petting the cat. He doesn't look up.",
+          "delivery": "Flat, doesn't look up.",
+          "hold_after_s": 0.8,
+          "sfx": "cat purr"
+        }
+      ],
+      "ending": "punchline",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "Line 2: There's no English wordplay here, so I translated it close to the original. 'Lobo verde' keeps the punch word ('verde') last. The syllable count matches the English (about 13).",
+      "Lines 4 and 9: The name tag on screen says 'Mr. Snuggles' / 'Mr. Snuggles the Second' and the footage can't change, so I kept the English name. Only 'the Second' became 'Segundo', so the audio still matches the tag. Brazilian kids are used to English mob and pet names in-game.",
+      "Line 7: I used 'Espera' (3 syllables) instead of a literal 'espera por isso', which sounds unnatural. It keeps the deadpan line just as short as the English.",
+      "Line 11: I dropped 'Ele' ('Não é monstro. É família.') to stay within the syllable limit and keep 'família' last.",
+      "Line 13: The English punch is 'calmer creeper'. In Portuguese the adjective goes after the noun, so 'calmo' lands last, which is the key word here. I cut 'find' ('encontrar') to fit the syllable count.",
+      "Line 15: 'Gato' is the natural word. The Minecraft fact behind the joke, that creepers run away from cats, is the same in Brazil, so nothing needed replacing.",
+      "I kept 'creeper' and 'pet' in English, since that's how Brazilian players actually say them. I left out filler slang ('mano', 'tipo') so lines wouldn't get longer than the English."
+    ],
+    "fit": {
+      "passed": false,
+      "fails": [
+        "beat 5: 7 syllables vs 4 in English: \"[deadpan] Ainda é creeper.\"",
+        "beat 15: 4 syllables vs 1 in English: \"[deadpan] Gato.\""
+      ],
+      "warnings": [],
+      "runtime_s": 32.8,
+      "source_runtime_s": 29.6
+    },
+    "review": {
+      "editor": {
+        "sounds": "traduzido",
+        "issues": [
+          {
+            "quote": "Mr. Snuggles Segundo!",
+            "problem": "Nome em inglês com número em português soa traduzido. A criança brasileira não entende 'Snuggles', e a graça de dar um nome fofo a um bicho que explode se perde.",
+            "fix": "Passo três: pet dorme em casa. Fofinho Segundo! (e trocar o name tag na tela para 'Fofinho' / 'Fofinho Segundo')"
+          },
+          {
+            "quote": "Passo três: pet dorme dentro.",
+            "problem": "'Dorme dentro' ficou incompleto, cara de 'sleep inside' traduzido palavra por palavra. Brasileiro fala 'dentro de casa' ou 'em casa'.",
+            "fix": "Passo três: pet dorme em casa."
+          },
+          {
+            "quote": "Espera.",
+            "problem": "'Wait for it' cria expectativa. 'Espera.' sozinho parece um pedido para parar, e o suspense antes da explosão some.",
+            "fix": "Espera só."
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Creeper é um lobo verde.",
+          "Não é monstro. É família."
+        ],
+        "sounds_translated": [
+          "Passo dois: pet tem que ter nome.",
+          "Passo três: pet dorme dentro. Mr. Snuggles Segundo!"
+        ],
+        "send_to_friend": true,
+        "reaction": "Não pulei, kkk. Já começa com o Pip todo confiante andando de costas com o creeper atrás, e o Moss falando \"Não.\" seco me pegou. A lógica de \"creeper é lobo verde\" é tão errada que fica engraçada. O caos vai escalando: explode a plantação, depois a casa inteira. O final do \"Gato.\" é bom, porque o creeper vai embora do gato e não do Moss. Mandaria pro meu amigo que joga Minecraft. O \"Mr. Snuggles Segundo\" soou meio gringo, tipo tradução de \"the Second\", e o \"Passo dois/três\" também parece traduzido. Mas no geral é bom."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "beat 5: 7 syllables vs 4 in English: \"[deadpan] Ainda é creeper.\"",
+        "beat 15: 4 syllables vs 1 in English: \"[deadpan] Gato.\"",
+        "Brazilian editor says it sounds translated",
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['Passo dois: pet tem que ter nome.', 'Passo três: pet dorme dentro. Mr. Snuggles Segundo!']"
+      ]
+    }
+  },
+  {
+    "round": 1,
+    "script": {
+      "title": "Pip tries to make a creeper his pet",
+      "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+      "game": "minecraft",
+      "cast": [
+        "Pip",
+        "Moss"
+      ],
+      "beats": [
+        {
+          "speaker": "Pip",
+          "line": "Meu pet creeper!",
+          "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+          "delivery": "[shouting] Excited and proud, building up to the last word.",
+          "hold_after_s": 0,
+          "sfx": "creeper footsteps"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Não.",
+          "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+          "delivery": "[deadpan] Flat and instant, no emotion.",
+          "hold_after_s": 0.4,
+          "sfx": "cat purr"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Lobo ama osso. Creeper é um lobo verde.",
+          "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+          "delivery": "Confident, like he's explaining something obvious. Small hit on 'verde'.",
+          "hold_after_s": 0,
+          "sfx": "item toss, soft bonk"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+          "delivery": "SFX: creeper hiss, then explosion.",
+          "visual_only_s": 1.3,
+          "hold_after_s": 0.3,
+          "sfx": "creeper hiss, explosion"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Fase dois: pet tem que ter nome.",
+          "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+          "delivery": "Unbothered and upbeat, carrying on as if nothing happened. Say 'Fase dois' like a game announcer.",
+          "hold_after_s": 0,
+          "sfx": "name tag ding"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Ainda é creeper.",
+          "action": "Moss doesn't move. The cat blinks.",
+          "delivery": "[deadpan] Flat and unimpressed. Run 'ainda é' together ('aindé') so it lands in 4 syllables.",
+          "hold_after_s": 0.3,
+          "sfx": ""
+        },
+        {
+          "speaker": "Pip",
+          "line": "Viu? Ele me ama.",
+          "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+          "delivery": "Soft, proud, a little smug. Run 'me ama' together.",
+          "hold_after_s": 0.6,
+          "sfx": ""
+        },
+        {
+          "speaker": "Moss",
+          "line": "Pera só.",
+          "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+          "delivery": "[deadpan] Flat, calm, knowing. Slight hold before 'só' to build suspense.",
+          "hold_after_s": 0.2,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+          "delivery": "SFX: explosion wipes out the wheat farm.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.3,
+          "sfx": "explosion, item pops"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Fase três: pet dorme em casa. Mr. Snuggles Dois!",
+          "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+          "delivery": "Cheerful, introducing the name grandly like a movie sequel trailer. Cute, squeaky stress on 'Snuggles', big hit on 'Dois'.",
+          "hold_after_s": 0,
+          "sfx": "door creak"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+          "delivery": "SFX: bed click, in-game message appears.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0,
+          "sfx": "bed click"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Não é monstro. É família.",
+          "action": "Pip turns to face the creeper standing beside the bed.",
+          "delivery": "[whispers] Tender, emotional whisper, dramatic pause before 'família'.",
+          "hold_after_s": 0,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+          "delivery": "SFX: silence, then explosion destroys the house.",
+          "visual_only_s": 1.5,
+          "hold_after_s": 0.4,
+          "sfx": "explosion, then a single falling block"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Fase quatro: creeper mais calmo.",
+          "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+          "delivery": "[sighs] Defeated but still not giving up.",
+          "hold_after_s": 0.2,
+          "sfx": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+          "delivery": "SFX: cat meow, creeper footsteps walking away.",
+          "visual_only_s": 2,
+          "hold_after_s": 0,
+          "sfx": "cat meow, creeper footsteps fading"
+        },
+        {
+          "speaker": "Moss",
+          "line": "Gato.",
+          "action": "Close on Moss petting the cat. He doesn't look up.",
+          "delivery": "[deadpan] Flat, doesn't look up. Short and clipped.",
+          "hold_after_s": 0.8,
+          "sfx": "cat purr"
+        }
+      ],
+      "ending": "punchline",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "Timing gate (beats 5 and 15): the gate was counting the bracket tag, so '[deadpan]' added 2 syllables to every line it was in. I moved all ElevenLabs tags ([shouting], [deadpan], [whispers], [sighs]) to the start of the delivery field. That matches the English script, where the tag sits next to the speaker and not inside the quote. If your TTS pipeline reads only the line field, put the tag back in front when you send it, but leave it out of syllable counts.",
+      "Beat 15: 'Gato' is 2 syllables against 1 for 'Cat'. No 1-syllable Portuguese word means cat, and the payoff only works if it's the cat, so I kept it and marked it to be said short. Spoken, it takes about as long as 'Cat.'",
+      "Beat 5: I kept 'Ainda é creeper' because it's natural and 'creeper' stays last. It comes in at 4 syllables only if 'ainda é' is run together ('aindé'), so that's in the delivery note.",
+      "Beat 7: I changed 'Espera.' to 'Pera só.' It's the casual form of 'espera só', so it keeps the suspense the editor asked for and stays at 3 syllables, same as 'Wait for it'.",
+      "Beats 4, 9 and 13: I changed 'Passo dois/três/quatro' to 'Fase dois/três/quatro'. Brazilian gamers say 'fase' for a level, so the plan sounds like a game being played instead of a translated step-by-step list.",
+      "Beat 9: I changed 'pet dorme dentro' to 'pet dorme em casa', as the editor asked.",
+      "Beat 9: I did NOT switch to 'Fofinho', even though the editor suggested it, because the name tag text on screen is already recorded ('Mr. Snuggles' / 'Mr. Snuggles the Second') and can't change. Pip would be saying a different name from the one kids can read. Instead I replaced 'the Second' with 'Dois!', the way Brazilian kids talk about sequels ('Mr. Snuggles Dois!'). That removes the translated-sounding 'Segundo' and adds a sequel joke. The cute-name joke now comes from the cute, squeaky delivery of 'Snuggles'. If the team can ever add a localized name tag or subtitle in edit, 'Fofinho' / 'Fofinho Dois' would be the better choice.",
+      "Kept unchanged because they got laughs: 'Creeper é um lobo verde.' and 'Não é monstro. É família.'"
+    ],
+    "fit": {
+      "passed": true,
+      "fails": [],
+      "warnings": [],
+      "runtime_s": 30.7,
+      "source_runtime_s": 29.6
+    },
+    "review": {
+      "editor": {
+        "sounds": "natural",
+        "issues": [
+          {
+            "quote": "Não é monstro. É família.",
+            "problem": "Piada perdida na adaptação: a fala responde à mensagem do jogo, mas o ON SCREEN continua em inglês ('there are monsters nearby'). A criança não lê 'monstros' e o 'Não é monstro' fica sem sentido. O mesmo vale para as plaquinhas 'Mr. Snuggles' em inglês.",
+            "fix": "Mantenha a fala e troque o texto da tela pela mensagem do Minecraft em português: 'Você não pode descansar agora; há monstros por perto.' Nomeie os creepers como 'Sr. Fofinho' e 'Sr. Fofinho Dois', e a fala fica 'Fase três: pet dorme em casa. Sr. Fofinho Dois!'"
+          },
+          {
+            "quote": "Lobo ama osso. Creeper é um lobo verde.",
+            "problem": "Soa traduzido e perde graça: sem o 'basically', o Pip parece afirmar um fato em vez de inventar uma lógica furada. 'Lobo ama osso' soa travado. Uma criança diria 'adora' e 'tipo'.",
+            "fix": "Lobo adora osso. Creeper é tipo um lobo verde."
+          },
+          {
+            "quote": "Fase quatro: creeper mais calmo.",
+            "problem": "Ficou sem o verbo e perdeu o sentido: parece que o creeper mais calmo é a recompensa da fase, e não um plano novo do Pip. 'Fase' também lembra nível de jogo em vez de 'passo'.",
+            "fix": "Fase quatro: achar um creeper mais calmo."
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Creeper é um lobo verde.",
+          "Não é monstro. É família."
+        ],
+        "sounds_translated": [
+          "Pera só.",
+          "Fase dois: pet tem que ter nome.",
+          "Ainda é creeper."
+        ],
+        "send_to_friend": true,
+        "reaction": "Não pulei, kkk. Começa já com o Pip confiante demais e o creeper atrás dele. \"Creeper é um lobo verde\" é a lógica de criança de 5 anos, eu riria. O Moss falando \"Não.\" seco também é bom. A explosão da plantação e da casa dá o caos que eu gosto. A piada do gato no final fecha bem: o gato afasta o creeper e o Moss só fala \"Gato.\" Mandaria pro meu amigo que joga Minecraft. \"Pera só\" soa meio estranho, a gente fala \"pera aí\". \"Fase dois: pet tem que ter nome\" é meio longo e travado. \"Ainda é creeper\" tá ok. A parte do meio demora um pouco, mas a explosão sempre vem a tempo."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['Pera só.', 'Fase dois: pet tem que ter nome.', 'Ainda é creeper.']"
+      ]
+    }
+  },
+  {
+    "round": 2,
+    "script": {
+      "title": "Pip tries to make a creeper his pet",
+      "premise": "Pip wants a pet creeper and tries three taming plans that each blow up something bigger, while Moss sits safely beside his cat the whole time.",
+      "game": "minecraft",
+      "cast": [
+        "Pip",
+        "Moss"
+      ],
+      "beats": [
+        {
+          "speaker": "Pip",
+          "line": "[shouting] Meu pet creeper!",
+          "action": "Frame 0, tight shot: Pip walks backwards across a grassy yard with a creeper two blocks behind him. His small wooden house and wheat farm are in the background.",
+          "delivery": "Excited and proud, building up to the last word.",
+          "hold_after_s": 0,
+          "sfx": "creeper footsteps"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Não.",
+          "action": "Hard cut to Moss on a stair-block bench by the fence, with a tamed orange cat sitting beside him.",
+          "delivery": "Flat and instant, no emotion.",
+          "hold_after_s": 0.4,
+          "sfx": "cat purr"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Lobo adora osso. Creeper é tipo lobo verde.",
+          "action": "Pip holds up a bone and tosses it. The bone bounces off the creeper's head.",
+          "delivery": "Confident, like he's explaining something obvious. Run 'lobo adora osso' together ('lobadoraosso'). Light stress on 'tipo', small hit on 'verde'.",
+          "hold_after_s": 0,
+          "sfx": "item toss, soft bonk"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The creeper hisses and flashes while Pip sprints away. The explosion leaves a hole in the oak fence.",
+          "delivery": "SFX: creeper hiss, then explosion.",
+          "visual_only_s": 1.3,
+          "hold_after_s": 0.3,
+          "sfx": "creeper hiss, explosion"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Passo dois: todo pet tem nome.",
+          "action": "A second creeper walks up. Pip uses a name tag on it and 'Mr. Snuggles' floats above its head.",
+          "delivery": "Unbothered and upbeat, carrying on as if nothing happened. Say 'Passo dois' like he's reading a tutorial.",
+          "hold_after_s": 0,
+          "sfx": "name tag ding"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Ainda é creeper.",
+          "action": "Moss doesn't move. The cat blinks.",
+          "delivery": "Flat and unimpressed. Run 'ainda é' together ('aindé') so it lands in about 4 syllables.",
+          "hold_after_s": 0.3,
+          "sfx": ""
+        },
+        {
+          "speaker": "Pip",
+          "line": "Viu? Ele me ama.",
+          "action": "Pip crouches right next to Mr. Snuggles beside the wheat farm. The creeper just stands there. No hiss.",
+          "delivery": "Soft, proud, a little smug. Run 'me ama' together.",
+          "hold_after_s": 0.6,
+          "sfx": ""
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Pera aí.",
+          "action": "Cut to Moss, who still hasn't moved. The cat's head turns toward the farm.",
+          "delivery": "Flat, calm, knowing. Say it as 'peraí', with a slight hold before 'aí' to build suspense.",
+          "hold_after_s": 0.2,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "The explosion wipes out the whole wheat farm. Loose wheat and seeds float in the crater.",
+          "delivery": "SFX: explosion wipes out the wheat farm.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0.3,
+          "sfx": "explosion, item pops"
+        },
+        {
+          "speaker": "Pip",
+          "line": "Passo três: pet dorme em casa. Mr. Snuggles Dois!",
+          "action": "Pip walks backwards through his front door. A third creeper, name-tagged 'Mr. Snuggles the Second', follows him in right up to his bed.",
+          "delivery": "Cheerful, introducing the name grandly like a movie sequel trailer. Say 'Mr. Snuggles' in English, cute and squeaky, big hit on 'Dois'.",
+          "hold_after_s": 0,
+          "sfx": "door creak"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Inside shot: Pip clicks the bed and the in-game message appears on screen: 'You may not rest now; there are monsters nearby.'",
+          "delivery": "SFX: bed click, in-game message appears.",
+          "visual_only_s": 1.2,
+          "hold_after_s": 0,
+          "sfx": "bed click"
+        },
+        {
+          "speaker": "Pip",
+          "line": "[whispers] Não é monstro. É família.",
+          "action": "Pip turns to face the creeper standing beside the bed.",
+          "delivery": "Tender, emotional whisper, dramatic pause before 'família'.",
+          "hold_after_s": 0,
+          "sfx": "creeper hiss"
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "Wide exterior shot of the house. A beat of silence, then the explosion blows the house away. Only the doorframe is left standing.",
+          "delivery": "SFX: silence, then explosion destroys the house.",
+          "visual_only_s": 1.5,
+          "hold_after_s": 0.4,
+          "sfx": "explosion, then a single falling block"
+        },
+        {
+          "speaker": "Pip",
+          "line": "[sighs] Passo quatro: achar um calminho.",
+          "action": "Pip stands in the crater holding one gunpowder, with smoke particles drifting around him.",
+          "delivery": "Defeated but still not giving up. Run 'quatro achar' together ('quatrachar'), soft hopeful lift on 'calminho'.",
+          "hold_after_s": 0.2,
+          "sfx": ""
+        },
+        {
+          "speaker": "SFX",
+          "line": "",
+          "action": "A fourth creeper walks toward Moss's bench. The cat meows. The creeper stops, turns around and slowly walks away.",
+          "delivery": "SFX: cat meow, creeper footsteps walking away.",
+          "visual_only_s": 2,
+          "hold_after_s": 0,
+          "sfx": "cat meow, creeper footsteps fading"
+        },
+        {
+          "speaker": "Moss",
+          "line": "[deadpan] Gato.",
+          "action": "Close on Moss petting the cat. He doesn't look up.",
+          "delivery": "Flat, doesn't look up. Short and clipped.",
+          "hold_after_s": 0.8,
+          "sfx": "cat purr"
+        }
+      ],
+      "ending": "punchline",
+      "lang": "pt-BR"
+    },
+    "notes": [
+      "I didn't take the editor's suggestion to change the on-screen text to 'Sr. Fofinho' and the Portuguese bed message. The footage is already recorded and can't change, so the audio has to match what's on screen. If the line said 'Sr. Fofinho' while the tag shows 'Mr. Snuggles', it would look like a mistake. So Pip says 'Mr. Snuggles Dois' to match the tag. English-sounding names like this are normal in Brazilian gaming videos.",
+      "The 'Não é monstro. É família.' line stays. Brazilian players who play the game in Portuguese already know the bed message 'há monstros por perto', and the shot shows the bed refusing while the creeper stands right there. So the joke still lands, even though the message on screen is in English. If you want, editing could add a small Portuguese caption over the message. That's a new layer on top of the video, not a change to the footage, and the line doesn't depend on it.",
+      "Beat 2: I took the editor's 'adora' and 'tipo', which bring back the made-up logic of 'basically'. I dropped 'um' to stay within the length limit (about 14 syllables against 12 in English), and 'verde' is still the last word.",
+      "I changed 'Fase' to 'Passo' in beats 4, 9 and 13. It's closer to 'Step', it doesn't sound like a game level, and it keeps the running list of steps going. Beat 4 also became the more natural 'todo pet tem nome', which fixes the stiff line the kid pointed out.",
+      "Beat 7: I changed 'Pera só' to 'Pera aí' (spoken 'peraí', 3 syllables), because the kid said 'pera só' sounds odd.",
+      "Beat 13: the editor's fix 'achar um creeper mais calmo' was about 12 syllables against 8 in English, which is too long. 'Achar um calminho' brings back the verb, so it's clearly Pip's new plan. 'Calminho' is a cute word kids would use, and it goes last as the punch word. It also skips repeating 'creeper', since a creeper is right there on screen."
+    ],
+    "fit": {
+      "passed": false,
+      "fails": [
+        "beat 5: 7 syllables vs 4 in English: \"[deadpan] Ainda é creeper.\"",
+        "beat 15: 4 syllables vs 1 in English: \"[deadpan] Gato.\""
+      ],
+      "warnings": [],
+      "runtime_s": 33.2,
+      "source_runtime_s": 29.6
+    },
+    "review": {
+      "editor": {
+        "sounds": "natural",
+        "issues": [
+          {
+            "quote": "Pera aí.",
+            "problem": "Piada perdida: 'Wait for it' quer dizer 'espera só pra ver o que vai acontecer'. 'Pera aí' quer dizer 'calma, deixa eu falar' e parece que o Moss está discordando, não prevendo a explosão.",
+            "fix": "Espera só."
+          },
+          {
+            "quote": "Passo quatro: achar um calminho.",
+            "problem": "Soa estranho: 'calminho' como substantivo fica torto e dá para ouvir 'um caminho'. A frase parece faltar uma palavra.",
+            "fix": "Passo quatro: achar um mais calminho."
+          },
+          {
+            "quote": "Passo três: pet dorme em casa. Mr. Snuggles Dois!",
+            "problem": "Termo de jogo e piada: a mensagem da cama está em inglês, mas no jogo em português é 'Você não pode descansar agora; há monstros por perto.' Sem ela, a piada 'Não é monstro' perde a força. 'Mr. Snuggles' em inglês e 'Dois' também tiram graça: 'Segundo' soa como rei e é mais engraçado.",
+            "fix": "Passo três: pet dorme em casa. Sr. Fofinho Segundo! (trocando a plaquinha e a mensagem da cama na tela para PT-BR)"
+          }
+        ],
+        "score": 7,
+        "voided_issues": []
+      },
+      "kid": {
+        "swipe_second": null,
+        "laughs": [
+          "Ainda é creeper.",
+          "Gato."
+        ],
+        "sounds_translated": [
+          "Lobo adora osso. Creeper é tipo lobo verde.",
+          "Passo dois: todo pet tem nome.",
+          "Mr. Snuggles Dois!",
+          "Pera aí.",
+          "Passo quatro: achar um calminho."
+        ],
+        "send_to_friend": true,
+        "reaction": "Não pulei, mano. O Pip confiante demais e o Moss sem expressão me pegaram logo de cara. \"Meu pet creeper!\" já abre no caos. O \"Ainda é creeper\" é seco demais, e o final com \"Gato.\" me matou, porque o gato resolve tudo e o Pip passa o vídeo inteiro sofrendo. Mandaria pra um amigo. Só achei esquisito \"Mr. Snuggles Dois\" e \"Pera aí\" separado, que parece meio traduzido. \"Passo quatro: achar um calminho\" também ficou meio estranho. Mas a explosão da casa com só a porta em pé é boa demais."
+      }
+    },
+    "decision": {
+      "ship": false,
+      "reasons": [
+        "beat 5: 7 syllables vs 4 in English: \"[deadpan] Ainda é creeper.\"",
+        "beat 15: 4 syllables vs 1 in English: \"[deadpan] Gato.\"",
+        "Brazilian editor has 3 open issue(s) at 7/10",
+        "kid flags translated-sounding lines: ['Lobo adora osso. Creeper é tipo lobo verde.', 'Passo dois: todo pet tem nome.', 'Mr. Snuggles Dois!', 'Pera aí.', 'Passo quatro: achar um calminho.']"
+      ]
+    }
+  }
+]
