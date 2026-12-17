@@ -47,7 +47,8 @@ BANNED = re.compile(r"\b(" + "|".join([
 
 CONSISTENCY = ("Each character keeps exactly the described look in every shot: same face, hair, outfit and colours "
                "from the first frame to the last. Hands with five fingers. Consistent screen direction. Every hit is "
-               "readable: wind-up, impact frame, reaction.")
+               "readable: wind-up, impact frame, reaction. One continuous location; each fighter keeps their side of the "
+               "frame and the camera never crosses the line between them; one attack at a time, never two at once.")
 AVOID = "blood, gore, text, logos, watermark, subtitles, extra characters, morphing faces, extra limbs"
 
 CONCEPTS = {
@@ -200,7 +201,7 @@ def video_prompt(c: dict) -> str:
     said = "\n".join(f"At {l['t']:g}s {R[l['who']]['name']} says in Brazilian Portuguese"
                      f"{' (' + l['delivery'] + ')' if l.get('delivery') else ''}: \"{l['pt']}\""
                      for l in c["lines"])
-    return (f"Hand-drawn 2D anime fight, sakuga style, {roster()['style']}, dynamic camera. Setting: {c['setting']}\n"
+    return (f"Hand-drawn 2D anime fight, sakuga style, {roster()['style']}, dynamic 3D camera sweeping around the fighters. Setting: {c['setting']}\n"
             f"Characters: {looks(c)}\nEffects: {effects(c)}\n{shots}\n{said}\nSound: {c['sound']}\n{CONSISTENCY}")
 
 

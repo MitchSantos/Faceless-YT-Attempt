@@ -1,6 +1,6 @@
 {
  "_note": "The only fighters the Kling pipeline may use. Ours, or Brazilian folklore in the public domain. 'look' is pasted verbatim into every image and video prompt so the model sees the same description every time; change it here, never per fight. 'signature' is each fighter's own colour and effect texture, pasted into every video prompt so no two powers look alike. 'moves' are their named specials; the name is shouted in Portuguese and shown as a title card in the edit (never as text inside the generated video).",
- "style": "Japanese 2D anime style, crisp clean linework, cel shading, vibrant colours",
+ "style": "dark cinematic 2D anime at the quality of a high-budget TV anime fight episode: thick ink-brush shading, elemental effects drawn like Japanese woodblock prints (curling ukiyo-e waves, flames and wind), glowing particles, rim lighting, heavy contrast, rough sketchy black-and-red impact frames, slight chromatic aberration on hits",
  "fighters": {
   "neide": {
    "name": "Dona Neide",
@@ -128,5 +128,6 @@
     }
    ]
   }
- }
+ },
+ "_style_note": "Describe the techniques, never name a show or studio: naming one makes the model copy its characters, and it's someone else's IP."
 }

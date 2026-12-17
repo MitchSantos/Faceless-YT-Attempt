@@ -189,3 +189,25 @@ Best moment (timestamp):
 - No blood; cartoon impact only.
 - It's openly AI-made. It belongs on its own channel, never on Cubópolis.
 - YouTube's synthetic-media label: needed for realistic content, not usually for anime. Check again at upload time.
+
+---
+
+## Fight 8: "Meia-noite no telhado" (Mestre Brisa vs Tio Brasa), epic style, 30 s
+
+The serious, high-budget look: night, rain, elemental effects drawn like woodblock prints. Four beats only, so it's never confusing. Describe the techniques; never name an anime or studio in a prompt.
+
+**Start frame** (make it in the new style; it sets the look for the whole video):
+
+> Vertical 9:16 dark cinematic 2D anime key frame, high-budget TV anime fight quality, thick ink-brush shading, rim lighting, heavy contrast. Night, light rain, a flat rooftop in a Brazilian hillside city, paper lanterns glowing, the sea and city lights far below. On the left, a capoeira master in his 40s, bare chest, white capoeira trousers with a corded belt, grey-streaked dreadlocks tied back, barefoot, in a low ginga stance, pale teal wind curling around his legs like brush strokes. On the right, a huge Brazilian uncle in his 50s, red-and-white striped apron over a tank top, thick moustache, flip-flops, holding a long iron skewer like a staff, its tip glowing orange, embers floating. They face each other. Low angle, rain catching the light.
+
+**Video** (30 s, start from that frame):
+
+> Hand-drawn 2D anime fight, sakuga style, dark cinematic 2D anime at the quality of a high-budget TV anime fight episode: thick ink-brush shading, elemental effects drawn like Japanese woodblock prints (curling ukiyo-e waves, flames and wind), glowing particles, rim lighting, heavy contrast, rough sketchy black-and-red impact frames, slight chromatic aberration on hits. Dynamic 3D camera sweeping around the fighters.
+> Effects: the capoeira master's wind is pale teal and white, drawn as calligraphy brush strokes that hang in the air for a moment. The uncle's fire is ember orange, drawn with glowing grill-grate lines and floating ember dots.
+> 0–6 s: Slow push-in through the rain. Silence, then a single berimbau twang. The skewer tip flares; the master's wind gathers around his feet.
+> 6–13 s: The uncle charges and shouts in Brazilian Portuguese: "Espeto em Brasa!" A red-hot thrust leaving a trail of embers. The master sways under it in slow motion, raindrops frozen in the air, then spins: "Meia-Lua de Vento!" A crescent of brush-stroke wind slices the fire trail in half. Both slide back to their sides.
+> 13–21 s: The uncle raises the skewer high and slams it down: "Churrasco Vulcânico!" The roof cracks into a giant glowing grill-grate pattern and pillars of fire erupt in a line toward the master. The master closes his eyes; the wind around him goes still.
+> 21–30 s: The master flips upside down into a spinning kick: "Rabo de Arraia." The wind takes the shape of a giant translucent stingray drawn in brush strokes and sweeps through the fire, putting it out. Black-and-red impact frame. Steam and rain. Both stand, breathing hard, and grin.
+> Sound: rain, berimbau, roaring fire, wind howl, deep taiko hits on each special, silence right before the finisher.
+> Each character keeps exactly the described look in every shot: same face, hair, outfit and colours from the first frame to the last. Hands with five fingers. Every hit is readable: wind-up, impact frame, reaction. One continuous location; each fighter keeps their side of the frame and the camera never crosses the line between them; one attack at a time, never two at once.
+> No blood, no gore, no text, no logos, no watermark, no subtitles, no extra characters, no morphing faces.

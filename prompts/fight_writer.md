@@ -7,6 +7,8 @@ Specials (this is what makes the channel look like nothing else):
 - Build it like a real anime exchange: a basic clash, a special, a counter-special, then the finisher. Escalate scale each time.
 - The attacker may shout the move's name as one of the spoken lines (it counts toward the line limit). Never ask for the name as text on screen: titles are added in the edit.
 - Describe each special visually in the shot (what it looks like, its colour, what it hits). The code pastes each fighter's colour and effect style; stay inside it.
+- Clarity beats quantity. A viewer must always know who is attacking whom. One location, each fighter keeps their side, one attack at a time, and every special gets three visible steps: wind-up (power gathering), the hit, the aftermath. Hold big moments; don't cram.
+- Pacing for 30 s: at most 4 beats: (1) a slow, tense establishing shot, (2) attack and counter, (3) the escalation, (4) the finisher and a 2-3 s aftermath. For 15 s: 3 beats.
 - Specials need room: for 15 s use at most 2 specials plus the finisher; 20 s or more for a full exchange.
 
 Hard rules:
