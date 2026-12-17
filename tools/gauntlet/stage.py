@@ -15,6 +15,7 @@ from pathlib import Path
 from . import gates, llm
 
 sys.path.insert(0, str(llm.ROOT / "tools/animation"))
+import setlist  # noqa: E402
 import timeline as T  # noqa: E402
 
 MUSIC = sorted(p.stem for p in (llm.ROOT / "vendor/kmilo93sd__agent-video-editor/skills/editing-videos/library/music").glob("*.mp3"))
@@ -60,7 +61,7 @@ You do NOT change any words. You decide, per beat: the shot, the actions, extra 
 Engine vocabulary (anything else will be rejected):
 - Shot kinds: close (face), reaction (listener's face), two (two characters), wide (everyone), low (low angle, for someone on the ground or a hero moment). "on" = the cast id the camera looks at, or "group". side = -1..1 swings the camera left/right; vary it so cutting back to the same person never looks identical. push = slow push-in (0.1 normal, 0.3 dramatic). whip_in = arrive with a whip pan (use for a surprise or a change of topic, at most twice).
 - Acts: pose(arg present|point|shrug|arms_up|hold_out|rest, hold seconds), look(arg = cast id), jump, nod, shake_head,
-  walk(arg = cast id to walk up to, or a place: door|center; dur seconds), step_back (startled), turn(arg = degrees, 0 = facing camera),
+  walk(arg = cast id to walk up to, or one of the PLACES ON THIS SET listed with the script; dur seconds), step_back (startled), turn(arg = degrees, 0 = facing camera),
   blink, wink, brows(arg up|flat|down), knocked_over (always lands on the back, face up), get_up (after being knocked over), frazzle (hair),
   and for Poppers only: hop(optional arg = cast id or place to hop toward), puff(dur), pop(back = seconds until it is back).
   A pop automatically knocks flat (and frazzles) every character within about 1.5 m of the Popper; they stay down until you add get_up.
@@ -105,7 +106,10 @@ def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
         if b.get("hold_after_s"):
             beat["hold"] = float(b["hold_after_s"])
         beats.append(beat)
-    return {"title": script["title"], "cast": cast, "beats": beats, "tail": 0.7}, errs
+    st_set = script.get("set") or setlist.DEFAULT
+    if st_set not in setlist.SETS:
+        errs.append(f"unknown set {st_set}")
+    return {"title": script["title"], "set": st_set, "cast": cast, "beats": beats, "tail": 0.7}, errs
 
 
 def numbered(script: dict) -> str:
@@ -140,7 +144,7 @@ def stage(script: dict, feedback: str | None = None, tries: int = 3, model: str 
     if errs:
         return {"stage": None, "errors": errs, "unstageable": []}
     ids = [c["id"] for c in base["cast"]]
-    user = (llm.fence("script", numbered(script)) + f"\nCAST IDS ON SET: {ids}\nNumber of beats: {len(base['beats'])} (#0-#{len(base['beats']) - 1}).\n")
+    user = (llm.fence("script", numbered(script)) + f"\nCAST IDS ON SET: {ids}\nSET: {base['set']}: {setlist.get(base['set'])['desc']}\nPLACES ON THIS SET: {sorted(setlist.places(base['set']))}\nNumber of beats: {len(base['beats'])} (#0-#{len(base['beats']) - 1}).\n")
     if feedback:
         user += "\n" + llm.fence("notes-from-the-frame-review-of-the-last-render", feedback) + "\nRe-stage to fix these notes.\n"
     user += "\nStage every beat."

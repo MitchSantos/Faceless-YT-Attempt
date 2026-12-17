@@ -26,6 +26,16 @@
         "cubopolis"
       ]
     },
+    "set": {
+      "type": "string",
+      "enum": [
+        "square",
+        "workshop",
+        "edge",
+        "glitch"
+      ],
+      "description": "cubopolis only: where the story happens (one set per Short)"
+    },
     "cast": {
       "type": "array",
       "items": {

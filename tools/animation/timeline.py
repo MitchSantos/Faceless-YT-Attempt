@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import setlist  # noqa: E402
 import voice  # noqa: E402
 
 MAX_SHOT = 2.0          # seconds; Shorts pacing (hypothesis, tune from retention)
@@ -33,7 +34,7 @@ ACTS = {
     "puff": None, "pop": None, "hop": None,
     "get_up": None, "step_back": None, "wink": None,
 }
-PLACES = {"door": (1.6, 4.2), "center": (0.4, 0.8)}   # door spot leaves room in front of the wall for a camera   # named spots on the square set
+PLACES = setlist.places("island")   # legacy default; each set has its own named spots (setlist.py)
 AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
             "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None}
 SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
@@ -46,6 +47,9 @@ class StageError(ValueError):
 def validate(stage: dict) -> list[str]:
     errs = []
     ids = {c["id"] for c in stage.get("cast", [])}
+    PL = setlist.places(stage.get("set"))
+    if stage.get("set") and stage["set"] not in setlist.SETS:
+        errs.append(f"unknown set {stage['set']}; sets: {sorted(setlist.SETS)}")
     for c in stage.get("cast", []):
         if c["id"] not in CHARACTERS | PROPS:
             errs.append(f"unknown cast id {c['id']}")
@@ -70,9 +74,9 @@ def validate(stage: dict) -> list[str]:
                 errs.append(f"beat {i}: act by {a.get('who')} not in cast")
             if a.get("do") == "look" and a.get("arg") not in ids:
                 errs.append(f"beat {i}: look needs arg = a cast id")
-            if a.get("do") == "walk" and not a.get("to") and a.get("arg") not in ids | set(PLACES):
-                errs.append(f"beat {i}: walk needs arg = a cast id or a place {sorted(PLACES)}")
-            if a.get("do") == "hop" and a.get("arg") and a["arg"] not in ids | set(PLACES):
+            if a.get("do") == "walk" and not a.get("to") and a.get("arg") not in ids | set(PL):
+                errs.append(f"beat {i}: walk needs arg = a cast id or a place of this set {sorted(PL)}")
+            if a.get("do") == "hop" and a.get("arg") and a["arg"] not in ids | set(PL):
                 errs.append(f"beat {i}: hop arg must be a cast id or place to hop toward")
             if a.get("do") == "turn":
                 try:
@@ -237,7 +241,7 @@ def plan(stage: dict) -> dict:
             sh["side"] = round([base, -base * 0.5, base * 0.4 + 0.2][n % 3], 2)
         seen[key] = n + 1
     shots = merged
-    return {"title": stage.get("title", ""), "end": end, "cast": stage["cast"], "beats": beats, "lines": lines,
+    return {"title": stage.get("title", ""), "set": stage.get("set") or setlist.DEFAULT, "end": end, "cast": stage["cast"], "beats": beats, "lines": lines,
             "shots": shots, "acts": acts, "sfx": sorted(sfx, key=lambda s: s["t"]), "music": stage.get("music")}
 
 

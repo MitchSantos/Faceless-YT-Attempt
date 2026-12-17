@@ -22,7 +22,7 @@ def sec(t: float) -> int:
 # ---------------------------------------------------------------- art style
 # plastic: smooth toy-like boxes (original look) | pixel: blocky pixel-textured surfaces, sharp cubes |
 # toon: flat matte colours, ink outlines, bigger heads. Pick with env CUBO_STYLE or set_style().
-STYLE = os.environ.get("CUBO_STYLE", "plastic")
+STYLE = os.environ.get("CUBO_STYLE", "roblox")
 
 
 def set_style(name: str):
@@ -342,8 +342,8 @@ class Character:
         poses = {
             "rest": ((0, 0, -0.05), (0, 0, 0.05)),
             "arms_up": ((0, 0, -2.6), (0, 0, 2.6)),
-            "present": ((-1.2, 0, -0.5), (-1.2, 0, 0.5)),       # both arms forward, showing something
-            "point": ((0, 0, -0.05), (-1.5, 0, 0.1)),
+            "present": ((-1.2, 0, -0.65), (-1.2, 0, 0.65)),       # both arms forward, showing something
+            "point": ((0, 0, -0.05), (-1.3, 0, 1.1)),         # forward and out to the side: never across the face
             "shrug": ((0, 0, -0.9), (0, 0, 0.9)),
             "hold_out": ((-1.35, 0, -0.25), (-1.35, 0, 0.25)),
         }
@@ -594,7 +594,7 @@ def world(seed: int = 1, size: int = 14):
 SHOT_SPECS = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
               "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
               "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
-              "down": (1.1, 24, 2.4, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
+              "down": (0.45, 24, 1.8, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
 
 
 def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float | None = None):
@@ -602,7 +602,7 @@ def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float 
     dist, lens, h, aim_dz = SHOT_SPECS[kind]
     tgt = target if isinstance(target, Vector) else Vector(target)
     if kind == "down":   # top-down on a face lying on the ground (camera above the body, looking at the face)
-        h = tgt.z + 2.4
+        h = tgt.z + 1.8   # nearly overhead, a little toward the body, so the face reads upright and unblocked
     elif kind == "floor":  # ground level, beyond the head, for someone face-down in the grass
         h = 0.35
     elif tgt.z < 1.2 and kind in ("close", "reaction", "low"):   # small or lying subject: get down to its level

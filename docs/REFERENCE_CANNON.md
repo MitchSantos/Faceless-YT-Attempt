@@ -36,4 +36,15 @@ Studied from the channel's Shorts list, cover frames and YouTube's auto-frames (
 - `tools/animation/avatar.py`: block avatars with R6-style proportions, a rounded cylinder head, Pillow-drawn decal faces (blink, talk and brows still animate), hair domes plus spikes/tufts/long hair, printed shirts (hoodie, leaf tee, overalls, apron), and per-character extras.
 - Enable with `CUBO_STYLE=roblox` (or `B.set_style("roblox")`). The director builds `avatar.Avatar` instead of `Character`.
 - Look: a blue game sky down to the horizon, a brighter sun, and the Standard view transform (no filmic desaturation).
-- Still to do: sets/props kits, bloom, VFX, narrated-story writer mode, caption style.
+- Still to do: bloom, VFX, narrated-story writer mode, caption style.
+
+## Progress: sets v1
+- `tools/animation/sets.py` builds every set from parts in code: boxes, cylinders, slanted-box roofs, decal signs. Tiling textures (brick, planks, pavers, cobble, grass, dirt, static) are drawn by Pillow and cached in `assets/textures/` (gitignored). Nothing is downloaded, so there are no licences to track.
+- Sets (canon places from the series bible):
+  - `square`: Bento's shop "MERCADO DO BENTO", fountain, houses, lamps, bench, mosaic
+  - `workshop`: Pip's, interior, with gears that turn all episode, a blueprint, the robot, a workbench
+  - `edge`: golden hour, cliff, sea of clouds, far islands, the Tall Tree lookout
+  - `glitch`: grey world, holes, floating tumbling cubes, a flickering cyan rift
+- `tools/animation/setlist.py` is the bpy-free registry (descriptions and named places). The writer picks `set` (schema field), the stager gets the set's places, the timeline validates walks/hops against them, the director builds the set.
+- Every set keeps the same acting area around the origin and an open front, so the speaker slots and camera logic work unchanged.
+- Default style is now `roblox`. Old timelines without `set` build the square.

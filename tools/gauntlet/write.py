@@ -22,7 +22,14 @@ def write(premise: str, game: str = "minecraft", feedback: str | None = None,
         user += "\nWrite the improved script."
     else:
         user += "\nWrite the script."
-    out = llm.call(llm.prompt("writer_cubopolis.md" if cubo else "writer.md"), user, SCHEMA, model=model)
+    system = llm.prompt("writer_cubopolis.md" if cubo else "writer.md")
+    if cubo:
+        import sys
+        sys.path.insert(0, str(llm.ROOT / "tools/animation"))
+        import setlist
+        system = system.replace("{SETS}", setlist.menu())
+    out = llm.call(system, user, SCHEMA, model=model)
     if cubo:
         out["lang"] = "pt-BR"   # written natively in Brazilian Portuguese
+        out.setdefault("set", "square")
     return out

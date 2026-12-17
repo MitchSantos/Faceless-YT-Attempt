@@ -18,7 +18,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import blocky as B  # noqa: E402
-from timeline import PLACES  # noqa: E402
+import setlist  # noqa: E402
 
 
 def make_character(cid, loc, face):
@@ -31,7 +31,9 @@ def make_character(cid, loc, face):
 def build(tl: dict, seed: int = 7):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rnd = random.Random(seed)
-    B.world()
+    import sets
+    built = sets.build(tl.get("set"), tl["end"])
+    PLACES = setlist.places(built)
     actors, props = {}, {}
     for c in tl["cast"]:
         if c["id"] == "bop":

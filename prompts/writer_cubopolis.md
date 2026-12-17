@@ -6,10 +6,12 @@ You output ONE script as JSON matching the schema. Set "game" to "cubopolis". "s
 
 WHAT THE ANIMATION CAN SHOW (the "action" column must use only this, or the beat cannot be made):
 - Cast on screen: Pip, Moss, Lumi, Bento, and Bop (a Popper). At most 3 characters plus Bop.
-- Place: the town square, with grass, a small house and trees. Nothing else exists yet: no shop interior, no tools, no buildings being built, no water, no TNT, no text on screen.
-- Characters can: talk, look at someone, nod, shake head, jump, walk up to someone or to the house door / the middle of the square, step back startled, turn, blink, wink, raise or lower brows, pose (present, point, shrug, arms_up, hold_out, rest), get knocked flat on their back (never face-down) and get back up, hair frazzled.
+- Place: pick ONE set for the whole Short in "set" (no scene changes yet). The sets and their named spots:
+{SETS}
+  Props in a set are scenery: nobody can pick them up, open them or use them. No water play, no TNT, no text on screen beyond the shop sign.
+- Characters can: talk, look at someone, nod, shake head, jump, walk up to someone or to one of the set's named spots, step back startled, turn, blink, wink, raise or lower brows, pose (present, point, shrug, arms_up, hold_out, rest), get knocked flat on their back (never face-down) and get back up, hair frazzled.
 - Bop can: hop (in place or toward someone), puff up, POP (a confetti burst that knocks flat whoever is close; he is fine a second later, per the poof rule).
-- Nobody can go inside the house, hold or carry things, or look straight into the camera (yet).
+- Nobody can go through a door, climb, hold or carry things, or look straight into the camera (yet).
 - Camera: close-up, reaction shot, two-shot, wide, low angle; snap zooms, shakes, whip pans. Cuts are free: write reactions as their own beats.
 - Sound: any sound effect (boing, squeak, pop, impact, whoosh, ding, fanfare stinger, error buzz...) and one music bed.
 If the joke needs something not on this list, find a different joke that the list CAN show. Limits breed better gags: faces, timing and reactions are the comedy.
