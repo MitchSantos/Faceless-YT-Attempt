@@ -1,0 +1,83 @@
+{
+ "first_impression": "For the first half-second, Pip is talking in a medium-wide shot, so his face is small. Then the camera whips into a blur. At 1.0s Moss walks right through the lens and hides Pip, and suddenly Pip is lying on the floor. A kid doesn't see what knocked him down, so the opening \"fourth word = floor\" joke is lost before it lands.",
+ "swipe_second": 19,
+ "issues": [
+  {
+   "t": 18.5,
+   "problem": "From 18.5s to 19.5s the picture is broken: the camera clips inside Pip's orange body, then the screen goes fully black for about 1.5s while the 'HOJE—' caption sits on black. This is where Bento's speech gets cut off, and it's also where viewers leave.",
+   "fix": "Remove the black frames. Hold the wide shot from 17.5s of Bento slamming face-down on the floor through 'hoje—', then cut straight to the Pip/Moss two-shot at 20.0s.",
+   "severity": "fatal"
+  },
+  {
+   "t": 16,
+   "problem": "Bento is the one saying 'Cidadãos de Cubópolis', but the shot is framed on Moss, who is silent. Bento is pushed off the right edge, and by 16.5s he's out of frame. Just before that, at 13.0–14.0s, we only see Bento's back while Moss's body fills the lens. The man who 'loves a speech' never gets a speech shot.",
+   "fix": "Use a low-angle medium close-up on Bento from the front, arms raised as he orates, from 15.4s to 17.0s. Then go wide so we see him hit the floor.",
+   "severity": "major"
+  },
+  {
+   "t": 1,
+   "problem": "Moss crosses right in front of the camera (1.0–1.5s) at the exact moment the fourth word knocks Pip over. At 2.0s Pip is just lying there. The cause-and-effect of the rule, which is the premise of the whole video, can't be read.",
+   "fix": "Open on a medium close-up of Pip talking, then cut to a locked wide shot with nobody between him and the lens, so we see him slammed to the floor on 'muito'. Then cut to the close-up of him lying on the floor at 3.5s.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "Pip's 'Votem em mim, eu—' should end with him getting floored again. Instead the cyan cube creature fills the frame at 26.5s, and at 27.0s a confetti burst hides everything. We never see Pip go down, so the 'nobody can make a speech' setup doesn't land.",
+   "fix": "Hold a medium shot on Pip from 25.0s to 26.0s and let him drop to the floor in frame. Only then cut to the confetti/Moss reveal.",
+   "severity": "major"
+  },
+  {
+   "t": 41,
+   "problem": "Pip's outburst 'Mano, isso é muito injusto!' is shown from behind with heavy motion blur (40.0–41.5s), so his face is never seen. A little earlier, at 36.0s, Bento's raised arm covers his own face on 'Libera os discursos!'.",
+   "fix": "Cut to a front close-up on Pip for 'injusto!', with the caption kept below his chin. For Bento at 35–37s, change the angle so his arm isn't in front of his face.",
+   "severity": "major"
+  },
+  {
+   "t": 55,
+   "problem": "The final punchline, 'o prefeito tá roncando até hoje', plays over a static wide shot of Pip in the distance, with Bento sliced off at the right edge. Nobody is snoring and nothing moves for 3.5s (53.5–57.0s). The payoff isn't shown at all.",
+   "fix": "Cut to a close-up of Bento asleep on the floor or in the mayor's chair, with z's or snore bubbles, for 'roncando'. End on that shot and trim the dead tail after 55.6s.",
+   "severity": "major"
+  }
+ ],
+ "best_moment": 33,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 18.5,
+   "problem": "From 18.5s to 19.5s the picture is broken: the camera clips inside Pip's orange body, then the screen goes fully black for about 1.5s while the 'HOJE—' caption sits on black. This is where Bento's speech gets cut off, and it's also where viewers leave.",
+   "fix": "Remove the black frames. Hold the wide shot from 17.5s of Bento slamming face-down on the floor through 'hoje—', then cut straight to the Pip/Moss two-shot at 20.0s.",
+   "severity": "fatal"
+  },
+  {
+   "t": 16,
+   "problem": "Bento is the one saying 'Cidadãos de Cubópolis', but the shot is framed on Moss, who is silent. Bento is pushed off the right edge, and by 16.5s he's out of frame. Just before that, at 13.0–14.0s, we only see Bento's back while Moss's body fills the lens. The man who 'loves a speech' never gets a speech shot.",
+   "fix": "Use a low-angle medium close-up on Bento from the front, arms raised as he orates, from 15.4s to 17.0s. Then go wide so we see him hit the floor.",
+   "severity": "major"
+  },
+  {
+   "t": 1,
+   "problem": "Moss crosses right in front of the camera (1.0–1.5s) at the exact moment the fourth word knocks Pip over. At 2.0s Pip is just lying there. The cause-and-effect of the rule, which is the premise of the whole video, can't be read.",
+   "fix": "Open on a medium close-up of Pip talking, then cut to a locked wide shot with nobody between him and the lens, so we see him slammed to the floor on 'muito'. Then cut to the close-up of him lying on the floor at 3.5s.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "Pip's 'Votem em mim, eu—' should end with him getting floored again. Instead the cyan cube creature fills the frame at 26.5s, and at 27.0s a confetti burst hides everything. We never see Pip go down, so the 'nobody can make a speech' setup doesn't land.",
+   "fix": "Hold a medium shot on Pip from 25.0s to 26.0s and let him drop to the floor in frame. Only then cut to the confetti/Moss reveal.",
+   "severity": "major"
+  },
+  {
+   "t": 41,
+   "problem": "Pip's outburst 'Mano, isso é muito injusto!' is shown from behind with heavy motion blur (40.0–41.5s), so his face is never seen. A little earlier, at 36.0s, Bento's raised arm covers his own face on 'Libera os discursos!'.",
+   "fix": "Cut to a front close-up on Pip for 'injusto!', with the caption kept below his chin. For Bento at 35–37s, change the angle so his arm isn't in front of his face.",
+   "severity": "major"
+  },
+  {
+   "t": 55,
+   "problem": "The final punchline, 'o prefeito tá roncando até hoje', plays over a static wide shot of Pip in the distance, with Bento sliced off at the right edge. Nobody is snoring and nothing moves for 3.5s (53.5–57.0s). The payoff isn't shown at all.",
+   "fix": "Cut to a close-up of Bento asleep on the floor or in the mayor's chair, with z's or snore bubbles, for 'roncando'. End on that shot and trim the dead tail after 55.6s.",
+   "severity": "major"
+  }
+ ]
+}
