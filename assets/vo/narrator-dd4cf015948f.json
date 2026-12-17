@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] Só um prefeito novo muda a regra.",
+ "tts": "[storyteller] Só um prefeito novo muda a regra. ...",
+ "file": "assets/vo/narrator-dd4cf015948f.mp3",
+ "duration": 2.116,
+ "speech_end": 2.0,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.173,
+   "e": 0.213
+  },
+  {
+   "w": "um",
+   "s": 0.222,
+   "e": 0.24
+  },
+  {
+   "w": "prefeito",
+   "s": 0.3,
+   "e": 0.72
+  },
+  {
+   "w": "novo",
+   "s": 0.8,
+   "e": 1.12
+  },
+  {
+   "w": "muda",
+   "s": 1.24,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.56,
+   "e": 1.6
+  },
+  {
+   "w": "regra.",
+   "s": 1.653,
+   "e": 2.0
+  }
+ ],
+ "caption": "Só um prefeito novo muda a regra.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 3
+ }
+}

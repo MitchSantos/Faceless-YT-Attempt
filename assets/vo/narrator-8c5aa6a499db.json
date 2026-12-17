@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[amused] E o prefeito tá roncando até hoje.",
+ "tts": "[amused] E o prefeito tá roncando até hoje. ...",
+ "file": "assets/vo/narrator-8c5aa6a499db.mp3",
+ "duration": 2.273,
+ "speech_end": 2.08,
+ "words": [
+  {
+   "w": "E",
+   "s": 0.072,
+   "e": 0.08
+  },
+  {
+   "w": "o",
+   "s": 0.12,
+   "e": 0.16
+  },
+  {
+   "w": "prefeito",
+   "s": 0.24,
+   "e": 0.72
+  },
+  {
+   "w": "tá",
+   "s": 0.773,
+   "e": 0.88
+  },
+  {
+   "w": "roncando",
+   "s": 0.92,
+   "e": 1.36
+  },
+  {
+   "w": "até",
+   "s": 1.42,
+   "e": 1.6
+  },
+  {
+   "w": "hoje.",
+   "s": 1.68,
+   "e": 2.08
+  }
+ ],
+ "caption": "E o prefeito tá roncando até hoje.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

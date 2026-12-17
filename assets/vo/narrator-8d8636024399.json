@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[dramatic] [slow] Sem discurso, ninguém vira prefeito. Nunca mais.",
+ "tts": "[dramatic] [slow] Sem discurso, ninguém vira prefeito. Nunca mais. ...",
+ "file": "assets/vo/narrator-8d8636024399.mp3",
+ "duration": 4.911,
+ "speech_end": 4.64,
+ "words": [
+  {
+   "w": "Sem",
+   "s": 0.223,
+   "e": 0.24
+  },
+  {
+   "w": "discurso,",
+   "s": 0.34,
+   "e": 1.2
+  },
+  {
+   "w": "ninguém",
+   "s": 1.4,
+   "e": 2.0
+  },
+  {
+   "w": "vira",
+   "s": 2.2,
+   "e": 2.56
+  },
+  {
+   "w": "prefeito.",
+   "s": 2.62,
+   "e": 3.64
+  },
+  {
+   "w": "Nunca",
+   "s": 3.75,
+   "e": 4.16
+  },
+  {
+   "w": "mais.",
+   "s": 4.24,
+   "e": 4.64
+  }
+ ],
+ "caption": "Sem discurso, ninguém vira prefeito. Nunca mais.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

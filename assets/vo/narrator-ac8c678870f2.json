@@ -1,0 +1,58 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [dramatic] Regra do prefeito Bento: três palavras, no máximo.",
+ "tts": "[storyteller] [dramatic] Regra do prefeito Bento: três palavras, no máximo. ...",
+ "file": "assets/vo/narrator-ac8c678870f2.mp3",
+ "duration": 3.709,
+ "speech_end": 3.48,
+ "words": [
+  {
+   "w": "Regra",
+   "s": 0.224,
+   "e": 0.4
+  },
+  {
+   "w": "do",
+   "s": 0.427,
+   "e": 0.48
+  },
+  {
+   "w": "prefeito",
+   "s": 0.52,
+   "e": 0.96
+  },
+  {
+   "w": "Bento:",
+   "s": 1.0,
+   "e": 1.68
+  },
+  {
+   "w": "três",
+   "s": 1.744,
+   "e": 2.0
+  },
+  {
+   "w": "palavras,",
+   "s": 2.06,
+   "e": 2.8
+  },
+  {
+   "w": "no",
+   "s": 2.827,
+   "e": 2.88
+  },
+  {
+   "w": "máximo.",
+   "s": 2.949,
+   "e": 3.48
+  }
+ ],
+ "caption": "Regra do prefeito Bento: três palavras, no máximo.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

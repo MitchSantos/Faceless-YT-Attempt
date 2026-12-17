@@ -1,0 +1,33 @@
+{
+ "who": "narrator",
+ "text": "[deadpan] Quarta palavra? Chão.",
+ "tts": "[deadpan] Quarta palavra? Chão. ...",
+ "file": "assets/vo/narrator-aad7fd86bf18.mp3",
+ "duration": 2.482,
+ "speech_end": 2.08,
+ "words": [
+  {
+   "w": "Quarta",
+   "s": 0.147,
+   "e": 0.32
+  },
+  {
+   "w": "palavra?",
+   "s": 0.4,
+   "e": 1.04
+  },
+  {
+   "w": "Chão.",
+   "s": 1.307,
+   "e": 2.08
+  }
+ ],
+ "caption": "Quarta palavra? Chão.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

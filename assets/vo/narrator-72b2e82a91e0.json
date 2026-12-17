@@ -1,0 +1,48 @@
+{
+ "who": "narrator",
+ "text": "[epic] [amused] O discurso mais curto da história.",
+ "tts": "[epic] [amused] O discurso mais curto da história. ...",
+ "file": "assets/vo/narrator-72b2e82a91e0.mp3",
+ "duration": 2.638,
+ "speech_end": 2.24,
+ "words": [
+  {
+   "w": "O",
+   "s": 0.076,
+   "e": 0.08
+  },
+  {
+   "w": "discurso",
+   "s": 0.16,
+   "e": 0.72
+  },
+  {
+   "w": "mais",
+   "s": 0.784,
+   "e": 1.04
+  },
+  {
+   "w": "curto",
+   "s": 1.12,
+   "e": 1.52
+  },
+  {
+   "w": "da",
+   "s": 1.547,
+   "e": 1.6
+  },
+  {
+   "w": "história.",
+   "s": 1.653,
+   "e": 2.24
+  }
+ ],
+ "caption": "O discurso mais curto da história.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

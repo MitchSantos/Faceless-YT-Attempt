@@ -1,0 +1,33 @@
+{
+ "who": "moss",
+ "text": "[low] [flat] Vota em mim.",
+ "tts": "[low] [flat] Vota em mim. ...",
+ "file": "assets/vo/moss-9149e75ac047.mp3",
+ "duration": 1.646,
+ "speech_end": 1.4,
+ "words": [
+  {
+   "w": "Vota",
+   "s": 0.227,
+   "e": 0.64
+  },
+  {
+   "w": "em",
+   "s": 0.693,
+   "e": 0.8
+  },
+  {
+   "w": "mim.",
+   "s": 0.9,
+   "e": 1.4
+  }
+ ],
+ "caption": "Vota em mim.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

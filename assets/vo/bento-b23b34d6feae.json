@@ -1,0 +1,33 @@
+{
+ "who": "bento",
+ "text": "[desperate] [theatrical] Libera os discursos!",
+ "tts": "[desperate] [theatrical] Libera os discursos! ...",
+ "file": "assets/vo/bento-b23b34d6feae.mp3",
+ "duration": 2.586,
+ "speech_end": 2.48,
+ "words": [
+  {
+   "w": "Libera",
+   "s": 0.458,
+   "e": 0.72
+  },
+  {
+   "w": "os",
+   "s": 0.8,
+   "e": 0.96
+  },
+  {
+   "w": "discursos!",
+   "s": 1.056,
+   "e": 2.48
+  }
+ ],
+ "caption": "Libera os discursos!",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

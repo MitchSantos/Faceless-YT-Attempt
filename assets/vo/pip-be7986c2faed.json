@@ -1,0 +1,38 @@
+{
+ "who": "pip",
+ "text": "[confident] [cut off] Votem em mim, eu—",
+ "tts": "[confident] [cut off] Votem em mim, eu— ...",
+ "file": "assets/vo/pip-be7986c2faed.mp3",
+ "duration": 1.306,
+ "speech_end": 1.04,
+ "words": [
+  {
+   "w": "Votem",
+   "s": 0.076,
+   "e": 0.4
+  },
+  {
+   "w": "em",
+   "s": 0.427,
+   "e": 0.48
+  },
+  {
+   "w": "mim,",
+   "s": 0.52,
+   "e": 0.72
+  },
+  {
+   "w": "eu—",
+   "s": 0.773,
+   "e": 1.04
+  }
+ ],
+ "caption": "Votem em mim, eu—",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

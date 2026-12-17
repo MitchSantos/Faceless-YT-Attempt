@@ -1,0 +1,58 @@
+{
+ "who": "narrator",
+ "text": "[dramatic] E pra virar prefeito, tem que fazer discurso.",
+ "tts": "[dramatic] E pra virar prefeito, tem que fazer discurso. ...",
+ "file": "assets/vo/narrator-3c3eacb5da0b.mp3",
+ "duration": 2.691,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "E",
+   "s": 0.248,
+   "e": 0.272
+  },
+  {
+   "w": "pra",
+   "s": 0.284,
+   "e": 0.32
+  },
+  {
+   "w": "virar",
+   "s": 0.38,
+   "e": 0.72
+  },
+  {
+   "w": "prefeito,",
+   "s": 0.76,
+   "e": 1.44
+  },
+  {
+   "w": "tem",
+   "s": 1.48,
+   "e": 1.6
+  },
+  {
+   "w": "que",
+   "s": 1.62,
+   "e": 1.68
+  },
+  {
+   "w": "fazer",
+   "s": 1.72,
+   "e": 1.92
+  },
+  {
+   "w": "discurso.",
+   "s": 1.98,
+   "e": 2.56
+  }
+ ],
+ "caption": "E pra virar prefeito, tem que fazer discurso.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 3
+ }
+}

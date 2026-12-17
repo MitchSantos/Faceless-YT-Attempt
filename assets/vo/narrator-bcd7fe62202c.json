@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito.",
+ "tts": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito. ...",
+ "file": "assets/vo/narrator-bcd7fe62202c.mp3",
+ "duration": 2.795,
+ "speech_end": 2.4,
+ "words": [
+  {
+   "w": "Ninguém",
+   "s": 0.076,
+   "e": 0.32
+  },
+  {
+   "w": "lembrou",
+   "s": 0.373,
+   "e": 0.8
+  },
+  {
+   "w": "de",
+   "s": 0.853,
+   "e": 0.96
+  },
+  {
+   "w": "quem",
+   "s": 1.024,
+   "e": 1.28
+  },
+  {
+   "w": "nunca",
+   "s": 1.333,
+   "e": 1.6
+  },
+  {
+   "w": "fala",
+   "s": 1.64,
+   "e": 1.92
+  },
+  {
+   "w": "muito.",
+   "s": 1.987,
+   "e": 2.4
+  }
+ ],
+ "caption": "Ninguém lembrou de quem nunca fala muito.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

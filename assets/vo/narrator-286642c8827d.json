@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [teasing] A quarta palavra voltou. O discurso, não.",
+ "tts": "[storyteller] [teasing] A quarta palavra voltou. O discurso, não. ...",
+ "file": "assets/vo/narrator-286642c8827d.mp3",
+ "duration": 2.847,
+ "speech_end": 2.8,
+ "words": [
+  {
+   "w": "A",
+   "s": 0.076,
+   "e": 0.08
+  },
+  {
+   "w": "quarta",
+   "s": 0.16,
+   "e": 0.56
+  },
+  {
+   "w": "palavra",
+   "s": 0.62,
+   "e": 1.04
+  },
+  {
+   "w": "voltou.",
+   "s": 1.104,
+   "e": 1.76
+  },
+  {
+   "w": "O",
+   "s": 1.8,
+   "e": 1.84
+  },
+  {
+   "w": "discurso,",
+   "s": 1.9,
+   "e": 2.48
+  },
+  {
+   "w": "não.",
+   "s": 2.52,
+   "e": 2.8
+  }
+ ],
+ "caption": "A quarta palavra voltou. O discurso, não.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

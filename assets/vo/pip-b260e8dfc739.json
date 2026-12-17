@@ -1,0 +1,33 @@
+{
+ "who": "pip",
+ "text": "[through gritted teeth] [slow] Isso. É. Ridículo.",
+ "tts": "[through gritted teeth] [slow] Isso. É. Ridículo. ...",
+ "file": "assets/vo/pip-b260e8dfc739.mp3",
+ "duration": 3.474,
+ "speech_end": 3.36,
+ "words": [
+  {
+   "w": "Isso.",
+   "s": 0.391,
+   "e": 0.72
+  },
+  {
+   "w": "É.",
+   "s": 1.08,
+   "e": 1.52
+  },
+  {
+   "w": "Ridículo.",
+   "s": 1.82,
+   "e": 3.36
+  }
+ ],
+ "caption": "Isso. É. Ridículo.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

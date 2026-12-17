@@ -1,0 +1,48 @@
+{
+ "who": "pip",
+ "text": "[indignant] then [surprised] Mano, isso é muito injusto!",
+ "tts": "[indignant] then [surprised] Mano, isso é muito injusto! ...",
+ "file": "assets/vo/pip-47fac0525a1d.mp3",
+ "duration": 2.482,
+ "speech_end": 2.08,
+ "words": [
+  {
+   "w": "then",
+   "s": 0.256,
+   "e": 0.32
+  },
+  {
+   "w": "Mano,",
+   "s": 0.776,
+   "e": 0.96
+  },
+  {
+   "w": "isso",
+   "s": 0.976,
+   "e": 1.04
+  },
+  {
+   "w": "é",
+   "s": 1.08,
+   "e": 1.12
+  },
+  {
+   "w": "muito",
+   "s": 1.16,
+   "e": 1.36
+  },
+  {
+   "w": "injusto!",
+   "s": 1.44,
+   "e": 2.08
+  }
+ ],
+ "caption": "then Mano, isso é muito injusto!",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

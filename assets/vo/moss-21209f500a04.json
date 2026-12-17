@@ -1,0 +1,33 @@
+{
+ "who": "moss",
+ "text": "[low] [flat] Proibido fazer discurso.",
+ "tts": "[low] [flat] Proibido fazer discurso. ...",
+ "file": "assets/vo/moss-21209f500a04.mp3",
+ "duration": 2.351,
+ "speech_end": 2.16,
+ "words": [
+  {
+   "w": "Proibido",
+   "s": 0.214,
+   "e": 0.72
+  },
+  {
+   "w": "fazer",
+   "s": 0.787,
+   "e": 1.12
+  },
+  {
+   "w": "discurso.",
+   "s": 1.2,
+   "e": 2.16
+  }
+ ],
+ "caption": "Proibido fazer discurso.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

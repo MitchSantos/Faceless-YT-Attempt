@@ -36,8 +36,7 @@
    "shot": {
     "kind": "close",
     "on": "pip",
-    "side": -0.2,
-    "push": 0.1
+    "side": -0.3
    },
    "acts": [
     {
@@ -45,45 +44,26 @@
      "do": "pose",
      "arg": "point",
      "at": 0,
-     "hold": 1.2
+     "hold": 1
     },
     {
-     "who": "moss",
-     "do": "walk",
-     "arg": "bench",
-     "at": 0,
-     "dur": 1.5
-    },
-    {
-     "who": "bento",
-     "do": "walk",
-     "arg": "door",
-     "at": 0,
-     "dur": 1.5
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.1
     },
     {
      "who": "pip",
      "do": "flash",
-     "at": 1.25
+     "at": 1
     },
     {
      "who": "pip",
      "do": "knocked_over",
-     "at": 1.3
-    },
-    {
-     "who": "pip",
-     "do": "frazzle",
-     "at": 1.5
+     "at": 1
     }
    ],
-   "sfx": [
-    {
-     "name": "glitch-soft-1",
-     "at": 1.2
-    }
-   ],
-   "shake": 1.3
+   "shake": 1
   },
   {
    "who": "narrator",
@@ -92,35 +72,27 @@
    "shot": {
     "kind": "low",
     "on": "pip",
-    "side": 0.4,
-    "push": 0.1
+    "side": 0.3
    },
    "acts": [
+    {
+     "who": "pip",
+     "do": "frazzle",
+     "at": 0
+    },
     {
      "who": "bop",
      "do": "hop",
      "arg": "pip",
      "at": 0.1
-    },
-    {
-     "who": "bop",
-     "do": "hop",
-     "arg": "pip",
-     "at": 0.6
-    },
-    {
-     "who": "pip",
-     "do": "blink",
-     "at": 0.4
     }
    ],
    "sfx": [
     {
      "name": "squeak",
-     "at": 0.3
+     "at": 0.4
     }
-   ],
-   "punch": true
+   ]
   },
   {
    "who": "narrator",
@@ -129,8 +101,8 @@
    "shot": {
     "kind": "low",
     "on": "bento",
-    "side": 0.3,
-    "push": 0.2,
+    "side": 0.2,
+    "push": 0.1,
     "whip_in": true
    },
    "acts": [
@@ -140,18 +112,12 @@
      "arg": "arms_up",
      "at": 0.2,
      "hold": 2.5
-    },
-    {
-     "who": "bento",
-     "do": "sparkle",
-     "arg": "gold",
-     "at": 0.4
     }
    ],
    "sfx": [
     {
-     "name": "stinger-fanfare-short",
-     "at": 0.3
+     "name": "whoosh-soft",
+     "at": 0
     }
    ]
   },
@@ -163,8 +129,7 @@
    "shot": {
     "kind": "medium",
     "on": "pip",
-    "side": -0.4,
-    "push": 0.1
+    "side": -0.4
    },
    "acts": [
     {
@@ -174,15 +139,20 @@
     },
     {
      "who": "pip",
+     "do": "frazzle",
+     "at": 0.1
+    },
+    {
+     "who": "pip",
      "do": "look",
      "arg": "bento",
-     "at": 0.5
+     "at": 0.4
     },
     {
      "who": "pip",
      "do": "brows",
      "arg": "down",
-     "at": 0.6
+     "at": 0.5
     }
    ],
    "punch": true
@@ -194,7 +164,7 @@
    "shot": {
     "kind": "medium",
     "on": "bento",
-    "side": 0.2,
+    "side": 0.4,
     "push": 0.3
    },
    "acts": [
@@ -209,20 +179,8 @@
      "who": "bento",
      "do": "pose",
      "arg": "present",
-     "at": 2,
-     "hold": 0.9
-    },
-    {
-     "who": "bento",
-     "do": "brows",
-     "arg": "up",
-     "at": 2
-    }
-   ],
-   "sfx": [
-    {
-     "name": "swell-soft-3s",
-     "at": 0.5
+     "at": 1.9,
+     "hold": 0.8
     }
    ]
   },
@@ -234,8 +192,7 @@
    "shot": {
     "kind": "close",
     "on": "bento",
-    "side": -0.3,
-    "push": 0.1
+    "side": -0.2
    },
    "acts": [
     {
@@ -243,31 +200,20 @@
      "do": "pose",
      "arg": "arms_up",
      "at": 0,
-     "hold": 1.5
+     "hold": 1.2
     },
     {
      "who": "bento",
      "do": "flash",
-     "at": 1.55
+     "at": 1.3
     },
     {
      "who": "bento",
      "do": "knocked_over",
-     "at": 1.6
-    },
-    {
-     "who": "bento",
-     "do": "frazzle",
-     "at": 1.8
+     "at": 1.3
     }
    ],
-   "sfx": [
-    {
-     "name": "glitch-soft-2",
-     "at": 1.5
-    }
-   ],
-   "shake": 1.6
+   "shake": 1.3
   },
   {
    "who": "narrator",
@@ -276,8 +222,7 @@
    "shot": {
     "kind": "two",
     "on": "pip",
-    "side": 0.4,
-    "push": 0.1
+    "side": 0.3
    },
    "acts": [
     {
@@ -285,24 +230,18 @@
      "do": "walk",
      "arg": "bento",
      "at": 0,
-     "dur": 1.6
+     "dur": 1.5
     },
     {
      "who": "pip",
      "do": "look",
      "arg": "bento",
-     "at": 1.7
-    },
-    {
-     "who": "bento",
-     "do": "look",
-     "arg": "pip",
-     "at": 1.9
+     "at": 1.6
     },
     {
      "who": "bento",
      "do": "blink",
-     "at": 2.2
+     "at": 2
     }
    ]
   },
@@ -314,7 +253,7 @@
     "kind": "medium",
     "on": "pip",
     "side": -0.3,
-    "push": 0.2
+    "push": 0.1
    },
    "acts": [
     {
@@ -327,14 +266,14 @@
      "who": "pip",
      "do": "brows",
      "arg": "up",
-     "at": 0.8
+     "at": 0.6
     },
     {
      "who": "pip",
      "do": "pose",
      "arg": "present",
      "at": 1,
-     "hold": 2
+     "hold": 1.5
     }
    ],
    "sfx": [
@@ -351,40 +290,28 @@
    "shot": {
     "kind": "low",
     "on": "pip",
-    "side": 0.3,
-    "push": 0.2
+    "side": 0.2
    },
    "acts": [
     {
      "who": "pip",
      "do": "pose",
-     "arg": "present",
+     "arg": "arms_up",
      "at": 0,
-     "hold": 1.1
+     "hold": 1
     },
     {
      "who": "pip",
      "do": "flash",
-     "at": 1.15
+     "at": 1.1
     },
     {
      "who": "pip",
      "do": "knocked_over",
-     "at": 1.2
-    },
-    {
-     "who": "pip",
-     "do": "frazzle",
-     "at": 1.4
-    }
-   ],
-   "sfx": [
-    {
-     "name": "glitch-soft-1",
      "at": 1.1
     }
    ],
-   "shake": 1.2
+   "shake": 1.1
   },
   {
    "who": null,
@@ -392,8 +319,7 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": 0,
-    "push": 0.1
+    "side": 0
    },
    "acts": [
     {
@@ -405,62 +331,50 @@
      "who": "bop",
      "do": "hop",
      "arg": "bento",
-     "at": 0.1
+     "at": 0
     },
     {
      "who": "bop",
      "do": "puff",
-     "at": 0.4,
+     "at": 0.2,
      "dur": 0.4
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 0.85,
-     "back": 3
+     "at": 0.7,
+     "back": 2.5
     }
    ],
    "sfx": [
     {
      "name": "squeak",
-     "at": 0.2
+     "at": 0.1
     }
    ],
-   "shake": 0.85
+   "shake": 0.7
   },
   {
    "who": "narrator",
    "line": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito.",
    "keyword": "fala",
    "shot": {
-    "kind": "wide",
+    "kind": "medium",
     "on": "moss",
-    "side": -0.4,
-    "push": 0.1,
-    "whip_in": true
+    "side": 0.4
    },
    "acts": [
     {
      "who": "moss",
-     "do": "wink",
-     "at": 0.3
+     "do": "blink",
+     "at": 0.2
     },
     {
      "who": "moss",
      "do": "walk",
      "arg": "center",
-     "at": 0.8,
-     "dur": 2
-    },
-    {
-     "who": "pip",
-     "do": "get_up",
-     "at": 1.4
-    },
-    {
-     "who": "bento",
-     "do": "get_up",
-     "at": 1.7
+     "at": 0.5,
+     "dur": 2.2
     }
    ]
   },
@@ -472,8 +386,7 @@
    "shot": {
     "kind": "close",
     "on": "moss",
-    "side": 0,
-    "push": 0.1
+    "side": 0
    },
    "acts": [
     {
@@ -481,18 +394,7 @@
      "do": "pose",
      "arg": "rest",
      "at": 0,
-     "hold": 1.7
-    },
-    {
-     "who": "moss",
-     "do": "brows",
-     "arg": "flat",
-     "at": 0
-    },
-    {
-     "who": "moss",
-     "do": "blink",
-     "at": 0.6
+     "hold": 1.5
     }
    ],
    "punch": true
@@ -504,7 +406,7 @@
    "shot": {
     "kind": "low",
     "on": "moss",
-    "side": 0.3,
+    "side": -0.2,
     "push": 0.3
    },
    "acts": [
@@ -512,24 +414,28 @@
      "who": "moss",
      "do": "beam",
      "arg": "gold",
-     "at": 0.2,
-     "dur": 2.3
+     "at": 0,
+     "dur": 2.5
+    },
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 0
     },
     {
      "who": "pip",
      "do": "step_back",
-     "at": 0.4
+     "at": 0.9
     },
     {
      "who": "bento",
      "do": "step_back",
-     "at": 0.5
-    }
-   ],
-   "sfx": [
-    {
-     "name": "stinger-win-strings",
-     "at": 0.2
+     "at": 1
     }
    ]
   },
@@ -540,8 +446,7 @@
    "shot": {
     "kind": "two",
     "on": "bento",
-    "side": -0.3,
-    "push": 0.1
+    "side": 0.3
    },
    "acts": [
     {
@@ -549,27 +454,14 @@
      "do": "walk",
      "arg": "moss",
      "at": 0,
-     "dur": 0.6
+     "dur": 0.7
     },
     {
      "who": "bento",
      "do": "pose",
      "arg": "hold_out",
-     "at": 0.6,
-     "hold": 0.6
-    },
-    {
-     "who": "bento",
-     "do": "brows",
-     "arg": "up",
-     "at": 0.6
-    },
-    {
-     "who": "pip",
-     "do": "walk",
-     "arg": "fountain",
-     "at": 0.3,
-     "dur": 1
+     "at": 0.7,
+     "hold": 0.5
     }
    ]
   },
@@ -579,39 +471,32 @@
    "keyword": "Proibido",
    "hold": 0.4,
    "shot": {
-    "kind": "medium",
-    "on": "moss",
-    "side": -0.2,
-    "push": 0.2
+    "kind": "wide",
+    "on": "group",
+    "side": -0.2
    },
    "acts": [
     {
      "who": "moss",
      "do": "pose",
      "arg": "point",
-     "at": 0.2,
-     "hold": 1.4
+     "at": 0,
+     "hold": 1.2
     },
     {
      "who": "moss",
      "do": "ring",
      "arg": "white",
-     "at": 0.7
+     "at": 0.4
     },
     {
      "who": "moss",
      "do": "flash",
-     "at": 0.7
-    }
-   ],
-   "sfx": [
-    {
-     "name": "stinger-serious-low",
-     "at": 0.7
+     "at": 0.5
     }
    ],
    "punch": true,
-   "shake": 0.7
+   "shake": 0.5
   },
   {
    "who": "pip",
@@ -621,8 +506,7 @@
    "shot": {
     "kind": "close",
     "on": "pip",
-    "side": -0.2,
-    "push": 0.1
+    "side": -0.3
    },
    "acts": [
     {
@@ -630,7 +514,7 @@
      "do": "pose",
      "arg": "point",
      "at": 0,
-     "hold": 2.2
+     "hold": 1.5
     },
     {
      "who": "pip",
@@ -641,12 +525,7 @@
     {
      "who": "pip",
      "do": "blink",
-     "at": 1.8
-    },
-    {
-     "who": "pip",
-     "do": "blink",
-     "at": 2.1
+     "at": 1.9
     }
    ]
   },
@@ -657,8 +536,7 @@
    "shot": {
     "kind": "two",
     "on": "pip",
-    "side": 0.4,
-    "push": 0.1
+    "side": 0.4
    },
    "acts": [
     {
@@ -671,7 +549,7 @@
      "who": "bento",
      "do": "look",
      "arg": "pip",
-     "at": 0.3
+     "at": 0.2
     },
     {
      "who": "moss",
@@ -684,13 +562,13 @@
      "who": "pip",
      "do": "look",
      "arg": "moss",
-     "at": 1.4
+     "at": 1.3
     },
     {
      "who": "bento",
      "do": "look",
      "arg": "moss",
-     "at": 1.5
+     "at": 1.3
     }
    ]
   },
@@ -701,8 +579,7 @@
    "shot": {
     "kind": "close",
     "on": "bento",
-    "side": 0.2,
-    "push": 0.2
+    "side": 0.2
    },
    "acts": [
     {
@@ -712,26 +589,14 @@
      "at": 0
     },
     {
-     "who": "bento",
-     "do": "pose",
-     "arg": "rest",
-     "at": 0.2,
-     "hold": 1
-    },
-    {
      "who": "pip",
      "do": "pose",
      "arg": "shrug",
-     "at": 0.6,
-     "hold": 0.6
+     "at": 0.3,
+     "hold": 0.8
     }
    ],
-   "sfx": [
-    {
-     "name": "downlifter-2s",
-     "at": 0.1
-    }
-   ]
+   "punch": true
   },
   {
    "who": "narrator",
@@ -739,7 +604,7 @@
    "keyword": "Nunca",
    "hold": 0.5,
    "shot": {
-    "kind": "close",
+    "kind": "medium",
     "on": "moss",
     "side": -0.3,
     "push": 0.3
@@ -747,24 +612,18 @@
    "acts": [
     {
      "who": "moss",
-     "do": "pose",
-     "arg": "rest",
+     "do": "beam",
+     "arg": "gold",
      "at": 0,
-     "hold": 3
-    },
-    {
-     "who": "moss",
-     "do": "blink",
-     "at": 1.5
+     "dur": 3
     }
    ],
    "sfx": [
     {
      "name": "stinger-serious-low",
-     "at": 2.6
+     "at": 0.3
     }
-   ],
-   "punch": true
+   ]
   },
   {
    "who": "narrator",
@@ -774,33 +633,25 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": 0.2,
-    "push": 0.1
+    "side": 0.2
    },
    "acts": [
     {
      "who": "bop",
      "do": "hop",
-     "arg": "pip",
      "at": 0.5
     },
     {
      "who": "bop",
      "do": "hop",
-     "arg": "bento",
-     "at": 1.6
-    },
-    {
-     "who": "bop",
-     "do": "hop",
-     "arg": "bench",
-     "at": 2.7
+     "arg": "pip",
+     "at": 2
     }
    ],
    "sfx": [
     {
      "name": "stinger-outro-soft",
-     "at": 3
+     "at": 2.8
     }
    ]
   }

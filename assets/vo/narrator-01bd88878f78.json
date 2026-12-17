@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[teasing] Só que o Bento ama um discurso.",
+ "tts": "[teasing] Só que o Bento ama um discurso. ...",
+ "file": "assets/vo/narrator-01bd88878f78.mp3",
+ "duration": 2.717,
+ "speech_end": 2.32,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.072,
+   "e": 0.16
+  },
+  {
+   "w": "que",
+   "s": 0.18,
+   "e": 0.24
+  },
+  {
+   "w": "o",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "Bento",
+   "s": 0.44,
+   "e": 0.96
+  },
+  {
+   "w": "ama",
+   "s": 1.06,
+   "e": 1.36
+  },
+  {
+   "w": "um",
+   "s": 1.44,
+   "e": 1.6
+  },
+  {
+   "w": "discurso.",
+   "s": 1.68,
+   "e": 2.32
+  }
+ ],
+ "caption": "Só que o Bento ama um discurso.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

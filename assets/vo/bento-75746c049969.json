@@ -1,0 +1,33 @@
+{
+ "who": "bento",
+ "text": "[sighs] [heartbroken] Meu... lindo... discurso...",
+ "tts": "[sighs] [heartbroken] Meu... lindo... discurso... ...",
+ "file": "assets/vo/bento-75746c049969.mp3",
+ "duration": 4.049,
+ "speech_end": 3.84,
+ "words": [
+  {
+   "w": "Meu...",
+   "s": 1.16,
+   "e": 1.52
+  },
+  {
+   "w": "lindo...",
+   "s": 1.76,
+   "e": 2.64
+  },
+  {
+   "w": "discurso...",
+   "s": 2.74,
+   "e": 3.84
+  }
+ ],
+ "caption": "Meu... lindo... discurso...",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}
