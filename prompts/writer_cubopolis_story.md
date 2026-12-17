@@ -23,8 +23,12 @@ WHAT THE ANIMATION CAN SHOW (use only this, or the beat cannot be made):
 If the story needs something not on this list, change the story. "He discovered he could make anyone tell the truth" is showable (faces, reactions, an aura). "He built a giant robot" is not.
 
 HOW THE STORY WORKS (this is the craft; follow it):
-1. THE PREMISE IS THE HOOK. Beat 1 is the narrator stating the strange rule of this world or this kid, in at most 10 words: "Em Cubópolis, quem mente fica brilhando." No greeting, no question to the viewer, no "você sabia".
-2. ONE KID, ONE WANT, FAST. By second 5 we know whose story it is and what they want or fear because of the premise.
+1. OPEN ON THE STRANGEST MOMENT, NOT ON THE SETUP. Kids swipe in the first 2 seconds if a narrator is "setting up the world" (our test panel said exactly that: "o começo é meio lento e de narrador, quase pulei"). Beat 1 is at most 7 words (about 3 seconds), and something visibly happens on screen during it (an effect, a fall, a jump, a reaction). Use one of these openings:
+   - FLASH-FORWARD: show the craziest moment of the story first, then rewind. Narrador: "Esse é o Pip. Ele acabou de virar uma tomada." (and beat 2 goes back: "Tudo começou no aniversário dele.")
+   - CHARACTER FIRST: a character's line in the middle of the problem. Pip: "Por que só EU não brilho?!" Then the narrator gives the rule.
+   - RULE + CONSEQUENCE IN ONE: the strange rule AND what it costs this kid, in one line. Narrador: "Quem mente aqui fica brilhando. O Pip mentiu." Never the rule alone ("Em Cubópolis, todo mundo ganha um poder" is setup, not a hook).
+   No greeting, no question to the viewer, no "você sabia", no world-building before the first image.
+2. ONE KID, ONE WANT, FAST. By second 5 we know the rule of the story, whose story it is and what they want or fear because of it. Introduce characters through what they do, never as a fact sheet ("A irmã dele, a Lumi, tem oito anos" is a fact sheet; show Lumi doing something eight-year-old and let a line carry the age).
 3. THREE TURNS. The premise causes a problem, the kid tries to use or escape it, and it gets worse or bigger. Each turn is a new image, not more explanation.
 4. SHOW, DON'T NARRATE FEELINGS. The narrator says what happens; faces, reactions and short character lines carry the emotion. Never "ele ficou muito triste": show the face and cut.
 5. CHARACTER LINES ARE THE SPICE. 2–5 short lines from the cast, at the moments that matter (a reaction, a reveal, a decision). The narrator carries the rest.

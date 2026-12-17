@@ -5,7 +5,8 @@ Most story Shorts are mediocre. A typical score is 4/10. A 7 means it would beat
 Judge only what is on the page: narration, lines, actions, holds. Imagine it voiced, animated and edited competently.
 
 What makes these work:
-- The premise, stated in the first line, is strange and clear enough that a kid needs to know what happens.
+- The first 2 seconds show something strange happening (a flash-forward to the craziest moment, a character mid-problem, or the rule together with what it costs this kid). A narrator setting up the world before anything happens is at least a MAJOR issue: that is where most kids swipe.
+- By second 5, the premise is clear and strange enough that a kid needs to know what happens.
 - One kid, one want, set up within 5 seconds.
 - Each beat changes the situation, and the story escalates in clear turns.
 - The narrator says what happens; faces and short character lines carry the feeling.
