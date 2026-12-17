@@ -1,0 +1,73 @@
+{
+ "who": "narrator",
+ "text": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+ "tts": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele. ...",
+ "file": "assets/vo/narrator-a14b85faff21.mp3",
+ "duration": 3.318,
+ "speech_end": 3.08,
+ "words": [
+  {
+   "w": "Pip",
+   "s": 0.151,
+   "e": 0.16
+  },
+  {
+   "w": "saiu",
+   "s": 0.213,
+   "e": 0.48
+  },
+  {
+   "w": "bufando.",
+   "s": 0.54,
+   "e": 1.16
+  },
+  {
+   "w": "E",
+   "s": 1.18,
+   "e": 1.2
+  },
+  {
+   "w": "nem",
+   "s": 1.26,
+   "e": 1.44
+  },
+  {
+   "w": "viu",
+   "s": 1.493,
+   "e": 1.64
+  },
+  {
+   "w": "o",
+   "s": 1.66,
+   "e": 1.68
+  },
+  {
+   "w": "que",
+   "s": 1.7,
+   "e": 1.76
+  },
+  {
+   "w": "aconteceu",
+   "s": 1.794,
+   "e": 2.24
+  },
+  {
+   "w": "atrás",
+   "s": 2.28,
+   "e": 2.56
+  },
+  {
+   "w": "dele.",
+   "s": 2.624,
+   "e": 3.08
+  }
+ ],
+ "caption": "Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

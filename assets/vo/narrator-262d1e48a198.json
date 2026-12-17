@@ -1,0 +1,68 @@
+{
+ "who": "narrator",
+ "text": "[playful] [rhythmic] Um passo pra frente: brilhou. Um passo pra trás: apagou.",
+ "tts": "[playful] [rhythmic] Um passo pra frente: brilhou. Um passo pra trás: apagou. ...",
+ "file": "assets/vo/narrator-262d1e48a198.mp3",
+ "duration": 4.362,
+ "speech_end": 4.24,
+ "words": [
+  {
+   "w": "Um",
+   "s": 0.075,
+   "e": 0.08
+  },
+  {
+   "w": "passo",
+   "s": 0.144,
+   "e": 0.48
+  },
+  {
+   "w": "pra",
+   "s": 0.5,
+   "e": 0.56
+  },
+  {
+   "w": "frente:",
+   "s": 0.64,
+   "e": 1.44
+  },
+  {
+   "w": "brilhou.",
+   "s": 1.493,
+   "e": 2.16
+  },
+  {
+   "w": "Um",
+   "s": 2.213,
+   "e": 2.32
+  },
+  {
+   "w": "passo",
+   "s": 2.384,
+   "e": 2.72
+  },
+  {
+   "w": "pra",
+   "s": 2.74,
+   "e": 2.8
+  },
+  {
+   "w": "trás:",
+   "s": 2.907,
+   "e": 3.6
+  },
+  {
+   "w": "apagou.",
+   "s": 3.653,
+   "e": 4.24
+  }
+ ],
+ "caption": "Um passo pra frente: brilhou. Um passo pra trás: apagou.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}

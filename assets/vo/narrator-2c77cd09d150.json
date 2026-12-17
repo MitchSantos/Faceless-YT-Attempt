@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[deadpan on 'Nada'] [then intrigued, trailing off] Nada. Mas quando ele passou pelo Bento...",
+ "tts": "[deadpan on 'Nada'] [then intrigued, trailing off] Nada. Mas quando ele passou pelo Bento... ...",
+ "file": "assets/vo/narrator-2c77cd09d150.mp3",
+ "duration": 2.508,
+ "speech_end": 2.5,
+ "words": [
+  {
+   "w": "Nada.",
+   "s": 0.36,
+   "e": 0.62
+  },
+  {
+   "w": "Mas",
+   "s": 0.67,
+   "e": 0.82
+  },
+  {
+   "w": "quando",
+   "s": 0.854,
+   "e": 1.06
+  },
+  {
+   "w": "ele",
+   "s": 1.1,
+   "e": 1.22
+  },
+  {
+   "w": "passou",
+   "s": 1.284,
+   "e": 1.62
+  },
+  {
+   "w": "pelo",
+   "s": 1.668,
+   "e": 1.86
+  },
+  {
+   "w": "Bento...",
+   "s": 1.94,
+   "e": 2.5
+  }
+ ],
+ "caption": "Nada. Mas quando ele passou pelo Bento...",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 3
+ }
+}

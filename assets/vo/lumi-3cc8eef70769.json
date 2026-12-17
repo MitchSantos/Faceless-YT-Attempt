@@ -8,27 +8,27 @@
  "words": [
   {
    "w": "Ah,",
-   "s": 0.204,
-   "e": 0.32
+   "s": 0.267,
+   "e": 0.64
   },
   {
    "w": "Pip...",
-   "s": 0.44,
+   "s": 0.72,
    "e": 1.04
   },
   {
    "w": "relaxa,",
    "s": 1.133,
-   "e": 1.76
+   "e": 1.68
   },
   {
    "w": "vem",
-   "s": 1.82,
-   "e": 2.0
+   "s": 1.72,
+   "e": 1.84
   },
   {
    "w": "cá.",
-   "s": 2.107,
+   "s": 1.973,
    "e": 2.4
   }
  ],
@@ -37,6 +37,7 @@
   "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
   "missing": [],
   "unchecked": true,
+  "audio": [],
   "takes": 1
  }
 }

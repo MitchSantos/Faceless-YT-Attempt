@@ -1,0 +1,43 @@
+{
+ "who": "narrator",
+ "text": "[dry] [lighter on 'oito'] A Lumi? Ainda tem oito.",
+ "tts": "[dry] [lighter on 'oito'] A Lumi? Ainda tem oito. ...",
+ "file": "assets/vo/narrator-0b2344bf3532.mp3",
+ "duration": 2.038,
+ "speech_end": 1.84,
+ "words": [
+  {
+   "w": "A",
+   "s": 0.15,
+   "e": 0.16
+  },
+  {
+   "w": "Lumi?",
+   "s": 0.24,
+   "e": 0.8
+  },
+  {
+   "w": "Ainda",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "tem",
+   "s": 1.24,
+   "e": 1.36
+  },
+  {
+   "w": "oito.",
+   "s": 1.44,
+   "e": 1.84
+  }
+ ],
+ "caption": "A Lumi? Ainda tem oito.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

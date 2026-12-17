@@ -3,28 +3,28 @@
  "text": "[theatrical] [emotional] [booming on 'RAIO'] Minha faísca... virou RAIO?!",
  "tts": "[theatrical] [emotional] [booming on 'RAIO'] Minha faísca... virou RAIO?!",
  "file": "assets/vo/bento-6bc7c16edc57.mp3",
- "duration": 3.788,
- "speech_end": 3.772,
+ "duration": 3.971,
+ "speech_end": 3.944,
  "words": [
   {
    "w": "Minha",
-   "s": 0.292,
-   "e": 0.492
+   "s": 0.284,
+   "e": 0.504
   },
   {
    "w": "faísca...",
-   "s": 0.625,
-   "e": 1.532
+   "s": 0.664,
+   "e": 2.024
   },
   {
    "w": "virou",
-   "s": 1.872,
-   "e": 2.972
+   "s": 2.084,
+   "e": 2.424
   },
   {
    "w": "RAIO?!",
-   "s": 3.105,
-   "e": 3.772
+   "s": 2.584,
+   "e": 3.944
   }
  ],
  "caption": "Minha faísca... virou RAIO?!",
@@ -32,6 +32,7 @@
   "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
   "missing": [],
   "unchecked": true,
-  "takes": 1
+  "audio": [],
+  "takes": 2
  }
 }

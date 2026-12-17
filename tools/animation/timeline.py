@@ -151,7 +151,10 @@ def plan(stage: dict) -> dict:
             words = [{"w": w["w"], "s": round(t + w["s"] - lead, 3), "e": round(t + w["e"] - lead, 3)} for w in vo["words"]]
             lines.append({"who": b["who"], "t0": round(t, 3), "t1": round(t + dur, 3), "caption": vo["caption"],
                           "keyword": b.get("keyword"),
-                          "words": words, "audio": vo["file"], "audio_at": round(t - lead, 3)})
+                          "words": words, "audio": vo["file"], "audio_at": round(t - lead, 3),
+                          "voice_issues": [i["kind"] for i in vo.get("listen", {}).get("audio", [])]
+                          + [f"misheard {w}" for w in vo.get("listen", {}).get("missing", [])]
+                          + (["pronunciation unchecked"] if vo.get("listen", {}).get("unchecked") else [])})
         else:
             dur, words = float(b["dur"]), []
         t0, t1 = t, t + dur
@@ -309,6 +312,9 @@ def qc(tl: dict) -> dict:
         busy = any(gap0 <= x["t"] <= gap1 for x in tl["sfx"]) or any(gap0 <= x["t"] <= gap1 for x in tl["acts"])
         if gap1 - gap0 > 0.9 and not busy:
             fails.append(f"dead air {gap0:.2f}-{gap1:.2f}s: nothing said, heard or happening")
+    for ln in tl["lines"]:   # after 3 takes; a chopped or misheard word is something a viewer hears
+        for v in ln.get("voice_issues", []):
+            (warns if v == "pronunciation unchecked" else fails).append(f"voice {ln['t0']:.2f}s {ln['caption'][:30]!r}: {v}")
     return {"passed": not fails, "fails": fails, "warnings": warns, "shots": len(lens),
             "avg_shot_s": round(sum(lens) / max(len(lens), 1), 2), "runtime_s": tl["end"]}
 

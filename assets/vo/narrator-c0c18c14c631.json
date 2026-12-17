@@ -8,37 +8,37 @@
  "words": [
   {
    "w": "Em",
-   "s": 0.152,
-   "e": 0.16
+   "s": 0.076,
+   "e": 0.08
   },
   {
    "w": "Cubópolis,",
-   "s": 0.24,
-   "e": 1.04
+   "s": 0.14,
+   "e": 0.96
   },
   {
    "w": "todo",
-   "s": 1.088,
-   "e": 1.28
+   "s": 0.992,
+   "e": 1.12
   },
   {
    "w": "mundo",
-   "s": 1.333,
-   "e": 1.6
+   "s": 1.173,
+   "e": 1.44
   },
   {
    "w": "ganha",
-   "s": 1.64,
-   "e": 1.84
+   "s": 1.5,
+   "e": 1.76
   },
   {
    "w": "um",
-   "s": 1.867,
-   "e": 1.92
+   "s": 1.787,
+   "e": 1.84
   },
   {
    "w": "poder",
-   "s": 2.0,
+   "s": 1.92,
    "e": 2.48
   },
   {
@@ -57,6 +57,13 @@
   "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
   "missing": [],
   "unchecked": true,
-  "takes": 1
+  "audio": [
+   {
+    "kind": "cut_end",
+    "db": -24.4,
+    "what": "voice chopped at the end of the line"
+   }
+  ],
+  "takes": 3
  }
 }

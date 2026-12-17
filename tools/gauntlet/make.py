@@ -60,6 +60,15 @@ def keep_stills(frames: Path, stills: Path, every: int = 6) -> None:
 def build_timeline(st: dict, ep: Path, tag: str) -> tuple[dict, Path]:
     tl = T.plan(st)              # generates (or reuses cached) ElevenLabs audio
     tl["qc"] = T.qc(tl)
+    for _ in range(2):           # a chopped or misheard line gets fresh takes, not a re-stage
+        bad = {(b["who"], b["line"]) for b, ln in zip([b for b in st["beats"] if b.get("who")], tl["lines"])
+               if any(v != "pronunciation unchecked" for v in ln.get("voice_issues", []))}
+        if not bad:
+            break
+        for who, text in bad:
+            T.voice.line(who, text, fresh=True)
+        tl = T.plan(st)
+        tl["qc"] = T.qc(tl)
     p = ep / f"timeline{tag}.json"
     p.write_text(json.dumps(tl, indent=1, ensure_ascii=False))
     return tl, p

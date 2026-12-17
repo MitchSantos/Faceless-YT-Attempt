@@ -3,28 +3,28 @@
  "text": "[certain] [slow, thinking] Pera... volta lá, Pip.",
  "tts": "[certain] [slow, thinking] Pera... volta lá, Pip.",
  "file": "assets/vo/lumi-9eac31426640.mp3",
- "duration": 2.586,
- "speech_end": 2.56,
+ "duration": 2.351,
+ "speech_end": 2.32,
  "words": [
   {
    "w": "Pera...",
-   "s": 0.152,
-   "e": 1.44
+   "s": 0.151,
+   "e": 1.2
   },
   {
    "w": "volta",
-   "s": 1.507,
-   "e": 1.84
+   "s": 1.253,
+   "e": 1.52
   },
   {
    "w": "lá,",
-   "s": 1.893,
-   "e": 2.08
+   "s": 1.6,
+   "e": 1.84
   },
   {
    "w": "Pip.",
-   "s": 2.16,
-   "e": 2.56
+   "s": 1.92,
+   "e": 2.32
   }
  ],
  "caption": "Pera... volta lá, Pip.",
@@ -32,6 +32,7 @@
   "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
   "missing": [],
   "unchecked": true,
-  "takes": 1
+  "audio": [],
+  "takes": 3
  }
 }

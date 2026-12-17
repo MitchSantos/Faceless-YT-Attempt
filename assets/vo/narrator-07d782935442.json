@@ -1,0 +1,53 @@
+{
+ "who": "narrator",
+ "text": "[slow] [hushed] [drop on 'oito'] Só que a Lumi... ainda tem oito.",
+ "tts": "[slow] [hushed] [drop on 'oito'] Só que a Lumi... ainda tem oito. ...",
+ "file": "assets/vo/narrator-07d782935442.mp3",
+ "duration": 3.631,
+ "speech_end": 3.32,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.157,
+   "e": 0.24
+  },
+  {
+   "w": "que",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "a",
+   "s": 0.44,
+   "e": 0.48
+  },
+  {
+   "w": "Lumi...",
+   "s": 0.56,
+   "e": 2.0
+  },
+  {
+   "w": "ainda",
+   "s": 2.067,
+   "e": 2.4
+  },
+  {
+   "w": "tem",
+   "s": 2.46,
+   "e": 2.64
+  },
+  {
+   "w": "oito.",
+   "s": 2.68,
+   "e": 3.32
+  }
+ ],
+ "caption": "Só que a Lumi... ainda tem oito.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 3
+ }
+}

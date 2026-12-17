@@ -1,0 +1,23 @@
+{
+ "who": "pip",
+ "text": "[yelling] [short and sharp] PODEEER!",
+ "tts": "[yelling] [short and sharp] PODÊÊR! ...",
+ "file": "assets/vo/pip-b2bb7385c483.mp3",
+ "duration": 1.228,
+ "speech_end": 1.04,
+ "words": [
+  {
+   "w": "PODEEER!",
+   "s": 0.443,
+   "e": 1.04
+  }
+ ],
+ "caption": "PODEEER!",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 2
+ }
+}

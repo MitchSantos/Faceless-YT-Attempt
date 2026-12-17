@@ -11,15 +11,23 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import audio_qc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = json.loads((ROOT / "series/voices.json").read_text())
 CACHE = ROOT / "assets/vo"
 PRON = ROOT / "series/pronunciation.json"
 KEY = lambda: os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
+TAIL = " ..."           # appended to what ElevenLabs reads: without it v3 often chops a line's last syllable
+                        # (measured: "Hoje eu viro lenda!" ended mid-word on 3/3 takes; with " ..." 0/2)
+KEEP_AFTER = 0.35       # the take is trimmed this long after the last real word, with a fade, so the tail
+FADE = 0.12             # the suffix buys can't leak a breath or mumble into the next line
 ATTEMPTS = 3            # takes per line when the listen-back check hears a word wrong
 
 
@@ -36,7 +44,7 @@ def _words(text: str, al: dict) -> list[dict]:
         if depth:
             continue
         if ch.isspace():
-            if cur:
+            if cur and any(k.isalnum() for k in cur):
                 words.append({"w": cur, "s": start, "e": prev_e})
             cur, start = "", None
             continue
@@ -44,7 +52,7 @@ def _words(text: str, al: dict) -> list[dict]:
             start = s
         cur += ch
         prev_e = e
-    if cur:
+    if cur and any(k.isalnum() for k in cur):
         words.append({"w": cur, "s": start, "e": prev_e})
     return words
 
@@ -124,22 +132,20 @@ def _take(c: dict, tts: str) -> dict:
     return json.load(urllib.request.urlopen(req, timeout=120))
 
 
-def line(who: str, text: str, check: bool = True) -> dict:
+def line(who: str, text: str, check: bool = True, fresh: bool = False) -> dict:
     """One line of dialogue. Captions keep `text`; ElevenLabs reads respell(text). With check, every take is
-    transcribed and re-rolled (up to ATTEMPTS) while a word comes out wrong; the take with fewest misses wins
-    and its misses are recorded in meta["listen"] so the pipeline can flag them."""
+    transcribed and re-rolled (up to ATTEMPTS) while a word comes out wrong. Every take is also measured
+    (audio_qc) and re-rolled when the voice is chopped at either edge, which ElevenLabs does now and then.
+    The take with the fewest defects wins; what is left is recorded in meta["listen"] for the pipeline."""
     c = CFG["cast"][who]
-    tts = respell(text)
+    tts = respell(text).rstrip() + TAIL
     key = hashlib.sha1(json.dumps([c["voice_id"], c["settings"], CFG["model"], tts]).encode()).hexdigest()[:12]
     meta_p, mp3 = CACHE / f"{who}-{key}.json", CACHE / f"{who}-{key}.mp3"
-    if meta_p.exists():
+    if meta_p.exists() and not fresh and not audio_qc.check_file(mp3):   # a chopped cached take is replaced below
         meta = json.loads(meta_p.read_text())
         if not check or "listen" in meta:
             return meta
-        try:   # cached before the listen-back check existed: check it now, re-roll only if it is wrong
-            meta["listen"] = {**listen(text, mp3), "takes": 1}
-        except Exception as e:  # noqa: BLE001  (STT down must not stop a render)
-            meta["listen"] = {"error": str(e)[:200], "missing": []}
+        meta["listen"] = {**listen(text, mp3), "takes": 1}   # cached before the listen-back check existed
         if meta["listen"].get("unchecked"):
             return meta   # can't hear it: keep the take, check again once STT works (listen not saved)
         if not meta["listen"]["missing"]:
@@ -147,7 +153,7 @@ def line(who: str, text: str, check: bool = True) -> dict:
             return meta
     CACHE.mkdir(parents=True, exist_ok=True)
     best = None
-    for n in range(ATTEMPTS if check else 1):
+    for n in range(ATTEMPTS):
         d = _take(c, tts)
         tmp = CACHE / f"{who}-{key}.take{n}.mp3"
         tmp.write_bytes(base64.b64decode(d["audio_base64"]))
@@ -157,19 +163,25 @@ def line(who: str, text: str, check: bool = True) -> dict:
                 lis = listen(text, tmp)
             except Exception as e:  # noqa: BLE001
                 lis = {"error": str(e)[:200], "missing": []}
-        if best is None or len(lis["missing"]) < len(best[2]["missing"]):
+        w_end = (_words(tts, d["alignment"]) or [{"e": None}])[-1]["e"]
+        lis["audio"] = audio_qc.check_file(tmp, w_end, KEEP_AFTER)
+        bad = lambda L: len(L["missing"]) + 2 * len(L["audio"])   # a chopped word is worse than a mis-heard one
+        if best is None or bad(lis) < bad(best[2]):
             best = (tmp, d, lis)
-        if not lis["missing"]:
+        if lis["audio"]:
+            print(f"[voice] {who}: {[i['kind'] for i in lis['audio']]} in {spoken(text)[:40]!r} (take {n + 1})", flush=True)
+        if not lis["missing"] and not lis["audio"]:
             break   # (also when unchecked: re-rolling blind would only cost credits)
-        print(f"[voice] {who}: heard {lis.get('heard')!r}, missing {lis['missing']} (take {n + 1})", flush=True)
+        if lis["missing"]:
+            print(f"[voice] {who}: heard {lis.get('heard')!r}, missing {lis['missing']} (take {n + 1})", flush=True)
     tmp, d, lis = best
-    tmp.replace(mp3)
+    al = d["alignment"]
+    words = _words(tts, al)
+    _trim(tmp, mp3, words[-1]["e"] if words else al["character_end_times_seconds"][-1])
     for f in CACHE.glob(f"{who}-{key}.take*.mp3"):
         f.unlink()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)],
                                capture_output=True, text=True).stdout)
-    al = d["alignment"]
-    words = _words(tts, al)
     shown = _words_plain(text)
     if len(shown) == len(words):   # respellings are one word each: give captions back the real spelling
         words = [{**w, "w": s} for w, s in zip(words, shown)]
@@ -181,4 +193,12 @@ def line(who: str, text: str, check: bool = True) -> dict:
 
 
 def _words_plain(text: str) -> list[str]:
-    return spoken(text).split()
+    return [w for w in spoken(text).split() if any(k.isalnum() for k in w)]
+
+
+def _trim(src: Path, dst: Path, end: float) -> None:
+    """Cut the take KEEP_AFTER past the last word with a fade-out (and a 10 ms fade-in against clicks)."""
+    stop = end + KEEP_AFTER
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af",
+                    f"atrim=0:{stop:.3f},afade=t=in:d=0.01,afade=t=out:st={stop - FADE:.3f}:d={FADE}",
+                    "-c:a", "libmp3lame", "-b:a", "128k", str(dst)], check=True)

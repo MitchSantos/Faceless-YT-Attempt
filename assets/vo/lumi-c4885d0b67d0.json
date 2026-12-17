@@ -1,0 +1,43 @@
+{
+ "who": "lumi",
+ "text": "[soft] [warm] [quick] Ah, Pip... relaxa, vem cá.",
+ "tts": "[soft] [warm] [quick] Ah, Pip... relaxa, vem cá. ...",
+ "file": "assets/vo/lumi-c4885d0b67d0.mp3",
+ "duration": 2.429,
+ "speech_end": 2.2,
+ "words": [
+  {
+   "w": "Ah,",
+   "s": 0.204,
+   "e": 0.48
+  },
+  {
+   "w": "Pip...",
+   "s": 0.54,
+   "e": 0.88
+  },
+  {
+   "w": "relaxa,",
+   "s": 0.973,
+   "e": 1.52
+  },
+  {
+   "w": "vem",
+   "s": 1.56,
+   "e": 1.68
+  },
+  {
+   "w": "cá.",
+   "s": 1.787,
+   "e": 2.2
+  }
+ ],
+ "caption": "Ah, Pip... relaxa, vem cá.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "audio": [],
+  "takes": 1
+ }
+}
