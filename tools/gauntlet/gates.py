@@ -11,6 +11,7 @@ WORDS_PER_SEC = 2.7          # energetic ElevenLabs delivery; measure ours and u
 RATE = {"en": 2.7, "pt-BR": 2.4}  # pt-BR measured 2.36 w/s on our first ElevenLabs v3 render (bop_v2)
 HOOK = {"en": (2.0, 8), "pt-BR": (2.5, 6)}  # (seconds, words) per language
 MIN_S, MAX_S = 18.0, 45.0    # total runtime window
+STORY = {"runtime": (28.0, 58.0), "hook": (4.2, 10)}   # narrated stories: the premise line is the hook
 HOOK_MAX_S = 2.0             # first beat must land within this
 HOOK_MAX_WORDS = 8
 MAX_LINE_WORDS = 16
@@ -43,15 +44,31 @@ def run(script: dict) -> dict:
     total = tl[-1][1] if tl else 0
     fails, warns = [], []
     first = script["beats"][0]
-    hook_s, hook_w = HOOK.get(script.get("lang", "en"), (HOOK_MAX_S, HOOK_MAX_WORDS))
+    story = script.get("mode") == "story"
+    hook_s, hook_w = STORY["hook"] if story else HOOK.get(script.get("lang", "en"), (HOOK_MAX_S, HOOK_MAX_WORDS))
+    lo, hi = STORY["runtime"] if story else (MIN_S, MAX_S)
     if tl[0][1] > hook_s or words(first.get("line", "")) > hook_w:
         fails.append(f"hook too slow: first beat ends at {tl[0][1]}s / {words(first.get('line',''))} words")
-    if not (MIN_S <= total <= MAX_S):
-        fails.append(f"runtime {total:.1f}s outside {MIN_S}-{MAX_S}s")
+    if not (lo <= total <= hi):
+        fails.append(f"runtime {total:.1f}s outside {lo}-{hi}s")
+    if story:
+        narr = [b for b in script["beats"] if (b.get("speaker") or "").lower() in ("narrador", "narrator") and b.get("line")]
+        cast_lines = [b for b in script["beats"] if b.get("line") and b not in narr and (b.get("speaker") or "").upper() != "SFX"]
+        if not narr:
+            fails.append("story mode with no narration")
+        if len(cast_lines) < 2:
+            warns.append("fewer than 2 character lines: the story will feel like an audiobook")
+        if script.get("ending") not in ("twist", "cliffhanger"):
+            fails.append(f"story ending must be twist or cliffhanger, not {script.get('ending')}")
+        for b in script["beats"]:
+            kw = (b.get("keyword") or "").strip()
+            if b.get("line") and kw and kw.lower() not in b["line"].lower():
+                warns.append(f"keyword '{kw}' is not in its line: {b['line'][:50]}")
     for s, e, b in tl:
         if words(b.get("line", "")) > MAX_LINE_WORDS:
             warns.append(f"long line at {s}s ({words(b['line'])} words): {b['line'][:60]}")
-        if e - s > MAX_STATIC_S:
+        narrated = (b.get("speaker") or "").lower() in ("narrador", "narrator")
+        if e - s > MAX_STATIC_S and not narrated:   # narration is cut into new angles every ~2 s by the timeline
             warns.append(f"static beat {s}-{e}s: nothing new on screen for {e - s:.1f}s")
         if not (b.get("action") or "").strip():
             fails.append(f"beat at {s}s has no on-screen action (unrecordable)")
@@ -59,7 +76,7 @@ def run(script: dict) -> dict:
         if m:
             fails.append(f"banned phrase '{m.group(0)}' at {s}s")
     speakers = {b["speaker"] for b in script["beats"] if b.get("line")}
-    if len(speakers) == 1 and len(script["beats"]) > 6:
+    if len(speakers) == 1 and len(script["beats"]) > 6 and not story:
         warns.append("single speaker monologue: consider a second voice to react")
     lens = [words(b.get("line", "")) for b in script["beats"] if b.get("line")]
     if lens and max(lens) - min(lens) <= 2 and len(lens) > 5:
@@ -71,7 +88,10 @@ def run(script: dict) -> dict:
 
 def render(script: dict) -> str:
     """Plain-text, author-free rendering that reviewers read, with timestamps."""
-    lines = [f"TITLE: {script['title']}", f"GAME: {script['game']}", ""]
+    lines = [f"TITLE: {script['title']}", f"GAME: {script['game']}"]
+    if script.get("mode") == "story":
+        lines.append(f"FORMAT: narrated story" + (f", series \"{script.get('series')}\" part {script.get('part')}" if script.get("part") else ""))
+    lines.append("")
     for s, e, b in timeline(script):
         tag = f" {b['delivery']}" if b.get("delivery") else ""
         say = f'{b["speaker"]}{tag}: "{b["line"]}"' if b.get("line") else "(no dialogue)"

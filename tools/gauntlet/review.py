@@ -48,8 +48,13 @@ PTBR_PANEL = ("\n\nVocê é brasileiro e assiste em português. Se uma fala soa 
               "cite essa fala em 'confusing'. Responda em português. Cite as falas exatamente como estão no roteiro.")
 
 
-def editor(script_text: str, model: str = "opus", lang: str = "en") -> dict:
-    sysp = llm.prompt("comedy_reviewer.md") + (PTBR_EDITOR if lang == "pt-BR" else "")
+STORY_PANEL = ("\n\nThis one is a NARRATED STORY, not a sketch. In 'laughs', quote the moment that really grabbed you "
+               "(a laugh, a gasp or a 'whoa'), at most 2. 'rewatch' = you would really watch the next part or replay it. "
+               "Be as strict as with any Short: most stories lose you in the first 3 seconds.")
+
+
+def editor(script_text: str, model: str = "opus", lang: str = "en", mode: str = "comedy") -> dict:
+    sysp = llm.prompt("story_reviewer.md" if mode == "story" else "comedy_reviewer.md") + (PTBR_EDITOR if lang == "pt-BR" else "")
     out = llm.call(sysp, llm.fence("script", script_text) + "\nReview this script.", REVIEW_SCHEMA, model=model)
     kept, voided = checks.audit_issues(out["issues"], script_text)
     out["issues"], out["voided_issues"] = kept, voided
@@ -60,18 +65,18 @@ def editor(script_text: str, model: str = "opus", lang: str = "en") -> dict:
     return out
 
 
-def panelist(name: str, script_text: str, model: str, lang: str = "en") -> dict:
-    out = llm.call(llm.prompt(f"panel/{name}.md") + (PTBR_PANEL if lang == "pt-BR" else ""), llm.fence("script", script_text) +
+def panelist(name: str, script_text: str, model: str, lang: str = "en", mode: str = "comedy") -> dict:
+    out = llm.call(llm.prompt(f"panel/{name}.md") + (STORY_PANEL if mode == "story" else "") + (PTBR_PANEL if lang == "pt-BR" else ""), llm.fence("script", script_text) +
                    "\nWatch this (read the script) and react.", PANEL_SCHEMA, model=model)
     for k in ("laughs", "confusing", "block_flags"):
         out[k] = [q for q in out[k] if checks.quote_in(q, script_text)]
     return out
 
 
-def full(script_text: str, editor_model: str = "opus", lang: str = "en") -> dict:
+def full(script_text: str, editor_model: str = "opus", lang: str = "en", mode: str = "comedy") -> dict:
     with ThreadPoolExecutor(4) as ex:
-        ed = ex.submit(editor, script_text, editor_model, lang)
-        pan = {n: ex.submit(panelist, n, script_text, m, lang) for n, m in PANEL.items()}
+        ed = ex.submit(editor, script_text, editor_model, lang, mode)
+        pan = {n: ex.submit(panelist, n, script_text, m, lang, mode) for n, m in PANEL.items()}
         return {"editor": ed.result(), "panel": {n: f.result() for n, f in pan.items()}}
 
 
@@ -92,7 +97,7 @@ def decide(review: dict, gates: dict) -> dict:
     if blocking:
         reasons.append(f"editor has {len(blocking)} fatal/major issue(s) open: " + "; ".join(f'"{i["quote"][:40]}"' for i in blocking))
     if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
-        reasons.append("no kid on the panel laughed at a quotable line")
+        reasons.append("no kid on the panel laughed at (or was grabbed by) a quotable line")
     if pan["parent"]["block_flags"]:
         reasons.append(f"parent would block: {pan['parent']['block_flags']}")
     return {"ship": not reasons, "reasons": reasons}

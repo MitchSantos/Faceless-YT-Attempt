@@ -59,3 +59,25 @@ Studied from the channel's Shorts list, cover frames and YouTube's auto-frames (
 - Effects are built after the cameras are placed, so the glowing shells never block the camera clearance ray-casts.
 - **Lesson:** a "before" keyframe less than one frame early lands on the same frame and overwrites the start key, so the effect shows from frame 1. `vfx.PRE` is 2.5 frames.
 - **Fixed an old bug:** `arms_up` and `shrug` rotated the arms around their own length, so they never moved visibly. They now swing out on Y.
+
+## Progress: narrated story mode + reference captions
+- **Story mode:**
+  - `python -m tools.gauntlet.make "<premise>" --mode story`
+  - continue a series with `--part-of scripts/<previous-part>`: the writer gets every earlier part, links them through `previous_part`, and writes the next part
+- **Writer:** `prompts/writer_cubopolis_story.md`
+  - the premise line is the hook
+  - one kid, one want, three turns
+  - the narrator says what happens; faces and 2–5 character lines carry the feeling
+  - endings are a twist or a cliffhanger
+  - each beat has a `keyword` for the captions
+- **Reviewer:** `prompts/story_reviewer.md`, the same quote-or-void rules as the comedy editor. The panel judges "grabbed" moments and "would watch part 2".
+- **Gates:**
+  - 28–58 s runtime; the hook is the premise line (≤10 words, ≤4.2 s)
+  - the ending must be a twist or a cliffhanger
+  - fails if there is no narration; warns on fewer than 2 character lines
+- **Narrator:** `narrator` in `series/voices.json` (Bane "Storyteller", a Brazilian library voice; candidates are in `renders/narrator_sampler.mp3`). The narrator has no body: no set slot and no lip-sync. Narration is cut into a new angle about every 2 s, always on a word; the first cut lands by 1.6 s.
+- **Captions** (`assemble.ass_story`, the default):
+  - big bold white Inter Black with a heavy outline, centred at 60 % height
+  - 1–3 words per chunk, with a pop-in
+  - one coloured word per chunk: the beat's keyword, else its strongest content word; the palette rotates through yellow, cyan, pink, green and purple
+  - the old karaoke style is still available with `"captions": "karaoke"` in the timeline

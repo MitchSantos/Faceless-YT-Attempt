@@ -26,6 +26,7 @@ CUTAWAY_MIN = 2.6       # only cut away to a listener mid-line on lines longer t
 FIRST_CUT_BY = 1.6      # the hook shot must cut by then
 GAP = 0.08              # default breath between lines
 CHARACTERS = {"pip", "moss", "lumi", "bento"}
+NARRATOR = "narrator"   # a voice with no body: lines, captions and shots, but nobody lip-syncs
 PROPS = {"bop"}
 FX_COLORS = {"gold", "cyan", "pink", "green", "purple", "red", "white"}
 ACTS = {
@@ -58,7 +59,7 @@ def validate(stage: dict) -> list[str]:
         if c["id"] not in CHARACTERS | PROPS:
             errs.append(f"unknown cast id {c['id']}")
     for i, b in enumerate(stage.get("beats", [])):
-        if b.get("who") and b["who"] not in ids:
+        if b.get("who") and b["who"] not in ids | {NARRATOR}:
             errs.append(f"beat {i}: speaker {b['who']} not in cast")
         if b.get("who") and not b.get("line"):
             errs.append(f"beat {i}: speaker without a line")
@@ -129,6 +130,7 @@ def plan(stage: dict) -> dict:
             dur = vo["speech_end"] - lead
             words = [{"w": w["w"], "s": round(t + w["s"] - lead, 3), "e": round(t + w["e"] - lead, 3)} for w in vo["words"]]
             lines.append({"who": b["who"], "t0": round(t, 3), "t1": round(t + dur, 3), "caption": vo["caption"],
+                          "keyword": b.get("keyword"),
                           "words": words, "audio": vo["file"], "audio_at": round(t - lead, 3)})
         else:
             dur, words = float(b["dur"]), []
@@ -160,7 +162,8 @@ def plan(stage: dict) -> dict:
         if any(a.get("do") == "pop" for a in b.get("acts", [])) and sh.get("kind") == "wide":
             # the pop is the gag: frame the Popper and whoever it hits, not the whole square
             sh = {**sh, "kind": "two", "on": next(a["who"] for a in b["acts"] if a.get("do") == "pop")}
-        if b.get("who") and sh.get("on") not in (b["who"], "group") and sh.get("kind") in ("close", "reaction", "medium", "low", "two"):
+        narr = b.get("who") == NARRATOR
+        if b.get("who") and not narr and sh.get("on") not in (b["who"], "group") and sh.get("kind") in ("close", "reaction", "medium", "low", "two"):
             sh["on"] = b["who"]
             if sh["kind"] == "reaction":
                 sh["kind"] = "close"
@@ -169,7 +172,26 @@ def plan(stage: dict) -> dict:
         words = beats[k]["words"]
         punch_t = words[-1]["s"] if (b.get("punch") and words) else None
         segs = [(s0, s1, sh)]
-        if k == 0 and s1 - s0 > FIRST_CUT_BY and words:
+        if narr and words and s1 - s0 > (FIRST_CUT_BY if k == 0 else MAX_SHOT * 1.25):
+            # narration: keep the picture moving, a new angle every ~MAX_SHOT, each cut on a word
+            # (the hook shot cuts by FIRST_CUT_BY, like every other first shot)
+            first = FIRST_CUT_BY - 0.3 if k == 0 else (s1 - s0) / (int((s1 - s0) // MAX_SHOT) + 1)
+            n = 1 + max(1, round((s1 - s0 - first) / MAX_SHOT + 0.5))
+            step = (s1 - s0 - first) / max(n - 1, 1)
+            cuts = [s0]
+            for j in range(1, n):
+                target = s0 + first + (j - 1) * step
+                w = min(words, key=lambda x: abs(x["s"] - target))["s"] - 0.02
+                if w - cuts[-1] > 0.8 and s1 - w > 0.8:
+                    cuts.append(w)
+            cuts.append(s1)
+            cycle = {"close": ["close", "medium", "two"], "medium": ["medium", "close", "wide"], "two": ["two", "close", "medium"],
+                     "wide": ["wide", "medium", "close"], "low": ["low", "close", "medium"], "reaction": ["close", "medium", "two"]}
+            kinds = cycle.get(sh.get("kind"), ["medium", "close", "wide"])
+            segs = [(cuts[j], cuts[j + 1], {**sh, "kind": kinds[j % 3] if sh.get("on") != "group" or j % 3 != 1 else "wide",
+                                            "side": round((sh.get("side") or 0.3) * (-1) ** j, 2), "whip_in": sh.get("whip_in") and j == 0})
+                    for j in range(len(cuts) - 1)]
+        elif k == 0 and s1 - s0 > FIRST_CUT_BY and words:
             # hook line: cut by FIRST_CUT_BY to a new angle of the SAME speaker (a cutaway here confuses who's talking)
             cut = min((w["s"] for w in words if w["s"] > 0.7), key=lambda x: abs(x - 1.25), default=FIRST_CUT_BY)
             alt = {**sh, "kind": "medium" if sh.get("kind") == "close" else "close",
@@ -182,7 +204,7 @@ def plan(stage: dict) -> dict:
             if words and not listener and len(words) >= 4:
                 cut = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + (s1 - s0) / 2)))["s"] - 0.02
                 alt = {**sh, "kind": "close" if sh.get("kind") in ("medium", "two", "wide") else "medium",
-                       "on": b.get("who") or sh.get("on"), "side": -(sh.get("side") or 0.3), "whip_in": False}
+                       "on": (b.get("who") if not narr else None) or sh.get("on"), "side": -(sh.get("side") or 0.3), "whip_in": False}
                 segs = [(s0, cut, sh), (cut, s1, alt)] if cut - s0 > 0.6 and s1 - cut > 0.6 else segs
             elif words and listener and len(words) >= 4 and k > 0:
                 mid = min(words[len(words) // 3:], key=lambda w: abs(w["s"] - (s0 + MAX_SHOT * 0.7)))["s"]
@@ -245,7 +267,7 @@ def plan(stage: dict) -> dict:
             sh["side"] = round([base, -base * 0.5, base * 0.4 + 0.2][n % 3], 2)
         seen[key] = n + 1
     shots = merged
-    return {"title": stage.get("title", ""), "set": stage.get("set") or setlist.DEFAULT, "end": end, "cast": stage["cast"], "beats": beats, "lines": lines,
+    return {"title": stage.get("title", ""), "set": stage.get("set") or setlist.DEFAULT, "mode": stage.get("mode", "comedy"), "end": end, "cast": stage["cast"], "beats": beats, "lines": lines,
             "shots": shots, "acts": acts, "sfx": sorted(sfx, key=lambda s: s["t"]), "music": stage.get("music")}
 
 

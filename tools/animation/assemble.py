@@ -42,7 +42,64 @@ def chunks(words: list[dict], max_words: int = 3, max_chars: int = 16) -> list[l
     return out
 
 
+STOP = set("""o a os as um uma uns umas de do da dos das em no na nos nas e é que se por para pra com sem mas ou ele ela eles
+elas eu tu você vocês me te lhe isso isto esse essa este esta aquele aquela muito mais menos já não sim só ao à aos às como
+quando onde todo toda todos todas tudo nada seu sua seus suas meu minha teu tua dele dela foi era ser tem ter tá está estava
+vai vou the and of to in is it""".split())
+PALETTE = ["&H3FD2FF&", "&HFFD636&", "&H8B4FFF&", "&H7AFF5D&", "&HFF7BB5&"]   # yellow, cyan, pink, green, purple (BGR)
+
+
+def _bare(wd: str) -> str:
+    return re.sub(r"[^\wÀ-ÿ]", "", wd.lower())
+
+
+def pick_keyword(chunk: list[dict], keyword: str | None) -> int | None:
+    """Index of the word to colour: the line's keyword if it is in this chunk, else its strongest content word."""
+    if keyword:
+        k = _bare(keyword)
+        for i, x in enumerate(chunk):
+            if _bare(x["w"]) == k:
+                return i
+    best = [(len(_bare(x["w"])), i) for i, x in enumerate(chunk) if _bare(x["w"]) not in STOP and len(_bare(x["w"])) >= 4]
+    return max(best)[1] if best else None
+
+
+def ass_story(tl: dict, w: int, h: int) -> str:
+    """Reference caption style: big, bold, white, centred, one coloured keyword per caption, chunk by chunk."""
+    fs = int(h * 0.068)
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,{fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,1,{max(4, fs // 8)},{max(2, fs // 18)},5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev, n = [], 0
+    pos = f"{{\\an5\\pos({w // 2},{int(h * 0.6)})}}"   # below the faces, above the Shorts UI
+    lines = sorted(tl["lines"], key=lambda l: l["t0"])
+    for li, ln in enumerate(lines):
+        cs = chunks(ln["words"], max_words=3, max_chars=13)
+        nxt = lines[li + 1]["t0"] - 0.02 if li + 1 < len(lines) else 1e9
+        for ci, ch in enumerate(cs):
+            c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else min(ln["t1"] + 0.3, nxt)
+            k = pick_keyword(ch, ln.get("keyword"))
+            col = PALETTE[n % len(PALETTE)]
+            n += 1
+            txt = " ".join((f"{{\\c{col}}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == k else x["w"].upper()) for j, x in enumerate(ch))
+            pop = "{\\fscx70\\fscy70\\t(0,90,\\fscx108\\fscy108)\\t(90,150,\\fscx100\\fscy100)}"
+            ev.append(f"Dialogue: 0,{ts(ch[0]['s'])},{ts(c_end)},Cap,,0,0,0,,{pos}{pop}{txt}")
+    return head + "\n".join(ev) + "\n"
+
+
 def ass(tl: dict, w: int, h: int) -> str:
+    if tl.get("captions", "story") == "story":
+        return ass_story(tl, w, h)
     fs = int(h * 0.052)
     mv = int(h * 0.25)  # sits above the Shorts title/buttons overlay, below the faces
     styles = "\n".join(

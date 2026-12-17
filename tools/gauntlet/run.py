@@ -21,6 +21,11 @@ ANGLES_CUBO = [
     "Bop does exactly what Pip says, literally, and it backfires: the payoff is set up in the first line.",
     "A status reversal: the one in charge (Pip or Bento) ends up the butt of the joke; Lumi is quietly right all along.",
 ]
+ANGLES_STORY = [
+    "A strange rule of the town (everyone gets one power, one wish, one rule) and the one kid it goes wrong for; twist ending set up in the first 10 seconds.",
+    "A kid discovers a secret ability or object; each use makes things bigger, and the cost shows up at the end. End on a cliffhanger question.",
+    "Someone everybody ignores (Lumi, Moss or Bop) turns out to be the key; the twist reframes the first line.",
+]
 ANGLES = [
     "The confident character's plan escalates in three steps; the deadpan friend's tiny reaction is the final punch.",
     "A game mechanic (mob AI, redstone, villager trading, physics) takes the plan literally and backfires.",
@@ -28,36 +33,36 @@ ANGLES = [
 ]
 
 
-def develop(premise: str, game: str, angle: str, rounds: int) -> dict:
+def develop(premise: str, game: str, angle: str, rounds: int, mode: str = "comedy", parts: list | None = None) -> dict:
     history = []
-    script = write.write(premise, game, angle=angle)
+    script = write.write(premise, game, angle=angle, mode=mode, earlier_parts=parts)
     for r in range(rounds + 1):
         g = gates.run(script)
         text = gates.render(script)
-        rv = review.full(text, lang=script.get("lang", "en")) if g["passed"] or r == rounds else None
+        rv = review.full(text, lang=script.get("lang", "en"), mode=mode) if g["passed"] or r == rounds else None
         if rv is None:  # failed gates: cheap revision without spending on reviewers
             fb = "HARD GATE FAILURES:\n- " + "\n- ".join(g["fails"])
             history.append({"round": r, "script": script, "gates": g, "review": None, "decision": {"ship": False, "reasons": g["fails"]}})
-            script = write.write(premise, game, fb, json.dumps(script), angle=angle)
+            script = write.write(premise, game, fb, json.dumps(script), angle=angle, mode=mode, earlier_parts=parts)
             continue
         d = review.decide(rv, g)
         history.append({"round": r, "script": script, "gates": g, "review": rv, "decision": d})
         if d["ship"] or r == rounds or rv["editor"]["verdict"] == "kill":
             break
-        script = write.write(premise, game, review.feedback_for_writer(rv, g), json.dumps(script), angle=angle)
+        script = write.write(premise, game, review.feedback_for_writer(rv, g), json.dumps(script), angle=angle, mode=mode, earlier_parts=parts)
     return {"angle": angle, "history": history, "final": history[-1]}
 
 
-def polish(w: dict, premise: str, game: str, n: int) -> dict:
+def polish(w: dict, premise: str, game: str, n: int, mode: str = "comedy", parts: list | None = None) -> dict:
     """Keep revising the winner until it ships or runs out of rounds; never keep a regression."""
     for _ in range(n):
         f = w["final"]
         if f["decision"]["ship"] or not f["review"] or f["review"]["editor"]["verdict"] == "kill":
             break
         nxt = write.write(premise, game, review.feedback_for_writer(f["review"], f["gates"]),
-                          json.dumps(f["script"]), angle=w["angle"])
+                          json.dumps(f["script"]), angle=w["angle"], mode=mode, earlier_parts=parts)
         g = gates.run(nxt)
-        rv = review.full(gates.render(nxt), lang=nxt.get("lang", "en")) if g["passed"] else None
+        rv = review.full(gates.render(nxt), lang=nxt.get("lang", "en"), mode=mode) if g["passed"] else None
         d = review.decide(rv, g) if rv else {"ship": False, "reasons": g["fails"]}
         entry = {"round": len(w["history"]), "polish": True, "script": nxt, "gates": g, "review": rv, "decision": d}
         w["history"].append(entry)
@@ -79,14 +84,14 @@ def save(premise: str, variants: list[dict], tour: dict | None, winner: int, out
     return out
 
 
-def resume(folder: Path, premise: str, game: str, n: int) -> Path:
+def resume(folder: Path, premise: str, game: str, n: int, mode: str = "comedy", parts: list | None = None) -> Path:
     """Polish an existing run in place."""
     h = json.loads((folder / "history.json").read_text())
     final = json.loads((folder / "final.json").read_text())
     winner = h.get("winner")
     if winner is None:
         winner = next(i for i, v in enumerate(h["variants"]) if v["final"]["script"] == final)
-    polish(h["variants"][winner], premise, game, n)
+    polish(h["variants"][winner], premise, game, n, mode, parts)
     return save(premise, h["variants"], h["tournament"], winner, folder)
 
 
@@ -132,15 +137,17 @@ def report(premise: str, variants: list[dict], tour: dict | None, winner: int) -
     return "\n".join(L)
 
 
-def gauntlet(premise: str, game: str = "cubopolis", n_variants: int = 3, rounds: int = 2, polish_n: int = 3) -> Path:
+def gauntlet(premise: str, game: str = "cubopolis", n_variants: int = 3, rounds: int = 2, polish_n: int = 3,
+             mode: str = "comedy", part_of: str | None = None) -> Path:
     """Full script gauntlet. Returns the scripts/<slug> folder (final.json, report.md, history.json)."""
     class A:  # keep the original body readable
         pass
     a = A()
     a.premise, a.game, a.variants, a.rounds, a.polish = premise, game, n_variants, rounds, polish_n
     with ThreadPoolExecutor(a.variants) as ex:
-        angles = ANGLES_CUBO if a.game == "cubopolis" else ANGLES
-        variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds), angles[:a.variants]))
+        angles = (ANGLES_STORY if mode == "story" else ANGLES_CUBO) if a.game == "cubopolis" else ANGLES
+        parts = earlier_parts(part_of)
+        variants = list(ex.map(lambda ang: develop(a.premise, a.game, ang, a.rounds, mode, parts), angles[:a.variants]))
 
     tour = None
     if len(variants) > 1:
@@ -151,8 +158,26 @@ def gauntlet(premise: str, game: str = "cubopolis", n_variants: int = 3, rounds:
     else:
         winner = 0
 
-    polish(variants[winner], a.premise, a.game, a.polish)
+    polish(variants[winner], a.premise, a.game, a.polish, mode, parts)
+    if part_of:   # link the series so the next part can read the whole story so far
+        variants[winner]["final"]["script"]["previous_part"] = str(Path(part_of).resolve())
     return save(a.premise, variants, tour, winner)
+
+
+def earlier_parts(part_of: str | None) -> list | None:
+    """Story series: the final scripts of every earlier part, oldest first (following each folder's 'previous' link)."""
+    if not part_of:
+        return None
+    chain, folder = [], Path(part_of)
+    while folder and (folder / "final.json").exists():
+        sc = json.loads((folder / "final.json").read_text())
+        chain.insert(0, sc)
+        prev = sc.get("previous_part")
+        folder = Path(prev) if prev else None
+    for i, sc in enumerate(chain):   # the writer needs the story, not our bookkeeping
+        sc.pop("previous_part", None)
+        sc.setdefault("part", i + 1)
+    return chain
 
 
 def main():
@@ -163,12 +188,14 @@ def main():
     ap.add_argument("--rounds", type=int, default=2, help="max revisions per variant")
     ap.add_argument("--polish", type=int, default=3, help="extra revision rounds for the tournament winner")
     ap.add_argument("--resume", help="polish an existing scripts/<slug> folder instead of starting fresh")
+    ap.add_argument("--mode", default="comedy", choices=["comedy", "story"], help="story = narrated story Shorts")
+    ap.add_argument("--part-of", help="story series: scripts/<slug> of the previous part; this run writes the next part")
     a = ap.parse_args()
     if a.resume:
-        print(resume(Path(a.resume), a.premise, a.game, a.polish) / "report.md")
+        print(resume(Path(a.resume), a.premise, a.game, a.polish, a.mode, earlier_parts(a.part_of)) / "report.md")
         return
 
-    print(gauntlet(a.premise, a.game, a.variants, a.rounds, a.polish) / "report.md")
+    print(gauntlet(a.premise, a.game, a.variants, a.rounds, a.polish, a.mode, a.part_of) / "report.md")
 
 
 if __name__ == "__main__":

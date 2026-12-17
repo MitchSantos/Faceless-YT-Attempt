@@ -36,6 +36,24 @@
       ],
       "description": "cubopolis only: where the story happens (one set per Short)"
     },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "comedy",
+        "story"
+      ],
+      "description": "cubopolis: comedy sketch or narrated story"
+    },
+    "series": {
+      "type": "string",
+      "description": "story mode: the series title shared by all parts (empty for a one-off)"
+    },
+    "part": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "story mode: part number in the series"
+    },
     "cast": {
       "type": "array",
       "items": {
@@ -59,7 +77,7 @@
         "properties": {
           "speaker": {
             "type": "string",
-            "description": "A cast name, or SFX for a no-dialogue beat"
+            "description": "A cast name, Narrador for narration (story mode), or SFX for a no-dialogue beat"
           },
           "line": {
             "type": "string",
@@ -87,6 +105,10 @@
             "minimum": 0,
             "maximum": 4,
             "description": "Seconds of pure visual with no line"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "the one word of the line to colour in the captions (exactly as it appears in the line)"
           }
         }
       }
@@ -97,7 +119,8 @@
         "loop",
         "button",
         "cliffhanger",
-        "punchline"
+        "punchline",
+        "twist"
       ],
       "description": "loop = last beat flows into first; button = final tag joke"
     }

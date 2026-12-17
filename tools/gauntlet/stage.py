@@ -76,8 +76,16 @@ Engine vocabulary (anything else will be rejected):
 - shake: camera shake for impacts (pops, falls).
 - One music bed for the whole Short: playful for gags, tension tracks only for fake-suspense.
 
+NARRATOR beats (story mode, who = narrator): the narrator is a voice, not on screen. Frame what the narration is about:
+"on" = the character the line describes, or group. Narration is where the story moves, so stage the action it describes
+(walks, reactions, effects) during it, vary shot kinds, and let character lines land in close-ups. A hero/power moment = low.
 Editing principles: cut on every line, show the listener's face for reactions (comedy lives in reactions), wide shot when something physical happens so the viewer understands the geography, close-up for the punch. The first shot must be a close or two with immediate motion.
 If a beat's ON SCREEN action cannot be shown with this vocabulary, stage the closest version AND list it in "unstageable" with the reason. Be honest: a writer will fix it."""
+
+
+def speaker_id(name: str | None) -> str:
+    sp = (name or "").strip().lower()
+    return T.NARRATOR if sp in ("narrador", "narradora", "narrator") else sp
 
 
 def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
@@ -86,7 +94,11 @@ def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
     errs, beats = [], []
     names = []
     for b in script["beats"]:
-        sp = (b.get("speaker") or "").strip().lower()
+        sp = speaker_id(b.get("speaker"))
+        if sp == T.NARRATOR:   # a voice, not a body: no slot on the set
+            if sp not in voices:
+                errs.append("no narrator voice in series/voices.json")
+            continue
         if b.get("line") and sp not in ("sfx", ""):
             if sp not in voices:
                 errs.append(f"speaker {b['speaker']} has no voice in series/voices.json")
@@ -102,10 +114,12 @@ def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
     if any("bop" in (c.lower()) for c in script.get("cast", [])) or any("bop" in (b.get("action") or "").lower() for b in script["beats"]):
         cast.append({"id": "bop", "x": BOP_SLOT[0], "y": BOP_SLOT[1]})
     for b in script["beats"]:
-        sp = (b.get("speaker") or "").strip().lower()
+        sp = speaker_id(b.get("speaker"))
         tag = (b.get("delivery") or "").strip()
         if b.get("line") and sp in voices:
             beat = {"who": sp, "line": f"{tag} {b['line']}".strip()}
+            if b.get("keyword"):
+                beat["keyword"] = b["keyword"]
         else:
             beat = {"who": None, "dur": float(b.get("visual_only_s") or 1.0)}
         if b.get("hold_after_s"):
@@ -114,7 +128,7 @@ def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
     st_set = script.get("set") or setlist.DEFAULT
     if st_set not in setlist.SETS:
         errs.append(f"unknown set {st_set}")
-    return {"title": script["title"], "set": st_set, "cast": cast, "beats": beats, "tail": 0.7}, errs
+    return {"title": script["title"], "set": st_set, "mode": script.get("mode", "comedy"), "cast": cast, "beats": beats, "tail": 0.7}, errs
 
 
 def numbered(script: dict) -> str:
@@ -131,7 +145,7 @@ def merge(base: dict, staged: dict) -> dict:
     by_i = {b["i"]: b for b in staged["beats"]}
     for i, b in enumerate(st["beats"]):
         s = by_i.get(i, {})
-        b["shot"] = s.get("shot") or {"kind": "medium", "on": b["who"] or "group"}
+        b["shot"] = s.get("shot") or {"kind": "medium", "on": (b["who"] if b["who"] != T.NARRATOR else None) or "group"}
         b["acts"] = s.get("acts", [])
         if s.get("sfx"):
             b["sfx"] = s["sfx"]

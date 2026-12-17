@@ -50,6 +50,15 @@
     "A_generated_voice_id": "8LkfK7LgP5sKGmSKjpzc",
     "why": "ElevenLabs plan allows 3 custom voices (3/3 used). Save with design_voices.save_voice() after raising the limit."
    }
+  },
+  "narrator": {
+   "voice_id": "oSHjab50V5OS5WLcJC5j",
+   "name": "Bane - Storyteller (library, Brazilian)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   },
+   "_note": "Narrated story mode. Candidates heard in renders/narrator_sampler.mp3: Bane oSHjab50V5OS5WLcJC5j, Renato U9M8vn5UNn2nhPX9vRPE, Jonas IGmfzACCDHYu8YfQJuVi."
   }
  }
 }

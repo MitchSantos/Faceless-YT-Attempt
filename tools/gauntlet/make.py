@@ -152,6 +152,8 @@ def main():
     ap.add_argument("--res", default="1080x1920", help="final upload size; use 540x960 for quick drafts")
     ap.add_argument("--samples", type=int, default=48, help="Cycles samples; 48 + OptiX denoise is clean on an RTX card")
     ap.add_argument("--restage", type=int, default=1)
+    ap.add_argument("--mode", default="comedy", choices=["comedy", "story"], help="story = narrated story Shorts")
+    ap.add_argument("--part-of", help="story series: scripts/<slug> of the previous part")
     a = ap.parse_args()
     log = lambda m: print(f"[make] {m}", flush=True)  # noqa: E731
     if a.src:
@@ -160,7 +162,7 @@ def main():
         if not a.premise:
             ap.error("give a premise or --from")
         log("script gauntlet")
-        sd = run.gauntlet(a.premise, "cubopolis", a.variants, a.rounds, a.polish)
+        sd = run.gauntlet(a.premise, "cubopolis", a.variants, a.rounds, a.polish, a.mode, a.part_of)
     shipped = "SHIP CANDIDATE" in (sd / "report.md").read_text()
     if not shipped and not a.allow_unshipped:
         log(f"script not good enough yet, not rendering. See {sd / 'report.md'}")
