@@ -36,7 +36,8 @@
    "shot": {
     "kind": "close",
     "on": "pip",
-    "side": -0.3
+    "side": 0,
+    "push": 0.1
    },
    "acts": [
     {
@@ -44,7 +45,7 @@
      "do": "pose",
      "arg": "point",
      "at": 0,
-     "hold": 1
+     "hold": 1.1
     },
     {
      "who": "pip",
@@ -55,15 +56,21 @@
     {
      "who": "pip",
      "do": "flash",
-     "at": 1
+     "at": 1.2
     },
     {
      "who": "pip",
      "do": "knocked_over",
-     "at": 1
+     "at": 1.25
     }
    ],
-   "shake": 1
+   "sfx": [
+    {
+     "name": "glitch-soft-1",
+     "at": 1.2
+    }
+   ],
+   "shake": 1.3
   },
   {
    "who": "narrator",
@@ -72,27 +79,28 @@
    "shot": {
     "kind": "low",
     "on": "pip",
-    "side": 0.3
+    "side": 0.4
    },
    "acts": [
-    {
-     "who": "pip",
-     "do": "frazzle",
-     "at": 0
-    },
     {
      "who": "bop",
      "do": "hop",
      "arg": "pip",
      "at": 0.1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.6
     }
    ],
    "sfx": [
     {
      "name": "squeak",
-     "at": 0.4
+     "at": 0.3
     }
-   ]
+   ],
+   "punch": true
   },
   {
    "who": "narrator",
@@ -101,8 +109,8 @@
    "shot": {
     "kind": "low",
     "on": "bento",
-    "side": 0.2,
-    "push": 0.1,
+    "side": 0.3,
+    "push": 0.2,
     "whip_in": true
    },
    "acts": [
@@ -111,13 +119,19 @@
      "do": "pose",
      "arg": "arms_up",
      "at": 0.2,
-     "hold": 2.5
+     "hold": 2.8
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.3
     }
    ],
    "sfx": [
     {
-     "name": "whoosh-soft",
-     "at": 0
+     "name": "stinger-fanfare-short",
+     "at": 0.3
     }
    ]
   },
@@ -139,20 +153,15 @@
     },
     {
      "who": "pip",
-     "do": "frazzle",
-     "at": 0.1
-    },
-    {
-     "who": "pip",
      "do": "look",
      "arg": "bento",
-     "at": 0.4
+     "at": 0.5
     },
     {
      "who": "pip",
      "do": "brows",
      "arg": "down",
-     "at": 0.5
+     "at": 0.6
     }
    ],
    "punch": true
@@ -164,7 +173,7 @@
    "shot": {
     "kind": "medium",
     "on": "bento",
-    "side": 0.4,
+    "side": 0.2,
     "push": 0.3
    },
    "acts": [
@@ -173,14 +182,26 @@
      "do": "walk",
      "arg": "center",
      "at": 0,
-     "dur": 1.8
+     "dur": 1.5
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 1.6
     },
     {
      "who": "bento",
      "do": "pose",
      "arg": "present",
-     "at": 1.9,
-     "hold": 0.8
+     "at": 1.8,
+     "hold": 1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swell-soft-3s",
+     "at": 0.2
     }
    ]
   },
@@ -210,18 +231,24 @@
     {
      "who": "bento",
      "do": "knocked_over",
+     "at": 1.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch-soft-2",
      "at": 1.3
     }
    ],
-   "shake": 1.3
+   "shake": 1.4
   },
   {
    "who": "narrator",
    "line": "[storyteller] Só um prefeito novo muda a regra.",
    "keyword": "novo",
    "shot": {
-    "kind": "two",
-    "on": "pip",
+    "kind": "wide",
+    "on": "group",
     "side": 0.3
    },
    "acts": [
@@ -229,19 +256,19 @@
      "who": "pip",
      "do": "walk",
      "arg": "bento",
-     "at": 0,
+     "at": 0.2,
      "dur": 1.5
     },
     {
      "who": "pip",
      "do": "look",
      "arg": "bento",
-     "at": 1.6
+     "at": 1.8
     },
     {
      "who": "bento",
      "do": "blink",
-     "at": 2
+     "at": 2.2
     }
    ]
   },
@@ -252,7 +279,7 @@
    "shot": {
     "kind": "medium",
     "on": "pip",
-    "side": -0.3,
+    "side": 0.4,
     "push": 0.1
    },
    "acts": [
@@ -260,26 +287,26 @@
      "who": "pip",
      "do": "turn",
      "arg": "0",
-     "at": 0.2
+     "at": 0
     },
     {
      "who": "pip",
      "do": "brows",
      "arg": "up",
-     "at": 0.6
+     "at": 0.5
     },
     {
      "who": "pip",
      "do": "pose",
      "arg": "present",
-     "at": 1,
-     "hold": 1.5
+     "at": 0.8,
+     "hold": 2.2
     }
    ],
    "sfx": [
     {
      "name": "switch-1",
-     "at": 1
+     "at": 0.8
     }
    ]
   },
@@ -290,7 +317,7 @@
    "shot": {
     "kind": "low",
     "on": "pip",
-    "side": 0.2
+    "side": -0.3
    },
    "acts": [
     {
@@ -298,17 +325,23 @@
      "do": "pose",
      "arg": "arms_up",
      "at": 0,
-     "hold": 1
+     "hold": 0.9
     },
     {
      "who": "pip",
      "do": "flash",
-     "at": 1.1
+     "at": 1
     },
     {
      "who": "pip",
      "do": "knocked_over",
-     "at": 1.1
+     "at": 1.05
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch-soft-1",
+     "at": 1
     }
    ],
    "shake": 1.1
@@ -319,7 +352,7 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": 0
+    "side": -0.2
    },
    "acts": [
     {
@@ -331,18 +364,18 @@
      "who": "bop",
      "do": "hop",
      "arg": "bento",
-     "at": 0
+     "at": 0.1
     },
     {
      "who": "bop",
      "do": "puff",
-     "at": 0.2,
+     "at": 0.4,
      "dur": 0.4
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 0.7,
+     "at": 0.85,
      "back": 2.5
     }
    ],
@@ -352,29 +385,39 @@
      "at": 0.1
     }
    ],
-   "shake": 0.7
+   "shake": 0.9
   },
   {
    "who": "narrator",
    "line": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito.",
    "keyword": "fala",
    "shot": {
-    "kind": "medium",
+    "kind": "wide",
     "on": "moss",
-    "side": 0.4
+    "side": 0.5
    },
    "acts": [
     {
      "who": "moss",
-     "do": "blink",
-     "at": 0.2
+     "do": "wink",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0.5
+    },
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 0.7
     },
     {
      "who": "moss",
      "do": "walk",
      "arg": "center",
-     "at": 0.5,
-     "dur": 2.2
+     "at": 0.9,
+     "dur": 1.8
     }
    ]
   },
@@ -394,7 +437,13 @@
      "do": "pose",
      "arg": "rest",
      "at": 0,
-     "hold": 1.5
+     "hold": 1.7
+    },
+    {
+     "who": "moss",
+     "do": "brows",
+     "arg": "flat",
+     "at": 0
     }
    ],
    "punch": true
@@ -406,36 +455,32 @@
    "shot": {
     "kind": "low",
     "on": "moss",
-    "side": -0.2,
-    "push": 0.3
+    "side": -0.3,
+    "push": 0.2
    },
    "acts": [
     {
      "who": "moss",
      "do": "beam",
      "arg": "gold",
-     "at": 0,
-     "dur": 2.5
-    },
-    {
-     "who": "pip",
-     "do": "get_up",
-     "at": 0
-    },
-    {
-     "who": "bento",
-     "do": "get_up",
-     "at": 0
+     "at": 0.2,
+     "dur": 2.3
     },
     {
      "who": "pip",
      "do": "step_back",
-     "at": 0.9
+     "at": 0.3
     },
     {
      "who": "bento",
      "do": "step_back",
-     "at": 1
+     "at": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-win-strings",
+     "at": 0.2
     }
    ]
   },
@@ -454,7 +499,13 @@
      "do": "walk",
      "arg": "moss",
      "at": 0,
-     "dur": 0.7
+     "dur": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.6
     },
     {
      "who": "bento",
@@ -471,61 +522,68 @@
    "keyword": "Proibido",
    "hold": 0.4,
    "shot": {
-    "kind": "wide",
-    "on": "group",
-    "side": -0.2
+    "kind": "medium",
+    "on": "moss",
+    "side": 0.2
    },
    "acts": [
     {
      "who": "moss",
      "do": "pose",
      "arg": "point",
-     "at": 0,
-     "hold": 1.2
+     "at": 0.2,
+     "hold": 1.3
     },
     {
      "who": "moss",
      "do": "ring",
-     "arg": "white",
-     "at": 0.4
-    },
-    {
-     "who": "moss",
-     "do": "flash",
-     "at": 0.5
+     "arg": "gold",
+     "at": 0.7
     }
    ],
-   "punch": true,
-   "shake": 0.5
+   "sfx": [
+    {
+     "name": "stinger-serious-low",
+     "at": 0.7
+    }
+   ],
+   "shake": 0.8
   },
   {
    "who": "pip",
-   "line": "[indignant] then [surprised] Mano, isso é muito injusto!",
+   "line": "[indignant] [surprised] Mano, isso é muito injusto!",
    "keyword": "injusto",
    "hold": 0.4,
    "shot": {
     "kind": "close",
     "on": "pip",
-    "side": -0.3
+    "side": 0
    },
    "acts": [
     {
      "who": "pip",
+     "do": "walk",
+     "arg": "fountain",
+     "at": 0,
+     "dur": 0.7
+    },
+    {
+     "who": "pip",
      "do": "pose",
      "arg": "point",
-     "at": 0,
-     "hold": 1.5
+     "at": 0.8,
+     "hold": 1.3
     },
     {
      "who": "pip",
      "do": "brows",
      "arg": "up",
-     "at": 1.6
+     "at": 1.9
     },
     {
      "who": "pip",
      "do": "blink",
-     "at": 1.9
+     "at": 2.1
     }
    ]
   },
@@ -536,7 +594,7 @@
    "shot": {
     "kind": "two",
     "on": "pip",
-    "side": 0.4
+    "side": 0.3
    },
    "acts": [
     {
@@ -555,20 +613,20 @@
      "who": "moss",
      "do": "walk",
      "arg": "bench",
-     "at": 1,
-     "dur": 1.8
+     "at": 0.3,
+     "dur": 2.2
     },
     {
      "who": "pip",
      "do": "look",
      "arg": "moss",
-     "at": 1.3
+     "at": 1.4
     },
     {
      "who": "bento",
      "do": "look",
      "arg": "moss",
-     "at": 1.3
+     "at": 1.5
     }
    ]
   },
@@ -579,7 +637,7 @@
    "shot": {
     "kind": "close",
     "on": "bento",
-    "side": 0.2
+    "side": -0.4
    },
    "acts": [
     {
@@ -592,8 +650,14 @@
      "who": "pip",
      "do": "pose",
      "arg": "shrug",
-     "at": 0.3,
+     "at": 0.4,
      "hold": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "downlifter-2s",
+     "at": 0
     }
    ],
    "punch": true
@@ -606,22 +670,30 @@
    "shot": {
     "kind": "medium",
     "on": "moss",
-    "side": -0.3,
-    "push": 0.3
+    "side": 0.3,
+    "push": 0.3,
+    "whip_in": true
    },
    "acts": [
     {
      "who": "moss",
-     "do": "beam",
-     "arg": "gold",
+     "do": "pose",
+     "arg": "rest",
      "at": 0,
+     "hold": 3
+    },
+    {
+     "who": "moss",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0.2,
      "dur": 3
     }
    ],
    "sfx": [
     {
      "name": "stinger-serious-low",
-     "at": 0.3
+     "at": 0.2
     }
    ]
   },
@@ -633,25 +705,30 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": 0.2
+    "side": -0.3,
+    "push": 0.1
    },
    "acts": [
     {
      "who": "bop",
      "do": "hop",
-     "at": 0.5
+     "at": 0.3
     },
     {
      "who": "bop",
      "do": "hop",
-     "arg": "pip",
-     "at": 2
+     "at": 1.5
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 2.7
     }
    ],
    "sfx": [
     {
      "name": "stinger-outro-soft",
-     "at": 2.8
+     "at": 3
     }
    ]
   }
