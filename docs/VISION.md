@@ -18,7 +18,7 @@ A group of **faceless content channels that run headless**: ideas, writing, revi
   - ElevenLabs voices (narrator: Bane)
   - reviewers that are isolated and not yes-men
 - **Open:** the **long format**. The owner is leaning towards a *recurring story* but hasn't chosen which one. Don't write story details for it until we revisit.
-  - First research the leading channels in the niche: how often and when they post, what formats they use, and how long their videos are. Decide length and structure from that evidence (see `docs/RESEARCH_NICHE.md`).
+  - The research on the leading channels is done (`docs/RESEARCH_NICHE.md`). The options it supports are: 15–35 min compilations (the niche standard), a recurring original 10–15 min episode (biggest per-video views, more work), or a hybrid (a story arc as Shorts during the week plus a long episode at the weekend).
 - **Ongoing:** keep pushing the look and writing **away from "AI-made"**. The current renders are a good base; keep developing them.
 
 ## Channel ideas (not started)
