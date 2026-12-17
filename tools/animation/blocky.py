@@ -341,10 +341,10 @@ class Character:
     def pose(self, t: float, name: str, hold: float = 0.0, ease: float = 0.15):
         poses = {
             "rest": ((0, 0, -0.05), (0, 0, 0.05)),
-            "arms_up": ((0, 0, -2.6), (0, 0, 2.6)),
+            "arms_up": ((0, 2.6, 0), (0, -2.6, 0)),            # Y swings an arm out sideways (Z only spun it in place)
             "present": ((-1.2, 0, -0.65), (-1.2, 0, 0.65)),       # both arms forward, showing something
             "point": ((0, 0, -0.05), (-1.3, 0, 1.1)),         # forward and out to the side: never across the face
-            "shrug": ((0, 0, -0.9), (0, 0, 0.9)),
+            "shrug": ((-0.45, 0.75, 0), (-0.45, -0.75, 0)),
             "hold_out": ((-1.35, 0, -0.25), (-1.35, 0, 0.25)),
         }
         l, r = poses[name]

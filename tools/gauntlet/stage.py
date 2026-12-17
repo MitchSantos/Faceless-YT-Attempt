@@ -25,7 +25,7 @@ BOP_SLOT = (-0.55, -0.95)
 
 ACT = {"type": "object", "additionalProperties": False, "required": ["who", "do", "at"],
        "properties": {"who": {"type": "string"}, "do": {"type": "string", "enum": sorted(T.ACTS)},
-                      "arg": {"type": "string", "description": "pose: present|point|shrug|arms_up|hold_out|rest; brows: up|flat|down; look: who to look at"},
+                      "arg": {"type": "string", "description": "pose: present|point|shrug|arms_up|hold_out|rest; brows: up|flat|down; look: who to look at; aura/beam/sparkle/ring: colour"},
                       "at": {"type": "number", "minimum": 0, "description": "seconds after the beat starts"},
                       "hold": {"type": "number", "minimum": 0, "maximum": 3}, "dur": {"type": "number", "minimum": 0, "maximum": 3},
                       "back": {"type": "number", "minimum": 0, "maximum": 3, "description": "pop: seconds until the Popper is back"}}}
@@ -64,6 +64,11 @@ Engine vocabulary (anything else will be rejected):
   walk(arg = cast id to walk up to, or one of the PLACES ON THIS SET listed with the script; dur seconds), step_back (startled), turn(arg = degrees, 0 = facing camera),
   blink, wink, brows(arg up|flat|down), knocked_over (always lands on the back, face up), get_up (after being knocked over), frazzle (hair),
   and for Poppers only: hop(optional arg = cast id or place to hop toward), puff(dur), pop(back = seconds until it is back).
+- Effects (arg = colour: gold|cyan|pink|green|purple|red|white): aura(dur) = a glowing power-up aura that follows the character;
+  beam(dur) = a pillar of light from the sky onto them; sparkle = a burst of glints around their head; ring = a shockwave ring
+  on the ground; flash (no arg) = the whole frame flashes white. They come with their own sounds. Use them for real story
+  moments (a power-up, a discovery, a reveal, a transformation), at most 2-3 per Short: if everything glows, nothing does.
+  Pops, falls and landings already get sparks and dust automatically.
   A pop automatically knocks flat (and frazzles) every character within about 1.5 m of the Popper; they stay down until you add get_up.
   "at" is seconds after the beat starts. Talking, blinking, idle motion and listeners looking at the speaker are AUTOMATIC: don't add them.
 - Sounds: jump, hop, pop, puff and knocked_over get their sound automatically. Add sfx only for extra comic punctuation (a ding when someone has an idea, error buzz for a failed plan, a stinger on the button). Less is more: at most one extra sound every 2-3 seconds.

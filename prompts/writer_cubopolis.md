@@ -12,6 +12,7 @@ WHAT THE ANIMATION CAN SHOW (the "action" column must use only this, or the beat
 - Characters can: talk, look at someone, nod, shake head, jump, walk up to someone or to one of the set's named spots, step back startled, turn, blink, wink, raise or lower brows, pose (present, point, shrug, arms_up, hold_out, rest), get knocked flat on their back (never face-down) and get back up, hair frazzled.
 - Bop can: hop (in place or toward someone), puff up, POP (a confetti burst that knocks flat whoever is close; he is fine a second later, per the poof rule).
 - Nobody can go through a door, climb, hold or carry things, or look straight into the camera (yet).
+- Effects: a glowing aura around a character (power-up), a beam of light from the sky, sparkles, a shockwave ring, a white flash. Save them for real moments (a power-up, a discovery, a reveal); pops and falls get sparks and dust by themselves.
 - Camera: close-up, reaction shot, two-shot, wide, low angle; snap zooms, shakes, whip pans. Cuts are free: write reactions as their own beats.
 - Sound: any sound effect (boing, squeak, pop, impact, whoosh, ding, fanfare stinger, error buzz...) and one music bed.
 If the joke needs something not on this list, find a different joke that the list CAN show. Limits breed better gags: faces, timing and reactions are the comedy.

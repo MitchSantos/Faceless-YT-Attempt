@@ -28,6 +28,40 @@ def make_character(cid, loc, face):
     return B.Character(cid, loc=loc, facing_deg=face)
 
 
+def build_fx(fx, actors, props, body, end):
+    """Scripted effects (aura, sparkle, ring, beam, flash) and automatic ones on physical gags."""
+    import vfx
+    for k, a in enumerate(sorted(fx, key=lambda x: x["t"])):
+        do, who, t = a["do"], a.get("who"), a["t"]
+        col = a.get("arg") or "gold"
+        dur = float(a.get("dur") or 1.2)
+        root = actors[who].root if who in actors else props[who].root if who in props else None
+        if do == "_pop":
+            c = body(who, t)
+            vfx.ring((c.x, c.y, 0), t, "white", r1=3.2)
+            vfx.sparkles(c, t, "gold", n=18, seed=k)
+            vfx.hit(c, t, "white", size=0.7)
+        elif do == "_fall":
+            c = body(who, t + 0.3)
+            vfx.dust(c, t + 0.28, seed=k)
+            vfx.hit(c + Vector((0, 0, 0.3)), t + 0.28, "gold", size=0.45)
+        elif do == "_land":
+            vfx.dust(body(who, t), t, n=6, seed=k, spread=0.6)
+        elif do == "aura" and root:
+            vfx.aura(root, t, t + dur, col, seed=k)
+        elif do == "sparkle":
+            vfx.sparkles(body(who, t) + Vector((0, 0, 0.6)), t, col, seed=k)
+        elif do == "ring":
+            c = body(who, t)
+            vfx.ring((c.x, c.y, 0), t, col)
+        elif do == "beam":
+            c = body(who, t)
+            vfx.beam((c.x, c.y), t, t + dur, col)
+            vfx.sparkles(c + Vector((0, 0, 1.0)), t + 0.1, col, n=26, seed=k)
+        elif do == "flash":
+            vfx.flash(t, a.get("arg") or "white")
+
+
 def build(tl: dict, seed: int = 7):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rnd = random.Random(seed)
@@ -85,8 +119,20 @@ def build(tl: dict, seed: int = 7):
         ob = props[name].root if name in props else actors[name].root
         return (ob.location.x, ob.location.y)
 
+    fx = []   # effects are built AFTER the cameras: their glowing shells must not block camera ray-casts
+
+    def body(who, t):
+        """Where someone's chest is at time t (for effects)."""
+        bpy.context.scene.frame_set(B.sec(t))
+        if who in props:
+            return props[who].body.matrix_world.translation.copy()
+        return actors[who].torso.matrix_world @ Vector((0, 0, 0.4))
+
     for a in sorted(tl["acts"], key=lambda x: x["t"]):
         who, do, t = a["who"], a["do"], a["t"]
+        if do in ("aura", "sparkle", "ring", "beam", "flash"):
+            fx.append(a)
+            continue
         if who in props:
             p = props[who]
             if do == "hop":
@@ -95,12 +141,14 @@ def build(tl: dict, seed: int = 7):
                 p.puff(t, t + float(a.get("dur", 1.1)))
             elif do == "pop":
                 p.pop(t, reappear=(t + float(a["back"])) if a.get("back") else None)
+                fx.append({"do": "_pop", "who": who, "t": t})
                 # the poof rule: anyone close gets knocked flat (unless the stage already says so)
                 for cid, ch in actors.items():
                     near = (ch.root.location.xy - p.root.location.xy).length < 1.6
                     told = any(x["who"] == cid and x["do"] == "knocked_over" and abs(x["t"] - t) < 0.4 for x in tl["acts"])
                     if near and not told and not getattr(ch, "_stand", None):
                         ch.knocked_over(t + 0.03)
+                        fx.append({"do": "_fall", "who": cid, "t": t + 0.03})
                         ch.hair_frazzle(t + 0.03)
             continue
         c = actors[who]
@@ -110,6 +158,7 @@ def build(tl: dict, seed: int = 7):
             c.look(t, head(a["arg"]))
         elif do == "jump":
             c.jump(t)
+            fx.append({"do": "_land", "who": who, "t": t + 0.45})
         elif do == "nod":
             c.nod(t)
         elif do == "shake_head":
@@ -148,6 +197,7 @@ def build(tl: dict, seed: int = 7):
             c.set_brows(t, a["arg"])
         elif do == "knocked_over":
             c.knocked_over(t)   # always on the back: a face in the grass can't be seen from anywhere
+            fx.append({"do": "_fall", "who": who, "t": t})
         elif do == "get_up":
             c.get_up(t)
         elif do == "step_back":
@@ -296,8 +346,11 @@ def build(tl: dict, seed: int = 7):
             B.punch(cam, s["punch_at"])
         if s.get("shake_at") is not None:
             B.shake(cam, s["shake_at"], seed=n)
+    build_fx(fx, actors, props, body, end)
     sc.frame_set(1)
     B.setup_render(t_end=end)
+    import vfx
+    vfx.bloom()
 
 
 if __name__ == "__main__":

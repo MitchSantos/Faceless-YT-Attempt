@@ -36,7 +36,7 @@ Studied from the channel's Shorts list, cover frames and YouTube's auto-frames (
 - `tools/animation/avatar.py`: block avatars with R6-style proportions, a rounded cylinder head, Pillow-drawn decal faces (blink, talk and brows still animate), hair domes plus spikes/tufts/long hair, printed shirts (hoodie, leaf tee, overalls, apron), and per-character extras.
 - Enable with `CUBO_STYLE=roblox` (or `B.set_style("roblox")`). The director builds `avatar.Avatar` instead of `Character`.
 - Look: a blue game sky down to the horizon, a brighter sun, and the Standard view transform (no filmic desaturation).
-- Still to do: bloom, VFX, narrated-story writer mode, caption style.
+- Still to do: narrated-story writer mode, caption style.
 
 ## Progress: sets v1
 - `tools/animation/sets.py` builds every set from parts in code: boxes, cylinders, slanted-box roofs, decal signs. Tiling textures (brick, planks, pavers, cobble, grass, dirt, static) are drawn by Pillow and cached in `assets/textures/` (gitignored). Nothing is downloaded, so there are no licences to track.
@@ -48,3 +48,14 @@ Studied from the channel's Shorts list, cover frames and YouTube's auto-frames (
 - `tools/animation/setlist.py` is the bpy-free registry (descriptions and named places). The writer picks `set` (schema field), the stager gets the set's places, the timeline validates walks/hops against them, the director builds the set.
 - Every set keeps the same acting area around the origin and an open front, so the speaker slots and camera logic work unchanged.
 - Default style is now `roblox`. Old timelines without `set` build the square.
+
+## Progress: glow and effects v1
+- **Bloom:** compositor glare, set by `vfx.bloom()` in every director build. The threshold sits above the sky, so only lights and effects glow. It runs on the CPU compositor, because the GPU one needs EGL, which headless machines lack.
+- **`tools/animation/vfx.py`:**
+  - effects: `aura` (follows a character: rim-lit shells, a ground ring, rising motes, coloured light), `beam` (a pillar of light from the sky), `sparkles`, `ring` (shockwave), `hit` (spiky spark), `dust`, and `flash` (a card on every camera, hidden except during the flash)
+  - every effect has its own fading glow material
+- **Acts** for the stager: `aura|beam|sparkle|ring` (arg = gold|cyan|pink|green|purple|red|white, plus dur) and `flash`. Auto sounds: `power-up` and `sparkle` (synthesised, CC0), whoosh, stinger hit.
+- **Automatic effects:** a pop gets a ring, sparkles and a hit spark; a fall gets dust and a gold hit; a jump landing gets dust.
+- Effects are built after the cameras are placed, so the glowing shells never block the camera clearance ray-casts.
+- **Lesson:** a "before" keyframe less than one frame early lands on the same frame and overwrites the start key, so the effect shows from frame 1. `vfx.PRE` is 2.5 frames.
+- **Fixed an old bug:** `arms_up` and `shrug` rotated the arms around their own length, so they never moved visibly. They now swing out on Y.

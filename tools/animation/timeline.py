@@ -27,16 +27,20 @@ FIRST_CUT_BY = 1.6      # the hook shot must cut by then
 GAP = 0.08              # default breath between lines
 CHARACTERS = {"pip", "moss", "lumi", "bento"}
 PROPS = {"bop"}
+FX_COLORS = {"gold", "cyan", "pink", "green", "purple", "red", "white"}
 ACTS = {
     "pose": {"present", "point", "shrug", "arms_up", "hold_out", "rest"},
     "look": None, "jump": None, "nod": None, "shake_head": None, "walk": None, "turn": None,
     "blink": None, "brows": {"up", "flat", "down"}, "knocked_over": None, "frazzle": None,
     "puff": None, "pop": None, "hop": None,
     "get_up": None, "step_back": None, "wink": None,
+    # effects (vfx.py); arg = colour
+    "aura": FX_COLORS, "sparkle": FX_COLORS, "ring": FX_COLORS, "beam": FX_COLORS, "flash": None,
 }
 PLACES = setlist.places("island")   # legacy default; each set has its own named spots (setlist.py)
 AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
-            "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None}
+            "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None,
+            "aura": "power-up", "sparkle": "sparkle", "beam": "power-up", "ring": "whoosh-short", "flash": "stinger-hit-short"}
 SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
 
 
