@@ -366,6 +366,9 @@ if __name__ == "__main__":
                     help="eevee: near real-time on a desktop GPU (needs a GPU; does not work headless in the cloud)")
     a = ap.parse_args()
     tl = json.loads(Path(a.timeline).read_text())
+    _w, _h = map(int, a.res.split("x"))
+    if _w > _h:
+        B.LANDSCAPE_ZOOM = 1.3   # long-form 16:9 re-render of a vertical episode
     build(tl)
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = map(int, a.res.split("x"))

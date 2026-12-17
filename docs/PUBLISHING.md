@@ -87,3 +87,25 @@ Then open the Studio link it prints. Check the video, pick the Short's thumbnail
 - **YPP "inauthentic content"** (it replaced "repetitious content" in July 2025): mass-produced, template-like videos can be demonetised. Our defences are original characters, a continuous story, real per-episode writing that passes review, and human approval of every upload. Keep it that way; don't raise volume by lowering the bar.
 - Never use game or brand names in titles, tags or thumbnails. The gates block them, and that also keeps us clear of trademark and misleading-metadata strikes.
 - After publishing, check *Stayed to watch* and average percentage viewed at 48 hours and 7 days, against the channel median. If people swipe away early, fix the next opening. If the click-through rate is low but people watch, test the title.
+
+## Weekly long-form compilation
+
+```
+.venv\Scripts\python -m tools.longform.compile --since 2026-12-10        # this week's uploaded Shorts
+.venv\Scripts\python -m tools.longform.compile --series "O poder do Pip" # a whole story series, parts 1..N
+.venv\Scripts\python -m tools.longform.compile --episodes episodes\a episodes\b
+```
+
+- **Format:**
+  - By default every episode is **re-rendered natively in 16:9**: same animation and cameras, with the frame widened. Close-ups keep their head room because the lens fits the height and zooms 1.3× for landscape.
+  - On the 5090 that's roughly 30–60 minutes per episode at 48 samples. Segments are cached, so a re-run only renders what changed.
+  - `--format pillarbox` reuses the vertical videos over a blurred background instead. It's instant but looks cheaper.
+- **Structure:**
+  1. A ~4-second **cold open**: the packager picks the strongest moment that doesn't spoil a twist, and the reviewer checks it.
+  2. Each episode follows with a 1.6-second "PARTE N" card and a whoosh. Loudness is normalised to −14 LUFS.
+  3. Chapters are generated: one per episode, the first at 0:00.
+  4. There is no end card, because made-for-kids videos can't have end screens.
+- **Packaging:** a separate writer and blind reviewer pair handles the title, description hook, tags, thumbnail text and teaser. It works like the Shorts kit, but the bar is "the promise appears in the first ~60 seconds" and descriptions must not spoil endings.
+- **Inclusion:** only episodes you approved as Shorts go in, unless you pass `--allow-unapproved` for internal drafts.
+- **Output:** `episodes\_long\<slug>\long.mp4` and `publish\`. Then run the same `tools.publish.approve` and `tools.publish.upload`. Long-form gets the custom `thumb.png`, uploads private, and goes to the `long` playlist if one is set in `series/channel.json`.
+- **Why compilations are fine for YouTube monetisation (YPP):** reusing your *own* Shorts is not "reused content". The cold open, part cards and chapters make it a real edited long-form, not a stitched dump.

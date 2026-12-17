@@ -630,7 +630,10 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     # vertical frames: the sensor fits the HEIGHT, so horizontal field of view is narrow. Lenses are wide on purpose.
     pos0, aim, lens, dist = place(target, kind, side, yaw, height)
     cam_data = bpy.data.cameras.new(name)
-    cam_data.lens = lens
+    # 9:16: the 36mm sensor side fits the height. 16:9 keeps that vertical fit (heads stay in frame) with the lens
+    # zoomed by LANDSCAPE_ZOOM, so the wide lenses chosen for vertical don't turn into fisheyes.
+    cam_data.sensor_fit, cam_data.sensor_height = "VERTICAL", cam_data.sensor_width
+    cam_data.lens = lens * LANDSCAPE_ZOOM
     cam = bpy.data.objects.new(name, cam_data)
     bpy.context.scene.collection.objects.link(cam)
 
@@ -694,6 +697,9 @@ def shake(cam, t: float, dur: float = 0.4, amp: float = 0.035, seed: int = 1):
     d.shift_x = d.shift_y = 0
     d.keyframe_insert("shift_x", frame=f1 + 1)
     d.keyframe_insert("shift_y", frame=f1 + 1)
+
+
+LANDSCAPE_ZOOM = 1.0   # director sets this for 16:9 renders
 
 
 def use_gpu(prefer: str = "auto") -> str:

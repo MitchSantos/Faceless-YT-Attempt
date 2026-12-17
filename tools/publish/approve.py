@@ -30,6 +30,8 @@ def digest(ep: Path) -> dict:
 
 def check(ep: Path) -> tuple[bool, str]:
     ap = ep / "publish/approved.json"
+    if not (ep / "publish/metadata.json").exists():
+        return False, "no publish pack yet: run python -m tools.publish.pack " + str(ep)
     if not ap.exists():
         return False, "not approved: run python -m tools.publish.approve " + str(ep)
     a = json.loads(ap.read_text(encoding="utf-8"))
