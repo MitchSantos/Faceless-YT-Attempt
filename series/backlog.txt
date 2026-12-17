@@ -1,0 +1,5 @@
+# One premise per line: mode | premise. Lines starting with # are skipped. Used by tools/batch.py.
+story | Em Cubópolis, todo mundo ganha um poder no aniversário de 11 anos. O poder do Pip não aparece... até que aparece do jeito mais errado possível. Parte 1 de uma série.
+story | Em Cubópolis, cada prefeito pode criar UMA regra. O Bento virou prefeito e escolheu a pior regra possível, e ela se volta contra ele.
+story | Na Beira, quem olha as nuvens por tempo demais vê um pedacinho do próprio futuro. O Moss viu o dele... e voltou a dormir. Os outros precisam descobrir o que ele viu.
+story | O Moss entrou na Zona Glitch só pra cochilar em paz. Ele acordou cinza, sem cor nenhuma, e só tem um jeito de trazer a cor de volta.

@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +27,7 @@ from . import frame_review, llm, run, stage
 sys.path.insert(0, str(llm.ROOT / "tools/animation"))
 import assemble  # noqa: E402
 import timeline as T  # noqa: E402
+from tools.portable import ensure_utf8  # noqa: E402
 
 PY = sys.executable
 
@@ -42,7 +44,7 @@ def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
     subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
                     "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)
     assemble.main(str(tl_path), str(frames), str(out))
-    subprocess.run(["rm", "-rf", str(frames)], check=True)
+    shutil.rmtree(frames, ignore_errors=True)
 
 
 def build_timeline(st: dict, ep: Path, tag: str) -> tuple[dict, Path]:
@@ -142,6 +144,7 @@ def finish(ep: Path, script: dict, R: dict) -> Path:
 
 
 def main():
+    ensure_utf8()
     ap = argparse.ArgumentParser()
     ap.add_argument("premise", nargs="?")
     ap.add_argument("--from", dest="src", help="use an existing scripts/<slug> instead of writing one")

@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "prompts"
+CLAUDE = shutil.which("claude") or "claude"   # on Windows this resolves claude.cmd / claude.exe
 
 
 class LLMError(RuntimeError):
@@ -39,17 +40,19 @@ def call(system: str, user: str, schema: dict | None = None, model: str = "sonne
     """
     with tempfile.TemporaryDirectory() as empty:
         sys_file = Path(empty) / ".system.md"
-        sys_file.write_text(system)
+        sys_file.write_text(system, encoding="utf-8")
         for name, src in (files or {}).items():
             shutil.copy(src, Path(empty) / name)
         tools = ["--tools", "Read", "--allowedTools", "Read"] if files else ["--tools", ""]
-        cmd = ["claude", "-p", user, "--model", model, *tools, "--setting-sources", "",
+        # the prompt goes in on stdin: Windows caps a command line at ~32k characters, and our prompts get long
+        cmd = [CLAUDE, "-p", "--model", model, *tools, "--setting-sources", "",
                "--no-session-persistence", "--system-prompt-file", str(sys_file),
                "--output-format", "json"]
         if schema:
             cmd += ["--json-schema", json.dumps(schema)]
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=empty)
+            r = subprocess.run(cmd, input=user, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=timeout, cwd=empty)
         except subprocess.TimeoutExpired as e:
             raise LLMError(f"timeout after {timeout}s") from e
     if r.returncode != 0:
@@ -66,4 +69,4 @@ def call(system: str, user: str, schema: dict | None = None, model: str = "sonne
 
 
 def prompt(name: str) -> str:
-    return (PROMPTS / name).read_text()
+    return (PROMPTS / name).read_text(encoding="utf-8")

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -18,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/voice_design"
 API = "https://api.elevenlabs.io/v1"
-HDR = {"xi-api-key": "proxy-injected", "Content-Type": "application/json"}   # the network proxy injects the real key
+HDR = {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"), "Content-Type": "application/json"}   # the network proxy injects the real key
 
 BRIEFS = {
     "pip": ("Brazilian Portuguese cartoon character voice: a hyper-energetic young guy who sounds like a teenage cartoon hero, "

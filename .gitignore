@@ -13,3 +13,6 @@ episodes/**/*.mp4
 episodes/**/*_frames/
 assets/avatar/
 assets/textures/
+.venv/
+logs/
+series/backlog_state.json

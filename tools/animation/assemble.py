@@ -13,6 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from timeline import sfx_path  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.portable import FONTS, ff  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FPS = 24
@@ -173,7 +175,7 @@ def main(tl_path: str, frames: str, out: str):
             f.append("[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
         else:
             f.append(f"[1:a]{''.join(fx)}amix=inputs={len(fx) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
-        f.append(f"[0:v]subtitles={sub}[v]")
+        f.append(f"[0:v]subtitles=filename={ff(sub)}:fontsdir={ff(FONTS)}[v]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{frames}/f_%04d.png", *inputs,
                "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-t", str(end), "-movflags", "+faststart", out]

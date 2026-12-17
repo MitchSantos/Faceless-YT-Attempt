@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from tools.portable import FONT, ff
+
 from . import llm
 
 STEP = 0.5          # seconds between sampled frames
@@ -56,7 +58,7 @@ def sheets(video: Path, out: Path, end: float) -> list[Path]:
         f = out / f"fr_{k:03d}.png"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(min(t, end - 0.05)), "-i", str(video), "-frames:v", "1",
                         "-vf", f"scale=270:480,drawbox=x=0:y=0:w=92:h=34:color=black@0.7:t=fill,"
-                               f"drawtext=text='{t:.1f}s':x=6:y=6:fontsize=24:fontcolor=white", str(f)], check=True)
+                               f"drawtext=fontfile={ff(FONT)}:text='{t:.1f}s':x=6:y=6:fontsize=24:fontcolor=white", str(f)], check=True)
         frames.append(f)
     out_sheets = []
     for n in range(0, len(frames), PER_SHEET):

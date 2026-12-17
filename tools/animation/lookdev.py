@@ -13,6 +13,8 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from tools.portable import FONT, ff  # noqa: E402
 
 ONE = r'''
 import sys, json
@@ -53,7 +55,7 @@ if __name__ == "__main__":
             row = f"{tmp}/row_{st}.png"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *sum((["-i", f] for f in files), []), "-filter_complex",
                             "".join(f"[{i}]" for i in range(len(files))) + f"hstack=inputs={len(files)}," +
-                            f"drawtext=text='{st}':x=12:y=12:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.6",
+                            f"drawtext=fontfile={ff(FONT)}:text='{st}':x=12:y=12:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.6",
                             row], check=True)
             rows.append(row)
         if len(rows) == 1:

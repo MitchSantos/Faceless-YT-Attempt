@@ -1,0 +1,4 @@
+# Python 3.13 exactly: bpy 5.3.1 wheels exist only for 3.13.
+bpy==5.3.1
+pillow>=11
+numpy>=2

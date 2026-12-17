@@ -22,7 +22,7 @@ import setlist
 
 ROOT = Path(__file__).resolve().parents[2]
 TEX = ROOT / "assets/textures"
-FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+FONT = str(ROOT / "assets/fonts/Inter-Black.otf")   # bundled, SIL OFL 1.1
 _rnd = random.Random(11)
 
 

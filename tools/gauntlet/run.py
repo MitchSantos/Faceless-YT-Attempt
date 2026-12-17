@@ -14,6 +14,8 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from tools.portable import ensure_utf8
+
 from . import gates, llm, pairwise, review, write
 
 ANGLES_CUBO = [
@@ -181,6 +183,7 @@ def earlier_parts(part_of: str | None) -> list | None:
 
 
 def main():
+    ensure_utf8()
     ap = argparse.ArgumentParser()
     ap.add_argument("premise")
     ap.add_argument("--game", default="cubopolis", choices=["cubopolis", "minecraft", "roblox"])
