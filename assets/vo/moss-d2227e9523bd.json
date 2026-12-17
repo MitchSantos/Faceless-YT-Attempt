@@ -1,0 +1,25 @@
+{
+ "who": "moss",
+ "text": "[low] [flat] Vota em mim.",
+ "file": "assets/vo/moss-d2227e9523bd.mp3",
+ "duration": 1.881,
+ "speech_end": 1.84,
+ "words": [
+  {
+   "w": "Vota",
+   "s": 0.233,
+   "e": 0.64
+  },
+  {
+   "w": "em",
+   "s": 0.667,
+   "e": 0.72
+  },
+  {
+   "w": "mim.",
+   "s": 0.86,
+   "e": 1.84
+  }
+ ],
+ "caption": "Vota em mim."
+}

@@ -1,25 +1,32 @@
 {
  "who": "pip",
  "text": "[outraged] [cracking voice] Até o Bento?!",
+ "tts": "[outraged] [cracking voice] Até o Bento?!",
  "file": "assets/vo/pip-770a40b79473.mp3",
- "duration": 1.228,
- "speech_end": 1.2,
+ "duration": 1.149,
+ "speech_end": 1.12,
  "words": [
   {
    "w": "Até",
-   "s": 0.299,
+   "s": 0.301,
    "e": 0.4
   },
   {
    "w": "o",
-   "s": 0.48,
-   "e": 0.56
+   "s": 0.44,
+   "e": 0.48
   },
   {
    "w": "Bento?!",
-   "s": 0.6,
-   "e": 1.2
+   "s": 0.56,
+   "e": 1.12
   }
  ],
- "caption": "Até o Bento?!"
+ "caption": "Até o Bento?!",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

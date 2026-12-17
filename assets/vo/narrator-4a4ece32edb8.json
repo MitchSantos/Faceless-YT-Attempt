@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[amused] E o prefeito tá roncando até hoje.",
+ "file": "assets/vo/narrator-4a4ece32edb8.mp3",
+ "duration": 2.194,
+ "speech_end": 2.16,
+ "words": [
+  {
+   "w": "E",
+   "s": 0.072,
+   "e": 0.08
+  },
+  {
+   "w": "o",
+   "s": 0.12,
+   "e": 0.16
+  },
+  {
+   "w": "prefeito",
+   "s": 0.24,
+   "e": 0.8
+  },
+  {
+   "w": "tá",
+   "s": 0.853,
+   "e": 0.96
+  },
+  {
+   "w": "roncando",
+   "s": 1.0,
+   "e": 1.36
+  },
+  {
+   "w": "até",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "hoje.",
+   "s": 1.76,
+   "e": 2.16
+  }
+ ],
+ "caption": "E o prefeito tá roncando até hoje."
+}

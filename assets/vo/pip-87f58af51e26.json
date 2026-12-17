@@ -1,13 +1,14 @@
 {
  "who": "pip",
  "text": "[shouting] [voice cracks on 'lenda'] Hoje eu viro lenda!",
+ "tts": "[shouting] [voice cracks on 'lenda'] Hoje eu viro lenda!",
  "file": "assets/vo/pip-87f58af51e26.mp3",
- "duration": 1.881,
- "speech_end": 1.84,
+ "duration": 2.038,
+ "speech_end": 2.0,
  "words": [
   {
    "w": "Hoje",
-   "s": 0.228,
+   "s": 0.227,
    "e": 0.32
   },
   {
@@ -23,8 +24,14 @@
   {
    "w": "lenda!",
    "s": 0.96,
-   "e": 1.84
+   "e": 2.0
   }
  ],
- "caption": "Hoje eu viro lenda!"
+ "caption": "Hoje eu viro lenda!",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

@@ -1,23 +1,24 @@
 {
  "who": "narrator",
  "text": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+ "tts": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
  "file": "assets/vo/narrator-503192c2a081.mp3",
- "duration": 3.004,
- "speech_end": 2.96,
+ "duration": 3.239,
+ "speech_end": 3.2,
  "words": [
   {
    "w": "Pip",
-   "s": 0.226,
-   "e": 0.24
+   "s": 0.151,
+   "e": 0.16
   },
   {
    "w": "saiu",
-   "s": 0.293,
+   "s": 0.24,
    "e": 0.48
   },
   {
    "w": "bufando.",
-   "s": 0.56,
+   "s": 0.54,
    "e": 1.16
   },
   {
@@ -33,33 +34,39 @@
   {
    "w": "viu",
    "s": 1.573,
-   "e": 1.72
-  },
-  {
-   "w": "o",
-   "s": 1.74,
    "e": 1.76
   },
   {
-   "w": "que",
-   "s": 1.78,
+   "w": "o",
+   "s": 1.8,
    "e": 1.84
   },
   {
+   "w": "que",
+   "s": 1.86,
+   "e": 1.92
+  },
+  {
    "w": "aconteceu",
-   "s": 1.886,
-   "e": 2.32
+   "s": 1.966,
+   "e": 2.4
   },
   {
    "w": "atrás",
-   "s": 2.38,
-   "e": 2.64
+   "s": 2.46,
+   "e": 2.8
   },
   {
    "w": "dele.",
-   "s": 2.688,
-   "e": 2.96
+   "s": 2.848,
+   "e": 3.2
   }
  ],
- "caption": "Pip saiu bufando. E nem viu o que aconteceu atrás dele."
+ "caption": "Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

@@ -1,0 +1,25 @@
+{
+ "who": "bento",
+ "text": "[desperate] [theatrical] Libera os discursos!",
+ "file": "assets/vo/bento-bf0e1736aedb.mp3",
+ "duration": 2.926,
+ "speech_end": 2.88,
+ "words": [
+  {
+   "w": "Libera",
+   "s": 0.602,
+   "e": 0.88
+  },
+  {
+   "w": "os",
+   "s": 1.013,
+   "e": 1.28
+  },
+  {
+   "w": "discursos!",
+   "s": 1.408,
+   "e": 2.88
+  }
+ ],
+ "caption": "Libera os discursos!"
+}

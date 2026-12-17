@@ -1,0 +1,20 @@
+{
+ "who": "pip",
+ "text": "[yelling] PODER!",
+ "tts": "[yelling] PODER!",
+ "file": "assets/vo/pip-c2ee5b36e835.mp3",
+ "duration": 1.306,
+ "speech_end": 1.28,
+ "words": [
+  {
+   "w": "PODER!",
+   "s": 0.26,
+   "e": 1.28
+  }
+ ],
+ "caption": "PODER!",
+ "listen": {
+  "missing": [],
+  "takes": 1
+ }
+}

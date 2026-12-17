@@ -1,0 +1,57 @@
+{
+ "who": "bento",
+ "text": "[pompous] [sigh at the end] Esquece, Bop. Só acende quem já tem poder.",
+ "tts": "[pompous] [sigh at the end] Esquece, Bop. Só acende quem já tem podêr.",
+ "file": "assets/vo/bento-23629e29cc2c.mp3",
+ "duration": 5.146,
+ "speech_end": 5.12,
+ "words": [
+  {
+   "w": "Esquece,",
+   "s": 0.96,
+   "e": 1.52
+  },
+  {
+   "w": "Bop.",
+   "s": 1.56,
+   "e": 2.24
+  },
+  {
+   "w": "Só",
+   "s": 2.4,
+   "e": 2.72
+  },
+  {
+   "w": "acende",
+   "s": 2.773,
+   "e": 3.2
+  },
+  {
+   "w": "quem",
+   "s": 3.312,
+   "e": 3.76
+  },
+  {
+   "w": "já",
+   "s": 3.813,
+   "e": 3.92
+  },
+  {
+   "w": "tem",
+   "s": 4.04,
+   "e": 4.4
+  },
+  {
+   "w": "poder.",
+   "s": 4.5,
+   "e": 5.12
+  }
+ ],
+ "caption": "Esquece, Bop. Só acende quem já tem poder.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
+}

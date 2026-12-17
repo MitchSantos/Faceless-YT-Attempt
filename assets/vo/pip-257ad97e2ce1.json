@@ -1,0 +1,20 @@
+{
+ "who": "pip",
+ "text": "[yelling] [short and sharp] PO-DÊR!",
+ "tts": "[yelling] [short and sharp] PO-DÊR!",
+ "file": "assets/vo/pip-257ad97e2ce1.mp3",
+ "duration": 1.411,
+ "speech_end": 1.36,
+ "words": [
+  {
+   "w": "PO-DÊR!",
+   "s": 0.219,
+   "e": 1.36
+  }
+ ],
+ "caption": "PO-DÊR!",
+ "listen": {
+  "missing": [],
+  "takes": 1
+ }
+}

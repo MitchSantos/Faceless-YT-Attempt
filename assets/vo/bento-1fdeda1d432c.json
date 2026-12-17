@@ -1,0 +1,25 @@
+{
+ "who": "bento",
+ "text": "[sighs] [heartbroken] Meu... lindo... discurso...",
+ "file": "assets/vo/bento-1fdeda1d432c.mp3",
+ "duration": 5.068,
+ "speech_end": 5.04,
+ "words": [
+  {
+   "w": "Meu...",
+   "s": 1.56,
+   "e": 2.32
+  },
+  {
+   "w": "lindo...",
+   "s": 2.44,
+   "e": 3.76
+  },
+  {
+   "w": "discurso...",
+   "s": 3.86,
+   "e": 5.04
+  }
+ ],
+ "caption": "Meu... lindo... discurso..."
+}

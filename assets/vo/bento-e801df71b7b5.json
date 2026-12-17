@@ -1,0 +1,30 @@
+{
+ "who": "bento",
+ "text": "[theatrical] [cut off] Cidadãos de Cubópolis, hoje—",
+ "file": "assets/vo/bento-e801df71b7b5.mp3",
+ "duration": 3.631,
+ "speech_end": 3.6,
+ "words": [
+  {
+   "w": "Cidadãos",
+   "s": 0.15,
+   "e": 0.88
+  },
+  {
+   "w": "de",
+   "s": 0.933,
+   "e": 1.04
+  },
+  {
+   "w": "Cubópolis,",
+   "s": 1.14,
+   "e": 2.8
+  },
+  {
+   "w": "hoje—",
+   "s": 2.896,
+   "e": 3.6
+  }
+ ],
+ "caption": "Cidadãos de Cubópolis, hoje—"
+}

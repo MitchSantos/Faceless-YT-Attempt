@@ -1,0 +1,40 @@
+{
+ "who": "narrator",
+ "text": "[epic] [amused] O discurso mais curto da história.",
+ "file": "assets/vo/narrator-ac082d7b9a13.mp3",
+ "duration": 2.586,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "O",
+   "s": 0.076,
+   "e": 0.08
+  },
+  {
+   "w": "discurso",
+   "s": 0.16,
+   "e": 0.8
+  },
+  {
+   "w": "mais",
+   "s": 0.896,
+   "e": 1.28
+  },
+  {
+   "w": "curto",
+   "s": 1.36,
+   "e": 1.76
+  },
+  {
+   "w": "da",
+   "s": 1.787,
+   "e": 1.84
+  },
+  {
+   "w": "história.",
+   "s": 1.911,
+   "e": 2.56
+  }
+ ],
+ "caption": "O discurso mais curto da história."
+}

@@ -1,0 +1,2204 @@
+{
+ "title": "O Bento proibiu falar mais de três palavras",
+ "set": "square",
+ "mode": "story",
+ "end": 52.024,
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "bento",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "moss",
+   "x": 0.5,
+   "y": 2.0,
+   "face": 5
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "i": 0,
+   "t0": 0.05,
+   "t1": 1.185,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Mano,",
+     "s": 0.05,
+     "e": 0.225
+    },
+    {
+     "w": "isso",
+     "s": 0.241,
+     "e": 0.305
+    },
+    {
+     "w": "é",
+     "s": 0.385,
+     "e": 0.465
+    },
+    {
+     "w": "muito—",
+     "s": 0.532,
+     "e": 1.185
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "t0": 1.465,
+   "t1": 3.316,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Quarta",
+     "s": 1.465,
+     "e": 1.716
+    },
+    {
+     "w": "palavra?",
+     "s": 1.786,
+     "e": 2.356
+    },
+    {
+     "w": "Chão.",
+     "s": 2.569,
+     "e": 3.316
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "t0": 3.396,
+   "t1": 6.527,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Regra",
+     "s": 3.396,
+     "e": 3.487
+    },
+    {
+     "w": "do",
+     "s": 3.54,
+     "e": 3.647
+    },
+    {
+     "w": "prefeito",
+     "s": 3.687,
+     "e": 4.047
+    },
+    {
+     "w": "Bento:",
+     "s": 4.127,
+     "e": 4.687
+    },
+    {
+     "w": "três",
+     "s": 4.735,
+     "e": 4.927
+    },
+    {
+     "w": "palavras,",
+     "s": 5.007,
+     "e": 5.887
+    },
+    {
+     "w": "no",
+     "s": 5.914,
+     "e": 5.967
+    },
+    {
+     "w": "máximo.",
+     "s": 6.036,
+     "e": 6.527
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "t0": 6.607,
+   "t1": 9.604,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Isso.",
+     "s": 6.607,
+     "e": 7.243
+    },
+    {
+     "w": "É.",
+     "s": 7.463,
+     "e": 7.684
+    },
+    {
+     "w": "Ridículo.",
+     "s": 7.964,
+     "e": 9.604
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "t0": 9.984,
+   "t1": 12.072,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Só",
+     "s": 9.984,
+     "e": 10.072
+    },
+    {
+     "w": "que",
+     "s": 10.092,
+     "e": 10.152
+    },
+    {
+     "w": "o",
+     "s": 10.192,
+     "e": 10.232
+    },
+    {
+     "w": "Bento",
+     "s": 10.312,
+     "e": 10.712
+    },
+    {
+     "w": "ama",
+     "s": 10.852,
+     "e": 11.272
+    },
+    {
+     "w": "um",
+     "s": 11.299,
+     "e": 11.352
+    },
+    {
+     "w": "discurso.",
+     "s": 11.412,
+     "e": 12.072
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "t0": 12.152,
+   "t1": 15.602,
+   "who": "bento",
+   "words": [
+    {
+     "w": "Cidadãos",
+     "s": 12.152,
+     "e": 12.882
+    },
+    {
+     "w": "de",
+     "s": 12.935,
+     "e": 13.042
+    },
+    {
+     "w": "Cubópolis,",
+     "s": 13.142,
+     "e": 14.802
+    },
+    {
+     "w": "hoje—",
+     "s": 14.898,
+     "e": 15.602
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "t0": 16.082,
+   "t1": 17.769,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Só",
+     "s": 16.082,
+     "e": 16.169
+    },
+    {
+     "w": "um",
+     "s": 16.196,
+     "e": 16.249
+    },
+    {
+     "w": "prefeito",
+     "s": 16.309,
+     "e": 16.729
+    },
+    {
+     "w": "novo",
+     "s": 16.793,
+     "e": 17.049
+    },
+    {
+     "w": "muda",
+     "s": 17.089,
+     "e": 17.289
+    },
+    {
+     "w": "a",
+     "s": 17.329,
+     "e": 17.369
+    },
+    {
+     "w": "regra.",
+     "s": 17.422,
+     "e": 17.769
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "t0": 17.849,
+   "t1": 20.257,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "E",
+     "s": 17.849,
+     "e": 17.857
+    },
+    {
+     "w": "pra",
+     "s": 17.917,
+     "e": 18.097
+    },
+    {
+     "w": "virar",
+     "s": 18.137,
+     "e": 18.337
+    },
+    {
+     "w": "prefeito,",
+     "s": 18.397,
+     "e": 18.977
+    },
+    {
+     "w": "tem",
+     "s": 19.017,
+     "e": 19.137
+    },
+    {
+     "w": "que",
+     "s": 19.157,
+     "e": 19.217
+    },
+    {
+     "w": "fazer",
+     "s": 19.257,
+     "e": 19.457
+    },
+    {
+     "w": "discurso.",
+     "s": 19.517,
+     "e": 20.257
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "t0": 20.337,
+   "t1": 21.547,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Votem",
+     "s": 20.337,
+     "e": 20.587
+    },
+    {
+     "w": "em",
+     "s": 20.614,
+     "e": 20.667
+    },
+    {
+     "w": "mim,",
+     "s": 20.727,
+     "e": 20.987
+    },
+    {
+     "w": "eu—",
+     "s": 21.067,
+     "e": 21.547
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "t0": 21.627,
+   "t1": 22.827,
+   "who": null,
+   "words": []
+  },
+  {
+   "i": 10,
+   "t0": 22.907,
+   "t1": 25.427,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Ninguém",
+     "s": 22.907,
+     "e": 23.027
+    },
+    {
+     "w": "lembrou",
+     "s": 23.08,
+     "e": 23.507
+    },
+    {
+     "w": "de",
+     "s": 23.64,
+     "e": 23.907
+    },
+    {
+     "w": "quem",
+     "s": 23.939,
+     "e": 24.067
+    },
+    {
+     "w": "nunca",
+     "s": 24.134,
+     "e": 24.467
+    },
+    {
+     "w": "fala",
+     "s": 24.547,
+     "e": 24.867
+    },
+    {
+     "w": "muito.",
+     "s": 24.947,
+     "e": 25.427
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "t0": 25.507,
+   "t1": 27.114,
+   "who": "moss",
+   "words": [
+    {
+     "w": "Vota",
+     "s": 25.507,
+     "e": 25.914
+    },
+    {
+     "w": "em",
+     "s": 25.941,
+     "e": 25.994
+    },
+    {
+     "w": "mim.",
+     "s": 26.134,
+     "e": 27.114
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "t0": 27.594,
+   "t1": 30.078,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "O",
+     "s": 27.594,
+     "e": 27.598
+    },
+    {
+     "w": "discurso",
+     "s": 27.678,
+     "e": 28.318
+    },
+    {
+     "w": "mais",
+     "s": 28.414,
+     "e": 28.798
+    },
+    {
+     "w": "curto",
+     "s": 28.878,
+     "e": 29.278
+    },
+    {
+     "w": "da",
+     "s": 29.305,
+     "e": 29.358
+    },
+    {
+     "w": "história.",
+     "s": 29.429,
+     "e": 30.078
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "t0": 30.158,
+   "t1": 32.436,
+   "who": "bento",
+   "words": [
+    {
+     "w": "Libera",
+     "s": 30.158,
+     "e": 30.436
+    },
+    {
+     "w": "os",
+     "s": 30.569,
+     "e": 30.836
+    },
+    {
+     "w": "discursos!",
+     "s": 30.964,
+     "e": 32.436
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "t0": 32.516,
+   "t1": 34.622,
+   "who": "moss",
+   "words": [
+    {
+     "w": "Proibido",
+     "s": 32.516,
+     "e": 32.942
+    },
+    {
+     "w": "fazer",
+     "s": 33.009,
+     "e": 33.342
+    },
+    {
+     "w": "discurso.",
+     "s": 33.422,
+     "e": 34.622
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "t0": 35.102,
+   "t1": 37.342,
+   "who": "pip",
+   "words": [
+    {
+     "w": "then",
+     "s": 35.102,
+     "e": 35.182
+    },
+    {
+     "w": "Mano,",
+     "s": 35.878,
+     "e": 36.062
+    },
+    {
+     "w": "isso",
+     "s": 36.078,
+     "e": 36.142
+    },
+    {
+     "w": "é",
+     "s": 36.182,
+     "e": 36.222
+    },
+    {
+     "w": "muito",
+     "s": 36.275,
+     "e": 36.542
+    },
+    {
+     "w": "injusto!",
+     "s": 36.622,
+     "e": 37.342
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "t0": 37.822,
+   "t1": 40.386,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "A",
+     "s": 37.822,
+     "e": 37.826
+    },
+    {
+     "w": "quarta",
+     "s": 37.879,
+     "e": 38.226
+    },
+    {
+     "w": "palavra",
+     "s": 38.286,
+     "e": 38.706
+    },
+    {
+     "w": "voltou.",
+     "s": 38.77,
+     "e": 39.386
+    },
+    {
+     "w": "O",
+     "s": 39.486,
+     "e": 39.586
+    },
+    {
+     "w": "discurso,",
+     "s": 39.646,
+     "e": 40.226
+    },
+    {
+     "w": "não.",
+     "s": 40.266,
+     "e": 40.386
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "t0": 40.466,
+   "t1": 43.946,
+   "who": "bento",
+   "words": [
+    {
+     "w": "Meu...",
+     "s": 40.466,
+     "e": 41.226
+    },
+    {
+     "w": "lindo...",
+     "s": 41.346,
+     "e": 42.666
+    },
+    {
+     "w": "discurso...",
+     "s": 42.766,
+     "e": 43.946
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "t0": 44.026,
+   "t1": 47.656,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Sem",
+     "s": 44.026,
+     "e": 44.056
+    },
+    {
+     "w": "discurso,",
+     "s": 44.136,
+     "e": 45.096
+    },
+    {
+     "w": "ninguém",
+     "s": 45.136,
+     "e": 45.496
+    },
+    {
+     "w": "vira",
+     "s": 45.576,
+     "e": 45.736
+    },
+    {
+     "w": "prefeito.",
+     "s": 45.796,
+     "e": 46.776
+    },
+    {
+     "w": "Nunca",
+     "s": 46.816,
+     "e": 47.016
+    },
+    {
+     "w": "mais.",
+     "s": 47.096,
+     "e": 47.656
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "t0": 48.236,
+   "t1": 50.324,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "E",
+     "s": 48.236,
+     "e": 48.244
+    },
+    {
+     "w": "o",
+     "s": 48.284,
+     "e": 48.324
+    },
+    {
+     "w": "prefeito",
+     "s": 48.404,
+     "e": 48.964
+    },
+    {
+     "w": "tá",
+     "s": 49.017,
+     "e": 49.124
+    },
+    {
+     "w": "roncando",
+     "s": 49.164,
+     "e": 49.524
+    },
+    {
+     "w": "até",
+     "s": 49.604,
+     "e": 49.844
+    },
+    {
+     "w": "hoje.",
+     "s": 49.924,
+     "e": 50.324
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": "pip",
+   "t0": 0.05,
+   "t1": 1.185,
+   "caption": "Mano, isso é muito—",
+   "keyword": "muito",
+   "words": [
+    {
+     "w": "Mano,",
+     "s": 0.05,
+     "e": 0.225
+    },
+    {
+     "w": "isso",
+     "s": 0.241,
+     "e": 0.305
+    },
+    {
+     "w": "é",
+     "s": 0.385,
+     "e": 0.465
+    },
+    {
+     "w": "muito—",
+     "s": 0.532,
+     "e": 1.185
+    }
+   ],
+   "audio": "assets/vo/pip-752487187422.mp3",
+   "audio_at": -0.095
+  },
+  {
+   "who": "narrator",
+   "t0": 1.465,
+   "t1": 3.316,
+   "caption": "Quarta palavra? Chão.",
+   "keyword": "Chão",
+   "words": [
+    {
+     "w": "Quarta",
+     "s": 1.465,
+     "e": 1.716
+    },
+    {
+     "w": "palavra?",
+     "s": 1.786,
+     "e": 2.356
+    },
+    {
+     "w": "Chão.",
+     "s": 2.569,
+     "e": 3.316
+    }
+   ],
+   "audio": "assets/vo/narrator-256feb9e3928.mp3",
+   "audio_at": 1.396
+  },
+  {
+   "who": "narrator",
+   "t0": 3.396,
+   "t1": 6.527,
+   "caption": "Regra do prefeito Bento: três palavras, no máximo.",
+   "keyword": "três",
+   "words": [
+    {
+     "w": "Regra",
+     "s": 3.396,
+     "e": 3.487
+    },
+    {
+     "w": "do",
+     "s": 3.54,
+     "e": 3.647
+    },
+    {
+     "w": "prefeito",
+     "s": 3.687,
+     "e": 4.047
+    },
+    {
+     "w": "Bento:",
+     "s": 4.127,
+     "e": 4.687
+    },
+    {
+     "w": "três",
+     "s": 4.735,
+     "e": 4.927
+    },
+    {
+     "w": "palavras,",
+     "s": 5.007,
+     "e": 5.887
+    },
+    {
+     "w": "no",
+     "s": 5.914,
+     "e": 5.967
+    },
+    {
+     "w": "máximo.",
+     "s": 6.036,
+     "e": 6.527
+    }
+   ],
+   "audio": "assets/vo/narrator-373d31999f00.mp3",
+   "audio_at": 3.247
+  },
+  {
+   "who": "pip",
+   "t0": 6.607,
+   "t1": 9.604,
+   "caption": "Isso. É. Ridículo.",
+   "keyword": "Ridículo",
+   "words": [
+    {
+     "w": "Isso.",
+     "s": 6.607,
+     "e": 7.243
+    },
+    {
+     "w": "É.",
+     "s": 7.463,
+     "e": 7.684
+    },
+    {
+     "w": "Ridículo.",
+     "s": 7.964,
+     "e": 9.604
+    }
+   ],
+   "audio": "assets/vo/pip-81bae0ad7eb5.mp3",
+   "audio_at": 6.083
+  },
+  {
+   "who": "narrator",
+   "t0": 9.984,
+   "t1": 12.072,
+   "caption": "Só que o Bento ama um discurso.",
+   "keyword": "discurso",
+   "words": [
+    {
+     "w": "Só",
+     "s": 9.984,
+     "e": 10.072
+    },
+    {
+     "w": "que",
+     "s": 10.092,
+     "e": 10.152
+    },
+    {
+     "w": "o",
+     "s": 10.192,
+     "e": 10.232
+    },
+    {
+     "w": "Bento",
+     "s": 10.312,
+     "e": 10.712
+    },
+    {
+     "w": "ama",
+     "s": 10.852,
+     "e": 11.272
+    },
+    {
+     "w": "um",
+     "s": 11.299,
+     "e": 11.352
+    },
+    {
+     "w": "discurso.",
+     "s": 11.412,
+     "e": 12.072
+    }
+   ],
+   "audio": "assets/vo/narrator-67944e690c8e.mp3",
+   "audio_at": 9.912
+  },
+  {
+   "who": "bento",
+   "t0": 12.152,
+   "t1": 15.602,
+   "caption": "Cidadãos de Cubópolis, hoje—",
+   "keyword": "Cidadãos",
+   "words": [
+    {
+     "w": "Cidadãos",
+     "s": 12.152,
+     "e": 12.882
+    },
+    {
+     "w": "de",
+     "s": 12.935,
+     "e": 13.042
+    },
+    {
+     "w": "Cubópolis,",
+     "s": 13.142,
+     "e": 14.802
+    },
+    {
+     "w": "hoje—",
+     "s": 14.898,
+     "e": 15.602
+    }
+   ],
+   "audio": "assets/vo/bento-e801df71b7b5.mp3",
+   "audio_at": 12.002
+  },
+  {
+   "who": "narrator",
+   "t0": 16.082,
+   "t1": 17.769,
+   "caption": "Só um prefeito novo muda a regra.",
+   "keyword": "novo",
+   "words": [
+    {
+     "w": "Só",
+     "s": 16.082,
+     "e": 16.169
+    },
+    {
+     "w": "um",
+     "s": 16.196,
+     "e": 16.249
+    },
+    {
+     "w": "prefeito",
+     "s": 16.309,
+     "e": 16.729
+    },
+    {
+     "w": "novo",
+     "s": 16.793,
+     "e": 17.049
+    },
+    {
+     "w": "muda",
+     "s": 17.089,
+     "e": 17.289
+    },
+    {
+     "w": "a",
+     "s": 17.329,
+     "e": 17.369
+    },
+    {
+     "w": "regra.",
+     "s": 17.422,
+     "e": 17.769
+    }
+   ],
+   "audio": "assets/vo/narrator-9e6a32a24239.mp3",
+   "audio_at": 16.009
+  },
+  {
+   "who": "narrator",
+   "t0": 17.849,
+   "t1": 20.257,
+   "caption": "E pra virar prefeito, tem que fazer discurso.",
+   "keyword": "discurso",
+   "words": [
+    {
+     "w": "E",
+     "s": 17.849,
+     "e": 17.857
+    },
+    {
+     "w": "pra",
+     "s": 17.917,
+     "e": 18.097
+    },
+    {
+     "w": "virar",
+     "s": 18.137,
+     "e": 18.337
+    },
+    {
+     "w": "prefeito,",
+     "s": 18.397,
+     "e": 18.977
+    },
+    {
+     "w": "tem",
+     "s": 19.017,
+     "e": 19.137
+    },
+    {
+     "w": "que",
+     "s": 19.157,
+     "e": 19.217
+    },
+    {
+     "w": "fazer",
+     "s": 19.257,
+     "e": 19.457
+    },
+    {
+     "w": "discurso.",
+     "s": 19.517,
+     "e": 20.257
+    }
+   ],
+   "audio": "assets/vo/narrator-fce475016455.mp3",
+   "audio_at": 17.777
+  },
+  {
+   "who": "pip",
+   "t0": 20.337,
+   "t1": 21.547,
+   "caption": "Votem em mim, eu—",
+   "keyword": "Votem",
+   "words": [
+    {
+     "w": "Votem",
+     "s": 20.337,
+     "e": 20.587
+    },
+    {
+     "w": "em",
+     "s": 20.614,
+     "e": 20.667
+    },
+    {
+     "w": "mim,",
+     "s": 20.727,
+     "e": 20.987
+    },
+    {
+     "w": "eu—",
+     "s": 21.067,
+     "e": 21.547
+    }
+   ],
+   "audio": "assets/vo/pip-cfaacd4c7a87.mp3",
+   "audio_at": 20.187
+  },
+  {
+   "who": "narrator",
+   "t0": 22.907,
+   "t1": 25.427,
+   "caption": "Ninguém lembrou de quem nunca fala muito.",
+   "keyword": "fala",
+   "words": [
+    {
+     "w": "Ninguém",
+     "s": 22.907,
+     "e": 23.027
+    },
+    {
+     "w": "lembrou",
+     "s": 23.08,
+     "e": 23.507
+    },
+    {
+     "w": "de",
+     "s": 23.64,
+     "e": 23.907
+    },
+    {
+     "w": "quem",
+     "s": 23.939,
+     "e": 24.067
+    },
+    {
+     "w": "nunca",
+     "s": 24.134,
+     "e": 24.467
+    },
+    {
+     "w": "fala",
+     "s": 24.547,
+     "e": 24.867
+    },
+    {
+     "w": "muito.",
+     "s": 24.947,
+     "e": 25.427
+    }
+   ],
+   "audio": "assets/vo/narrator-8f931e7d07c3.mp3",
+   "audio_at": 22.627
+  },
+  {
+   "who": "moss",
+   "t0": 25.507,
+   "t1": 27.114,
+   "caption": "Vota em mim.",
+   "keyword": "Vota",
+   "words": [
+    {
+     "w": "Vota",
+     "s": 25.507,
+     "e": 25.914
+    },
+    {
+     "w": "em",
+     "s": 25.941,
+     "e": 25.994
+    },
+    {
+     "w": "mim.",
+     "s": 26.134,
+     "e": 27.114
+    }
+   ],
+   "audio": "assets/vo/moss-d2227e9523bd.mp3",
+   "audio_at": 25.274
+  },
+  {
+   "who": "narrator",
+   "t0": 27.594,
+   "t1": 30.078,
+   "caption": "O discurso mais curto da história.",
+   "keyword": "curto",
+   "words": [
+    {
+     "w": "O",
+     "s": 27.594,
+     "e": 27.598
+    },
+    {
+     "w": "discurso",
+     "s": 27.678,
+     "e": 28.318
+    },
+    {
+     "w": "mais",
+     "s": 28.414,
+     "e": 28.798
+    },
+    {
+     "w": "curto",
+     "s": 28.878,
+     "e": 29.278
+    },
+    {
+     "w": "da",
+     "s": 29.305,
+     "e": 29.358
+    },
+    {
+     "w": "história.",
+     "s": 29.429,
+     "e": 30.078
+    }
+   ],
+   "audio": "assets/vo/narrator-ac082d7b9a13.mp3",
+   "audio_at": 27.518
+  },
+  {
+   "who": "bento",
+   "t0": 30.158,
+   "t1": 32.436,
+   "caption": "Libera os discursos!",
+   "keyword": "discursos",
+   "words": [
+    {
+     "w": "Libera",
+     "s": 30.158,
+     "e": 30.436
+    },
+    {
+     "w": "os",
+     "s": 30.569,
+     "e": 30.836
+    },
+    {
+     "w": "discursos!",
+     "s": 30.964,
+     "e": 32.436
+    }
+   ],
+   "audio": "assets/vo/bento-bf0e1736aedb.mp3",
+   "audio_at": 29.556
+  },
+  {
+   "who": "moss",
+   "t0": 32.516,
+   "t1": 34.622,
+   "caption": "Proibido fazer discurso.",
+   "keyword": "Proibido",
+   "words": [
+    {
+     "w": "Proibido",
+     "s": 32.516,
+     "e": 32.942
+    },
+    {
+     "w": "fazer",
+     "s": 33.009,
+     "e": 33.342
+    },
+    {
+     "w": "discurso.",
+     "s": 33.422,
+     "e": 34.622
+    }
+   ],
+   "audio": "assets/vo/moss-8cf0fbbd992a.mp3",
+   "audio_at": 32.302
+  },
+  {
+   "who": "pip",
+   "t0": 35.102,
+   "t1": 37.342,
+   "caption": "then Mano, isso é muito injusto!",
+   "keyword": "injusto",
+   "words": [
+    {
+     "w": "then",
+     "s": 35.102,
+     "e": 35.182
+    },
+    {
+     "w": "Mano,",
+     "s": 35.878,
+     "e": 36.062
+    },
+    {
+     "w": "isso",
+     "s": 36.078,
+     "e": 36.142
+    },
+    {
+     "w": "é",
+     "s": 36.182,
+     "e": 36.222
+    },
+    {
+     "w": "muito",
+     "s": 36.275,
+     "e": 36.542
+    },
+    {
+     "w": "injusto!",
+     "s": 36.622,
+     "e": 37.342
+    }
+   ],
+   "audio": "assets/vo/pip-f0ef8fef0b08.mp3",
+   "audio_at": 34.782
+  },
+  {
+   "who": "narrator",
+   "t0": 37.822,
+   "t1": 40.386,
+   "caption": "A quarta palavra voltou. O discurso, não.",
+   "keyword": "voltou",
+   "words": [
+    {
+     "w": "A",
+     "s": 37.822,
+     "e": 37.826
+    },
+    {
+     "w": "quarta",
+     "s": 37.879,
+     "e": 38.226
+    },
+    {
+     "w": "palavra",
+     "s": 38.286,
+     "e": 38.706
+    },
+    {
+     "w": "voltou.",
+     "s": 38.77,
+     "e": 39.386
+    },
+    {
+     "w": "O",
+     "s": 39.486,
+     "e": 39.586
+    },
+    {
+     "w": "discurso,",
+     "s": 39.646,
+     "e": 40.226
+    },
+    {
+     "w": "não.",
+     "s": 40.266,
+     "e": 40.386
+    }
+   ],
+   "audio": "assets/vo/narrator-1f461311631f.mp3",
+   "audio_at": 37.746
+  },
+  {
+   "who": "bento",
+   "t0": 40.466,
+   "t1": 43.946,
+   "caption": "Meu... lindo... discurso...",
+   "keyword": "lindo",
+   "words": [
+    {
+     "w": "Meu...",
+     "s": 40.466,
+     "e": 41.226
+    },
+    {
+     "w": "lindo...",
+     "s": 41.346,
+     "e": 42.666
+    },
+    {
+     "w": "discurso...",
+     "s": 42.766,
+     "e": 43.946
+    }
+   ],
+   "audio": "assets/vo/bento-1fdeda1d432c.mp3",
+   "audio_at": 38.906
+  },
+  {
+   "who": "narrator",
+   "t0": 44.026,
+   "t1": 47.656,
+   "caption": "Sem discurso, ninguém vira prefeito. Nunca mais.",
+   "keyword": "Nunca",
+   "words": [
+    {
+     "w": "Sem",
+     "s": 44.026,
+     "e": 44.056
+    },
+    {
+     "w": "discurso,",
+     "s": 44.136,
+     "e": 45.096
+    },
+    {
+     "w": "ninguém",
+     "s": 45.136,
+     "e": 45.496
+    },
+    {
+     "w": "vira",
+     "s": 45.576,
+     "e": 45.736
+    },
+    {
+     "w": "prefeito.",
+     "s": 45.796,
+     "e": 46.776
+    },
+    {
+     "w": "Nunca",
+     "s": 46.816,
+     "e": 47.016
+    },
+    {
+     "w": "mais.",
+     "s": 47.096,
+     "e": 47.656
+    }
+   ],
+   "audio": "assets/vo/narrator-8fa85eccffe9.mp3",
+   "audio_at": 43.816
+  },
+  {
+   "who": "narrator",
+   "t0": 48.236,
+   "t1": 50.324,
+   "caption": "E o prefeito tá roncando até hoje.",
+   "keyword": "roncando",
+   "words": [
+    {
+     "w": "E",
+     "s": 48.236,
+     "e": 48.244
+    },
+    {
+     "w": "o",
+     "s": 48.284,
+     "e": 48.324
+    },
+    {
+     "w": "prefeito",
+     "s": 48.404,
+     "e": 48.964
+    },
+    {
+     "w": "tá",
+     "s": 49.017,
+     "e": 49.124
+    },
+    {
+     "w": "roncando",
+     "s": 49.164,
+     "e": 49.524
+    },
+    {
+     "w": "até",
+     "s": 49.604,
+     "e": 49.844
+    },
+    {
+     "w": "hoje.",
+     "s": 49.924,
+     "e": 50.324
+    }
+   ],
+   "audio": "assets/vo/narrator-4a4ece32edb8.mp3",
+   "audio_at": 48.164
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.425,
+   "kind": "close",
+   "on": "pip",
+   "side": 0.3,
+   "push": 0.1,
+   "shake_at": 1.25
+  },
+  {
+   "t0": 1.425,
+   "t1": 3.356,
+   "kind": "low",
+   "on": "pip",
+   "side": -0.4,
+   "punch_at": 2.569
+  },
+  {
+   "t0": 3.356,
+   "t1": 4.987,
+   "kind": "low",
+   "on": "bento",
+   "side": 0.2,
+   "push": 0.2,
+   "whip_in": true
+  },
+  {
+   "t0": 4.987,
+   "t1": 6.567,
+   "kind": "close",
+   "on": "bento",
+   "side": -0.2,
+   "push": 0.2,
+   "whip_in": false
+  },
+  {
+   "t0": 6.567,
+   "t1": 9.944,
+   "kind": "close",
+   "on": "pip",
+   "side": 0.15,
+   "whip_in": null,
+   "punch_at": 7.964
+  },
+  {
+   "t0": 9.944,
+   "t1": 12.112,
+   "kind": "medium",
+   "on": "bento",
+   "side": 0.4,
+   "push": 0.3
+  },
+  {
+   "t0": 12.112,
+   "t1": 14.878,
+   "kind": "close",
+   "on": "bento",
+   "side": 0.1,
+   "shake_at": 13.552
+  },
+  {
+   "t0": 14.878,
+   "t1": 16.042,
+   "kind": "medium",
+   "on": "bento",
+   "side": -0.1,
+   "whip_in": false
+  },
+  {
+   "t0": 16.042,
+   "t1": 17.809,
+   "kind": "wide",
+   "on": "group",
+   "side": 0.3
+  },
+  {
+   "t0": 17.809,
+   "t1": 20.297,
+   "kind": "medium",
+   "on": "pip",
+   "side": -0.3,
+   "push": 0.1
+  },
+  {
+   "t0": 20.297,
+   "t1": 21.587,
+   "kind": "low",
+   "on": "pip",
+   "side": -0.2,
+   "shake_at": 21.437
+  },
+  {
+   "t0": 21.587,
+   "t1": 22.867,
+   "kind": "two",
+   "on": "bop",
+   "side": -0.3,
+   "shake_at": 22.477
+  },
+  {
+   "t0": 22.867,
+   "t1": 24.114,
+   "kind": "medium",
+   "on": "moss",
+   "side": 0.3,
+   "push": 0.1,
+   "whip_in": null
+  },
+  {
+   "t0": 24.114,
+   "t1": 27.554,
+   "kind": "close",
+   "on": "moss",
+   "side": -0.3,
+   "push": 0.1,
+   "whip_in": null,
+   "punch_at": 26.134
+  },
+  {
+   "t0": 27.554,
+   "t1": 28.858,
+   "kind": "low",
+   "on": "moss",
+   "side": 0.2,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 28.858,
+   "t1": 30.118,
+   "kind": "close",
+   "on": "moss",
+   "side": 0.1,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 30.118,
+   "t1": 32.476,
+   "kind": "two",
+   "on": "bento",
+   "side": -0.4
+  },
+  {
+   "t0": 32.476,
+   "t1": 35.062,
+   "kind": "low",
+   "on": "moss",
+   "side": 0.1,
+   "punch_at": 33.422,
+   "shake_at": 33.216
+  },
+  {
+   "t0": 35.062,
+   "t1": 36.255,
+   "kind": "close",
+   "on": "pip",
+   "side": 0.32,
+   "push": 0.1
+  },
+  {
+   "t0": 36.255,
+   "t1": 37.782,
+   "kind": "medium",
+   "on": "pip",
+   "side": 0.15,
+   "push": 0.1,
+   "whip_in": false,
+   "punch_at": 36.622
+  },
+  {
+   "t0": 37.782,
+   "t1": 38.75,
+   "kind": "two",
+   "on": "pip",
+   "side": -0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 38.75,
+   "t1": 40.426,
+   "kind": "close",
+   "on": "pip",
+   "side": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 40.426,
+   "t1": 43.986,
+   "kind": "close",
+   "on": "bento",
+   "side": 0.28,
+   "whip_in": null
+  },
+  {
+   "t0": 43.986,
+   "t1": 45.556,
+   "kind": "medium",
+   "on": "moss",
+   "side": 0.15,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 45.556,
+   "t1": 46.796,
+   "kind": "close",
+   "on": "moss",
+   "side": 0.32,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 46.796,
+   "t1": 48.196,
+   "kind": "wide",
+   "on": "moss",
+   "side": -0.3,
+   "push": 0.3,
+   "whip_in": null,
+   "punch_at": 47.096
+  },
+  {
+   "t0": 48.196,
+   "t1": 52.024,
+   "kind": "wide",
+   "on": "group",
+   "side": -0.1,
+   "whip_in": null
+  }
+ ],
+ "acts": [
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "point",
+   "at": 0,
+   "hold": 1.2,
+   "t": 0.05
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 0,
+   "t": 0.05
+  },
+  {
+   "who": "pip",
+   "do": "flash",
+   "at": 1.1,
+   "t": 1.15
+  },
+  {
+   "who": "pip",
+   "do": "knocked_over",
+   "at": 1.2,
+   "t": 1.25
+  },
+  {
+   "who": "pip",
+   "do": "frazzle",
+   "at": 1.25,
+   "t": 1.3
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "pip",
+   "at": 0.1,
+   "t": 1.565
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "at": 0.6,
+   "t": 2.065
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "arms_up",
+   "at": 0.2,
+   "hold": 2.5,
+   "t": 3.596
+  },
+  {
+   "who": "bento",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.2,
+   "t": 3.596
+  },
+  {
+   "who": "pip",
+   "do": "get_up",
+   "at": 0,
+   "t": 6.607
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bento",
+   "at": 0.5,
+   "t": 7.107
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 0.5,
+   "t": 7.107
+  },
+  {
+   "who": "bento",
+   "do": "walk",
+   "arg": "center",
+   "at": 0,
+   "dur": 2,
+   "t": 9.984
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "present",
+   "at": 2.1,
+   "hold": 0.8,
+   "t": 12.084
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "arms_up",
+   "at": 0,
+   "hold": 1.3,
+   "t": 12.152
+  },
+  {
+   "who": "bento",
+   "do": "flash",
+   "at": 1.3,
+   "t": 13.452
+  },
+  {
+   "who": "bento",
+   "do": "knocked_over",
+   "at": 1.4,
+   "t": 13.552
+  },
+  {
+   "who": "bento",
+   "do": "frazzle",
+   "at": 1.45,
+   "t": 13.602
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "bento",
+   "at": 0,
+   "dur": 1.8,
+   "t": 16.082
+  },
+  {
+   "who": "bento",
+   "do": "look",
+   "arg": "pip",
+   "at": 1.6,
+   "t": 17.682
+  },
+  {
+   "who": "bento",
+   "do": "blink",
+   "at": 2.2,
+   "t": 18.282
+  },
+  {
+   "who": "pip",
+   "do": "turn",
+   "arg": "0",
+   "at": 0,
+   "t": 17.849
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.6,
+   "t": 18.449
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "present",
+   "at": 1,
+   "hold": 2,
+   "t": 18.849
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "arms_up",
+   "at": 0,
+   "hold": 1,
+   "t": 20.337
+  },
+  {
+   "who": "pip",
+   "do": "flash",
+   "at": 1,
+   "t": 21.337
+  },
+  {
+   "who": "pip",
+   "do": "knocked_over",
+   "at": 1.1,
+   "t": 21.437
+  },
+  {
+   "who": "pip",
+   "do": "frazzle",
+   "at": 1.15,
+   "t": 21.487
+  },
+  {
+   "who": "bento",
+   "do": "get_up",
+   "at": 0,
+   "t": 21.627
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "bento",
+   "at": 0.1,
+   "t": 21.727
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 0.4,
+   "dur": 0.4,
+   "t": 22.027
+  },
+  {
+   "who": "bop",
+   "do": "pop",
+   "at": 0.85,
+   "back": 2,
+   "t": 22.477
+  },
+  {
+   "who": "moss",
+   "do": "wink",
+   "at": 0.2,
+   "t": 23.107
+  },
+  {
+   "who": "moss",
+   "do": "walk",
+   "arg": "center",
+   "at": 0.8,
+   "dur": 1.9,
+   "t": 23.707
+  },
+  {
+   "who": "pip",
+   "do": "get_up",
+   "at": 1.4,
+   "t": 24.307
+  },
+  {
+   "who": "bento",
+   "do": "get_up",
+   "at": 1.6,
+   "t": 24.507
+  },
+  {
+   "who": "moss",
+   "do": "pose",
+   "arg": "rest",
+   "at": 0,
+   "hold": 1.7,
+   "t": 25.507
+  },
+  {
+   "who": "moss",
+   "do": "beam",
+   "arg": "gold",
+   "at": 0,
+   "dur": 2.5,
+   "t": 27.594
+  },
+  {
+   "who": "pip",
+   "do": "step_back",
+   "at": 0.5,
+   "t": 28.094
+  },
+  {
+   "who": "bento",
+   "do": "step_back",
+   "at": 0.6,
+   "t": 28.194
+  },
+  {
+   "who": "bento",
+   "do": "walk",
+   "arg": "moss",
+   "at": 0,
+   "dur": 0.6,
+   "t": 30.158
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "hold_out",
+   "at": 0.6,
+   "hold": 0.6,
+   "t": 30.758
+  },
+  {
+   "who": "bento",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.6,
+   "t": 30.758
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "fountain",
+   "at": 0.2,
+   "dur": 1,
+   "t": 30.358
+  },
+  {
+   "who": "moss",
+   "do": "pose",
+   "arg": "point",
+   "at": 0,
+   "hold": 1.5,
+   "t": 32.516
+  },
+  {
+   "who": "moss",
+   "do": "ring",
+   "arg": "white",
+   "at": 0.7,
+   "t": 33.216
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "point",
+   "at": 0,
+   "hold": 1.5,
+   "t": 35.102
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 0.3,
+   "t": 35.402
+  },
+  {
+   "who": "pip",
+   "do": "blink",
+   "at": 1.7,
+   "t": 36.802
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "up",
+   "at": 1.9,
+   "t": 37.002
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bento",
+   "at": 0.2,
+   "t": 38.022
+  },
+  {
+   "who": "bento",
+   "do": "look",
+   "arg": "pip",
+   "at": 0.3,
+   "t": 38.122
+  },
+  {
+   "who": "moss",
+   "do": "walk",
+   "arg": "bench",
+   "at": 0.8,
+   "dur": 2,
+   "t": 38.622
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "moss",
+   "at": 1.4,
+   "t": 39.222
+  },
+  {
+   "who": "bento",
+   "do": "look",
+   "arg": "moss",
+   "at": 1.5,
+   "t": 39.322
+  },
+  {
+   "who": "bento",
+   "do": "brows",
+   "arg": "down",
+   "at": 0,
+   "t": 40.466
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "rest",
+   "at": 0.2,
+   "hold": 1,
+   "t": 40.666
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "shrug",
+   "at": 0.7,
+   "hold": 0.5,
+   "t": 41.166
+  },
+  {
+   "who": "moss",
+   "do": "pose",
+   "arg": "rest",
+   "at": 0,
+   "hold": 3,
+   "t": 44.026
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "at": 0.5,
+   "t": 48.736
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "pip",
+   "at": 1.8,
+   "t": 50.036
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "rest",
+   "at": 0,
+   "hold": 3,
+   "t": 48.236
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "rest",
+   "at": 0,
+   "hold": 3,
+   "t": 48.236
+  }
+ ],
+ "sfx": [
+  {
+   "t": 1.15,
+   "name": "stinger-hit-short"
+  },
+  {
+   "t": 1.25,
+   "name": "impact-soft-1"
+  },
+  {
+   "t": 1.565,
+   "name": "squeak"
+  },
+  {
+   "t": 1.765,
+   "name": "squeak"
+  },
+  {
+   "t": 2.065,
+   "name": "squeak"
+  },
+  {
+   "t": 3.236,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 3.396,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 3.796,
+   "name": "stinger-fanfare-short"
+  },
+  {
+   "t": 13.452,
+   "name": "stinger-hit-short"
+  },
+  {
+   "t": 13.552,
+   "name": "impact-soft-1"
+  },
+  {
+   "t": 18.849,
+   "name": "switch-1"
+  },
+  {
+   "t": 21.177,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 21.337,
+   "name": "stinger-hit-short"
+  },
+  {
+   "t": 21.437,
+   "name": "impact-soft-1"
+  },
+  {
+   "t": 21.727,
+   "name": "squeak"
+  },
+  {
+   "t": 21.927,
+   "name": "squeak"
+  },
+  {
+   "t": 22.477,
+   "name": "pop-1"
+  },
+  {
+   "t": 27.594,
+   "name": "power-up"
+  },
+  {
+   "t": 27.794,
+   "name": "stinger-win-strings"
+  },
+  {
+   "t": 33.216,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 33.216,
+   "name": "impact-soft-3"
+  },
+  {
+   "t": 40.466,
+   "name": "downlifter-2s"
+  },
+  {
+   "t": 44.126,
+   "name": "stinger-serious-low"
+  },
+  {
+   "t": 48.736,
+   "name": "squeak"
+  },
+  {
+   "t": 50.036,
+   "name": "squeak"
+  },
+  {
+   "t": 51.236,
+   "name": "stinger-outro-soft"
+  }
+ ],
+ "music": "music-energetic-jazz-funk",
+ "qc": {
+  "passed": true,
+  "fails": [],
+  "warnings": [
+   "shot 6.57-9.94s is 3.38s long",
+   "shot 12.11-14.88s is 2.77s long",
+   "shot 17.81-20.30s is 2.49s long",
+   "shot 24.11-27.55s is 3.44s long",
+   "shot 30.12-32.48s is 2.36s long",
+   "shot 32.48-35.06s is 2.59s long",
+   "shot 40.43-43.99s is 3.56s long",
+   "shot 48.20-52.02s is 3.83s long"
+  ],
+  "shots": 27,
+  "avg_shot_s": 1.93,
+  "runtime_s": 52.024
+ }
+}

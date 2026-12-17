@@ -1,0 +1,739 @@
+{
+ "title": "O Bento proibiu falar mais de três palavras",
+ "set": "square",
+ "mode": "story",
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "bento",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "moss",
+   "x": 0.5,
+   "y": 2.0,
+   "face": 5
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "who": "pip",
+   "line": "[indignant] [cut off] Mano, isso é muito—",
+   "keyword": "muito",
+   "hold": 0.2,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": 0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0,
+     "hold": 1.2
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "flash",
+     "at": 1.1
+    },
+    {
+     "who": "pip",
+     "do": "knocked_over",
+     "at": 1.2
+    },
+    {
+     "who": "pip",
+     "do": "frazzle",
+     "at": 1.25
+    }
+   ],
+   "shake": 1.2
+  },
+  {
+   "who": "narrator",
+   "line": "[deadpan] Quarta palavra? Chão.",
+   "keyword": "Chão",
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.3
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] [dramatic] Regra do prefeito Bento: três palavras, no máximo.",
+   "keyword": "três",
+   "shot": {
+    "kind": "low",
+    "on": "bento",
+    "side": 0.2,
+    "push": 0.2,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0.2,
+     "hold": 2.5
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh-short",
+     "at": 0
+    },
+    {
+     "name": "stinger-fanfare-short",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[through gritted teeth] [slow] Isso. É. Ridículo.",
+   "keyword": "Ridículo",
+   "hold": 0.3,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bento",
+     "at": 0.5
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.5
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[teasing] Só que o Bento ama um discurso.",
+   "keyword": "discurso",
+   "shot": {
+    "kind": "medium",
+    "on": "bento",
+    "side": 0.4,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "walk",
+     "arg": "center",
+     "at": 0,
+     "dur": 2
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "present",
+     "at": 2.1,
+     "hold": 0.8
+    }
+   ]
+  },
+  {
+   "who": "bento",
+   "line": "[theatrical] [cut off] Cidadãos de Cubópolis, hoje—",
+   "keyword": "Cidadãos",
+   "hold": 0.4,
+   "shot": {
+    "kind": "close",
+    "on": "bento",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0,
+     "hold": 1.3
+    },
+    {
+     "who": "bento",
+     "do": "flash",
+     "at": 1.3
+    },
+    {
+     "who": "bento",
+     "do": "knocked_over",
+     "at": 1.4
+    },
+    {
+     "who": "bento",
+     "do": "frazzle",
+     "at": 1.45
+    }
+   ],
+   "shake": 1.4
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] Só um prefeito novo muda a regra.",
+   "keyword": "novo",
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bento",
+     "at": 0,
+     "dur": 1.8
+    },
+    {
+     "who": "bento",
+     "do": "look",
+     "arg": "pip",
+     "at": 1.6
+    },
+    {
+     "who": "bento",
+     "do": "blink",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[dramatic] E pra virar prefeito, tem que fazer discurso.",
+   "keyword": "discurso",
+   "shot": {
+    "kind": "medium",
+    "on": "pip",
+    "side": -0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "turn",
+     "arg": "0",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.6
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "present",
+     "at": 1,
+     "hold": 2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "switch-1",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[confident] [cut off] Votem em mim, eu—",
+   "keyword": "Votem",
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0,
+     "hold": 1
+    },
+    {
+     "who": "pip",
+     "do": "flash",
+     "at": 1
+    },
+    {
+     "who": "pip",
+     "do": "knocked_over",
+     "at": 1.1
+    },
+    {
+     "who": "pip",
+     "do": "frazzle",
+     "at": 1.15
+    }
+   ],
+   "shake": 1.1
+  },
+  {
+   "who": null,
+   "dur": 1.2,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "bento",
+     "at": 0.1
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.4,
+     "dur": 0.4
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.85,
+     "back": 2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.3
+    }
+   ],
+   "shake": 0.85
+  },
+  {
+   "who": "narrator",
+   "line": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito.",
+   "keyword": "fala",
+   "shot": {
+    "kind": "medium",
+    "on": "moss",
+    "side": 0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "wink",
+     "at": 0.2
+    },
+    {
+     "who": "moss",
+     "do": "walk",
+     "arg": "center",
+     "at": 0.8,
+     "dur": 1.9
+    },
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 1.4
+    },
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "who": "moss",
+   "line": "[low] [flat] Vota em mim.",
+   "keyword": "Vota",
+   "hold": 0.4,
+   "shot": {
+    "kind": "close",
+    "on": "moss",
+    "side": -0.1
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "pose",
+     "arg": "rest",
+     "at": 0,
+     "hold": 1.7
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[epic] [amused] O discurso mais curto da história.",
+   "keyword": "curto",
+   "shot": {
+    "kind": "low",
+    "on": "moss",
+    "side": 0.2,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "beam",
+     "arg": "gold",
+     "at": 0,
+     "dur": 2.5
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 0.5
+    },
+    {
+     "who": "bento",
+     "do": "step_back",
+     "at": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-win-strings",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "who": "bento",
+   "line": "[desperate] [theatrical] Libera os discursos!",
+   "keyword": "discursos",
+   "shot": {
+    "kind": "two",
+    "on": "bento",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "walk",
+     "arg": "moss",
+     "at": 0,
+     "dur": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0.6,
+     "hold": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.6
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "fountain",
+     "at": 0.2,
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "who": "moss",
+   "line": "[low] [flat] Proibido fazer discurso.",
+   "keyword": "Proibido",
+   "hold": 0.4,
+   "shot": {
+    "kind": "low",
+    "on": "moss",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "pose",
+     "arg": "point",
+     "at": 0,
+     "hold": 1.5
+    },
+    {
+     "who": "moss",
+     "do": "ring",
+     "arg": "white",
+     "at": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact-soft-3",
+     "at": 0.7
+    }
+   ],
+   "punch": true,
+   "shake": 0.7
+  },
+  {
+   "who": "pip",
+   "line": "[indignant] then [surprised] Mano, isso é muito injusto!",
+   "keyword": "injusto",
+   "hold": 0.4,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": 0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0,
+     "hold": 1.5
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "blink",
+     "at": 1.7
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 1.9
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] [teasing] A quarta palavra voltou. O discurso, não.",
+   "keyword": "voltou",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bento",
+     "at": 0.2
+    },
+    {
+     "who": "bento",
+     "do": "look",
+     "arg": "pip",
+     "at": 0.3
+    },
+    {
+     "who": "moss",
+     "do": "walk",
+     "arg": "bench",
+     "at": 0.8,
+     "dur": 2
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "moss",
+     "at": 1.4
+    },
+    {
+     "who": "bento",
+     "do": "look",
+     "arg": "moss",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "who": "bento",
+   "line": "[sighs] [heartbroken] Meu... lindo... discurso...",
+   "keyword": "lindo",
+   "shot": {
+    "kind": "close",
+    "on": "bento",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "down",
+     "at": 0
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "rest",
+     "at": 0.2,
+     "hold": 1
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "shrug",
+     "at": 0.7,
+     "hold": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "downlifter-2s",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[dramatic] [slow] Sem discurso, ninguém vira prefeito. Nunca mais.",
+   "keyword": "Nunca",
+   "hold": 0.5,
+   "shot": {
+    "kind": "medium",
+    "on": "moss",
+    "side": -0.3,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "moss",
+     "do": "pose",
+     "arg": "rest",
+     "at": 0,
+     "hold": 3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-serious-low",
+     "at": 0.1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[amused] E o prefeito tá roncando até hoje.",
+   "keyword": "roncando",
+   "hold": 1.0,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.5
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 1.8
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "rest",
+     "at": 0,
+     "hold": 3
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "rest",
+     "at": 0,
+     "hold": 3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-outro-soft",
+     "at": 3
+    }
+   ]
+  }
+ ],
+ "tail": 0.7,
+ "music": "music-energetic-jazz-funk"
+}

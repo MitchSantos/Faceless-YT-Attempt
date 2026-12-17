@@ -1,30 +1,37 @@
 {
  "who": "pip",
  "text": "[horrified] [voice cracks on 'TOMADA'] Eu sou... uma TOMADA?",
+ "tts": "[horrified] [voice cracks on 'TOMADA'] Eu sou... uma TOMADA?",
  "file": "assets/vo/pip-bfa093eb2cac.mp3",
- "duration": 2.926,
- "speech_end": 2.914,
+ "duration": 3.239,
+ "speech_end": 3.234,
  "words": [
   {
    "w": "Eu",
-   "s": 0.194,
-   "e": 0.354
+   "s": 0.167,
+   "e": 0.274
   },
   {
    "w": "sou...",
-   "s": 0.494,
-   "e": 1.394
+   "s": 0.374,
+   "e": 1.314
   },
   {
    "w": "uma",
-   "s": 1.474,
+   "s": 1.414,
    "e": 1.714
   },
   {
    "w": "TOMADA?",
-   "s": 1.814,
-   "e": 2.914
+   "s": 1.954,
+   "e": 3.234
   }
  ],
- "caption": "Eu sou... uma TOMADA?"
+ "caption": "Eu sou... uma TOMADA?",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

@@ -1,0 +1,25 @@
+{
+ "who": "moss",
+ "text": "[low] [flat] Proibido fazer discurso.",
+ "file": "assets/vo/moss-8cf0fbbd992a.mp3",
+ "duration": 2.351,
+ "speech_end": 2.32,
+ "words": [
+  {
+   "w": "Proibido",
+   "s": 0.214,
+   "e": 0.64
+  },
+  {
+   "w": "fazer",
+   "s": 0.707,
+   "e": 1.04
+  },
+  {
+   "w": "discurso.",
+   "s": 1.12,
+   "e": 2.32
+  }
+ ],
+ "caption": "Proibido fazer discurso."
+}

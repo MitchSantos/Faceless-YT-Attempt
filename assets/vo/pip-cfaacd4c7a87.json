@@ -1,0 +1,30 @@
+{
+ "who": "pip",
+ "text": "[confident] [cut off] Votem em mim, eu—",
+ "file": "assets/vo/pip-cfaacd4c7a87.mp3",
+ "duration": 1.411,
+ "speech_end": 1.36,
+ "words": [
+  {
+   "w": "Votem",
+   "s": 0.15,
+   "e": 0.4
+  },
+  {
+   "w": "em",
+   "s": 0.427,
+   "e": 0.48
+  },
+  {
+   "w": "mim,",
+   "s": 0.54,
+   "e": 0.8
+  },
+  {
+   "w": "eu—",
+   "s": 0.88,
+   "e": 1.36
+  }
+ ],
+ "caption": "Votem em mim, eu—"
+}

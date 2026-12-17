@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[teasing] Só que o Bento ama um discurso.",
+ "file": "assets/vo/narrator-67944e690c8e.mp3",
+ "duration": 2.194,
+ "speech_end": 2.16,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.072,
+   "e": 0.16
+  },
+  {
+   "w": "que",
+   "s": 0.18,
+   "e": 0.24
+  },
+  {
+   "w": "o",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "Bento",
+   "s": 0.4,
+   "e": 0.8
+  },
+  {
+   "w": "ama",
+   "s": 0.94,
+   "e": 1.36
+  },
+  {
+   "w": "um",
+   "s": 1.387,
+   "e": 1.44
+  },
+  {
+   "w": "discurso.",
+   "s": 1.5,
+   "e": 2.16
+  }
+ ],
+ "caption": "Só que o Bento ama um discurso."
+}

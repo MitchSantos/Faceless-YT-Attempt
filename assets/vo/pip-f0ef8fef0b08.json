@@ -1,0 +1,40 @@
+{
+ "who": "pip",
+ "text": "[indignant] then [surprised] Mano, isso é muito injusto!",
+ "file": "assets/vo/pip-f0ef8fef0b08.mp3",
+ "duration": 2.586,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "then",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "Mano,",
+   "s": 1.096,
+   "e": 1.28
+  },
+  {
+   "w": "isso",
+   "s": 1.296,
+   "e": 1.36
+  },
+  {
+   "w": "é",
+   "s": 1.4,
+   "e": 1.44
+  },
+  {
+   "w": "muito",
+   "s": 1.493,
+   "e": 1.76
+  },
+  {
+   "w": "injusto!",
+   "s": 1.84,
+   "e": 2.56
+  }
+ ],
+ "caption": "then Mano, isso é muito injusto!"
+}

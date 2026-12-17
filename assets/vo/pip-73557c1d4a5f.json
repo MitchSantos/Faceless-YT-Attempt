@@ -1,0 +1,20 @@
+{
+ "who": "pip",
+ "text": "[yelling] [short and sharp] PODÊRR!",
+ "tts": "[yelling] [short and sharp] PODÊRR!",
+ "file": "assets/vo/pip-73557c1d4a5f.mp3",
+ "duration": 1.411,
+ "speech_end": 1.36,
+ "words": [
+  {
+   "w": "PODÊRR!",
+   "s": 0.293,
+   "e": 1.36
+  }
+ ],
+ "caption": "PODÊRR!",
+ "listen": {
+  "missing": [],
+  "takes": 1
+ }
+}

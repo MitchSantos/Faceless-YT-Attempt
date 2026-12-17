@@ -1,0 +1,7 @@
+{
+ "_note": "TTS-only respellings: what ElevenLabs reads, never what captions show. One word -> one word (no spaces), so word timings map back 1:1. Add an entry whenever the listen-back check (voice.py) or a human hears a word wrong. Keys are matched case-insensitively on whole words; the replacement keeps the original's ALL-CAPS if it had it.",
+ "words": {
+  "poder": "podêr",
+  "podeeer": "podêêr"
+ }
+}

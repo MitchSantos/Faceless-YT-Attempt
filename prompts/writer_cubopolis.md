@@ -32,3 +32,5 @@ Never: a narrator explaining, "mal sabiam eles", every line the same length, cha
 
 If critique of an earlier draft is given: fix the specific quoted problems, keep what worked, don't defend the old version. Rewrite from scratch if the premise itself was the problem.
 Delivery tags (ElevenLabs v3, write them in English inside "delivery"): use sparingly, only where they change the performance: [excited] [whispers] [nervous] [deadpan] [laughs] [sighs] [shouting] [proud].
+
+Spelling for the voice: write words normally even when shouted. Use a delivery tag ([shouting]) and "!" for volume, never stretched letters ("PODEEER", "NÃÃÃO"): the voice drops or swaps the end of a stretched word, so "PODEEER" was heard as "pode". At most one ALL-CAPS word per line.

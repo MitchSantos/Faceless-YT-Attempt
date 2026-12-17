@@ -1,40 +1,47 @@
 {
  "who": "narrator",
  "text": "[dry] [drop on 'minúscula'] O do Bento? Uma faísca minúscula.",
+ "tts": "[dry] [drop on 'minúscula'] O do Bento? Uma faísca minúscula.",
  "file": "assets/vo/narrator-3e410e0f17ba.mp3",
- "duration": 2.429,
- "speech_end": 2.4,
+ "duration": 2.508,
+ "speech_end": 2.48,
  "words": [
   {
    "w": "O",
-   "s": 0.157,
-   "e": 0.16
+   "s": 0.148,
+   "e": 0.152
   },
   {
    "w": "do",
-   "s": 0.187,
-   "e": 0.24
+   "s": 0.155,
+   "e": 0.16
   },
   {
    "w": "Bento?",
-   "s": 0.32,
-   "e": 0.72
+   "s": 0.24,
+   "e": 0.64
   },
   {
    "w": "Uma",
-   "s": 0.84,
-   "e": 1.2
+   "s": 0.74,
+   "e": 1.04
   },
   {
    "w": "faísca",
-   "s": 1.28,
+   "s": 1.147,
    "e": 1.76
   },
   {
    "w": "minúscula.",
    "s": 1.82,
-   "e": 2.4
+   "e": 2.48
   }
  ],
- "caption": "O do Bento? Uma faísca minúscula."
+ "caption": "O do Bento? Uma faísca minúscula.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

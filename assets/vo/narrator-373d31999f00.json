@@ -1,0 +1,50 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [dramatic] Regra do prefeito Bento: três palavras, no máximo.",
+ "file": "assets/vo/narrator-373d31999f00.mp3",
+ "duration": 3.318,
+ "speech_end": 3.28,
+ "words": [
+  {
+   "w": "Regra",
+   "s": 0.149,
+   "e": 0.24
+  },
+  {
+   "w": "do",
+   "s": 0.293,
+   "e": 0.4
+  },
+  {
+   "w": "prefeito",
+   "s": 0.44,
+   "e": 0.8
+  },
+  {
+   "w": "Bento:",
+   "s": 0.88,
+   "e": 1.44
+  },
+  {
+   "w": "três",
+   "s": 1.488,
+   "e": 1.68
+  },
+  {
+   "w": "palavras,",
+   "s": 1.76,
+   "e": 2.64
+  },
+  {
+   "w": "no",
+   "s": 2.667,
+   "e": 2.72
+  },
+  {
+   "w": "máximo.",
+   "s": 2.789,
+   "e": 3.28
+  }
+ ],
+ "caption": "Regra do prefeito Bento: três palavras, no máximo."
+}

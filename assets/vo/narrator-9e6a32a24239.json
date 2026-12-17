@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] Só um prefeito novo muda a regra.",
+ "file": "assets/vo/narrator-9e6a32a24239.mp3",
+ "duration": 1.802,
+ "speech_end": 1.76,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.073,
+   "e": 0.16
+  },
+  {
+   "w": "um",
+   "s": 0.187,
+   "e": 0.24
+  },
+  {
+   "w": "prefeito",
+   "s": 0.3,
+   "e": 0.72
+  },
+  {
+   "w": "novo",
+   "s": 0.784,
+   "e": 1.04
+  },
+  {
+   "w": "muda",
+   "s": 1.08,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "regra.",
+   "s": 1.413,
+   "e": 1.76
+  }
+ ],
+ "caption": "Só um prefeito novo muda a regra."
+}

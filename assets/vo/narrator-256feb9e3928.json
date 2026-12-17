@@ -1,0 +1,25 @@
+{
+ "who": "narrator",
+ "text": "[deadpan] Quarta palavra? Chão.",
+ "file": "assets/vo/narrator-256feb9e3928.mp3",
+ "duration": 1.959,
+ "speech_end": 1.92,
+ "words": [
+  {
+   "w": "Quarta",
+   "s": 0.069,
+   "e": 0.32
+  },
+  {
+   "w": "palavra?",
+   "s": 0.39,
+   "e": 0.96
+  },
+  {
+   "w": "Chão.",
+   "s": 1.173,
+   "e": 1.92
+  }
+ ],
+ "caption": "Quarta palavra? Chão."
+}

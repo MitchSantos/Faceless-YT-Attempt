@@ -24,7 +24,24 @@ MAX_SHOT = 2.0          # seconds; Shorts pacing (hypothesis, tune from retentio
 CUTAWAY_MIN = 2.6       # only cut away to a listener mid-line on lines longer than this (frame review: shorter
                         # cutaways made kids think the listener was talking); never during the hook line
 FIRST_CUT_BY = 1.6      # the hook shot must cut by then
-GAP = 0.08              # default breath between lines
+GAP = 0.08              # breath after an action beat (no voice) or before one
+GAP_SAME = 0.18         # same speaker, next line
+GAP_TURN = 0.38         # a different character answers: owner watched the draft, "they speak too quickly after
+                        # one another" (0.08 sounded like one voice cutting the other off)
+GAP_NARRATOR = 0.45     # narrator hands over to a character, or back
+MIN_TURN = 0.28         # floor for a stage's own `gap` on a speaker change, unless the beat is marked "interrupt"
+
+
+def breath(prev_who, who, b: dict) -> float:
+    """Pause before a beat. Speaker changes need air so a kid hears two people, not one blur."""
+    if prev_who is None or not who:
+        return b.get("gap", GAP)
+    if who == prev_who:
+        return b.get("gap", GAP_SAME)
+    default = GAP_NARRATOR if NARRATOR in (who, prev_who) else GAP_TURN
+    if b.get("interrupt"):
+        return b.get("gap", 0.05)
+    return max(b.get("gap", default), MIN_TURN)
 CHARACTERS = {"pip", "moss", "lumi", "bento"}
 NARRATOR = "narrator"   # a voice with no body: lines, captions and shots, but nobody lip-syncs
 PROPS = {"bop"}
@@ -122,8 +139,11 @@ def plan(stage: dict) -> dict:
     chars = [i for i in ids if i in CHARACTERS]
     t = 0.05
     beats, lines, sfx, acts, shots = [], [], [], [], []
+    prev_who = None
     for i, b in enumerate(stage["beats"]):
-        t += b.get("gap", GAP if i else 0)
+        t += breath(prev_who, b.get("who"), b) if i else 0
+        if b.get("who"):
+            prev_who = b["who"]
         if b.get("who"):
             vo = voice.line(b["who"], b["line"])
             lead = vo["words"][0]["s"] if vo["words"] else 0

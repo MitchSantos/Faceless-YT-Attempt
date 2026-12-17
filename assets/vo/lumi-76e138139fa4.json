@@ -1,25 +1,32 @@
 {
  "who": "lumi",
  "text": "[bright] [blunt] [loud, calling from far] Ué. Só isso?",
+ "tts": "[bright] [blunt] [loud, calling from far] Ué. Só isso?",
  "file": "assets/vo/lumi-76e138139fa4.mp3",
- "duration": 1.411,
- "speech_end": 1.36,
+ "duration": 1.489,
+ "speech_end": 1.44,
  "words": [
   {
    "w": "Ué.",
-   "s": 0.234,
+   "s": 0.229,
    "e": 0.4
   },
   {
    "w": "Só",
-   "s": 0.56,
+   "s": 0.6,
    "e": 0.88
   },
   {
    "w": "isso?",
-   "s": 0.976,
-   "e": 1.36
+   "s": 0.96,
+   "e": 1.44
   }
  ],
- "caption": "Ué. Só isso?"
+ "caption": "Ué. Só isso?",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

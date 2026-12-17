@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[softer] [mysterious] Ninguém lembrou de quem nunca fala muito.",
+ "file": "assets/vo/narrator-8f931e7d07c3.mp3",
+ "duration": 2.847,
+ "speech_end": 2.8,
+ "words": [
+  {
+   "w": "Ninguém",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "lembrou",
+   "s": 0.453,
+   "e": 0.88
+  },
+  {
+   "w": "de",
+   "s": 1.013,
+   "e": 1.28
+  },
+  {
+   "w": "quem",
+   "s": 1.312,
+   "e": 1.44
+  },
+  {
+   "w": "nunca",
+   "s": 1.507,
+   "e": 1.84
+  },
+  {
+   "w": "fala",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "muito.",
+   "s": 2.32,
+   "e": 2.8
+  }
+ ],
+ "caption": "Ninguém lembrou de quem nunca fala muito."
+}

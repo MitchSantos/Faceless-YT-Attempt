@@ -42,3 +42,5 @@ Never: "mal sabiam eles", "mas tudo mudou quando", "e foi assim que...", a moral
 SERIES: if previous parts are given, this is the next part. Open with the premise again in a fresh way (new viewers arrive at every part), pay off the last cliffhanger in the first 10 seconds, then push the story forward. Keep the characters, rules and facts exactly consistent with the earlier parts.
 
 If critique of an earlier draft is given: fix the specific quoted problems, keep what worked, don't defend the old version. Rewrite from scratch if the premise itself was the problem.
+
+Spelling for the voice: write words normally even when shouted. Use a delivery tag ([shouting]) and "!" for volume, never stretched letters ("PODEEER", "NÃÃÃO"): the voice drops or swaps the end of a stretched word, so "PODEEER" was heard as "pode". At most one ALL-CAPS word per line.

@@ -1,0 +1,30 @@
+{
+ "who": "pip",
+ "text": "[indignant] [cut off] Mano, isso é muito—",
+ "file": "assets/vo/pip-752487187422.mp3",
+ "duration": 1.306,
+ "speech_end": 1.28,
+ "words": [
+  {
+   "w": "Mano,",
+   "s": 0.145,
+   "e": 0.32
+  },
+  {
+   "w": "isso",
+   "s": 0.336,
+   "e": 0.4
+  },
+  {
+   "w": "é",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "muito—",
+   "s": 0.627,
+   "e": 1.28
+  }
+ ],
+ "caption": "Mano, isso é muito—"
+}

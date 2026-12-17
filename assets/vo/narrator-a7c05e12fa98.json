@@ -1,9 +1,10 @@
 {
  "who": "narrator",
  "text": "[playful] [rhythmic] Um passo pra frente: brilhou. Um passo pra trás: apagou.",
+ "tts": "[playful] [rhythmic] Um passo pra frente: brilhou. Um passo pra trás: apagou.",
  "file": "assets/vo/narrator-a7c05e12fa98.mp3",
- "duration": 3.971,
- "speech_end": 3.92,
+ "duration": 3.866,
+ "speech_end": 3.84,
  "words": [
   {
    "w": "Um",
@@ -12,49 +13,55 @@
   },
   {
    "w": "passo",
-   "s": 0.144,
+   "s": 0.128,
+   "e": 0.4
+  },
+  {
+   "w": "pra",
+   "s": 0.42,
    "e": 0.48
   },
   {
-   "w": "pra",
-   "s": 0.52,
-   "e": 0.64
-  },
-  {
    "w": "frente:",
-   "s": 0.709,
-   "e": 1.44
+   "s": 0.549,
+   "e": 1.28
   },
   {
    "w": "brilhou.",
-   "s": 1.493,
-   "e": 2.08
+   "s": 1.333,
+   "e": 1.92
   },
   {
    "w": "Um",
-   "s": 2.107,
-   "e": 2.16
+   "s": 1.947,
+   "e": 2.0
   },
   {
    "w": "passo",
-   "s": 2.224,
-   "e": 2.56
+   "s": 2.048,
+   "e": 2.32
   },
   {
    "w": "pra",
-   "s": 2.58,
-   "e": 2.64
+   "s": 2.34,
+   "e": 2.4
   },
   {
    "w": "trás:",
-   "s": 2.72,
-   "e": 3.28
+   "s": 2.48,
+   "e": 3.2
   },
   {
    "w": "apagou.",
-   "s": 3.333,
-   "e": 3.92
+   "s": 3.28,
+   "e": 3.84
   }
  ],
- "caption": "Um passo pra frente: brilhou. Um passo pra trás: apagou."
+ "caption": "Um passo pra frente: brilhou. Um passo pra trás: apagou.",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

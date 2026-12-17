@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [teasing] A quarta palavra voltou. O discurso, não.",
+ "file": "assets/vo/narrator-1f461311631f.mp3",
+ "duration": 2.691,
+ "speech_end": 2.64,
+ "words": [
+  {
+   "w": "A",
+   "s": 0.076,
+   "e": 0.08
+  },
+  {
+   "w": "quarta",
+   "s": 0.133,
+   "e": 0.48
+  },
+  {
+   "w": "palavra",
+   "s": 0.54,
+   "e": 0.96
+  },
+  {
+   "w": "voltou.",
+   "s": 1.024,
+   "e": 1.64
+  },
+  {
+   "w": "O",
+   "s": 1.74,
+   "e": 1.84
+  },
+  {
+   "w": "discurso,",
+   "s": 1.9,
+   "e": 2.48
+  },
+  {
+   "w": "não.",
+   "s": 2.52,
+   "e": 2.64
+  }
+ ],
+ "caption": "A quarta palavra voltou. O discurso, não."
+}

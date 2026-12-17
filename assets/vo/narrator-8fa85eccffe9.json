@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[dramatic] [slow] Sem discurso, ninguém vira prefeito. Nunca mais.",
+ "file": "assets/vo/narrator-8fa85eccffe9.mp3",
+ "duration": 3.866,
+ "speech_end": 3.84,
+ "words": [
+  {
+   "w": "Sem",
+   "s": 0.21,
+   "e": 0.24
+  },
+  {
+   "w": "discurso,",
+   "s": 0.32,
+   "e": 1.28
+  },
+  {
+   "w": "ninguém",
+   "s": 1.32,
+   "e": 1.68
+  },
+  {
+   "w": "vira",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "prefeito.",
+   "s": 1.98,
+   "e": 2.96
+  },
+  {
+   "w": "Nunca",
+   "s": 3.0,
+   "e": 3.2
+  },
+  {
+   "w": "mais.",
+   "s": 3.28,
+   "e": 3.84
+  }
+ ],
+ "caption": "Sem discurso, ninguém vira prefeito. Nunca mais."
+}
