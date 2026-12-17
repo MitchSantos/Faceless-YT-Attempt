@@ -1,0 +1,25 @@
+{
+ "who": "pip",
+ "text": "[outraged] [cracking voice] Até o Bento?!",
+ "file": "assets/vo/pip-770a40b79473.mp3",
+ "duration": 1.228,
+ "speech_end": 1.2,
+ "words": [
+  {
+   "w": "Até",
+   "s": 0.299,
+   "e": 0.4
+  },
+  {
+   "w": "o",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "Bento?!",
+   "s": 0.6,
+   "e": 1.2
+  }
+ ],
+ "caption": "Até o Bento?!"
+}

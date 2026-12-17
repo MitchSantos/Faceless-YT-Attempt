@@ -1,0 +1,15 @@
+{
+ "who": "pip",
+ "text": "[yelling] [short and sharp] PODEEER!",
+ "file": "assets/vo/pip-2e917799a979.mp3",
+ "duration": 1.149,
+ "speech_end": 1.12,
+ "words": [
+  {
+   "w": "PODEEER!",
+   "s": 0.155,
+   "e": 1.12
+  }
+ ],
+ "caption": "PODEEER!"
+}

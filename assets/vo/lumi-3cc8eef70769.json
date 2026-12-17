@@ -1,0 +1,35 @@
+{
+ "who": "lumi",
+ "text": "[soft] [warm] [quick] Ah, Pip... relaxa, vem cá.",
+ "file": "assets/vo/lumi-3cc8eef70769.mp3",
+ "duration": 2.508,
+ "speech_end": 2.48,
+ "words": [
+  {
+   "w": "Ah,",
+   "s": 0.267,
+   "e": 0.4
+  },
+  {
+   "w": "Pip...",
+   "s": 0.5,
+   "e": 1.04
+  },
+  {
+   "w": "relaxa,",
+   "s": 1.147,
+   "e": 1.84
+  },
+  {
+   "w": "vem",
+   "s": 1.9,
+   "e": 2.08
+  },
+  {
+   "w": "cá.",
+   "s": 2.213,
+   "e": 2.48
+  }
+ ],
+ "caption": "Ah, Pip... relaxa, vem cá."
+}

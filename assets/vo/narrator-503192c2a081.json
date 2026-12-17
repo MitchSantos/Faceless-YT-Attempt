@@ -1,0 +1,65 @@
+{
+ "who": "narrator",
+ "text": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+ "file": "assets/vo/narrator-503192c2a081.mp3",
+ "duration": 3.004,
+ "speech_end": 2.96,
+ "words": [
+  {
+   "w": "Pip",
+   "s": 0.226,
+   "e": 0.24
+  },
+  {
+   "w": "saiu",
+   "s": 0.293,
+   "e": 0.48
+  },
+  {
+   "w": "bufando.",
+   "s": 0.56,
+   "e": 1.16
+  },
+  {
+   "w": "E",
+   "s": 1.22,
+   "e": 1.28
+  },
+  {
+   "w": "nem",
+   "s": 1.34,
+   "e": 1.52
+  },
+  {
+   "w": "viu",
+   "s": 1.573,
+   "e": 1.72
+  },
+  {
+   "w": "o",
+   "s": 1.74,
+   "e": 1.76
+  },
+  {
+   "w": "que",
+   "s": 1.78,
+   "e": 1.84
+  },
+  {
+   "w": "aconteceu",
+   "s": 1.886,
+   "e": 2.32
+  },
+  {
+   "w": "atrás",
+   "s": 2.38,
+   "e": 2.64
+  },
+  {
+   "w": "dele.",
+   "s": 2.688,
+   "e": 2.96
+  }
+ ],
+ "caption": "Pip saiu bufando. E nem viu o que aconteceu atrás dele."
+}

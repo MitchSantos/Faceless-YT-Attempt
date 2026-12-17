@@ -1,0 +1,40 @@
+{
+ "who": "pip",
+ "text": "[stunned] [voice cracks on 'SEU'] Lumi... qual é o SEU poder?",
+ "file": "assets/vo/pip-369f32beb243.mp3",
+ "duration": 2.508,
+ "speech_end": 2.481,
+ "words": [
+  {
+   "w": "Lumi...",
+   "s": 0.078,
+   "e": 1.041
+  },
+  {
+   "w": "qual",
+   "s": 1.073,
+   "e": 1.201
+  },
+  {
+   "w": "é",
+   "s": 1.281,
+   "e": 1.361
+  },
+  {
+   "w": "o",
+   "s": 1.401,
+   "e": 1.441
+  },
+  {
+   "w": "SEU",
+   "s": 1.521,
+   "e": 1.761
+  },
+  {
+   "w": "poder?",
+   "s": 1.854,
+   "e": 2.481
+  }
+ ],
+ "caption": "Lumi... qual é o SEU poder?"
+}

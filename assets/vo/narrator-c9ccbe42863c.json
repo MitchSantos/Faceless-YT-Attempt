@@ -1,0 +1,40 @@
+{
+ "who": "narrator",
+ "text": "[building excitement] [fast] Hoje é a vez do Pip.",
+ "file": "assets/vo/narrator-c9ccbe42863c.mp3",
+ "duration": 1.567,
+ "speech_end": 1.52,
+ "words": [
+  {
+   "w": "Hoje",
+   "s": 0.152,
+   "e": 0.56
+  },
+  {
+   "w": "é",
+   "s": 0.6,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.68,
+   "e": 0.72
+  },
+  {
+   "w": "vez",
+   "s": 0.78,
+   "e": 0.96
+  },
+  {
+   "w": "do",
+   "s": 0.987,
+   "e": 1.04
+  },
+  {
+   "w": "Pip.",
+   "s": 1.14,
+   "e": 1.52
+  }
+ ],
+ "caption": "Hoje é a vez do Pip."
+}

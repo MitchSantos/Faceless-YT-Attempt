@@ -1,0 +1,30 @@
+{
+ "who": "bento",
+ "text": "[theatrical] [emotional] [booming on 'RAIO'] Minha faísca... virou RAIO?!",
+ "file": "assets/vo/bento-6bc7c16edc57.mp3",
+ "duration": 3.788,
+ "speech_end": 3.797,
+ "words": [
+  {
+   "w": "Minha",
+   "s": 0.237,
+   "e": 0.437
+  },
+  {
+   "w": "faísca...",
+   "s": 0.57,
+   "e": 1.557
+  },
+  {
+   "w": "virou",
+   "s": 1.817,
+   "e": 2.757
+  },
+  {
+   "w": "RAIO?!",
+   "s": 2.89,
+   "e": 3.797
+  }
+ ],
+ "caption": "Minha faísca... virou RAIO?!"
+}

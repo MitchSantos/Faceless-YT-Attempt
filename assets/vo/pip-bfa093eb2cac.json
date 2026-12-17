@@ -1,0 +1,30 @@
+{
+ "who": "pip",
+ "text": "[horrified] [voice cracks on 'TOMADA'] Eu sou... uma TOMADA?",
+ "file": "assets/vo/pip-bfa093eb2cac.mp3",
+ "duration": 2.926,
+ "speech_end": 2.914,
+ "words": [
+  {
+   "w": "Eu",
+   "s": 0.194,
+   "e": 0.354
+  },
+  {
+   "w": "sou...",
+   "s": 0.494,
+   "e": 1.394
+  },
+  {
+   "w": "uma",
+   "s": 1.474,
+   "e": 1.714
+  },
+  {
+   "w": "TOMADA?",
+   "s": 1.814,
+   "e": 2.914
+  }
+ ],
+ "caption": "Eu sou... uma TOMADA?"
+}

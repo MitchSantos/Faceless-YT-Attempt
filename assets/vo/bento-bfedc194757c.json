@@ -1,0 +1,50 @@
+{
+ "who": "bento",
+ "text": "[pompous] [sigh at the end] Esquece, Bop. Só acende quem já tem poder.",
+ "file": "assets/vo/bento-bfedc194757c.mp3",
+ "duration": 5.329,
+ "speech_end": 5.28,
+ "words": [
+  {
+   "w": "Esquece,",
+   "s": 0.827,
+   "e": 1.36
+  },
+  {
+   "w": "Bop.",
+   "s": 1.4,
+   "e": 1.84
+  },
+  {
+   "w": "Só",
+   "s": 2.12,
+   "e": 2.48
+  },
+  {
+   "w": "acende",
+   "s": 2.587,
+   "e": 3.12
+  },
+  {
+   "w": "quem",
+   "s": 3.184,
+   "e": 3.44
+  },
+  {
+   "w": "já",
+   "s": 3.493,
+   "e": 3.6
+  },
+  {
+   "w": "tem",
+   "s": 3.7,
+   "e": 4.0
+  },
+  {
+   "w": "poder.",
+   "s": 4.093,
+   "e": 5.28
+  }
+ ],
+ "caption": "Esquece, Bop. Só acende quem já tem poder."
+}

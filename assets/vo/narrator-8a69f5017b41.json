@@ -1,0 +1,55 @@
+{
+ "who": "narrator",
+ "text": "[warm] [storytelling] [punchy] Em Cubópolis, todo mundo ganha um poder aos onze.",
+ "file": "assets/vo/narrator-8a69f5017b41.mp3",
+ "duration": 2.691,
+ "speech_end": 2.663,
+ "words": [
+  {
+   "w": "Em",
+   "s": 0.102,
+   "e": 0.104
+  },
+  {
+   "w": "Cubópolis,",
+   "s": 0.163,
+   "e": 0.823
+  },
+  {
+   "w": "todo",
+   "s": 0.855,
+   "e": 0.983
+  },
+  {
+   "w": "mundo",
+   "s": 1.036,
+   "e": 1.303
+  },
+  {
+   "w": "ganha",
+   "s": 1.343,
+   "e": 1.543
+  },
+  {
+   "w": "um",
+   "s": 1.57,
+   "e": 1.623
+  },
+  {
+   "w": "poder",
+   "s": 1.676,
+   "e": 1.943
+  },
+  {
+   "w": "aos",
+   "s": 2.003,
+   "e": 2.183
+  },
+  {
+   "w": "onze.",
+   "s": 2.263,
+   "e": 2.663
+  }
+ ],
+ "caption": "Em Cubópolis, todo mundo ganha um poder aos onze."
+}

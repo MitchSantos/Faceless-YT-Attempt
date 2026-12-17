@@ -1,0 +1,40 @@
+{
+ "who": "narrator",
+ "text": "[dry] [drop on 'minúscula'] O do Bento? Uma faísca minúscula.",
+ "file": "assets/vo/narrator-3e410e0f17ba.mp3",
+ "duration": 2.429,
+ "speech_end": 2.4,
+ "words": [
+  {
+   "w": "O",
+   "s": 0.157,
+   "e": 0.16
+  },
+  {
+   "w": "do",
+   "s": 0.187,
+   "e": 0.24
+  },
+  {
+   "w": "Bento?",
+   "s": 0.32,
+   "e": 0.72
+  },
+  {
+   "w": "Uma",
+   "s": 0.84,
+   "e": 1.2
+  },
+  {
+   "w": "faísca",
+   "s": 1.28,
+   "e": 1.76
+  },
+  {
+   "w": "minúscula.",
+   "s": 1.82,
+   "e": 2.4
+  }
+ ],
+ "caption": "O do Bento? Uma faísca minúscula."
+}

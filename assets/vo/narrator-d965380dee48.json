@@ -1,0 +1,45 @@
+{
+ "who": "narrator",
+ "text": "[slow] [hushed] [drop on 'oito'] Só que a Lumi... ainda tem oito.",
+ "file": "assets/vo/narrator-d965380dee48.mp3",
+ "duration": 3.318,
+ "speech_end": 3.28,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.157,
+   "e": 0.24
+  },
+  {
+   "w": "que",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "a",
+   "s": 0.44,
+   "e": 0.48
+  },
+  {
+   "w": "Lumi...",
+   "s": 0.6,
+   "e": 2.32
+  },
+  {
+   "w": "ainda",
+   "s": 2.373,
+   "e": 2.64
+  },
+  {
+   "w": "tem",
+   "s": 2.7,
+   "e": 2.88
+  },
+  {
+   "w": "oito.",
+   "s": 2.92,
+   "e": 3.28
+  }
+ ],
+ "caption": "Só que a Lumi... ainda tem oito."
+}
