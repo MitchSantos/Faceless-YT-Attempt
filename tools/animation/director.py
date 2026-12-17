@@ -28,6 +28,64 @@ def make_character(cid, loc, face):
     return B.Character(cid, loc=loc, facing_deg=face)
 
 
+NAMES = {"pip": "Pip", "moss": "Moss", "lumi": "Lumi", "bento": "Bento", "bop": "Bop"}
+
+
+def name_tags(actors):
+    """Floating name over each character, always upright and turned to whichever camera is live
+    (the top story channels all do this: a new viewer knows who is who in one glance)."""
+    import avatar
+    from PIL import Image, ImageDraw, ImageFont
+    sc = bpy.context.scene
+    marks = sorted((m.frame, m.camera) for m in sc.timeline_markers if m.camera)
+    if not marks:
+        return
+    follow = bpy.data.objects.new("tag_cam_follow", None)   # sits on the live camera, shot by shot
+    sc.collection.objects.link(follow)
+    for k, (f, cam) in enumerate(marks):
+        c = follow.constraints.new("COPY_LOCATION")
+        c.target = cam
+        nxt = marks[k + 1][0] if k + 1 < len(marks) else 10 ** 6
+        for fr, val in ((1, 0.0), (f, 1.0), (nxt, 0.0)):
+            if fr == 1 and f == 1:
+                continue
+            c.influence = val
+            c.keyframe_insert("influence", frame=fr)
+    import sets
+    for fc in sets._fcurves(follow):
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"
+    font = ImageFont.truetype(str(Path(__file__).resolve().parents[2] / "assets/fonts/Inter-Black.otf"), 110)
+    for cid, a in actors.items():
+        name = NAMES.get(cid, cid.capitalize())
+        tw = int(ImageDraw.Draw(Image.new("L", (1, 1))).textlength(name, font=font)) + 60
+
+        def draw(dr, w, h, name=name):
+            dr.text((30, 18), name, font=font, fill=(255, 255, 255, 255), stroke_width=12, stroke_fill=(20, 20, 28, 255))
+        path = avatar._tex(f"tag_{cid}", draw, (tw, 170))
+        h = 0.3
+        tag = avatar.decal(f"{cid}_nametag", path, None, h * tw / 170, h)
+        m = tag.data.materials[0].copy()          # unlit: emission + alpha, so light and shadow never dim the name
+        nt = m.node_tree
+        img = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+        for n in [n for n in nt.nodes if n.type not in ("TEX_IMAGE", "OUTPUT_MATERIAL")]:
+            nt.nodes.remove(n)
+        em, tr, mix = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+        nt.links.new(img.outputs["Color"], em.inputs["Color"])
+        nt.links.new(img.outputs["Alpha"], mix.inputs["Fac"])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        tag.data.materials[0] = m
+        tag.visible_shadow = False
+        cl = tag.constraints.new("COPY_LOCATION")
+        cl.target, cl.use_offset = a.head, True
+        tag.location = (0, 0, (avatar.HEAD_H + 0.42) * a.root.scale[2])
+        lt = tag.constraints.new("LOCKED_TRACK")
+        lt.target, lt.track_axis, lt.lock_axis = follow, "TRACK_NEGATIVE_Y", "LOCK_Z"
+
+
 def build_fx(fx, actors, props, body, end):
     """Scripted effects (aura, sparkle, ring, beam, flash) and automatic ones on physical gags."""
     import vfx
@@ -347,6 +405,8 @@ def build(tl: dict, seed: int = 7):
         if s.get("shake_at") is not None:
             B.shake(cam, s["shake_at"], seed=n)
     build_fx(fx, actors, props, body, end)
+    if B.STYLE == "roblox" and tl.get("name_tags", True):
+        name_tags(actors)
     sc.frame_set(1)
     B.setup_render(t_end=end)
     import vfx

@@ -118,6 +118,25 @@ def write(st: str, feedback: str = "", prev: dict | None = None, model: str = "s
     return llm.call(llm.prompt("publisher.md"), user, PACK_SCHEMA, model=model)
 
 
+LOC_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["en", "es"],
+              "properties": {l: {"type": "object", "additionalProperties": False, "required": ["title", "description"],
+                                 "properties": {"title": {"type": "string"}, "description": {"type": "string"}}}
+                             for l in ("en", "es")}}
+
+
+def localize(title: str, desc: str) -> dict:
+    """English + Spanish title/description on the same video (YouTube shows each viewer their language).
+    The Brazilian channels leading this niche reach the world this way."""
+    sysp = ("You adapt YouTube Short titles and descriptions for kids from Brazilian Portuguese into natural English and "
+            "Latin-American Spanish, the way a kid in that country would say it. Keep the hook, the length (under 60 "
+            "characters for titles), the emoji, character names and hashtags. Never add game or brand names. Return JSON.")
+    try:
+        out = llm.call(sysp, llm.fence("pt", f"TITLE: {title}\nDESCRIPTION: {desc}") + "\nAdapt it.", LOC_SCHEMA, model="sonnet")
+    except llm.LLMError:
+        return {}
+    return {l: v for l, v in out.items() if 0 < len(v["title"]) <= 100 and not BANNED.search(v["title"] + v["description"])}
+
+
 def blocking(rv: dict) -> list[dict]:
     """Fatal/major issues that matter: on the chosen title or the rest of the package, not on titles that lost."""
     win = rv["ranked_titles"][0].lower()
@@ -293,6 +312,7 @@ def pack(ep: Path, rounds: int = 2, do_review: bool = True, log=print) -> Path:
     meta = {
         "snippet": {"title": title, "description": desc, "tags": p["tags"], "categoryId": ch["category_id"],
                     "defaultLanguage": ch["language"], "defaultAudioLanguage": ch["language"]},
+        "localizations": localize(title, desc) if ch.get("translate_titles", True) else {},
         "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": ch["made_for_kids"],
                    "containsSyntheticMedia": ch["contains_synthetic_media"], "embeddable": True, "license": "youtube"},
         "video": str(video.relative_to(ROOT).as_posix()), "video_sha256": sha(video),
@@ -321,6 +341,7 @@ def pack(ep: Path, rounds: int = 2, do_review: bool = True, log=print) -> Path:
          "## Title", f"**{title}** ({len(title)} characters)", "",
          "Alternatives for Test & Compare: " + (" · ".join(f"{t} ({len(t)})" for t in meta["alt_titles"]) or "none clean enough"), "",
          "## Description (copy-paste)", "```", desc, "```", "",
+         "## Other languages (YouTube shows each viewer theirs)"] + [f"- **{l}**: {v['title']}" for l, v in meta["localizations"].items()] + ["",
          "## Tags", ", ".join(p["tags"]), "",
          f"## Cover / thumbnail\nBeat {p['cover_beat']} at {cover_t:.1f}s, text: \"{p['thumb_text']}\". "
          "Files: `cover.png` (vertical), `thumb.png` (16:9).", "",

@@ -66,9 +66,35 @@ def pick_keyword(chunk: list[dict], keyword: str | None) -> int | None:
     return max(best)[1] if best else None
 
 
+def word_chunks(words: list[dict]) -> list[list[dict]]:
+    """One word per caption, like the niche's top channels. Tiny function words ride with the next word
+    ("o PIP", "de NOVO") so nothing flashes for 100 ms."""
+    out, hold = [], []
+    for w in words:
+        b = _bare(w["w"])
+        if len(b) <= 2 and b in STOP and w["w"][-1] not in ".!?,":
+            hold.append(w)
+            continue
+        out.append(hold + [w])
+        hold = []
+    if hold:
+        (out[-1].extend(hold) if out else out.append(hold))
+    return out
+
+
+def line_keyword(ln: dict) -> str | None:
+    """The one word to colour in a line: the script's keyword, else its longest content word."""
+    if ln.get("keyword"):
+        return _bare(ln["keyword"])
+    best = [(len(_bare(x["w"])), _bare(x["w"])) for x in ln["words"] if _bare(x["w"]) not in STOP and len(_bare(x["w"])) >= 4]
+    return max(best)[1] if best else None
+
+
 def ass_story(tl: dict, w: int, h: int) -> str:
-    """Reference caption style: big, bold, white, centred, one coloured keyword per caption, chunk by chunk."""
-    fs = int(h * 0.068)
+    """Reference caption style: big, bold, white, centred. Default "word": one word at a time, only the line's
+    keyword coloured (what Custki, Vila Tijolinho, Leifrango... do). "chunk": 3 words, one coloured per chunk."""
+    one = tl.get("caption_mode", "word") == "word"
+    fs = int(h * (0.082 if one else 0.068))
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -86,13 +112,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     pos = f"{{\\an5\\pos({w // 2},{int(h * 0.6)})}}"   # below the faces, above the Shorts UI
     lines = sorted(tl["lines"], key=lambda l: l["t0"])
     for li, ln in enumerate(lines):
-        cs = chunks(ln["words"], max_words=3, max_chars=13)
+        cs = word_chunks(ln["words"]) if one else chunks(ln["words"], max_words=3, max_chars=13)
         nxt = lines[li + 1]["t0"] - 0.02 if li + 1 < len(lines) else 1e9
+        kw = line_keyword(ln)
+        col = PALETTE[n % len(PALETTE)]
+        n += 1
         for ci, ch in enumerate(cs):
             c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else min(ln["t1"] + 0.3, nxt)
-            k = pick_keyword(ch, ln.get("keyword"))
-            col = PALETTE[n % len(PALETTE)]
-            n += 1
+            if one:
+                k = next((j for j, x in enumerate(ch) if _bare(x["w"]) == kw), None)
+            else:
+                k = pick_keyword(ch, ln.get("keyword"))
+                col = PALETTE[n % len(PALETTE)]
+                n += 1
             txt = " ".join((f"{{\\c{col}}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == k else x["w"].upper()) for j, x in enumerate(ch))
             pop = "{\\fscx70\\fscy70\\t(0,90,\\fscx108\\fscy108)\\t(90,150,\\fscx100\\fscy100)}"
             ev.append(f"Dialogue: 0,{ts(ch[0]['s'])},{ts(c_end)},Cap,,0,0,0,,{pos}{pop}{txt}")

@@ -55,6 +55,8 @@ def main():
     pub = ep / "publish"
     meta = json.loads((pub / "metadata.json").read_text(encoding="utf-8"))
     body = {"snippet": meta["snippet"], "status": {**meta["status"], "privacyStatus": "private"}}   # never public from here
+    if meta.get("localizations"):
+        body["localizations"] = meta["localizations"]
     if a.dry_run:
         print(json.dumps(body, indent=1, ensure_ascii=False))
         print("video:", ROOT / meta["video"], "| playlist:", meta["playlist"] or "-")
@@ -69,7 +71,7 @@ def main():
 
     from googleapiclient.http import MediaFileUpload
     yt = client()
-    req = yt.videos().insert(part="snippet,status", body=body,
+    req = yt.videos().insert(part=",".join(k for k in ("snippet", "status", "localizations") if k in body), body=body,
                              media_body=MediaFileUpload(str(ROOT / meta["video"]), chunksize=8 << 20, resumable=True))
     resp = None
     while resp is None:

@@ -7,5 +7,14 @@
  "language": "pt-BR",
  "description_footer": "",
  "_playlists_note": "Playlist ids from Studio (the part after list=). Use a series name as the key to send its episodes to that playlist; 'default' catches the rest. Empty means no playlist.",
- "playlists": {"default": ""}
+ "playlists": {
+  "default": ""
+ },
+ "_translate_note": "Adds English and Spanish titles and descriptions to every upload (YouTube localizations). Dubbed audio tracks are added in Studio, not through the API.",
+ "translate_titles": true,
+ "_post_time_note": "From the niche research: story Shorts peak at 18:00 Brasília time, then 13:00 and 20:00. Start with 1 a day at 18:00.",
+ "post_times_brt": [
+  "18:00"
+ ],
+ "caption_mode": "word"
 }
