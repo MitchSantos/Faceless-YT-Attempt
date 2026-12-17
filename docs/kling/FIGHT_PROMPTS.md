@@ -31,6 +31,37 @@ A hand test before we automate anything. Everything here is ours or public-domai
 
 ---
 
+## Special moves (the look of the channel)
+
+Each fighter has their own colour and effect style, and named specials. The name is shouted in Portuguese; the title card with the name is added in the edit, never asked of the video model (it garbles text). Full list in `series/fighters.json`.
+
+| Fighter | Colour and effect style | Specials (last one is the finisher) |
+|---|---|---|
+| Dona Neide | hot-pink comet trails with hand-drawn sparkles, like stickers | Chinelada Teleguiada (homing flip-flop) · Olhar de Vó (frame goes black-and-white, opponent freezes) · **Chinelo Meteoro** (a giant flaming flip-flop falls from the sky) |
+| Kauã | electric yellow, lightning drawn as GPS route lines with map pins | Entrega Expressa (zigzag dash, afterimages) · Mochila Térmica (backpack fires glowing boxes) · **Relâmpago Prioritário** (crosses the screen in one frame) |
+| Mestre Brisa | white and teal, wind drawn as calligraphy brush strokes | Meia-Lua de Vento (crescent wind blade) · Ginga Furacão (whirlwind) · **Rabo de Arraia** (wind forms a giant stingray) |
+| Tio Brasa | ember orange, fire drawn as glowing grill-grate lines | Espeto em Brasa (red-hot thrust) · Fumaça de Domingo (smoke ring) · **Churrasco Vulcânico** (ground cracks into a glowing grill grate) |
+| Curupira | leaf green and amber fireflies with light trails | Pegada Trocada (appears behind you) · Mata Viva (vines) · **Enxame de Vagalumes** (fireflies form a giant jaguar) |
+| Boitatá | blue-white flame ribbons on night blue | Olhos de Fogo · Onda Azul · **Espiral Fátua** |
+
+---
+
+## Fight 7: "Revanche" (Dona Neide vs Kauã, with specials), 20 s
+
+Uses the same start frame as Fight 1.
+
+> Hand-drawn 2D anime fight, sakuga style, crisp linework, cel shading, smear frames, speed lines, colour-inverted impact frames, dynamic camera. Painted golden-hour hillside street in Brazil.
+> Effects: the grandmother's powers are hot pink, drawn as thick comet trails with tiny hand-drawn sparkles. The courier's powers are electric yellow, his lightning drawn as glowing GPS route lines with map-pin sparks, not normal lightning bolts.
+> 0–3 s: Standoff. The courier grins and shouts in Brazilian Portuguese: "Entrega Expressa!" He zigzags around her at lightning speed, leaving a glowing yellow route line on the ground and six afterimages circling her.
+> 3–7 s: All six afterimages flip open their yellow backpacks and fire a barrage of glowing delivery boxes at her. Without looking, she swats every box with the flip-flop; each one bursts into pink sparkles.
+> 7–10 s: Close-up: her glasses flash white. The whole frame drains to black-and-white except her pink; the courier freezes mid-air, one sweat drop falling.
+> 10–15 s: She calmly flicks the flip-flop straight up into the sky and says flatly in Brazilian Portuguese: "Chinelo Meteoro." The clouds split; a gigantic flaming pink flip-flop falls like a meteor. 0.3 s slow motion before impact, colour-inverted impact frame, huge shockwave of pink sparkles.
+> 15–20 s: Dust clears: the courier lies in a flip-flop-shaped crater, dizzy, still holding up the paper bag. A normal flip-flop drops back into her hand. She takes the bag and says: "Uma estrela." Door closes.
+> Sound: electric crackle, phone notification pings, cardboard thuds, rubber slap with an enormous bass boom, a distant dog barking.
+> [paste Consistency + Avoid]
+
+---
+
 ## Fight 1: "A entrega atrasou" (Dona Neide vs Kauã Relâmpago)
 
 The test of comedy plus spectacle. Kauã delivers her pastel 40 minutes late.

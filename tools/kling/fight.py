@@ -113,7 +113,7 @@ def slugify(s: str) -> str:
 def write(n: int, length: int, fighters: list[str] | None, feedback: str = "") -> list[dict]:
     R = roster()
     pool = {k: v for k, v in R["fighters"].items() if not fighters or k in fighters}
-    user = (f"Roster (use these ids only):\n{json.dumps({k: {x: v[x] for x in ('name', 'power', 'voice')} for k, v in pool.items()}, ensure_ascii=False, indent=1)}\n\n"
+    user = (f"Roster (use these ids only):\n{json.dumps({k: {x: v[x] for x in ('name', 'power', 'voice', 'moves')} for k, v in pool.items()}, ensure_ascii=False, indent=1)}\n\n"
             f"Length: {length} seconds, one continuous generation, vertical 9:16.\nWrite {n} concepts.")
     if fighters:
         user += f"\nEvery concept must use exactly these fighters: {', '.join(fighters)}."
@@ -140,6 +140,11 @@ def gate(c: dict, length: int) -> list[str]:
             errs.append(f"line over 8 words: {ln['pt']!r}")
         if re.search(r"([a-zA-ZÀ-ÿ])\1\1", ln["pt"]):
             errs.append(f"stretched spelling: {ln['pt']!r}")
+    low = blob.lower()
+    for f in c["fighters"]:
+        mv = [m["name"] for m in R.get(f, {}).get("moves", [])]
+        if mv and not any(n.lower() in low for n in mv):
+            errs.append(f"{R[f]['name']} uses none of their named specials {mv}")
     sh = sorted(c["shots"], key=lambda s: s["t0"])
     if not sh or sh[0]["t0"] > 0.01 or abs(sh[-1]["t1"] - length) > 0.6:
         errs.append(f"shots must cover 0-{length}s")
@@ -184,6 +189,11 @@ def image_prompt(c: dict) -> str:
             f"Faces clearly visible, no text, no logos.")
 
 
+def effects(c: dict) -> str:
+    R = roster()["fighters"]
+    return " ".join(f"{R[k]['name']}'s powers are {R[k]['signature']}." for k in c["fighters"] if R[k].get("signature"))
+
+
 def video_prompt(c: dict) -> str:
     R = roster()["fighters"]
     shots = "\n".join(f"{s['t0']:g}-{s['t1']:g}s: {s['what']}" for s in sorted(c["shots"], key=lambda s: s["t0"]))
@@ -191,7 +201,7 @@ def video_prompt(c: dict) -> str:
                      f"{' (' + l['delivery'] + ')' if l.get('delivery') else ''}: \"{l['pt']}\""
                      for l in c["lines"])
     return (f"Hand-drawn 2D anime fight, sakuga style, {roster()['style']}, dynamic camera. Setting: {c['setting']}\n"
-            f"Characters: {looks(c)}\n{shots}\n{said}\nSound: {c['sound']}\n{CONSISTENCY}")
+            f"Characters: {looks(c)}\nEffects: {effects(c)}\n{shots}\n{said}\nSound: {c['sound']}\n{CONSISTENCY}")
 
 
 def plan_txt(c: dict) -> str:

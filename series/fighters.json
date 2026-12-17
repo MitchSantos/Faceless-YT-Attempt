@@ -1,12 +1,132 @@
 {
- "_note": "The only fighters the Kling pipeline may use. Ours, or Brazilian folklore in the public domain. 'look' is pasted verbatim into every image and video prompt so the model sees the same description every time; change it here, never per fight.",
+ "_note": "The only fighters the Kling pipeline may use. Ours, or Brazilian folklore in the public domain. 'look' is pasted verbatim into every image and video prompt so the model sees the same description every time; change it here, never per fight. 'signature' is each fighter's own colour and effect texture, pasted into every video prompt so no two powers look alike. 'moves' are their named specials; the name is shouted in Portuguese and shown as a title card in the edit (never as text inside the generated video).",
  "style": "Japanese 2D anime style, crisp clean linework, cel shading, vibrant colours",
  "fighters": {
-  "neide": {"name": "Dona Neide", "look": "a small round Brazilian grandmother about 70 years old, floral blue-and-white housedress, pink hair curlers, reading glasses on a beaded chain, fluffy house slippers, one rubber flip-flop in her right hand, calm half-closed eyes, tiny unimpressed smile", "power": "never moves her feet or sweats; her flip-flop flies like a boomerang trailing a pink streak and hits like a meteor", "voice": "flat, unimpressed, short sentences"},
-  "kaua": {"name": "Kauã Relâmpago", "look": "a lean 19-year-old Brazilian motorbike courier, green jacket, big square yellow thermal delivery backpack, scuffed white helmet with a cracked visor pushed up, sneakers, phone in one hand, cocky grin", "power": "lightning speed, leaves yellow afterimages, crackling sparks at his feet", "voice": "fast, cocky, excuses"},
-  "brisa": {"name": "Mestre Brisa", "look": "an athletic capoeira master in his 40s, bare chest, white capoeira trousers with a corded belt, grey-streaked dreadlocks tied back, calm smile, barefoot", "power": "spinning kicks throw crescent wind blades; a berimbau twang on every big move", "voice": "calm, amused"},
-  "brasa": {"name": "Tio Brasa", "look": "a huge Brazilian uncle in his 50s, barrel chest, red-and-white striped apron over a tank top, thick moustache, flip-flops, a long iron skewer held like a fighting staff with a glowing orange-red tip", "power": "the red-hot skewer swings arcs of fire; slamming it down bursts a ring of embers and grill smoke", "voice": "loud, jolly, talks about food"},
-  "curupira": {"name": "Curupira", "look": "a small fierce forest guardian boy from Brazilian folklore, wild flaming orange hair like fire, green leaf clothing, glowing amber eyes, both feet clearly pointing backwards (heels in front, toes behind)", "power": "fast and tricky, leaves backwards glowing footprints, commands vines and fireflies", "voice": "proud, cheeky"},
-  "boitata": {"name": "Boitatá", "look": "a gigantic serpent made entirely of blue-white flame with glowing white eyes", "power": "coils through the trees, breathes waves of blue fire, lights the night forest", "voice": "does not speak; roars"}
+  "neide": {
+   "name": "Dona Neide",
+   "look": "a small round Brazilian grandmother about 70 years old, floral blue-and-white housedress, pink hair curlers, reading glasses on a beaded chain, fluffy house slippers, one rubber flip-flop in her right hand, calm half-closed eyes, tiny unimpressed smile",
+   "power": "never moves her feet or sweats; her flip-flop flies like a boomerang trailing a pink streak and hits like a meteor",
+   "voice": "flat, unimpressed, short sentences",
+   "signature": "hot pink; effects drawn as thick pink comet trails with tiny hand-drawn sparkles and hearts, like stickers",
+   "moves": [
+    {
+     "name": "Chinelada Teleguiada",
+     "what": "the flip-flop curves around corners and obstacles like a homing missile, a hot-pink comet trail behind it"
+    },
+    {
+     "name": "Olhar de Vó",
+     "what": "her glasses flash white; the whole frame drains to black-and-white except her pink, and her opponent freezes mid-motion, sweating"
+    },
+    {
+     "name": "Chinelo Meteoro",
+     "what": "finisher: she flicks the flip-flop straight up; the clouds split and a gigantic flaming pink flip-flop falls from the sky like a meteor"
+    }
+   ]
+  },
+  "kaua": {
+   "name": "Kauã Relâmpago",
+   "look": "a lean 19-year-old Brazilian motorbike courier, green jacket, big square yellow thermal delivery backpack, scuffed white helmet with a cracked visor pushed up, sneakers, phone in one hand, cocky grin",
+   "power": "lightning speed, leaves yellow afterimages, crackling sparks at his feet",
+   "voice": "fast, cocky, excuses",
+   "signature": "electric yellow; his lightning is drawn as glowing GPS route lines with map-pin sparks, not normal lightning bolts",
+   "moves": [
+    {
+     "name": "Entrega Expressa",
+     "what": "a zigzag dash that leaves a glowing yellow route line on the ground and six afterimages of him"
+    },
+    {
+     "name": "Mochila Térmica",
+     "what": "the yellow backpack flips open and fires a barrage of glowing delivery boxes"
+    },
+    {
+     "name": "Relâmpago Prioritário",
+     "what": "finisher: he becomes a single yellow route line that crosses the whole screen in one frame, a phone notification ping"
+    }
+   ]
+  },
+  "brisa": {
+   "name": "Mestre Brisa",
+   "look": "an athletic capoeira master in his 40s, bare chest, white capoeira trousers with a corded belt, grey-streaked dreadlocks tied back, calm smile, barefoot",
+   "power": "spinning kicks throw crescent wind blades; a berimbau twang on every big move",
+   "voice": "calm, amused",
+   "signature": "white and pale teal; wind drawn as visible calligraphy brush strokes that hang in the air for a moment",
+   "moves": [
+    {
+     "name": "Meia-Lua de Vento",
+     "what": "a half-moon spinning kick that throws a crescent blade of brush-stroke wind"
+    },
+    {
+     "name": "Ginga Furacão",
+     "what": "his swaying ginga speeds up into a whirlwind of brush strokes that lifts debris"
+    },
+    {
+     "name": "Rabo de Arraia",
+     "what": "finisher: an upside-down spinning kick; the wind takes the shape of a giant translucent stingray that sweeps across the frame"
+    }
+   ]
+  },
+  "brasa": {
+   "name": "Tio Brasa",
+   "look": "a huge Brazilian uncle in his 50s, barrel chest, red-and-white striped apron over a tank top, thick moustache, flip-flops, a long iron skewer held like a fighting staff with a glowing orange-red tip",
+   "power": "the red-hot skewer swings arcs of fire; slamming it down bursts a ring of embers and grill smoke",
+   "voice": "loud, jolly, talks about food",
+   "signature": "ember orange and charcoal; fire drawn with glowing grill-grate lines and floating ember dots",
+   "moves": [
+    {
+     "name": "Espeto em Brasa",
+     "what": "a lunging thrust of the red-hot skewer that leaves a trail of embers"
+    },
+    {
+     "name": "Fumaça de Domingo",
+     "what": "he twirls the skewer and a thick ring of grill smoke rolls out, hiding him"
+    },
+    {
+     "name": "Churrasco Vulcânico",
+     "what": "finisher: he slams the skewer down; the ground cracks into a giant glowing grill-grate pattern and erupts in flame"
+    }
+   ]
+  },
+  "curupira": {
+   "name": "Curupira",
+   "look": "a small fierce forest guardian boy from Brazilian folklore, wild flaming orange hair like fire, green leaf clothing, glowing amber eyes, both feet clearly pointing backwards (heels in front, toes behind)",
+   "power": "fast and tricky, leaves backwards glowing footprints, commands vines and fireflies",
+   "voice": "proud, cheeky",
+   "signature": "leaf green and amber; fireflies as tiny amber dots that leave thin light trails",
+   "moves": [
+    {
+     "name": "Pegada Trocada",
+     "what": "he runs one way, his glowing footprints point the other, and he pops up behind his opponent"
+    },
+    {
+     "name": "Mata Viva",
+     "what": "thick vines burst out of the ground and wrap the opponent"
+    },
+    {
+     "name": "Enxame de Vagalumes",
+     "what": "finisher: thousands of fireflies swirl into the shape of a huge glowing jaguar that pounces"
+    }
+   ]
+  },
+  "boitata": {
+   "name": "Boitatá",
+   "look": "a gigantic serpent made entirely of blue-white flame with glowing white eyes",
+   "power": "coils through the trees, breathes waves of blue fire, lights the night forest",
+   "voice": "does not speak; roars",
+   "signature": "blue-white flame on deep night blue; fire drawn as long flowing ribbons, never as smoke",
+   "moves": [
+    {
+     "name": "Olhos de Fogo",
+     "what": "its eyes flare white and light the whole forest like daylight"
+    },
+    {
+     "name": "Onda Azul",
+     "what": "a wave of blue flame rolls across the ground like a river"
+    },
+    {
+     "name": "Espiral Fátua",
+     "what": "finisher: it coils into a towering spiral of blue fire that collapses inward"
+    }
+   ]
+  }
  }
 }
