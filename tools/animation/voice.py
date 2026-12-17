@@ -92,6 +92,11 @@ def _norm(w: str) -> str:
 
 def transcribe(mp3: Path) -> str:
     """ElevenLabs speech-to-text on our own take: what a viewer would actually hear."""
+    return transcribe_full(mp3).get("text", "")
+
+
+def transcribe_full(mp3: Path) -> dict:
+    """Full Scribe result: text plus words with start/end times (items of type "word")."""
     import uuid
     b = uuid.uuid4().hex
     fields = [("model_id", "scribe_v1"), ("language_code", "por"), ("tag_audio_events", "false")]
@@ -100,7 +105,7 @@ def transcribe(mp3: Path) -> str:
              f"Content-Type: audio/mpeg\r\n\r\n").encode() + mp3.read_bytes() + f"\r\n--{b}--\r\n".encode()
     req = urllib.request.Request("https://api.elevenlabs.io/v1/speech-to-text", data=body,
                                  headers={"Content-Type": f"multipart/form-data; boundary={b}", "xi-api-key": KEY()})
-    return json.load(urllib.request.urlopen(req, timeout=120)).get("text", "")
+    return json.load(urllib.request.urlopen(req, timeout=120))
 
 
 _STT_OFF = []   # set once the key turns out to lack speech_to_text, so we stop asking

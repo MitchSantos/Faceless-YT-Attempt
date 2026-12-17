@@ -1,0 +1,59 @@
+{
+ "title_pt": "A Chinelada da Dona Neide",
+ "fighters": [
+  "neide",
+  "kaua"
+ ],
+ "setting": "Hillside street in a Brazilian favela drawn as anime, late afternoon golden light, laundry lines overhead, a plastic chair on the pavement",
+ "hook": "A fast blurry streak of motion circles a woman sitting perfectly still in a plastic chair, sipping coffee.",
+ "start_frame": "Wide low-angle shot down a sloped hillside street. Dona Neide sits in a plastic chair in the center, holding a small coffee cup, calm and bored. Kauã stands ten steps away in a sprint stance, dust kicking up at his feet, cocky grin. Warm golden sunlight, laundry lines above, camera at knee height, both faces readable.",
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 3,
+   "what": "Static low wide shot. Kauã blasts forward, leaving fast streaking afterimages that circle the chair as dust and laundry whip around. Neide does not move her feet and sips her coffee."
+  },
+  {
+   "t0": 3,
+   "t1": 7,
+   "what": "Fast orbiting camera. Kauã zigzags and darts in from three sides with speed lines and dust bursts. Neide only turns her eyes, bored. She slowly lifts one flip-flop from her foot."
+  },
+  {
+   "t0": 7,
+   "t1": 9,
+   "what": "Extreme close-up on Neide's flat face, then a snap on her wrist as she throws the flip-flop. It leaves a bright white speed streak."
+  },
+  {
+   "t0": 9,
+   "t1": 11,
+   "what": "Impact frame: the flip-flop smacks Kauã mid-dash with a huge white flash and a shockwave ring. His afterimages shatter like glass."
+  },
+  {
+   "t0": 11,
+   "t1": 15,
+   "what": "Wide shot. Kauã is stuck face-first in a wall of hanging laundry, dazed, dust settling. The flip-flop boomerangs back and drops onto Neide's foot. She picks up her coffee and keeps sipping, never having moved her feet."
+  }
+ ],
+ "lines": [
+  {
+   "who": "kaua",
+   "t": 1,
+   "pt": "Você não vai nem me ver chegando!",
+   "delivery": "fast, cocky"
+  },
+  {
+   "who": "neide",
+   "t": 7,
+   "pt": "Vi sim.",
+   "delivery": "flat, unimpressed"
+  },
+  {
+   "who": "kaua",
+   "t": 12.5,
+   "pt": "Foi o vento, tá?",
+   "delivery": "muffled, making excuses"
+  }
+ ],
+ "sound": "Whooshes and fast footsteps, a sharp whistle as the flip-flop flies, a huge boom on impact, then silence with distant street noise and a coffee sip.",
+ "button": "Kauã blames the wind while Neide calmly sips her coffee, and the flip-flop drops back onto her foot in perfect sync."
+}

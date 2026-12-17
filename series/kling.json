@@ -1,0 +1,29 @@
+{
+ "_note": "Kling fight pipeline settings. Prices are USD per second of video and must match the provider's pricing page; the budget refuses any call whose estimate would break a cap. Field names marked UNVERIFIED were not read from the provider's docs (unreachable from the cloud session): check them before the first real run.",
+ "provider": "dry",
+ "length_s": 15,
+ "aspect_ratio": "9:16",
+ "drafts": 2,
+ "frames": 3,
+ "final_retries": 1,
+ "budget": {"max_per_episode_usd": 6.0, "max_per_day_usd": 15.0},
+ "providers": {
+  "dry": {"price": {"480p": 0.0, "1080p": 0.0, "image": 0.0}},
+  "fal": {
+   "_status": "queue protocol is fal's standard; the 4.5 input field names are UNVERIFIED",
+   "hosts": ["queue.fal.run", "fal.media", "v3.fal.media"],
+   "video_model": "kling/v4.5-preview/image-to-video",
+   "image_model": "fal-ai/flux/dev",
+   "price": {"480p": 0.05, "1080p": 0.197, "image": 0.03},
+   "fields": {"prompt": "prompt", "image": "image_url", "duration": "duration", "aspect": "aspect_ratio",
+              "resolution": "resolution", "negative": "negative_prompt", "seed": "seed"},
+   "resolution_values": {"480p": "480p", "1080p": "1080p"}
+  },
+  "krea": {
+   "_status": "endpoint from Krea's API page; auth header, polling and field names UNVERIFIED, so this adapter refuses to run",
+   "hosts": ["api.krea.ai"],
+   "video_url": "https://api.krea.ai/generate/video/kling/kling-4-5-preview",
+   "price": {"480p": 0.0392, "1080p": 0.1576, "image": 0.03}
+  }
+ }
+}

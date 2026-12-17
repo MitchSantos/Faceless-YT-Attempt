@@ -1,0 +1,18 @@
+IMAGE
+Vertical 9:16 anime key frame, Japanese 2D anime style, crisp clean linework, cel shading, vibrant colours. Plano aberto frontal baixo na ladeira: Dona Neide parada no meio da rua, sacola de feira na mão, expressão entediada. Kauã a 8 metros, agachado em posição de largada, faíscas nos pés. Luz dourada de fim de tarde, rosto dos dois legível. Characters: Dona Neide: a small round Brazilian grandmother about 70 years old, floral blue-and-white housedress, pink hair curlers, reading glasses on a beaded chain, fluffy house slippers, one rubber flip-flop in her right hand, calm half-closed eyes, tiny unimpressed smile. Kauã Relâmpago: a lean 19-year-old Brazilian motorbike courier, green jacket, big square yellow thermal delivery backpack, scuffed white helmet with a cracked visor pushed up, sneakers, phone in one hand, cocky grin. Faces clearly visible, no text, no logos.
+
+VIDEO
+Hand-drawn 2D anime fight, sakuga style, Japanese 2D anime style, crisp clean linework, cel shading, vibrant colours, dynamic camera. Setting: Rua de ladeira de uma favela colorida ao entardecer, varais de roupa e fios elétricos cruzando o céu
+Characters: Dona Neide: a small round Brazilian grandmother about 70 years old, floral blue-and-white housedress, pink hair curlers, reading glasses on a beaded chain, fluffy house slippers, one rubber flip-flop in her right hand, calm half-closed eyes, tiny unimpressed smile. Kauã Relâmpago: a lean 19-year-old Brazilian motorbike courier, green jacket, big square yellow thermal delivery backpack, scuffed white helmet with a cracked visor pushed up, sneakers, phone in one hand, cocky grin.
+0-3s: Câmera baixa frontal. Kauã dispara em direção à Neide deixando rastros amarelos e faíscas; ela continua parada, só ergue uma sobrancelha.
+3-7s: Câmera circula rápido: Kauã aparece em vários pontos ao redor dela com pós-imagens amarelas, tentando acertá-la, mas os pés dela nunca se mexem e ela desvia só inclinando o corpo.
+7-10s: Close na mão da Neide soltando o chinelo, que sai como bumerangue com um rastro rosa, curvando pela rua.
+10-12s: Impact frame: o chinelo acerta Kauã com força de meteoro, flash branco e rosa, ele é lançado para trás com os olhos arregalados.
+12-15s: Plano médio: Kauã estatelado no chão com fumaça saindo, o chinelo volta girando e Neide o calça sem olhar, ainda sem sair do lugar.
+At 1s Kauã Relâmpago says in Brazilian Portuguese (rápido, convencido): "Eu estava só aquecendo, tá?"
+At 12.5s Dona Neide says in Brazilian Portuguese (seca, sem emoção): "Hora do jantar. Vai pra casa."
+Sound: Estalos elétricos, vento de ladeira, whoosh agudo do chinelo, impacto de meteoro, silêncio curto e um tchec de chinelo voltando ao pé.
+Each character keeps exactly the described look in every shot: same face, hair, outfit and colours from the first frame to the last. Hands with five fingers. Consistent screen direction. Every hit is readable: wind-up, impact frame, reaction.
+
+NEGATIVE
+blood, gore, text, logos, watermark, subtitles, extra characters, morphing faces, extra limbs

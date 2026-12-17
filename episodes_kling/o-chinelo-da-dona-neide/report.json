@@ -1,0 +1,161 @@
+{
+ "provider": "dry",
+ "length": 15,
+ "gate": [],
+ "judge": {
+  "ranking": [
+   "C809",
+   "C818",
+   "C292"
+  ],
+  "notes": [
+   {
+    "id": "C809",
+    "quote": "Kauã dispara em direção à Neide deixando rastros amarelos e faíscas",
+    "problem": "Yellow-lightning speedster sits close to existing famous speedsters; change his effect colour/style to stay clear. Not disqualifying as written.",
+    "disqualify": false
+   },
+   {
+    "id": "C809",
+    "quote": "\"Eu estava só aquecendo, tá?\" (t: 1)",
+    "problem": "An excuse line delivered at t=1, before anything has happened, makes no sense. Move it after the hit or replace it.",
+    "disqualify": false
+   },
+   {
+    "id": "C809",
+    "quote": "tentando acertá-la",
+    "problem": "A young man swinging at an elderly woman; keep the tone clearly playful. Otherwise strongest hook, clean silent readability, one rewatchable slipper impact, simple single setting.",
+    "disqualify": false
+   },
+   {
+    "id": "C818",
+    "quote": "Curupira a engana com as pegadas ao contrário",
+    "problem": "The core joke depends on footprint direction, a small detail the video model will likely get wrong and muted viewers will miss.",
+    "disqualify": false
+   },
+   {
+    "id": "C818",
+    "quote": "atinge o espaço onde Curupira estava",
+    "problem": "The impact hits empty space, so the payoff is weak. The hook's 'corre de costas' muddles the backwards-feet idea, and the shot-list ending (hanging upside down) contradicts the button ('de frente para a própria cauda').",
+    "disqualify": false
+   },
+   {
+    "id": "C818",
+    "quote": "cipós que amarram as voltas do corpo de Boitatá numa árvore",
+    "problem": "Tying the coils of a serpent's body to a tree with vines is too complex to draw in one take.",
+    "disqualify": false
+   },
+   {
+    "id": "C292",
+    "quote": "Brisa segura um espetinho de queijo que apareceu no meio da briga",
+    "problem": "The payoff comes from nowhere; the impact has no winner or consequence, and the button ('esquece da luta') drops the fight.",
+    "disqualify": false
+   },
+   {
+    "id": "C292",
+    "quote": "no meio de uma feira lotada de frutas voando",
+    "problem": "Crowded market, flying fruit, slashed awnings and smoke make it hard to draw; wind blades are hard to see, and the berimbau cue is lost without sound.",
+    "disqualify": false
+   }
+  ]
+ },
+ "concept": {
+  "title_pt": "O Chinelo da Dona Neide",
+  "fighters": [
+   "neide",
+   "kaua"
+  ],
+  "setting": "Rua de ladeira de uma favela colorida ao entardecer, varais de roupa e fios elétricos cruzando o céu",
+  "hook": "Um raio amarelo corre em direção a uma senhora parada que nem pisca, segurando uma sacola de feira.",
+  "start_frame": "Plano aberto frontal baixo na ladeira: Dona Neide parada no meio da rua, sacola de feira na mão, expressão entediada. Kauã a 8 metros, agachado em posição de largada, faíscas nos pés. Luz dourada de fim de tarde, rosto dos dois legível.",
+  "shots": [
+   {
+    "t0": 0,
+    "t1": 3,
+    "what": "Câmera baixa frontal. Kauã dispara em direção à Neide deixando rastros amarelos e faíscas; ela continua parada, só ergue uma sobrancelha."
+   },
+   {
+    "t0": 3,
+    "t1": 7,
+    "what": "Câmera circula rápido: Kauã aparece em vários pontos ao redor dela com pós-imagens amarelas, tentando acertá-la, mas os pés dela nunca se mexem e ela desvia só inclinando o corpo."
+   },
+   {
+    "t0": 7,
+    "t1": 10,
+    "what": "Close na mão da Neide soltando o chinelo, que sai como bumerangue com um rastro rosa, curvando pela rua."
+   },
+   {
+    "t0": 10,
+    "t1": 12,
+    "what": "Impact frame: o chinelo acerta Kauã com força de meteoro, flash branco e rosa, ele é lançado para trás com os olhos arregalados."
+   },
+   {
+    "t0": 12,
+    "t1": 15,
+    "what": "Plano médio: Kauã estatelado no chão com fumaça saindo, o chinelo volta girando e Neide o calça sem olhar, ainda sem sair do lugar."
+   }
+  ],
+  "lines": [
+   {
+    "who": "kaua",
+    "t": 1,
+    "pt": "Eu estava só aquecendo, tá?",
+    "delivery": "rápido, convencido"
+   },
+   {
+    "who": "neide",
+    "t": 12.5,
+    "pt": "Hora do jantar. Vai pra casa.",
+    "delivery": "seca, sem emoção"
+   }
+  ],
+  "sound": "Estalos elétricos, vento de ladeira, whoosh agudo do chinelo, impacto de meteoro, silêncio curto e um tchec de chinelo voltando ao pé.",
+  "button": "Neide calça o chinelo de volta sem mover os pés e ainda não suou, enquanto uma faísca fraca sai do cabelo do Kauã."
+ },
+ "frame_pick": {
+  "pick": "frame_1.png",
+  "reasons": "skipped: dry run"
+ },
+ "drafts": [
+  {
+   "name": "draft_1",
+   "meta": {
+    "request_id": "dry",
+    "seed": 1309008757
+   },
+   "review": {
+    "passed": true,
+    "score": 0,
+    "skipped": "dry run"
+   }
+  },
+  {
+   "name": "draft_2",
+   "meta": {
+    "request_id": "dry",
+    "seed": 1477462214
+   },
+   "review": {
+    "passed": true,
+    "score": 0,
+    "skipped": "dry run"
+   }
+  }
+ ],
+ "finals": [
+  {
+   "name": "final_1",
+   "meta": {
+    "request_id": "dry",
+    "seed": 1309008757
+   },
+   "review": {
+    "passed": true,
+    "score": 0,
+    "skipped": "dry run"
+   }
+  }
+ ],
+ "video": "episodes_kling/o-chinelo-da-dona-neide/video.mp4",
+ "spent_usd": 0.0
+}

@@ -18,3 +18,7 @@ assets/textures/
 logs/
 series/backlog_state.json
 secrets/
+
+# Kling pipeline: generated frames and spend ledger stay local
+episodes_kling/**/*.png
+episodes_kling/ledger.jsonl

@@ -1,0 +1,53 @@
+{
+ "title_pt": "O Chinelo da Dona Neide",
+ "fighters": [
+  "neide",
+  "kaua"
+ ],
+ "setting": "Rua de ladeira de uma favela colorida ao entardecer, varais de roupa e fios elétricos cruzando o céu",
+ "hook": "Um raio amarelo corre em direção a uma senhora parada que nem pisca, segurando uma sacola de feira.",
+ "start_frame": "Plano aberto frontal baixo na ladeira: Dona Neide parada no meio da rua, sacola de feira na mão, expressão entediada. Kauã a 8 metros, agachado em posição de largada, faíscas nos pés. Luz dourada de fim de tarde, rosto dos dois legível.",
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 3,
+   "what": "Câmera baixa frontal. Kauã dispara em direção à Neide deixando rastros amarelos e faíscas; ela continua parada, só ergue uma sobrancelha."
+  },
+  {
+   "t0": 3,
+   "t1": 7,
+   "what": "Câmera circula rápido: Kauã aparece em vários pontos ao redor dela com pós-imagens amarelas, tentando acertá-la, mas os pés dela nunca se mexem e ela desvia só inclinando o corpo."
+  },
+  {
+   "t0": 7,
+   "t1": 10,
+   "what": "Close na mão da Neide soltando o chinelo, que sai como bumerangue com um rastro rosa, curvando pela rua."
+  },
+  {
+   "t0": 10,
+   "t1": 12,
+   "what": "Impact frame: o chinelo acerta Kauã com força de meteoro, flash branco e rosa, ele é lançado para trás com os olhos arregalados."
+  },
+  {
+   "t0": 12,
+   "t1": 15,
+   "what": "Plano médio: Kauã estatelado no chão com fumaça saindo, o chinelo volta girando e Neide o calça sem olhar, ainda sem sair do lugar."
+  }
+ ],
+ "lines": [
+  {
+   "who": "kaua",
+   "t": 1,
+   "pt": "Eu estava só aquecendo, tá?",
+   "delivery": "rápido, convencido"
+  },
+  {
+   "who": "neide",
+   "t": 12.5,
+   "pt": "Hora do jantar. Vai pra casa.",
+   "delivery": "seca, sem emoção"
+  }
+ ],
+ "sound": "Estalos elétricos, vento de ladeira, whoosh agudo do chinelo, impacto de meteoro, silêncio curto e um tchec de chinelo voltando ao pé.",
+ "button": "Neide calça o chinelo de volta sem mover os pés e ainda não suou, enquanto uma faísca fraca sai do cabelo do Kauã."
+}
