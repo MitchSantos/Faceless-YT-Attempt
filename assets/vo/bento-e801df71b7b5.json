@@ -1,30 +1,37 @@
 {
  "who": "bento",
  "text": "[theatrical] [cut off] Cidadãos de Cubópolis, hoje—",
+ "tts": "[theatrical] [cut off] Cidadãos de Cubópolis, hoje—",
  "file": "assets/vo/bento-e801df71b7b5.mp3",
- "duration": 3.631,
- "speech_end": 3.6,
+ "duration": 3.709,
+ "speech_end": 3.68,
  "words": [
   {
    "w": "Cidadãos",
-   "s": 0.15,
-   "e": 0.88
+   "s": 0.156,
+   "e": 0.96
   },
   {
    "w": "de",
-   "s": 0.933,
+   "s": 0.987,
    "e": 1.04
   },
   {
    "w": "Cubópolis,",
    "s": 1.14,
-   "e": 2.8
+   "e": 2.72
   },
   {
    "w": "hoje—",
-   "s": 2.896,
-   "e": 3.6
+   "s": 2.88,
+   "e": 3.68
   }
  ],
- "caption": "Cidadãos de Cubópolis, hoje—"
+ "caption": "Cidadãos de Cubópolis, hoje—",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }

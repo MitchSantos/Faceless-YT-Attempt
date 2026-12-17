@@ -140,7 +140,9 @@ def line(who: str, text: str, check: bool = True) -> dict:
             meta["listen"] = {**listen(text, mp3), "takes": 1}
         except Exception as e:  # noqa: BLE001  (STT down must not stop a render)
             meta["listen"] = {"error": str(e)[:200], "missing": []}
-        if not meta["listen"]["missing"] and not meta["listen"].get("unchecked"):
+        if meta["listen"].get("unchecked"):
+            return meta   # can't hear it: keep the take, check again once STT works (listen not saved)
+        if not meta["listen"]["missing"]:
             meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
             return meta
     CACHE.mkdir(parents=True, exist_ok=True)

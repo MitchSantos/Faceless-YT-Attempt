@@ -1,30 +1,37 @@
 {
  "who": "pip",
  "text": "[indignant] [cut off] Mano, isso é muito—",
+ "tts": "[indignant] [cut off] Mano, isso é muito—",
  "file": "assets/vo/pip-752487187422.mp3",
  "duration": 1.306,
  "speech_end": 1.28,
  "words": [
   {
    "w": "Mano,",
-   "s": 0.145,
-   "e": 0.32
+   "s": 0.294,
+   "e": 0.48
   },
   {
    "w": "isso",
-   "s": 0.336,
-   "e": 0.4
-  },
-  {
-   "w": "é",
-   "s": 0.48,
+   "s": 0.496,
    "e": 0.56
   },
   {
+   "w": "é",
+   "s": 0.64,
+   "e": 0.72
+  },
+  {
    "w": "muito—",
-   "s": 0.627,
+   "s": 0.787,
    "e": 1.28
   }
  ],
- "caption": "Mano, isso é muito—"
+ "caption": "Mano, isso é muito—",
+ "listen": {
+  "error": "ElevenLabs key lacks the speech_to_text permission: pronunciation NOT checked",
+  "missing": [],
+  "unchecked": true,
+  "takes": 1
+ }
 }
