@@ -1,0 +1,882 @@
+{
+ "title": "O poder do Pip só acende nos outros",
+ "set": "square",
+ "mode": "story",
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "lumi",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "bento",
+   "x": 0.5,
+   "y": 2.0,
+   "face": 5
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "who": "narrator",
+   "line": "[warm] [storytelling] [punchy] Em Cubópolis, todo mundo ganha um poder aos onze.",
+   "keyword": "poder",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "jump",
+     "at": 0.2
+    },
+    {
+     "who": "pip",
+     "do": "beam",
+     "arg": "gold",
+     "at": 0.5,
+     "dur": 1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.7
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 1.6,
+     "hold": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-intro-bells",
+     "at": 0
+    },
+    {
+     "name": "swell-soft-3s",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[building excitement] [fast] Hoje é a vez do Pip.",
+   "keyword": "Pip",
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": 0.2,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "jump",
+     "at": 0.1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "jump",
+     "at": 1.2
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.4
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[shouting] [voice cracks on 'lenda'] Hoje eu viro lenda!",
+   "keyword": "lenda",
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": 0.3,
+    "push": 0.2
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.1,
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[dry] [drop on 'minúscula'] O do Bento? Uma faísca minúscula.",
+   "keyword": "faísca",
+   "shot": {
+    "kind": "medium",
+    "on": "bento",
+    "side": -0.2,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0.2,
+     "hold": 2
+    },
+    {
+     "who": "bento",
+     "do": "sparkle",
+     "arg": "white",
+     "at": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tick-soft",
+     "at": 1.4
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[dry] [lighter on 'oito'] A Lumi? Ainda tem oito.",
+   "keyword": "oito",
+   "shot": {
+    "kind": "close",
+    "on": "lumi",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.2
+    },
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "pip",
+     "at": 0.4
+    },
+    {
+     "who": "lumi",
+     "do": "blink",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[yelling] [short and sharp] PODEEER!",
+   "keyword": "PODEEER",
+   "hold": 0.2,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.2,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0,
+     "hold": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser-short-2s",
+     "at": 0
+    }
+   ],
+   "shake": 0.45
+  },
+  {
+   "who": null,
+   "dur": 1.0,
+   "shot": {
+    "kind": "wide",
+    "on": "pip",
+    "side": 0
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "wink",
+     "at": 0.4
+    },
+    {
+     "who": "pip",
+     "do": "blink",
+     "at": 0.75
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tick-soft",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "who": "lumi",
+   "line": "[bright] [blunt] [loud, calling from far] Ué. Só isso?",
+   "keyword": "isso",
+   "hold": 0.1,
+   "shot": {
+    "kind": "reaction",
+    "on": "lumi",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[deadpan on 'Nada'] [then intrigued, trailing off] Nada. Mas quando ele passou pelo Bento...",
+   "keyword": "Bento",
+   "shot": {
+    "kind": "wide",
+    "on": "bento",
+    "side": 0.2,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bento",
+     "at": 0.1,
+     "dur": 1.9
+    },
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 2,
+     "dur": 2.6
+    },
+    {
+     "who": "bento",
+     "do": "step_back",
+     "at": 2.1
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "who": "bento",
+   "line": "[theatrical] [emotional] [booming on 'RAIO'] Minha faísca... virou RAIO?!",
+   "keyword": "RAIO",
+   "shot": {
+    "kind": "close",
+    "on": "bento",
+    "side": 0.1,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0.1,
+     "hold": 1.5
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": null,
+   "dur": 1.0,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0,
+     "dur": 1
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0,
+     "hold": 1
+    },
+    {
+     "who": "bento",
+     "do": "ring",
+     "arg": "gold",
+     "at": 0.2
+    },
+    {
+     "who": "pip",
+     "do": "knocked_over",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "frazzle",
+     "at": 0.4
+    }
+   ],
+   "shake": 0.3
+  },
+  {
+   "who": "pip",
+   "line": "[outraged] [cracking voice] Até o Bento?!",
+   "keyword": "Bento",
+   "hold": 0.1,
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": 0.4,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[quick] [sly on 'atrás dele'] Pip saiu bufando. E nem viu o que aconteceu atrás dele.",
+   "keyword": "atrás",
+   "shot": {
+    "kind": "wide",
+    "on": "pip",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0.1
+    },
+    {
+     "who": "pip",
+     "do": "turn",
+     "arg": "180",
+     "at": 0.5
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "fountain",
+     "at": 0.7,
+     "dur": 2.6
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "down",
+     "at": 1.8
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "rest",
+     "at": 2,
+     "hold": 2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "downlifter-2s",
+     "at": 1
+    },
+    {
+     "name": "tick-soft",
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "who": "lumi",
+   "line": "[certain] [slow, thinking] Pera... volta lá, Pip.",
+   "keyword": "volta",
+   "shot": {
+    "kind": "medium",
+    "on": "lumi",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "bento",
+     "at": 0.1
+    },
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.1
+    },
+    {
+     "who": "lumi",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.3,
+     "hold": 1.2
+    },
+    {
+     "who": "pip",
+     "do": "turn",
+     "arg": "0",
+     "at": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[playful] [rhythmic] Um passo pra frente: brilhou. Um passo pra trás: apagou.",
+   "keyword": "passo",
+   "shot": {
+    "kind": "two",
+    "on": "bento",
+    "side": -0.4,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bento",
+     "at": 0.1,
+     "dur": 0.8
+    },
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0.9,
+     "dur": 1.2
+    },
+    {
+     "who": "bento",
+     "do": "turn",
+     "arg": "30",
+     "at": 1
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 2.1
+    },
+    {
+     "who": "bento",
+     "do": "turn",
+     "arg": "-30",
+     "at": 2.2
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bento",
+     "at": 3,
+     "dur": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 3.6,
+     "dur": 3
+    },
+    {
+     "who": "bento",
+     "do": "turn",
+     "arg": "0",
+     "at": 3.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "switch-1",
+     "at": 0.9
+    },
+    {
+     "name": "toggle",
+     "at": 2.1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": null,
+   "dur": 1.3,
+   "shot": {
+    "kind": "close",
+    "on": "bop",
+    "side": 0.2,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.1
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.4,
+     "dur": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "blink",
+     "at": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.4
+    },
+    {
+     "name": "error-buzz-soft",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "who": "bento",
+   "line": "[pompous] [sigh at the end] Esquece, Bop. Só acende quem já tem poder.",
+   "keyword": "acende",
+   "hold": 0.1,
+   "shot": {
+    "kind": "two",
+    "on": "bento",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "look",
+     "arg": "bop",
+     "at": 0.2
+    },
+    {
+     "who": "bento",
+     "do": "shake_head",
+     "at": 0.8
+    },
+    {
+     "who": "bento",
+     "do": "aura",
+     "arg": "gold",
+     "at": 1.1,
+     "dur": 2.3
+    },
+    {
+     "who": "bop",
+     "do": "brows",
+     "arg": "down",
+     "at": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[horrified] [voice cracks on 'TOMADA'] Eu sou... uma TOMADA?",
+   "keyword": "TOMADA",
+   "hold": 0.1,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": 0.3,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "blink",
+     "at": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch-soft-1",
+     "at": 0.9
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "lumi",
+   "line": "[soft] [warm] [quick] Ah, Pip... relaxa, vem cá.",
+   "keyword": "relaxa",
+   "shot": {
+    "kind": "close",
+    "on": "lumi",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "jump",
+     "at": 0.1
+    },
+    {
+     "who": "lumi",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0.4,
+     "hold": 2.5
+    },
+    {
+     "who": "lumi",
+     "do": "walk",
+     "arg": "pip",
+     "at": 1.4,
+     "dur": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 1.2,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0.4,
+     "dur": 3
+    },
+    {
+     "who": "lumi",
+     "do": "ring",
+     "arg": "gold",
+     "at": 0.4
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "step_back",
+     "at": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.8
+    }
+   ],
+   "shake": 0.4
+  },
+  {
+   "who": "narrator",
+   "line": "[slow] [hushed] [drop on 'oito'] Só que a Lumi... ainda tem oito.",
+   "keyword": "oito",
+   "hold": 0.3,
+   "shot": {
+    "kind": "low",
+    "on": "lumi",
+    "side": -0.2,
+    "push": 0.2
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.3
+    },
+    {
+     "who": "lumi",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0.5,
+     "hold": 2.5
+    },
+    {
+     "who": "lumi",
+     "do": "blink",
+     "at": 1.2
+    },
+    {
+     "who": "lumi",
+     "do": "aura",
+     "arg": "gold",
+     "at": 2.2,
+     "dur": 3
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[stunned] [voice cracks on 'SEU'] Lumi... qual é o SEU poder?",
+   "keyword": "poder",
+   "hold": 0.5,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.4,
+    "push": 0.2
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "frazzle",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.3
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.5,
+     "dur": 1
+    },
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "pip",
+     "at": 1.8
+    },
+    {
+     "who": "lumi",
+     "do": "aura",
+     "arg": "gold",
+     "at": 2.2,
+     "dur": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.6
+    },
+    {
+     "name": "stinger-hit-short",
+     "at": 2.8
+    }
+   ]
+  }
+ ],
+ "tail": 0.7,
+ "music": "music-energetic-jazz-funk"
+}

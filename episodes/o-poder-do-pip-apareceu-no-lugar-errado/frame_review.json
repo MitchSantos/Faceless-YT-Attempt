@@ -1,0 +1,77 @@
+{
+ "first_impression": "Frame 0.0 is a flat wide of an empty plaza with small figures. By 0.5 a yellow beam covers the frame and Pip turns into a washed-out yellow blob until 2.5. A kid sees \"something glowing\" but no face and no character to latch onto until Pip's close at 4.5.",
+ "swipe_second": 21.5,
+ "issues": [
+  {
+   "t": 17,
+   "problem": "Bento's payoff line 'Minha faísca... virou RAIO?!' plays from 16.5 to 17.5 on a low angle. Bento's own raised arm and Pip's huge orange arm in the foreground hide his face, so the gag's reaction can't be read. From 18.5 to 19.5 the glow is gone too, so we never actually see the 'raio'.",
+   "fix": "Cut to a medium close of Bento from the front, with Pip's arm out of frame. Hold the lightning glow through the whole line, then cut wide to show the raio crackling.",
+   "severity": "major"
+  },
+  {
+   "t": 21,
+   "problem": "Pip's 'Até o Bento?!' is shot from straight overhead, so his face is upside down and mostly hidden by spiky hair. Bop's body fills the right half. From 21.0 to 22.0 the viewer can't read his expression or even tell what the shot is.",
+   "fix": "Use an eye-level close on Pip facing camera with Bento glowing soft in the background. Drop the overhead angle.",
+   "severity": "major"
+  },
+  {
+   "t": 29.5,
+   "problem": "Render break: a black rectangle sits behind Bento from 29.5 to 30.5, and another dark block appears behind Lumi from 28.0 to 29.0 where the glow should be. Lumi's half-face is cut off in the bottom-right corner. The 'apagou' beat reads as a glitch, not as the light going out.",
+   "fix": "Re-render without the glow-mesh artifact. Frame a two-shot of Pip stepping back and Bento's glow dying, with Lumi either fully in frame or fully out.",
+   "severity": "major"
+  },
+  {
+   "t": 41,
+   "problem": "During Lumi's 'Ah, Pip... relaxa, vem cá' (40.5–42.0) she walks away with her back to camera. Her face is never visible on her comforting line, and a white flash transition follows at 42.5.",
+   "fix": "Use a front close on Lumi as she says it, then a reverse wide as she walks to Pip. Use a hard cut instead of the white flash.",
+   "severity": "major"
+  },
+  {
+   "t": 47.5,
+   "problem": "Pip's final question 'Lumi... qual é o SEU poder?' starts on the back of Bento's head (47.0–48.5). Pip is a tiny figure half hidden behind him, so the speaker of the punchline setup is invisible for half the line.",
+   "fix": "Open on Pip's close (as at 49.0) for the whole line. Bento can sit soft in the background or be cut out.",
+   "severity": "major"
+  },
+  {
+   "t": 1.5,
+   "problem": "The opening beam washes out the whole frame from 0.5 to 2.5. Pip's face is blown out to a yellow blur, and Bop is cropped to a white smear at the bottom edge. The hook has no readable character.",
+   "fix": "Start on a close of Pip grinning with the beam hitting him and keep exposure so his face stays readable. Or cut from the wide straight into the close on 'Hoje é a vez do Pip'.",
+   "severity": "minor"
+  }
+ ],
+ "best_moment": 10.5,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 17,
+   "problem": "Bento's payoff line 'Minha faísca... virou RAIO?!' plays from 16.5 to 17.5 on a low angle. Bento's own raised arm and Pip's huge orange arm in the foreground hide his face, so the gag's reaction can't be read. From 18.5 to 19.5 the glow is gone too, so we never actually see the 'raio'.",
+   "fix": "Cut to a medium close of Bento from the front, with Pip's arm out of frame. Hold the lightning glow through the whole line, then cut wide to show the raio crackling.",
+   "severity": "major"
+  },
+  {
+   "t": 21,
+   "problem": "Pip's 'Até o Bento?!' is shot from straight overhead, so his face is upside down and mostly hidden by spiky hair. Bop's body fills the right half. From 21.0 to 22.0 the viewer can't read his expression or even tell what the shot is.",
+   "fix": "Use an eye-level close on Pip facing camera with Bento glowing soft in the background. Drop the overhead angle.",
+   "severity": "major"
+  },
+  {
+   "t": 29.5,
+   "problem": "Render break: a black rectangle sits behind Bento from 29.5 to 30.5, and another dark block appears behind Lumi from 28.0 to 29.0 where the glow should be. Lumi's half-face is cut off in the bottom-right corner. The 'apagou' beat reads as a glitch, not as the light going out.",
+   "fix": "Re-render without the glow-mesh artifact. Frame a two-shot of Pip stepping back and Bento's glow dying, with Lumi either fully in frame or fully out.",
+   "severity": "major"
+  },
+  {
+   "t": 41,
+   "problem": "During Lumi's 'Ah, Pip... relaxa, vem cá' (40.5–42.0) she walks away with her back to camera. Her face is never visible on her comforting line, and a white flash transition follows at 42.5.",
+   "fix": "Use a front close on Lumi as she says it, then a reverse wide as she walks to Pip. Use a hard cut instead of the white flash.",
+   "severity": "major"
+  },
+  {
+   "t": 47.5,
+   "problem": "Pip's final question 'Lumi... qual é o SEU poder?' starts on the back of Bento's head (47.0–48.5). Pip is a tiny figure half hidden behind him, so the speaker of the punchline setup is invisible for half the line.",
+   "fix": "Open on Pip's close (as at 49.0) for the whole line. Bento can sit soft in the background or be cut out.",
+   "severity": "major"
+  }
+ ]
+}
