@@ -21,6 +21,13 @@ import blocky as B  # noqa: E402
 from timeline import PLACES  # noqa: E402
 
 
+def make_character(cid, loc, face):
+    if B.STYLE == "roblox":
+        import avatar
+        return avatar.Avatar(cid, loc=loc, facing_deg=face)
+    return B.Character(cid, loc=loc, facing_deg=face)
+
+
 def build(tl: dict, seed: int = 7):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rnd = random.Random(seed)
@@ -30,14 +37,14 @@ def build(tl: dict, seed: int = 7):
         if c["id"] == "bop":
             props["bop"] = B.Popper(loc=(c["x"], c["y"], 0))
         else:
-            actors[c["id"]] = B.Character(c["id"], loc=(c["x"], c["y"], 0), facing_deg=c.get("face", 0))
+            actors[c["id"]] = make_character(c["id"], (c["x"], c["y"], 0), c.get("face", 0))
     end = tl["end"]
 
     def head(cid):
         if cid in props:
             return props[cid].root.location + Vector((0, 0, 0.45))
         a = actors[cid]
-        return a.root.location + Vector((0, 0, 2.15 * a.root.scale.z))
+        return a.root.location + Vector((0, 0, a.head_top * a.root.scale.z))
 
     def group():
         pts = [head(c) for c in list(actors) + list(props)]
@@ -155,7 +162,7 @@ def build(tl: dict, seed: int = 7):
         if cid in props:
             return props[cid].body.matrix_world.translation + Vector((0, 0, 0.3))
         hd = actors[cid].head
-        return hd.matrix_world @ Vector((0, 0, 0.4))
+        return hd.matrix_world @ Vector((0, 0, actors[cid].head_mid))
 
     def live_group(t):
         pts = [live_head(c, t) for c in list(actors) + list(props)]

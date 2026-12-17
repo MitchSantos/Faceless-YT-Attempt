@@ -181,6 +181,7 @@ class Character:
         self.root = empty(f"{key}_root", loc=loc)
         self.root.rotation_euler = (0, 0, math.radians(facing_deg))
         self.root.scale = (c["scale"],) * 3
+        self.hip_z, self.head_mid, self.head_top = 0.8, 0.4, 2.15
         self.hips = empty(f"{key}_hips", self.root, (0, 0, 0.8))
         self.leg_l = box(f"{key}_leg_l", (0.36, 0.38, 0.8), c["pants"], self.hips, (-0.2 * w, 0, 0), "top")
         self.leg_r = box(f"{key}_leg_r", (0.36, 0.38, 0.8), c["pants"], self.hips, (0.2 * w, 0, 0), "top")
@@ -328,9 +329,9 @@ class Character:
             self.leg_r.rotation_euler.x = -a
             self.leg_l.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
             self.leg_r.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
-            self.hips.location.z = 0.8 + (0.06 if i % 2 else 0)
+            self.hips.location.z = self.hip_z + (0.06 if i % 2 else 0)
             self.hips.keyframe_insert("location", index=2, frame=sec(t + i * dur / steps))
-        self.hips.location.z = 0.8
+        self.hips.location.z = self.hip_z
 
     def turn(self, t: float, facing_deg: float, ease: float = 0.2):
         self.root.keyframe_insert("rotation_euler", index=2, frame=sec(t))
@@ -362,7 +363,8 @@ class Character:
             self.key(e, "scale", sec(t + 0.14), (1, 1, 1))
 
     def set_brows(self, t: float, mood: str):
-        z = {"up": 0.7, "flat": 0.64, "down": 0.6}[mood]
+        base = getattr(self, "brow_z", 0.64)
+        z = base + {"up": 0.06, "flat": 0.0, "down": -0.04}[mood]
         rz = {"up": 0.15, "flat": 0.0, "down": -0.25}[mood]
         for i, b in enumerate(self.brow_parts):
             s = -1 if i == 0 else 1
@@ -534,6 +536,12 @@ def world(seed: int = 1, size: int = 14):
     ramp.color_ramp.elements[0].color = (0.85, 0.92, 1.0, 1)   # pale horizon
     ramp.color_ramp.elements[1].position = 0.85
     ramp.color_ramp.elements[1].color = (0.18, 0.45, 0.95, 1)  # deep blue zenith
+    if STYLE == "roblox":   # game-engine sky: blue right down to the horizon, a bright sun, more ambient light
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = (0.55, 0.78, 1.0, 1)
+        ramp.color_ramp.elements[1].position = 0.45
+        ramp.color_ramp.elements[1].color = (0.12, 0.42, 1.0, 1)
+        bg.inputs["Strength"].default_value = 1.25
     for i, (cx, cy, cz, sx) in enumerate([(-7, 16, 7, 4), (5, 20, 9, 6), (12, 14, 6, 3), (-14, 22, 10, 5)]):
         box(f"cloud{i}", (sx, 1.5, 0.9), "#ffffff", None, (cx, cy, cz), bevel=0.3, rough=1.0, emit=0.4)
     # ground: a grid of blocks with two grass tones, on a floating island
@@ -562,7 +570,7 @@ def world(seed: int = 1, size: int = 14):
     # lights: warm key sun + cool fill
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sc.collection.objects.link(sun)
-    sun.data.energy = 3.2
+    sun.data.energy = 4.2 if STYLE == "roblox" else 3.2
     sun.data.color = (1.0, 0.94, 0.84)
     sun.data.angle = math.radians(6)
     sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(-35))
@@ -727,7 +735,7 @@ def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 1
-    sc.cycles.transparent_max_bounces = 8 if STYLE == "toon" else 2
+    sc.cycles.transparent_max_bounces = 8 if STYLE in ("toon", "roblox") else 2
     sc.render.use_persistent_data = True
     sc.render.resolution_x, sc.render.resolution_y = width, height
     sc.render.fps = FPS
@@ -736,4 +744,8 @@ def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion
     sc.render.motion_blur_shutter = 0.5
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
+    if STYLE == "roblox":   # game engines show colours straight, without filmic desaturation
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.view_settings.exposure = -0.35
     sc.render.image_settings.file_format = "PNG"

@@ -37,7 +37,7 @@ if __name__ == "__main__":
     ap.add_argument("timeline")
     ap.add_argument("out")
     ap.add_argument("--times", type=float, nargs="+", default=[0.5, 3.8, 9.4])
-    ap.add_argument("--styles", nargs="+", default=["plastic", "pixel", "toon"])
+    ap.add_argument("--styles", nargs="+", default=["plastic", "roblox"])
     ap.add_argument("--res", default="540x960")
     ap.add_argument("--samples", type=int, default=16)
     a = ap.parse_args()

@@ -31,3 +31,9 @@ Studied from the channel's Shorts list, cover frames and YouTube's auto-frames (
 3. **Sky and light:** CC0 HDRI skies (Poly Haven), bloom/glare, warmer key light.
 4. **VFX:** aura and ring shaders, sparkles, light beams, a power-up flash.
 5. **Writer:** a narrated-story mode ("In this world..."), series arcs and twist endings, with captions styled the same way.
+
+## Progress: avatar v2 (style "roblox")
+- `tools/animation/avatar.py`: block avatars with R6-style proportions, a rounded cylinder head, Pillow-drawn decal faces (blink, talk and brows still animate), hair domes plus spikes/tufts/long hair, printed shirts (hoodie, leaf tee, overalls, apron), and per-character extras.
+- Enable with `CUBO_STYLE=roblox` (or `B.set_style("roblox")`). The director builds `avatar.Avatar` instead of `Character`.
+- Look: a blue game sky down to the horizon, a brighter sun, and the Standard view transform (no filmic desaturation).
+- Still to do: sets/props kits, bloom, VFX, narrated-story writer mode, caption style.
