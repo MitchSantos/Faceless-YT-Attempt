@@ -1,0 +1,180 @@
+[
+ {
+  "package": {
+   "titles": [
+    "O Bop estoura em confete quem tenta passar",
+    "O Pip achou que o Bop obedecia a ele",
+    "O Moss entrou na casinha sem levar susto"
+   ],
+   "description": "O Pip mandou o Bop vigiar a porta, mas ninguém passa sem virar confete. Nem o próprio Pip!",
+   "hashtags": [
+    "#cubopolis",
+    "#animacao",
+    "#humor"
+   ],
+   "tags": [
+    "Cubópolis",
+    "cubopolis",
+    "Pip",
+    "Bop",
+    "Bento",
+    "Moss",
+    "animação",
+    "história",
+    "guardinha de confete",
+    "animação infantil"
+   ],
+   "cover_beat": 12,
+   "thumb_text": "Nem o dono escapa"
+  },
+  "gate": [],
+  "review": {
+   "ranking": [
+    "T3",
+    "T2",
+    "T1"
+   ],
+   "issues": [
+    {
+     "quote": "O Bop estoura em confete quem tenta passar",
+     "problem": "This is the strongest title because the promise is kept almost at once: Pip orders 'Ninguém passa' at 0.1s and the confetti pop knocks Bento over at 2.9–4.1s. But it only describes what happens. It hints nothing about the twist that the owner gets popped too, which is the best hook. The wording 'estoura em confete quem...' is also a bit awkward. Using 'estoura' with an object reads less naturally than 'vira confete' or 'transforma em confete'.",
+     "fix": "Keep the idea but add the twist and smooth the wording, e.g. 'Quem tenta passar pelo Bop vira confete (até o dono!)'.",
+     "severity": "minor"
+    },
+    {
+     "quote": "O Bop estoura em confete quem tenta passar",
+     "problem": "A kid who doesn't know Cubópolis has no idea who or what 'o Bop' is. Is it a pet, a ball or a monster? The confetti image saves it a little, but the name does none of the work.",
+     "fix": "Name what it is, e.g. 'Esse bichinho de guarda vira confete em quem tenta passar'.",
+     "severity": "minor"
+    },
+    {
+     "quote": "O Pip achou que o Bop obedecia a ele",
+     "problem": "The promise only pays off late. The 'he thinks Bop obeys him' setup starts at 15.2s ('Relaxa, ele me obedece') and the payoff comes at 23.5s. In the first 3 seconds Pip is simply giving an order. Both names are also unexplained to a new viewer, and 'obedecia a ele' sounds stiff and written, not like how kids talk.",
+     "fix": "Put the opening hook first and the twist second, e.g. 'Ele mandou o bichinho vigiar a porta… e se deu mal'.",
+     "severity": "major"
+    },
+    {
+     "quote": "O Moss entrou na casinha sem levar susto",
+     "problem": "This gives away the last gag (26.4–27.7s) and promises nothing that shows up in the first 3 seconds. It is also a flat account of events built on an unexplained name. A kid scrolling past has no reason to care that 'o Moss' walked into a house.",
+     "fix": "Drop it. If you want to keep Moss's angle, make it a hook about the opening, not the ending.",
+     "severity": "major"
+    },
+    {
+     "quote": "Nem o dono escapa",
+     "problem": "The cover clashes with the thumb text. The one readable face belongs to Moss, the character who DOES get through untouched. The owner, Pip, is the figure lying behind him, and his face can't be seen at feed size. Moss's half-closed, deadpan look reads as vague annoyance at 168px, not a clear emotion. Bop, the star of the gag, is cut off at the left edge. A kid will read 'nem o dono escapa' next to a calm green guy and get it wrong.",
+     "fix": "Use a frame from 21.4–23.5s: a close-up of Pip's nervous grin with eyebrows raised, with a huge puffed-up Bop in front of him. Keep the text 'Nem o dono escapa', which adds the twist the title leaves out.",
+     "severity": "major"
+    },
+    {
+     "quote": "Nem o próprio Pip!",
+     "problem": "The description gives away the main twist. It's not a serious problem in a description, but it uses up the surprise.",
+     "fix": "Hint at it instead: 'Será que nem o dono consegue passar?'.",
+     "severity": "minor"
+    }
+   ],
+   "approve": true,
+   "summary": "I'm approving it. T3 is the best title. It keeps its promise almost immediately: the order is given at 0.1s and the first confetti pop comes at about 3s. It has only minor problems: it describes events without teasing the twist, 'Bop' is unexplained, and the wording is slightly awkward. T2's promise only pays off after 15s. T1 gives away the ending and has no pull. The cover's main problem is serious but not fatal: its readable face is Moss, the character who escapes, so it contradicts 'Nem o dono escapa'. Pip's face would match the text and should be used. Nothing in the package is bait, unsafe for kids, or a brand/game reference.",
+   "voided": [],
+   "ranked_titles": [
+    "O Bop estoura em confete quem tenta passar",
+    "O Pip achou que o Bop obedecia a ele",
+    "O Moss entrou na casinha sem levar susto"
+   ]
+  }
+ },
+ {
+  "package": {
+   "titles": [
+    "Quem tenta passar pelo Bop vira confete (até o dono!)",
+    "Ele mandou o bichinho vigiar a porta… e se deu mal",
+    "O Pip arrumou um guarda de confete pra casinha"
+   ],
+   "description": "O Pip mandou o Bop vigiar a casinha: ninguém passa! Será que nem o dono consegue entrar?",
+   "hashtags": [
+    "#cubopolis",
+    "#animacao",
+    "#humor"
+   ],
+   "tags": [
+    "Cubópolis",
+    "cubopolis",
+    "Pip",
+    "Bop",
+    "Bento",
+    "Moss",
+    "animação",
+    "história",
+    "guardinha de confete",
+    "animação infantil"
+   ],
+   "cover_beat": 11,
+   "thumb_text": "Nem o dono escapa"
+  },
+  "gate": [],
+  "review": {
+   "ranking": [
+    "T3",
+    "T1",
+    "T2"
+   ],
+   "issues": [
+    {
+     "quote": "Quem tenta passar pelo Bop vira confete (até o dono!)",
+     "problem": "The title gets what happens wrong. Nobody who walks past turns into confetti. The Bop is the one that bursts into confetti, and the person falls over. A kid will expect to see people turned into confetti and won't see that.",
+     "fix": "Say what really happens, for example: \"Quem chega perto do bichinho leva um susto de confete (até o dono!)\".",
+     "severity": "major"
+    },
+    {
+     "quote": "(até o dono!)",
+     "problem": "This promise only pays off at 23.5s, when Pip falls. The first 3 seconds just set it up. It also gives away the video's punchline before anyone presses play.",
+     "fix": "Leave the twist out of the title and put the hook on the guard, which you see at 0–4s. Hint that something goes wrong without saying who it happens to.",
+     "severity": "major"
+    },
+    {
+     "quote": "pelo Bop",
+     "problem": "An 11-year-old who doesn't know the series can't tell what a \"Bop\" is (a pet? a person?). The name means nothing without context.",
+     "fix": "Call it \"o bichinho\" or \"o guardinha\" instead of using the name.",
+     "severity": "minor"
+    },
+    {
+     "quote": "O Pip arrumou um guarda de confete pra casinha",
+     "problem": "It reads as a flat summary with no tension, so nobody has a reason to stop scrolling. \"Pip\" means nothing to a new viewer, and \"guarda de confete\" is hard to picture.",
+     "fix": "Drop the name and add a conflict or a surprise, as T3 does.",
+     "severity": "major"
+    },
+    {
+     "quote": "e se deu mal",
+     "problem": "The setup is shown right away (0–2.7s, Pip tells the Bop to guard the door), and the falls start with Bento at 2.9s. But the one who \"se deu mal\" is Pip, and that only happens at 23.5s. The teaser is also a bit vague.",
+     "fix": "Acceptable as it is. If you want it more concrete, try: \"Ele mandou o bichinho vigiar a porta… e o bichinho levou a sério demais\", which pays off as soon as Bento falls at 2.9s.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Nem o dono escapa",
+     "problem": "Next to T1 this just repeats \"(até o dono!)\" and adds nothing. It also gives away the final twist. Next to T3 it gives away who \"se deu mal\".",
+     "fix": "Use words that add the missing image instead, for example \"PROIBIDO PASSAR!\" or \"Ele EXPLODE?!\", and keep the twist hidden.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Nem o dono escapa",
+     "problem": "On the cover, the burned-in subtitle \"EU NÃO SOU\" fights with the thumb text at the bottom, and as a sentence fragment it means nothing. The Bop, the subject of the joke, doesn't appear. All you see is Pip's shocked face, which reads fine at 168px, but there's no guard and no confetti to explain why he's shocked.",
+     "fix": "Pick a frame without a subtitle, preferably beat 10 (the Bop swelling up huge in front of Pip's face), so the shock and its cause both show at thumbnail size.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Será que nem o dono consegue entrar?",
+     "problem": "The description gives away the twist too, though less of a problem here since few people read it.",
+     "fix": "You can keep it, or swap it for \"Será que alguém consegue entrar?\".",
+     "severity": "minor"
+    }
+   ],
+   "approve": true,
+   "summary": "T3 is the best title. It's clear without any names, it sounds like natural Brazilian speech (\"se deu mal\"), and its setup is shown in the first 3 seconds. The one weakness is that the one who \"se deu mal\" is Pip, and that only happens at 23s (minor). T1 grabs more attention but has two major problems. It says people \"vira confete\", when really the Bop bursts and the person falls. And the \"(até o dono!)\" promise only pays off late, giving away the twist in the process. T2 is a flat summary with an unknown name. Nothing in the package is fatal. Nothing is bait, scary or brand-related. The cover shows one face whose shock is readable at feed size, but it's cluttered by the burned-in subtitle \"EU NÃO SOU\", it doesn't show the Bop, and the thumb text gives away the twist.",
+   "voided": [],
+   "ranked_titles": [
+    "Ele mandou o bichinho vigiar a porta… e se deu mal",
+    "Quem tenta passar pelo Bop vira confete (até o dono!)",
+    "O Pip arrumou um guarda de confete pra casinha"
+   ]
+  }
+ }
+]

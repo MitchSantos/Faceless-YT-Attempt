@@ -1,0 +1,192 @@
+{
+  "title": "O poder do Pip derrubou a pra\u00e7a inteira",
+  "premise": "Em Cub\u00f3polis, quem faz onze anos ganha um poder ou varre a pra\u00e7a pra sempre. O Pip acha que o poder dele \u00e9 um grito que derruba todo mundo, at\u00e9 a Lumi perceber que quem derruba \u00e9 o Bop. S\u00f3 que o Bop n\u00e3o foi o \u00fanico a ganhar poder.",
+  "game": "cubopolis",
+  "mode": "story",
+  "set": "square",
+  "series": "Poder de Anivers\u00e1rio",
+  "part": 1,
+  "cast": [
+    "Pip",
+    "Lumi",
+    "Bento"
+  ],
+  "ending": "cliffhanger",
+  "beats": [
+    {
+      "speaker": "Narrador",
+      "line": "Pip gritou. A pra\u00e7a caiu.",
+      "delivery": "[dramatic] [fast]",
+      "keyword": "caiu",
+      "action": "Frame 0, WIDE, square: Pip at center mid-yell, mouth wide open; a shockwave ring blasts out and knocks Bento (at the door) and Lumi (at the fountain) flat on their backs. Camera shake. Bop at Pip's feet, puffed up, a few sparkles on him (small in frame, the clue).",
+      "sfx": "big whoomp shockwave, two thuds, tiny squeak",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Aqui, todo mundo ganha um poder quando faz onze anos.",
+      "delivery": "[storyteller] [fast]",
+      "keyword": "poder",
+      "action": "Whip pan rewind; same square, calm morning, everyone standing. A beam of light from the sky lands on the center; sparkles drift down. Lumi at the fountain looks up, eyes wide.",
+      "sfx": "rewind whoosh, soft magical hum"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Quem n\u00e3o ganha nenhum... varre a pra\u00e7a. Pra sempre.",
+      "delivery": "[ominous] [playful]",
+      "keyword": "varre",
+      "action": "Snap zoom on Bento at the shop door: pose present toward the whole square, chin up, moustache twitching, smug grin.",
+      "sfx": "dramatic sting"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Hoje, o Pip fez onze.",
+      "delivery": "[playful]",
+      "keyword": "onze",
+      "action": "Pip walks up to center, pose arms_up, grinning huge; Bop hops beside him.",
+      "sfx": "Bop happy squeak"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "A luz desceu.",
+      "delivery": "[hushed] [dramatic]",
+      "keyword": "luz",
+      "action": "LOW ANGLE hero shot: beam of light from the sky onto Pip, WHITE FLASH. For half a second, sparkles flicker on Bop at his feet, and one tiny sparkle on Pip's hand (easy to miss).",
+      "sfx": "choir swell, flash, tiny Bop squeak",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pronto! Qual \u00e9? Fogo? Voar? Laser?",
+      "delivery": "[excited] [voice cracking]",
+      "keyword": "Laser",
+      "action": "CLOSE-UP Pip: pose arms_up, then point, then hold_out; nothing happens. He blinks.",
+      "sfx": "silence, one cricket"
+    },
+    {
+      "speaker": "Lumi",
+      "line": "U\u00e9. N\u00e3o aconteceu nada.",
+      "delivery": "[bright] [blunt]",
+      "keyword": "nada",
+      "action": "Lumi walks up to Pip, pose shrug. Reaction shot: Pip's brows drop.",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Bento",
+      "line": "Sem poder? Vassoura, campe\u00e3o. Pra sempre!",
+      "delivery": "[theatrical] [smug]",
+      "keyword": "Vassoura",
+      "action": "Bento walks from the shop door to Pip, pose point right at him. Cut to close-up: Pip stepping back startled, horrified.",
+      "sfx": "sad trombone sting"
+    },
+    {
+      "speaker": "Pip",
+      "line": "EU TENHO PODER, SIM!",
+      "delivery": "[shouting] [offended]",
+      "keyword": "PODER",
+      "action": "Pip jumps and yells; a SMALL shockwave ring knocks Bento (right next to him) flat on his back. Bop at Pip's feet, puffed. Light camera shake.",
+      "sfx": "whoomp, Bento thud, Bop squeak",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Pip! Teu poder \u00e9 gritar!",
+      "delivery": "[amazed] [bright]",
+      "keyword": "gritar",
+      "action": "Two-shot: Lumi steps back startled, eyes wide, pose point at Pip; Pip looks at his own hands, slow grin spreading. Bento flat behind them, blinking.",
+      "sfx": "magical sting"
+    },
+    {
+      "speaker": "Bento",
+      "line": "Nova regra: fica PROIBIDO gritar!",
+      "delivery": "[theatrical] [grand]",
+      "keyword": "PROIBIDO",
+      "action": "Bento gets back up, pose arms_up, chest out, announcing to the whole square like a mayor.",
+      "sfx": "fanfare"
+    },
+    {
+      "speaker": "Pip",
+      "line": "QU\u00ca?!",
+      "delivery": "[outraged] [shouting]",
+      "keyword": "QU\u00ca",
+      "action": "Pip yells; the BIGGEST shockwave yet, WHITE FLASH, huge camera shake: Bento flat on his back mid-pose, hair frazzled; Lumi flat too. Wide shot: the ring fills the whole square.",
+      "sfx": "massive whoomp, flash, double thud",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Bento",
+      "line": "T\u00e1 bom! T\u00e1 bom! S\u00f3 fala BAIXO!",
+      "delivery": "[desperate] [then sigh]",
+      "keyword": "BAIXO",
+      "action": "Close-up: Bento still flat on his back, hair frazzled, arm up in pose hold_out, begging.",
+      "sfx": "long sigh"
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Grita de novo e EU te derrubo.",
+      "delivery": "[annoyed] [firm]",
+      "keyword": "derrubo",
+      "action": "Lumi gets up, hair frazzled, walks right up to Pip, pose point at his face, brows down. Pip leans back.",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "T\u00e1 bom... desculpa.",
+      "delivery": "[whispers]",
+      "keyword": "desculpa",
+      "action": "Close-up: Pip whispering, sheepish. Quick cut to Bop at his feet looking up at Pip, eyes sparkling, PUFFING UP. Shockwave blasts out; Lumi and Bento flat again.",
+      "sfx": "whisper, excited 'piu!', then huge whoomp",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Nem sussurrando adiantou.",
+      "delivery": "[confused] [slow]",
+      "keyword": "sussurrando",
+      "action": "Wide: Lumi and Bento flat on their backs around Pip, who stands alone at center, blinking.",
+      "sfx": "silence"
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Pip... n\u00e3o \u00e9 voc\u00ea.",
+      "delivery": "[slowly realizing]",
+      "keyword": "voc\u00ea",
+      "action": "Lumi, still lying flat, raises her arm (pose point) past Pip, down at his feet. Snap zoom toward Bop.",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "CLOSE-UP on Bop: glowing aura, sparkles, puffs up proudly; a little shockwave ring knocks Pip flat on his back right beside him.",
+      "sfx": "proud 'piu!', magical shimmer, whoomp, Pip thud",
+      "visual_only_s": 1.5
+    },
+    {
+      "speaker": "Pip",
+      "line": "...S\u00e9rio?",
+      "delivery": "[flat] [defeated]",
+      "keyword": "S\u00e9rio",
+      "action": "Close-up: Pip flat on his back, turning his head to look at Bop, who hops happily, still glowing.",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Bento",
+      "line": "Poder de bicho n\u00e3o conta. Vassoura, campe\u00e3o.",
+      "delivery": "[satisfied] [theatrical, then sigh]",
+      "keyword": "Vassoura",
+      "action": "Bento gets back up, hair still frazzled, walks up to Pip and stands over him, pose point down at him. Reaction shot: Lumi winces.",
+      "sfx": "sad trombone",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Narrador",
+      "line": "S\u00f3 que o Bop n\u00e3o foi o \u00fanico que ganhou poder.",
+      "delivery": "[whispers] [mysterious]",
+      "keyword": "\u00fanico",
+      "action": "Extreme close-up: Pip's hand resting on the ground; the same tiny sparkle from the beam flickers on it again and vanishes. Bop hops far away in the background, out of focus. Pip blinks, eyes wide. Hard cut to black.",
+      "sfx": "tiny electric 'tsk', soft hum, cut",
+      "hold_after_s": 0.6
+    }
+  ],
+  "lang": "pt-BR"
+}

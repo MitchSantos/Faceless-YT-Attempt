@@ -1,0 +1,167 @@
+{
+  "title": "O Moss acordou cinza na Zona Glitch",
+  "premise": "O Moss acorda cinza na Zona Glitch e s\u00f3 risada traz a cor de volta; o Pip ri sem parar pra salvar o amigo, n\u00e3o v\u00ea o aviso do Bop e fica cinza. Agora quem tem que rir \u00e9 o Moss, que nunca riu.",
+  "game": "cubopolis",
+  "mode": "story",
+  "set": "glitch",
+  "series": "Cinza",
+  "part": 1,
+  "cast": [
+    "Moss",
+    "Pip",
+    "Bop"
+  ],
+  "ending": "cliffhanger",
+  "beats": [
+    {
+      "speaker": "Moss",
+      "line": "Cad\u00ea meu verde?!",
+      "action": "Close-up: Moss, todo cinza, at\u00e9 a folha da cabe\u00e7a, se levanta num pulo no centro e d\u00e1 um passo pra tr\u00e1s assustado, olhando pros pr\u00f3prios bra\u00e7os. Snap zoom no rosto, a c\u00e2mera treme.",
+      "keyword": "verde",
+      "delivery": "[startled] [low]",
+      "sfx": "estalo digital, zumbido do rift",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "O Moss, que nunca riu na vida, s\u00f3 veio cochilar.",
+      "action": "Plano aberto: cubos quebrados flutuando, buracos no ch\u00e3o, o rift ciano piscando atr\u00e1s do Moss, sozinho e cinza no centro. Ele pisca devagar, s\u00e9rio.",
+      "keyword": "riu",
+      "delivery": "[storyteller] [dry]",
+      "sfx": "rift piscando"
+    },
+    {
+      "speaker": "Pip",
+      "line": "MOSS! C\u00ea t\u00e1 todo cinza, mano!",
+      "action": "Whip pan: o Pip chega correndo at\u00e9 o Moss, com o Bop pulando atr\u00e1s. O Bop v\u00ea o Moss e come\u00e7a a inchar, todo empolgado.",
+      "keyword": "cinza",
+      "delivery": "[panicked] [loud] [voice cracks]",
+      "sfx": "Bop: guincho animado, inchando"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "O Bop faz POP: explos\u00e3o de confete do lado do Pip. O Pip cai de costas, de cabelo arrepiado, e gargalha no ch\u00e3o. Um anel de onda de choque sai dele, e a folha do Moss brilha e fica VERDE.",
+      "keyword": "",
+      "sfx": "POP de confete, gargalhada do Pip, onda de choque, brilho m\u00e1gico",
+      "visual_only_s": 2
+    },
+    {
+      "speaker": "Moss",
+      "line": "U\u00e9. Minha folha.",
+      "action": "Close-up: o Moss olha pra cima, pra folha verde na cabe\u00e7a, e pisca.",
+      "keyword": "folha",
+      "delivery": "[deadpan] [slightly surprised]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Na Zona Glitch, risada devolve a cor.",
+      "action": "Two-shot: o Pip ainda no ch\u00e3o, rindo, olhando pra folha verde do Moss. Brilhinhos em volta da folha.",
+      "keyword": "risada",
+      "delivery": "[storyteller] [mysterious]",
+      "sfx": "brilho suave"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Bop! De novo! DE NOVO!",
+      "action": "O Pip se levanta num pulo e aponta pro Bop. O Bop pula e j\u00e1 come\u00e7a a inchar. \u00c2ngulo baixo, Pip em pose de her\u00f3i.",
+      "keyword": "novo",
+      "delivery": "[excited] [voice cracks]",
+      "sfx": "Bop: guincho feliz"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "POP de novo. O Pip cai de costas gargalhando, e o Moss fica verde at\u00e9 os joelhos. Close r\u00e1pido na manga do moletom do Pip: ela fica CINZA e n\u00e3o volta.",
+      "keyword": "",
+      "sfx": "POP de confete, gargalhada, estalo digital baixinho",
+      "visual_only_s": 1.5
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Ningu\u00e9m olhou pra manga do Pip. S\u00f3 o Bop.",
+      "action": "O Bop pula na frente do Pip, guinchando e olhando fixo pra manga cinza dele. Pulinhos nervosos.",
+      "keyword": "manga",
+      "delivery": "[storyteller] [ominous]",
+      "sfx": "Bop: guinchos preocupados"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Sai, Bop, t\u00e1 funcionando!",
+      "action": "O Pip, rindo, estende a m\u00e3o pro Bop sair do caminho e passa direto por ele. O Bop d\u00e1 um pulinho pra tr\u00e1s, murcho.",
+      "keyword": "funcionando",
+      "delivery": "[laughing] [dismissive]",
+      "sfx": "Bop: guincho triste",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Ent\u00e3o o Pip riu mais alto do que nunca.",
+      "action": "\u00c2ngulo baixo: o Pip de bra\u00e7os pra cima gargalhando, com uma aura enorme em volta, c\u00e2mera tremendo, ondas de choque uma atr\u00e1s da outra. As duas mangas cinza bem vis\u00edveis.",
+      "keyword": "alto",
+      "delivery": "[building] [dramatic]",
+      "sfx": "gargalhada gigante, ondas de choque, aura zunindo"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Clar\u00e3o branco. Quando ele some, o Moss est\u00e1 todo verde de novo, com folha e tudo, e brilhinhos em volta.",
+      "keyword": "",
+      "sfx": "clar\u00e3o, sino brilhante",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Moss",
+      "line": "Valeu.",
+      "action": "Close-up: o Moss quase sorri. Quase.",
+      "keyword": "Valeu",
+      "delivery": "[flat] [slightly warm]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Moss",
+      "line": "Pip... cad\u00ea teu laranja?",
+      "action": "O Moss aponta. Corte seco pro Pip: moletom, cabelo e \u00f3culos, tudo cinza.",
+      "keyword": "laranja",
+      "delivery": "[deadpan] [low]",
+      "sfx": "estalo digital",
+      "hold_after_s": 0.6
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pera... eu t\u00f4 CINZA?",
+      "action": "O Pip olha pros pr\u00f3prios bra\u00e7os, d\u00e1 um passo pra tr\u00e1s e fica de cabelo arrepiado.",
+      "keyword": "CINZA",
+      "delivery": "[panicked] [voice cracks]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Pra salvar o Pip, algu\u00e9m tem que rir. E s\u00f3 sobrou o Moss.",
+      "action": "O Pip vira devagar pro Moss. O Bop pula na frente do Moss e come\u00e7a a inchar, empolgado. Snap zoom no Moss, s\u00e9rio, de olhos meio fechados.",
+      "keyword": "Moss",
+      "delivery": "[dramatic] [slow]",
+      "sfx": "Bop: guincho animado, inchando"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Se eu rir, eu volto cinza.",
+      "action": "Close-up: o Moss olha pro Bop, que incha cada vez mais na frente dele.",
+      "keyword": "cinza",
+      "delivery": "[deadpan] [low]",
+      "sfx": "Bop inchando, rangido de bal\u00e3o",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Moss",
+      "line": "Ih. Ferrou.",
+      "action": "Reaction shot: o Moss pisca uma vez. O Bop, gigante e tremendo, est\u00e1 a um segundo do POP. Corta no preto.",
+      "keyword": "Ferrou",
+      "delivery": "[deadpan] [low]",
+      "sfx": "Bop: guincho agudo, corte seco",
+      "hold_after_s": 0.8
+    }
+  ],
+  "lang": "pt-BR"
+}

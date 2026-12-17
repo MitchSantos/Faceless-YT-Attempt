@@ -44,7 +44,17 @@ def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
     subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
                     "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)
     assemble.main(str(tl_path), str(frames), str(out))
+    keep_stills(frames, out.parent / f"{out.stem}_stills")
     shutil.rmtree(frames, ignore_errors=True)
+
+
+def keep_stills(frames: Path, stills: Path, every: int = 6) -> None:
+    """Caption-free JPEGs of every 6th frame (4 per second), for covers and thumbnails (tools/publish/pack.py)."""
+    from PIL import Image
+    stills.mkdir(exist_ok=True)
+    for f in sorted(frames.glob("f_*.png")):
+        if (int(f.stem[2:]) - 1) % every == 0:
+            Image.open(f).convert("RGB").save(stills / f"{f.stem}.jpg", quality=90)
 
 
 def build_timeline(st: dict, ep: Path, tag: str) -> tuple[dict, Path]:

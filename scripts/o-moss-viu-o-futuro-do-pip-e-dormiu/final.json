@@ -1,0 +1,163 @@
+{
+  "title": "O Moss viu o futuro do Pip e dormiu",
+  "premise": "Na Beira, quem encara as nuvens v\u00ea o futuro e apaga. O Moss viu o do Pip e dormiu no meio da frase. O Pip tenta de tudo pra saber o resto, e quem resolve \u00e9 a Lumi, que ningu\u00e9m escuta.",
+  "game": "cubopolis",
+  "mode": "story",
+  "set": "edge",
+  "series": "",
+  "part": 1,
+  "cast": [
+    "Moss",
+    "Pip",
+    "Lumi"
+  ],
+  "ending": "twist",
+  "beats": [
+    {
+      "speaker": "Moss",
+      "line": "Pip... voc\u00ea vai\u2014",
+      "keyword": "vai",
+      "action": "Close-up do Moss na beira do penhasco: uma aura brilhante explode em volta dele. Ele se vira pro Pip, vem um flash branco e ele cai de costas no meio da frase, j\u00e1 de olhos fechados.",
+      "delivery": "[low] [slow] [trailing off]",
+      "sfx": "brilho m\u00e1gico subindo, flash, tum seco, ronco curto",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "VOU O QU\u00ca?! MOSS! TERMINA!",
+      "keyword": "TERMINA",
+      "action": "Snap zoom: o Pip pula sem parar do lado do Moss deitado, de bra\u00e7os pra cima, com a c\u00e2mera tremendo. O Moss nem se mexe.",
+      "delivery": "[panicked] [shouting] [voice cracks]",
+      "sfx": "pulos r\u00e1pidos, ronco mais alto"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Quem encara essas nuvens v\u00ea o futuro. E apaga.",
+      "keyword": "apaga",
+      "action": "Whip pan r\u00e1pido pras nuvens douradas cheias de brilhinhos e volta na hora pro Moss esparramado, roncando.",
+      "delivery": "[storytelling] [quick] [punchy at the end]",
+      "sfx": "brilhos tilintando, ronco"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "O Moss viu o do Pip. E dormiu bem na parte boa.",
+      "keyword": "dormiu",
+      "action": "Two-shot: o Pip de boca aberta olhando o Moss, que se ajeita de lado e solta um ronco satisfeito.",
+      "delivery": "[playful] [dry]",
+      "sfx": "ronco longo, nota c\u00f4mica grave"
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Pergunta baixinho, u\u00e9. Ele acorda.",
+      "keyword": "baixinho",
+      "action": "A Lumi caminha at\u00e9 o centro, para atr\u00e1s do Pip e aponta pro Moss.",
+      "delivery": "[bright] [matter-of-fact]"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pera, Lumi. Isso \u00e9 coisa de gente grande.",
+      "keyword": "grande",
+      "action": "O Pip nem olha pra ela: estende a m\u00e3o num 'segura a\u00ed' e se vira de costas. Reaction shot: a Lumi baixa as sobrancelhas.",
+      "delivery": "[dismissive] [proud]",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Plano um do Pip: gritar.",
+      "keyword": "gritar",
+      "action": "O Pip se inclina e grita no ouvido do Moss. Sem abrir os olhos, o Moss vira a cara pro outro lado e ronca mais alto.",
+      "delivery": "[playful] [quick]",
+      "sfx": "grito abafado, ronco AINDA mais alto"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Plano dois: ver o futuro ele mesmo. Sozinho, claro.",
+      "keyword": "Sozinho",
+      "action": "Low angle, plano de her\u00f3i: o Pip marcha at\u00e9 a beira do penhasco e encara as nuvens de peito estufado.",
+      "delivery": "[epic, a little mocking]",
+      "sfx": "acorde heroico curto"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Close extremo nos olhos do Pip, arregalados e tremendo. Uma aura come\u00e7a a surgir em volta dele... e ele PISCA. A aura some na hora.",
+      "sfx": "tique-taque tenso, brilho crescendo, 'plim' de falha",
+      "visual_only_s": 1.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Ah, n\u00e3o vale! Entrou um cisco!",
+      "keyword": "cisco",
+      "action": "O Pip se vira indignado, de bra\u00e7os pra cima. Atr\u00e1s dele, a Lumi aponta de novo pro Moss; ele nem olha.",
+      "delivery": "[outraged] [whiny]",
+      "sfx": "trombone triste curtinho"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Plano tr\u00eas: o Bop. Que explode quando fica feliz demais.",
+      "keyword": "explode",
+      "action": "O Bop chega pulando e para do lado do Moss. O Pip aponta pro Moss com cara de g\u00eanio.",
+      "delivery": "[playful] [building]",
+      "sfx": "Bop: guinchinho feliz, pulinhos"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Bop! Quem quer ABRA\u00c7O?!",
+      "keyword": "ABRA\u00c7O",
+      "action": "Close no Pip ajoelhado do lado do Moss, de bra\u00e7os abertos pro Bop. O Bop come\u00e7a a inchar, inchar, inchar.",
+      "delivery": "[excited] [sing-song]",
+      "sfx": "Bop: guincho subindo, inchando"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "POP! Explos\u00e3o de confete, onda de choque, c\u00e2mera treme. O Pip cai de costas, cabelo frisado. O Bop, inteirinho, pula feliz. O Moss, coberto de confete, continua roncando.",
+      "sfx": "POP, confete, tum, ronco tranquilo",
+      "visual_only_s": 1.8
+    },
+    {
+      "speaker": "Pip",
+      "line": "Ele... ainda... t\u00e1 dormindo?!",
+      "keyword": "dormindo",
+      "action": "Reaction shot: o Pip ainda deitado, cuspindo confete, olhando incr\u00e9dulo pro Moss.",
+      "delivery": "[groaning] [disbelief]",
+      "sfx": "Bop: guinchinho inocente"
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Moss... o que o Pip vai fazer?",
+      "keyword": "fazer",
+      "action": "A Lumi caminha at\u00e9 o Moss e pergunta baixinho. No fundo, o Pip se levanta e congela. Snap zoom no Moss: ele abre um olho s\u00f3.",
+      "delivery": "[whispers] [calm]",
+      "sfx": "ronco para de repente",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Moss",
+      "line": "Voc\u00ea vai... falar que a Lumi tinha raz\u00e3o.",
+      "keyword": "raz\u00e3o",
+      "action": "Close-up do Moss com meio olho aberto, olhando pro Pip, cara de nada.",
+      "delivery": "[low] [slow] [flat]",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "NUNCA!",
+      "keyword": "NUNCA",
+      "action": "Snap zoom: o Pip pula de bra\u00e7os pra cima, apontando pra Lumi. O Moss j\u00e1 fechou o olho de novo.",
+      "delivery": "[outraged] [shouting]",
+      "sfx": "ronco recome\u00e7a",
+      "hold_after_s": 1
+    },
+    {
+      "speaker": "Pip",
+      "line": "...T\u00e1. Voc\u00ea tinha raz\u00e3o.",
+      "keyword": "raz\u00e3o",
+      "action": "Reaction shot: o Pip encolhe os ombros e olha pra Lumi. Ela d\u00e1 uma piscadinha, com brilhinhos em volta. Atr\u00e1s deles, o Bop come\u00e7a a inchar de novo.",
+      "delivery": "[defeated] [mumbling]",
+      "sfx": "brilhinhos, Bop inchando, POP no corte final",
+      "hold_after_s": 0.6
+    }
+  ],
+  "lang": "pt-BR"
+}

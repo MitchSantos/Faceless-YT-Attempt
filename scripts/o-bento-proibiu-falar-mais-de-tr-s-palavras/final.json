@@ -1,0 +1,186 @@
+{
+  "title": "O Bento proibiu falar mais de tr\u00eas palavras",
+  "premise": "O prefeito Bento cria a regra de que quem fala a quarta palavra cai no ch\u00e3o, perde os pr\u00f3prios discursos, e o Moss, que ningu\u00e9m nota, vira prefeito com tr\u00eas palavras e pro\u00edbe discurso para sempre.",
+  "game": "cubopolis",
+  "mode": "story",
+  "series": "",
+  "part": 1,
+  "set": "square",
+  "cast": [
+    "Pip",
+    "Bento",
+    "Moss"
+  ],
+  "ending": "twist",
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Mano, isso \u00e9 muito\u2014",
+      "action": "Frame 0: close-up of Pip at the fountain, outraged, pointing; on 'muito' a white flash and a shockwave ring knock him flat on his back, camera shakes",
+      "keyword": "muito",
+      "delivery": "[indignant] [cut off]",
+      "sfx": "zap, thud",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Quarta palavra? Ch\u00e3o.",
+      "action": "Top-down shot of Pip flat on his back, hair frazzled; Bop hops around his head",
+      "keyword": "Ch\u00e3o",
+      "delivery": "[deadpan]",
+      "sfx": "Bop squeak"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Regra do prefeito Bento: tr\u00eas palavras, no m\u00e1ximo.",
+      "action": "Whip pan to Bento's shop door: low-angle hero shot of Bento in arms_up pose, moustache puffed, sparkles around him; in the background Moss sleeps on the bench, ignored",
+      "keyword": "tr\u00eas",
+      "delivery": "[storyteller] [dramatic]",
+      "sfx": "whoosh, fanfare sting"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Isso. \u00c9. Rid\u00edculo.",
+      "action": "Pip gets back up, frazzled hair, saying each word carefully on its own, glaring at Bento",
+      "keyword": "Rid\u00edculo",
+      "delivery": "[through gritted teeth] [slow]",
+      "sfx": "",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Narrador",
+      "line": "S\u00f3 que o Bento ama um discurso.",
+      "action": "Push-in on Bento walking to the center: he takes a huge breath, chest swelling, present pose",
+      "keyword": "discurso",
+      "delivery": "[teasing]",
+      "sfx": "long inhale"
+    },
+    {
+      "speaker": "Bento",
+      "line": "Cidad\u00e3os de Cub\u00f3polis, hoje\u2014",
+      "action": "Bento in grand speech pose; on 'hoje' a white flash knocks him flat on his back, camera shake",
+      "keyword": "Cidad\u00e3os",
+      "delivery": "[theatrical] [cut off]",
+      "sfx": "zap, big thud",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Narrador",
+      "line": "S\u00f3 um prefeito novo muda a regra.",
+      "action": "Pip walks up and looks down at Bento lying on the ground; Bento blinks up at him",
+      "keyword": "novo",
+      "delivery": "[storyteller]",
+      "sfx": ""
+    },
+    {
+      "speaker": "Narrador",
+      "line": "E pra virar prefeito, tem que fazer discurso.",
+      "action": "Pip turns to the center, raises his brows and strikes a confident present pose",
+      "keyword": "discurso",
+      "delivery": "[dramatic]",
+      "sfx": "spotlight clunk"
+    },
+    {
+      "speaker": "Pip",
+      "line": "Votem em mim, eu\u2014",
+      "action": "Low-angle hero shot of Pip; on 'eu' a white flash knocks him flat right next to Bento",
+      "keyword": "Votem",
+      "delivery": "[confident] [cut off]",
+      "sfx": "zap, thud"
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Bento starts to get up; Bop, excited, puffs up next to him and POPS in a confetti burst that knocks Bento flat again",
+      "keyword": "",
+      "sfx": "Bop excited squeaks, confetti pop, thud",
+      "visual_only_s": 1.2
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+      "action": "Slow pan from the confetti mess to the bench: Moss opens one eye, stands up and walks to the center",
+      "keyword": "fala",
+      "delivery": "[softer] [mysterious]",
+      "sfx": "slow footsteps"
+    },
+    {
+      "speaker": "Moss",
+      "line": "Vota em mim.",
+      "action": "Close-up of Moss at the center, flat face, half-closed eyes, arms at rest",
+      "keyword": "Vota",
+      "delivery": "[low] [flat]",
+      "sfx": "",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Narrador",
+      "line": "O discurso mais curto da hist\u00f3ria.",
+      "action": "A beam of light from the sky hits Moss with sparkles and a shockwave ring; low-angle hero shot; Pip and Bento step back startled behind him",
+      "keyword": "curto",
+      "delivery": "[epic] [amused]",
+      "sfx": "choir sting"
+    },
+    {
+      "speaker": "Bento",
+      "line": "Libera os discursos!",
+      "action": "Bento walks up to Moss in a hold_out pose, pleading, moustache drooping",
+      "keyword": "discursos",
+      "delivery": "[desperate] [theatrical]",
+      "sfx": ""
+    },
+    {
+      "speaker": "Moss",
+      "line": "Proibido fazer discurso.",
+      "action": "Moss points to the sky; a beam of light comes down, a shockwave ring sweeps the square, white flash",
+      "keyword": "Proibido",
+      "delivery": "[low] [flat]",
+      "sfx": "thunder boom",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Pip",
+      "line": "Mano, isso \u00e9 muito injusto!",
+      "action": "Same framing as beat 1: Pip at the fountain, pointing, braced for the zap... nothing happens; he freezes and blinks",
+      "keyword": "injusto",
+      "delivery": "[indignant] then [surprised]",
+      "sfx": "silence, one cricket",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Narrador",
+      "line": "A quarta palavra voltou. O discurso, n\u00e3o.",
+      "action": "Two-shot: Pip and Bento look at each other, then at Moss walking back to the bench",
+      "keyword": "voltou",
+      "delivery": "[storyteller] [teasing]",
+      "sfx": ""
+    },
+    {
+      "speaker": "Bento",
+      "line": "Meu... lindo... discurso...",
+      "action": "Close-up of Bento deflating, a long sigh; Pip shrugs beside him",
+      "keyword": "lindo",
+      "delivery": "[sighs] [heartbroken]",
+      "sfx": "sad trombone note"
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Sem discurso, ningu\u00e9m vira prefeito. Nunca mais.",
+      "action": "Snap zoom on Moss lying down on the bench, the beam of light still glowing over him",
+      "keyword": "Nunca",
+      "delivery": "[dramatic] [slow]",
+      "sfx": "low boom",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Narrador",
+      "line": "E o prefeito t\u00e1 roncando at\u00e9 hoje.",
+      "action": "Wide of the square: Moss asleep on the bench under the beam with sparkles, Pip and Bento sitting on the ground, Bop hopping",
+      "keyword": "roncando",
+      "delivery": "[amused]",
+      "sfx": "snore, birds chirping",
+      "hold_after_s": 1
+    }
+  ],
+  "lang": "pt-BR"
+}

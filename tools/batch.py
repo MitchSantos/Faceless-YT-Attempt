@@ -6,7 +6,8 @@
 
 Resumable: progress lives in series/backlog_state.json, so a crash, a reboot or Ctrl+C loses at most the item in
 progress. Script folders a gauntlet already produced for a premise (scripts/*/history.json) are reused, never paid twice.
-Nothing is uploaded: every rendered episode waits in episodes/ for a human to watch and approve.
+Nothing is uploaded: every rendered episode gets a publish pack and waits for a human to watch and approve it
+(tools.publish.approve, then tools.publish.upload, which only ever uploads as private).
 """
 from __future__ import annotations
 
@@ -73,7 +74,9 @@ def report(st: dict, todo: list[dict]):
                  f"{Path(s['script']).name if s.get('script') else ''} | {Path(s['episode']).name if s.get('episode') else ''} | "
                  f"{(s.get('note') or '')[:80]} |")
     L += ["", "Statuses: scripted-not-shipped = the gauntlet said not good enough (see the script's report.md); "
-          "rendered = an episode is waiting for you in episodes/ (watch it before uploading anything)."]
+          "rendered = an episode is waiting for you in episodes/ (watch it before uploading anything). "
+          "Its episodes/<slug>/publish/publish.md has the title, description and cover; then run tools.publish.approve "
+          "and tools.publish.upload (uploads are always private)."]
     REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -89,6 +92,7 @@ def main():
     ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--restage", type=int, default=1)
     ap.add_argument("--retry-failed", action="store_true")
+    ap.add_argument("--no-pack", action="store_true", help="skip the publish pack (title, description, cover) after a render")
     a = ap.parse_args()
 
     from tools.gauntlet import make, run   # imported late: ensure_utf8 must run first on Windows
@@ -123,6 +127,13 @@ def main():
             ep = make.make(sd, a.res, a.samples, a.restage, log)
             s["episode"], s["status"] = str(ep), "rendered"
             s["note"] = "" if ok else "draft of an unshipped script"
+            if ok and not a.no_pack:
+                from tools.publish import pack
+                log("  publish pack")
+                pub = pack.pack(Path(ep), log=log)
+                s["publish"] = str(pub / "publish.md")
+                s["note"] = "pack ready for your approval" if json.loads((pub / "metadata.json").read_text(
+                    encoding="utf-8"))["pack_ready"] else "pack needs a look (see publish.md)"
         except KeyboardInterrupt:
             log("interrupted: progress saved")
             save_state(st)

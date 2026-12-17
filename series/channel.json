@@ -1,0 +1,11 @@
+{
+ "_made_for_kids_note": "The audience is 8-14 with cartoon characters, so YouTube and COPPA treat it as made for kids. Leaving this true is the legally safe setting. Its effects: comments, the notification bell and personalised ads are off, and RPM is lower. Changing it is your decision, not the pipeline's.",
+ "made_for_kids": true,
+ "_synthetic_note": "Disclosure is needed only for realistic synthetic content: real-looking people, places or events. A stylised cartoon with AI voices for fictional characters is not realistic, so this stays false. Set it to true if the series ever clones a real person's voice or shows realistic scenes.",
+ "contains_synthetic_media": false,
+ "category_id": "1",
+ "language": "pt-BR",
+ "description_footer": "",
+ "_playlists_note": "Playlist ids from Studio (the part after list=). Use a series name as the key to send its episodes to that playlist; 'default' catches the rest. Empty means no playlist.",
+ "playlists": {"default": ""}
+}

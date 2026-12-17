@@ -11,8 +11,10 @@ out/
 data/
 episodes/**/*.mp4
 episodes/**/*_frames/
+episodes/**/*_stills/
 assets/avatar/
 assets/textures/
 .venv/
 logs/
 series/backlog_state.json
+secrets/

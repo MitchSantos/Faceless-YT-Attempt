@@ -1,0 +1,41 @@
+{
+ "snippet": {
+  "title": "Ele mandou o bichinho vigiar a porta… e se deu mal",
+  "description": "O Pip mandou o Bop vigiar a casinha: ninguém passa! Será que nem o dono consegue entrar?\n\n#cubopolis #animacao #humor",
+  "tags": [
+   "Cubópolis",
+   "cubopolis",
+   "Pip",
+   "Bop",
+   "Bento",
+   "Moss",
+   "animação",
+   "história",
+   "guardinha de confete",
+   "animação infantil"
+  ],
+  "categoryId": "1",
+  "defaultLanguage": "pt-BR",
+  "defaultAudioLanguage": "pt-BR"
+ },
+ "status": {
+  "privacyStatus": "private",
+  "selfDeclaredMadeForKids": true,
+  "containsSyntheticMedia": false,
+  "embeddable": true,
+  "license": "youtube"
+ },
+ "video": "episodes/o-bop-n-o-deixa-ningu-m-passar/video.mp4",
+ "video_sha256": "cf7f6c1607222a735f9f4f07a60b01d8bcf07bc9b73fe5241ae243ae73520eb3",
+ "thumbnail": "episodes/o-bop-n-o-deixa-ningu-m-passar/publish/thumb.png",
+ "playlist": "",
+ "alt_titles": [
+  "Quem tenta passar pelo Bop vira confete (até o dono!)",
+  "O Pip arrumou um guarda de confete pra casinha"
+ ],
+ "is_short": true,
+ "pack_ready": true,
+ "script_shipped": false,
+ "episode_ready": false,
+ "packed_at": "2026-12-17T02:05:42"
+}

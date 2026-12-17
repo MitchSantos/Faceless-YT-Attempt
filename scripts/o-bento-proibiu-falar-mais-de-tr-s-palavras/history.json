@@ -1,0 +1,3107 @@
+{
+  "premise": "Em Cub\u00f3polis, cada prefeito pode criar UMA regra. O Bento virou prefeito e escolheu a pior regra poss\u00edvel, e ela se volta contra ele.",
+  "winner": 2,
+  "variants": [
+    {
+      "angle": "A strange rule of the town (everyone gets one power, one wish, one rule) and the one kid it goes wrong for; twist ending set up in the first 10 seconds.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "O Bento criou uma regra contra rir",
+            "premise": "O Bento se declara prefeito e cria a regra \"quem rir, cai\". A pra\u00e7a inteira vai parar no ch\u00e3o, at\u00e9 a Lumi usar contra ele a risada de vit\u00f3ria que ele n\u00e3o consegue segurar.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, quem ri cai duro no ch\u00e3o.",
+                "action": "Close-up: Pip, na fonte, solta uma gargalhada e na hora \u00e9 derrubado de costas. A c\u00e2mera treme.",
+                "delivery": "[dramatic]",
+                "keyword": "cai",
+                "sfx": "risada cortada + tombo seco",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Culpa do Bento. Ningu\u00e9m votou, mas ele \u00e9 prefeito.",
+                "action": "Snap zoom, c\u00e2mera baixa (plano de her\u00f3i): Bento na porta da loja, posando de 'present', bigode empinado.",
+                "delivery": "[storyteller, slightly ironic]",
+                "keyword": "prefeito",
+                "sfx": "fanfarra curta e desafinada"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E todo prefeito de Cub\u00f3polis pode criar uma regra. S\u00f3 uma.",
+                "action": "Plano aberto da pra\u00e7a: um feixe de luz desce do c\u00e9u bem em cima do Bento.",
+                "delivery": "[mysterious]",
+                "keyword": "regra",
+                "sfx": "coro celestial"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Chega de bagun\u00e7a! A partir de hoje, quem rir... CAI! Hohohoho!",
+                "action": "Bento no centro, de bra\u00e7os para cima, com uma aura brilhando em volta. Ele joga a cabe\u00e7a para tr\u00e1s numa risada de vit\u00f3ria enorme.",
+                "delivery": "[theatrical] [laughs triumphantly]",
+                "keyword": "rir",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A regra vale pra todo mundo. Sem exce\u00e7\u00e3o.",
+                "action": "Um anel de onda de choque sai do Bento e varre a pra\u00e7a inteira; flash branco.",
+                "delivery": "[serious, slow]",
+                "keyword": "exce\u00e7\u00e3o",
+                "sfx": "whoom da onda de choque",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "F\u00e1cil, mano! \u00c9 s\u00f3 nunca mais achar gra\u00e7a de nada.",
+                "action": "Pip vai at\u00e9 o centro e aponta para o c\u00e9u, confiante, com os \u00f3culos na testa.",
+                "delivery": "[confident, fast]",
+                "keyword": "gra\u00e7a",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Teu cabelo. Br\u00f3colis.",
+                "action": "Moss chega do lado do Pip e solta a frase sem express\u00e3o. Corta para o Pip: ele segura a risada, solta um ronco de riso e cai de costas na hora.",
+                "delivery": "[flat, slow]",
+                "keyword": "Br\u00f3colis",
+                "sfx": "ronco de riso + tombo",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+                "action": "Plano aberto: Pip e Lumi deitados de costas perto da fonte; s\u00f3 o Moss continua de p\u00e9, piscando, sem express\u00e3o.",
+                "delivery": "[storyteller]",
+                "keyword": "ch\u00e3o",
+                "sfx": "tombos em sequ\u00eancia"
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+                "action": "Lumi se levanta toda decidida, solta uma risadinha no meio da frase e cai de costas de novo.",
+                "delivery": "[indignant] [giggles]",
+                "keyword": "ri",
+                "sfx": "tombo",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Bento",
+                "line": "Sil\u00eancio. Ordem. Que cidade perfeita.",
+                "action": "Bento anda at\u00e9 o centro entre os corpos deitados, de sobrancelhas erguidas e m\u00e3os para frente, satisfeito.",
+                "delivery": "[pompous, savoring]",
+                "keyword": "perfeita",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A\u00ed a Lumi lembrou de um detalhe.",
+                "action": "Close-up: Lumi se levanta devagar, pisca e ergue as sobrancelhas, com o la\u00e7o de bloco balan\u00e7ando.",
+                "delivery": "[conspiratorial]",
+                "keyword": "detalhe",
+                "sfx": "plim"
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Parab\u00e9ns, prefeito! O senhor venceu todo mundo!",
+                "action": "Lumi vai at\u00e9 o Bento e estende a m\u00e3o para ele com um sorriso enorme.",
+                "delivery": "[bright, sweet]",
+                "keyword": "venceu",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Venci, n\u00e9? Hohohoho\u2014",
+                "action": "C\u00e2mera baixa no Bento, que joga a cabe\u00e7a para tr\u00e1s na mesma risada de vit\u00f3ria. Snap zoom e ele cai de costas, com a c\u00e2mera tremendo.",
+                "delivery": "[laughs triumphantly] then [cut off]",
+                "keyword": "Venci",
+                "sfx": "tombo enorme",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+                "action": "Plano conjunto: Pip e Lumi de bochecha estufada, segurando a risada com toda a for\u00e7a. O Bop pula, estufa e ESTOURA confete em cima do Bento ca\u00eddo. O Moss s\u00f3 pisca.",
+                "delivery": "[deadpan]",
+                "keyword": "rir",
+                "sfx": "guincho do Bop + estouro de confete",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 47.2,
+            "fails": [
+              "hook too slow: first beat ends at 3.22s / 7 words"
+            ],
+            "warnings": [
+              "static beat 11.55-16.43s: nothing new on screen for 4.9s",
+              "static beat 20.17-24.33s: nothing new on screen for 4.2s"
+            ]
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 3.22s / 7 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "O Bento criou uma regra contra rir",
+            "premise": "O Bento vira prefeito e cria a regra \"quem rir, cai\"; a pra\u00e7a inteira vai parar no ch\u00e3o, at\u00e9 a Lumi usar contra ele a risada de vit\u00f3ria que ele n\u00e3o consegue segurar.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "Quem ri aqui, cai.",
+                "action": "Close-up: Pip, na fonte, solta uma gargalhada e na hora \u00e9 derrubado de costas. A c\u00e2mera treme.",
+                "delivery": "[dramatic]",
+                "keyword": "cai",
+                "sfx": "risada cortada + tombo seco",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Culpa do Bento. Ningu\u00e9m votou, mas ele \u00e9 prefeito.",
+                "action": "Snap zoom, c\u00e2mera baixa (plano de her\u00f3i): Bento na porta da loja, posando de 'present', bigode empinado.",
+                "delivery": "[storyteller, slightly ironic]",
+                "keyword": "prefeito",
+                "sfx": "fanfarra curta e desafinada"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Todo prefeito daqui pode criar uma regra. S\u00f3 uma.",
+                "action": "Plano aberto da pra\u00e7a: um feixe de luz desce do c\u00e9u bem em cima do Bento.",
+                "delivery": "[mysterious]",
+                "keyword": "regra",
+                "sfx": "coro celestial"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Chega de bagun\u00e7a! A partir de hoje, quem rir... CAI! Hohohoho!",
+                "action": "Bento no centro, de bra\u00e7os para cima, com uma aura brilhando em volta. Ele joga a cabe\u00e7a para tr\u00e1s numa risada de vit\u00f3ria enorme.",
+                "delivery": "[theatrical] [laughs triumphantly]",
+                "keyword": "rir",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A regra vale pra todo mundo. Sem exce\u00e7\u00e3o.",
+                "action": "Um anel de onda de choque sai do Bento e varre a pra\u00e7a inteira; flash branco.",
+                "delivery": "[serious, slow]",
+                "keyword": "exce\u00e7\u00e3o",
+                "sfx": "whoom da onda de choque",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "F\u00e1cil, mano! \u00c9 s\u00f3 nunca mais achar gra\u00e7a de nada.",
+                "action": "Pip vai at\u00e9 o centro e aponta para o c\u00e9u, confiante, com os \u00f3culos na testa.",
+                "delivery": "[confident, fast]",
+                "keyword": "gra\u00e7a",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Teu cabelo. Br\u00f3colis.",
+                "action": "Moss chega do lado do Pip e solta a frase sem express\u00e3o. Corta para o Pip: ele segura a risada, solta um ronco de riso e cai de costas na hora.",
+                "delivery": "[flat, slow]",
+                "keyword": "Br\u00f3colis",
+                "sfx": "ronco de riso + tombo",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+                "action": "Plano aberto: Pip e Lumi deitados de costas perto da fonte; s\u00f3 o Moss continua de p\u00e9, piscando, sem express\u00e3o.",
+                "delivery": "[storyteller]",
+                "keyword": "ch\u00e3o",
+                "sfx": "tombos em sequ\u00eancia"
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+                "action": "Lumi se levanta toda decidida, solta uma risadinha no meio da frase e cai de costas de novo.",
+                "delivery": "[indignant] [giggles]",
+                "keyword": "ri",
+                "sfx": "tombo",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Bento",
+                "line": "Sil\u00eancio. Ordem. Que cidade perfeita.",
+                "action": "Bento anda at\u00e9 o centro, passando por Pip e Lumi deitados, de sobrancelhas erguidas e m\u00e3os para frente, satisfeito.",
+                "delivery": "[pompous, savoring]",
+                "keyword": "perfeita",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A\u00ed a Lumi lembrou de um detalhe.",
+                "action": "Close-up: Lumi se levanta devagar, pisca e ergue as sobrancelhas, com o la\u00e7o de bloco balan\u00e7ando.",
+                "delivery": "[conspiratorial]",
+                "keyword": "detalhe",
+                "sfx": "plim"
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Parab\u00e9ns, prefeito! O senhor venceu todo mundo!",
+                "action": "Lumi vai at\u00e9 o Bento e estende a m\u00e3o para ele com um sorriso enorme.",
+                "delivery": "[bright, sweet]",
+                "keyword": "venceu",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Venci, n\u00e9? Hohohoho\u2014",
+                "action": "C\u00e2mera baixa no Bento, que joga a cabe\u00e7a para tr\u00e1s na mesma risada de vit\u00f3ria. Snap zoom e ele cai de costas, com a c\u00e2mera tremendo.",
+                "delivery": "[laughs triumphantly] then [cut off]",
+                "keyword": "Venci",
+                "sfx": "tombo enorme",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+                "action": "Plano conjunto: Pip e Lumi de bochecha estufada, segurando a risada com toda a for\u00e7a, ao lado do Bento ca\u00eddo. O Bop pula, estufa e ESTOURA confete em cima do Bento.",
+                "delivery": "[deadpan]",
+                "keyword": "rir",
+                "sfx": "guincho do Bop + estouro de confete",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 45.2,
+            "fails": [],
+            "warnings": [
+              "static beat 9.47-14.35s: nothing new on screen for 4.9s",
+              "static beat 18.08-22.25s: nothing new on screen for 4.2s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 6,
+              "swipe_reason": "O gancho funciona: o Pip ri e cai no segundo 1. Mas a\u00ed o narrador para a hist\u00f3ria pra explicar o mundo (\"Culpa do Bento...\", \"Todo prefeito daqui pode criar uma regra\"). Depois o Bento anuncia uma regra que a crian\u00e7a j\u00e1 viu no primeiro segundo. S\u00e3o uns 12 segundos sem nada novo acontecendo, e \u00e9 a\u00ed que o garoto de 11 anos sai do v\u00eddeo.",
+              "issues": [
+                {
+                  "quote": "Todo prefeito daqui pode criar uma regra. S\u00f3 uma.",
+                  "problem": "Gancho lento. O narrador para a hist\u00f3ria pra explicar o mundo, e logo depois o Bento repete com \"quem rir... CAI!\" a regra que o gancho j\u00e1 mostrou. De 01.97 a 14.35 a situa\u00e7\u00e3o n\u00e3o muda, s\u00f3 se repete.",
+                  "fix": "Juntar tudo numa fala e j\u00e1 cortar pro Pip. [01.97] Narrador: \"Culpa do Bento: virou prefeito sem ningu\u00e9m votar, e prefeito aqui escolhe uma regra.\" [04.50] Bento [bra\u00e7os pra cima]: \"Rir agora derruba! Hohohoho!\" [onda de choque]. Em seguida, direto pro \"F\u00e1cil, mano!\" do Pip. A risada do Bento continua plantada pra virada, e a hist\u00f3ria ganha uns 8 segundos.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "A regra vale pra todo mundo. Sem exce\u00e7\u00e3o.",
+                  "problem": "Essa fala entrega a virada. Junto com o \"Hohohoho\" que o Bento j\u00e1 soltou, qualquer crian\u00e7a percebe aos 15 segundos que ele vai acabar caindo. No final ela s\u00f3 confirma o que j\u00e1 esperava.",
+                  "fix": "Fazer o Bento achar que est\u00e1 protegido. Bento [convencido]: \"Ah, e prefeito n\u00e3o conta, n\u00e9? \u00d3bvio.\" [onda de choque]. Assim, quando ele cai no fim, a surpresa \u00e9 dele e tamb\u00e9m de quem est\u00e1 assistindo.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "A\u00ed a Lumi lembrou de um detalhe.",
+                  "problem": "N\u00e3o tem protagonista nem desejo. O Pip come\u00e7a a hist\u00f3ria e sai de cena, e a Lumi vira a hero\u00edna do nada. O \"detalhe\" \u00e9 vago, e o plano dela aparece sem nenhum motivo mostrado na tela.",
+                  "fix": "Trocar pela Lumi ca\u00edda, com o plano dito em voz alta. Lumi [do ch\u00e3o, cochichando]: \"Pip... o prefeito tamb\u00e9m ri. E ri alto.\" Pip [cochichando]: \"Vai l\u00e1.\" Isso d\u00e1 a ela um objetivo claro: derrubar o Bento com a pr\u00f3pria regra.",
+                  "severity": "major"
+                }
+              ],
+              "best_line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+              "score": 5,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "\"Teu cabelo. Br\u00f3colis.\"",
+                  "\"Venci, n\u00e9? Hohohoho\u2014\""
+                ],
+                "confusing": [
+                  "\"F\u00e1cil, mano! \u00c9 s\u00f3 nunca mais achar gra\u00e7a de nada.\"",
+                  "\"Todo prefeito daqui pode criar uma regra. S\u00f3 uma.\""
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Mano, o come\u00e7o j\u00e1 prende: o cara ri e cai, e eu quero saber por qu\u00ea. O \\\"Teu cabelo. Br\u00f3colis.\\\" seco foi bom, e o prefeito caindo na pr\u00f3pria regra no final foi uma vingan\u00e7a perfeita. A parte da explica\u00e7\u00e3o do meio demora um pouco, mas eu ia ver a parte 2."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Teu cabelo. Br\u00f3colis.",
+                  "Venci, n\u00e9? Hohohoho\u2014"
+                ],
+                "confusing": [
+                  "F\u00e1cil, mano! \u00c9 s\u00f3 nunca mais achar gra\u00e7a de nada.",
+                  "Todo prefeito daqui pode criar uma regra. S\u00f3 uma.",
+                  "O problema \u00e9 que ningu\u00e9m podia rir disso."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Aaah, o come\u00e7o j\u00e1 tem o cara caindo de costas, ent\u00e3o fiquei. O Bento rindo e caindo sozinho foi o melhor, porque o prefeito chato se deu mal! O final com o confete eu achei meio confuso, mas quero ver a parte 2."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Venci, n\u00e9? Hohohoho\u2014",
+                  "Teu cabelo. Br\u00f3colis."
+                ],
+                "confusing": [
+                  "F\u00e1cil, mano! \u00c9 s\u00f3 nunca mais achar gra\u00e7a de nada.",
+                  "Todo prefeito daqui pode criar uma regra. S\u00f3 uma."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de perigoso, nada de venda, nada de susto. \u00c9 s\u00f3 pastel\u00e3o de jogo, ningu\u00e9m se machuca de verdade. A abertura \"Quem ri aqui, cai.\" prende logo, e a virada do prefeito caindo na pr\u00f3pria regra funciona. S\u00f3 d\u00e1 uma leve sensa\u00e7\u00e3o de f\u00f3rmula de Shorts, e o \"F\u00e1cil, mano!\" soa um pouco de dublagem. Na repeti\u00e7\u00e3o eu aceito numa boa, e meu filho ia querer ver a parte 2."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 5/10",
+              "editor predicts a swipe at 6s of 45.2s",
+              "editor has 3 fatal/major issue(s) open: \"Todo prefeito daqui pode criar uma regra\"; \"A regra vale pra todo mundo. Sem exce\u00e7\u00e3o\"; \"A\u00ed a Lumi lembrou de um detalhe.\""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "O Bento criou uma regra contra rir",
+            "premise": "O Bento vira prefeito, pro\u00edbe rir e se coloca fora da regra, mas a Lumi percebe que prefeito s\u00f3 pode criar UMA regra, e a exce\u00e7\u00e3o dele nunca valeu.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Pip",
+              "Moss",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "Quem ri aqui, cai.",
+                "action": "Close-up: Pip, na fonte, solta uma gargalhada e na hora cai de costas. A c\u00e2mera treme.",
+                "delivery": "[dramatic]",
+                "keyword": "cai",
+                "sfx": "risada cortada + tombo seco",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+                "action": "Whip pan at\u00e9 a porta da loja. C\u00e2mera baixa (plano de her\u00f3i): Bento faz a pose 'present', de bigode empinado.",
+                "delivery": "[storyteller, ironic]",
+                "keyword": "prefeito",
+                "sfx": "fanfarra curta e desafinada"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                "action": "Plano aberto: um feixe de luz desce do c\u00e9u em cima do Bento, que aponta para cima, todo orgulhoso.",
+                "delivery": "[mysterious, stress 'UMA']",
+                "keyword": "UMA",
+                "sfx": "coro celestial"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Hohohoho! Quem rir, cai! Ah, e prefeito n\u00e3o conta. \u00d3bvio.",
+                "action": "Bento no centro, de bra\u00e7os para cima e com uma aura brilhando em volta. No '\u00d3bvio' ele pisca, e um anel de onda de choque sai dele e varre a pra\u00e7a.",
+                "delivery": "[theatrical] [laughs triumphantly] then [smug]",
+                "keyword": "conta",
+                "sfx": "whoom da onda de choque",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Relaxa. Eu sou um cara s\u00e9rio.",
+                "action": "Pip se levanta perto da fonte e faz cara de dur\u00e3o, de sobrancelhas baixas e \u00f3culos na testa.",
+                "delivery": "[fake serious]",
+                "keyword": "s\u00e9rio",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Teu cabelo. Br\u00f3colis.",
+                "action": "Moss chega do lado do Pip e fala sem nenhuma express\u00e3o. Corta para o Pip, que estufa as bochechas, solta um ronco de riso e cai de costas.",
+                "delivery": "[flat, slow]",
+                "keyword": "Br\u00f3colis",
+                "sfx": "ronco de riso + tombo",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+                "action": "Lumi corre at\u00e9 o centro, indignada e de m\u00e3os na cintura. Solta uma risadinha e cai de costas, com o la\u00e7o de bloco balan\u00e7ando.",
+                "delivery": "[indignant] [giggles]",
+                "keyword": "ri",
+                "sfx": "tombo",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+                "action": "Plano aberto de cima: Pip e Lumi deitados perto da fonte. S\u00f3 o Moss continua de p\u00e9, piscando. O Bop pula entre eles.",
+                "delivery": "[storyteller]",
+                "keyword": "ch\u00e3o",
+                "sfx": "tombos em sequ\u00eancia + guincho do Bop"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Sil\u00eancio. Ordem. Que cidade perfeita.",
+                "action": "Bento passeia pelo centro, passando por cima dos dois deitados, de sobrancelhas erguidas e m\u00e3os estendidas, saboreando o momento.",
+                "delivery": "[pompous, savoring]",
+                "keyword": "perfeita",
+                "sfx": ""
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip... ele criou DUAS regras. S\u00f3 vale uma.",
+                "action": "Close-up no ch\u00e3o: Lumi, ainda deitada, vira a cabe\u00e7a para o Pip e cochicha. Ela ergue as sobrancelhas.",
+                "delivery": "[whispers, certain]",
+                "keyword": "DUAS",
+                "sfx": "plim"
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Vai l\u00e1.",
+                "action": "Rea\u00e7\u00e3o: Pip arregala os olhos, entende tudo e faz que sim com a cabe\u00e7a, devagar.",
+                "delivery": "[whispers, impressed]",
+                "keyword": "Vai",
+                "sfx": ""
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Parab\u00e9ns, prefeito! O senhor venceu todo mundo!",
+                "action": "Lumi se levanta, vai at\u00e9 o Bento e estende a m\u00e3o para ele, com um sorriso enorme.",
+                "delivery": "[bright, sweet]",
+                "keyword": "venceu",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Venci, n\u00e9? Hohohoho\u2014",
+                "action": "C\u00e2mera baixa no Bento, que joga a cabe\u00e7a para tr\u00e1s na mesma risada de vit\u00f3ria. Snap zoom: ele cai de costas e a c\u00e2mera treme.",
+                "delivery": "[laughs triumphantly] then [cut off]",
+                "keyword": "Venci",
+                "sfx": "tombo enorme",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Bento",
+                "line": "Mas... prefeito n\u00e3o conta!",
+                "action": "Close-up: Bento deitado de costas, de bigode torto, piscando sem acreditar.",
+                "delivery": "[outraged, deflating]",
+                "keyword": "prefeito",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Contou.",
+                "action": "Corte seco: Moss de p\u00e9 ao lado dele, olhando para baixo sem express\u00e3o.",
+                "delivery": "[flat]",
+                "keyword": "Contou",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+                "action": "Plano conjunto: Pip e Lumi de bochechas estufadas, segurando a risada. O Bop pula, estufa e ESTOURA em confete. Os dois explodem de rir e caem de costas ao lado do Bento.",
+                "delivery": "[deadpan]",
+                "keyword": "rir",
+                "sfx": "guincho do Bop + estouro de confete + dois tombos",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 41.9,
+            "fails": [],
+            "warnings": [
+              "static beat 8.53-13.0s: nothing new on screen for 4.5s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 8,
+              "swipe_reason": "O gancho de 0 a 1,87 s funciona: algu\u00e9m ri e cai na hora. Depois disso, o narrador passa uns 11 segundos explicando o mundo. Primeiro vem o Bento virando prefeito, depois a regra de \"S\u00f3 UMA\" com coro celestial e por fim o Bento repetindo a regra que a crian\u00e7a j\u00e1 entendeu no primeiro segundo. Por volta dos 8 s nada de novo aconteceu desde a queda do Pip, e um menino de 11 anos sai do v\u00eddeo antes de chegar a piada do br\u00f3colis.",
+              "issues": [
+                {
+                  "quote": "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                  "problem": "O gancho \u00e9 bom, mas logo em seguida vem um narrador montando o mundo. Entre 1,87 s e 13 s a regra aparece duas vezes (\"Quem ri aqui, cai\" e \"Quem rir, cai!\") e a hist\u00f3ria fica parada. A informa\u00e7\u00e3o \"S\u00f3 UMA\" \u00e9 necess\u00e1ria para a virada, mas ocupa um bloco inteiro de 3 segundos com feixe de luz. Isso \u00e9 um gancho lento depois do gancho.",
+                  "fix": "Juntar os blocos 2 e 3 numa fala s\u00f3 do narrador: \"Aqui todo prefeito cria UMA regra. O Bento criou essa.\" Depois disso, o Bento fala s\u00f3 o que \u00e9 novo: \"Hohohoho! Ah, e prefeito n\u00e3o conta. \u00d3bvio.\" A prepara\u00e7\u00e3o cai de 11 s para uns 6 s e a piada do br\u00f3colis chega antes dos 10 s.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+                  "problem": "Cair n\u00e3o custa nada. O Pip cai e se levanta sozinho aos 13 s, ent\u00e3o ningu\u00e9m precisa derrubar o Bento. O plano da Lumi vira uma travessura, n\u00e3o uma vingan\u00e7a. Ningu\u00e9m tem um objetivo claro e as quedas em sequ\u00eancia n\u00e3o mudam a situa\u00e7\u00e3o.",
+                  "fix": "Dar um custo \u00e0 queda logo no gancho e voltar a ele aqui. No gancho: \"Quem ri aqui, cai. E fica no ch\u00e3o at\u00e9 algu\u00e9m trope\u00e7ar em voc\u00ea.\" Aqui: \"Em dez minutos, a pra\u00e7a inteira tava no ch\u00e3o. E ningu\u00e9m conseguia levantar.\" Na tela, o Pip e a Lumi tentam se erguer e voltam a cair. A Lumi passa a ter um objetivo: sair do ch\u00e3o. Ela s\u00f3 se levanta aos 30 s porque o Bento trope\u00e7a nela.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Plano aberto de cima: Pip e Lumi deitados perto da fonte. S\u00f3 o Moss continua de p\u00e9, piscando.",
+                  "problem": "O narrador diz \"a pra\u00e7a inteira\", mas a tela mostra s\u00f3 duas pessoas no ch\u00e3o. Numa anima\u00e7\u00e3o simples, a frase vira mentira visual e o exagero perde a gra\u00e7a.",
+                  "fix": "Plano aberto de cima: a pra\u00e7a cheia de moradores de bloco ca\u00eddos de costas, incluindo o Pip e a Lumi perto da fonte. S\u00f3 o Moss continua de p\u00e9 no meio, piscando.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pip... ele criou DUAS regras. S\u00f3 vale uma.",
+                  "Venci, n\u00e9? Hohohoho\u2014"
+                ],
+                "confusing": [
+                  "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+                  "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                  "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Mano, o come\u00e7o prende: o Pip rindo e caindo j\u00e1 na primeira fala, ent\u00e3o fiquei. O Bento todo confiante falando \"prefeito n\u00e3o conta\" e caindo na pr\u00f3pria regra me pegou, porque ele se achava esperto e se deu mal. A Lumi fingindo bajular ele foi esperta. Eu veria a parte 2. A narra\u00e7\u00e3o tem uns trechos meio de gringo (\"Virou prefeito sem ningu\u00e9m votar\"), e a parte do meio demora um pouquinho. Mesmo assim eu n\u00e3o pulei."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Teu cabelo. Br\u00f3colis.",
+                  "Venci, n\u00e9? Hohohoho\u2014"
+                ],
+                "confusing": [
+                  "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                  "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Come\u00e7ou bem, o Pip caindo na fonte j\u00e1 prendeu. O Bento chato caindo no final foi bom, e o Bop estourando em confete tamb\u00e9m. Mas tem muita conversa no meio e a parte das \"duas regras\" eu n\u00e3o entendi direito. Ainda assim fiquei at\u00e9 o fim."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+                  "Venci, n\u00e9? Hohohoho\u2014"
+                ],
+                "confusing": [
+                  "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+                  "Teu cabelo. Br\u00f3colis.",
+                  "Pip... ele criou DUAS regras. S\u00f3 vale uma."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de perigoso, sem compra e sem susto. As quedas s\u00e3o cartunescas e o prefeito mand\u00e3o se d\u00e1 mal no fim, o que \u00e9 ok. A piada do \"prefeito n\u00e3o conta\" \u00e9 esperta e d\u00e1 pra uma crian\u00e7a de 9 anos entender. O Moss falar \"Teu cabelo. Br\u00f3colis.\" \u00e9 uma zoadinha leve, sem maldade. A narra\u00e7\u00e3o soa um pouco dublada em \"Culpa do Bento\", mas nada grave. Eu aceitaria na repeti\u00e7\u00e3o e deixaria passar o pr\u00f3ximo epis\u00f3dio."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 8s of 41.9s",
+              "editor has 2 fatal/major issue(s) open: \"E prefeito aqui cria uma regra. S\u00f3 UMA.\"; \"Em dez minutos, a pra\u00e7a inteira estava n\""
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "O Bento criou uma regra contra rir",
+          "premise": "O Bento vira prefeito, pro\u00edbe rir e se coloca fora da regra, mas a Lumi percebe que prefeito s\u00f3 pode criar UMA regra, e a exce\u00e7\u00e3o dele nunca valeu.",
+          "game": "cubopolis",
+          "mode": "story",
+          "series": "",
+          "part": 1,
+          "set": "square",
+          "cast": [
+            "Pip",
+            "Moss",
+            "Lumi",
+            "Bento"
+          ],
+          "ending": "twist",
+          "beats": [
+            {
+              "speaker": "Narrador",
+              "line": "Quem ri aqui, cai.",
+              "action": "Close-up: Pip, na fonte, solta uma gargalhada e na hora cai de costas. A c\u00e2mera treme.",
+              "delivery": "[dramatic]",
+              "keyword": "cai",
+              "sfx": "risada cortada + tombo seco",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+              "action": "Whip pan at\u00e9 a porta da loja. C\u00e2mera baixa (plano de her\u00f3i): Bento faz a pose 'present', de bigode empinado.",
+              "delivery": "[storyteller, ironic]",
+              "keyword": "prefeito",
+              "sfx": "fanfarra curta e desafinada"
+            },
+            {
+              "speaker": "Narrador",
+              "line": "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+              "action": "Plano aberto: um feixe de luz desce do c\u00e9u em cima do Bento, que aponta para cima, todo orgulhoso.",
+              "delivery": "[mysterious, stress 'UMA']",
+              "keyword": "UMA",
+              "sfx": "coro celestial"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Hohohoho! Quem rir, cai! Ah, e prefeito n\u00e3o conta. \u00d3bvio.",
+              "action": "Bento no centro, de bra\u00e7os para cima e com uma aura brilhando em volta. No '\u00d3bvio' ele pisca, e um anel de onda de choque sai dele e varre a pra\u00e7a.",
+              "delivery": "[theatrical] [laughs triumphantly] then [smug]",
+              "keyword": "conta",
+              "sfx": "whoom da onda de choque",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Relaxa. Eu sou um cara s\u00e9rio.",
+              "action": "Pip se levanta perto da fonte e faz cara de dur\u00e3o, de sobrancelhas baixas e \u00f3culos na testa.",
+              "delivery": "[fake serious]",
+              "keyword": "s\u00e9rio",
+              "sfx": ""
+            },
+            {
+              "speaker": "Moss",
+              "line": "Teu cabelo. Br\u00f3colis.",
+              "action": "Moss chega do lado do Pip e fala sem nenhuma express\u00e3o. Corta para o Pip, que estufa as bochechas, solta um ronco de riso e cai de costas.",
+              "delivery": "[flat, slow]",
+              "keyword": "Br\u00f3colis",
+              "sfx": "ronco de riso + tombo",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+              "action": "Lumi corre at\u00e9 o centro, indignada e de m\u00e3os na cintura. Solta uma risadinha e cai de costas, com o la\u00e7o de bloco balan\u00e7ando.",
+              "delivery": "[indignant] [giggles]",
+              "keyword": "ri",
+              "sfx": "tombo",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+              "action": "Plano aberto de cima: Pip e Lumi deitados perto da fonte. S\u00f3 o Moss continua de p\u00e9, piscando. O Bop pula entre eles.",
+              "delivery": "[storyteller]",
+              "keyword": "ch\u00e3o",
+              "sfx": "tombos em sequ\u00eancia + guincho do Bop"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Sil\u00eancio. Ordem. Que cidade perfeita.",
+              "action": "Bento passeia pelo centro, passando por cima dos dois deitados, de sobrancelhas erguidas e m\u00e3os estendidas, saboreando o momento.",
+              "delivery": "[pompous, savoring]",
+              "keyword": "perfeita",
+              "sfx": ""
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Pip... ele criou DUAS regras. S\u00f3 vale uma.",
+              "action": "Close-up no ch\u00e3o: Lumi, ainda deitada, vira a cabe\u00e7a para o Pip e cochicha. Ela ergue as sobrancelhas.",
+              "delivery": "[whispers, certain]",
+              "keyword": "DUAS",
+              "sfx": "plim"
+            },
+            {
+              "speaker": "Pip",
+              "line": "...Vai l\u00e1.",
+              "action": "Rea\u00e7\u00e3o: Pip arregala os olhos, entende tudo e faz que sim com a cabe\u00e7a, devagar.",
+              "delivery": "[whispers, impressed]",
+              "keyword": "Vai",
+              "sfx": ""
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Parab\u00e9ns, prefeito! O senhor venceu todo mundo!",
+              "action": "Lumi se levanta, vai at\u00e9 o Bento e estende a m\u00e3o para ele, com um sorriso enorme.",
+              "delivery": "[bright, sweet]",
+              "keyword": "venceu",
+              "sfx": ""
+            },
+            {
+              "speaker": "Bento",
+              "line": "Venci, n\u00e9? Hohohoho\u2014",
+              "action": "C\u00e2mera baixa no Bento, que joga a cabe\u00e7a para tr\u00e1s na mesma risada de vit\u00f3ria. Snap zoom: ele cai de costas e a c\u00e2mera treme.",
+              "delivery": "[laughs triumphantly] then [cut off]",
+              "keyword": "Venci",
+              "sfx": "tombo enorme",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Bento",
+              "line": "Mas... prefeito n\u00e3o conta!",
+              "action": "Close-up: Bento deitado de costas, de bigode torto, piscando sem acreditar.",
+              "delivery": "[outraged, deflating]",
+              "keyword": "prefeito",
+              "sfx": ""
+            },
+            {
+              "speaker": "Moss",
+              "line": "Contou.",
+              "action": "Corte seco: Moss de p\u00e9 ao lado dele, olhando para baixo sem express\u00e3o.",
+              "delivery": "[flat]",
+              "keyword": "Contou",
+              "sfx": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Narrador",
+              "line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+              "action": "Plano conjunto: Pip e Lumi de bochechas estufadas, segurando a risada. O Bop pula, estufa e ESTOURA em confete. Os dois explodem de rir e caem de costas ao lado do Bento.",
+              "delivery": "[deadpan]",
+              "keyword": "rir",
+              "sfx": "guincho do Bop + estouro de confete + dois tombos",
+              "hold_after_s": 1
+            }
+          ],
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 41.9,
+          "fails": [],
+          "warnings": [
+            "static beat 8.53-13.0s: nothing new on screen for 4.5s"
+          ]
+        },
+        "review": {
+          "editor": {
+            "swipe_second": 8,
+            "swipe_reason": "O gancho de 0 a 1,87 s funciona: algu\u00e9m ri e cai na hora. Depois disso, o narrador passa uns 11 segundos explicando o mundo. Primeiro vem o Bento virando prefeito, depois a regra de \"S\u00f3 UMA\" com coro celestial e por fim o Bento repetindo a regra que a crian\u00e7a j\u00e1 entendeu no primeiro segundo. Por volta dos 8 s nada de novo aconteceu desde a queda do Pip, e um menino de 11 anos sai do v\u00eddeo antes de chegar a piada do br\u00f3colis.",
+            "issues": [
+              {
+                "quote": "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                "problem": "O gancho \u00e9 bom, mas logo em seguida vem um narrador montando o mundo. Entre 1,87 s e 13 s a regra aparece duas vezes (\"Quem ri aqui, cai\" e \"Quem rir, cai!\") e a hist\u00f3ria fica parada. A informa\u00e7\u00e3o \"S\u00f3 UMA\" \u00e9 necess\u00e1ria para a virada, mas ocupa um bloco inteiro de 3 segundos com feixe de luz. Isso \u00e9 um gancho lento depois do gancho.",
+                "fix": "Juntar os blocos 2 e 3 numa fala s\u00f3 do narrador: \"Aqui todo prefeito cria UMA regra. O Bento criou essa.\" Depois disso, o Bento fala s\u00f3 o que \u00e9 novo: \"Hohohoho! Ah, e prefeito n\u00e3o conta. \u00d3bvio.\" A prepara\u00e7\u00e3o cai de 11 s para uns 6 s e a piada do br\u00f3colis chega antes dos 10 s.",
+                "severity": "major"
+              },
+              {
+                "quote": "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o.",
+                "problem": "Cair n\u00e3o custa nada. O Pip cai e se levanta sozinho aos 13 s, ent\u00e3o ningu\u00e9m precisa derrubar o Bento. O plano da Lumi vira uma travessura, n\u00e3o uma vingan\u00e7a. Ningu\u00e9m tem um objetivo claro e as quedas em sequ\u00eancia n\u00e3o mudam a situa\u00e7\u00e3o.",
+                "fix": "Dar um custo \u00e0 queda logo no gancho e voltar a ele aqui. No gancho: \"Quem ri aqui, cai. E fica no ch\u00e3o at\u00e9 algu\u00e9m trope\u00e7ar em voc\u00ea.\" Aqui: \"Em dez minutos, a pra\u00e7a inteira tava no ch\u00e3o. E ningu\u00e9m conseguia levantar.\" Na tela, o Pip e a Lumi tentam se erguer e voltam a cair. A Lumi passa a ter um objetivo: sair do ch\u00e3o. Ela s\u00f3 se levanta aos 30 s porque o Bento trope\u00e7a nela.",
+                "severity": "major"
+              },
+              {
+                "quote": "Plano aberto de cima: Pip e Lumi deitados perto da fonte. S\u00f3 o Moss continua de p\u00e9, piscando.",
+                "problem": "O narrador diz \"a pra\u00e7a inteira\", mas a tela mostra s\u00f3 duas pessoas no ch\u00e3o. Numa anima\u00e7\u00e3o simples, a frase vira mentira visual e o exagero perde a gra\u00e7a.",
+                "fix": "Plano aberto de cima: a pra\u00e7a cheia de moradores de bloco ca\u00eddos de costas, incluindo o Pip e a Lumi perto da fonte. S\u00f3 o Moss continua de p\u00e9 no meio, piscando.",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "O problema \u00e9 que ningu\u00e9m podia rir disso.",
+            "score": 6,
+            "verdict": "rewrite",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Pip... ele criou DUAS regras. S\u00f3 vale uma.",
+                "Venci, n\u00e9? Hohohoho\u2014"
+              ],
+              "confusing": [
+                "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+                "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                "Em dez minutos, a pra\u00e7a inteira estava no ch\u00e3o."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Mano, o come\u00e7o prende: o Pip rindo e caindo j\u00e1 na primeira fala, ent\u00e3o fiquei. O Bento todo confiante falando \"prefeito n\u00e3o conta\" e caindo na pr\u00f3pria regra me pegou, porque ele se achava esperto e se deu mal. A Lumi fingindo bajular ele foi esperta. Eu veria a parte 2. A narra\u00e7\u00e3o tem uns trechos meio de gringo (\"Virou prefeito sem ningu\u00e9m votar\"), e a parte do meio demora um pouquinho. Mesmo assim eu n\u00e3o pulei."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Teu cabelo. Br\u00f3colis.",
+                "Venci, n\u00e9? Hohohoho\u2014"
+              ],
+              "confusing": [
+                "E prefeito aqui cria uma regra. S\u00f3 UMA.",
+                "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Come\u00e7ou bem, o Pip caindo na fonte j\u00e1 prendeu. O Bento chato caindo no final foi bom, e o Bop estourando em confete tamb\u00e9m. Mas tem muita conversa no meio e a parte das \"duas regras\" eu n\u00e3o entendi direito. Ainda assim fiquei at\u00e9 o fim."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Pera, eu nem ri! Eu s\u00f3... hihi\u2014",
+                "Venci, n\u00e9? Hohohoho\u2014"
+              ],
+              "confusing": [
+                "Culpa do Bento. Virou prefeito sem ningu\u00e9m votar.",
+                "Teu cabelo. Br\u00f3colis.",
+                "Pip... ele criou DUAS regras. S\u00f3 vale uma."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Nada de perigoso, sem compra e sem susto. As quedas s\u00e3o cartunescas e o prefeito mand\u00e3o se d\u00e1 mal no fim, o que \u00e9 ok. A piada do \"prefeito n\u00e3o conta\" \u00e9 esperta e d\u00e1 pra uma crian\u00e7a de 9 anos entender. O Moss falar \"Teu cabelo. Br\u00f3colis.\" \u00e9 uma zoadinha leve, sem maldade. A narra\u00e7\u00e3o soa um pouco dublada em \"Culpa do Bento\", mas nada grave. Eu aceitaria na repeti\u00e7\u00e3o e deixaria passar o pr\u00f3ximo epis\u00f3dio."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor: rewrite 6/10",
+            "editor predicts a swipe at 8s of 41.9s",
+            "editor has 2 fatal/major issue(s) open: \"E prefeito aqui cria uma regra. S\u00f3 UMA.\"; \"Em dez minutos, a pra\u00e7a inteira estava n\""
+          ]
+        }
+      }
+    },
+    {
+      "angle": "A kid discovers a secret ability or object; each use makes things bigger, and the cost shows up at the end. End on a cliffhanger question.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "A pior regra do prefeito Bento",
+            "premise": "O Bento vira prefeito e cria a regra \"quem rir na pra\u00e7a vai pro ch\u00e3o\", mas a regra entende errado: quando o Pip ri, s\u00e3o os outros que caem, e cada risada fica maior.",
+            "game": "cubopolis",
+            "mode": "story",
+            "set": "square",
+            "series": "A Regra do Prefeito",
+            "part": 1,
+            "cast": [
+              "Pip",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "cliffhanger",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "O Pip riu. A pra\u00e7a caiu.",
+                "keyword": "caiu",
+                "action": "Plano aberto da pra\u00e7a: o Pip, no centro, solta uma gargalhada. Um anel de onda de choque gigante sai dele, a c\u00e2mera treme, o Bento e a Lumi caem de costas e o Bop estoura em confete.",
+                "delivery": "[dramatic]",
+                "sfx": "gargalhada do Pip + estrondo da onda + estouro de confete",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Tudo por causa da regra do Bento.",
+                "keyword": "regra",
+                "action": "Whip pan at\u00e9 a porta da loja do Bento, mais cedo: o Bento, todo orgulhoso, estufa o peito na frente da porta.",
+                "delivery": "[storytelling]",
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, cada prefeito pode criar uma regra. S\u00f3 uma.",
+                "keyword": "uma",
+                "action": "Um feixe de luz desce do c\u00e9u sobre o Bento. Brilhos em volta dele. Ele faz pose de bra\u00e7os pra cima.",
+                "delivery": "[storytelling] [slow on the last words]",
+                "sfx": "coro m\u00e1gico subindo"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Quem rir na minha pra\u00e7a... vai pro ch\u00e3o!",
+                "keyword": "ch\u00e3o",
+                "action": "Contra-plong\u00e9e, plano de her\u00f3i: o Bento aponta pra frente com uma aura brilhando em volta. Uma onda de choque pequena sai dos p\u00e9s dele.",
+                "delivery": "[theatrical] [booming]",
+                "sfx": "trov\u00e3o leve",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 que a regra entendeu tudo errado.",
+                "keyword": "errado",
+                "action": "O feixe de luz pisca e some. O Bento pisca, confuso, e ergue uma sobrancelha.",
+                "delivery": "[mischievous]",
+                "sfx": "som de erro desafinado"
+              },
+              {
+                "speaker": "Pip",
+                "line": "",
+                "keyword": "",
+                "action": "Perto da fonte, o Bop pula todo desajeitado. O Pip solta uma risadinha. Sai um anel de onda de choque e a Lumi, do lado dele, cai de costas.",
+                "delivery": "",
+                "sfx": "pulinho do Bop + risadinha do Pip + baque",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ei! Foi voc\u00ea!",
+                "keyword": "voc\u00ea",
+                "action": "Close na Lumi deitada de costas, com o la\u00e7o amassado, apontando pro Pip.",
+                "delivery": "[indignant] [loud]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... MEU riso derruba os outros?!",
+                "keyword": "riso",
+                "action": "Zoom r\u00e1pido no Pip: olhos arregalados, uma aura come\u00e7a a brilhar em volta dele, sobrancelhas l\u00e1 em cima.",
+                "delivery": "[excited] [voice cracking]",
+                "sfx": "brilho de poder",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Teste dois: uma risadinha pro prefeito.",
+                "keyword": "prefeito",
+                "action": "O Pip vai at\u00e9 o Bento perto da porta da loja, olha pra ele e d\u00e1 uma risadinha. Um anel maior sai do Pip e o Bento cai de costas.",
+                "delivery": "[playful]",
+                "sfx": "risadinha + baque pesado"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Isso \u00e9 contra a lei!",
+                "keyword": "lei",
+                "action": "Close no Bento deitado de costas, com o bigode torto, levantando um dedo.",
+                "delivery": "[outraged] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A lei dele.",
+                "keyword": "dele",
+                "action": "Plano de rea\u00e7\u00e3o: o Bento abaixa o dedo devagar e solta um suspiro.",
+                "delivery": "[deadpan]",
+                "sfx": "suspiro do Bento",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Teste tr\u00eas: gargalhada.",
+                "keyword": "gargalhada",
+                "action": "O Pip vai at\u00e9 o centro da pra\u00e7a, faz pose de bra\u00e7os pra cima e respira fundo. A aura fica mais forte.",
+                "delivery": "[building tension]",
+                "sfx": "rufar de tambor"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "keyword": "",
+                "action": "O Pip gargalha. Um anel de onda de choque gigante passa pela pra\u00e7a inteira, a c\u00e2mera treme, o Bento e a Lumi caem de novo, o Bop incha e estoura em confete, e tudo fica branco num clar\u00e3o.",
+                "delivery": "",
+                "sfx": "gargalhada + estrondo + estouro do Bop + zumbido do clar\u00e3o",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Cada risada sa\u00eda maior que a anterior.",
+                "keyword": "maior",
+                "action": "O clar\u00e3o some. Plano aberto: o Bento e a Lumi se levantando devagar, de cabelo arrepiado, e o Bop reaparecendo inteiro e pulando.",
+                "delivery": "[serious]",
+                "sfx": "pio do Bop"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mano... e se eu n\u00e3o conseguir parar?",
+                "keyword": "parar",
+                "action": "Close no Pip, a aura piscando em volta dele, os olhos indo de um lado pro outro. Ele d\u00e1 um passo pra tr\u00e1s.",
+                "delivery": "[nervous] [quiet]",
+                "sfx": "aura zumbindo baixinho",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E prefeito nenhum pode trocar a regra.",
+                "keyword": "trocar",
+                "action": "Plano de rea\u00e7\u00e3o no Bento: ele d\u00e1 de ombros e sacode a cabe\u00e7a bem devagar.",
+                "delivery": "[grave]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip... quer ouvir uma piada?",
+                "keyword": "piada",
+                "action": "A Lumi chega perto do Pip com um sorrisinho travesso e uma piscadinha. O Bento d\u00e1 um passo pra tr\u00e1s, assustado.",
+                "delivery": "[sweet] [mischievous]",
+                "sfx": "plim",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Lumi. N\u00e3o.",
+                "keyword": "N\u00e3o",
+                "action": "Zoom r\u00e1pido no rosto do Pip: bochechas estufadas, segurando a risada, a aura crescendo e piscando, a c\u00e2mera tremendo de leve.",
+                "delivery": "[strained] [holding laughter]",
+                "sfx": "aura carregando, cada vez mais aguda",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Se ele rir de novo... n\u00e3o cai s\u00f3 a pra\u00e7a.",
+                "keyword": "pra\u00e7a",
+                "action": "Plano aberto e baixo da pra\u00e7a inteira, todo mundo parado olhando pro Pip, com a aura dele quase explodindo. Corte seco pro preto.",
+                "delivery": "[whispers] [suspenseful]",
+                "sfx": "aura para de repente, sil\u00eancio",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 50.8,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 6.5,
+              "swipe_reason": "O gancho \"O Pip riu. A pra\u00e7a caiu.\" prende, mas entre 2,9s e 9,6s o narrador s\u00f3 explica o mundo (\"Tudo por causa da regra do Bento\" + \"Aqui, cada prefeito pode criar uma regra\"). S\u00e3o quase 7 segundos sem nada acontecer com o Pip e com o Bento fazendo pose. A pergunta do gancho esfria justamente onde a crian\u00e7a decide se fica.",
+              "issues": [
+                {
+                  "quote": "Aqui, cada prefeito pode criar uma regra. S\u00f3 uma.",
+                  "problem": "Exposi\u00e7\u00e3o lenta logo depois do gancho: duas falas seguidas do narrador montando o mundo (2,9s\u20139,6s). Tamb\u00e9m falta motivo: por que um prefeito proibiria rir na pr\u00f3pria pra\u00e7a? Sem isso, o tiro pela culatra perde a gra\u00e7a.",
+                  "fix": "Juntar tudo numa fala s\u00f3, j\u00e1 com motivo: Narrador (2,9s): \"Aqui, o prefeito cria uma regra. S\u00f3 uma. E o Bento tava cansado de rirem do bigode dele.\" Corte direto para o Bento: \"Quem rir na minha pra\u00e7a... vai pro ch\u00e3o!\". A cena 2 some e o teste 2 (o Pip derrubando o Bento ao rir da cara dele) fica mais ir\u00f4nico.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Cada risada sa\u00eda maior que a anterior.",
+                  "problem": "O narrador descreve o que j\u00e1 est\u00e1 na tela: os tr\u00eas testes j\u00e1 mostraram que as risadas crescem. A fala n\u00e3o muda nada.",
+                  "fix": "Narrador: \"Cada risada sa\u00eda maior. E o Pip ri de TUDO.\" Isso aumenta o risco e prepara a piada da Lumi.",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "Pera... MEU riso derruba os outros?!",
+                  "problem": "\"Riso\" soa formal e com cara de dublagem. Uma crian\u00e7a brasileira n\u00e3o fala assim.",
+                  "fix": "Pip: \"Pera... quando EU rio, o povo cai?!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Lumi. N\u00e3o.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... MEU riso derruba os outros?!",
+                  "A lei dele."
+                ],
+                "confusing": [
+                  "Tudo por causa da regra do Bento.",
+                  "Aqui, cada prefeito pode criar uma regra. S\u00f3 uma.",
+                  "S\u00f3 que a regra entendeu tudo errado.",
+                  "Teste dois: uma risadinha pro prefeito."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "O come\u00e7o com o Pip rindo e a pra\u00e7a explodindo me prendeu, ent\u00e3o fiquei. A\u00ed vem uns 10 segundos de narrador explicando a regra, e quase deslizei. O Pip descobrindo o poder e a Lumi com \"quer ouvir uma piada?\" salvaram. Quero ver a parte 2 pra saber se ele ri."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... MEU riso derruba os outros?!",
+                  "Lumi. N\u00e3o."
+                ],
+                "confusing": [
+                  "Aqui, cada prefeito pode criar uma regra. S\u00f3 uma.",
+                  "S\u00f3 que a regra entendeu tudo errado.",
+                  "E prefeito nenhum pode trocar a regra."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "J\u00e1 come\u00e7a com a onda e o Bop virando confete, ent\u00e3o eu fico. A parte da explica\u00e7\u00e3o da regra \u00e9 meio longa e chata, mas a\u00ed o Pip descobre o poder e eu quero ver o que acontece quando a Lumi contar a piada. Terminou na hora boa, eu veria a parte 2."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Teste dois: uma risadinha pro prefeito.",
+                  "A lei dele."
+                ],
+                "confusing": [
+                  "Mano... e se eu n\u00e3o conseguir parar?",
+                  "Aqui, cada prefeito pode criar uma regra. S\u00f3 uma.",
+                  "Teste dois: uma risadinha pro prefeito."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Como pai, t\u00e1 de boa: \u00e9 viol\u00eancia de desenho, todo mundo cai de costas e levanta, o Bop volta inteiro, sem bullying de verdade e sem empurrar compra. Come\u00e7a com um gancho forte (\"O Pip riu. A pra\u00e7a caiu.\") e a ideia do riso que derruba todo mundo \u00e9 boa pra crian\u00e7a de 9 anos. O final em suspense com a Lumi provocando o Pip d\u00e1 vontade de ver a parte 2. S\u00f3 achei meio gen\u00e9rico em alguns trechos, e \"Mano...\" e \"Teste dois: uma risadinha pro prefeito\" soam um pouco de roteiro traduzido. D\u00e1 pra deixar em repeat sem problema."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 6.5s of 50.8s",
+              "editor has 1 fatal/major issue(s) open: \"Aqui, cada prefeito pode criar uma regra\""
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "A pior regra do prefeito Bento",
+            "premise": "O Bento vira prefeito e pro\u00edbe rir na pra\u00e7a porque riem do bigode dele, mas a regra sai ao contr\u00e1rio: quando o Pip ri, s\u00e3o os outros que caem, e cada risada fica maior.",
+            "game": "cubopolis",
+            "mode": "story",
+            "set": "square",
+            "series": "A Regra do Prefeito",
+            "part": 1,
+            "cast": [
+              "Pip",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "cliffhanger",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "O Pip riu. A pra\u00e7a caiu.",
+                "keyword": "caiu",
+                "action": "Plano aberto da pra\u00e7a: o Pip, no centro, solta uma gargalhada. Um anel de onda de choque gigante sai dele, a c\u00e2mera treme, o Bento e a Lumi caem de costas e o Bop estoura em confete.",
+                "delivery": "[dramatic]",
+                "sfx": "gargalhada do Pip + estrondo da onda + estouro de confete",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, o prefeito cria s\u00f3 uma regra. E o Bento odiava piada de bigode.",
+                "keyword": "bigode",
+                "action": "Whip pan pra mais cedo, na porta da loja: a Lumi aponta pro bigod\u00e3o quadrado do Bento e ri. O Bento fecha a cara e abaixa as sobrancelhas.",
+                "delivery": "[storytelling] [playful on the last words]",
+                "sfx": "whoosh + risadinha da Lumi"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Quem rir na minha pra\u00e7a... vai pro ch\u00e3o!",
+                "keyword": "ch\u00e3o",
+                "action": "Contra-plong\u00e9e, plano de her\u00f3i: um feixe de luz desce do c\u00e9u sobre o Bento, aura brilhando, ele aponta pra frente. Uma onda de choque pequena sai dos p\u00e9s dele.",
+                "delivery": "[theatrical] [booming]",
+                "sfx": "coro m\u00e1gico + trov\u00e3o leve",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "keyword": "",
+                "action": "Perto da fonte, o Bop d\u00e1 um pulinho desajeitado. O Pip solta uma risadinha. Sai um anel de onda de choque do Pip e a Lumi, do lado dele, cai de costas.",
+                "delivery": "",
+                "sfx": "pulinho e pio do Bop + risadinha do Pip + baque",
+                "visual_only_s": 2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ei! Foi voc\u00ea!",
+                "keyword": "voc\u00ea",
+                "action": "Close na Lumi deitada de costas, com o la\u00e7o torto, apontando pro Pip.",
+                "delivery": "[indignant] [loud]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... quando EU rio, o povo cai?!",
+                "keyword": "cai",
+                "action": "Zoom r\u00e1pido no Pip: olhos arregalados, sobrancelhas l\u00e1 em cima, uma aura come\u00e7a a brilhar em volta dele.",
+                "delivery": "[excited] [voice cracking]",
+                "sfx": "brilho de poder",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Claro que ele foi testar. No bigode.",
+                "keyword": "bigode",
+                "action": "O Pip vai at\u00e9 o Bento na porta da loja, encara o bigode e d\u00e1 uma risadinha. Um anel maior sai do Pip e o Bento cai de costas.",
+                "delivery": "[mischievous]",
+                "sfx": "risadinha + baque pesado"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Isso \u00e9 contra a lei!",
+                "keyword": "lei",
+                "action": "Close no Bento deitado de costas, bigode torto, levantando um dedo.",
+                "delivery": "[outraged] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A lei dele.",
+                "keyword": "lei",
+                "action": "Plano de rea\u00e7\u00e3o: o Bento abaixa o dedo devagar e suspira.",
+                "delivery": "[deadpan]",
+                "sfx": "suspiro do Bento",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Agora, a risada inteira.",
+                "keyword": "inteira",
+                "action": "O Pip vai at\u00e9 o centro da pra\u00e7a, pose de bra\u00e7os pra cima, respira fundo. A aura fica mais forte.",
+                "delivery": "[building tension]",
+                "sfx": "rufar de tambor"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "keyword": "",
+                "action": "O Pip gargalha. Um anel de onda de choque gigante passa pela pra\u00e7a inteira, a c\u00e2mera treme, o Bento e a Lumi caem de novo, o Bop incha e estoura em confete, e tudo fica branco num clar\u00e3o.",
+                "delivery": "",
+                "sfx": "gargalhada + estrondo + estouro do Bop + zumbido do clar\u00e3o",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Cada risada sa\u00eda maior. E o Pip ri de TUDO.",
+                "keyword": "TUDO",
+                "action": "O clar\u00e3o some. Plano aberto: o Bento e a Lumi se levantando de cabelo arrepiado, o Bop reaparecendo inteiro e pulando. O Pip d\u00e1 uma risadinha s\u00f3 de ver o cabelo deles e tapa a boca... quer dizer, trava o rosto.",
+                "delivery": "[serious] [punchy on TUDO]",
+                "sfx": "pio do Bop"
+              },
+              {
+                "speaker": "Pip",
+                "line": "U\u00e9... e como eu desligo isso?",
+                "keyword": "desligo",
+                "action": "Close no Pip, a aura piscando em volta dele, os olhos indo de um lado pro outro. Ele d\u00e1 um passo pra tr\u00e1s.",
+                "delivery": "[nervous] [quiet]",
+                "sfx": "aura zumbindo baixinho",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Regra de prefeito n\u00e3o tem volta.",
+                "keyword": "volta",
+                "action": "Plano de rea\u00e7\u00e3o no Bento: ele d\u00e1 de ombros e balan\u00e7a a cabe\u00e7a bem devagar.",
+                "delivery": "[grave]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip... quer ouvir uma piada?",
+                "keyword": "piada",
+                "action": "A Lumi anda at\u00e9 o Pip com um sorrisinho travesso e d\u00e1 uma piscadinha. O Bento d\u00e1 um passo pra tr\u00e1s, assustado.",
+                "delivery": "[sweet] [mischievous]",
+                "sfx": "plim",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Lumi. N\u00e3o.",
+                "keyword": "N\u00e3o",
+                "action": "Zoom r\u00e1pido no rosto do Pip: bochechas estufadas, segurando a risada, a aura crescendo e piscando, a c\u00e2mera tremendo de leve.",
+                "delivery": "[strained] [holding laughter]",
+                "sfx": "aura carregando, cada vez mais aguda",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Se ele rir de novo... n\u00e3o cai s\u00f3 a pra\u00e7a.",
+                "keyword": "pra\u00e7a",
+                "action": "Plano aberto e baixo: todo mundo parado olhando pro Pip, a aura dele quase explodindo. Corte seco pro preto.",
+                "delivery": "[whispers] [suspenseful]",
+                "sfx": "aura para de repente, sil\u00eancio",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 48.5,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 7,
+              "swipe_reason": "O gancho (0\u20132,8s) \u00e9 forte. Depois disso, por\u00e9m, v\u00eam quase 10 segundos de explica\u00e7\u00e3o do mundo focada no Bento e na Lumi. O Pip, que \u00e9 o protagonista, some da tela e ningu\u00e9m diz por que ele importa. Por volta dos 7s, com o narrador ainda falando do bigode do Bento, a crian\u00e7a ainda n\u00e3o sabe quem acompanhar nem por que a risada do Pip seria um problema, e uma parte do p\u00fablico passa o v\u00eddeo.",
+              "issues": [
+                {
+                  "quote": "Aqui, o prefeito cria s\u00f3 uma regra. E o Bento odiava piada de bigode.",
+                  "problem": "O gancho demora a se firmar e o protagonista n\u00e3o tem tra\u00e7o nem vontade definidos. A informa\u00e7\u00e3o que d\u00e1 sentido \u00e0 hist\u00f3ria inteira (o Pip ri de TUDO) s\u00f3 aparece aos 30s. Nesse trecho de 5 segundos, o narrador gasta tempo com o bigode de um personagem secund\u00e1rio e nem diz que o Bento \u00e9 o prefeito. Ainda mistura tempos verbais ('cria'/'odiava'), o que soa como texto traduzido. Do segundo 3 ao 12, a crian\u00e7a n\u00e3o sabe por que deveria se preocupar com o Pip.",
+                  "fix": "\"Aqui, o prefeito s\u00f3 pode criar UMA regra. Azar do Pip: ele ri de TUDO.\" (ON SCREEN: o Pip rindo de uma folha caindo, de uma po\u00e7a, do pr\u00f3prio p\u00e9.) Para mostrar que o Bento \u00e9 o prefeito, use a faixa ou a cartola de prefeito e a fala dele, sem gastar narra\u00e7\u00e3o.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Cada risada sa\u00eda maior. E o Pip ri de TUDO.",
+                  "problem": "Esta virada est\u00e1 no lugar errado. 'Ri de TUDO' deveria ser a premissa do come\u00e7o. Aos 30s, a frase s\u00f3 repete o que a crian\u00e7a acabou de ver (a risada ficando maior), ent\u00e3o o narrador descreve o que j\u00e1 est\u00e1 na tela e o beat n\u00e3o muda a situa\u00e7\u00e3o. Com o tra\u00e7o movido para o in\u00edcio, este espa\u00e7o fica livre para um passo novo de escalada.",
+                  "fix": "\"E cada risada sai maior que a outra. A pr\u00f3xima derruba a cidade.\" (ON SCREEN: a c\u00e2mera abre e mostra as casas ao redor da pra\u00e7a balan\u00e7ando.)",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "O Pip d\u00e1 uma risadinha s\u00f3 de ver o cabelo deles e tapa a boca... quer dizer, trava o rosto.",
+                  "problem": "A indica\u00e7\u00e3o de cena se corrige no meio ('quer dizer') e fica amb\u00edgua para o animador. O plano tamb\u00e9m acumula quatro a\u00e7\u00f5es ao mesmo tempo (dois se levantando, o Bop voltando, a risadinha, o gesto de segurar a risada). Al\u00e9m disso, se ele d\u00e1 uma risadinha, pela pr\u00f3pria regra algu\u00e9m teria que cair, e ningu\u00e9m cai.",
+                  "fix": "ON SCREEN: O Bento e a Lumi se levantam de cabelo arrepiado. O Pip v\u00ea, o canto da boca treme e ele tapa a boca com as duas m\u00e3os de bloco, bochechas estufadas. Ningu\u00e9m cai.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "A lei dele.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... quando EU rio, o povo cai?!",
+                  "Claro que ele foi testar. No bigode."
+                ],
+                "confusing": [
+                  "Aqui, o prefeito cria s\u00f3 uma regra.",
+                  "Regra de prefeito n\u00e3o tem volta.",
+                  "tapa a boca... quer dizer, trava o rosto."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "J\u00e1 come\u00e7a com a pra\u00e7a explodindo e o Pip rindo, ent\u00e3o eu n\u00e3o pulei. A hora que o Pip descobre que o riso derruba todo mundo e vai testar no bigode do Bento foi boa. A Lumi chamando \"quer ouvir uma piada?\" no final me prendeu, e eu quero ver a parte 2. S\u00f3 achei a parte do meio meio enrolada, com muito narrador explicando."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "U\u00e9... e como eu desligo isso?",
+                  "Lumi. N\u00e3o."
+                ],
+                "confusing": [
+                  "Aqui, o prefeito cria s\u00f3 uma regra. E o Bento odiava piada de bigode.",
+                  "Regra de prefeito n\u00e3o tem volta.",
+                  "O Pip d\u00e1 uma risadinha s\u00f3 de ver o cabelo deles e tapa a boca... quer dizer, trava o rosto."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "J\u00e1 come\u00e7a com a pra\u00e7a explodindo e o Bop virando confete, ent\u00e3o eu fico. Rir e todo mundo cair \u00e9 muito engra\u00e7ado, e quero ver o que acontece quando a Lumi contar a piada. S\u00f3 a parte da \"regra do prefeito\" ficou meio enrolada."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... quando EU rio, o povo cai?!"
+                ],
+                "confusing": [
+                  "Aqui, o prefeito cria s\u00f3 uma regra. E o Bento odiava piada de bigode.",
+                  "O Pip riu. A pra\u00e7a caiu.",
+                  "Regra de prefeito n\u00e3o tem volta.",
+                  "O Pip d\u00e1 uma risadinha s\u00f3 de ver o cabelo deles e tapa a boca... quer dizer, trava o rosto."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Nada de perigoso, nem agressivo, nem empurrando compra: \u00e9 bobinho, os personagens caem e levantam sem ningu\u00e9m se machucar. Mas \u00e9 meio filler de jogo (Cub\u00f3polis), com narra\u00e7\u00e3o um pouco travada e frases soando traduzidas, tipo \"Aqui, o prefeito cria s\u00f3 uma regra\". Tem um gancho de suspense, mas o meu filho de 9 anos ia ver e esquecer. S\u00f3 ficou legal a ideia de rir e derrubar todo mundo. Deixo passar, sem empolga\u00e7\u00e3o."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 7s of 48.5s",
+              "editor has 1 fatal/major issue(s) open: \"Aqui, o prefeito cria s\u00f3 uma regra. E o \""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "O Pip ri, e a pra\u00e7a inteira cai",
+            "premise": "O Bento vira prefeito e decreta que quem rir na pra\u00e7a vai pro ch\u00e3o, mas a regra sai ao contr\u00e1rio: quando o Pip, que ri de tudo, d\u00e1 risada, quem cai s\u00e3o os outros, e cada risada sai maior que a anterior.",
+            "game": "cubopolis",
+            "mode": "story",
+            "set": "square",
+            "series": "A Regra do Prefeito",
+            "part": 1,
+            "cast": [
+              "Pip",
+              "Lumi",
+              "Bento"
+            ],
+            "ending": "cliffhanger",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "O Pip riu. A pra\u00e7a caiu.",
+                "keyword": "caiu",
+                "action": "Plano aberto da pra\u00e7a. O Pip est\u00e1 no centro e solta uma gargalhada. Sai dele um anel gigante de onda de choque e a c\u00e2mera treme. O Bento e a Lumi caem de costas, e o Bop estoura em confete.",
+                "delivery": "[dramatic]",
+                "sfx": "gargalhada do Pip + estrondo da onda + estouro de confete",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                "keyword": "regra",
+                "action": "Whip pan para mais cedo, na porta da loja. Contra-plong\u00e9e no Bento, de avental roxo e bigod\u00e3o quadrado. Um feixe de luz desce do c\u00e9u sobre ele e uma aura brilha em volta dele.",
+                "delivery": "[storytelling]",
+                "sfx": "whoosh + coro m\u00e1gico"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Como prefeito, eu decreto: quem rir na pra\u00e7a vai pro ch\u00e3o!",
+                "keyword": "decreto",
+                "action": "Plano de her\u00f3i no Bento: ele aponta para a frente e uma onda de choque pequena sai dos p\u00e9s dele.",
+                "delivery": "[theatrical] [booming]",
+                "sfx": "trov\u00e3o leve",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Azar do Pip. Ele ri de TUDO.",
+                "keyword": "TUDO",
+                "action": "Corte para a fonte. O Bop d\u00e1 um pulinho desajeitado e o Pip d\u00e1 uma risadinha. Sai um anel de onda de choque do Pip e a Lumi, do lado dele, cai de costas. O Pip continua em p\u00e9.",
+                "delivery": "[playful] [punchy on TUDO]",
+                "sfx": "pio do Bop + risadinha do Pip + baque"
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ei! Foi voc\u00ea!",
+                "keyword": "voc\u00ea",
+                "action": "Close na Lumi deitada de costas, com o la\u00e7o torto, apontando para o Pip.",
+                "delivery": "[indignant] [loud]",
+                "sfx": "",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... quando EU rio, VOC\u00caS caem?!",
+                "keyword": "caem",
+                "action": "Zoom r\u00e1pido no Pip: olhos arregalados, sobrancelhas l\u00e1 em cima. Uma aura come\u00e7a a brilhar em volta dele.",
+                "delivery": "[excited] [voice cracking]",
+                "sfx": "brilho de poder",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Claro que ele foi testar. No bigode.",
+                "keyword": "bigode",
+                "action": "O Pip anda at\u00e9 o Bento na porta da loja, encara o bigode e d\u00e1 uma risadinha. Sai um anel maior e o Bento cai de costas.",
+                "delivery": "[mischievous]",
+                "sfx": "risadinha + baque pesado"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Isso \u00e9 contra a lei!",
+                "keyword": "lei",
+                "action": "Close no Bento deitado de costas, com o bigode torto, levantando um dedo.",
+                "delivery": "[outraged] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A lei dele.",
+                "keyword": "lei",
+                "action": "Plano de rea\u00e7\u00e3o: o Bento abaixa o dedo devagar.",
+                "delivery": "[deadpan]",
+                "sfx": "suspiro do Bento",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E cada risada sai maior que a outra.",
+                "keyword": "maior",
+                "action": "O Pip anda at\u00e9 o centro da pra\u00e7a, faz pose de bra\u00e7os para cima e a aura fica mais forte. Ele abre a boca para gargalhar.",
+                "delivery": "[building tension]",
+                "sfx": "rufar de tambor"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "keyword": "",
+                "action": "O Pip gargalha. Um anel gigante de onda de choque atravessa a pra\u00e7a e a c\u00e2mera treme forte. O Bento e a Lumi caem de novo, o Bop incha e estoura em confete, e tudo fica branco num clar\u00e3o.",
+                "delivery": "",
+                "sfx": "gargalhada + estrondo + estouro do Bop + zumbido do clar\u00e3o",
+                "visual_only_s": 2.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A pr\u00f3xima derruba a cidade inteira.",
+                "keyword": "cidade",
+                "action": "O clar\u00e3o some. Plano aberto e baixo: a c\u00e2mera ainda treme e as casas coloridas aparecem ao fundo. O Bento e a Lumi se levantam com o cabelo arrepiado. O Pip olha para os dois, arregala os olhos e balan\u00e7a a cabe\u00e7a r\u00e1pido, sem rir. Ningu\u00e9m cai.",
+                "delivery": "[grave]",
+                "sfx": "tremor baixinho"
+              },
+              {
+                "speaker": "Pip",
+                "line": "U\u00e9... e como eu desligo isso?",
+                "keyword": "desligo",
+                "action": "Close no Pip. A aura pisca em volta dele e ele d\u00e1 um passo para tr\u00e1s.",
+                "delivery": "[nervous] [quiet]",
+                "sfx": "aura zumbindo baixinho",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Bento",
+                "line": "Regra de prefeito... \u00e9 pra sempre.",
+                "keyword": "sempre",
+                "action": "Plano de rea\u00e7\u00e3o no Bento, ainda com o cabelo arrepiado: ele d\u00e1 de ombros e balan\u00e7a a cabe\u00e7a devagar.",
+                "delivery": "[theatrical] [then sighs]",
+                "sfx": "suspiro",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ou seja: o Pip nunca mais pode rir.",
+                "keyword": "rir",
+                "action": "Close no Pip. Ele pisca duas vezes e as sobrancelhas dele v\u00e3o caindo devagar.",
+                "delivery": "[dry]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Pip... quer ouvir uma piada?",
+                "keyword": "piada",
+                "action": "A Lumi anda at\u00e9 o Pip com um sorrisinho travesso e d\u00e1 uma piscadinha. Atr\u00e1s dela, o Bento d\u00e1 um passo para tr\u00e1s, assustado.",
+                "delivery": "[sweet] [mischievous]",
+                "sfx": "plim",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Lumi. N\u00e3o.",
+                "keyword": "N\u00e3o",
+                "action": "Zoom r\u00e1pido no rosto do Pip: olhos apertados e sobrancelhas tremendo. A aura cresce e pisca, e a c\u00e2mera treme de leve.",
+                "delivery": "[strained] [holding laughter]",
+                "sfx": "aura carregando, cada vez mais aguda",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Quanto tempo o Pip aguenta... sem rir?",
+                "keyword": "aguenta",
+                "action": "Plano aberto: todo mundo parado olhando para o Pip, com a aura dele quase explodindo. O Bop come\u00e7a a inchar. Corte seco para o preto.",
+                "delivery": "[whispers] [suspenseful]",
+                "sfx": "aura para de repente, sil\u00eancio",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 50.4,
+            "fails": [],
+            "warnings": [
+              "static beat 6.13-11.02s: nothing new on screen for 4.9s"
+            ]
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o vejo um ponto claro de swipe. O gancho em 0\u20132.8s (\"O Pip riu. A pra\u00e7a caiu.\", com a onda de choque) j\u00e1 mostra o absurdo, e a partir de 11s cada beat muda a situa\u00e7\u00e3o. O trecho mais arriscado \u00e9 33\u201343s, com tr\u00eas falas seguidas explicando a mesma consequ\u00eancia. Mas a piada da Lumi chega a tempo e segura o final.",
+              "issues": [
+                {
+                  "quote": "Como prefeito, eu decreto: quem rir na pra\u00e7a vai pro ch\u00e3o!",
+                  "problem": "Buraco no premissa. A regra vale s\u00f3 'na pra\u00e7a', mas o cl\u00edmax diz 'A pr\u00f3xima derruba a cidade inteira' e o final cobra que 'o Pip nunca mais pode rir'. Qualquer crian\u00e7a de 11 anos pensa: '\u00e9 s\u00f3 ele sair da pra\u00e7a'. O perigo final perde for\u00e7a e a pergunta do cliffhanger fica fraca.",
+                  "fix": "Como prefeito, eu decreto: quem rir em Cub\u00f3polis vai pro ch\u00e3o!",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Isso \u00e9 contra a lei!",
+                  "problem": "A regra d\u00e1 errado e ningu\u00e9m aponta isso. O decreto diz que QUEM RI cai, mas o Pip ri e os OUTROS caem. Essa troca \u00e9 a melhor piada da hist\u00f3ria e ningu\u00e9m fala dela. O Bento ca\u00eddo \u00e9 o momento perfeito para isso, e a fala gen\u00e9rica dele desperdi\u00e7a o momento. Ainda deixa a crian\u00e7a confusa sobre o que a regra faz.",
+                  "fix": "Bento [indignado, ainda no ch\u00e3o]: \"Era pra VOC\u00ca cair, n\u00e3o EU!\" / Narrador [deadpan]: \"A regra dele. Que ele mesmo escreveu errado.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Ou seja: o Pip nunca mais pode rir.",
+                  "problem": "A narra\u00e7\u00e3o explica uma consequ\u00eancia que a fala do Bento ('\u00e9 pra sempre') j\u00e1 deixou clara. S\u00e3o tr\u00eas beats seguidos (33\u201343s) sobre a mesma ideia, sem nada novo acontecendo. O ritmo cai bem antes do melhor momento, que \u00e9 a Lumi chegando com a piada.",
+                  "fix": "Corta o narrador e junta tudo na fala do Bento: Bento [d\u00e1 de ombros]: \"Regra de prefeito \u00e9 pra sempre. Ent\u00e3o... nunca mais ri, t\u00e1?\" Depois corta direto para a Lumi.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "A lei dele.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "U\u00e9... e como eu desligo isso?",
+                  "Pip... quer ouvir uma piada?"
+                ],
+                "confusing": [
+                  "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                  "Regra de prefeito... \u00e9 pra sempre.",
+                  "Ou seja: o Pip nunca mais pode rir."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Mano, o come\u00e7o me pegou: o Pip rindo e a pra\u00e7a toda caindo, com o Bop virando confete. Depois o narrador explica demais e d\u00e1 uma arrastada no meio, mas quando a Lumi chega com \"quer ouvir uma piada?\" eu fiquei ligado. Quero ver a parte 2 pra saber se ele aguenta. Umas falas parecem meio dubladas, tipo \"Ou seja: o Pip nunca mais pode rir.\", mas n\u00e3o me fez pular."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... quando EU rio, VOC\u00caS caem?!",
+                  "Pip... quer ouvir uma piada?"
+                ],
+                "confusing": [
+                  "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                  "Regra de prefeito... \u00e9 pra sempre.",
+                  "Ou seja: o Pip nunca mais pode rir."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "A\u00ed, o come\u00e7o j\u00e1 pegou: o Pip rindo e todo mundo caindo, o Bop virando confete. Eu fiquei at\u00e9 o fim pra ver se ele ia rir de novo. A parte da regra do prefeito \u00e9 meio explicada demais, mas a Lumi com a piada foi boa. Quero ver a parte 2!"
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "U\u00e9... e como eu desligo isso?",
+                  "A lei dele."
+                ],
+                "confusing": [
+                  "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                  "Regra de prefeito... \u00e9 pra sempre."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: \u00e9 bobo, sem viol\u00eancia de verdade, ningu\u00e9m se machuca e n\u00e3o tem venda empurrada. A abertura com o caos j\u00e1 prende, e o \"U\u00e9... e como eu desligo isso?\" \u00e9 engra\u00e7adinho. A premissa de n\u00e3o poder rir \u00e9 fofa, e o gancho final funciona, ent\u00e3o meu filho ia querer ver a parte 2. S\u00f3 achei um pouco \"de gringo\" a explica\u00e7\u00e3o da regra \u00fanica do prefeito, que fica meio truncada. No geral \u00e9 divertido, mas ainda \u00e9 conte\u00fado de jogo bem padr\u00e3o. Deixo ver de boa, mesmo repetido."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor has 2 fatal/major issue(s) open: \"Como prefeito, eu decreto: quem rir na p\"; \"Isso \u00e9 contra a lei!\""
+            ]
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "O Pip ri, e a pra\u00e7a inteira cai",
+          "premise": "O Bento vira prefeito e decreta que quem rir na pra\u00e7a vai pro ch\u00e3o, mas a regra sai ao contr\u00e1rio: quando o Pip, que ri de tudo, d\u00e1 risada, quem cai s\u00e3o os outros, e cada risada sai maior que a anterior.",
+          "game": "cubopolis",
+          "mode": "story",
+          "set": "square",
+          "series": "A Regra do Prefeito",
+          "part": 1,
+          "cast": [
+            "Pip",
+            "Lumi",
+            "Bento"
+          ],
+          "ending": "cliffhanger",
+          "beats": [
+            {
+              "speaker": "Narrador",
+              "line": "O Pip riu. A pra\u00e7a caiu.",
+              "keyword": "caiu",
+              "action": "Plano aberto da pra\u00e7a. O Pip est\u00e1 no centro e solta uma gargalhada. Sai dele um anel gigante de onda de choque e a c\u00e2mera treme. O Bento e a Lumi caem de costas, e o Bop estoura em confete.",
+              "delivery": "[dramatic]",
+              "sfx": "gargalhada do Pip + estrondo da onda + estouro de confete",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+              "keyword": "regra",
+              "action": "Whip pan para mais cedo, na porta da loja. Contra-plong\u00e9e no Bento, de avental roxo e bigod\u00e3o quadrado. Um feixe de luz desce do c\u00e9u sobre ele e uma aura brilha em volta dele.",
+              "delivery": "[storytelling]",
+              "sfx": "whoosh + coro m\u00e1gico"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Como prefeito, eu decreto: quem rir na pra\u00e7a vai pro ch\u00e3o!",
+              "keyword": "decreto",
+              "action": "Plano de her\u00f3i no Bento: ele aponta para a frente e uma onda de choque pequena sai dos p\u00e9s dele.",
+              "delivery": "[theatrical] [booming]",
+              "sfx": "trov\u00e3o leve",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Azar do Pip. Ele ri de TUDO.",
+              "keyword": "TUDO",
+              "action": "Corte para a fonte. O Bop d\u00e1 um pulinho desajeitado e o Pip d\u00e1 uma risadinha. Sai um anel de onda de choque do Pip e a Lumi, do lado dele, cai de costas. O Pip continua em p\u00e9.",
+              "delivery": "[playful] [punchy on TUDO]",
+              "sfx": "pio do Bop + risadinha do Pip + baque"
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Ei! Foi voc\u00ea!",
+              "keyword": "voc\u00ea",
+              "action": "Close na Lumi deitada de costas, com o la\u00e7o torto, apontando para o Pip.",
+              "delivery": "[indignant] [loud]",
+              "sfx": "",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "Pera... quando EU rio, VOC\u00caS caem?!",
+              "keyword": "caem",
+              "action": "Zoom r\u00e1pido no Pip: olhos arregalados, sobrancelhas l\u00e1 em cima. Uma aura come\u00e7a a brilhar em volta dele.",
+              "delivery": "[excited] [voice cracking]",
+              "sfx": "brilho de poder",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Claro que ele foi testar. No bigode.",
+              "keyword": "bigode",
+              "action": "O Pip anda at\u00e9 o Bento na porta da loja, encara o bigode e d\u00e1 uma risadinha. Sai um anel maior e o Bento cai de costas.",
+              "delivery": "[mischievous]",
+              "sfx": "risadinha + baque pesado"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Isso \u00e9 contra a lei!",
+              "keyword": "lei",
+              "action": "Close no Bento deitado de costas, com o bigode torto, levantando um dedo.",
+              "delivery": "[outraged] [theatrical]",
+              "sfx": ""
+            },
+            {
+              "speaker": "Narrador",
+              "line": "A lei dele.",
+              "keyword": "lei",
+              "action": "Plano de rea\u00e7\u00e3o: o Bento abaixa o dedo devagar.",
+              "delivery": "[deadpan]",
+              "sfx": "suspiro do Bento",
+              "hold_after_s": 0.6
+            },
+            {
+              "speaker": "Narrador",
+              "line": "E cada risada sai maior que a outra.",
+              "keyword": "maior",
+              "action": "O Pip anda at\u00e9 o centro da pra\u00e7a, faz pose de bra\u00e7os para cima e a aura fica mais forte. Ele abre a boca para gargalhar.",
+              "delivery": "[building tension]",
+              "sfx": "rufar de tambor"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "keyword": "",
+              "action": "O Pip gargalha. Um anel gigante de onda de choque atravessa a pra\u00e7a e a c\u00e2mera treme forte. O Bento e a Lumi caem de novo, o Bop incha e estoura em confete, e tudo fica branco num clar\u00e3o.",
+              "delivery": "",
+              "sfx": "gargalhada + estrondo + estouro do Bop + zumbido do clar\u00e3o",
+              "visual_only_s": 2.5
+            },
+            {
+              "speaker": "Narrador",
+              "line": "A pr\u00f3xima derruba a cidade inteira.",
+              "keyword": "cidade",
+              "action": "O clar\u00e3o some. Plano aberto e baixo: a c\u00e2mera ainda treme e as casas coloridas aparecem ao fundo. O Bento e a Lumi se levantam com o cabelo arrepiado. O Pip olha para os dois, arregala os olhos e balan\u00e7a a cabe\u00e7a r\u00e1pido, sem rir. Ningu\u00e9m cai.",
+              "delivery": "[grave]",
+              "sfx": "tremor baixinho"
+            },
+            {
+              "speaker": "Pip",
+              "line": "U\u00e9... e como eu desligo isso?",
+              "keyword": "desligo",
+              "action": "Close no Pip. A aura pisca em volta dele e ele d\u00e1 um passo para tr\u00e1s.",
+              "delivery": "[nervous] [quiet]",
+              "sfx": "aura zumbindo baixinho",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Bento",
+              "line": "Regra de prefeito... \u00e9 pra sempre.",
+              "keyword": "sempre",
+              "action": "Plano de rea\u00e7\u00e3o no Bento, ainda com o cabelo arrepiado: ele d\u00e1 de ombros e balan\u00e7a a cabe\u00e7a devagar.",
+              "delivery": "[theatrical] [then sighs]",
+              "sfx": "suspiro",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Ou seja: o Pip nunca mais pode rir.",
+              "keyword": "rir",
+              "action": "Close no Pip. Ele pisca duas vezes e as sobrancelhas dele v\u00e3o caindo devagar.",
+              "delivery": "[dry]",
+              "sfx": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Lumi",
+              "line": "Pip... quer ouvir uma piada?",
+              "keyword": "piada",
+              "action": "A Lumi anda at\u00e9 o Pip com um sorrisinho travesso e d\u00e1 uma piscadinha. Atr\u00e1s dela, o Bento d\u00e1 um passo para tr\u00e1s, assustado.",
+              "delivery": "[sweet] [mischievous]",
+              "sfx": "plim",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Pip",
+              "line": "Lumi. N\u00e3o.",
+              "keyword": "N\u00e3o",
+              "action": "Zoom r\u00e1pido no rosto do Pip: olhos apertados e sobrancelhas tremendo. A aura cresce e pisca, e a c\u00e2mera treme de leve.",
+              "delivery": "[strained] [holding laughter]",
+              "sfx": "aura carregando, cada vez mais aguda",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Quanto tempo o Pip aguenta... sem rir?",
+              "keyword": "aguenta",
+              "action": "Plano aberto: todo mundo parado olhando para o Pip, com a aura dele quase explodindo. O Bop come\u00e7a a inchar. Corte seco para o preto.",
+              "delivery": "[whispers] [suspenseful]",
+              "sfx": "aura para de repente, sil\u00eancio",
+              "hold_after_s": 1
+            }
+          ],
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 50.4,
+          "fails": [],
+          "warnings": [
+            "static beat 6.13-11.02s: nothing new on screen for 4.9s"
+          ]
+        },
+        "review": {
+          "editor": {
+            "swipe_second": null,
+            "swipe_reason": "N\u00e3o vejo um ponto claro de swipe. O gancho em 0\u20132.8s (\"O Pip riu. A pra\u00e7a caiu.\", com a onda de choque) j\u00e1 mostra o absurdo, e a partir de 11s cada beat muda a situa\u00e7\u00e3o. O trecho mais arriscado \u00e9 33\u201343s, com tr\u00eas falas seguidas explicando a mesma consequ\u00eancia. Mas a piada da Lumi chega a tempo e segura o final.",
+            "issues": [
+              {
+                "quote": "Como prefeito, eu decreto: quem rir na pra\u00e7a vai pro ch\u00e3o!",
+                "problem": "Buraco no premissa. A regra vale s\u00f3 'na pra\u00e7a', mas o cl\u00edmax diz 'A pr\u00f3xima derruba a cidade inteira' e o final cobra que 'o Pip nunca mais pode rir'. Qualquer crian\u00e7a de 11 anos pensa: '\u00e9 s\u00f3 ele sair da pra\u00e7a'. O perigo final perde for\u00e7a e a pergunta do cliffhanger fica fraca.",
+                "fix": "Como prefeito, eu decreto: quem rir em Cub\u00f3polis vai pro ch\u00e3o!",
+                "severity": "major"
+              },
+              {
+                "quote": "Isso \u00e9 contra a lei!",
+                "problem": "A regra d\u00e1 errado e ningu\u00e9m aponta isso. O decreto diz que QUEM RI cai, mas o Pip ri e os OUTROS caem. Essa troca \u00e9 a melhor piada da hist\u00f3ria e ningu\u00e9m fala dela. O Bento ca\u00eddo \u00e9 o momento perfeito para isso, e a fala gen\u00e9rica dele desperdi\u00e7a o momento. Ainda deixa a crian\u00e7a confusa sobre o que a regra faz.",
+                "fix": "Bento [indignado, ainda no ch\u00e3o]: \"Era pra VOC\u00ca cair, n\u00e3o EU!\" / Narrador [deadpan]: \"A regra dele. Que ele mesmo escreveu errado.\"",
+                "severity": "major"
+              },
+              {
+                "quote": "Ou seja: o Pip nunca mais pode rir.",
+                "problem": "A narra\u00e7\u00e3o explica uma consequ\u00eancia que a fala do Bento ('\u00e9 pra sempre') j\u00e1 deixou clara. S\u00e3o tr\u00eas beats seguidos (33\u201343s) sobre a mesma ideia, sem nada novo acontecendo. O ritmo cai bem antes do melhor momento, que \u00e9 a Lumi chegando com a piada.",
+                "fix": "Corta o narrador e junta tudo na fala do Bento: Bento [d\u00e1 de ombros]: \"Regra de prefeito \u00e9 pra sempre. Ent\u00e3o... nunca mais ri, t\u00e1?\" Depois corta direto para a Lumi.",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "A lei dele.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "U\u00e9... e como eu desligo isso?",
+                "Pip... quer ouvir uma piada?"
+              ],
+              "confusing": [
+                "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                "Regra de prefeito... \u00e9 pra sempre.",
+                "Ou seja: o Pip nunca mais pode rir."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Mano, o come\u00e7o me pegou: o Pip rindo e a pra\u00e7a toda caindo, com o Bop virando confete. Depois o narrador explica demais e d\u00e1 uma arrastada no meio, mas quando a Lumi chega com \"quer ouvir uma piada?\" eu fiquei ligado. Quero ver a parte 2 pra saber se ele aguenta. Umas falas parecem meio dubladas, tipo \"Ou seja: o Pip nunca mais pode rir.\", mas n\u00e3o me fez pular."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Pera... quando EU rio, VOC\u00caS caem?!",
+                "Pip... quer ouvir uma piada?"
+              ],
+              "confusing": [
+                "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                "Regra de prefeito... \u00e9 pra sempre.",
+                "Ou seja: o Pip nunca mais pode rir."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "A\u00ed, o come\u00e7o j\u00e1 pegou: o Pip rindo e todo mundo caindo, o Bop virando confete. Eu fiquei at\u00e9 o fim pra ver se ele ia rir de novo. A parte da regra do prefeito \u00e9 meio explicada demais, mas a Lumi com a piada foi boa. Quero ver a parte 2!"
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "U\u00e9... e como eu desligo isso?",
+                "A lei dele."
+              ],
+              "confusing": [
+                "Aqui, o prefeito s\u00f3 pode criar UMA regra.",
+                "Regra de prefeito... \u00e9 pra sempre."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Nada de mais: \u00e9 bobo, sem viol\u00eancia de verdade, ningu\u00e9m se machuca e n\u00e3o tem venda empurrada. A abertura com o caos j\u00e1 prende, e o \"U\u00e9... e como eu desligo isso?\" \u00e9 engra\u00e7adinho. A premissa de n\u00e3o poder rir \u00e9 fofa, e o gancho final funciona, ent\u00e3o meu filho ia querer ver a parte 2. S\u00f3 achei um pouco \"de gringo\" a explica\u00e7\u00e3o da regra \u00fanica do prefeito, que fica meio truncada. No geral \u00e9 divertido, mas ainda \u00e9 conte\u00fado de jogo bem padr\u00e3o. Deixo ver de boa, mesmo repetido."
+            }
+          }
+        },
+        "decision": {
+          "ship": false,
+          "reasons": [
+            "editor has 2 fatal/major issue(s) open: \"Como prefeito, eu decreto: quem rir na p\"; \"Isso \u00e9 contra a lei!\""
+          ]
+        }
+      }
+    },
+    {
+      "angle": "Someone everybody ignores (Lumi, Moss or Bop) turns out to be the key; the twist reframes the first line.",
+      "history": [
+        {
+          "round": 0,
+          "script": {
+            "title": "O Bento virou prefeito e calou a cidade",
+            "premise": "O Bento vira prefeito e cria a regra de s\u00f3 falar tr\u00eas palavras por vez para acabar com as reclama\u00e7\u00f5es, mas perde os pr\u00f3prios discursos, e s\u00f3 o Moss, que ningu\u00e9m nota, consegue sair dessa.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Bento",
+              "Pip",
+              "Moss"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "Esse \u00e9 o novo prefeito. T\u00e1 dormindo.",
+                "action": "Snap zoom into the bench: Moss asleep, half-closed eyes, leaf on his head, while a beam of light from the sky shines on him and sparkles float around",
+                "keyword": "prefeito",
+                "delivery": "[dramatic] [amused]",
+                "sfx": "choir sting, then a small snore",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ontem, o prefeito era o Bento.",
+                "action": "Whip pan to Bento's shop door: low-angle hero shot of Bento in arms_up pose, moustache puffed out",
+                "keyword": "Bento",
+                "delivery": "[storyteller]",
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, cada prefeito cria uma regra. Uma s\u00f3.",
+                "action": "Wide of the square: Bento walks to the center in present pose; Pip and Bop watch from the fountain; Moss half-asleep on the bench in the background, ignored",
+                "keyword": "regra",
+                "delivery": "[mysterious]",
+                "sfx": "soft drumroll"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Chega de reclama\u00e7\u00e3o! S\u00f3 tr\u00eas palavras por vez!",
+                "action": "Low-angle close-up of Bento pointing to the sky; a beam of light hits the square and a shockwave ring sweeps over everyone",
+                "keyword": "palavras",
+                "delivery": "[theatrical] [booming]",
+                "sfx": "thunder boom, shockwave whoosh",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mano, isso \u00e9 muito\u2014",
+                "action": "Pip steps forward at the fountain, outraged; on the fourth word, a white flash knocks him flat on his back",
+                "keyword": "muito",
+                "delivery": "[indignant] [cut off]",
+                "sfx": "zap, thud"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Quarta palavra? Ch\u00e3o.",
+                "action": "Top-down shot of Pip flat on his back, hair frazzled; Bop hops around him",
+                "keyword": "Ch\u00e3o",
+                "delivery": "[deadpan]",
+                "sfx": "Bop squeak"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Isso. \u00c9. Rid\u00edculo.",
+                "action": "Pip gets up carefully, with frazzled hair and furious eyes, saying each word on its own",
+                "keyword": "Rid\u00edculo",
+                "delivery": "[through gritted teeth] [slow]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 que o Bento ama um discurso.",
+                "action": "Push-in on Bento at the center: he takes a huge breath, chest swelling, arms_up",
+                "keyword": "discurso",
+                "delivery": "[storyteller] [teasing]",
+                "sfx": "long inhale"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Cidad\u00e3os de Cub\u00f3polis, hoje eu\u2014",
+                "action": "Bento in a grand speech pose; a white flash on the fourth word knocks him flat on his back",
+                "keyword": "Cidad\u00e3os",
+                "delivery": "[theatrical] [cut off]",
+                "sfx": "zap, big thud",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Pra trocar a regra, s\u00f3 com um prefeito novo.",
+                "action": "Pip walks up and looks down at Bento lying on the ground; Bento blinks up at him",
+                "keyword": "trocar",
+                "delivery": "[storyteller]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E pra virar prefeito, tem que fazer discurso.",
+                "action": "Pip spins to the center, raises his brows and strikes a present pose for the crowd",
+                "keyword": "discurso",
+                "delivery": "[dramatic]",
+                "sfx": "spotlight clunk"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Votem em mim, eu sou\u2014",
+                "action": "Pip in hero pose; a white flash knocks him flat on his back right next to Bento",
+                "keyword": "Votem",
+                "delivery": "[confident] [cut off]",
+                "sfx": "zap, thud"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bento gets up; Bop, excited, puffs up next to him and POPS in a confetti burst that knocks Bento flat again",
+                "keyword": "",
+                "sfx": "Bop excited squeaks, confetti pop, thud",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "action": "Slow pan from the confetti mess to the bench: Moss opens one eye, stands up and walks to the center",
+                "keyword": "fala",
+                "delivery": "[softer] [mysterious]",
+                "sfx": "slow footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Vota em mim.",
+                "action": "Close-up of Moss at the center, flat face, arms at rest",
+                "keyword": "Vota",
+                "delivery": "[low] [flat]",
+                "sfx": "",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O discurso mais curto da hist\u00f3ria.",
+                "action": "A beam of light from the sky hits Moss with sparkles and a shockwave ring; low-angle hero shot",
+                "keyword": "discurso",
+                "delivery": "[epic] [amused]",
+                "sfx": "choir sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "U\u00e9. Valeu?",
+                "action": "Two-shot reaction: Pip and Bento step back, startled, and blink",
+                "keyword": "Valeu",
+                "delivery": "[confused]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Cancela! Por favor!",
+                "action": "Bento walks up to Moss in a hold_out pose, pleading, moustache drooping",
+                "keyword": "Cancela",
+                "delivery": "[desperate] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Ningu\u00e9m me acorda.",
+                "action": "Moss points to the sky; a beam of light comes down, then a shockwave ring and a white flash",
+                "keyword": "acorda",
+                "delivery": "[low] [flat]",
+                "sfx": "thunder boom",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss walks back to the bench, lies down and closes his eyes under the glowing beam; Pip and Bento stare, jaws dropped",
+                "keyword": "",
+                "sfx": "snore",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Bento",
+                "line": "Meu... lindo... discurso...",
+                "action": "Close-up of Bento deflating, eyes wet, a long sigh; Pip shrugs beside him",
+                "keyword": "discurso",
+                "delivery": "[sighs] [heartbroken]",
+                "sfx": "sad trombone note"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E o prefeito t\u00e1 dormindo at\u00e9 hoje.",
+                "action": "Wide of the quiet square: Moss asleep under the beam with sparkles, Pip and Bento sitting in silence, Bop hopping (same framing as beat 1)",
+                "keyword": "dormindo",
+                "delivery": "[storyteller] [amused]",
+                "sfx": "snore, birds chirping",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 51.2,
+            "fails": [
+              "hook too slow: first beat ends at 3.22s / 7 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 3.22s / 7 words"
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "script": {
+            "title": "O Bento virou prefeito e calou a cidade",
+            "premise": "O Bento vira prefeito e cria a regra de s\u00f3 falar tr\u00eas palavras por vez para acabar com as reclama\u00e7\u00f5es, mas perde os pr\u00f3prios discursos, e s\u00f3 o Moss, que ningu\u00e9m nota, consegue sair dessa.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Bento",
+              "Pip",
+              "Moss"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Narrador",
+                "line": "O prefeito t\u00e1 roncando.",
+                "action": "Frame 0: snap zoom into the bench as a beam of light from the sky slams down on Moss, asleep, leaf on his head, sparkles bursting around him",
+                "keyword": "roncando",
+                "delivery": "[dramatic] [amused]",
+                "sfx": "choir sting, then a small snore",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ontem, o prefeito era o Bento.",
+                "action": "Whip pan to Bento's shop door: low-angle hero shot of Bento in arms_up pose, moustache puffed out",
+                "keyword": "Bento",
+                "delivery": "[storyteller]",
+                "sfx": "whoosh"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Aqui, cada prefeito cria uma regra. Uma s\u00f3.",
+                "action": "Wide of the square: Bento walks to the center in present pose; Pip and Bop watch from the fountain; Moss half-asleep on the bench in the background, ignored",
+                "keyword": "regra",
+                "delivery": "[mysterious]",
+                "sfx": "soft drumroll"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Chega de reclama\u00e7\u00e3o! S\u00f3 tr\u00eas palavras por vez!",
+                "action": "Low-angle close-up of Bento pointing to the sky; a beam of light hits the square and a shockwave ring sweeps over everyone",
+                "keyword": "palavras",
+                "delivery": "[theatrical] [booming]",
+                "sfx": "thunder boom, shockwave whoosh",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mano, isso \u00e9 muito\u2014",
+                "action": "Pip steps forward at the fountain, outraged; on the fourth word, a white flash knocks him flat on his back",
+                "keyword": "muito",
+                "delivery": "[indignant] [cut off]",
+                "sfx": "zap, thud"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Quarta palavra? Ch\u00e3o.",
+                "action": "Top-down shot of Pip flat on his back, hair frazzled; Bop hops around him",
+                "keyword": "Ch\u00e3o",
+                "delivery": "[deadpan]",
+                "sfx": "Bop squeak"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Isso. \u00c9. Rid\u00edculo.",
+                "action": "Pip gets up carefully, frazzled hair, furious eyes, saying each word on its own",
+                "keyword": "Rid\u00edculo",
+                "delivery": "[through gritted teeth] [slow]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 que o Bento ama um discurso.",
+                "action": "Push-in on Bento at the center: he takes a huge breath, chest swelling, arms_up",
+                "keyword": "discurso",
+                "delivery": "[storyteller] [teasing]",
+                "sfx": "long inhale"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Cidad\u00e3os de Cub\u00f3polis, hoje eu\u2014",
+                "action": "Bento in a grand speech pose; a white flash on the fourth word knocks him flat on his back",
+                "keyword": "Cidad\u00e3os",
+                "delivery": "[theatrical] [cut off]",
+                "sfx": "zap, big thud",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Pra trocar a regra, s\u00f3 com um prefeito novo.",
+                "action": "Pip walks up and looks down at Bento lying on the ground; Bento blinks up at him",
+                "keyword": "trocar",
+                "delivery": "[storyteller]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 que, pra virar prefeito, precisa de discurso.",
+                "action": "Pip spins to the center, raises his brows and strikes a present pose for the crowd",
+                "keyword": "discurso",
+                "delivery": "[dramatic]",
+                "sfx": "spotlight clunk"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Votem em mim, eu sou\u2014",
+                "action": "Pip in hero pose; a white flash knocks him flat on his back right next to Bento",
+                "keyword": "Votem",
+                "delivery": "[confident] [cut off]",
+                "sfx": "zap, thud"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bento gets up; Bop, excited, puffs up next to him and POPS in a confetti burst that knocks Bento flat again",
+                "keyword": "",
+                "sfx": "Bop excited squeaks, confetti pop, thud",
+                "visual_only_s": 1.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "action": "Slow pan from the confetti mess to the bench: Moss opens one eye, stands up and walks to the center",
+                "keyword": "fala",
+                "delivery": "[softer] [mysterious]",
+                "sfx": "slow footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Vota em mim.",
+                "action": "Close-up of Moss at the center, flat face, arms at rest",
+                "keyword": "Vota",
+                "delivery": "[low] [flat]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O discurso mais curto da hist\u00f3ria.",
+                "action": "A beam of light from the sky hits Moss with sparkles and a shockwave ring; low-angle hero shot",
+                "keyword": "discurso",
+                "delivery": "[epic] [amused]",
+                "sfx": "choir sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "U\u00e9. Valeu?",
+                "action": "Two-shot reaction: Pip and Bento step back, startled, and blink",
+                "keyword": "Valeu",
+                "delivery": "[confused]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Nova regra! Por favor!",
+                "action": "Bento walks up to Moss in a hold_out pose, pleading, moustache drooping",
+                "keyword": "regra",
+                "delivery": "[desperate] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Proibido fazer discurso.",
+                "action": "Moss points to the sky; a beam of light comes down, then a shockwave ring and a white flash",
+                "keyword": "Proibido",
+                "delivery": "[low] [flat]",
+                "sfx": "thunder boom",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Moss walks back to the bench, lies down and closes his eyes under the glowing beam; Pip and Bento stare, jaws dropped",
+                "keyword": "",
+                "sfx": "snore",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Bento",
+                "line": "Meu... lindo... discurso...",
+                "action": "Close-up of Bento deflating, eyes wet, a long sigh; Pip shrugs beside him",
+                "keyword": "lindo",
+                "delivery": "[sighs] [heartbroken]",
+                "sfx": "sad trombone note"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Sil\u00eancio total. O prefeito t\u00e1 roncando at\u00e9 hoje.",
+                "action": "Wide of the quiet square: Moss asleep on the bench under the beam with sparkles, Pip and Bento sitting in silence, Bop hopping (same framing as beat 1)",
+                "keyword": "roncando",
+                "delivery": "[storyteller] [amused]",
+                "sfx": "snore, birds chirping",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 49.9,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 4.5,
+              "swipe_reason": "O 'prefeito roncando' com raio de luz \u00e9 estranho, mas n\u00e3o tem risco nenhum. Entre 1.87s e 7.70s o narrador s\u00f3 monta o mundo ('Ontem, o prefeito era o Bento', 'cada prefeito cria uma regra'), e a regra que machuca algu\u00e9m s\u00f3 chega em 7.7s. Um garoto de 11 anos sai antes de ver algu\u00e9m levar um choque.",
+              "issues": [
+                {
+                  "quote": "Ontem, o prefeito era o Bento.",
+                  "problem": "Gancho lento: o narrador passa uns 6 segundos explicando o mundo antes de qualquer coisa acontecer. A parte mais forte do v\u00eddeo \u00e9 algu\u00e9m ser derrubado na quarta palavra, e isso s\u00f3 aparece em 11s. A abertura com o Moss dormindo \u00e9 estranha, mas n\u00e3o deixa a crian\u00e7a curiosa.",
+                  "fix": "[0-2s] Pip: \"Mano, isso \u00e9 muito\u2014\" ZAP, cai de costas. Narrador: \"Em Cub\u00f3polis, a quarta palavra te derruba.\" [2-5s] Narrador: \"Regra do prefeito Bento. E o Bento AMA um discurso.\" Depois segue direto pro Bento tomando f\u00f4lego. A cena do Moss roncando fica s\u00f3 pro final.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Sil\u00eancio total. O prefeito t\u00e1 roncando at\u00e9 hoje.",
+                  "problem": "A virada n\u00e3o fecha. A regra das tr\u00eas palavras caiu, ent\u00e3o ningu\u00e9m \u00e9 obrigado a ficar calado e o 'sil\u00eancio total' n\u00e3o faz sentido. O narrador tamb\u00e9m n\u00e3o diz a consequ\u00eancia genial que j\u00e1 estava armada ('pra virar prefeito, precisa de discurso'): sem discurso, ningu\u00e9m nunca mais vira prefeito. A crian\u00e7a tem que deduzir sozinha a parte mais engra\u00e7ada.",
+                  "fix": "Narrador: \"Sem discurso, ningu\u00e9m vira prefeito. Nunca mais.\" [hold 0.5s] \"E o prefeito t\u00e1 roncando at\u00e9 hoje.\" [sfx: ronco]",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Cidad\u00e3os de Cub\u00f3polis, hoje eu\u2014",
+                  "problem": "A contagem n\u00e3o bate: o choque deveria vir em 'hoje', que \u00e9 a 4\u00aa palavra, mas o Bento ainda fala 'eu'. A mesma coisa acontece em 'Votem em mim, eu sou\u2014', onde 'sou' passa da conta. A piada inteira depende de crian\u00e7a contando palavra, e ela vai perceber.",
+                  "fix": "Bento: \"Cidad\u00e3os de Cub\u00f3polis, hoje\u2014\" ZAP. Pip: \"Votem em mim, eu\u2014\" ZAP.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Quarta palavra? Ch\u00e3o.",
+              "score": 6,
+              "verdict": "rewrite",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Votem em mim, eu sou\u2014",
+                  "Proibido fazer discurso."
+                ],
+                "confusing": [
+                  "Nova regra! Por favor!",
+                  "U\u00e9. Valeu?"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o \"O prefeito t\u00e1 roncando\" j\u00e1 prende e a ideia de quem fala a quarta palavra cai \u00e9 boa. O Pip e o Bento caindo um atr\u00e1s do outro \u00e9 engra\u00e7ado. O Moss ganhando com \"Vota em mim.\" e proibindo discurso \u00e9 um final bom, s\u00f3 que demora um pouco no meio. Eu ia at\u00e9 o fim, mas n\u00e3o ia ver de novo, talvez s\u00f3 mandar pra um amigo."
+              },
+              "slapstick_8": {
+                "swipe_second": 13,
+                "laughs": [
+                  "Quarta palavra? Ch\u00e3o.",
+                  "Ningu\u00e9m lembrou de quem nunca fala muito."
+                ],
+                "confusing": [
+                  "Aqui, cada prefeito cria uma regra. Uma s\u00f3.",
+                  "Pra trocar a regra, s\u00f3 com um prefeito novo.",
+                  "S\u00f3 que, pra virar prefeito, precisa de discurso.",
+                  "Mano, isso \u00e9 muito\u2014"
+                ],
+                "block_flags": [
+                  "Aqui, cada prefeito cria uma regra. Uma s\u00f3.",
+                  "Pra trocar a regra, s\u00f3 com um prefeito novo."
+                ],
+                "rewatch": false,
+                "reaction": "Comecei curtindo o prefeito roncando e o povo caindo no ch\u00e3o com o flash, tipo \"quarta palavra? Ch\u00e3o\". Mas as regras do prefeito ficam explicadas demais e meio confusas, e isso me deu pregui\u00e7a. Eu ia deslizar l\u00e1 pelo segundo 13, mais ou menos."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Vota em mim.",
+                  "Proibido fazer discurso."
+                ],
+                "confusing": [
+                  "Mano, isso \u00e9 muito\u2014",
+                  "U\u00e9. Valeu?"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Tranquilo pra crian\u00e7a: nada de assustador, ningu\u00e9m \u00e9 maltratado de verdade, s\u00f3 uns tombos de desenho animado, e n\u00e3o tem nada empurrando compra. A piada \u00e9 boa: o Moss ganha com duas palavras e pro\u00edbe discurso. Come\u00e7a meio r\u00e1pido e confuso, mas se entende. Eu deixaria repetir, e at\u00e9 veria a parte 2. \"Mano\" soa um pouco for\u00e7ado, mas passa."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: rewrite 6/10",
+              "editor predicts a swipe at 4.5s of 49.9s",
+              "editor has 2 fatal/major issue(s) open: \"Ontem, o prefeito era o Bento.\"; \"Sil\u00eancio total. O prefeito t\u00e1 roncando a\""
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "script": {
+            "title": "O Bento proibiu falar mais de tr\u00eas palavras",
+            "premise": "O prefeito Bento cria a regra de que quem fala a quarta palavra cai no ch\u00e3o, perde os pr\u00f3prios discursos, e o Moss, que ningu\u00e9m nota, vira prefeito com tr\u00eas palavras e pro\u00edbe discurso para sempre.",
+            "game": "cubopolis",
+            "mode": "story",
+            "series": "",
+            "part": 1,
+            "set": "square",
+            "cast": [
+              "Pip",
+              "Bento",
+              "Moss"
+            ],
+            "ending": "twist",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Mano, isso \u00e9 muito\u2014",
+                "action": "Frame 0: close-up of Pip at the fountain, outraged, pointing; on 'muito' a white flash and a shockwave ring knock him flat on his back, camera shakes",
+                "keyword": "muito",
+                "delivery": "[indignant] [cut off]",
+                "sfx": "zap, thud",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Quarta palavra? Ch\u00e3o.",
+                "action": "Top-down shot of Pip flat on his back, hair frazzled; Bop hops around his head",
+                "keyword": "Ch\u00e3o",
+                "delivery": "[deadpan]",
+                "sfx": "Bop squeak"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Regra do prefeito Bento: tr\u00eas palavras, no m\u00e1ximo.",
+                "action": "Whip pan to Bento's shop door: low-angle hero shot of Bento in arms_up pose, moustache puffed, sparkles around him; in the background Moss sleeps on the bench, ignored",
+                "keyword": "tr\u00eas",
+                "delivery": "[storyteller] [dramatic]",
+                "sfx": "whoosh, fanfare sting"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Isso. \u00c9. Rid\u00edculo.",
+                "action": "Pip gets back up, frazzled hair, saying each word carefully on its own, glaring at Bento",
+                "keyword": "Rid\u00edculo",
+                "delivery": "[through gritted teeth] [slow]",
+                "sfx": "",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 que o Bento ama um discurso.",
+                "action": "Push-in on Bento walking to the center: he takes a huge breath, chest swelling, present pose",
+                "keyword": "discurso",
+                "delivery": "[teasing]",
+                "sfx": "long inhale"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Cidad\u00e3os de Cub\u00f3polis, hoje\u2014",
+                "action": "Bento in grand speech pose; on 'hoje' a white flash knocks him flat on his back, camera shake",
+                "keyword": "Cidad\u00e3os",
+                "delivery": "[theatrical] [cut off]",
+                "sfx": "zap, big thud",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "S\u00f3 um prefeito novo muda a regra.",
+                "action": "Pip walks up and looks down at Bento lying on the ground; Bento blinks up at him",
+                "keyword": "novo",
+                "delivery": "[storyteller]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E pra virar prefeito, tem que fazer discurso.",
+                "action": "Pip turns to the center, raises his brows and strikes a confident present pose",
+                "keyword": "discurso",
+                "delivery": "[dramatic]",
+                "sfx": "spotlight clunk"
+              },
+              {
+                "speaker": "Pip",
+                "line": "Votem em mim, eu\u2014",
+                "action": "Low-angle hero shot of Pip; on 'eu' a white flash knocks him flat right next to Bento",
+                "keyword": "Votem",
+                "delivery": "[confident] [cut off]",
+                "sfx": "zap, thud"
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Bento starts to get up; Bop, excited, puffs up next to him and POPS in a confetti burst that knocks Bento flat again",
+                "keyword": "",
+                "sfx": "Bop excited squeaks, confetti pop, thud",
+                "visual_only_s": 1.2
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "action": "Slow pan from the confetti mess to the bench: Moss opens one eye, stands up and walks to the center",
+                "keyword": "fala",
+                "delivery": "[softer] [mysterious]",
+                "sfx": "slow footsteps"
+              },
+              {
+                "speaker": "Moss",
+                "line": "Vota em mim.",
+                "action": "Close-up of Moss at the center, flat face, half-closed eyes, arms at rest",
+                "keyword": "Vota",
+                "delivery": "[low] [flat]",
+                "sfx": "",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "O discurso mais curto da hist\u00f3ria.",
+                "action": "A beam of light from the sky hits Moss with sparkles and a shockwave ring; low-angle hero shot; Pip and Bento step back startled behind him",
+                "keyword": "curto",
+                "delivery": "[epic] [amused]",
+                "sfx": "choir sting"
+              },
+              {
+                "speaker": "Bento",
+                "line": "Libera os discursos!",
+                "action": "Bento walks up to Moss in a hold_out pose, pleading, moustache drooping",
+                "keyword": "discursos",
+                "delivery": "[desperate] [theatrical]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Moss",
+                "line": "Proibido fazer discurso.",
+                "action": "Moss points to the sky; a beam of light comes down, a shockwave ring sweeps the square, white flash",
+                "keyword": "Proibido",
+                "delivery": "[low] [flat]",
+                "sfx": "thunder boom",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "Mano, isso \u00e9 muito injusto!",
+                "action": "Same framing as beat 1: Pip at the fountain, pointing, braced for the zap... nothing happens; he freezes and blinks",
+                "keyword": "injusto",
+                "delivery": "[indignant] then [surprised]",
+                "sfx": "silence, one cricket",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Narrador",
+                "line": "A quarta palavra voltou. O discurso, n\u00e3o.",
+                "action": "Two-shot: Pip and Bento look at each other, then at Moss walking back to the bench",
+                "keyword": "voltou",
+                "delivery": "[storyteller] [teasing]",
+                "sfx": ""
+              },
+              {
+                "speaker": "Bento",
+                "line": "Meu... lindo... discurso...",
+                "action": "Close-up of Bento deflating, a long sigh; Pip shrugs beside him",
+                "keyword": "lindo",
+                "delivery": "[sighs] [heartbroken]",
+                "sfx": "sad trombone note"
+              },
+              {
+                "speaker": "Narrador",
+                "line": "Sem discurso, ningu\u00e9m vira prefeito. Nunca mais.",
+                "action": "Snap zoom on Moss lying down on the bench, the beam of light still glowing over him",
+                "keyword": "Nunca",
+                "delivery": "[dramatic] [slow]",
+                "sfx": "low boom",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Narrador",
+                "line": "E o prefeito t\u00e1 roncando at\u00e9 hoje.",
+                "action": "Wide of the square: Moss asleep on the bench under the beam with sparkles, Pip and Bento sitting on the ground, Bop hopping",
+                "keyword": "roncando",
+                "delivery": "[amused]",
+                "sfx": "snore, birds chirping",
+                "hold_after_s": 1
+              }
+            ],
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 46.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "O gancho funciona logo de cara: o Pip leva um choque na quarta palavra antes de 2s, e a regra fica clara aos 6s. A virada do Moss foi preparada aos 03.12, com ele dormindo no banco, e paga de verdade. O \u00fanico risco de swipe \u00e9 a cauda depois da virada (34.55\u201342.13), onde o narrador explica o que a tela j\u00e1 mostrou. Ainda assim, quem chegou at\u00e9 ali fica para ver o 'Nunca mais'.",
+              "issues": [
+                {
+                  "quote": "A quarta palavra voltou. O discurso, n\u00e3o.",
+                  "problem": "O narrador descreve o que j\u00e1 est\u00e1 na tela. O Pip congelado, piscando sem levar choque, j\u00e1 conta que a quarta palavra voltou. S\u00e3o 3s mortos logo depois da virada, bem quando o ritmo deveria acelerar at\u00e9 o final.",
+                  "fix": "Cortar a fala e ir direto do Pip piscando para o Bento: \"Meu... lindo... discurso...\". Se precisar de narra\u00e7\u00e3o, usar s\u00f3: \"O discurso, n\u00e3o.\"",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                  "problem": "Soa meio escrito, pouco falado. 'De quem nunca fala muito' \u00e9 constru\u00e7\u00e3o de texto e enfraquece a revela\u00e7\u00e3o do Moss.",
+                  "fix": "\"Mas todo mundo esqueceu do Moss.\"",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "[20.90-22.10] (no dialogue) [sfx: Bop excited squeaks, confetti pop, thud]",
+                  "problem": "Esse beat n\u00e3o muda nada. O Bento j\u00e1 estava no ch\u00e3o, e a gag do Bop atrasa a entrada do Moss sem acrescentar virada.",
+                  "fix": "Cortar o beat e emendar o tombo do Pip direto em \"Mas todo mundo esqueceu do Moss.\" Se quiser manter o Bop, deixar ele estourando o confete em cima do Moss dormindo, aos 22s, como sinal de que \u00e9 ele que importa.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Quarta palavra? Ch\u00e3o.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Mano, isso \u00e9 muito\u2014",
+                  "Vota em mim."
+                ],
+                "confusing": [
+                  "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                  "A quarta palavra voltou. O discurso, n\u00e3o."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Cara, come\u00e7a j\u00e1 com o Pip levando um zap no meio da frase, ent\u00e3o eu n\u00e3o pulei. O Moss acordando e falando s\u00f3 \"Vota em mim.\" \u00e9 o melhor momento, a\u00ed o cara vira prefeito e dorme pra sempre. Achei engra\u00e7ado. Eu veria a parte 2, mas o narrador explica demais e a regra das palavras fica meio confusa no meio."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Mano, isso \u00e9 muito\u2014",
+                  "Vota em mim."
+                ],
+                "confusing": [
+                  "Quarta palavra? Ch\u00e3o.",
+                  "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                  "S\u00f3 um prefeito novo muda a regra."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do come\u00e7o, o Pip levando choque e caindo de costas \u00e9 engra\u00e7ado, e o Bop explodindo em confete tamb\u00e9m. Depois ficou um pouco explicado demais com o narrador, mas o Moss dormindo e virando prefeito com \"Vota em mim.\" me pegou. Eu veria a parte 2, mas n\u00e3o ia repetir esse."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Votem em mim, eu\u2014",
+                  "E o prefeito t\u00e1 roncando at\u00e9 hoje."
+                ],
+                "confusing": [
+                  "Quarta palavra? Ch\u00e3o.",
+                  "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                  "Mano, isso \u00e9 muito injusto!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Nada de mais: \u00e9 inofensivo, sem venda e sem susto, s\u00f3 uns tombos de desenho animado. A ideia do limite de tr\u00eas palavras \u00e9 boa e o Moss dormindo no final tem gra\u00e7a. S\u00f3 que a l\u00f3gica fica embolada e o \"Mano\" soa meio gringo. No geral \u00e9 filler esquec\u00edvel. Deixo passar, mas n\u00e3o ia pedir a pr\u00f3xima parte."
+              }
+            }
+          },
+          "decision": {
+            "ship": true,
+            "reasons": []
+          }
+        }
+      ],
+      "final": {
+        "round": 2,
+        "script": {
+          "title": "O Bento proibiu falar mais de tr\u00eas palavras",
+          "premise": "O prefeito Bento cria a regra de que quem fala a quarta palavra cai no ch\u00e3o, perde os pr\u00f3prios discursos, e o Moss, que ningu\u00e9m nota, vira prefeito com tr\u00eas palavras e pro\u00edbe discurso para sempre.",
+          "game": "cubopolis",
+          "mode": "story",
+          "series": "",
+          "part": 1,
+          "set": "square",
+          "cast": [
+            "Pip",
+            "Bento",
+            "Moss"
+          ],
+          "ending": "twist",
+          "beats": [
+            {
+              "speaker": "Pip",
+              "line": "Mano, isso \u00e9 muito\u2014",
+              "action": "Frame 0: close-up of Pip at the fountain, outraged, pointing; on 'muito' a white flash and a shockwave ring knock him flat on his back, camera shakes",
+              "keyword": "muito",
+              "delivery": "[indignant] [cut off]",
+              "sfx": "zap, thud",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Quarta palavra? Ch\u00e3o.",
+              "action": "Top-down shot of Pip flat on his back, hair frazzled; Bop hops around his head",
+              "keyword": "Ch\u00e3o",
+              "delivery": "[deadpan]",
+              "sfx": "Bop squeak"
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Regra do prefeito Bento: tr\u00eas palavras, no m\u00e1ximo.",
+              "action": "Whip pan to Bento's shop door: low-angle hero shot of Bento in arms_up pose, moustache puffed, sparkles around him; in the background Moss sleeps on the bench, ignored",
+              "keyword": "tr\u00eas",
+              "delivery": "[storyteller] [dramatic]",
+              "sfx": "whoosh, fanfare sting"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Isso. \u00c9. Rid\u00edculo.",
+              "action": "Pip gets back up, frazzled hair, saying each word carefully on its own, glaring at Bento",
+              "keyword": "Rid\u00edculo",
+              "delivery": "[through gritted teeth] [slow]",
+              "sfx": "",
+              "hold_after_s": 0.3
+            },
+            {
+              "speaker": "Narrador",
+              "line": "S\u00f3 que o Bento ama um discurso.",
+              "action": "Push-in on Bento walking to the center: he takes a huge breath, chest swelling, present pose",
+              "keyword": "discurso",
+              "delivery": "[teasing]",
+              "sfx": "long inhale"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Cidad\u00e3os de Cub\u00f3polis, hoje\u2014",
+              "action": "Bento in grand speech pose; on 'hoje' a white flash knocks him flat on his back, camera shake",
+              "keyword": "Cidad\u00e3os",
+              "delivery": "[theatrical] [cut off]",
+              "sfx": "zap, big thud",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Narrador",
+              "line": "S\u00f3 um prefeito novo muda a regra.",
+              "action": "Pip walks up and looks down at Bento lying on the ground; Bento blinks up at him",
+              "keyword": "novo",
+              "delivery": "[storyteller]",
+              "sfx": ""
+            },
+            {
+              "speaker": "Narrador",
+              "line": "E pra virar prefeito, tem que fazer discurso.",
+              "action": "Pip turns to the center, raises his brows and strikes a confident present pose",
+              "keyword": "discurso",
+              "delivery": "[dramatic]",
+              "sfx": "spotlight clunk"
+            },
+            {
+              "speaker": "Pip",
+              "line": "Votem em mim, eu\u2014",
+              "action": "Low-angle hero shot of Pip; on 'eu' a white flash knocks him flat right next to Bento",
+              "keyword": "Votem",
+              "delivery": "[confident] [cut off]",
+              "sfx": "zap, thud"
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Bento starts to get up; Bop, excited, puffs up next to him and POPS in a confetti burst that knocks Bento flat again",
+              "keyword": "",
+              "sfx": "Bop excited squeaks, confetti pop, thud",
+              "visual_only_s": 1.2
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+              "action": "Slow pan from the confetti mess to the bench: Moss opens one eye, stands up and walks to the center",
+              "keyword": "fala",
+              "delivery": "[softer] [mysterious]",
+              "sfx": "slow footsteps"
+            },
+            {
+              "speaker": "Moss",
+              "line": "Vota em mim.",
+              "action": "Close-up of Moss at the center, flat face, half-closed eyes, arms at rest",
+              "keyword": "Vota",
+              "delivery": "[low] [flat]",
+              "sfx": "",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Narrador",
+              "line": "O discurso mais curto da hist\u00f3ria.",
+              "action": "A beam of light from the sky hits Moss with sparkles and a shockwave ring; low-angle hero shot; Pip and Bento step back startled behind him",
+              "keyword": "curto",
+              "delivery": "[epic] [amused]",
+              "sfx": "choir sting"
+            },
+            {
+              "speaker": "Bento",
+              "line": "Libera os discursos!",
+              "action": "Bento walks up to Moss in a hold_out pose, pleading, moustache drooping",
+              "keyword": "discursos",
+              "delivery": "[desperate] [theatrical]",
+              "sfx": ""
+            },
+            {
+              "speaker": "Moss",
+              "line": "Proibido fazer discurso.",
+              "action": "Moss points to the sky; a beam of light comes down, a shockwave ring sweeps the square, white flash",
+              "keyword": "Proibido",
+              "delivery": "[low] [flat]",
+              "sfx": "thunder boom",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Pip",
+              "line": "Mano, isso \u00e9 muito injusto!",
+              "action": "Same framing as beat 1: Pip at the fountain, pointing, braced for the zap... nothing happens; he freezes and blinks",
+              "keyword": "injusto",
+              "delivery": "[indignant] then [surprised]",
+              "sfx": "silence, one cricket",
+              "hold_after_s": 0.4
+            },
+            {
+              "speaker": "Narrador",
+              "line": "A quarta palavra voltou. O discurso, n\u00e3o.",
+              "action": "Two-shot: Pip and Bento look at each other, then at Moss walking back to the bench",
+              "keyword": "voltou",
+              "delivery": "[storyteller] [teasing]",
+              "sfx": ""
+            },
+            {
+              "speaker": "Bento",
+              "line": "Meu... lindo... discurso...",
+              "action": "Close-up of Bento deflating, a long sigh; Pip shrugs beside him",
+              "keyword": "lindo",
+              "delivery": "[sighs] [heartbroken]",
+              "sfx": "sad trombone note"
+            },
+            {
+              "speaker": "Narrador",
+              "line": "Sem discurso, ningu\u00e9m vira prefeito. Nunca mais.",
+              "action": "Snap zoom on Moss lying down on the bench, the beam of light still glowing over him",
+              "keyword": "Nunca",
+              "delivery": "[dramatic] [slow]",
+              "sfx": "low boom",
+              "hold_after_s": 0.5
+            },
+            {
+              "speaker": "Narrador",
+              "line": "E o prefeito t\u00e1 roncando at\u00e9 hoje.",
+              "action": "Wide of the square: Moss asleep on the bench under the beam with sparkles, Pip and Bento sitting on the ground, Bop hopping",
+              "keyword": "roncando",
+              "delivery": "[amused]",
+              "sfx": "snore, birds chirping",
+              "hold_after_s": 1
+            }
+          ],
+          "lang": "pt-BR"
+        },
+        "gates": {
+          "passed": true,
+          "runtime_s": 46.0,
+          "fails": [],
+          "warnings": []
+        },
+        "review": {
+          "editor": {
+            "swipe_second": null,
+            "swipe_reason": "O gancho funciona logo de cara: o Pip leva um choque na quarta palavra antes de 2s, e a regra fica clara aos 6s. A virada do Moss foi preparada aos 03.12, com ele dormindo no banco, e paga de verdade. O \u00fanico risco de swipe \u00e9 a cauda depois da virada (34.55\u201342.13), onde o narrador explica o que a tela j\u00e1 mostrou. Ainda assim, quem chegou at\u00e9 ali fica para ver o 'Nunca mais'.",
+            "issues": [
+              {
+                "quote": "A quarta palavra voltou. O discurso, n\u00e3o.",
+                "problem": "O narrador descreve o que j\u00e1 est\u00e1 na tela. O Pip congelado, piscando sem levar choque, j\u00e1 conta que a quarta palavra voltou. S\u00e3o 3s mortos logo depois da virada, bem quando o ritmo deveria acelerar at\u00e9 o final.",
+                "fix": "Cortar a fala e ir direto do Pip piscando para o Bento: \"Meu... lindo... discurso...\". Se precisar de narra\u00e7\u00e3o, usar s\u00f3: \"O discurso, n\u00e3o.\"",
+                "severity": "minor"
+              },
+              {
+                "quote": "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "problem": "Soa meio escrito, pouco falado. 'De quem nunca fala muito' \u00e9 constru\u00e7\u00e3o de texto e enfraquece a revela\u00e7\u00e3o do Moss.",
+                "fix": "\"Mas todo mundo esqueceu do Moss.\"",
+                "severity": "minor"
+              },
+              {
+                "quote": "[20.90-22.10] (no dialogue) [sfx: Bop excited squeaks, confetti pop, thud]",
+                "problem": "Esse beat n\u00e3o muda nada. O Bento j\u00e1 estava no ch\u00e3o, e a gag do Bop atrasa a entrada do Moss sem acrescentar virada.",
+                "fix": "Cortar o beat e emendar o tombo do Pip direto em \"Mas todo mundo esqueceu do Moss.\" Se quiser manter o Bop, deixar ele estourando o confete em cima do Moss dormindo, aos 22s, como sinal de que \u00e9 ele que importa.",
+                "severity": "minor"
+              }
+            ],
+            "best_line": "Quarta palavra? Ch\u00e3o.",
+            "score": 7,
+            "verdict": "ship",
+            "voided_issues": [],
+            "unsupported_praise": false
+          },
+          "panel": {
+            "swiper_11": {
+              "swipe_second": null,
+              "laughs": [
+                "Mano, isso \u00e9 muito\u2014",
+                "Vota em mim."
+              ],
+              "confusing": [
+                "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "A quarta palavra voltou. O discurso, n\u00e3o."
+              ],
+              "block_flags": [],
+              "rewatch": true,
+              "reaction": "Cara, come\u00e7a j\u00e1 com o Pip levando um zap no meio da frase, ent\u00e3o eu n\u00e3o pulei. O Moss acordando e falando s\u00f3 \"Vota em mim.\" \u00e9 o melhor momento, a\u00ed o cara vira prefeito e dorme pra sempre. Achei engra\u00e7ado. Eu veria a parte 2, mas o narrador explica demais e a regra das palavras fica meio confusa no meio."
+            },
+            "slapstick_8": {
+              "swipe_second": null,
+              "laughs": [
+                "Mano, isso \u00e9 muito\u2014",
+                "Vota em mim."
+              ],
+              "confusing": [
+                "Quarta palavra? Ch\u00e3o.",
+                "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "S\u00f3 um prefeito novo muda a regra."
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Gostei do come\u00e7o, o Pip levando choque e caindo de costas \u00e9 engra\u00e7ado, e o Bop explodindo em confete tamb\u00e9m. Depois ficou um pouco explicado demais com o narrador, mas o Moss dormindo e virando prefeito com \"Vota em mim.\" me pegou. Eu veria a parte 2, mas n\u00e3o ia repetir esse."
+            },
+            "parent": {
+              "swipe_second": null,
+              "laughs": [
+                "Votem em mim, eu\u2014",
+                "E o prefeito t\u00e1 roncando at\u00e9 hoje."
+              ],
+              "confusing": [
+                "Quarta palavra? Ch\u00e3o.",
+                "Ningu\u00e9m lembrou de quem nunca fala muito.",
+                "Mano, isso \u00e9 muito injusto!"
+              ],
+              "block_flags": [],
+              "rewatch": false,
+              "reaction": "Nada de mais: \u00e9 inofensivo, sem venda e sem susto, s\u00f3 uns tombos de desenho animado. A ideia do limite de tr\u00eas palavras \u00e9 boa e o Moss dormindo no final tem gra\u00e7a. S\u00f3 que a l\u00f3gica fica embolada e o \"Mano\" soa meio gringo. No geral \u00e9 filler esquec\u00edvel. Deixo passar, mas n\u00e3o ia pedir a pr\u00f3xima parte."
+            }
+          }
+        },
+        "decision": {
+          "ship": true,
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "tournament": {
+    "ranking": [
+      "V1",
+      "V3",
+      "V2"
+    ],
+    "points": {
+      "V1": 3.0,
+      "V2": 0.0,
+      "V3": 3.0
+    },
+    "inconsistent_rate": 0.0,
+    "log": [
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "opus",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V2",
+        "judge": "sonnet",
+        "result": "x"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V1",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "x"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "opus",
+        "result": "y"
+      },
+      {
+        "a": "V2",
+        "b": "V3",
+        "judge": "sonnet",
+        "result": "y"
+      }
+    ]
+  }
+}
