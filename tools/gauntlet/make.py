@@ -22,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import frame_review, llm, run, stage
+from . import benchmark, frame_review, llm, run, stage
 
 sys.path.insert(0, str(llm.ROOT / "tools/animation"))
 import assemble  # noqa: E402
@@ -119,6 +119,10 @@ def make(script_dir: Path, res: str, samples: int, restage: int, log) -> Path:
         if not tl["qc"]["passed"]:
             break
     R["best"] = best["video"]
+    log("feed benchmark (next to the niche's leading Shorts)")
+    bm = benchmark.benchmark(ep / best["video"], tl if best is R["attempts"][-1] else json.loads(
+        (ep / ("timeline.json" if best["video"] == "video.mp4" else best["video"].replace("video", "timeline").replace(".mp4", ".json"))).read_text()))
+    R["benchmark"] = bm
     return finish(ep, script, R)
 
 
@@ -146,7 +150,15 @@ def finish(ep: Path, script: dict, R: dict) -> Path:
         L.append("")
     if R.get("best"):
         b = next(a for a in R["attempts"] if a["video"] == R["best"])
-        ready = b["blocking"] == 0 and b["score"] >= 7
+        bm = R.get("benchmark")
+        if bm:
+            L += [f"## Feed benchmark: {bm['verdict']}, polish {bm['polish_vs_feed']}/10 next to the niche's leaders"]
+            L += [f"- **{x['t']}s [{x['severity']}]** {x['what']} → {x['fix']}" for x in bm["tells"]]
+            L += ["", "They do, we don't: " + "; ".join(bm["they_do_we_dont"]),
+                  "We do better: " + ("; ".join(bm["we_do_better"]) or "-"), ""]
+        else:
+            L += ["## Feed benchmark: skipped (no reference frames in data/research; run tools/corpus/research2.py)", ""]
+        ready = b["blocking"] == 0 and b["score"] >= 7 and (not bm or (bm["verdict"] == "ship" and not bm["blocking"]))
         L += [f"## Verdict: {'READY FOR HUMAN SPOT-CHECK' if ready else 'NEEDS WORK'}",
               "A person still watches it once with sound before upload (lip-sync, audio and motion between sampled frames are not machine-reviewed)."]
     (ep / "report.md").write_text("\n".join(L))
