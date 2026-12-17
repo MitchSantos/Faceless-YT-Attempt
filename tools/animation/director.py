@@ -84,6 +84,19 @@ def name_tags(actors):
         tag.location = (0, 0, (avatar.HEAD_H + 0.42) * a.root.scale[2])
         lt = tag.constraints.new("LOCKED_TRACK")
         lt.target, lt.track_axis, lt.lock_axis = follow, "TRACK_NEGATIVE_Y", "LOCK_Z"
+        # hide the tag in shots where its character is right at the lens (it would fill the frame as a giant letter)
+        for k, (f, cam) in enumerate(marks):
+            nxt = marks[k + 1][0] if k + 1 < len(marks) else sc.frame_end + 1
+            near = False
+            for fr in (f, (f + nxt) // 2, max(f, nxt - 1)):
+                sc.frame_set(fr)
+                if (a.head.matrix_world.translation - cam.matrix_world.translation).length < 2.6 * a.root.scale[2]:
+                    near = True
+            tag.hide_render = near
+            tag.keyframe_insert("hide_render", frame=f)
+        for fc in sets._fcurves(tag):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
 
 
 def build_fx(fx, actors, props, body, end):
@@ -378,7 +391,7 @@ def build(tl: dict, seed: int = 7):
         subjects = people if s["on"] == "group" or kind in ("two", "wide") else [s["on"]]
         sc.frame_set(B.sec(mid))
         yaw = best_yaw(s, kind, tgt, side, subjects,
-                       base=head_axis_yaw(s["on"]) + math.pi if kind == "floor" else None)
+                       base=(head_axis_yaw(s["on"]) + (math.pi if kind == "floor" else 0.0)) if kind in ("floor", "down") else None)
         # nothing clear at this size (walls, other bodies): step wider until something is
         for wider in ("medium", "two", "wide"):
             if yaw is not None:

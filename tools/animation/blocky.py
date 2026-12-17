@@ -741,7 +741,7 @@ def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 1
-    sc.cycles.transparent_max_bounces = 8 if STYLE in ("toon", "roblox") else 2
+    sc.cycles.transparent_max_bounces = 64 if STYLE in ("toon", "roblox") else 2   # too few = black where see-through layers stack
     sc.render.use_persistent_data = True
     sc.render.resolution_x, sc.render.resolution_y = width, height
     sc.render.fps = FPS

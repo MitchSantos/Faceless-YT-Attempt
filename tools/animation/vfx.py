@@ -115,6 +115,14 @@ def fade(fac, t0, t_in, t_hold_end, t_out, peak=1.0):
     kv(fac, t_hold_end + t_out, 0.0)
 
 
+def alive(ob, t_on, t_off):
+    """Hidden from render outside [t_on, t_off]. A faded-out effect still costs a transparency layer; stack enough
+    of them (shells, decals, name tags) and Cycles runs out of transparent bounces and paints BLACK."""
+    for tt, hide in ((0, True), (t_on - PRE, False), (t_off + PRE, True)):
+        ob.hide_render = hide
+        ob.keyframe_insert("hide_render", frame=max(1, B.sec(tt)))
+
+
 def kscale(ob, t, s):
     ob.scale = s if isinstance(s, tuple) else (s, s, s)
     ob.keyframe_insert("scale", frame=max(1, B.sec(t)))
@@ -266,6 +274,7 @@ def aura(root, t0, t1, color="gold", height=2.6, radius=0.75, seed=3):
         m, fac, st = glow_mat(color, 6.0, gradient=True, rim=True)
         sh = tube(_uid("aura"), m, rr, hh, parent=root)
         fade(fac, t0, 0.2, t1, 0.3, peak=1.0 - k * 0.3)
+        alive(sh, t0, t1 + 0.35)
         t = t0
         while t < t1 + 0.3:   # breathing pulse
             kscale(sh, t, (1.0, 1.0, 1.0))
@@ -274,6 +283,7 @@ def aura(root, t0, t1, color="gold", height=2.6, radius=0.75, seed=3):
     m, fac, st = glow_mat(color, 8.0)
     gr = torus(_uid("aura_ring"), m, radius * 1.05, 0.05, parent=root, loc=(0, 0, 0.05))
     fade(fac, t0, 0.15, t1, 0.3)
+    alive(gr, t0, t1 + 0.35)
     m2, fac2, st2 = glow_mat(color, 9.0)
     fade(fac2, t0, 0.15, t1, 0.3)
     n = int((t1 - t0) * 10) + 6
@@ -284,6 +294,7 @@ def aura(root, t0, t1, color="gold", height=2.6, radius=0.75, seed=3):
         mo.data.materials[0] = m2
         mo.visible_shadow = False
         ts = t0 + (t1 - t0) * i / n
+        alive(mo, ts, ts + 0.75)
         kscale(mo, ts - PRE, 0.001)
         mo.keyframe_insert("location", frame=B.sec(ts))
         kscale(mo, ts, 1.0)
@@ -295,19 +306,22 @@ def aura(root, t0, t1, color="gold", height=2.6, radius=0.75, seed=3):
 
 def beam(pos, t0, t1, color="white", radius=0.7, height=25.0):
     """A pillar of light from the sky: the chosen-one / power-up moment."""
-    m, fac, st = glow_mat(color, 6.0, gradient=True, rim=True)
-    ob = tube(_uid("beam"), m, radius, height, loc=(pos[0], pos[1], 0))
+    m, fac, st = glow_mat(color, 3.5, gradient=True, rim=True)
+    ob = tube(_uid("beam"), m, radius * 1.25, height, loc=(pos[0], pos[1], 0))
     kscale(ob, t0 - PRE, (0.05, 0.05, 1))
     kscale(ob, t0 + 0.15, (1.15, 1.15, 1))
     kscale(ob, t0 + 0.3, (1, 1, 1))
     kscale(ob, t1, (1, 1, 1))
     kscale(ob, t1 + 0.3, (0.05, 0.05, 1))
     fade(fac, t0, 0.12, t1, 0.3, peak=1.0)
-    m2, fac2, _ = glow_mat(color, 7.0, gradient=True)
+    alive(ob, t0, t1 + 0.35)
+    # the core is kept faint: whoever stands in the beam must stay readable (the first render washed Pip's face out)
+    m2, fac2, _ = glow_mat(color, 4.0, gradient=True, rim=True)
     core = tube(_uid("beam_core"), m2, radius * 0.4, height, loc=(pos[0], pos[1], 0))
-    fade(fac2, t0, 0.12, t1, 0.3, peak=0.45)
+    fade(fac2, t0, 0.12, t1, 0.3, peak=0.25)
+    alive(core, t0, t1 + 0.35)
     ring((pos[0], pos[1], 0), t0 + 0.05, color, r1=2.5, dur=0.5)
-    point_light(_uid("beam_light"), color, t0, t1, 500, (pos[0], pos[1] - 0.8, 2.0))
+    point_light(_uid("beam_light"), color, t0, t1, 140, (pos[0], pos[1] - 0.8, 3.2))
     return ob, core
 
 
