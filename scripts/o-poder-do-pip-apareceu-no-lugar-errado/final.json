@@ -1,0 +1,220 @@
+{
+  "title": "O poder do Pip s\u00f3 acende nos outros",
+  "premise": "No anivers\u00e1rio de 11 anos, Pip espera um poder de her\u00f3i e descobre que s\u00f3 aumenta o poder de quem j\u00e1 tem um. A\u00ed a irm\u00e3 de 8 anos, que n\u00e3o devia ter poder nenhum, chega perto e explode de brilho.",
+  "game": "cubopolis",
+  "mode": "story",
+  "set": "square",
+  "series": "O Poder do Pip",
+  "part": 1,
+  "cast": [
+    "Pip",
+    "Lumi",
+    "Bento"
+  ],
+  "ending": "cliffhanger",
+  "beats": [
+    {
+      "speaker": "Narrador",
+      "line": "Em Cub\u00f3polis, todo mundo ganha um poder aos onze.",
+      "action": "Wide of the sunny square: a beam of light slams down from the sky onto the center, a shockwave ring and sparkles burst out.",
+      "delivery": "[warm] [storytelling] [punchy]",
+      "keyword": "poder",
+      "sfx": "magic BOOM, choir swell",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Hoje \u00e9 a vez do Pip.",
+      "action": "Snap zoom to Pip at the center, goggles on his forehead, jumping up and down while Bop hops beside him.",
+      "delivery": "[building excitement] [fast]",
+      "keyword": "Pip",
+      "sfx": "Bop happy squeak",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "Hoje eu viro lenda!",
+      "action": "Low-angle hero shot of Pip pointing at the sky with total confidence.",
+      "delivery": "[shouting] [voice cracks on 'lenda']",
+      "keyword": "lenda",
+      "sfx": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "O do Bento? Uma fa\u00edsca min\u00fascula.",
+      "action": "Whip pan to the shop door: Bento proudly strikes the hold_out pose and one tiny, sad sparkle pops off his hand. Snap zoom on the sparkle.",
+      "delivery": "[dry] [drop on 'min\u00fascula']",
+      "keyword": "fa\u00edsca",
+      "sfx": "tiny weak 'tsss'",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "A Lumi? Ainda tem oito.",
+      "action": "Hard cut to Lumi on the bench, far from Pip, rolling her eyes with one brow raised.",
+      "delivery": "[dry] [lighter on 'oito']",
+      "keyword": "oito",
+      "sfx": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "PODEEER!",
+      "action": "Close-up of Pip in the arms_up pose, eyes squeezed shut, yelling at the sky. The camera shakes only on the last syllable.",
+      "delivery": "[yelling] [short and sharp]",
+      "keyword": "PODEEER",
+      "sfx": "drumroll building",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Wide and totally still: nothing happens. Pip opens one eye and blinks.",
+      "delivery": "",
+      "keyword": "",
+      "sfx": "drumroll stops, crickets",
+      "visual_only_s": 1,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Lumi",
+      "line": "U\u00e9. S\u00f3 isso?",
+      "action": "Reaction shot: Lumi stays on the bench, far from Pip, one brow raised.",
+      "delivery": "[bright] [blunt] [loud, calling from far]",
+      "keyword": "isso",
+      "sfx": "",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Nada. Mas quando ele passou pelo Bento...",
+      "action": "Pip walks toward the shop door, sulking. Whip pan: as he passes Bento, a huge golden aura bursts on around Bento, who stares at his own hands in shock.",
+      "delivery": "[deadpan on 'Nada'] [then intrigued, trailing off]",
+      "keyword": "Bento",
+      "sfx": "big power-up hum",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Bento",
+      "line": "Minha fa\u00edsca... virou RAIO?!",
+      "action": "Low-angle hero shot of Bento glowing in the arms_up pose, moustache trembling with emotion.",
+      "delivery": "[theatrical] [emotional] [booming on 'RAIO']",
+      "keyword": "RAIO",
+      "sfx": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Bento strikes a grand hold_out pose and a golden shockwave ring blasts out. Pip, right next to him, gets knocked flat on his back.",
+      "delivery": "",
+      "keyword": "",
+      "sfx": "huge BOOM, Pip thud",
+      "visual_only_s": 1,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "At\u00e9 o Bento?!",
+      "action": "Close-up of Pip flat on his back, hair frazzled, glaring at the sky.",
+      "delivery": "[outraged] [cracking voice]",
+      "keyword": "Bento",
+      "sfx": "",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Pip saiu bufando. E nem viu o que aconteceu atr\u00e1s dele.",
+      "action": "Pip gets up and stomps toward the fountain, back to the camera. Behind him in the same shot, Bento's aura fizzles down to one tiny spark and Bento's face drops.",
+      "delivery": "[quick] [sly on 'atr\u00e1s dele']",
+      "keyword": "atr\u00e1s",
+      "sfx": "power-down whine, tiny 'tsss'",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Pera... volta l\u00e1, Pip.",
+      "action": "Lumi, still on the bench, narrows her eyes and points at Bento. Pip turns around, confused.",
+      "delivery": "[certain] [slow, thinking]",
+      "keyword": "volta",
+      "sfx": "",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Um passo pra frente: brilhou. Um passo pra tr\u00e1s: apagou.",
+      "action": "Quick cuts in a two-shot: Pip steps toward Bento and the aura turns ON, snap zoom on Bento's face. Pip steps back and the aura turns OFF, snap zoom again. Bento turns his head back and forth.",
+      "delivery": "[playful] [rhythmic]",
+      "keyword": "passo",
+      "sfx": "hum on, whine off, hum on",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Whip pan down: Bop hops to Pip's feet and puffs up, straining hard with his eyes squeezed shut. Nothing glows. Bop blinks.",
+      "delivery": "",
+      "keyword": "",
+      "sfx": "Bop straining squeak, tiny squeak, sad trombone note",
+      "visual_only_s": 1.3,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Bento",
+      "line": "Esquece, Bop. S\u00f3 acende quem j\u00e1 tem poder.",
+      "action": "Two-shot: glowing Bento, next to Pip, looks down at Bop and shakes his head with a pompous sigh. Bop deflates.",
+      "delivery": "[pompous] [sigh at the end]",
+      "keyword": "acende",
+      "sfx": "Bop sad squeak",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Pip",
+      "line": "Eu sou... uma TOMADA?",
+      "action": "Snap zoom on Pip's horrified face. He looks down at himself and blinks.",
+      "delivery": "[horrified] [voice cracks on 'TOMADA']",
+      "keyword": "TOMADA",
+      "sfx": "record scratch",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Ah, Pip... relaxa, vem c\u00e1.",
+      "action": "Wide: for the first time, Lumi hops off the bench and walks quickly toward Pip with her arms held out (hold_out pose).",
+      "delivery": "[soft] [warm] [quick]",
+      "keyword": "relaxa",
+      "sfx": "soft quick footsteps",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "The moment Lumi reaches Pip, a huge yellow aura explodes around her: white flash, shockwave ring. Bento and Pip both step back startled.",
+      "delivery": "",
+      "keyword": "",
+      "sfx": "massive power-up roar, white-flash whoosh, Bop alarmed squeak",
+      "visual_only_s": 1.2,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "S\u00f3 que a Lumi... ainda tem oito.",
+      "action": "Low-angle hero shot of Lumi glowing yellow, blinking at her own hands, her block hair bow lit up by the glow.",
+      "delivery": "[slow] [hushed] [drop on 'oito']",
+      "keyword": "oito",
+      "sfx": "low hum",
+      "hold_after_s": 0.3
+    },
+    {
+      "speaker": "Pip",
+      "line": "Lumi... qual \u00e9 o SEU poder?",
+      "action": "Two-shot: Pip, hair frazzled, stares at his glowing little sister while Bop puffs up nervously between them. Lumi slowly turns to look at him. Hard cut to black.",
+      "delivery": "[stunned] [voice cracks on 'SEU']",
+      "keyword": "poder",
+      "sfx": "Bop worried squeak, hard cut",
+      "hold_after_s": 0.5
+    }
+  ],
+  "lang": "pt-BR"
+}
