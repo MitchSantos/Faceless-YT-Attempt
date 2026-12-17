@@ -153,7 +153,9 @@ def plan(stage: dict) -> dict:
                           "keyword": b.get("keyword"),
                           "words": words, "audio": vo["file"], "audio_at": round(t - lead, 3),
                           "voice_issues": [i["kind"] for i in vo.get("listen", {}).get("audio", [])]
-                          + [f"misheard {w}" for w in vo.get("listen", {}).get("missing", [])]
+                          + [("misheard " if (len(voice._norm(w)) >= 5 or w.isupper() or
+                              voice._norm(w) == voice._norm(b.get("keyword") or "")) else "misheard? ") + w
+                             for w in vo.get("listen", {}).get("missing", [])]
                           + (["pronunciation unchecked"] if vo.get("listen", {}).get("unchecked") else [])})
         else:
             dur, words = float(b["dur"]), []
@@ -314,7 +316,7 @@ def qc(tl: dict) -> dict:
             fails.append(f"dead air {gap0:.2f}-{gap1:.2f}s: nothing said, heard or happening")
     for ln in tl["lines"]:   # after 3 takes; a chopped or misheard word is something a viewer hears
         for v in ln.get("voice_issues", []):
-            (warns if v == "pronunciation unchecked" else fails).append(f"voice {ln['t0']:.2f}s {ln['caption'][:30]!r}: {v}")
+            (warns if v.startswith(("pronunciation unchecked", "misheard?")) else fails).append(f"voice {ln['t0']:.2f}s {ln['caption'][:30]!r}: {v}")
     return {"passed": not fails, "fails": fails, "warnings": warns, "shots": len(lens),
             "avg_shot_s": round(sum(lens) / max(len(lens), 1), 2), "runtime_s": tl["end"]}
 

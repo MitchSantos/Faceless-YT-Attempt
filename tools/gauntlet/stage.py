@@ -9,6 +9,7 @@ the gauntlet approved can drift. Positions on the set are fixed slots, also by c
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -115,7 +116,9 @@ def script_to_stage_base(script: dict) -> tuple[dict, list[str]]:
         cast.append({"id": "bop", "x": BOP_SLOT[0], "y": BOP_SLOT[1]})
     for b in script["beats"]:
         sp = speaker_id(b.get("speaker"))
-        tag = (b.get("delivery") or "").strip()
+        # only [bracketed] v3 tags reach the voice: a writer's "[indignant] then [surprised]" made Pip
+        # say an English "then" (heard as "Damn!") and put it in the captions
+        tag = " ".join(re.findall(r"\[[^\]]*\]", b.get("delivery") or ""))
         if b.get("line") and sp in voices:
             beat = {"who": sp, "line": f"{tag} {b['line']}".strip()}
             if b.get("keyword"):

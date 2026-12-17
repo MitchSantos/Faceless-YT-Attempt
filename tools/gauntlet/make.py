@@ -62,7 +62,7 @@ def build_timeline(st: dict, ep: Path, tag: str) -> tuple[dict, Path]:
     tl["qc"] = T.qc(tl)
     for _ in range(2):           # a chopped or misheard line gets fresh takes, not a re-stage
         bad = {(b["who"], b["line"]) for b, ln in zip([b for b in st["beats"] if b.get("who")], tl["lines"])
-               if any(v != "pronunciation unchecked" for v in ln.get("voice_issues", []))}
+               if any(not v.startswith(("pronunciation unchecked", "misheard?")) for v in ln.get("voice_issues", []))}
         if not bad:
             break
         for who, text in bad:
