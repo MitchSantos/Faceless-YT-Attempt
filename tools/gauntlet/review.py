@@ -98,6 +98,10 @@ def decide(review: dict, gates: dict) -> dict:
         reasons.append(f"editor has {len(blocking)} fatal/major issue(s) open: " + "; ".join(f'"{i["quote"][:40]}"' for i in blocking))
     if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
         reasons.append("no kid on the panel laughed at (or was grabbed by) a quotable line")
+    confused = {n: p["confusing"] for n, p in pan.items() if p.get("confusing")}
+    if len(confused) >= 2 or confused.get("swiper_11"):
+        # the first renders failed exactly here: the panel flagged the setup lines and nothing listened
+        reasons.append("panel found it confusing: " + "; ".join(f"{n}: {c}" for n, c in confused.items())[:400])
     if pan["parent"]["block_flags"]:
         reasons.append(f"parent would block: {pan['parent']['block_flags']}")
     return {"ship": not reasons, "reasons": reasons}

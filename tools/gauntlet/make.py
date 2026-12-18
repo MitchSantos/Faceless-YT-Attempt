@@ -138,6 +138,10 @@ def make(script_dir: Path, res: str, samples: int, restage: int, log) -> Path:
     bm = benchmark.benchmark(ep / best["video"], tl if best is R["attempts"][-1] else json.loads(
         (ep / ("timeline.json" if best["video"] == "video.mp4" else best["video"].replace("video", "timeline").replace(".mp4", ".json"))).read_text()))
     R["benchmark"] = bm
+    if script.get("story_card"):
+        log("cold viewer (can a stranger retell it from the video alone?)")
+        from . import cold_viewer
+        R["cold_viewer"] = cold_viewer.run(ep / best["video"], script["story_card"])
     return finish(ep, script, R)
 
 
@@ -173,7 +177,13 @@ def finish(ep: Path, script: dict, R: dict) -> Path:
                   "We do better: " + ("; ".join(bm["we_do_better"]) or "-"), ""]
         else:
             L += ["## Feed benchmark: skipped (no reference frames in data/research; run tools/corpus/research2.py)", ""]
-        ready = b["blocking"] == 0 and b["score"] >= 7 and (not bm or (bm["verdict"] == "ship" and not bm["blocking"]))
+        cv = R.get("cold_viewer")
+        if cv:
+            from . import cold_viewer
+            L += [f"## Cold viewer: {cv['summary']} ({'PASS' if cv['passed'] else 'FAIL'})"] + \
+                 [f"- {line}" for line in cold_viewer.as_feedback(cv).splitlines()[1:]] + [""]
+        ready = b["blocking"] == 0 and b["score"] >= 7 and (not bm or (bm["verdict"] == "ship" and not bm["blocking"])) \
+            and (cv is None or cv["passed"])
         L += [f"## Verdict: {'READY FOR HUMAN SPOT-CHECK' if ready else 'NEEDS WORK'}",
               "A person still watches it once with sound before upload (lip-sync, audio and motion between sampled frames are not machine-reviewed)."]
     (ep / "report.md").write_text("\n".join(L))
@@ -204,6 +214,9 @@ def main():
         log("script gauntlet")
         sd = run.gauntlet(a.premise, "cubopolis", a.variants, a.rounds, a.polish, a.mode, a.part_of)
     shipped = "SHIP CANDIDATE" in (sd / "report.md").read_text()
+    if not shipped and a.allow_unshipped:
+        log("WARNING: rendering a script the gauntlet said is NOT good enough (--allow-unshipped). "
+            "Two of the first three renders did this, and both were unwatchable.")
     if not shipped and not a.allow_unshipped:
         log(f"script not good enough yet, not rendering. See {sd / 'report.md'}")
         return

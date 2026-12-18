@@ -1,128 +1,194 @@
 {
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "title",
-    "premise",
-    "game",
-    "cast",
-    "beats",
-    "ending"
-  ],
-  "properties": {
-    "title": {
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "title",
+  "premise",
+  "game",
+  "cast",
+  "beats",
+  "ending",
+  "story_card"
+ ],
+ "properties": {
+  "title": {
+   "type": "string",
+   "description": "Working title, plain story sentence, <= 50 chars"
+  },
+  "premise": {
+   "type": "string",
+   "description": "One sentence: who wants what, what goes wrong"
+  },
+  "game": {
+   "type": "string",
+   "enum": [
+    "minecraft",
+    "roblox",
+    "cubopolis"
+   ]
+  },
+  "set": {
+   "type": "string",
+   "enum": [
+    "square",
+    "workshop",
+    "edge",
+    "glitch"
+   ],
+   "description": "cubopolis only: where the story happens (one set per Short)"
+  },
+  "mode": {
+   "type": "string",
+   "enum": [
+    "comedy",
+    "story"
+   ],
+   "description": "cubopolis: comedy sketch or narrated story"
+  },
+  "series": {
+   "type": "string",
+   "description": "story mode: the series title shared by all parts (empty for a one-off)"
+  },
+  "part": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 20,
+   "description": "story mode: part number in the series"
+  },
+  "cast": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "maxItems": 4
+  },
+  "beats": {
+   "type": "array",
+   "minItems": 4,
+   "maxItems": 30,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "speaker",
+     "line",
+     "action"
+    ],
+    "properties": {
+     "speaker": {
       "type": "string",
-      "description": "Working title, plain story sentence, <= 50 chars"
-    },
-    "premise": {
+      "description": "A cast name, Narrador for narration (story mode), or SFX for a no-dialogue beat"
+     },
+     "line": {
       "type": "string",
-      "description": "One sentence: who wants what, what goes wrong"
-    },
-    "game": {
+      "description": "Exact spoken words; empty string for a silent/visual beat"
+     },
+     "delivery": {
       "type": "string",
-      "enum": [
-        "minecraft",
-        "roblox",
-        "cubopolis"
-      ]
-    },
-    "set": {
+      "description": "ElevenLabs v3 audio tags, e.g. [whispers] [panicked] [laughs]"
+     },
+     "action": {
       "type": "string",
-      "enum": [
-        "square",
-        "workshop",
-        "edge",
-        "glitch"
-      ],
-      "description": "cubopolis only: where the story happens (one set per Short)"
-    },
-    "mode": {
+      "description": "What is ON SCREEN during this beat: the gameplay shot to record"
+     },
+     "sfx": {
+      "type": "string"
+     },
+     "hold_after_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "Silence after the line (reaction hold)"
+     },
+     "visual_only_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Seconds of pure visual with no line"
+     },
+     "keyword": {
       "type": "string",
-      "enum": [
-        "comedy",
-        "story"
-      ],
-      "description": "cubopolis: comedy sketch or narrated story"
-    },
-    "series": {
-      "type": "string",
-      "description": "story mode: the series title shared by all parts (empty for a one-off)"
-    },
-    "part": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 20,
-      "description": "story mode: part number in the series"
-    },
-    "cast": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "minItems": 1,
-      "maxItems": 4
-    },
-    "beats": {
-      "type": "array",
-      "minItems": 4,
-      "maxItems": 30,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "speaker",
-          "line",
-          "action"
-        ],
-        "properties": {
-          "speaker": {
-            "type": "string",
-            "description": "A cast name, Narrador for narration (story mode), or SFX for a no-dialogue beat"
-          },
-          "line": {
-            "type": "string",
-            "description": "Exact spoken words; empty string for a silent/visual beat"
-          },
-          "delivery": {
-            "type": "string",
-            "description": "ElevenLabs v3 audio tags, e.g. [whispers] [panicked] [laughs]"
-          },
-          "action": {
-            "type": "string",
-            "description": "What is ON SCREEN during this beat: the gameplay shot to record"
-          },
-          "sfx": {
-            "type": "string"
-          },
-          "hold_after_s": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 2,
-            "description": "Silence after the line (reaction hold)"
-          },
-          "visual_only_s": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 4,
-            "description": "Seconds of pure visual with no line"
-          },
-          "keyword": {
-            "type": "string",
-            "description": "the one word of the line to colour in the captions (exactly as it appears in the line)"
-          }
-        }
-      }
-    },
-    "ending": {
-      "type": "string",
-      "enum": [
-        "loop",
-        "button",
-        "cliffhanger",
-        "punchline",
-        "twist"
-      ],
-      "description": "loop = last beat flows into first; button = final tag joke"
+      "description": "the one word of the line to colour in the captions (exactly as it appears in the line)"
+     }
     }
+   }
+  },
+  "ending": {
+   "type": "string",
+   "enum": [
+    "loop",
+    "button",
+    "cliffhanger",
+    "punchline",
+    "twist"
+   ],
+   "description": "loop = last beat flows into first; button = final tag joke"
+  },
+  "story_card": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "premise_line",
+    "hero",
+    "want",
+    "rule",
+    "turns",
+    "ending_means",
+    "kid_retelling"
+   ],
+   "properties": {
+    "premise_line": {
+     "type": "string",
+     "description": "the whole idea in at most 12 words, as a kid would say it"
+    },
+    "hero": {
+     "type": "string",
+     "description": "whose story it is (one cast name)"
+    },
+    "want": {
+     "type": "string",
+     "description": "what the hero wants, visible on screen"
+    },
+    "rule": {
+     "type": "string",
+     "description": "the ONE invented rule or situation of this Short, or 'none'"
+    },
+    "turns": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "cause",
+       "visible_effect",
+       "beat"
+      ],
+      "properties": {
+       "cause": {
+        "type": "string"
+       },
+       "visible_effect": {
+        "type": "string",
+        "description": "what the viewer SEES happen, in one image"
+       },
+       "beat": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "ending_means": {
+     "type": "string",
+     "description": "what the last beat means, in one sentence"
+    },
+    "kid_retelling": {
+     "type": "string",
+     "description": "two sentences a 9-year-old would say after one viewing; if it needs 'because earlier...' twice, the story is too complicated"
+    }
+   }
   }
+ }
 }

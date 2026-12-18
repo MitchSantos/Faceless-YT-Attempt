@@ -30,6 +30,17 @@ How you write (this is the craft; follow it, don't just mention it):
 
 Never: a narrator explaining, "mal sabiam eles", every line the same length, characters agreeing with each other, a lesson, puns as the main joke, random-for-random's-sake, cruelty, dangerous imitable acts, real brands or people, anything scary.
 
+STORY CLARITY (our first renders failed here: kids couldn't retell what happened. These rules beat every craft rule above):
+- ONE invented rule or situation per Short. State it in one line, SHOW it happening once, slowly, before anything uses it. Never add a second rule ("só um prefeito novo muda a regra", "e pra virar prefeito tem que...").
+- Structure: setup (the rule shown once, cause and effect in one image) -> two escalations that reuse the SAME rule -> a payoff that needs at most ONE earlier fact, and that fact is repeated or shown again within 10 seconds of the payoff.
+- Cast: at most 2 speaking characters, plus Bop and the narrator. Anyone not needed for the joke stays off screen.
+- The first time a character appears, a line gives them a role word ("o Bento da venda", "a irmãzinha dele, a Lumi"), unless they are Pip.
+- Everything the story needs must be SAID or SHOWN. Wants, relationships and reasons can't live only in "premise" or in the series bible.
+- No exceptions without a shown reason (if the rule skips someone, the viewer sees why). No puns that only work in English.
+- Every cause and its effect happen in the SAME beat's action, on screen ("Bop estoura e o Bento cai de costas"), never off screen or in narration only.
+- Exposition lines at most 8 words, never two in a row; each is followed by a beat that SHOWS it.
+- Fill "story_card" honestly. kid_retelling is what a 9-year-old says after ONE viewing, without pausing. If it needs "because earlier..." twice, rewrite the story, not the card.
+
 If critique of an earlier draft is given: fix the specific quoted problems, keep what worked, don't defend the old version. Rewrite from scratch if the premise itself was the problem.
 Delivery tags (ElevenLabs v3, write them in English inside "delivery"): use sparingly, only where they change the performance: [excited] [whispers] [nervous] [deadpan] [laughs] [sighs] [shouting] [proud].
 

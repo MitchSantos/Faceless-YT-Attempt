@@ -83,6 +83,23 @@ def run(script: dict) -> dict:
         warns.append("every line is the same length: rhythm will feel robotic")
     if not any((b.get("hold_after_s") or 0) >= 0.3 or (b.get("visual_only_s") or 0) > 0 for b in script["beats"]):
         warns.append("no reaction hold anywhere: laughs will get stepped on")
+    # story clarity (the first renders: nobody could retell them)
+    card = script.get("story_card")
+    if script.get("game") == "cubopolis":
+        if not card:
+            fails.append("no story_card")
+        else:
+            nb = len(script["beats"])
+            for t in card.get("turns", []):
+                if not 0 <= t.get("beat", -1) < nb:
+                    fails.append(f"story_card turn points at beat {t.get('beat')} which doesn't exist")
+            if len(card.get("premise_line", "").split()) > 12:
+                fails.append("story_card premise_line over 12 words: the idea isn't simple enough")
+            if card.get("kid_retelling", "").lower().count("because") + card.get("kid_retelling", "").lower().count("porque") >= 3:
+                warns.append("kid_retelling needs several 'because': probably too complicated")
+        speakers = {b.get("speaker") for b in script["beats"]} - {"SFX", "Narrador", "Narrator", None, ""}
+        if len(speakers) > 2:
+            fails.append(f"{len(speakers)} speaking characters ({', '.join(sorted(speakers))}); at most 2 plus narrator")
     return {"passed": not fails, "runtime_s": round(total, 1), "fails": fails, "warnings": warns}
 
 
