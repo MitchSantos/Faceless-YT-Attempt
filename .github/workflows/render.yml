@@ -19,6 +19,17 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install modal
+      - name: rotate endpoint token
+        # A fresh random token for the render endpoint goes into a Modal secret. The log only shows it
+        # encrypted to tools/render_farm/farm_pub.pem, whose private key exists only in the dev session.
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          TOK=$(openssl rand -hex 24)
+          echo "::add-mask::$TOK"
+          modal secret create cubopolis-render-token RENDER_TOKEN="$TOK" --force > /dev/null
+          echo "ENCRYPTED_RENDER_TOKEN=$(printf %s "$TOK" | openssl pkeyutl -encrypt -pubin -inkey tools/render_farm/farm_pub.pem -pkeyopt rsa_padding_mode:oaep | base64 -w0)"
       - name: deploy
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
