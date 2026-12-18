@@ -33,6 +33,7 @@ NAMES = {"pip": "Pip", "moss": "Moss", "lumi": "Lumi", "bento": "Bento", "bop": 
 
 
 CLIPS = _os.environ.get("CLIPS", "1") != "0"
+RULES_STAGE = _os.environ.get("CAMERA_RULES", "1") != "0"
 CAUSAL = {"pop", "puff", "knocked_over", "jump", "beam", "ring", "flash", "hop"}   # the visible effects of a turn   # 0 = the old canned point/shrug gestures
 
 
@@ -202,6 +203,18 @@ def build(tl: dict, seed: int = 7):
         elif not has_pose and ln["t1"] - ln["t0"] > 1.4:
             sp.pose(ln["t0"] + 0.1, "shrug" if "?" in ln["caption"] else "point", hold=min(1.2, ln["t1"] - ln["t0"] - 0.4))
             sp.pose(ln["t1"] + 0.05, "rest")
+    # STAGING RULE: nobody delivers a line lying on the floor (cold viewers couldn't read a face-down speaker):
+    # whoever is down when their line starts scrambles up just before it
+    if CLIPS or RULES_STAGE:
+        for ln in tl["lines"]:
+            if ln["who"] not in actors:
+                continue
+            downs = [x["t"] for x in tl["acts"] if x["who"] == ln["who"] and x["do"] == "knocked_over" and x["t"] < ln["t0"]]
+            ups = [x["t"] for x in tl["acts"] if x["who"] == ln["who"] and x["do"] == "get_up" and x["t"] < ln["t0"] + 0.3]
+            if downs and (not ups or max(ups) < max(downs)):
+                t_up = max(max(downs) + 0.6, ln["t0"] - 0.45)
+                tl["acts"].append({"who": ln["who"], "do": "get_up", "t": t_up, "auto": True})
+                print(f"[stage] {ln['who']}: gets up at {t_up:.2f} to say {ln['caption'][:25]!r}")
     # scripted acts
     def spot(name):
         """A place or the current position of a cast member, as (x, y)."""
@@ -235,10 +248,15 @@ def build(tl: dict, seed: int = 7):
             elif do == "pop":
                 p.pop(t, reappear=(t + float(a["back"])) if a.get("back") else None)
                 fx.append({"do": "_pop", "who": who, "t": t})
-                # the poof rule: anyone close gets knocked flat (unless the stage already says so)
+                # the poof rule: ONE victim, the nearest within 1.6 m, goes flat; everyone else near flinches.
+                # (Proximity alone floored the wrong person: Lumi lied and Pip fell.) A scripted fall overrides.
+                scripted = any(x["do"] == "knocked_over" and abs(x["t"] - t) < 0.4 for x in tl["acts"])
+                dists = sorted(((ch.root.location.xy - p.root.location.xy).length, cid) for cid, ch in actors.items()
+                               if not getattr(ch, "_stand", None))
+                victim = dists[0][1] if dists and dists[0][0] < 1.6 and not scripted else None
                 for cid, ch in actors.items():
                     dist = (ch.root.location.xy - p.root.location.xy).length
-                    near = dist < 1.6
+                    near = cid == victim
                     told = any(x["who"] == cid and x["do"] in ("knocked_over", "step_back") and abs(x["t"] - t) < 0.4
                                for x in tl["acts"])
                     if not near and dist < 2.4 and not told and not getattr(ch, "_stand", None):
@@ -247,6 +265,14 @@ def build(tl: dict, seed: int = 7):
                         ch.knocked_over(t + 0.03)
                         fx.append({"do": "_fall", "who": cid, "t": t + 0.03})
                         ch.hair_frazzle(t + 0.03)
+                        # cartoon physics: bounce back up ~1.2 s later (sooner if they're about to speak), unless the
+                        # script gets them up itself; a bystander lying on the floor for 12 s read as hurt
+                        nxt = min((l["t0"] - 0.45 for l in tl["lines"] if l["who"] == cid and l["t0"] > t), default=1e9)
+                        if RULES_STAGE and not any(x["who"] == cid and x["do"] == "get_up" and t < x["t"] <= t + 1.6
+                                                   for x in tl["acts"]):
+                            t_up = max(t + 0.7, min(t + 1.2, nxt))
+                            ch.get_up(t_up)
+                            print(f"[stage] {cid}: knocked flat at {t:.2f}, back up at {t_up:.2f}")
             continue
         c = actors[who]
         if do == "pose":
@@ -510,6 +536,8 @@ def build(tl: dict, seed: int = 7):
     RULES = _os.environ.get("CAMERA_RULES", "1") != "0"   # 0 = the old camera, for before/after audits
     for s in tl["shots"]:
         sp, when = speaker_during(s)
+        if RULES and sp and s["kind"] == "low":
+            s["kind"] = "medium"   # low angles cut heads off; dialogue is filmed at eye level
         s["_speaker"], s["_speak_t"] = sp, when
         cause = s["on"] not in (sp, "group", None) and any(
             x["who"] == s["on"] and x["do"] in CAUSAL and s["t0"] - 0.1 <= x["t"] <= s["t1"] for x in tl["acts"])

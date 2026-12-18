@@ -9,7 +9,12 @@
   "t0": 2.337,
   "who": "lumi",
   "caption": "Tá. Eu sou um dinossauro.",
-  "problems": []
+  "problems": [
+   "3.0s speaker blocked (s02_wide_lumi)",
+   "3.3s speaker blocked (s02_wide_lumi)",
+   "3.6s speaker blocked (s02_wide_lumi)",
+   "3.9s speaker blocked (s02_wide_lumi)"
+  ]
  },
  {
   "t0": 5.607,
@@ -21,7 +26,10 @@
   "t0": 7.059,
   "who": "pip",
   "caption": "E meu robô tá prontinho!",
-  "problems": []
+  "problems": [
+   "7.2s speaker blocked (s04_wide_pip)",
+   "7.5s speaker blocked (s04_wide_pip)"
+  ]
  },
  {
   "t0": 9.167,
@@ -51,7 +59,11 @@
   "t0": 21.715,
   "who": "lumi",
   "caption": "Ó... você até que manda bem.",
-  "problems": []
+  "problems": [
+   "22.9s speaker blocked (s11_wide_lumi)",
+   "23.2s speaker blocked (s11_wide_lumi)",
+   "23.5s speaker blocked (s11_wide_lumi)"
+  ]
  },
  {
   "t0": 24.815,

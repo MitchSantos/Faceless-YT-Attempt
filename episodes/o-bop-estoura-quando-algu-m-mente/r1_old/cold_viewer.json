@@ -1,0 +1,116 @@
+{
+ "passed": false,
+ "views": [
+  {
+   "retelling": "Tem um cara de laranja (Pip) e uma menina (Lumi) numa oficina, e uma coisinha verde com olhos (Bop). Parece que a Lumi faz um jogo de \"se mentir, eu estouro\" e o Pip diz que é um dinossauro, aí a coisa verde estoura em confete. Depois o Pip mostra um robô que ele fez e diz que falta só um parafusinho. Ele diz que é um inventor horrível, a coisa verde estoura de novo, e ele fica feliz e diz que é o melhor inventor do mundo. No final a Lumi diz que ele manda bem, mas \"mais ou menos\".",
+   "whose_story": "Do Pip, o inventor de roupa laranja.",
+   "what_they_want": "O Pip quer parecer um bom inventor, acho. A Lumi parece querer que ele fale a verdade.",
+   "the_rule": "Parece que o Bop (a coisa verde) estoura quando alguém mente. Mentiu, estoura. Mas não tenho certeza, ninguém explica direito.",
+   "why_events": [
+    "O Pip disse que era um dinossauro e a coisa verde estourou em confete, provavelmente porque era mentira.",
+    "O Pip disse 'Viu? Funciona!' e mostrou o robô, e não estourou. Acho que era verdade.",
+    "O Pip disse que o robô tá prontinho, mas a Lumi falou que falta um parafusinho, então ele mentiu um pouco.",
+    "O Pip disse 'sou um inventor horrível' e a coisa verde estourou, então não era verdade, ele é bom.",
+    "O Pip ficou animado e disse que era o melhor inventor do mundo, e não estourou. Não entendi por quê.",
+    "A Lumi disse que ele manda bem, mas só mais ou menos, e a coisa verde estava do lado dela."
+   ],
+   "ending_means": "Acho que a Lumi quis dizer que o Pip é bom, mas não tanto quanto ele acha. Não sei se o Bop reagiu a isso.",
+   "lost_at": 16.7,
+   "questions": [
+    "0.2s: Quem disse 'eu vou à pistola'? Não vi pistola nenhuma.",
+    "0.5s: O que é a coisa verde e por que ela estoura?",
+    "2.4s: Por que o Pip diz que é um dinossauro?",
+    "9.2s: Quem falou do parafusinho, o Pip ou a Lumi? A legenda e a imagem não batem direito.",
+    "16.7s: O Pip é bom ou horrível, afinal? Por que a coisa verde estourou quando ele disse horrível?",
+    "18.9s: Por que 'melhor inventor do mundo' não estourou?",
+    "24.9s: A coisa verde mexeu quando a Lumi falou 'mais ou menos', e eu não entendi o que isso quer dizer."
+   ]
+  },
+  {
+   "retelling": "Pip, um boneco de laranja, tem um bichinho verde (Bop) e ameaça ele: \"se mentir, estoura!\". Lumi diz que é um dinossauro e tem uma explosão de confete. Pip mostra o robô dele, quase pronto, só falta um parafusinho. Depois Pip diz que é um inventor horrível, o bichinho estoura em confete, e Pip fica \"pera, eu sou bom?\" e grita que é o melhor inventor do mundo. No final Lumi diz que ele manda bem, e depois \"mais ou menos\".",
+   "whose_story": "Do Pip, o inventor de roupa laranja, com a Lumi e o bichinho verde por perto.",
+   "what_they_want": "Não ficou claro. Parece que o Pip quer provar que é um bom inventor.",
+   "the_rule": "Parece que o bichinho verde (Bop) estoura quando alguém mente. Mas não ficou claro se é isso mesmo, e não sei bem quem fala o quê.",
+   "why_events": [
+    "Alguém ameaça o Bop dizendo que se mentir ele estoura. Não sei se é o Bop que ameaça ou é o Pip.",
+    "A Lumi diz que é um dinossauro e tem confete/explosão. Acho que foi porque era mentira, mas não tenho certeza.",
+    "Pip fala 'funciona!' e mostra o robô quase pronto, só falta um parafusinho. Não entendi se isso era verdade ou mentira.",
+    "Pip diz que é um inventor horrível e o bichinho estoura em confete. Acho que foi porque ele mentiu, mas não entendi por que ele diria isso.",
+    "Pip diz 'pera, eu sou bom?' e depois que é o melhor inventor do mundo, e nada estoura. Então talvez seja verdade.",
+    "Lumi diz que ele manda bem, depois 'mais ou menos'. Não entendi se isso era mentira ou não, nada estoura."
+   ],
+   "ending_means": "Acho que é uma piada: Pip descobre que é bom, mas a Lumi diz 'mais ou menos' e o final fica meio sem resposta. Não tenho certeza.",
+   "lost_at": 2.4,
+   "questions": [
+    "Quem está ameaçando no começo (0.2s)? Quem é 'eu vou à pistola'?",
+    "Por que o bichinho estoura só às vezes? (5.0s e 16.0s)",
+    "Por que a Lumi diz que é um dinossauro (2.4s)?",
+    "O Pip mentiu no 'robô prontinho' (7.1s)? Por que falta o parafusinho?",
+    "O que o 'mais ou menos' final (24.9s) quer dizer? Era mentira ou não?",
+    "Por que o Pip diz 'inventor horrível' (13.4s)?"
+   ]
+  },
+  {
+   "retelling": "Pip, a boy with orange clothes and goggles, has a little green blob thing (Bop) and a girl named Lumi. Someone says that if Pip lies, the Bop will explode, and Pip says he's a dinosaur and the blob blows up in confetti. Then Pip says his robot is ready, but one screw is missing. He gets pushed to admit he's a horrible inventor and the blob explodes again. Then he realizes he might be good and says he's the best inventor in the world, and Lumi says he's pretty good, but then \"more or less\".",
+   "whose_story": "Pip, the inventor boy, mostly. Lumi has the last word.",
+   "what_they_want": "Pip seems to want to show his robot works and be seen as a good inventor. I'm not sure what Lumi wants.",
+   "the_rule": "The green blob (Bop) explodes when Pip lies, like a lie detector. I think it explodes when he says something false, but it's not totally clear. It seems to explode when he says he's a dinosaur, and again when he says he's a horrible inventor, so it must think those are lies.",
+   "why_events": [
+    "Bop blows up when Pip says he's a dinosaur: because it's a lie, I think.",
+    "Lumi says 'Viu? Funciona!' because the blob exploded, so she's showing the lie detector works.",
+    "Pip says the robot is ready but then 'falta só um parafusinho', so the robot is not finished. I didn't see Bop explode for that, so I don't know if that counts as a lie.",
+    "Bop explodes when Pip says he's a horrible inventor: because that's a lie, so he's actually good.",
+    "Pip happily says he's the best inventor in the world and Bop doesn't explode, so I guess it's true (or at least not a lie).",
+    "Lumi says he's good, then 'mais ou menos' (more or less), which is a joke, I think."
+   ],
+   "ending_means": "Lumi admits Pip is good but not completely, so she's teasing him. I think it's kind of a joke that she doesn't want to praise him too much. I'm not sure if Bop reacts to that.",
+   "lost_at": 9.2,
+   "questions": [
+    "Who said 'Se mentir, eu vou à pistola' at 0.2s? Is Bop a pet, or a machine Lumi made, or Pip's? (0.0s)",
+    "Was Pip's robot ready or not at 7.1-9.2s? Did Bop not explode when he said it was ready but it needed one screw? (9.2s)",
+    "Why did Pip say he's a horrible inventor, was he forced to or just being modest? (13.4s)",
+    "Why didn't Bop explode when he said 'best inventor in the world'? (18.9s)",
+    "Is Lumi lying with 'mais ou menos' or not? Bop didn't seem to do anything. (24.9s)"
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "premise": "partial",
+   "ending": "partial",
+   "turns": [
+    "partial",
+    "match",
+    "partial"
+   ],
+   "lost_early": true,
+   "notes": "Premissa: o espectador entendeu mais ou menos que o Bop estoura com mentiras, mas não tinha certeza (\"ninguém explica direito\"). Não percebeu que o estouro derruba quem está perto. Também entendeu o desejo do Pip só como \"parecer um bom inventor\" e não como contar vantagem para impressionar a irmã, a Lumi. Virada 1: atribuiu a mentira do dinossauro ao Pip e não à Lumi, e não viu a Lumi cair de costas. Viu só confete, então perdeu o teste dela e a consequência física. A fala \"eu vou à pistola\" no 0.2s e a falta de clareza sobre quem fala sugerem um problema de áudio/legenda ou de dublagem na hora de identificar quem fala. Virada 2: entendeu certo que o estouro no \"horrível\" quer dizer que até isso era mentira. Mas concluiu \"ele é bom\" e ficou confuso porque \"melhor inventor do mundo\" não estourou. Esse não estouro na tela (~18.9s) contradiz a regra e é a provável origem da confusão. Virada 3: ouviu \"manda bem, mas mais ou menos\", mas não percebeu que o Bop inchou com \"bom\" e murchou com \"razoável\". Viu a coisa verde mexer, mas não entendeu, então o efeito do inchaço não está legível. Final: entendeu que o Pip é bom, mas não tanto quanto acha, só que não sabe se o Bop confirmou. A confirmação pelo Bop passou batida. O espectador se perdeu aos 16.7s, ou seja, uns 61% dos 27.5s, por causa do \"horrível\" e do \"melhor\" que não estourou. Também houve confusão sobre quem falou do parafusinho (9.2s), porque a legenda e a imagem não batem.",
+   "passed": false
+  },
+  {
+   "premise": "partial",
+   "ending": "miss",
+   "turns": [
+    "partial",
+    "partial",
+    "miss"
+   ],
+   "lost_early": true,
+   "notes": "Premissa: o espectador adivinhou a regra (o Bop estoura com mentira), mas com muita dúvida. Ele não entendeu o desejo do Pip de impressionar a Lumi contando vantagem. Também não percebeu que o estouro derruba quem está perto: só fala em \"confete\". A fala de abertura (0.2s, \"eu vou à pistola\") foi ouvida errado, e ele nem sabe quem está falando. Provavelmente o áudio ou o diálogo de apresentação da regra não está claro. Por isso ele se perdeu já aos 2.4s.\n\nVirada 1: ele viu a mentira do dinossauro e o estouro e acha que foi por causa da mentira, mas sem certeza. Não viu a Lumi cair de costas e não entendeu por que ela disse aquilo. A ideia de que ela está testando a regra não aparece na tela.\n\nVirada 2: ele viu o \"inventor horrível\" e o estouro e chegou a inferir \"pera, eu sou bom?\". Mas não entendeu por que o Pip diria isso. Faltou mostrar que é falsa modéstia, ou o motivo da frase. Ele também diz que \"melhor inventor do mundo\" passou sem estouro, o que contradiz o final em que o Pip é só mais ou menos. Ou a cena não mostra uma reação clara a esse exagero, ou ela se perdeu.\n\nVirada 3: ele ouviu \"manda bem\" e depois \"mais ou menos\", mas não percebeu o Bop inchando nem que a Lumi mudou a palavra por causa disso. Ele diz que nada estoura. O inchaço está sutil demais ou rápido demais.\n\nFinal: para ele o final ficou sem resposta. Não entendeu que \"mais ou menos\" é a verdade e que o Bop confirma isso. Sem ver o inchaço, a correção perde o sentido. A cena do robô \"quase pronto, falta um parafusinho\" o confundiu, porque ele não sabia se era mentira.",
+   "passed": false
+  },
+  {
+   "premise": "partial",
+   "ending": "miss",
+   "turns": [
+    "partial",
+    "match",
+    "miss"
+   ],
+   "lost_early": true,
+   "notes": "Premise (partial): The viewer understood that Bop works like a lie detector, but thought it only reacts to Pip's lies, not anyone's. They also didn't see that it knocks over whoever is nearby. They read Pip's goal as 'be seen as a good inventor' and missed that he was bragging to impress his little sister. The opening line 'Se mentir, eu vou à pistola' had no clear speaker, and nothing on screen set up Bop's origin, so the rule felt unclear from the start.\n\nTurn 1 (partial): The viewer gave the dinosaur lie to Pip instead of Lumi and didn't see Lumi fall backward. They did connect the lie to the explosion. Most likely the speaker wasn't clear on screen and the fall was hidden by the confetti.\n\nTurn 2 (match): The viewer understood that saying 'horrible inventor' was a lie, so Pip is actually good. They didn't know why he said it, though: was he forced, or being modest?\n\nTurn 3 (miss): The viewer didn't notice Bop swelling when Lumi said 'good', or shrinking back when she changed to 'mais ou menos/razoável'. They asked outright whether Bop reacted. Because of that, they read Lumi's correction as teasing, not as her being made to tell the truth.\n\nEnding (miss): The viewer thought Lumi was jokingly holding back praise. They missed that Bop confirms Pip is only 'more or less' good. They also decided 'best inventor in the world' was true because Bop didn't explode, which runs against the story's point. Either Bop's reaction to that line isn't shown or it's too subtle to see.\n\nOther confusion: The unfinished robot ('falta só um parafusinho') around 7–9s confused the viewer, and they marked themselves lost at 9.2s, about a third of the 27.5s runtime. The biggest problem is that Bop's inflating and shrinking needs to be much easier to see.",
+   "passed": false
+  }
+ ],
+ "summary": "0/3 cold viewers followed the story"
+}

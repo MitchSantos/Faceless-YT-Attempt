@@ -1,0 +1,77 @@
+{
+ "first_impression": "A wide shot of a cosy workshop with Pip, Lumi and a cute block blob with big eyes (Bop). Pip's arms are moving, and the caption \"SE MENTIR, O BOP ESTOURA!\" sets up a clear rule by 1.5s. It's a decent hook, but Pip is small and far away in the opening frame, so the first thing that grabs you is Bop, not a face.",
+ "swipe_second": 24,
+ "issues": [
+  {
+   "t": 4.5,
+   "problem": "This is the first payoff of the rule: Lumi lies and Bop should pop. The pop happens at the left frame edge (a white flash at 4.0) and is then covered by confetti on Lumi's face. At 5.0 we're in an over-the-shoulder shot on the back of Lumi's head. We never clearly see Bop burst, so the rule isn't proven on screen.",
+   "fix": "At 4.0, cut to a medium shot of Bop centered with Lumi beside it, hold the burst for 0.5s, then cut to a close on Lumi's shocked face.",
+   "severity": "major"
+  },
+  {
+   "t": 6,
+   "problem": "Pip says \"Viu?\" but he is pushed against the right edge. Half his head and face are cut off, and the left of the frame is empty floor. At 6.5, on \"FUNCIONA!\", he is still mostly out of frame.",
+   "fix": "Open on a centered medium close of Pip for \"Viu? FUNCIONA!\", and let him pan into the robot shot at 7.0.",
+   "severity": "major"
+  },
+  {
+   "t": 15.5,
+   "problem": "The setup for the main gag, Pip's lie \"inventor HORRÍVEL\", pops Bop in a motion-blurred wide shot where Bop is a tiny green smudge. Then 16.0 to 16.5 is a flash and confetti over an empty rug. Pip's reaction is missing, so the twist (he lied, so he's actually good) lands late.",
+   "fix": "Hold a sharp close on Bop swelling for 0.5s, then the pop, then cut straight to a close on Pip blinking at 16.5 before \"Pera...\".",
+   "severity": "major"
+  },
+  {
+   "t": 24.5,
+   "problem": "This is the setup for the final punchline. Lumi is in a wide shot with her back to camera, so her face can't be seen while she starts \"...Mais ou menos\" at 24.8. Bop is partly hidden behind her.",
+   "fix": "Skip the back-angle wide. Go straight from 23.5 to a medium two-shot of Lumi's face and Bop's face side by side.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "The ending is a static shot with no button. Bop's eyes are out of frame (only a faceless green side is visible), so we can't tell whether Bop reacts to \"mais ou menos\". The last second is a held, unchanging frame and the gag ends flat.",
+   "fix": "Frame Bop's face in the shot, and end on Bop wobbling or puffing up a little, then Lumi giving a sideways look. Cut at about 26.3.",
+   "severity": "major"
+  },
+  {
+   "t": 9.5,
+   "problem": "The back of Lumi's head and her body fill the left third of the frame while Pip says \"falta só um parafusinho\". The same over-the-shoulder angle repeats for 1.5s, and Pip's face is small.",
+   "fix": "Use a medium close of Pip pointing at the robot, or cut to an insert of the missing screw.",
+   "severity": "minor"
+  }
+ ],
+ "best_moment": 16,
+ "score": 5,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 4.5,
+   "problem": "This is the first payoff of the rule: Lumi lies and Bop should pop. The pop happens at the left frame edge (a white flash at 4.0) and is then covered by confetti on Lumi's face. At 5.0 we're in an over-the-shoulder shot on the back of Lumi's head. We never clearly see Bop burst, so the rule isn't proven on screen.",
+   "fix": "At 4.0, cut to a medium shot of Bop centered with Lumi beside it, hold the burst for 0.5s, then cut to a close on Lumi's shocked face.",
+   "severity": "major"
+  },
+  {
+   "t": 6,
+   "problem": "Pip says \"Viu?\" but he is pushed against the right edge. Half his head and face are cut off, and the left of the frame is empty floor. At 6.5, on \"FUNCIONA!\", he is still mostly out of frame.",
+   "fix": "Open on a centered medium close of Pip for \"Viu? FUNCIONA!\", and let him pan into the robot shot at 7.0.",
+   "severity": "major"
+  },
+  {
+   "t": 15.5,
+   "problem": "The setup for the main gag, Pip's lie \"inventor HORRÍVEL\", pops Bop in a motion-blurred wide shot where Bop is a tiny green smudge. Then 16.0 to 16.5 is a flash and confetti over an empty rug. Pip's reaction is missing, so the twist (he lied, so he's actually good) lands late.",
+   "fix": "Hold a sharp close on Bop swelling for 0.5s, then the pop, then cut straight to a close on Pip blinking at 16.5 before \"Pera...\".",
+   "severity": "major"
+  },
+  {
+   "t": 24.5,
+   "problem": "This is the setup for the final punchline. Lumi is in a wide shot with her back to camera, so her face can't be seen while she starts \"...Mais ou menos\" at 24.8. Bop is partly hidden behind her.",
+   "fix": "Skip the back-angle wide. Go straight from 23.5 to a medium two-shot of Lumi's face and Bop's face side by side.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "The ending is a static shot with no button. Bop's eyes are out of frame (only a faceless green side is visible), so we can't tell whether Bop reacts to \"mais ou menos\". The last second is a held, unchanging frame and the gag ends flat.",
+   "fix": "Frame Bop's face in the shot, and end on Bop wobbling or puffing up a little, then Lumi giving a sideways look. Cut at about 26.3.",
+   "severity": "major"
+  }
+ ]
+}
