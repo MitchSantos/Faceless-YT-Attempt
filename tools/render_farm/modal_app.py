@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import uuid
 from pathlib import Path
@@ -113,7 +114,7 @@ def _director(tl_path: str, extra: list[str], res: str, samples: int, engine: st
 
 @app.function(image=gpu_image, gpu="L40S", timeout=CHUNK_TIMEOUT, max_containers=8, scaledown_window=10,
               volumes={JOBS: vol})
-def render_chunk(job: str, f0: int, f1: int, res: str, samples: int, engine: str) -> str:
+def render_chunk(job: str, f0: int, f1: int, res: str, samples: int, engine: str, script: str | None = None) -> str:
     import time
     t = time.time()
     jd = _job(job)
@@ -122,7 +123,13 @@ def render_chunk(job: str, f0: int, f1: int, res: str, samples: int, engine: str
     frames = Path(f"/tmp/f_{f0}")
     frames.mkdir(parents=True, exist_ok=True)
     try:
-        _director(tl_path, ["--render", str(frames), "--frames", f"{f0}-{f1}"], res, samples, engine)
+        if script:   # a procedural explainer scene from the deployed repo (never code sent by the client)
+            r = subprocess.run(["python", f"{REPO}/tools/explainer/{script}.py", str(frames), "--frames", f"{f0}-{f1}",
+                                "--res", res, "--samples", str(samples), "--device", "gpu"], capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError(f"{script} failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}")
+        else:
+            _director(tl_path, ["--render", str(frames), "--frames", f"{f0}-{f1}"], res, samples, engine)
     finally:
         _bill(time.time() - t)   # bill failed chunks too, so the caps see every GPU second
         t = time.time()
@@ -230,11 +237,12 @@ def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int
             (jd / "result").write_text("images.zip")
         else:
             tl = json.loads((jd / "timeline.json").read_text())
+            script = tl.get("script") if mode == "script" else None
             last = int(round(tl["end"] * FPS)) + 1
             ranges = [(a, min(a + chunk - 1, last)) for a in range(1, last + 1, chunk)]
             (jd / "total").write_text(str(len(ranges)))
             vol.commit()
-            segs = sorted(render_chunk.starmap([(job, a, b, res, samples, engine) for a, b in ranges]))
+            segs = sorted(render_chunk.starmap([(job, a, b, res, samples, engine, script) for a, b in ranges]))
             vol.reload()
             (jd / "concat.txt").write_text("".join(f"file '{jd / s}'\n" for s in segs))
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(jd / "concat.txt"),
@@ -277,6 +285,8 @@ def web():
             _, _, rate, per, load, steps0, _ = IMAGE_MODELS[model]
             est = (load + per * sum(int(i.get("steps", steps0)) / steps0 for i in items)) * rate
             w = h = 1
+        elif b.get("mode") == "script" and not re.fullmatch(r"[a-z_]{1,40}", str(b.get("timeline", {}).get("script", ""))):
+            raise HTTPException(400, "script must be a scene name under tools/explainer/")
         elif w * h > MAX_RES_PIXELS or int(b.get("samples", 16)) > MAX_SAMPLES:
             raise HTTPException(400, f"over preview limits ({MAX_RES_PIXELS} px, {MAX_SAMPLES} samples)")
         import time
