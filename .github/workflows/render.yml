@@ -1,16 +1,26 @@
-name: render
-# Bridge to Modal GPUs: this session can't speak Modal's gRPC, GitHub Actions can.
-# Runs only when a job file is pushed to render_jobs/ on a claude/ branch.
+name: deploy-render-farm
+# Deploys the Modal render farm (tools/render_farm/modal_app.py) when the renderer changes.
+# Only the deploy runs here (Modal's client needs gRPC, which the dev session can't use);
+# renders themselves are HTTPS calls from the pipeline straight to Modal.
 on:
   push:
     branches: ["claude/**"]
-    paths: ["render_jobs/**"]
+    paths: ["tools/animation/**", "tools/render_farm/**", "series/**", ".github/workflows/render.yml"]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency: deploy-render-farm
 jobs:
-  render:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: ping
-        run: echo "bridge ok"; ls render_jobs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install modal
+      - name: deploy
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal deploy tools/render_farm/modal_app.py

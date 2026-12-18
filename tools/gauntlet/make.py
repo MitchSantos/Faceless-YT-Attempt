@@ -15,6 +15,7 @@ Output: episodes/<slug>/ with report.md (read this first), video.mp4, stage.json
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import re
 import shutil
@@ -41,8 +42,12 @@ def loudness(video: Path) -> float | None:
 
 def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
     frames = out.parent / f"{out.stem}_frames"
-    subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
-                    "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)
+    from tools.render_farm import client as farm
+    if farm.available() and os.environ.get("RENDER_LOCAL") != "1":
+        farm.render_frames(tl_path, frames, res, samples)   # Modal GPUs: minutes instead of hours
+    else:
+        subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
+                        "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)
     assemble.main(str(tl_path), str(frames), str(out))
     keep_stills(frames, out.parent / f"{out.stem}_stills")
     shutil.rmtree(frames, ignore_errors=True)

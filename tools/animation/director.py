@@ -431,6 +431,7 @@ if __name__ == "__main__":
     ap.add_argument("timeline")
     ap.add_argument("--preview")
     ap.add_argument("--render")
+    ap.add_argument("--frames", help="render only this frame range, e.g. 1-150 (render farm chunks)")
     ap.add_argument("--resume", action="store_true", help="keep frames already in the --render folder (after a crash)")
     ap.add_argument("--res", default="540x960")
     ap.add_argument("--samples", type=int, default=8)
@@ -466,4 +467,7 @@ if __name__ == "__main__":
     if a.render:
         sc.render.filepath = str(Path(a.render) / "f_")
         sc.render.use_overwrite = not a.resume
+        if a.frames:
+            f0, f1 = map(int, a.frames.split("-"))
+            sc.frame_start, sc.frame_end = max(f0, sc.frame_start), min(f1, sc.frame_end)
         bpy.ops.render.render(animation=True)

@@ -1,0 +1,110 @@
+"""Send a timeline to the Modal render farm over plain HTTPS and get frames back.
+
+  python -m tools.render_farm.client TIMELINE.json OUT.mp4 [--res 1080x1920] [--samples 48] [--stills DIR]
+
+The endpoint URL lives in series/render_farm.json. The X-Render-Token header is added by this session's
+network proxy (saved through the credential form); on another machine set RENDER_TOKEN.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CFG = ROOT / "series/render_farm.json"
+
+
+def _url() -> str:
+    u = json.loads(CFG.read_text()).get("url") if CFG.exists() else None
+    if not u:
+        raise RuntimeError("render farm not deployed yet: no url in series/render_farm.json")
+    return u.rstrip("/")
+
+
+def _req(method: str, path: str, body: dict | None = None, timeout: int = 120) -> bytes:
+    data = json.dumps(body).encode() if body is not None else None
+    r = urllib.request.Request(_url() + path, data=data, method=method, headers={
+        "Content-Type": "application/json", "X-Render-Token": os.environ.get("RENDER_TOKEN", "proxy-injected")})
+    with urllib.request.urlopen(r, timeout=timeout) as resp:
+        return resp.read()
+
+
+def available() -> bool:
+    try:
+        _url()
+        return True
+    except RuntimeError:
+        return False
+
+
+def run(timeline: dict, mode: str = "video", res: str = "1080x1920", samples: int = 48, engine: str = "cycles",
+        chunk: int = 120, log=print, poll: int = 15, max_wait: int = 3 * 3600) -> bytes:
+    job = json.loads(_req("POST", "/submit", {"mode": mode, "timeline": timeline, "res": res, "samples": samples,
+                                              "engine": engine, "chunk": chunk}))["job"]
+    log(f"[farm] job {job} submitted ({mode}, {res}, {samples} samples, {engine})")
+    t0, last = time.time(), None
+    while time.time() - t0 < max_wait:
+        time.sleep(poll)
+        try:
+            st = json.loads(_req("GET", f"/status/{job}"))
+        except Exception as e:  # noqa: BLE001  transient network errors: keep polling
+            log(f"[farm] status error {e}; retrying")
+            continue
+        if st["state"] == "error":
+            raise RuntimeError(f"render farm job {job} failed: {st['error']}")
+        if st["state"] == "done":
+            log(f"[farm] done in {time.time() - t0:.0f}s, downloading")
+            return _req("GET", f"/result/{job}", timeout=600)
+        msg = f"{st.get('done')}/{st.get('total')} chunks"
+        if msg != last:
+            log(f"[farm] {msg} ({time.time() - t0:.0f}s)")
+            last = msg
+    raise TimeoutError(f"render farm job {job} took longer than {max_wait}s")
+
+
+def render_frames(tl_path: Path, frames: Path, res: str, samples: int, engine: str = "cycles", log=print) -> None:
+    """Drop-in for the local director --render: fills FRAMES with f_0001.png ... so assemble works unchanged."""
+    video = run(json.loads(tl_path.read_text()), "video", res, samples, engine, log=log)
+    frames.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as f:
+        f.write(video)
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f.name, "-start_number", "1", str(frames / "f_%04d.png")],
+                       check=True)
+    finally:
+        os.unlink(f.name)
+
+
+def render_stills(tl_path: Path, out: Path, res: str = "720x1280", samples: int = 32, log=print) -> list[Path]:
+    data = run(json.loads(tl_path.read_text()), "stills", res, samples, log=log, poll=8)
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    zipfile.ZipFile(io.BytesIO(data)).extractall(out)
+    return sorted(out.glob("*.png"))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("timeline")
+    ap.add_argument("out", help="mp4 path (video) or directory (--stills)")
+    ap.add_argument("--res", default="1080x1920")
+    ap.add_argument("--samples", type=int, default=48)
+    ap.add_argument("--engine", default="cycles")
+    ap.add_argument("--stills", action="store_true")
+    a = ap.parse_args()
+    if a.stills:
+        print("\n".join(map(str, render_stills(Path(a.timeline), Path(a.out), a.res, a.samples))))
+    else:
+        Path(a.out).write_bytes(run(json.loads(Path(a.timeline).read_text()), "video", a.res, a.samples, a.engine))
+        print(a.out)
+    sys.exit(0)
