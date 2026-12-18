@@ -1,0 +1,52 @@
+{
+ "who": "narrator",
+ "text": "Hoje é a vez do Pip.",
+ "tts": "Hoje é a vez do Pip. ...",
+ "file": "assets/vo/narrator-4917679a6731.mp3",
+ "duration": 1.907,
+ "speech_end": 1.7,
+ "words": [
+  {
+   "w": "Hoje",
+   "s": 0.0,
+   "e": 0.3
+  },
+  {
+   "w": "é",
+   "s": 0.35,
+   "e": 0.4
+  },
+  {
+   "w": "a",
+   "s": 0.45,
+   "e": 0.5
+  },
+  {
+   "w": "vez",
+   "s": 0.575,
+   "e": 0.8
+  },
+  {
+   "w": "do",
+   "s": 0.834,
+   "e": 0.9
+  },
+  {
+   "w": "Pip.",
+   "s": 1.075,
+   "e": 1.7
+  }
+ ],
+ "caption": "Hoje é a vez do Pip.",
+ "listen": {
+  "heard": "Hoje é a vez do Pipe.",
+  "missing": [
+   "Pip"
+  ],
+  "audio": [],
+  "wps": 3.53,
+  "rushed": false,
+  "stretched": 0.8,
+  "takes": 3
+ }
+}

@@ -129,6 +129,10 @@ def listen(text: str, mp3: Path) -> dict:
     return {"heard": heard, "missing": missing}
 
 
+TARGET_WPS = 3.2
+RUSHED_WPS = 3.6   # kids 8-14 lose a line said faster than this; such a take is re-rolled like a chopped one
+
+
 def _take(c: dict, tts: str) -> dict:
     body = {"text": tts, "model_id": CFG["model"], "language_code": CFG["language_code"], "voice_settings": c["settings"]}
     req = urllib.request.Request(
@@ -170,12 +174,17 @@ def line(who: str, text: str, check: bool = True, fresh: bool = False) -> dict:
                 lis = {"error": str(e)[:200], "missing": []}
         w_end = (_words(tts, d["alignment"]) or [{"e": None}])[-1]["e"]
         lis["audio"] = audio_qc.check_file(tmp, w_end, KEEP_AFTER)
-        bad = lambda L: len(L["missing"]) + 2 * len(L["audio"])   # a chopped word is worse than a mis-heard one
+        nw, w0 = len(_words_plain(text)), (_words(tts, d["alignment"]) or [{"s": 0}])[0]["s"]
+        lis["wps"] = round(nw / max(0.3, (w_end or 0) - w0), 2) if w_end else None
+        lis["rushed"] = bool(nw >= 4 and lis["wps"] and lis["wps"] > RUSHED_WPS)
+        bad = lambda L: len(L["missing"]) + 2 * len(L["audio"]) + int(L.get("rushed", False))   # chopped > misheard > rushed
         if best is None or bad(lis) < bad(best[2]):
             best = (tmp, d, lis)
         if lis["audio"]:
             print(f"[voice] {who}: {[i['kind'] for i in lis['audio']]} in {spoken(text)[:40]!r} (take {n + 1})", flush=True)
-        if not lis["missing"] and not lis["audio"]:
+        if lis["rushed"]:
+            print(f"[voice] {who}: rushed ({lis['wps']} words/s) {spoken(text)[:40]!r} (take {n + 1})", flush=True)
+        if not lis["missing"] and not lis["audio"] and not lis["rushed"]:
             break   # (also when unchecked: re-rolling blind would only cost credits)
         if lis["missing"]:
             print(f"[voice] {who}: heard {lis.get('heard')!r}, missing {lis['missing']} (take {n + 1})", flush=True)
@@ -185,6 +194,15 @@ def line(who: str, text: str, check: bool = True, fresh: bool = False) -> dict:
     _trim(tmp, mp3, words[-1]["e"] if words else al["character_end_times_seconds"][-1])
     for f in CACHE.glob(f"{who}-{key}.take*.mp3"):
         f.unlink()
+    if lis.get("rushed"):   # v3 ignores voice_settings.speed: stretch the take (pitch kept) to a pace kids follow
+        f = max(0.8, TARGET_WPS / lis["wps"])
+        slow = mp3.with_suffix(".slow.mp3")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-filter:a", f"atempo={f:.3f}",
+                        "-b:a", "128k", str(slow)], check=True)
+        slow.replace(mp3)
+        words = [{**w, "s": round(w["s"] / f, 3), "e": round(w["e"] / f, 3)} for w in words]
+        lis = {**lis, "stretched": round(f, 3), "wps": round(lis["wps"] * f, 2), "rushed": False}
+        print(f"[voice] {who}: slowed to {f:.2f}x -> {lis['wps']} words/s", flush=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)],
                                capture_output=True, text=True).stdout)
     shown = _words_plain(text)

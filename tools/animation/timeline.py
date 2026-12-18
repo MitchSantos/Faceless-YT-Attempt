@@ -314,6 +314,16 @@ def qc(tl: dict) -> dict:
         busy = any(gap0 <= x["t"] <= gap1 for x in tl["sfx"]) or any(gap0 <= x["t"] <= gap1 for x in tl["acts"])
         if gap1 - gap0 > 0.9 and not busy:
             fails.append(f"dead air {gap0:.2f}-{gap1:.2f}s: nothing said, heard or happening")
+    for ln in tl["lines"]:   # speaking rate: kids 8-14 lose a rule said faster than ~3.4 words/s
+        n, d = len(ln.get("words") or ln["caption"].split()), ln["t1"] - ln["t0"]
+        if n >= 4 and d > 0:
+            wps = n / d
+            if wps > 4.0:
+                fails.append(f"line {ln['t0']:.2f}s {ln['caption'][:30]!r} is rushed ({wps:.1f} words/s; kids follow <= 3.4)")
+            elif wps > 3.4:
+                warns.append(f"line {ln['t0']:.2f}s {ln['caption'][:30]!r} is fast ({wps:.1f} words/s)")
+            elif wps < 1.5:
+                warns.append(f"line {ln['t0']:.2f}s {ln['caption'][:30]!r} drags ({wps:.1f} words/s)")
     for ln in tl["lines"]:   # after 3 takes; a chopped or misheard word is something a viewer hears
         for v in ln.get("voice_issues", []):
             (warns if v.startswith(("pronunciation unchecked", "misheard?")) else fails).append(f"voice {ln['t0']:.2f}s {ln['caption'][:30]!r}: {v}")

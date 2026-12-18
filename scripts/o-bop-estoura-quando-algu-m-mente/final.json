@@ -1,0 +1,141 @@
+{
+  "title": "O Bop estoura quando algu\u00e9m mente",
+  "premise": "O Pip manda o Bop estourar sempre que algu\u00e9m mentir, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira e ele cai toda hora, at\u00e9 que uma mentira ao contr\u00e1rio mostra que ele \u00e9 bom de verdade.",
+  "game": "cubopolis",
+  "mode": "comedy",
+  "set": "workshop",
+  "cast": [
+    "Pip",
+    "Lumi"
+  ],
+  "ending": "button",
+  "beats": [
+    {
+      "speaker": "Pip",
+      "line": "Bop, estoura se algu\u00e9m mentir.",
+      "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks and puffs a tiny bit, eager, then nods.",
+      "delivery": "[proud]",
+      "keyword": "mentir",
+      "sfx": "Bop squeak (short, eager)",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Ah \u00e9? Eu sou mais alta que voc\u00ea.",
+      "action": "Two-shot: Lumi, tiny next to Pip, walks up beside Bop, brows raised at Pip. On 'voc\u00ea' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+      "delivery": "[deadpan]",
+      "keyword": "alta",
+      "sfx": "puff-up stretch, confetti pop, soft impact",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+      "sfx": "little boing, happy Bop squeak",
+      "visual_only_s": 0.8
+    },
+    {
+      "speaker": "Pip",
+      "line": "Viu, maninha? Funciona!",
+      "action": "Two-shot: Pip poses arms_up, grinning down at Lumi. Lumi lowers her brows.",
+      "delivery": "[excited]",
+      "keyword": "Funciona",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Pip",
+      "line": "E meu rob\u00f4 t\u00e1 PRONTINHO!",
+      "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS right beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+      "delivery": "[excited]",
+      "keyword": "PRONTINHO",
+      "sfx": "puff-up stretch, confetti pop, impact",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "Eu N\u00c3O menti!",
+      "action": "Pip springs up, hair frazzled, shouting at Lumi. Bop puffs up to double his size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+      "delivery": "[shouting]",
+      "keyword": "N\u00c3O",
+      "sfx": "long stretching puff-up, big confetti pop, impact",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Fala uma verdade, vai.",
+      "action": "Low angle from Pip's view on the floor: Lumi stands over him, brows raised, rest pose.",
+      "delivery": "[deadpan]",
+      "keyword": "verdade",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "T\u00e1, t\u00e1! Sou um inventor ruim.",
+      "action": "Quick cut: Pip hops up, crosses into shrug pose, rolling his eyes, talking fast and grumpy. Bop next to him.",
+      "delivery": "[annoyed]",
+      "keyword": "ruim",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+      "sfx": "confetti pop, impact, then silence",
+      "visual_only_s": 1
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pera... ent\u00e3o eu sou BOM?!",
+      "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop does NOT pop: he hops happily toward Pip. Sparkles around Pip.",
+      "delivery": "[whispers] then [excited]",
+      "keyword": "BOM",
+      "sfx": "happy Bop squeak, sparkle ding",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "Sou o melhor inventor do mundo!",
+      "action": "Wide: Pip poses arms_up in triumph, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip is blasted across the room and lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+      "delivery": "[shouting]",
+      "keyword": "melhor",
+      "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+      "hold_after_s": 0.5
+    },
+    {
+      "speaker": "Lumi",
+      "line": "Calma a\u00ed. Bom. S\u00f3 bom.",
+      "action": "Close-up on Lumi, half-smile, looking down at Pip on the floor as confetti keeps falling. Bop hops up next to her and does NOT pop, squeaking happily.",
+      "delivery": "[deadpan]",
+      "keyword": "bom",
+      "sfx": "happy Bop squeak",
+      "hold_after_s": 0.8
+    }
+  ],
+  "story_card": {
+    "premise_line": "O Bop estoura quando algu\u00e9m mente, e o Pip s\u00f3 mente",
+    "hero": "Pip",
+    "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+    "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+    "turns": [
+      {
+        "beat": 2,
+        "cause": "A Lumi, pequenininha, diz que \u00e9 mais alta que o Pip",
+        "visible_effect": "Bop estoura e a Lumi cai de costas"
+      },
+      {
+        "beat": 6,
+        "cause": "O Pip grita que n\u00e3o mentiu sobre o rob\u00f4 pela metade",
+        "visible_effect": "Bop incha o dobro e estoura, o Pip cai de costas de novo"
+      },
+      {
+        "beat": 9,
+        "cause": "O Pip diz que \u00e9 um inventor ruim",
+        "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+      }
+    ],
+    "ending_means": "O Pip \u00e9 bom de verdade, mas n\u00e3o o melhor do mundo, e a irm\u00e3 faz quest\u00e3o de dizer isso sem o Bop estourar.",
+    "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. A\u00ed ele disse que era ruim e o Bop explodiu, ent\u00e3o ele \u00e9 bom, mas n\u00e3o o melhor!"
+  },
+  "lang": "pt-BR"
+}
