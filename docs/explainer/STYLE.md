@@ -26,3 +26,6 @@ across the screen or raise the camera; Cycles is needed for this look (about 1.5
 "Por que a outra fila sempre anda mais rápido?" (`tools/explainer/fila.py` + `fila_overlay.py`): 570 frames
 (47.5 s animated at 12 fps, "on twos"), 720x1280, 16 samples. Modal farm: 6 minutes, $0.86.
 Local CPU for comparison: about 5.6 s per frame at 540x960 (53 minutes). Daily farm cap raised to $8 by the owner.
+
+Motion rule (owner feedback on pilot 1): no stepped "on twos" animation, it reads as lag. Everything moves
+smoothly at 24 fps, with eased stops and turns. Pilot 1 v2: 1140 frames at 630x1120, 16 samples: 9 minutes, $1.25.
