@@ -6,13 +6,22 @@ rules. Two things need you (at the bottom).
 
 ## What changed
 
-**Camera.** I added rules plus an automatic audit that checks every spoken line three times.
+**Camera.** I added rules plus an automatic audit. It checks every spoken line every 0.3 s:
+- the speaker is on frame and not at the edge;
+- they face us;
+- nobody blocks them;
+- the camera isn't inside a body;
+- every pop and fall happens on screen.
 
 | Episode | Before | Now |
 |---|---|---|
-| Bento | 7/9 lines clean | 9/9 |
-| Bop | 6/9 | 9/9 |
+| Bento | 7/9 lines clean | 8/9 |
+| Bop | 6/9 | 8/10 (one problem is new: the stricter pop check flags it) |
 | Pip | 9/10 | 10/10 |
+| New episode | 7/10 | 10/10 |
+
+The old 3-checks-per-line audit said 9/9. The denser one is stricter, so these numbers are lower but
+truer.
 
 The rules:
 - The face we see is the face we hear.
@@ -22,6 +31,9 @@ The rules:
 - No shot of the back of someone's head.
 - Characters finish their line before walking off or turning their back.
 - White flashes are capped. Fallen characters are filmed from above, so their face shows.
+- A story beat stays on its cause: when Bop pops, the shot shows Bop *and* the speaker.
+- A pop is filmed from the front of whoever just lied, so their face and the pop share the frame.
+- A line that names Bop ("se mentir, o Bop ESTOURA!") shows Bop.
 
 The audit now runs before every render. If it fails, the scene is re-staged once automatically, before any render money or time is spent.
 
@@ -30,7 +42,12 @@ takes, re-rolls them, then gently slows them to about 3.2 words/s with the pitch
 ElevenLabs v3 ignores its own speed setting, so this is done on the audio.
 
 **Staging.** The stager now sees the story card: rule, turns, ending. It is told that each turn's
-effect must be on screen. Bop's pop only knocks over someone right next to it. Others step back.
+effect must be on screen.
+- A pop knocks over exactly one person, the nearest within 1.6 m. Others nearby step back.
+  (Before, it floored whoever was close, even the wrong character.)
+- The fallen character bounces back up about a second later. They used to lie there for 12 s.
+- A wrong "uh-oh" puff now visibly deflates.
+- Captions colour the keyword in the speaker's colour.
 
 **Reviewers.** The panel used to block a script whenever two kids each stumbled on *different*
 lines. That made an endless whack-a-mole: fix one line and another got flagged. Now a line blocks
