@@ -63,9 +63,9 @@ def sheet(out: Path, model: str, styles: list[str], scenes: list[str]) -> Path:
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(str(ROOT / "assets/fonts/Inter-Black.otf"), 20)
     small = ImageFont.truetype(str(ROOT / "assets/fonts/Inter-Black.otf"), 15)
-    d.text((10, 10), f"art style test: {model}", fill=(240, 240, 240), font=font)
+    d.text((10, 12), "art style test", fill=(240, 240, 240), font=font)
     for j, sc in enumerate(scenes):
-        d.text((lab + j * cw + 8, 14), sc, fill=(170, 170, 170), font=small)
+        d.text((lab + j * cw + 8, 16), sc.replace("_", " "), fill=(170, 170, 170), font=small)
     for i, st in enumerate(styles):
         y = 44 + i * ch
         d.text((10, y + ch // 2 - 24), f"{chr(65 + i)}", fill=(255, 210, 60), font=ImageFont.truetype(

@@ -42,3 +42,16 @@ Constant ambience bed (rumble, wind), SFX on every beat (phones, gun cock, gunsh
 ## Status: PINNED (Dec 18, 2026)
 
 On hold by the owner's call while Cubópolis gets fixed. Decided so far: both English and Brazilian Portuguese, as two separate channels sharing the same images. Season not picked yet (candidates: The Lighthouse / O Farol, Station Zero / Estação Zero, Zero Score / Nota Zero).
+
+## Art style test v1 (Dec 18, 2026)
+
+`style_sheet_v1.jpg`: same 3 scenes, same seeds, 6 styles, Qwen-Image (Apache-2.0) on the farm, $0.52 for 18 images.
+FLUX.1-schnell is now gated on Hugging Face (needs a login), so it was dropped.
+
+- A round cartoon: off-model (the keeper turns into a blob, extra figures appear). Weakest.
+- B ink noir: consistent keeper and dog in all shots, readable at phone size, flat graphic look hides AI tells. Strong.
+- C painted cinematic: prettiest but the most "generic AI image" look.
+- D paper cutout: most distinctive; the shore shot is the best image on the sheet.
+- E clay stop-motion: charming, maybe too cute for horror; the tower shot invented extra clay people.
+- F low-poly retro: style only half-applied (reads as painted).
+Shortlist: B and D. Waiting on the owner's pick.
