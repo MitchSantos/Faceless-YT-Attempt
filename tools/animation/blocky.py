@@ -594,7 +594,7 @@ def world(seed: int = 1, size: int = 14):
 SHOT_SPECS = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
               "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
               "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
-              "down": (0.45, 24, 1.8, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
+              "down": (2.1, 22, 1.5, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
 
 
 def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float | None = None):
@@ -602,7 +602,7 @@ def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float 
     dist, lens, h, aim_dz = SHOT_SPECS[kind]
     tgt = target if isinstance(target, Vector) else Vector(target)
     if kind == "down":   # top-down on a face lying on the ground (camera above the body, looking at the face)
-        h = tgt.z + 1.8   # nearly overhead, a little toward the body, so the face reads upright and unblocked
+        h = tgt.z + 1.5   # from beyond the feet, raised: the face reads upright and the whole fallen body is in frame
     elif kind == "floor":  # ground level, beyond the head, for someone face-down in the grass
         h = 0.35
     elif tgt.z < 1.2 and kind in ("close", "reaction", "low"):   # small or lying subject: get down to its level
@@ -747,7 +747,7 @@ def setup_render(width=720, height=1280, samples=12, t_end: float = 10.0, motion
     sc.render.fps = FPS
     sc.frame_start, sc.frame_end = 1, sec(t_end)
     sc.render.use_motion_blur = motion_blur
-    sc.render.motion_blur_shutter = 0.5
+    sc.render.motion_blur_shutter = 0.22   # crisp cartoon motion; 0.5 smeared fast moves into blobs
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
     if STYLE == "roblox":   # game engines show colours straight, without filmic desaturation

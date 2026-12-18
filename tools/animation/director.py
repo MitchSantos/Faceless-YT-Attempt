@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os as _os
 import json
 import random
 import sys
@@ -235,6 +236,12 @@ def build(tl: dict, seed: int = 7):
         elif do == "shake_head":
             c.shake_head(t)
         elif do == "walk":
+            # STAGING RULE: finish your line, then walk (a speaker walking off turns their face away from every camera)
+            if _os.environ.get("CAMERA_RULES", "1") != "0":
+                for ln in tl["lines"]:
+                    if ln["who"] == who and ln["t0"] - 0.1 <= t < ln["t1"] - 0.25 and ln["t1"] - t <= 2.5:
+                        print(f"[stage] {who}: walk at {t:.2f} waits for the end of their line ({ln['t1']:.2f})")
+                        t = ln["t1"] + 0.05
             if getattr(c, "_stand", None):   # can't walk while lying down: scramble up first
                 c.get_up(t)
                 t += 0.45
@@ -261,6 +268,11 @@ def build(tl: dict, seed: int = 7):
             if a.get("arg") in PLACES:   # arrive and turn back toward the square, like a stage actor
                 c.turn(t + float(a.get("dur", 1.0)), 0.0, ease=0.25)
         elif do == "turn":
+            if _os.environ.get("CAMERA_RULES", "1") != "0" and abs(float(a["arg"])) >= 120:
+                for ln in tl["lines"]:   # turning your back: same rule, after the line
+                    if ln["who"] == who and ln["t0"] - 0.1 <= t < ln["t1"] - 0.15 and ln["t1"] - t <= 2.5:
+                        print(f"[stage] {who}: turn at {t:.2f} waits for the end of their line ({ln['t1']:.2f})")
+                        t = ln["t1"] + 0.05
             c.turn(t, float(a["arg"]))
         elif do == "blink":
             c.blink(t)
@@ -318,7 +330,9 @@ def build(tl: dict, seed: int = 7):
         right = fwd.cross(Vector((0, 0, 1))).normalized()
         up = right.cross(fwd).normalized()
         reach = (aim - pos).length * 0.75
-        for d in (fwd + right * 0.28, fwd - right * 0.28, fwd + up * 0.45, fwd - up * 0.3):
+        for d in (fwd + right * 0.28, fwd - right * 0.28, fwd + up * 0.45, fwd - up * 0.3,
+                  fwd - up * 0.55, fwd - up * 0.55 + right * 0.25, fwd - up * 0.55 - right * 0.25,   # low corners: Bop, legs
+                  fwd + right * 0.28 - up * 0.25, fwd - right * 0.28 - up * 0.25):
             hit, hl, _n, _i, ob, _m = sc.ray_cast(dg, pos, d.normalized(), distance=reach)
             if hit and not GROUND.match(ob.name) and not ob.name.startswith("confetti"):
                 if not ok_hit(ob.name, subjects) or (hl - pos).length < 0.4 * (aim - pos).length:
@@ -350,6 +364,32 @@ def build(tl: dict, seed: int = 7):
             sc.frame_set(B.sec(ts))
             if not clear(pos, aim, subjects):
                 return False
+        if RULES:   # nobody hops or walks across the lens mid-shot (the 'white blur' frames)
+            n = max(2, int((s["t1"] - s["t0"]) / 0.25))
+            for i in range(n + 1):
+                sc.frame_set(B.sec(s["t0"] + (s["t1"] - s["t0"]) * i / n))
+                if inside_someone(pos, pad=0.55, who=list(actors) + list(props)):
+                    return False
+        return True
+
+    def face_ok(s, kind, pos):
+        """RULE 2: the speaker's face points at the camera (within 70 degrees for close shots, 95 for wider ones),
+        RULE 3: the camera is never inside anybody."""
+        if not RULES:
+            return True
+        speak_t = set(s.get("_speak_t") or [])
+        for ts in sorted({s["t0"] + 0.05, s["t0"] + (s["t1"] - s["t0"]) / 2, s["t1"] - 0.05} | speak_t):
+            sc.frame_set(B.sec(ts))
+            if inside_someone(pos):
+                return False
+            on = s["on"]
+            if (on in actors and on != s.get("_speaker") and kind in ("close", "reaction", "low", "medium")
+                    and live_head(on, ts).z > 0.8 and face_angle(on, pos) > 100):
+                return False   # RULE 4: a shot ON someone never shows the back of their head
+            sp = s.get("_speaker")
+            if sp and ts in speak_t and sp in actors and kind not in ("down", "floor") and live_head(sp, ts).z > 0.8:
+                if face_angle(sp, pos) > (70 if kind in ("close", "reaction", "low", "medium") else 95):
+                    return False
         return True
 
     def best_yaw(s, kind, tgt, side, subjects, base=None):
@@ -360,14 +400,60 @@ def build(tl: dict, seed: int = 7):
                 base *= 0.5
         for dy in (0.0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.2, -2.2, math.pi):
             pos, aim, _, _ = B.place(tgt, kind, side, base + dy)
-            if clear_throughout(pos, aim, subjects, s):
+            if face_ok(s, kind, pos) and clear_throughout(pos, aim, subjects, s):
                 return base + dy
         return None
 
     def head_axis_yaw(cid):
-        """For a character lying face-down: direction from the body toward the top of the head."""
+        """For a lying character: a camera yaw on the FEET side (place() puts yaw 0 at -Y); +pi = beyond the head."""
         u = actors[cid].head.matrix_world.to_3x3() @ Vector((0, 0, 1))
         return math.atan2(-u.x, u.y) if u.xy.length > 0.3 else 0.0
+
+    def speaker_during(s):
+        """The cast member who speaks the most inside this shot (narration doesn't count), and when.
+        Counts even a short line: if anyone talks on screen during the shot, we must see their face then."""
+        best, cover, when = None, 0.0, []
+        for ln in tl["lines"]:
+            if ln["who"] not in actors:
+                continue
+            a, b = max(s["t0"], ln["t0"]), min(s["t1"], ln["t1"])
+            if b - a >= min(0.5, 0.5 * (ln["t1"] - ln["t0"])) and b - a > cover:
+                best, cover, when = ln["who"], b - a, [a + 0.1, (a + b) / 2, b - 0.1]
+        return best, when
+
+    # RULE 1: whoever talks is the subject. A reaction shot of a listener is allowed only when it's short
+    # (a cutaway under 0.9 s); otherwise the face we see is the face we hear.
+    RULES = _os.environ.get("CAMERA_RULES", "1") != "0"   # 0 = the old camera, for before/after audits
+    for s in tl["shots"]:
+        sp, when = speaker_during(s)
+        s["_speaker"], s["_speak_t"] = sp, when
+        if RULES and sp and s["on"] not in (sp, "group") and s["kind"] not in ("wide",) and (s["t1"] - s["t0"]) >= 0.9:
+            s["_was_on"], s["on"] = s["on"], sp
+            if s["kind"] == "two":
+                s["kind"] = "medium"
+
+    def parts_of(cid):
+        return [ob for ob in sc.objects if ob.type == "MESH" and ob.name.startswith(f"{cid}_")]
+
+    def inside_someone(pos, pad=0.18, who=None):
+        """Camera inside (or touching) any character's body: the shots where the lens was in a torso."""
+        for cid in (who or people):
+            for ob in parts_of(cid):
+                bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+                lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
+                hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+                if all(lo[i] - pad <= pos[i] <= hi[i] + pad for i in range(3)):
+                    return cid
+        return None
+
+    def face_angle(cid, pos):
+        """Degrees between where this character's face points and the direction to the camera (0 = straight at us)."""
+        if cid not in actors:
+            return 0.0
+        hd = actors[cid].head
+        f = (hd.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+        to_cam = (pos - (hd.matrix_world @ Vector((0, 0, actors[cid].head_mid)))).normalized()
+        return math.degrees(f.angle(to_cam))
 
     for n, s in enumerate(tl["shots"]):
         mid = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
@@ -402,9 +488,33 @@ def build(tl: dict, seed: int = 7):
             kind, side = wider, side * 0.5
             subjects = people if wider in ("two", "wide") else subjects
             yaw = best_yaw(s, kind, tgt, side, subjects)
+        if yaw is None and RULES:
+            # nothing passes every rule: take the least-bad candidate instead of a blind wide shot
+            best = None
+            sp = s.get("_speaker")
+            for k2 in ("medium", "two", "wide"):
+                subj = people if k2 in ("two", "wide") else [s["on"]]
+                base = facing_yaw(sp) if sp in actors else (facing_yaw(s["on"]) if s["on"] in actors else 0.0)
+                for dy in [math.radians(d) for d in range(-180, 180, 20)]:
+                    pos, aim, _, _ = B.place(tgt, k2, 0.0, base + dy)
+                    pen = 0.0
+                    for ts in sorted({s["t0"] + 0.05, (s["t0"] + s["t1"]) / 2, s["t1"] - 0.05} | set(s.get("_speak_t") or [])):
+                        sc.frame_set(B.sec(ts))
+                        if inside_someone(pos):
+                            pen += 1000
+                        if not center_clear(pos, aim, subj):
+                            pen += 60
+                        if sp in actors and live_head(sp, ts).z > 0.8:
+                            pen += max(0.0, face_angle(sp, pos) - 60)
+                    pen += {"medium": 0, "two": 5, "wide": 15}[k2]
+                    if best is None or pen < best[0]:
+                        best = (pen, k2, base + dy)
+            _pen, kind, yaw = best
+            side = 0.0
         if yaw is None:
             kind, yaw = "wide", 0.0
-        print(f"[camera] {s['t0']:6.2f} {s['kind']:>8}->{kind:<8} on={s['on']:<6} yaw={math.degrees(yaw):5.0f}", flush=True)
+        print(f"[camera] {s['t0']:6.2f} {s['kind']:>8}->{kind:<8} on={s['on']:<6} yaw={math.degrees(yaw):5.0f}"
+              + (f" (was on {s['_was_on']}: {s['_speaker']} is talking)" if s.get("_was_on") else ""), flush=True)
         end_pt = None
         if s["on"] in actors or s["on"] in props:   # does the subject travel during this shot?
             a_pt, b_pt = live_head(s["on"], s["t0"] + 0.02), live_head(s["on"], s["t1"] - 0.02)
@@ -417,6 +527,40 @@ def build(tl: dict, seed: int = 7):
             B.punch(cam, s["punch_at"])
         if s.get("shake_at") is not None:
             B.shake(cam, s["shake_at"], seed=n)
+    # AUDIT: for every spoken line, is the speaker on camera, facing us, unblocked, with the lens outside everyone?
+    from bpy_extras.object_utils import world_to_camera_view
+    marks = sorted((m.frame, m.camera) for m in sc.timeline_markers if m.camera)
+    report = []
+    for ln in tl["lines"]:
+        if ln["who"] not in actors:
+            continue
+        probs = []
+        for ts in (ln["t0"] + 0.15, (ln["t0"] + ln["t1"]) / 2, ln["t1"] - 0.15):
+            if ts <= ln["t0"]:
+                continue
+            fr = B.sec(ts)
+            cam = next((c for f, c in reversed(marks) if f <= fr), None)
+            if cam is None:
+                continue
+            sc.frame_set(fr)
+            cp = cam.matrix_world.translation.copy()
+            hp = live_head(ln["who"], ts)
+            v = world_to_camera_view(sc, cam, hp)
+            if not (0.04 <= v.x <= 0.96 and 0.04 <= v.y <= 0.96 and v.z > 0):
+                probs.append(f"{ts:.1f}s speaker off frame ({cam.name})")
+            elif hp.z > 0.8 and face_angle(ln["who"], cp) > 100:
+                probs.append(f"{ts:.1f}s speaker faces away ({face_angle(ln['who'], cp):.0f} deg, {cam.name})")
+            elif not center_clear(cp, hp, [ln["who"]]):
+                probs.append(f"{ts:.1f}s speaker blocked ({cam.name})")
+            ins = inside_someone(cp, pad=0.05)
+            if ins:
+                probs.append(f"{ts:.1f}s camera inside {ins} ({cam.name})")
+        report.append({"t0": ln["t0"], "who": ln["who"], "caption": ln["caption"], "problems": sorted(set(probs))})
+    bad = [r for r in report if r["problems"]]
+    print(f"[audit] {len(report) - len(bad)}/{len(report)} spoken lines clean", flush=True)
+    for r in bad:
+        print(f"[audit] {r['t0']:6.2f} {r['who']}: {'; '.join(r['problems'])}", flush=True)
+    tl["_camera_audit"] = report
     build_fx(fx, actors, props, body, end)
     if B.STYLE == "roblox" and tl.get("name_tags", True):
         name_tags(actors)
@@ -431,6 +575,7 @@ if __name__ == "__main__":
     ap.add_argument("timeline")
     ap.add_argument("--preview")
     ap.add_argument("--render")
+    ap.add_argument("--audit", help="write the camera audit (speaker visible/facing/unblocked per line) to this JSON")
     ap.add_argument("--frames", help="render only this frame range, e.g. 1-150 (render farm chunks)")
     ap.add_argument("--resume", action="store_true", help="keep frames already in the --render folder (after a crash)")
     ap.add_argument("--res", default="540x960")
@@ -445,6 +590,8 @@ if __name__ == "__main__":
     if _w > _h:
         B.LANDSCAPE_ZOOM = 1.3   # long-form 16:9 re-render of a vertical episode
     build(tl)
+    if a.audit:
+        Path(a.audit).write_text(json.dumps(tl.get("_camera_audit", []), indent=1, ensure_ascii=False))
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = map(int, a.res.split("x"))
     sc.cycles.samples = a.samples

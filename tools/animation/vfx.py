@@ -325,9 +325,10 @@ def beam(pos, t0, t1, color="white", radius=0.7, height=25.0):
     return ob, core
 
 
-def flash(t, color="white", dur=0.3, peak=0.6):
+def flash(t, color="white", dur=0.25, peak=0.3):
     """Full-frame flash: a glowing card in front of every shot camera (call after the cameras exist)."""
-    m, fac, st = glow_mat(color, 1.3)
+    peak = min(peak, 0.35)   # never a white-out: the frame behind must stay readable
+    m, fac, st = glow_mat(color, 1.0)
     kv(fac, t - PRE, 0.0)
     kv(fac, t, peak)
     kv(fac, t + dur, 0.0)
