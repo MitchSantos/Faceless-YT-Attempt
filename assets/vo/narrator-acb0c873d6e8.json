@@ -1,0 +1,51 @@
+{
+ "who": "narrator",
+ "text": "[dramatic] [awed] Pela primeira vez, o Bop brilhou.",
+ "tts": "[dramatic] [awed] Pela primeira vez, o Bop brilhou. ...",
+ "file": "assets/vo/narrator-acb0c873d6e8.mp3",
+ "duration": 2.847,
+ "speech_end": 2.76,
+ "words": [
+  {
+   "w": "Pela",
+   "s": 0.204,
+   "e": 0.24
+  },
+  {
+   "w": "primeira",
+   "s": 0.311,
+   "e": 0.88
+  },
+  {
+   "w": "vez,",
+   "s": 1.0,
+   "e": 1.44
+  },
+  {
+   "w": "o",
+   "s": 1.64,
+   "e": 1.84
+  },
+  {
+   "w": "Bop",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "brilhou.",
+   "s": 2.293,
+   "e": 2.76
+  }
+ ],
+ "caption": "Pela primeira vez, o Bop brilhou.",
+ "listen": {
+  "heard": "Pela primeira vez, o BOPE brilhou.",
+  "missing": [
+   "Bop"
+  ],
+  "audio": [],
+  "wps": 2.35,
+  "rushed": false,
+  "takes": 3
+ }
+}

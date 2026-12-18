@@ -1,0 +1,39 @@
+{
+ "who": "pip",
+ "text": "[deadpan] [muffled] Tá... essa não valeu.",
+ "tts": "[deadpan] [muffled] Tá... essa não valeu. ...",
+ "file": "assets/vo/pip-94b95606bbd1.mp3",
+ "duration": 1.907,
+ "speech_end": 1.52,
+ "words": [
+  {
+   "w": "Tá...",
+   "s": 0.151,
+   "e": 0.64
+  },
+  {
+   "w": "essa",
+   "s": 0.688,
+   "e": 0.88
+  },
+  {
+   "w": "não",
+   "s": 0.92,
+   "e": 1.04
+  },
+  {
+   "w": "valeu.",
+   "s": 1.104,
+   "e": 1.52
+  }
+ ],
+ "caption": "Tá... essa não valeu.",
+ "listen": {
+  "heard": "Tá, essa não valeu.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.92,
+  "rushed": false,
+  "takes": 1
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [playful, ominous] O Bento da venda. Ninguém grita com o Bento.",
+ "tts": "[storyteller] [playful, ominous] O Bento da venda. Ninguém grita com o Bento. ...",
+ "file": "assets/vo/narrator-cbef014e865f.mp3",
+ "duration": 3.866,
+ "speech_end": 3.6,
+ "words": [
+  {
+   "w": "O",
+   "s": 0.269,
+   "e": 0.286
+  },
+  {
+   "w": "Bento",
+   "s": 0.303,
+   "e": 0.8
+  },
+  {
+   "w": "da",
+   "s": 0.933,
+   "e": 1.2
+  },
+  {
+   "w": "venda.",
+   "s": 1.293,
+   "e": 2.08
+  },
+  {
+   "w": "Ninguém",
+   "s": 2.24,
+   "e": 2.64
+  },
+  {
+   "w": "grita",
+   "s": 2.688,
+   "e": 2.96
+  },
+  {
+   "w": "com",
+   "s": 3.0,
+   "e": 3.12
+  },
+  {
+   "w": "o",
+   "s": 3.16,
+   "e": 3.2
+  },
+  {
+   "w": "Bento.",
+   "s": 3.24,
+   "e": 3.6
+  }
+ ],
+ "caption": "O Bento da venda. Ninguém grita com o Bento.",
+ "listen": {
+  "heard": "O Bento da venda. Ninguém grita com o Bento.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.7,
+  "rushed": false,
+  "takes": 3
+ }
+}

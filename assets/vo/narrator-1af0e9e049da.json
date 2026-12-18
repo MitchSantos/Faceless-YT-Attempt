@@ -1,0 +1,79 @@
+{
+ "who": "narrator",
+ "text": "[whispers] [dramatic] Bop apagado estoura em confete. Bop brilhando... ninguém sabe o que sobra.",
+ "tts": "[whispers] [dramatic] Bop apagado estoura em confete. Bop brilhando... ninguém sabe o que sobra. ...",
+ "file": "assets/vo/narrator-1af0e9e049da.mp3",
+ "duration": 5.068,
+ "speech_end": 4.96,
+ "words": [
+  {
+   "w": "Bop",
+   "s": 0.216,
+   "e": 0.24
+  },
+  {
+   "w": "apagado",
+   "s": 0.32,
+   "e": 0.8
+  },
+  {
+   "w": "estoura",
+   "s": 0.84,
+   "e": 1.2
+  },
+  {
+   "w": "em",
+   "s": 1.227,
+   "e": 1.28
+  },
+  {
+   "w": "confete.",
+   "s": 1.36,
+   "e": 2.0
+  },
+  {
+   "w": "Bop",
+   "s": 2.12,
+   "e": 2.48
+  },
+  {
+   "w": "brilhando...",
+   "s": 2.507,
+   "e": 3.6
+  },
+  {
+   "w": "ninguém",
+   "s": 3.64,
+   "e": 4.0
+  },
+  {
+   "w": "sabe",
+   "s": 4.048,
+   "e": 4.24
+  },
+  {
+   "w": "o",
+   "s": 4.28,
+   "e": 4.32
+  },
+  {
+   "w": "que",
+   "s": 4.34,
+   "e": 4.4
+  },
+  {
+   "w": "sobra.",
+   "s": 4.48,
+   "e": 4.96
+  }
+ ],
+ "caption": "Bop apagado estoura em confete. Bop brilhando... ninguém sabe o que sobra.",
+ "listen": {
+  "heard": "Pop apagado, estoura em confete. Bop brilhando, ninguém sabe o que sobra.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.53,
+  "rushed": false,
+  "takes": 1
+ }
+}

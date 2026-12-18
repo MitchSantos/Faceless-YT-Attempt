@@ -1,0 +1,49 @@
+{
+ "who": "pip",
+ "text": "[determined] [fast] Então eu vou encarar o Bento.",
+ "tts": "[determined] [fast] Então eu vou encarar o Bento. ...",
+ "file": "assets/vo/pip-3377369c2c9b.mp3",
+ "duration": 2.273,
+ "speech_end": 1.88,
+ "words": [
+  {
+   "w": "Então",
+   "s": 0.143,
+   "e": 0.24
+  },
+  {
+   "w": "eu",
+   "s": 0.267,
+   "e": 0.32
+  },
+  {
+   "w": "vou",
+   "s": 0.36,
+   "e": 0.48
+  },
+  {
+   "w": "encarar",
+   "s": 0.52,
+   "e": 0.8
+  },
+  {
+   "w": "o",
+   "s": 0.84,
+   "e": 0.88
+  },
+  {
+   "w": "Bento.",
+   "s": 0.92,
+   "e": 1.88
+  }
+ ],
+ "caption": "Então eu vou encarar o Bento.",
+ "listen": {
+  "heard": "Então eu vou encarar o Bento.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.45,
+  "rushed": false,
+  "takes": 3
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "who": "narrator",
+ "text": "[fast] [uh-oh] Ih. Era pose de novo.",
+ "tts": "[fast] [uh-oh] Ih. Era pose de novo. ...",
+ "file": "assets/vo/narrator-32582ab3efdc.mp3",
+ "duration": 2.194,
+ "speech_end": 2.08,
+ "words": [
+  {
+   "w": "Ih.",
+   "s": 0.587,
+   "e": 0.92
+  },
+  {
+   "w": "Era",
+   "s": 0.97,
+   "e": 1.12
+  },
+  {
+   "w": "pose",
+   "s": 1.2,
+   "e": 1.52
+  },
+  {
+   "w": "de",
+   "s": 1.547,
+   "e": 1.6
+  },
+  {
+   "w": "novo.",
+   "s": 1.68,
+   "e": 2.08
+  }
+ ],
+ "caption": "Ih. Era pose de novo.",
+ "listen": {
+  "heard": "Oh-oh. Ih, era pose de novo.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.35,
+  "rushed": false,
+  "takes": 3
+ }
+}

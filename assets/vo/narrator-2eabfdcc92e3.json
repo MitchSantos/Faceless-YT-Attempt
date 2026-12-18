@@ -1,0 +1,34 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [quick] Dez minutos antes.",
+ "tts": "[storyteller] [quick] Dez minutos antes. ...",
+ "file": "assets/vo/narrator-2eabfdcc92e3.mp3",
+ "duration": 1.437,
+ "speech_end": 1.04,
+ "words": [
+  {
+   "w": "Dez",
+   "s": 0.147,
+   "e": 0.16
+  },
+  {
+   "w": "minutos",
+   "s": 0.21,
+   "e": 0.56
+  },
+  {
+   "w": "antes.",
+   "s": 0.627,
+   "e": 1.04
+  }
+ ],
+ "caption": "Dez minutos antes.",
+ "listen": {
+  "heard": "Dez minutos antes.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.36,
+  "rushed": false,
+  "takes": 3
+ }
+}

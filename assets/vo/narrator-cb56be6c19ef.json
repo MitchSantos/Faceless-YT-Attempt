@@ -1,0 +1,59 @@
+{
+ "who": "narrator",
+ "text": "[storyteller] [clear] Se o dono é corajoso, o bichinho brilha.",
+ "tts": "[storyteller] [clear] Se o dono é corajoso, o bichinho brilha. ...",
+ "file": "assets/vo/narrator-cb56be6c19ef.mp3",
+ "duration": 3.709,
+ "speech_end": 3.68,
+ "words": [
+  {
+   "w": "Se",
+   "s": 1.067,
+   "e": 1.28
+  },
+  {
+   "w": "o",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "dono",
+   "s": 1.42,
+   "e": 1.64
+  },
+  {
+   "w": "é",
+   "s": 1.66,
+   "e": 1.68
+  },
+  {
+   "w": "corajoso,",
+   "s": 1.72,
+   "e": 2.56
+  },
+  {
+   "w": "o",
+   "s": 2.6,
+   "e": 2.64
+  },
+  {
+   "w": "bichinho",
+   "s": 2.68,
+   "e": 3.12
+  },
+  {
+   "w": "brilha.",
+   "s": 3.173,
+   "e": 3.68
+  }
+ ],
+ "caption": "Se o dono é corajoso, o bichinho brilha.",
+ "listen": {
+  "heard": "Se o dono é corajoso, o bichinho brilha.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.06,
+  "rushed": false,
+  "takes": 2
+ }
+}

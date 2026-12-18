@@ -1,0 +1,54 @@
+{
+ "who": "pip",
+ "text": "[shouting] [overconfident] Bento! Eu não tenho MEDO de você!",
+ "tts": "[shouting] [overconfident] Bento! Eu não tenho MEDO de você! ...",
+ "file": "assets/vo/pip-143bce4d425e.mp3",
+ "duration": 2.952,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "Bento!",
+   "s": 0.5,
+   "e": 0.72
+  },
+  {
+   "w": "Eu",
+   "s": 0.773,
+   "e": 0.88
+  },
+  {
+   "w": "não",
+   "s": 0.92,
+   "e": 1.04
+  },
+  {
+   "w": "tenho",
+   "s": 1.08,
+   "e": 1.28
+  },
+  {
+   "w": "MEDO",
+   "s": 1.4,
+   "e": 1.84
+  },
+  {
+   "w": "de",
+   "s": 1.867,
+   "e": 1.92
+  },
+  {
+   "w": "você!",
+   "s": 2.032,
+   "e": 2.56
+  }
+ ],
+ "caption": "Bento! Eu não tenho MEDO de você!",
+ "listen": {
+  "heard": "Bento, eu não tenho medo de você!",
+  "missing": [],
+  "audio": [],
+  "wps": 3.4,
+  "rushed": false,
+  "takes": 1
+ }
+}

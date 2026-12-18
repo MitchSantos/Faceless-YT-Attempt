@@ -1,0 +1,59 @@
+{
+ "who": "pip",
+ "text": "[nervous] [firm] Fui eu que gritei. Expulsa eu, não ele.",
+ "tts": "[nervous] [firm] Fui eu que gritei. Expulsa eu, não ele. ...",
+ "file": "assets/vo/pip-143d4112b0a6.mp3",
+ "duration": 2.691,
+ "speech_end": 2.56,
+ "words": [
+  {
+   "w": "Fui",
+   "s": 0.34,
+   "e": 0.4
+  },
+  {
+   "w": "eu",
+   "s": 0.427,
+   "e": 0.48
+  },
+  {
+   "w": "que",
+   "s": 0.52,
+   "e": 0.64
+  },
+  {
+   "w": "gritei.",
+   "s": 0.667,
+   "e": 1.12
+  },
+  {
+   "w": "Expulsa",
+   "s": 1.2,
+   "e": 1.68
+  },
+  {
+   "w": "eu,",
+   "s": 1.733,
+   "e": 1.92
+  },
+  {
+   "w": "não",
+   "s": 1.98,
+   "e": 2.16
+  },
+  {
+   "w": "ele.",
+   "s": 2.24,
+   "e": 2.56
+  }
+ ],
+ "caption": "Fui eu que gritei. Expulsa eu, não ele.",
+ "listen": {
+  "heard": "Fui eu que gritei. Expulsa eu, não ele.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.6,
+  "rushed": false,
+  "takes": 1
+ }
+}

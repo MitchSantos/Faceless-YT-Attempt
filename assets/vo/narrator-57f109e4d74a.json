@@ -1,0 +1,54 @@
+{
+ "who": "narrator",
+ "text": "[slow] [uh-oh] Mas se for só pose... ele estoura.",
+ "tts": "[slow] [uh-oh] Mas se for só pose... ele estoura. ...",
+ "file": "assets/vo/narrator-57f109e4d74a.mp3",
+ "duration": 4.989,
+ "speech_end": 4.84,
+ "words": [
+  {
+   "w": "Mas",
+   "s": 0.72,
+   "e": 1.2
+  },
+  {
+   "w": "se",
+   "s": 1.253,
+   "e": 1.36
+  },
+  {
+   "w": "for",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "só",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "pose...",
+   "s": 2.096,
+   "e": 4.08
+  },
+  {
+   "w": "ele",
+   "s": 4.12,
+   "e": 4.24
+  },
+  {
+   "w": "estoura.",
+   "s": 4.3,
+   "e": 4.84
+  }
+ ],
+ "caption": "Mas se for só pose... ele estoura.",
+ "listen": {
+  "heard": "Oh-oh! Mas se for só pose, ele estoura.",
+  "missing": [],
+  "audio": [],
+  "wps": 1.7,
+  "rushed": false,
+  "takes": 2
+ }
+}

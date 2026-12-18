@@ -1,0 +1,50 @@
+{
+ "who": "pip",
+ "text": "[panicked] [voice cracks] Pera... por que ele tá inchando?!",
+ "tts": "[panicked] [voice cracks] Pera... por que ele tá inchando?! ...",
+ "file": "assets/vo/pip-976421aca608.mp3",
+ "duration": 2.377,
+ "speech_end": 1.9,
+ "words": [
+  {
+   "w": "Pera...",
+   "s": 0.31,
+   "e": 0.6
+  },
+  {
+   "w": "por",
+   "s": 0.65,
+   "e": 0.8
+  },
+  {
+   "w": "que",
+   "s": 0.825,
+   "e": 0.9
+  },
+  {
+   "w": "ele",
+   "s": 0.925,
+   "e": 1.0
+  },
+  {
+   "w": "tá",
+   "s": 1.066,
+   "e": 1.2
+  },
+  {
+   "w": "inchando?!",
+   "s": 1.24,
+   "e": 1.9
+  }
+ ],
+ "caption": "Pera... por que ele tá inchando?!",
+ "listen": {
+  "heard": "Pera, por que ele tá inchando?",
+  "missing": [],
+  "audio": [],
+  "wps": 3.78,
+  "rushed": false,
+  "stretched": 0.8,
+  "takes": 3
+ }
+}

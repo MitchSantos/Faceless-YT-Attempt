@@ -1,0 +1,64 @@
+{
+ "who": "bento",
+ "text": "[furious] [theatrical] Bicho que explode não pisa mais na minha praça!",
+ "tts": "[furious] [theatrical] Bicho que explode não pisa mais na minha praça! ...",
+ "file": "assets/vo/bento-228f5863cc27.mp3",
+ "duration": 4.676,
+ "speech_end": 4.6,
+ "words": [
+  {
+   "w": "Bicho",
+   "s": 0.155,
+   "e": 0.64
+  },
+  {
+   "w": "que",
+   "s": 0.68,
+   "e": 0.8
+  },
+  {
+   "w": "explode",
+   "s": 0.91,
+   "e": 1.68
+  },
+  {
+   "w": "não",
+   "s": 1.86,
+   "e": 2.4
+  },
+  {
+   "w": "pisa",
+   "s": 2.48,
+   "e": 2.88
+  },
+  {
+   "w": "mais",
+   "s": 2.96,
+   "e": 3.28
+  },
+  {
+   "w": "na",
+   "s": 3.333,
+   "e": 3.44
+  },
+  {
+   "w": "minha",
+   "s": 3.493,
+   "e": 3.76
+  },
+  {
+   "w": "praça!",
+   "s": 3.86,
+   "e": 4.6
+  }
+ ],
+ "caption": "Bicho que explode não pisa mais na minha praça!",
+ "listen": {
+  "heard": "Bicho que explode não pisa mais na minha praça.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.02,
+  "rushed": false,
+  "takes": 1
+ }
+}

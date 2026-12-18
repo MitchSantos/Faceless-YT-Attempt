@@ -1,0 +1,59 @@
+{
+ "who": "narrator",
+ "text": "[playful] [building] Só que o Bop ficou empolgado. Muito empolgado.",
+ "tts": "[playful] [building] Só que o Bop ficou empolgado. Muito empolgado. ...",
+ "file": "assets/vo/narrator-59ea0a43313d.mp3",
+ "duration": 2.847,
+ "speech_end": 2.72,
+ "words": [
+  {
+   "w": "Só",
+   "s": 0.075,
+   "e": 0.16
+  },
+  {
+   "w": "que",
+   "s": 0.18,
+   "e": 0.24
+  },
+  {
+   "w": "o",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "Bop",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "ficou",
+   "s": 0.76,
+   "e": 0.96
+  },
+  {
+   "w": "empolgado.",
+   "s": 1.0,
+   "e": 1.76
+  },
+  {
+   "w": "Muito",
+   "s": 1.84,
+   "e": 2.08
+  },
+  {
+   "w": "empolgado.",
+   "s": 2.12,
+   "e": 2.72
+  }
+ ],
+ "caption": "Só que o Bop ficou empolgado. Muito empolgado.",
+ "listen": {
+  "heard": "Só que o BOP ficou empolgado, muito empolgado.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.02,
+  "rushed": false,
+  "takes": 2
+ }
+}
