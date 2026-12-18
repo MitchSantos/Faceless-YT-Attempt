@@ -68,3 +68,12 @@ Kit pieces = what the reusable library needs. ★ = already built (in the lag ep
 - Hooks chain: each recap card ends with "Próximo:" pointing to the next episode in the list.
 - Kit: build the library pieces as they come up (conveyor, cells, roads, pipes, globe, grid surface) plus an
   episode description file, so a new episode is mostly writing, not code.
+
+## Audience decision (Dec 18, 2026)
+
+Channel: CuboLab (PT-BR first; English as a separate channel later, same renders, text layer redone).
+Audience: **general audience** ("for curious people", teens and up), NOT "made for kids" on YouTube.
+What that means for writing: no baby talk or "kids, did you know"; topics and tone a 14-year-old or an adult
+would share; still clean (no swearing, no gore, scary-not-graphic for the zombie/what-if episodes). Keep the mix
+weighted away from purely kid-only topics so the channel reads as general audience, which is also how YouTube
+judges it. Posting: YouTube Shorts + TikTok first, then Instagram/Facebook Reels and Kwai; the owner uploads.
