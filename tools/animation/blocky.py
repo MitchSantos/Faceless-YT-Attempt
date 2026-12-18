@@ -367,12 +367,16 @@ class Character:
         r.location = (to[0], to[1], start.z)
         r.keyframe_insert("location", frame=sec(t + dur))
         steps = max(2, int(dur / 0.25))
+        clip = os.environ.get("CLIPS", "1") != "0" and hasattr(self, "arm_l")
+        if clip:   # CC0 walk cycle: legs and arms swing together, like a person and not a pair of scissors
+            self.play_clip(t, t + dur, "Walk_Loop", weight=1.0, parts=("arm_l", "arm_r", "leg_l", "leg_r"), ramp=0.12)
         for i in range(steps + 1):
             a = 0.6 * (1 if i % 2 else -1) if i < steps else 0
-            self.leg_l.rotation_euler.x = a
-            self.leg_r.rotation_euler.x = -a
-            self.leg_l.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
-            self.leg_r.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
+            if not clip:
+                self.leg_l.rotation_euler.x = a
+                self.leg_r.rotation_euler.x = -a
+                self.leg_l.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
+                self.leg_r.keyframe_insert("rotation_euler", index=0, frame=sec(t + i * dur / steps))
             self.hips.location.z = self.hip_z + (0.06 if i % 2 else 0)
             self.hips.keyframe_insert("location", index=2, frame=sec(t + i * dur / steps))
         self.hips.location.z = self.hip_z
@@ -695,6 +699,9 @@ def shot(name: str, t0: float, t1: float, target, kind: str = "medium", side: fl
     # zoomed by LANDSCAPE_ZOOM, so the wide lenses chosen for vertical don't turn into fisheyes.
     cam_data.sensor_fit, cam_data.sensor_height = "VERTICAL", cam_data.sensor_width
     cam_data.lens = lens * LANDSCAPE_ZOOM
+    # lens guard: a limb or body that swings within ~0.45 m of a moving camera is clipped away instead of
+    # filling the frame (those were the solid black / solid orange frames)
+    cam_data.clip_start = min(0.45, dist * 0.3)
     cam = bpy.data.objects.new(name, cam_data)
     bpy.context.scene.collection.objects.link(cam)
 

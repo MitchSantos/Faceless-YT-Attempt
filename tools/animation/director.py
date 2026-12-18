@@ -380,18 +380,32 @@ def build(tl: dict, seed: int = 7):
             o = loc + d * 0.01
         return False
 
+    def path_clear(s, pos, aim):
+        """Nobody hops or walks across the lens mid-shot, along the camera's real path (it pushes in
+        and travels with a walking subject: that path once went straight through a bystander)."""
+        move = Vector()
+        if s["on"] in actors or s["on"] in props:
+            a_pt, b_pt = live_head(s["on"], s["t0"] + 0.02), live_head(s["on"], s["t1"] - 0.02)
+            if (b_pt.xy - a_pt.xy).length > 0.4:
+                mid = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
+                move = b_pt - live_head(s["on"], mid)
+                move.z = 0
+        pos1 = pos + move + (aim - pos).normalized() * ((aim - pos).length * float(s.get("push", 0.12)))
+        n = max(2, int((s["t1"] - s["t0"]) / 0.2))
+        for i in range(n + 1):
+            sc.frame_set(B.sec(s["t0"] + (s["t1"] - s["t0"]) * i / n))
+            if inside_someone(pos.lerp(pos1, i / n), pad=0.55, who=list(actors) + list(props)):
+                return False
+        return True
+
     def clear_throughout(pos, aim, subjects, s):
         """Clear at the start, middle and end of the shot: people walk into frames."""
         for ts in sorted({s["t0"] + 0.05, s["t0"] + (s["t1"] - s["t0"]) / 2, s["t1"] - 0.05}):
             sc.frame_set(B.sec(ts))
             if not clear(pos, aim, subjects):
                 return False
-        if RULES:   # nobody hops or walks across the lens mid-shot (the 'white blur' frames)
-            n = max(2, int((s["t1"] - s["t0"]) / 0.25))
-            for i in range(n + 1):
-                sc.frame_set(B.sec(s["t0"] + (s["t1"] - s["t0"]) * i / n))
-                if inside_someone(pos, pad=0.55, who=list(actors) + list(props)):
-                    return False
+        if RULES and not path_clear(s, pos, aim):
+            return False
         return True
 
     def face_ok(s, kind, pos):
@@ -519,7 +533,7 @@ def build(tl: dict, seed: int = 7):
                 base = facing_yaw(sp) if sp in actors else (facing_yaw(s["on"]) if s["on"] in actors else 0.0)
                 for dy in [math.radians(d) for d in range(-180, 180, 20)]:
                     pos, aim, _, _ = B.place(tgt, k2, 0.0, base + dy)
-                    pen = 0.0
+                    pen = 0.0 if path_clear(s, pos, aim) else 2000.0   # a lens through a body is the worst frame
                     for ts in sorted({s["t0"] + 0.05, (s["t0"] + s["t1"]) / 2, s["t1"] - 0.05} | set(s.get("_speak_t") or [])):
                         sc.frame_set(B.sec(ts))
                         if inside_someone(pos):
@@ -578,6 +592,15 @@ def build(tl: dict, seed: int = 7):
             if ins:
                 probs.append(f"{ts:.1f}s camera inside {ins} ({cam.name})")
         report.append({"t0": ln["t0"], "who": ln["who"], "caption": ln["caption"], "problems": sorted(set(probs))})
+    for f0, cam in marks:   # whole-shot check on the real (moving) camera: never inside or brushing a body
+        f1 = next((f for f, c in marks if f > f0), sc.frame_end)
+        for fr in range(f0, f1, 3):
+            sc.frame_set(fr)
+            ins = inside_someone(cam.matrix_world.translation, pad=0.3, who=list(actors) + list(props))
+            if ins:
+                report.append({"t0": round((fr - 1) / sc.render.fps, 2), "who": ins, "caption": "(camera path)",
+                               "problems": [f"{(fr - 1) / sc.render.fps:.1f}s camera passes through {ins} ({cam.name})"]})
+                break
     bad = [r for r in report if r["problems"]]
     print(f"[audit] {len(report) - len(bad)}/{len(report)} spoken lines clean", flush=True)
     for r in bad:
