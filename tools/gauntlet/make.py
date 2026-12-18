@@ -54,6 +54,15 @@ def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
     shutil.rmtree(frames, ignore_errors=True)
 
 
+def camera_audit(tl_path: Path) -> list[dict]:
+    """Build the scene without rendering and check every spoken line: speaker on frame, facing us, unblocked.
+    Costs ~20 s of CPU; catches staging that no camera can save before an expensive render."""
+    aud = tl_path.with_suffix(".audit.json")
+    subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--audit", str(aud)],
+                   check=True, stdout=subprocess.DEVNULL)
+    return [r for r in json.loads(aud.read_text()) if r["problems"]]
+
+
 def keep_stills(frames: Path, stills: Path, every: int = 6) -> None:
     """Caption-free JPEGs of every 6th frame (4 per second), for covers and thumbnails (tools/publish/pack.py)."""
     from PIL import Image
@@ -108,6 +117,23 @@ def make(script_dir: Path, res: str, samples: int, restage: int, log) -> Path:
         R["stopped"] = "pacing QC failed: " + "; ".join(tl["qc"]["fails"])
         return finish(ep, script, R)
 
+    bad = camera_audit(tl_path)
+    if bad:
+        log(f"camera audit: {len(bad)} spoken line(s) not clearly seen, re-staging once")
+        notes = "CAMERA AUDIT (these lines can't be filmed so we see the speaker's face):\n- " + "\n- ".join(
+            f"{r['t0']:.1f}s {r['who']} {r['caption']!r}: {'; '.join(r['problems'])}" for r in bad) + (
+            "\nKeep the speaker still, facing the others, and clear of other bodies while they talk.")
+        s = stage.stage(script, feedback=notes)
+        if s["stage"]:
+            tl2, p2 = build_timeline(s["stage"], ep, "_cam")
+            if tl2["qc"]["passed"]:
+                bad2 = camera_audit(p2)
+                if len(bad2) < len(bad):
+                    st, tl, tl_path, bad = s["stage"], tl2, p2, bad2
+                    (ep / "stage.json").write_text(json.dumps(st, indent=1, ensure_ascii=False))
+    R["camera_audit"] = [f"{r['t0']:.1f}s {r['who']}: {'; '.join(r['problems'])}" for r in bad]
+    log(f"camera audit: {len(bad)} problem line(s) left")
+
     best = None
     for attempt in range(restage + 1):
         out = ep / ("video.mp4" if attempt == 0 else f"video_r{attempt}.mp4")
@@ -154,6 +180,8 @@ def finish(ep: Path, script: dict, R: dict) -> Path:
         L += ["## Beats the engine can't show as written (staged as the closest version)"] + \
              [f"- #{u['i']}: {u['reason']}" for u in R["unstageable"]] + [""]
     if R.get("qc"):
+        if "camera_audit" in R:
+            L += [f"## Camera audit: {len(R['camera_audit'])} spoken line(s) not clearly seen"] + [f"- {x}" for x in R["camera_audit"]] + [""]
         q = R["qc"]
         L += [f"## Pacing QC: {'pass' if q['passed'] else 'FAIL'}", f"{q['shots']} shots, average {q['avg_shot_s']}s, runtime {q['runtime_s']}s"] + \
              [f"- {w}" for w in q["fails"] + q["warnings"]] + [""]
