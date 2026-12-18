@@ -28,7 +28,7 @@ STYLES = {
         table=(0.36, 0.20, 0.10), wood=True, world=((0.30, 0.24, 0.20), 0.25),
         floor=((0.86, 0.76, 0.60), (0.78, 0.66, 0.50)), base=((0.45, 0.27, 0.17), (0.90, 0.82, 0.68)),
         wall=(0.74, 0.36, 0.24), trim=(0.92, 0.85, 0.72), counter=(0.92, 0.86, 0.74), belt=(0.22, 0.18, 0.16),
-        shelf=(0.55, 0.36, 0.22), accent=(0.05, 0.72, 0.68), glow=(1.0, 0.75, 0.35), glow_s=2.0, accent_s=0.25,
+        shelf=(0.55, 0.36, 0.22), accent=(0.05, 0.72, 0.68), glow=(1.0, 0.75, 0.35), glow_s=2.0, accent_s=0.9,
         shirts=[(0.85, 0.62, 0.18), (0.48, 0.60, 0.42), (0.36, 0.48, 0.66), (0.70, 0.30, 0.22), (0.50, 0.32, 0.48),
                 (0.90, 0.84, 0.72), (0.86, 0.50, 0.40)],
         sun=None, key=(900, (1.0, 0.82, 0.62), (-6, -5, 9), 5.0), spots=0, fstop=0.40, exposure=0.3),
@@ -116,10 +116,10 @@ def person(rng, loc, shirt, M, you=False, basket=False, face=-math.pi / 2):
         box("torso", (0, 0, 0.48), (0.36, 0.22, 0.38), shirt, 0.05),
         box("armL", (-0.235, 0, 0.47), (0.10, 0.14, 0.34), shirt, 0.03),
         box("armR", (0.235, 0, 0.47), (0.10, 0.14, 0.34), shirt, 0.03),
-        box("head", (0, 0, 0.82), (0.34, 0.32, 0.30), skin, 0.07),
-        box("hair", (0, 0.015, 0.975), (0.36, 0.35, 0.09), hair, 0.035),
-        box("eyeL", (-0.075, -0.162, 0.83), (0.055, 0.02, 0.085), M["eye"], 0.008),
-        box("eyeR", (0.075, -0.162, 0.83), (0.055, 0.02, 0.085), M["eye"], 0.008),
+        box("head", (0, 0, 0.86), (0.44, 0.40, 0.38), skin, 0.09),
+        box("hair", (0, 0.02, 1.06), (0.46, 0.43, 0.11), hair, 0.04),
+        box("eyeL", (-0.10, -0.202, 0.87), (0.075, 0.02, 0.12), M["eye"], 0.01),
+        box("eyeR", (0.10, -0.202, 0.87), (0.075, 0.02, 0.12), M["eye"], 0.01),
     ]
     if basket:
         parts.append(box("basket", (0.30, -0.12, 0.33), (0.20, 0.26, 0.15), M["basket"], 0.03))
@@ -127,13 +127,13 @@ def person(rng, loc, shirt, M, you=False, basket=False, face=-math.pi / 2):
         p.parent = root
     root.location = (x, y, z)
     root.rotation_euler.z = face + math.pi / 2 + rng.uniform(-0.12, 0.12)
-    s = rng.uniform(0.93, 1.06)
+    s = 1.12 if you else rng.uniform(0.93, 1.06)
     root.scale = (s, s, s)
     if you:
-        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.16, depth=0.26, location=(x, y, z + 1.42),
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.24, depth=0.38, location=(x, y, z + 1.75),
                                         rotation=(math.pi, 0, math.pi / 4))
         bpy.context.object.data.materials.append(M["accent_glow"])
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.33, minor_radius=0.03, location=(x, y, z + 0.02))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.40, minor_radius=0.045, location=(x, y, z + 0.02))
         bpy.context.object.data.materials.append(M["accent_glow"])
     return root
 
@@ -305,13 +305,13 @@ def build(key):
         o.location = (lanes[k] + 0.1, -1.4, 4.2)
     # camera: long lens from the front-right, focused on YOU, shallow focus for the miniature feel
     cam = bpy.data.cameras.new("cam")
-    cam.lens = 62
+    cam.lens = 70
     cam.dof.use_dof = True
     cam.dof.aperture_fstop = S["fstop"]
     co = bpy.data.objects.new("cam", cam)
     sc.collection.objects.link(co)
     target = Vector((0.1, -0.2, 0.55))
-    az, el, dist = math.radians(-62), math.radians(33), 31.0
+    az, el, dist = math.radians(-74), math.radians(34), 31.0
     co.location = target + Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))) * dist
     co.rotation_euler = (target - co.location).to_track_quat("-Z", "Y").to_euler()
     cam.dof.focus_distance = (you_loc - co.location).length
