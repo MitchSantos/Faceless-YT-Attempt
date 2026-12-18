@@ -1,7 +1,7 @@
 # Os Girassóis, episode 1: "Meio-dia" / "Noon"
 
-Model: Kling 4.5 Preview, Draft mode, 9:16. Reference: `docs/survival/caio/caio_ref_full.jpg` and
-`caio_ref_face.jpg` (candidate B) in EVERY shot. The city is never named and shows no readable signs, flags
+Model: Kling 4.5 Preview, Draft mode, 9:16. The app takes one start frame per shot: use `docs/survival/episodes/ep01_frames/shotN_start.jpg`
+(shot 4 starts from the last frame of shot 3). Caio is candidate B (`docs/survival/caio/`). The city is never named and shows no readable signs, flags
 or landmarks, so the same video works in any language. Nobody speaks on camera: the story is narration.
 
 Character line (paste into every prompt): "Caio, a strong athletic 24-year-old man with short dark curly hair
@@ -15,7 +15,7 @@ camera, muted colours. No text, no logos, no blood."
 | 2 | 5 | reference (new scene) | Medium shot by the fountain. A man in an office shirt stops walking, slowly tilts his face up to the sun and holds completely still, eyes wide open, not blinking. People pass around him without noticing. Static camera. |
 | 3 | 6 | reference (new scene) | Wide shot of the square. One after another, dozens of people stop and turn their faces up to the sun, until the whole crowd stands frozen, faces up. Caio, in the middle, is the only one moving; he turns around slowly, confused. Slow orbit. |
 | 4 | 7 | last frame of 3 | All the frozen faces snap toward Caio at once. One man sprints at him. Caio turns and runs; the camera follows him handheld through the crowd, past the flower stall with sunflowers. |
-| 5 | 8 | reference (new scene) | Caio runs down the stairs of a metro station, seen from behind. The ceiling lights below go out one by one. He reaches the dark platform level, stops, bends over to catch his breath. Camera follows, then holds. |
+| 5 | 8 | start frame (new scene) | From inside the metro station at the bottom of the stairs: Caio runs down the stairs toward the camera, looking back over his shoulder. Behind him the ceiling lights go out one by one, from the top down, until the stairway is dark. He reaches the bottom, stops, bends over to catch his breath. Static camera. |
 | 6 | 8 | reference (new scene) | From the dark at the bottom of the stairs, looking up: a crowd of figures stands motionless on the steps, exactly at the line where the sunlight ends, faces lit, none stepping into the shadow. Caio's dark silhouette in the foreground, looking up at them. Very slow push-in. |
 
 Total about 39 s, plus a 2 s hold on the last image. Shots 3 and 4 are chained (last frame); the rest are cuts.
