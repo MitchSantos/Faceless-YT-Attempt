@@ -20,3 +20,9 @@ Rules of the look
 Known limits to solve in the first pilot: queues along the depth axis overlap each other, so lay out lines
 across the screen or raise the camera; Cycles is needed for this look (about 1.5 min per 1080x1920 still on
 4 CPU cores at 72 samples), so animation renders need the farm or lower samples.
+
+## Pilot 1 render numbers (Dec 18, 2026)
+
+"Por que a outra fila sempre anda mais rápido?" (`tools/explainer/fila.py` + `fila_overlay.py`): 570 frames
+(47.5 s animated at 12 fps, "on twos"), 720x1280, 16 samples. Modal farm: 6 minutes, $0.86.
+Local CPU for comparison: about 5.6 s per frame at 540x960 (53 minutes). Daily farm cap raised to $8 by the owner.

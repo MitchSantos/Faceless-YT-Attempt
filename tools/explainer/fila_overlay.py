@@ -98,7 +98,7 @@ def hud(img, t, row, L, S):
     you, rival = row.get("you"), row.get("rival")
     if you and (t < 3.2 or 5.6 < t < T_WHY - 1.2 or T_FIX + 0.3 < t < T_FIX + 3.2):
         chip(d, you[0] * W, you[1] * H - 34, "VOCÊ", 40, TEAL, CREAM, pad=(18, 10))
-    if rival and (0.7 < t < 3.2 or T_FIX + 0.9 < t < T_FIX + 3.2):
+    if rival and 0.7 < t < 3.2:
         chip(d, rival[0] * W, rival[1] * H - 30, "CHEGOU JUNTO", 30, RED, CREAM, pad=(14, 9))
     # 1/3 over each checkout
     if T_WHY + 3.6 <= t < T_SIM:
