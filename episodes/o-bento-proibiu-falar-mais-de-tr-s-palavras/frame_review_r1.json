@@ -1,0 +1,71 @@
+{
+ "first_impression": "The opening is a wide plaza shot with tiny characters, then a motion-blurred push in as Pip gets slammed to the floor mid-sentence. It's a decent physical hook, but the first 0.5s is small and static. The top-down shot of Pip on the floor at 2.0s mostly shows the top of his head. The face is turned sideways and hard to read.",
+ "swipe_second": 30,
+ "issues": [
+  {
+   "t": 30.5,
+   "problem": "Moss's punchline 'Vota em mim' (30.1-31.3) plays over a close shot of the back of Bento's head and purple torso from 30.0 to 32.0. Moss isn't in frame at all, so the speaker of the joke the whole video builds to is invisible, and the picture holds on a shoulder for 2 seconds.",
+   "fix": "Cut to a front close-up on Moss saying his three words, with Pip and Bento reacting in the background. Cut out the 2s of the back of Bento's head.",
+   "severity": "fatal"
+  },
+  {
+   "t": 18.5,
+   "problem": "Bento's speech 'Cidadãos de Cubópolis, hoje—' runs from 17.0 to 19.5 over shots of Moss walking at the camera. Bento isn't visible on 'hoje—'. Then at 20.0 Bento is already lying on the ground, so the payoff (the speech gets punished at the fourth word) happens off-screen.",
+   "fix": "Hold a medium shot on Bento through 'hoje—', then go wide so we see him get slammed to the floor, like Pip's opener. Show Moss's reaction after that, not during the line.",
+   "severity": "major"
+  },
+  {
+   "t": 26,
+   "problem": "White-out frame with nothing readable. At 26.5 it cuts to Bento standing alone, then confetti at 27.0. We never see what happened to Pip's 'Votem em mim, eu—'. Another white blank frame shows up at 38.0.",
+   "fix": "Show Pip being slammed after 'eu—' in a wide shot, matching the opener. Replace the white flash with a hard cut, and keep the 38.0 flash under 2 frames or drop it.",
+   "severity": "major"
+  },
+  {
+   "t": 36,
+   "problem": "Bento's line 'Libera os discursos!' is staged with Pip's head in the foreground covering him. Only a sliver of Bento's face shows between Pip and Moss, and the caption sits on the bodies.",
+   "fix": "Single close on Bento for his outburst, or a two-shot from the other side so Bento is in front of Moss.",
+   "severity": "major"
+  },
+  {
+   "t": 42.5,
+   "problem": "Narration 'A quarta palavra voltou' runs over an extreme close of Bento's purple back and legs (42.5-43.5). It shows nothing the line describes.",
+   "fix": "Cut to Pip happily finishing a four-word sentence without getting slammed, in a medium front shot.",
+   "severity": "minor"
+  },
+  {
+   "t": 56.5,
+   "problem": "The ending holds on a bench with Moss hidden behind it, only a name tag and a sliver of head visible, for about 2s (55.5-57.0). There's no visible snoring, so the 'roncando' button gag doesn't land.",
+   "fix": "End on the top-down close of Moss asleep (as at 54.0) with a snore bubble or a Zzz animation, and cut the static bench shot.",
+   "severity": "minor"
+  }
+ ],
+ "best_moment": 33,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 30.5,
+   "problem": "Moss's punchline 'Vota em mim' (30.1-31.3) plays over a close shot of the back of Bento's head and purple torso from 30.0 to 32.0. Moss isn't in frame at all, so the speaker of the joke the whole video builds to is invisible, and the picture holds on a shoulder for 2 seconds.",
+   "fix": "Cut to a front close-up on Moss saying his three words, with Pip and Bento reacting in the background. Cut out the 2s of the back of Bento's head.",
+   "severity": "fatal"
+  },
+  {
+   "t": 18.5,
+   "problem": "Bento's speech 'Cidadãos de Cubópolis, hoje—' runs from 17.0 to 19.5 over shots of Moss walking at the camera. Bento isn't visible on 'hoje—'. Then at 20.0 Bento is already lying on the ground, so the payoff (the speech gets punished at the fourth word) happens off-screen.",
+   "fix": "Hold a medium shot on Bento through 'hoje—', then go wide so we see him get slammed to the floor, like Pip's opener. Show Moss's reaction after that, not during the line.",
+   "severity": "major"
+  },
+  {
+   "t": 26,
+   "problem": "White-out frame with nothing readable. At 26.5 it cuts to Bento standing alone, then confetti at 27.0. We never see what happened to Pip's 'Votem em mim, eu—'. Another white blank frame shows up at 38.0.",
+   "fix": "Show Pip being slammed after 'eu—' in a wide shot, matching the opener. Replace the white flash with a hard cut, and keep the 38.0 flash under 2 frames or drop it.",
+   "severity": "major"
+  },
+  {
+   "t": 36,
+   "problem": "Bento's line 'Libera os discursos!' is staged with Pip's head in the foreground covering him. Only a sliver of Bento's face shows between Pip and Moss, and the caption sits on the bodies.",
+   "fix": "Single close on Bento for his outburst, or a two-shot from the other side so Bento is in front of Moss.",
+   "severity": "major"
+  }
+ ]
+}
