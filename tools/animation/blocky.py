@@ -488,10 +488,15 @@ class Character:
         self.key(e, "scale", sec(t + 0.14 + hold), (1, 1, 1))
 
     def hair_frazzle(self, t: float):
+        """The blast ruffles the spikes and tufts for a moment, then they settle back.
+        Only the loose bits move: scaling the hair dome made the whole head look inflated, and the old version
+        never scaled back, so the hair grew a little more with every pop."""
         for ob in bpy.data.objects:
-            if ob.name.startswith(f"{self.name}_hair") or ob.name.startswith("pip_hair"):
-                self.key(ob, "scale", sec(t), (1, 1, 1))
-                self.key(ob, "scale", sec(t + 0.1), (1.2, 1.2, 1.8))
+            if not ob.name.startswith(f"{self.name}_hair") or not any(k in ob.name for k in ("spike", "tuft")):
+                continue
+            for dt, sc_ in ((0.0, (1, 1, 1)), (0.08, (1.1, 1.1, 1.35)), (0.35, (0.96, 0.96, 0.9)),
+                            (0.6, (1.03, 1.03, 1.06)), (0.85, (1, 1, 1))):
+                self.key(ob, "scale", sec(t + dt), sc_)
 
 
 class Popper:
