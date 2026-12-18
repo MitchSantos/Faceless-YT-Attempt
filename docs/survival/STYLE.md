@@ -1,0 +1,40 @@
+# Survival-story channel: style study
+
+Studied from a phone screen recording of two Shorts by a small zombie-survival channel (Part 5 of a fire-tower story and Part 1 of a subway outbreak story), Dec 2026. Their own zombie stories are what get their views; their earlier nostalgia Shorts reused other people's cartoons, which we never do.
+
+## What the format is
+
+- **Serialized story in Shorts.** Part 1, 2, 3... each ~60-75 s, each ending on a cliffhanger line. The last part of a season is a trailer that sends people to a 3-6 min long-form compilation ("click the link below to watch the full video").
+- **One recurring hero plus a companion** (a ranger and his dog). The companion carries mystery ("the dog wasn't normal").
+- **Narration is the whole show.** Deep, calm, documentary male voice, ~2.3 words/s with real pauses. Third person, past tense.
+
+## Writing pattern (subway episode, 70 s)
+
+1. Cold open with an exact time: "At 11:14 PM, every phone in the subway screamed at once." + phones ringing SFX.
+2. Time jump card: "Ten seconds later..."
+3. Short in-world voices (dispatch radio: "Stop at next station. Evacuate.").
+4. The hero's one decision, stated with stakes: "Cole didn't stop, and that single choice kept 40 people alive."
+5. A world "fact" that makes it feel real: "50 feet under downtown, you have no idea what's happening on the sidewalk above."
+6. The reveal, held back with a pause: "...weren't trying to escape. [pause] They were hunting."
+7. A rule of the world that sets up the danger: "Stopping the train opens all 12 doors at once."
+8. Cliffhanger line + scream: "One mistake and a steel fortress turns into a slaughterhouse."
+
+## Visual pattern
+
+- **Still images with slow motion** (push-ins, pans), a new image about every 2-3 s; soft crossfades or pushes between related images, hard cuts on scares.
+- **Character style:** simple round-headed cartoon people (dot eyes, thick brows) on detailed, painted, dark backgrounds. Contrast between cute characters and grim worlds is the hook.
+- **Diegetic UI graphics** do a lot of the storytelling: a phone showing EMERGENCY ALERT, a train schematic "TRAIN 7: MOVING / PASSENGERS", a city map with "?" and "SURFACE STATUS: UNKNOWN", a depth gauge "50 FT", a panel "CAR 6: INTERCOM", a warning sign "THIRD RAIL: LIVE / ALL DOORS: LOCKED".
+- **Desaturated / blurred frames** for flashbacks and dread; heavy vignettes; silhouettes with glowing eyes; warm lamp light against blue-grey dark.
+- **Captions:** 2-3 words at a time, bold condensed caps, white with the key word in yellow, centred low-middle. Typewriter text on black for the final line.
+- **Covers:** gritty big type, "PART 2 / DEAD RAIL", red for endings.
+
+## Sound
+
+Constant ambience bed (rumble, wind), SFX on every beat (phones, gun cock, gunshot, screams, doors), music low under narration, a hit or silence before the reveal line.
+
+## Our version (rules)
+
+- Our own hero, companion, world and monsters. No other show's or game's designs, names or logos.
+- Horror for teens/adults: NOT made for kids, separate channel from Cubópolis. Scary, not gory: no blood close-ups.
+- Images: one fixed character sheet per recurring character, reused as reference in every image.
+- Pipeline reuse: ElevenLabs narration + STT listen-back, word captions (restyle: yellow keyword), loudnorm. New: story bible with season arcs, image-shot list writer, Ken Burns motion + UI-graphic overlays made in code (sharp text, no AI-garbled letters), SFX bed.
