@@ -159,7 +159,7 @@ def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int
               scaledown_window=10, max_containers=1)
 @modal.asgi_app(label="render")
 def web():
-    from fastapi import FastAPI, Header, HTTPException, Request
+    from fastapi import Body, FastAPI, Header, HTTPException
     from fastapi.responses import FileResponse
 
     api = FastAPI()
@@ -169,9 +169,10 @@ def web():
             raise HTTPException(401, "bad token")
 
     @api.post("/submit")
-    async def submit(req: Request, x_render_token: str | None = Header(None)):
+    async def submit(b: dict = Body(...), x_render_token: str | None = Header(None)):
+        # (a plain JSON body: with `from __future__ import annotations` FastAPI couldn't resolve a local
+        # `Request` annotation and asked for it as a query parameter, so every submit was a 422)
         auth(x_render_token)
-        b = await req.json()
         vol.reload()
         w, h = map(int, b.get("res", "720x1280").split("x"))
         if w * h > MAX_RES_PIXELS or int(b.get("samples", 16)) > MAX_SAMPLES:
