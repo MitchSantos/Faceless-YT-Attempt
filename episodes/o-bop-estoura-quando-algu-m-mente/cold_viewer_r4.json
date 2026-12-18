@@ -1,0 +1,114 @@
+{
+ "passed": false,
+ "views": [
+  {
+   "retelling": "Pip, a boy in an orange jacket, has a little mint-green blob thing (the \"Bop\") and a robot he's building. Someone says that if he lies, the Bop explodes, so Pip says he's a dinosaur and confetti bursts, so lying seems to set it off. Pip says \"it works!\" and that his robot is almost ready, then confetti bursts again. Then he says he's a terrible inventor, and the Bop doesn't blow up, so that's true. Then he says \"wait, am I good?\" and shouts he's the best inventor in the world, and a big confetti blast goes off, so that's a lie. Lumi, the girl, says he's pretty good, then says \"more or less.\"",
+   "whose_story": "Pip, the boy with the orange jacket. Lumi is the girl watching.",
+   "what_they_want": "I don't really know. Pip seems to be testing the lie-detector thing, and then he wants to find out whether he's a good inventor.",
+   "the_rule": "The green blob (Bop) is a lie detector. When someone lies it blows up in confetti and sparkles, and when they tell the truth nothing happens.",
+   "why_events": [
+    "Pip says he's a dinosaur: a confetti burst, because it's a lie.",
+    "Pip says 'it works!' and 'my robot is ready, just one little screw missing': confetti again, so I think the 'ready' part was a lie or a mix of lie and truth.",
+    "Pip says 'I'm a terrible inventor': no boom, so he really thinks that and it's true.",
+    "Pip says 'wait, am I good?' and then 'I'm the best inventor in the world!': big boom, because that's a lie.",
+    "Lumi says 'you're pretty good': no boom, so it's true, and then she says 'more or less'. I think it's a joke because she's being honest and not lying."
+   ],
+   "ending_means": "Lumi is honest: Pip is okay as an inventor but not the best. Nothing blows up, so she's telling the truth. It's a little joke at Pip's expense.",
+   "lost_at": null,
+   "questions": [
+    "0.2s: Who says 'if you lie, I'll shoot' and who is it said to? The words I read were 'estoura' (explode), but I heard 'pistola'. I'm not sure which it is.",
+    "Is the Bop a pet or a machine? Who made it?",
+    "9.2s: Was the robot really not ready, or was the explosion because of something else? I'm not sure which sentence was the lie.",
+    "Why did the explosion at 21.6s happen only after 'best inventor in the world' and not after 'am I good?'",
+    "Did the Bop explode at 5s because of the dinosaur, or because it was Lumi who got hit? Around 4.5s the blob jumps at Lumi and I got lost."
+   ]
+  },
+  {
+   "retelling": "Pip, a boy with an orange jacket, is in a workshop with a little mint-green block creature (Bop) and a girl named Lumi. It seems that if Pip lies, the Bop \"explodes\" or something happens, so he says he's a dinosaur and confetti bursts out. Then he says his robot is ready and just needs one little screw, and more confetti. Then he says he's a horrible inventor, and he looks sad and confused. Then he says he's the best inventor in the world and he's happy. Lumi tells him he's pretty good, then says \"more or less\".",
+   "whose_story": "Pip, the boy in the orange jacket, and what happens when he says things (lies or truths).",
+   "what_they_want": "I think Pip wants to find out whether he's a good inventor, or to not make the Bop explode. I'm not sure.",
+   "the_rule": "Something like a lie detector: the Bop reacts when Pip lies (\"if lying, it explodes\"). When he says \"I'm a dinosaur\" there's a burst/confetti, so it seems lies make a burst. When he says \"horrible inventor\", he gets a bad face, so maybe that was the lie. I'm not sure I got the rule right.",
+   "why_events": [
+    "Pip threatens the Bop: 'if it lies, I'll shoot / it explodes'. I didn't understand who lies to whom or why.",
+    "Pip says he's a dinosaur and there's a flash and confetti. I think it was a test of the Bop to show it 'works'.",
+    "Pip says the robot is ready and just needs a screw. Another flash and confetti. I don't know if that was a lie.",
+    "Pip says he's a horrible inventor and looks worried or sad, and the Bop spins fast. I don't know why.",
+    "Pip says 'wait, am I good?' then 'I'm the best inventor in the world!' and happy confetti and a glow. I think it was the truth because he looks happy.",
+    "Lumi says he's pretty good, then looks away and says 'more or less'."
+   ],
+   "ending_means": "Lumi is teasing him: she praises him but then takes it back with 'more or less', so he's not really the best. It's a joke, but I'm not sure how it connects to the Bop.",
+   "lost_at": 0.2,
+   "questions": [
+    "0.2s: Who is 'se mentir, eu vou à pistola' talking to? What's the Bop? Is it a lie detector?",
+    "2.4s: Why does saying 'dinosaur' make confetti? Is it a lie or truth?",
+    "9.2s: What does the 'missing screw' have to do with it? Is the robot real?",
+    "13.4s: Why did he say 'horrible inventor' and why was he sad?",
+    "16.7s: Why was he surprised to be good? Did the Bop confirm it?",
+    "24.9s: Is Lumi's 'more or less' the truth, and why didn't the Bop react to it?"
+   ]
+  },
+  {
+   "retelling": "Pip is a boy inventor with a little mint-green block robot (the Bop). He says a gadget makes things explode if you lie. Then he says he's a dinosaur, and confetti explodes. He says \"it works!\". He says his robot is almost ready, just a little screw missing, and there's more confetti. He admits he's a horrible inventor, and it seems to be fine. Then he says he's the best inventor in the world, and there's a flash and confetti. Lumi, the girl, tells him he's pretty good, then says \"more or less\" and turns away.",
+   "whose_story": "Pip, the inventor boy, with Lumi watching.",
+   "what_they_want": "Pip seems to want to show his lie-detecting machine works and maybe to hear he's a good inventor. I'm not sure what Lumi wants.",
+   "the_rule": "It seems like a lie-detector: when someone lies, there's a confetti explosion/flash. But I'm not sure, since the first line is \"if you lie, I'll go (something) with a pistol\" and I'm not sure what's making the explosions.",
+   "why_events": [
+    "Pip says if you lie, it explodes, and he points at the Bop – I think the Bop is the lie detector.",
+    "He says he's a dinosaur and there's an explosion of confetti – because it's a lie, I think.",
+    "He says 'it works!' – proving the machine works.",
+    "He says the robot is ready and only needs a screw, and there's an explosion – I guess that's a lie too, so the robot is not ready.",
+    "He says he's a horrible inventor and there's no explosion – so it's true?",
+    "He says he's the best inventor in the world and there's an explosion – a lie. But I'm not sure why he said 'wait, am I good?'.",
+    "Lumi says he's pretty good and then 'more or less' – I don't know if the first part was a lie since nothing exploded."
+   ],
+   "ending_means": "Lumi is honest and thinks Pip is only so-so. Pip was happy to hear he's good, and then it deflated. I think it's a joke about the truth hurting.",
+   "lost_at": 0.2,
+   "questions": [
+    "0.2s: What does 'vou à pistola' mean? I couldn't tell what would happen if someone lied.",
+    "Is the Bop the thing that makes the explosions, or is it the robot he's building? 9.5s: who is the 'robot' and which one is the Bop?",
+    "13.4s: Why did he say he was a horrible inventor if the explosion didn't happen? Was it true?",
+    "21.6s: Why did Lumi say he's good without any explosion, then say 'more or less' at the end?",
+    "Who is Lumi to Pip and why was she there?"
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "premise": "partial",
+   "ending": "partial",
+   "turns": [
+    "partial",
+    "miss",
+    "partial"
+   ],
+   "lost_early": false,
+   "notes": "Premise: The viewer understood the rule that the Bop blows up when someone lies. They missed that the blast also knocks down whoever is nearby, and they missed Pip's goal of impressing his sister Lumi. They said outright that they didn't know what he wanted.\n\nTurn 1: The viewer thought Pip said 'I'm a dinosaur', not Lumi. They noticed the blob jump at Lumi around 4.5s but couldn't tell that she was the one testing it and falling backward. So the speaker and the knockdown were both unclear on screen.\n\nTurn 2 (the key twist): The viewer saw no explosion after 'I'm a terrible inventor' and decided the line was true. That is the opposite of the card, where even 'terrible' is a lie. Either the explosion at this beat is weak or comes too late, or it got mixed up with the burst after 'my robot is ready' at about 9.2s, which the viewer was also unsure about.\n\nTurn 3: The viewer saw Lumi say 'pretty good' and then switch to 'more or less'. They didn't notice the Bop swelling, so they read 'pretty good' as true and the switch as a joke rather than a correction. They also invented a beat where Pip shouts 'best inventor in the world' and that causes the big blast.\n\nEnding: The viewer got that Pip is okay but not the best and that the Bop confirms it. But they still believe 'terrible' was true, so the 'not terrible' half of the ending didn't come through.\n\nMost likely on-screen causes: who says each line isn't clear, the knockdown isn't readable, and the Bop swelling in the final beat is too subtle.",
+   "passed": false
+  },
+  {
+   "premise": "partial",
+   "ending": "partial",
+   "turns": [
+    "partial",
+    "miss",
+    "partial"
+   ],
+   "lost_early": true,
+   "notes": "The viewer said they were lost from 0.2s. Premise: they half-guessed the rule (\"if lying, it explodes\") but weren't confident. They didn't see that Pip was bragging to impress his little sister Lumi; they thought he wanted to find out whether he's a good inventor. Turn 1: they thought Pip said \"I'm a dinosaur\", not Lumi. They described the pop as confetti and never mentioned Lumi falling backward, so the burst didn't come across as a knockdown. The opening line (\"se mentir, eu vou à pistola\") confused who was speaking to whom. They did guess the line was a test. Turn 2: they saw \"horrible inventor\" as Pip being sad, with the Bop \"spinning fast\", and didn't see a clear pop. They only half-guessed it might be a lie, from his face. Worse, they took \"best inventor in the world\" as true because of happy confetti and glow. So celebration effects that look like burst effects mixed up which statements were lies. Turn 3: they caught Lumi going from \"pretty good\" to \"more or less\". They missed the Bop swelling and then shrinking, and even asked why the Bop didn't react, so the swelling wasn't readable on screen. Ending: they read it as Lumi teasing him and saw he isn't really the best. They missed that he's honestly \"more or less\" and that the Bop staying calm confirms it. Likely cause: the burst looks too much like celebration confetti, and it isn't clear who is speaking each line.",
+   "passed": false
+  },
+  {
+   "premise": "partial",
+   "ending": "partial",
+   "turns": [
+    "partial",
+    "miss",
+    "partial"
+   ],
+   "lost_early": true,
+   "notes": "The viewer got lost almost from the start (around 0.2s). They didn't understand the opening line ('vou à pistola'), so they never clearly linked the explosions to the Bop. They also mixed up which object was the Bop and which was 'the robot'.\n\nPremise (partial): They understood that lying causes a confetti explosion. They missed the core of the story: Pip is bragging to impress his little sister Lumi. They didn't know who Lumi was to Pip, and they missed that the blast knocks over whoever is nearby.\n\nTurn 1 (partial): They said Pip, not Lumi, claims to be a dinosaur. They missed Lumi falling over, so the 'testing the rule' beat didn't come through. They did connect the lie to the explosion.\n\nTurn 2 (miss): They thought there was no explosion when Pip said he's a horrible inventor and concluded it was true. That is the opposite of the joke, where even that was a lie. Most likely the Bop's pop on this line isn't clear enough on screen, or it's mixed up with the other confetti blasts.\n\nTurn 3 (partial): They noticed Lumi going from 'pretty good' to 'more or less'. But they explicitly said nothing exploded and didn't see the Bop swelling up and shrinking back. They read 'deflated' as Pip's mood, not the Bop. The inflating Bop isn't readable as a warning sign.\n\nEnding (partial): They got that Pip is only so-so, but saw it as Lumi's honest opinion and a 'truth hurts' joke. They didn't see the Bop confirming it.",
+   "passed": false
+  }
+ ],
+ "summary": "0/3 cold viewers followed the story"
+}
