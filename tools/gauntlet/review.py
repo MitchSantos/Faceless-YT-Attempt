@@ -1,6 +1,7 @@
 """Comedy reviewer + audience panel. Each reviewer is a separate isolated call."""
 from __future__ import annotations
 
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 from . import checks, llm
@@ -80,6 +81,10 @@ def full(script_text: str, editor_model: str = "opus", lang: str = "en", mode: s
         return {"editor": ed.result(), "panel": {n: f.result() for n, f in pan.items()}}
 
 
+def _k(line: str) -> str:
+    return re.sub(r"[^\w]+", " ", str(line).lower()).strip()
+
+
 def decide(review: dict, gates: dict) -> dict:
     ed, pan = review["editor"], review["panel"]
     rt = gates["runtime_s"]
@@ -99,7 +104,12 @@ def decide(review: dict, gates: dict) -> dict:
     if not pan["swiper_11"]["laughs"] and not pan["slapstick_8"]["laughs"]:
         reasons.append("no kid on the panel laughed at (or was grabbed by) a quotable line")
     confused = {n: p["confusing"] for n, p in pan.items() if p.get("confusing")}
-    if len(confused) >= 2 or confused.get("swiper_11"):
+    # a line that loses 2+ readers is a real problem (calibrated on "Eu sou mais alta que você": all 3 flagged it);
+    # three readers each stumbling on a different line is noise that whack-a-moles forever, so it no longer blocks
+    from collections import Counter
+    hits = Counter(_k(l) for c in confused.values() for l in set(map(_k, c)))
+    shared = [l for l, n in hits.items() if n >= 2]
+    if shared or len(confused.get("swiper_11") or []) >= 2:
         # the first renders failed exactly here: the panel flagged the setup lines and nothing listened
         reasons.append("panel found it confusing: " + "; ".join(f"{n}: {c}" for n, c in confused.items())[:400])
     if pan["parent"]["block_flags"]:

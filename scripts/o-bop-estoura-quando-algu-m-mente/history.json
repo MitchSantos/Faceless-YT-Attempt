@@ -2448,14 +2448,1875 @@
               "panel found it confusing: swiper_11: ['Viu, maninha? Funciona!']; slapstick_8: ['Viu, maninha? Funciona!']; parent: ['Viu, maninha? Funciona!', 'Ah \u00e9? Eu sou mais alta que voc\u00ea.', 'Fala uma verdade, vai.']"
             ]
           }
+        },
+        {
+          "round": 6,
+          "polish": true,
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar quando algu\u00e9m mentir, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira e ele vai ao ch\u00e3o, at\u00e9 que uma mentira ao contr\u00e1rio prova que ele \u00e9 bom de verdade, s\u00f3 que n\u00e3o \u00f3timo.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop, se algu\u00e9m mentir... ESTOURA!",
+                "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks, puffs a tiny bit, eager, and nods.",
+                "delivery": "[proud]",
+                "keyword": "ESTOURA",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Maninha! Olha meu detector de mentira.",
+                "action": "Wide: Lumi walks up from the door to center. Pip poses 'present' at Bop, grinning.",
+                "delivery": "[excited]",
+                "keyword": "mentira",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Duvido. Eu sou mais alta que voc\u00ea.",
+                "action": "Two-shot: tiny Lumi stands next to Pip, barely reaching his waist, brows raised. On 'voc\u00ea' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "alta",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, totally fine, squeaking.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "E o meu rob\u00f4 t\u00e1 PRONTINHO!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS right beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "PRONTINHO",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.3
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Eu sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up, hair frazzled, in shrug pose, grumpy and sarcastic, looking at Lumi. Bop beside him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking at the ceiling.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... ent\u00e3o eu sou BOM?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop does NOT pop: he hops happily toward Pip. Sparkles around Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "BOM",
+                "sfx": "happy Bop squeak, sparkle ding",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up in triumph, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, shockwave ring, confetti fills the workshop. Pip is blasted across the room and lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Ele \u00e9 bom.",
+                "action": "Close-up on Lumi, half-smile, looking down at Pip on the floor as confetti falls. Bop hops next to her and does NOT pop, squeaking happily.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Bom n\u00e3o. \u00d3TIMO!",
+                "action": "Low angle: Pip props himself up from the floor, pointing at Lumi. Next to him, Bop starts puffing up very slowly. Pip and Lumi both turn and stare at Bop.",
+                "delivery": "[proud]",
+                "keyword": "\u00d3TIMO",
+                "sfx": "slow creaky balloon stretch",
+                "hold_after_s": 0.6
+              },
+              {
+                "speaker": "Pip",
+                "line": "...Bonzinho.",
+                "action": "Close-up: Pip, tiny voice, brows lowered. Bop deflates back to normal and squeaks happily. Lumi nods.",
+                "delivery": "[nervous]",
+                "keyword": "Bonzinho",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura quando algu\u00e9m mente, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 3,
+                  "cause": "A Lumi, pequenininha, diz que \u00e9 mais alta que o Pip",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 5,
+                  "cause": "O Pip diz que o rob\u00f4 pela metade t\u00e1 pronto",
+                  "visible_effect": "Bop estoura e o Pip cai de costas"
+                },
+                {
+                  "beat": 7,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                }
+              ],
+              "ending_means": "O Pip \u00e9 bom de verdade, mas quando tenta dizer que \u00e9 \u00f3timo o Bop come\u00e7a a inchar, e ele tem que se rebaixar pra 'bonzinho'.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo. A\u00ed ele disse que era horr\u00edvel e o Bop explodiu, ent\u00e3o ele \u00e9 bom, mas quando falou que era \u00f3timo o Bop come\u00e7ou a inchar e ele disse 'bonzinho'!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.9,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 4,
+              "swipe_reason": "Os primeiros 4,9 segundos explicam a mesma regra duas vezes: Pip fala com o Bop e depois apresenta o \"detector\" pra Lumi. O primeiro estouro s\u00f3 vem em 7,8s. Uma crian\u00e7a entediada entende a regra na primeira fala e, se a segunda n\u00e3o traz nada de novo, ela passa o v\u00eddeo antes da piada.",
+              "issues": [
+                {
+                  "quote": "Maninha! Olha meu detector de mentira.",
+                  "problem": "Gancho fraco por explica\u00e7\u00e3o repetida. A regra j\u00e1 foi dada em 00.00, e essa fala s\u00f3 gasta 2,6 segundos repetindo a mesma coisa. Com isso o primeiro estouro fica para 7,8s, tarde demais para um Short.",
+                  "fix": "Junte tudo em uma fala s\u00f3, j\u00e1 com a Lumi em cena. Pip: \"Maninha, esse \u00e9 o Bop. Mentiu, ele ESTOURA!\" Corta direto pra Lumi: \"Duvido. Eu sou mais alta que voc\u00ea.\" Assim o primeiro POP cai por volta dos 4s.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Ele \u00e9 bom.",
+                  "problem": "A Lumi est\u00e1 olhando para o Pip, mas fala dele na terceira pessoa, como se estivesse narrando para algu\u00e9m que n\u00e3o est\u00e1 ali. Soa como dublagem. Tamb\u00e9m fica amb\u00edguo: ela pode estar falando do Bop. E essa \u00e9 justamente a fala que prepara o \"Bom n\u00e3o. \u00d3TIMO!\", ent\u00e3o a confus\u00e3o enfraquece o final.",
+                  "fix": "Lumi [deadpan, olhando o Pip no ch\u00e3o]: \"T\u00e1... voc\u00ea \u00e9 bom.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "...Bonzinho.",
+                  "problem": "Quando a pessoa fala de si mesma, \"bonzinho\" no Brasil quer dizer \"gente boa\". N\u00e3o quer dizer \"mais ou menos bom\". A crian\u00e7a pode entender que o Pip virou bonzinho, e o recuo c\u00f4mico perde for\u00e7a.",
+                  "fix": "Pip [nervous, voz fininha]: \"...D\u00e1 pro gasto.\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Pera... ent\u00e3o eu sou BOM?!",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Duvido. Eu sou mais alta que voc\u00ea.",
+                  "Bom n\u00e3o. \u00d3TIMO!"
+                ],
+                "confusing": [
+                  "Maninha! Olha meu detector de mentira."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o \u00e9 meio lento, mas a Lumi mentindo que \u00e9 mais alta e o Bop estourando j\u00e1 me prendeu. Quando o Pip fala \"Sou o melhor inventor do mundo!\" e voa longe, foi engra\u00e7ado, e o final com \"...Bonzinho.\" fecha bem. N\u00e3o sei se reveria, mas mandaria pra um amigo."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... ent\u00e3o eu sou BOM?!",
+                  "...Bonzinho."
+                ],
+                "confusing": [
+                  "Duvido. Eu sou mais alta que voc\u00ea.",
+                  "Maninha! Olha meu detector de mentira."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Fiquei at\u00e9 o fim porque o Bop estoura e o Pip voa pela sala, \u00e9 muito engra\u00e7ado! O come\u00e7o demora um pouquinho, e \"Maninha\" soa meio estranho, mas a explos\u00e3o grandona de confete me prendeu."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Duvido. Eu sou mais alta que voc\u00ea.",
+                  "...Bonzinho."
+                ],
+                "confusing": [
+                  "Maninha! Olha meu detector de mentira.",
+                  "Duvido. Eu sou mais alta que voc\u00ea.",
+                  "T\u00e1 bom, t\u00e1 bom! Eu sou um inventor HORR\u00cdVEL."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Nada de perigoso: \u00e9 pancadaria de desenho com confete, ningu\u00e9m se machuca de verdade e n\u00e3o tem venda nem susto. A piada do \"detector de mentira\" que estoura \u00e9 simp\u00e1tica, e o final do \"Bonzinho\" \u00e9 fofo. Mas \u00e9 um epis\u00f3dio gen\u00e9rico de personagem fofinho, e a fala \"Maninha! Olha meu detector de mentira\" soa meio traduzida. Aguento na repeti\u00e7\u00e3o, s\u00f3 n\u00e3o \u00e9 nada marcante."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 4s of 25.9s",
+              "editor has 2 fatal/major issue(s) open: \"Maninha! Olha meu detector de mentira.\"; \"Ele \u00e9 bom.\"",
+              "panel found it confusing: swiper_11: ['Maninha! Olha meu detector de mentira.']; slapstick_8: ['Duvido. Eu sou mais alta que voc\u00ea.', 'Maninha! Olha meu detector de mentira.']; parent: ['Maninha! Olha meu detector de mentira.', 'Duvido. Eu sou mais alta que voc\u00ea.', 'T\u00e1 bom, t\u00e1 bom! Eu sou um inventor HORR\u00cdVEL.']"
+            ]
+          }
+        },
+        {
+          "round": 7,
+          "polish": true,
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop, ouviu mentira? ESTOURA!",
+                "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks, puffs a tiny bit, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "ESTOURA",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Teste: sou mais alta que voc\u00ea.",
+                "action": "Two-shot: Lumi, tiny next to Pip, walks up beside Bop, brows raised. On 'voc\u00ea' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "alta",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu, maninha? Funciona!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 PRONTINHO!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "PRONTINHO",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Eu N\u00c3O menti!",
+                "action": "Pip springs up, hair frazzled, shouting at Lumi. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "N\u00c3O",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... ent\u00e3o eu sou BOM?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop does NOT pop: he hops happily toward Pip. Sparkles around Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "BOM",
+                "sfx": "happy Bop squeak, sparkle ding",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Razo\u00e1vel.",
+                "action": "Close-up on Bop: he deflates back to normal size and hops happily. Cut to Pip on the floor, staring at the ceiling.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi, pequenininha, diz que \u00e9 mais alta que o Pip",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 11,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor, \u00e9 s\u00f3 razo\u00e1vel, e o Bop confirma.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. No final at\u00e9 'bom' quase fez o Bop explodir, a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 24.4,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "Ningu\u00e9m deveria sair. A regra fica clara em 2s, o primeiro estouro vem aos 4s e depois tem estouro a cada 2\u20134s, cada um maior que o anterior. A virada do 'inventor HORR\u00cdVEL' (13.78) chega bem quando a repeti\u00e7\u00e3o come\u00e7aria a cansar e muda a l\u00f3gica do jogo. Se algu\u00e9m sair, vai ser entre 8.8 e 10.45, porque s\u00e3o dois estouros seguidos do Pip com a mesma piada. Mas o v\u00eddeo \u00e9 curto demais para perder algu\u00e9m ali.",
+              "issues": [
+                {
+                  "quote": "Pera... ent\u00e3o eu sou BOM?!",
+                  "problem": "A l\u00f3gica do final fica confusa. O Bop n\u00e3o estoura e ainda aparecem brilhos no Pip, ent\u00e3o a crian\u00e7a entende que est\u00e1 confirmado: ele \u00e9 bom. Depois a Lumi fala 'Voc\u00ea \u00e9 bom' e o Bop come\u00e7a a inflar, o que parece contradizer o que acabou de acontecer. A ideia de que existe um meio-termo entre horr\u00edvel, bom e razo\u00e1vel \u00e9 a piada do final, mas com esse 'BOM?!' confirmado ela parece erro de roteiro. Assim a risada do 'Razo\u00e1vel' fica menor.",
+                  "fix": "Pip [whispers] ent\u00e3o [excited]: \"Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!\" (o Bop continua sem estourar e pula feliz). Assim s\u00f3 fica confirmado que ele n\u00e3o \u00e9 horr\u00edvel, e o 'Voc\u00ea \u00e9 bom' \u2192 infla \u2192 'Razo\u00e1vel' \u2192 murcha passa a ser uma descoberta nova, n\u00e3o uma contradi\u00e7\u00e3o.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Teste: sou mais alta que voc\u00ea.",
+                  "problem": "'Teste:' com dois-pontos soa como texto traduzido ou legenda, n\u00e3o como fala de crian\u00e7a brasileira. Tamb\u00e9m atrasa a piada visual (ela \u00e9 min\u00fascula), que \u00e9 o que faz o primeiro estouro funcionar.",
+                  "fix": "Lumi [deadpan]: \"Vamos ver. Eu sou mais alta que voc\u00ea.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Eu N\u00c3O menti!",
+                  "problem": "Esse estouro \u00e9 o mesmo de 1,6s antes, no mesmo personagem e com o mesmo tipo de mentira. Ele s\u00f3 aumenta o tamanho do estouro, sem trazer piada nova. \u00c9 o \u00fanico ponto em que o ritmo fica repetitivo antes da virada.",
+                  "fix": "Pip [shouting]: \"T\u00e1, falta s\u00f3 um pedacinho!\" (estoura maior, e a cabe\u00e7a do rob\u00f4 cai no ch\u00e3o ao mesmo tempo), para a mentira crescer junto com o estouro.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "...Razo\u00e1vel.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "Eu N\u00c3O menti!",
+                  "Pera... ent\u00e3o eu sou BOM?!"
+                ],
+                "confusing": [
+                  "Teste: sou mais alta que voc\u00ea.",
+                  "Viu, maninha? Funciona!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o \u00e9 r\u00e1pido e o Bop estourando j\u00e1 pega. A parte do \"Eu N\u00c3O menti!\" e do \"Pera... ent\u00e3o eu sou BOM?!\" \u00e9 a melhor, o Pip todo confiante e se dando mal. \"Teste: sou mais alta que voc\u00ea.\" soa meio estranho e \"maninha\" \u00e9 um pouco de dublagem, mas n\u00e3o \u00e9 de pular. Eu assistiria at\u00e9 o fim, s\u00f3 n\u00e3o reveria."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                  "Calma a\u00ed. Voc\u00ea \u00e9 bom."
+                ],
+                "confusing": [
+                  "Teste: sou mais alta que voc\u00ea.",
+                  "Pera... ent\u00e3o eu sou BOM?!",
+                  "...Razo\u00e1vel."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do bichinho que estoura e derruba o Pip toda hora, a explos\u00e3o gigante de confete \u00e9 massa! O come\u00e7o \u00e9 meio devagar e a parte do \"Razo\u00e1vel\" eu n\u00e3o entendi muito bem, mas d\u00e1 pra ver at\u00e9 o fim."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                  "...Razo\u00e1vel."
+                ],
+                "confusing": [
+                  "Teste: sou mais alta que voc\u00ea.",
+                  "Bop, ouviu mentira? ESTOURA!",
+                  "Pera... ent\u00e3o eu sou BOM?!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Inofensivo: n\u00e3o tem viol\u00eancia de verdade, nem susto, nem venda. O bichinho estoura em confete e o Pip cai de costas, mas ningu\u00e9m se machuca. A piada de \"o Bop estoura quando algu\u00e9m mente\" e o Pip descobrindo que ele se acha ruim funciona bem. O fim \"...Razo\u00e1vel.\" \u00e9 o melhor momento. O resto \u00e9 repetitivo, com a mesma gag de estouro e queda v\u00e1rias vezes. D\u00e1 pra deixar passar, mas \u00e9 um Short de joguinho bem gen\u00e9rico e esquec\u00edvel. Algumas falas soam meio traduzidas, como \"Bop, ouviu mentira? ESTOURA!\" e \"Teste: sou mais alta que voc\u00ea.\" Em portugu\u00eas natural, seria \"Bop, ouviu mentira? Estoura!\" ou \"Teste: eu sou mais alta que voc\u00ea.\""
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor has 2 fatal/major issue(s) open: \"Pera... ent\u00e3o eu sou BOM?!\"; \"Teste: sou mais alta que voc\u00ea.\"",
+              "panel found it confusing: swiper_11: ['Teste: sou mais alta que voc\u00ea.', 'Viu, maninha? Funciona!']; slapstick_8: ['Teste: sou mais alta que voc\u00ea.', 'Pera... ent\u00e3o eu sou BOM?!', '...Razo\u00e1vel.']; parent: ['Teste: sou mais alta que voc\u00ea.', 'Bop, ouviu mentira? ESTOURA!', 'Pera... ent\u00e3o eu sou BOM?!']"
+            ]
+          }
+        },
+        {
+          "round": 8,
+          "polish": true,
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop, ouviu mentira? Estoura!",
+                "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks, puffs a tiny bit, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "mentira",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Vamos ver. Eu sou mais alta que voc\u00ea.",
+                "action": "Two-shot: Lumi, tiny, barely reaching Pip's chest, walks up beside Bop, brows raised. On 'voc\u00ea' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "alta",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu, irm\u00e3zinha? Funciona!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0.1
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta s\u00f3 um pedacinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Razo\u00e1vel.",
+                "action": "Close-up on Bop: he deflates back to normal size and hops happily. Cut to Pip on the floor, staring at the ceiling.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi, pequenininha, diz que \u00e9 mais alta que o Pip",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor, \u00e9 s\u00f3 razo\u00e1vel, e o Bop confirma.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 26.4,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o h\u00e1 ponto de sa\u00edda claro: a regra fica clara em 2s, o primeiro estouro vem aos 1,87s e a virada do 'HORR\u00cdVEL' estourar renova o interesse antes do ritmo cansar. O trecho mais fraco \u00e9 entre 5,2s e 7,35s (rea\u00e7\u00e3o + 'Viu, irm\u00e3zinha? Funciona!'), mas \u00e9 curto demais para perder a crian\u00e7a.",
+              "issues": [
+                {
+                  "quote": "Viu, irm\u00e3zinha? Funciona!",
+                  "problem": "Pausa sem piada: entre 5,2s e 7,35s n\u00e3o tem piada nova. A Lumi acabou de testar o Bop, ent\u00e3o o Pip s\u00f3 repete o que o p\u00fablico j\u00e1 viu. 'Irm\u00e3zinha' \u00e9 explica\u00e7\u00e3o de quem ela \u00e9 e soa como di\u00e1logo escrito, n\u00e3o falado.",
+                  "fix": "Cortar o bloco para cerca de 0,8s e trocar por: \"Viu? FUNCIONA!\" (o tamanho da Lumi j\u00e1 mostra que ela \u00e9 a irm\u00e3 mais nova).",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "Bop, ouviu mentira? Estoura!",
+                  "problem": "O gancho fica compreens\u00edvel, mas soa travado, como comando de rob\u00f4. Uma crian\u00e7a brasileira explicaria a inven\u00e7\u00e3o de um jeito mais natural.",
+                  "fix": "\"Bop, se algu\u00e9m mentir\u2026 voc\u00ea ESTOURA!\"",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                  "problem": "A fala tem 3,3s, longo demais para um texto t\u00e3o curto, e contradiz o 'talking fast' da indica\u00e7\u00e3o. O ritmo esfria logo antes do estouro que \u00e9 a virada principal.",
+                  "fix": "Encurtar o bloco 12.12\u201315.45 para cerca de 2s, mantendo a mesma fala, para o estouro com snap zoom vir logo em seguida.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta s\u00f3 um pedacinho!",
+                  "...Razo\u00e1vel."
+                ],
+                "confusing": [
+                  "Vamos ver. Eu sou mais alta que voc\u00ea.",
+                  "Bop, ouviu mentira? Estoura!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o \u00e9 meio lento e a Lumi falando \"Eu sou mais alta que voc\u00ea\" \u00e9 meio estranho. Mas o Pip mentindo na cara dura com o rob\u00f4 faltando metade e o Bop explodindo nele de novo \u00e9 engra\u00e7ado. O final com \"...Razo\u00e1vel.\" \u00e9 bom. Eu ficaria at\u00e9 o fim, mas n\u00e3o reveria."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta s\u00f3 um pedacinho!",
+                  "...Razo\u00e1vel."
+                ],
+                "confusing": [
+                  "Vamos ver. Eu sou mais alta que voc\u00ea.",
+                  "Calma a\u00ed. Voc\u00ea \u00e9 bom."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do bichinho que explode e derruba o Pip toda hora, isso \u00e9 engra\u00e7ado! O come\u00e7o com a Lumi demorou um pouquinho pra entender, mas o final do \"Razo\u00e1vel\" foi bom."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                  "...Razo\u00e1vel."
+                ],
+                "confusing": [
+                  "Vamos ver. Eu sou mais alta que voc\u00ea.",
+                  "Bop, ouviu mentira? Estoura!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Bobinho e inofensivo: o bichinho estoura em confete quando algu\u00e9m mente, e ningu\u00e9m se machuca de verdade. A piada final do \"Razo\u00e1vel\" \u00e9 at\u00e9 simp\u00e1tica. N\u00e3o tem compra nem susto, e a irm\u00e3 zoando o irm\u00e3o \u00e9 leve. S\u00f3 que a repeti\u00e7\u00e3o do estouro \u00e9 meio filler gen\u00e9rico, e algumas falas soam traduzidas. \"Bop, ouviu mentira? Estoura!\" \u00e9 meio estranha em portugu\u00eas. Eu deixaria passar, mas n\u00e3o ia lembrar dele depois."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "panel found it confusing: swiper_11: ['Vamos ver. Eu sou mais alta que voc\u00ea.', 'Bop, ouviu mentira? Estoura!']; slapstick_8: ['Vamos ver. Eu sou mais alta que voc\u00ea.', 'Calma a\u00ed. Voc\u00ea \u00e9 bom.']; parent: ['Vamos ver. Eu sou mais alta que voc\u00ea.', 'Bop, ouviu mentira? Estoura!']"
+            ]
+          }
+        },
+        {
+          "round": 9,
+          "polish": true,
+          "hand_edit": "orchestrator applied editor's notes + clearer test lie",
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Bop, se algu\u00e9m mentir\u2026 voc\u00ea ESTOURA!",
+                "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks, puffs a tiny bit, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "mentir",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Vamos testar. Eu sou um dinossauro.",
+                "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "dinossauro",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? FUNCIONA!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta s\u00f3 um pedacinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Razo\u00e1vel.",
+                "action": "Close-up on Bop: he deflates back to normal size and hops happily. Cut to Pip on the floor, staring at the ceiling.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor, \u00e9 s\u00f3 razo\u00e1vel, e o Bop confirma.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": false,
+            "runtime_s": 25.9,
+            "fails": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ],
+            "warnings": []
+          },
+          "review": null,
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "hook too slow: first beat ends at 2.7s / 6 words"
+            ]
+          }
+        },
+        {
+          "round": 10,
+          "polish": true,
+          "hand_edit": "orchestrator: shorter hook",
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Meu Bop estoura com mentira!",
+                "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks, puffs a tiny bit, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "mentira",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Vamos testar. Eu sou um dinossauro.",
+                "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "dinossauro",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? FUNCIONA!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta s\u00f3 um pedacinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Razo\u00e1vel.",
+                "action": "Close-up on Bop: he deflates back to normal size and hops happily. Cut to Pip on the floor, staring at the ceiling.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor, \u00e9 s\u00f3 razo\u00e1vel, e o Bop confirma.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.5,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o arrasta. A regra \u00e9 dada numa frase, o teste do 'dinossauro' prova com explos\u00e3o antes dos 5s, a mentira do rob\u00f4 escala, e a virada (Bop estoura quando Pip se xinga) chega antes do t\u00e9dio. O ponto mais fraco \u00e9 08.70\u201311.18, mentira repetida do rob\u00f4, mas a explos\u00e3o maior e a virada logo em seguida seguram.",
+              "issues": [
+                {
+                  "quote": "...Razo\u00e1vel.",
+                  "problem": "Palavra do final soa traduzida/adulta. 'Razo\u00e1vel' \u00e9 vocabul\u00e1rio de reuni\u00e3o ou dublagem, irm\u00e3 de 8\u201312 anos n\u00e3o fala assim. \u00c9 o fecho, ent\u00e3o a perda de naturalidade derruba a \u00faltima risada.",
+                  "fix": "Lumi [deadpan, abanando a m\u00e3o]: \"...Mais ou menos.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Bop is right next to her, fine, squeaking.",
+                  "problem": "Bop acabou de estourar em confete e aparece inteiro sem explica\u00e7\u00e3o. A crian\u00e7a pode achar que ele morreu ou que \u00e9 outro bicho. A regra 'estoura e volta' nunca \u00e9 mostrada, e o Short inteiro depende dela.",
+                  "fix": "ON SCREEN: O confete \u00e9 sugado de volta num ponto e Bop se reinfla com um 'plop', normal, guinchando ao lado da Lumi. (S\u00f3 aqui, uma vez. Depois o p\u00fablico j\u00e1 entendeu.)",
+                  "severity": "minor"
+                },
+                {
+                  "quote": "Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!",
+                  "problem": "Explicando a piada: o 'ent\u00e3o' faz o racioc\u00ednio que a explos\u00e3o j\u00e1 fez. Vira uma batida de explica\u00e7\u00e3o em vez da ficha caindo.",
+                  "fix": "Pip [sussurra, depois explode de alegria]: \"Pera... EU SOU BOM?!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta s\u00f3 um pedacinho!"
+                ],
+                "confusing": [
+                  "Meu Bop estoura com mentira!",
+                  "Vamos testar. Eu sou um dinossauro."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "At\u00e9 que \u00e9 engra\u00e7ado: o Pip mentindo na cara dura com o rob\u00f4 todo faltando metade e levando explos\u00e3o toda hora. O final do \"...Razo\u00e1vel.\" me pegou. O come\u00e7o \u00e9 meio lento e explicadinho, e eu quase pulava antes do primeiro estouro. Mandar pra um amigo, talvez. Rever, n\u00e3o."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "Pera... ent\u00e3o eu N\u00c3O sou horr\u00edvel?!",
+                  "Calma a\u00ed. Voc\u00ea \u00e9 bom."
+                ],
+                "confusing": [
+                  "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei que o Bop explode e o Pip cai de costas toda hora, isso \u00e9 engra\u00e7ado! No come\u00e7o achei meio lento, mas fiquei at\u00e9 o fim por causa das explos\u00f5es de confete. O final com a Lumi falando \"...Razo\u00e1vel.\" foi bom, mas n\u00e3o ia ver de novo."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta s\u00f3 um pedacinho!",
+                  "...Razo\u00e1vel."
+                ],
+                "confusing": [
+                  "Meu Bop estoura com mentira!",
+                  "Calma a\u00ed. Voc\u00ea \u00e9 bom."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de grave: sem viol\u00eancia de verdade, sem susto, sem pedir para comprar nada. A irm\u00e3 zoa o Pip de leve (\"Razo\u00e1vel.\"), mas \u00e9 brincadeira de fam\u00edlia, e a piada de o Bop estourar quando algu\u00e9m mente \u00e9 boba e boa pra crian\u00e7a. Ainda assim parece bem filler de jogo, com a mesma piada repetida v\u00e1rias vezes. Eu deixaria passar na repeti\u00e7\u00e3o sem problema. \"Meu Bop estoura com mentira!\" soa meio traduzido."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor has 1 fatal/major issue(s) open: \"...Razo\u00e1vel.\"",
+              "panel found it confusing: swiper_11: ['Meu Bop estoura com mentira!', 'Vamos testar. Eu sou um dinossauro.']; slapstick_8: ['T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.']; parent: ['Meu Bop estoura com mentira!', 'Calma a\u00ed. Voc\u00ea \u00e9 bom.']"
+            ]
+          }
+        },
+        {
+          "round": 11,
+          "polish": true,
+          "hand_edit": "orchestrator: editor notes round 2",
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Fiz um detector de mentira!",
+                "action": "Close-up: Pip in the workshop, proudly presenting Bop at his feet with both hands. Bop blinks, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "mentira",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "T\u00e1. Eu sou um dinossauro.",
+                "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "dinossauro",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: the confetti sucks back into one point and Bop re-inflates with a 'plop', normal size, squeaking next to Lumi, who sits up with frazzled hair and blinks twice.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? FUNCIONA!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta s\u00f3 um pedacinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... EU SOU BOM?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "Calma a\u00ed. Voc\u00ea \u00e9 bom.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Mais ou menos.",
+                "action": "Close-up on Bop: he deflates back to normal size and hops happily. Cut to Pip on the floor, staring at the ceiling.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.8
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor: \u00e9 mais ou menos, e o Bop confirma.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 25.1,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o tem ponto de swipe claro. A primeira explos\u00e3o vem aos 3s, a regra fica clara de primeira e o 'inventor HORR\u00cdVEL' estourando renova o interesse na metade. O ponto mais fraco \u00e9 a repeti\u00e7\u00e3o do rob\u00f4 (06\u201310s), mas a explos\u00e3o maior segura a aten\u00e7\u00e3o.",
+              "issues": [
+                {
+                  "quote": "\"...Mais ou menos.\"",
+                  "problem": "Final morre. O maior estouro do Short vem aos 17\u201320s, e depois o desfecho \u00e9 um apito de esvaziar e o Pip olhando pro teto em sil\u00eancio por 0.8s. A virada \u00e9 boa, mas falta uma rea\u00e7\u00e3o do Pip pra fechar a piada, e o v\u00eddeo termina com a energia l\u00e1 embaixo.",
+                  "fix": "Manter o '...Mais ou menos.' da Lumi + Bop esvaziando e acrescentar o Pip, ainda no ch\u00e3o, sem levantar a cabe\u00e7a: Pip [sussurrando]: \"...T\u00e1. Eu aceito.\" [sfx: squeak feliz do Bop]",
+                  "severity": "major"
+                },
+                {
+                  "quote": "\"Calma a\u00ed. Voc\u00ea \u00e9 bom.\"",
+                  "problem": "Soa traduzido. 'Voc\u00ea \u00e9 bom' seco, sem objeto, \u00e9 frase de dublagem, n\u00e3o de crian\u00e7a brasileira. E a fala da Lumi precisa soar como um elogio a contragosto pra que o Bop inchando vire piada.",
+                  "fix": "Lumi [deadpan]: \"\u00d3... voc\u00ea at\u00e9 que manda bem.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "\"T\u00e1, falta s\u00f3 um pedacinho!\"",
+                  "problem": "A escalada fica parada. \u00c9 a mesma mentira sobre o rob\u00f4 duas vezes seguidas, com o mesmo formato, e s\u00f3 a explos\u00e3o cresce. A mentira tinha que diminuir enquanto a explos\u00e3o aumenta.",
+                  "fix": "Pip [gritando, apontando pro rob\u00f4 sem a metade de baixo]: \"T\u00e1, falta S\u00d3 um parafusinho!\"",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "...Mais ou menos."
+                ],
+                "confusing": [
+                  "Fiz um detector de mentira!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, o come\u00e7o \u00e9 meio lento, mas quando a Lumi fala que \u00e9 um dinossauro e o Bop explode em confete eu j\u00e1 fiquei. O final do \"Mais ou menos\" \u00e9 bom, o Pip tomando um golpe no ego. Mandaria pra um amigo, mas n\u00e3o ia rever."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta s\u00f3 um pedacinho!",
+                  "...Mais ou menos."
+                ],
+                "confusing": [
+                  "Fiz um detector de mentira!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do Bop explodindo e o Pip caindo de costas toda hora, \u00e9 bem engra\u00e7ado. O final do \"Mais ou menos\" foi bom, mas o comecinho demorou um pouco pra eu entender que a bolinha detecta mentira. Fiquei at\u00e9 o fim."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "...Mais ou menos."
+                ],
+                "confusing": [
+                  "Fiz um detector de mentira!",
+                  "T\u00e1, falta s\u00f3 um pedacinho!"
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Nada de mais: \u00e9 inofensivo, sem venda e sem susto, s\u00f3 uns tombos de desenho animado e uma irm\u00e3 zoando o irm\u00e3o de leve. A piada do \"Mais ou menos\" at\u00e9 funciona, mas o resto \u00e9 meio repetitivo (o Bop estoura, o Pip cai, de novo e de novo) e parece filler gen\u00e9rico de Shorts. Deixaria passar, mas n\u00e3o me animaria a ver em repeti\u00e7\u00e3o."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor has 2 fatal/major issue(s) open: \"\"...Mais ou menos.\"\"; \"\"Calma a\u00ed. Voc\u00ea \u00e9 bom.\"\"",
+              "panel found it confusing: swiper_11: ['Fiz um detector de mentira!']; slapstick_8: ['Fiz um detector de mentira!']; parent: ['Fiz um detector de mentira!', 'T\u00e1, falta s\u00f3 um pedacinho!']"
+            ]
+          }
+        },
+        {
+          "round": 12,
+          "polish": true,
+          "hand_edit": "orchestrator: editor notes round 3",
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Se mentir, o Bop ESTOURA!",
+                "action": "Close-up: Pip in the workshop, proudly presenting Bop at his feet with both hands. Bop blinks, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "ESTOURA",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "T\u00e1. Eu sou um dinossauro.",
+                "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "dinossauro",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: the confetti sucks back into one point and Bop re-inflates with a 'plop', normal size, squeaking next to Lumi, who sits up with frazzled hair and blinks twice.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? FUNCIONA!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta S\u00d3 um parafusinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... EU SOU BOM?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "\u00d3... voc\u00ea at\u00e9 que manda bem.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Mais ou menos.",
+                "action": "Close-up on Bop: he deflates back to normal size with a whistle and hops happily.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "...T\u00e1. Eu aceito.",
+                "delivery": "[whispers]",
+                "action": "Pip, still flat on his back among the confetti, doesn't even lift his head. Bop hops onto his chest, squeaking happily.",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.8,
+                "keyword": "aceito"
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor: \u00e9 mais ou menos, e ele aceita.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": null,
+              "swipe_reason": "N\u00e3o pularia: a regra aparece na primeira fala e o primeiro estouro vem antes dos 5s. Cada mentira gera um estouro maior, e a virada no 'inventor HORR\u00cdVEL' renova o interesse bem quando a f\u00f3rmula come\u00e7aria a cansar.",
+              "issues": [
+                {
+                  "quote": "Pip [whispers]: \"...T\u00e1. Eu aceito.\"",
+                  "problem": "Fala com cara de tradu\u00e7\u00e3o ('I'll take it'). Nenhuma crian\u00e7a brasileira diria 'Eu aceito' nesse contexto. Como \u00e9 a \u00faltima fala, o final perde for\u00e7a bem depois da melhor risada.",
+                  "fix": "Pip [whispers]: \"...T\u00e1. Serve.\"",
+                  "severity": "major"
+                },
+                {
+                  "quote": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                  "problem": "Ritmo lento antes da virada: s\u00e3o 3,3s para uma fala curta dita r\u00e1pido, e ainda vem 1s de sil\u00eancio antes do estouro. A pausa antes da virada fica longa e o ritmo cai antes do melhor momento.",
+                  "fix": "[10.77-12.70] Pip [sighs]: \"T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.\" e em seguida o snap zoom silencioso no Bop com 0,6s antes do estouro.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "Pera... EU SOU BOM?!",
+              "score": 7,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "Pera... EU SOU BOM?!"
+                ],
+                "confusing": [
+                  "\u00d3... voc\u00ea at\u00e9 que manda bem."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, a ideia \u00e9 boa e come\u00e7a r\u00e1pido, o Bop estourando j\u00e1 no come\u00e7o prende. A Lumi falando \"dinossauro\" na cara lavada \u00e9 engra\u00e7ada. O final do \"mais ou menos\" \u00e9 bom tamb\u00e9m, mas o meio repete muito o estouro. Eu ia at\u00e9 o final, mas n\u00e3o ia rever. Talvez mandasse pra um amigo."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta S\u00d3 um parafusinho!",
+                  "\u00d3... voc\u00ea at\u00e9 que manda bem."
+                ],
+                "confusing": [
+                  "T\u00e1. Eu sou um dinossauro."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei do bichinho que estoura em confete e derruba o Pip toda hora, \u00e9 engra\u00e7ado. Ficou um pouco repetido no meio, mas o final com o \"Mais ou menos\" foi bom. N\u00e3o ia rever, mas tamb\u00e9m n\u00e3o pulei."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "...Mais ou menos."
+                ],
+                "confusing": [
+                  "T\u00e1, falta S\u00d3 um parafusinho!",
+                  "T\u00e1. Eu aceito."
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de perigoso, nada de compra e nada de susto: \u00e9 pastel\u00e3o com confete e uma criaturinha que estoura quando algu\u00e9m mente. A piada da \"mentira\" \u00e9 boba, e o irm\u00e3o que se acha o melhor inventor do mundo s\u00f3 leva bronca de leve. A repeti\u00e7\u00e3o do estouro cansa um pouco e o final \u00e9 meio sem gra\u00e7a, ent\u00e3o \u00e9 um Short de preenchimento. N\u00e3o me incomoda se passar de novo, mas tamb\u00e9m n\u00e3o vou lembrar dele."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor has 1 fatal/major issue(s) open: \"Pip [whispers]: \"...T\u00e1. Eu aceito.\"\"",
+              "panel found it confusing: swiper_11: ['\u00d3... voc\u00ea at\u00e9 que manda bem.']; slapstick_8: ['T\u00e1. Eu sou um dinossauro.']; parent: ['T\u00e1, falta S\u00d3 um parafusinho!', 'T\u00e1. Eu aceito.']"
+            ]
+          }
+        },
+        {
+          "round": 13,
+          "polish": true,
+          "hand_edit": "orchestrator: last line",
+          "script": {
+            "title": "O Bop estoura quando algu\u00e9m mente",
+            "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
+            "game": "cubopolis",
+            "mode": "comedy",
+            "set": "workshop",
+            "cast": [
+              "Pip",
+              "Lumi"
+            ],
+            "ending": "button",
+            "beats": [
+              {
+                "speaker": "Pip",
+                "line": "Se mentir, o Bop ESTOURA!",
+                "action": "Close-up: Pip in the workshop, proudly presenting Bop at his feet with both hands. Bop blinks, eager, and hops once in place.",
+                "delivery": "[proud]",
+                "keyword": "ESTOURA",
+                "sfx": "short eager Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Lumi",
+                "line": "T\u00e1. Eu sou um dinossauro.",
+                "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+                "delivery": "[deadpan]",
+                "keyword": "dinossauro",
+                "sfx": "puff-up stretch, confetti pop, soft impact",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Reaction shot: the confetti sucks back into one point and Bop re-inflates with a 'plop', normal size, squeaking next to Lumi, who sits up with frazzled hair and blinks twice.",
+                "sfx": "little boing, happy Bop squeak",
+                "visual_only_s": 0.8
+              },
+              {
+                "speaker": "Pip",
+                "line": "Viu? FUNCIONA!",
+                "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
+                "delivery": "[excited]",
+                "keyword": "Funciona",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "Pip",
+                "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+                "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+                "delivery": "[excited]",
+                "keyword": "prontinho",
+                "sfx": "puff-up stretch, confetti pop, impact",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1, falta S\u00d3 um parafusinho!",
+                "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+                "delivery": "[shouting]",
+                "keyword": "pedacinho",
+                "sfx": "long stretching puff-up, big confetti pop, impact",
+                "hold_after_s": 0.4
+              },
+              {
+                "speaker": "Pip",
+                "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "delivery": "[sighs]",
+                "keyword": "HORR\u00cdVEL",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Snap zoom on Bop: he puffs up... and POPS. Pip is knocked flat on his back. Hard cut to Pip lying there, blinking.",
+                "sfx": "confetti pop, impact, then silence",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Pip",
+                "line": "Pera... EU SOU BOM?!",
+                "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
+                "delivery": "[whispers] then [excited]",
+                "keyword": "horr\u00edvel",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "Sou o melhor inventor do mundo!",
+                "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+                "delivery": "[shouting]",
+                "keyword": "melhor",
+                "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
+                "hold_after_s": 0.5
+              },
+              {
+                "speaker": "Lumi",
+                "line": "\u00d3... voc\u00ea at\u00e9 que manda bem.",
+                "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
+                "delivery": "[deadpan]",
+                "keyword": "bom",
+                "sfx": "slow creaky puff-up stretch",
+                "hold_after_s": 0
+              },
+              {
+                "speaker": "SFX",
+                "line": "",
+                "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+                "sfx": "puff-up stretch keeps going, tense",
+                "visual_only_s": 1
+              },
+              {
+                "speaker": "Lumi",
+                "line": "...Mais ou menos.",
+                "action": "Close-up on Bop: he deflates back to normal size with a whistle and hops happily.",
+                "delivery": "[deadpan]",
+                "keyword": "Razo\u00e1vel",
+                "sfx": "deflating whistle, happy Bop squeak",
+                "hold_after_s": 0.2
+              },
+              {
+                "speaker": "Pip",
+                "line": "...T\u00e1 bom, n\u00e9.",
+                "delivery": "[whispers]",
+                "action": "Pip, still flat on his back among the confetti, doesn't even lift his head. Bop hops onto his chest, squeaking happily.",
+                "sfx": "happy Bop squeak",
+                "hold_after_s": 0.8,
+                "keyword": "bom"
+              }
+            ],
+            "story_card": {
+              "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
+              "hero": "Pip",
+              "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
+              "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
+              "turns": [
+                {
+                  "beat": 2,
+                  "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
+                  "visible_effect": "Bop estoura e a Lumi cai de costas"
+                },
+                {
+                  "beat": 8,
+                  "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                  "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                },
+                {
+                  "beat": 12,
+                  "cause": "A Lumi diz que o Pip \u00e9 bom",
+                  "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
+                }
+              ],
+              "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor: \u00e9 mais ou menos, e ele aceita.",
+              "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
+            },
+            "lang": "pt-BR"
+          },
+          "gates": {
+            "passed": true,
+            "runtime_s": 27.0,
+            "fails": [],
+            "warnings": []
+          },
+          "review": {
+            "editor": {
+              "swipe_second": 9,
+              "swipe_reason": "Em \"T\u00e1, falta S\u00d3 um parafusinho!\" o v\u00eddeo repete a mesma piada da fala anterior: Pip mente sobre o rob\u00f4 e o Bop estoura de novo. A crian\u00e7a de 11 anos j\u00e1 pegou o padr\u00e3o e pode deslizar antes da virada boa dos 14s.",
+              "issues": [
+                {
+                  "quote": "...T\u00e1 bom, n\u00e9.",
+                  "problem": "O final perde a for\u00e7a. A risada maior j\u00e1 veio no 'Mais ou menos', e o fecho do Pip \u00e9 s\u00f3 um suspiro, sem piada. Os \u00faltimos 2 segundos ficam vazios.",
+                  "fix": "Pip, deitado, sem levantar a cabe\u00e7a, sussurra: \"...Pelo menos eu sou bonito.\" Bop d\u00e1 um estouro curto e seco, e Pip continua im\u00f3vel.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "E meu rob\u00f4 t\u00e1 prontinho!",
+                  "problem": "A escalada repete o mesmo passo. Essa fala e 'T\u00e1, falta S\u00d3 um parafusinho!' s\u00e3o a mesma mentira sobre o mesmo rob\u00f4, com dois estouros seguidos. \u00c9 a\u00ed que a crian\u00e7a desliza.",
+                  "fix": "Juntar numa fala s\u00f3: \"Meu rob\u00f4 t\u00e1 prontinho! ...T\u00e1, falta S\u00d3 um parafusinho!\" Deixar um estouro s\u00f3, o grande com onda de choque, e ganhar uns 2,5s.",
+                  "severity": "major"
+                },
+                {
+                  "quote": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+                  "problem": "A rubrica pede fala r\u00e1pida, mas o trecho dura 3,3s. Fica um tempo morto logo antes da melhor virada do roteiro.",
+                  "fix": "\"T\u00e1 bom! Sou um inventor HORR\u00cdVEL.\" em cerca de 1,8s, com 0,5s de sil\u00eancio antes do estouro.",
+                  "severity": "minor"
+                }
+              ],
+              "best_line": "...Mais ou menos.",
+              "score": 6,
+              "verdict": "ship",
+              "voided_issues": [],
+              "unsupported_praise": false
+            },
+            "panel": {
+              "swiper_11": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "Pera... EU SOU BOM?!"
+                ],
+                "confusing": [
+                  "\u00d3... voc\u00ea at\u00e9 que manda bem."
+                ],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Mano, come\u00e7ou r\u00e1pido e a Lumi falando \"T\u00e1. Eu sou um dinossauro.\" seca e tomando o estouro foi engra\u00e7ado. O Pip se achando o melhor inventor e levando a explos\u00e3o maior ainda tem gra\u00e7a, e o final do \"Mais ou menos\" fecha bem. Eu n\u00e3o reveria, mas mandaria pra um amigo. S\u00f3 repete o estouro vezes demais no meio."
+              },
+              "slapstick_8": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1, falta S\u00d3 um parafusinho!",
+                  "Pera... EU SOU BOM?!"
+                ],
+                "confusing": [],
+                "block_flags": [],
+                "rewatch": false,
+                "reaction": "Gostei! O Bop estourando e o Pip caindo de costas toda hora \u00e9 engra\u00e7ado, e o rob\u00f4 sem metade do corpo tamb\u00e9m. Achei meio longo no final, mas deu pra ficar at\u00e9 o fim."
+              },
+              "parent": {
+                "swipe_second": null,
+                "laughs": [
+                  "T\u00e1. Eu sou um dinossauro.",
+                  "...Mais ou menos."
+                ],
+                "confusing": [
+                  "T\u00e1, falta S\u00d3 um parafusinho!",
+                  "Pera... EU SOU BOM?!"
+                ],
+                "block_flags": [],
+                "rewatch": true,
+                "reaction": "Nada de mais: \u00e9 bobinho, tem uns estouros de confete e o irm\u00e3o levando tombo, mas ningu\u00e9m se machuca de verdade e n\u00e3o tem nada de comprar. A piada de \"mentir faz o Bop estourar\" \u00e9 leve e at\u00e9 passa uma li\u00e7\u00e3o sobre honestidade, ent\u00e3o n\u00e3o me incomoda ficar repetindo. Mesmo assim \u00e9 meio filler de joguinho, esquec\u00edvel, e o \"Pera... EU SOU BOM?!\" soa um pouco de dublagem."
+              }
+            }
+          },
+          "decision": {
+            "ship": false,
+            "reasons": [
+              "editor: ship 6/10",
+              "editor predicts a swipe at 9s of 27.0s",
+              "editor has 2 fatal/major issue(s) open: \"...T\u00e1 bom, n\u00e9.\"; \"E meu rob\u00f4 t\u00e1 prontinho!\""
+            ]
+          }
         }
       ],
       "final": {
-        "round": 5,
+        "round": 12,
         "polish": true,
+        "hand_edit": "orchestrator: editor notes round 3",
         "script": {
           "title": "O Bop estoura quando algu\u00e9m mente",
-          "premise": "O Pip manda o Bop estourar sempre que algu\u00e9m mentir, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira e ele cai toda hora, at\u00e9 que uma mentira ao contr\u00e1rio mostra que ele \u00e9 bom de verdade.",
+          "premise": "O Pip manda o Bop estourar com qualquer mentira, mas toda vantagem que ele conta pra irm\u00e3zinha \u00e9 mentira, at\u00e9 que at\u00e9 o \"sou horr\u00edvel\" dele explode e a Lumi precisa achar a palavra exata.",
           "game": "cubopolis",
           "mode": "comedy",
           "set": "workshop",
@@ -2467,69 +4328,61 @@
           "beats": [
             {
               "speaker": "Pip",
-              "line": "Bop, estoura se algu\u00e9m mentir.",
-              "action": "Close-up: Pip at center of the workshop, pointing down at Bop at his feet. Bop blinks and puffs a tiny bit, eager, then nods.",
+              "line": "Se mentir, o Bop ESTOURA!",
+              "action": "Close-up: Pip in the workshop, proudly presenting Bop at his feet with both hands. Bop blinks, eager, and hops once in place.",
               "delivery": "[proud]",
-              "keyword": "mentir",
-              "sfx": "Bop squeak (short, eager)",
+              "keyword": "ESTOURA",
+              "sfx": "short eager Bop squeak",
               "hold_after_s": 0.2
             },
             {
               "speaker": "Lumi",
-              "line": "Ah \u00e9? Eu sou mais alta que voc\u00ea.",
-              "action": "Two-shot: Lumi, tiny next to Pip, walks up beside Bop, brows raised at Pip. On 'voc\u00ea' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
+              "line": "T\u00e1. Eu sou um dinossauro.",
+              "action": "Two-shot: Lumi walks up beside Bop and says it flat, totally deadpan, brows raised at Pip. On 'dinossauro' Bop puffs up and POPS in confetti; Lumi is knocked flat on her back.",
               "delivery": "[deadpan]",
-              "keyword": "alta",
+              "keyword": "dinossauro",
               "sfx": "puff-up stretch, confetti pop, soft impact",
               "hold_after_s": 0
             },
             {
               "speaker": "SFX",
               "line": "",
-              "action": "Reaction shot: Lumi gets back up, hair frazzled, blinks twice. Bop is right next to her, fine, squeaking.",
+              "action": "Reaction shot: the confetti sucks back into one point and Bop re-inflates with a 'plop', normal size, squeaking next to Lumi, who sits up with frazzled hair and blinks twice.",
               "sfx": "little boing, happy Bop squeak",
               "visual_only_s": 0.8
             },
             {
               "speaker": "Pip",
-              "line": "Viu, maninha? Funciona!",
-              "action": "Two-shot: Pip poses arms_up, grinning down at Lumi. Lumi lowers her brows.",
+              "line": "Viu? FUNCIONA!",
+              "action": "Two-shot: Pip poses arms_up, grinning down at his little sister. Lumi lowers her brows.",
               "delivery": "[excited]",
               "keyword": "Funciona",
-              "hold_after_s": 0.1
+              "hold_after_s": 0
             },
             {
               "speaker": "Pip",
-              "line": "E meu rob\u00f4 t\u00e1 PRONTINHO!",
-              "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS right beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
+              "line": "E meu rob\u00f4 t\u00e1 prontinho!",
+              "action": "Pip walks to the half-built robot and poses 'present' at it; it is clearly missing half its body. Bop hops after him, puffs up and POPS beside Pip; Pip is knocked flat on his back, confetti raining on him. Small camera shake.",
               "delivery": "[excited]",
-              "keyword": "PRONTINHO",
+              "keyword": "prontinho",
               "sfx": "puff-up stretch, confetti pop, impact",
               "hold_after_s": 0.2
             },
             {
               "speaker": "Pip",
-              "line": "Eu N\u00c3O menti!",
-              "action": "Pip springs up, hair frazzled, shouting at Lumi. Bop puffs up to double his size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
+              "line": "T\u00e1, falta S\u00d3 um parafusinho!",
+              "action": "Pip springs up, hair frazzled, pointing at the robot that is obviously missing half of itself. Bop puffs up to double size and POPS with a shockwave ring; Pip is blasted flat on his back again. Camera shake.",
               "delivery": "[shouting]",
-              "keyword": "N\u00c3O",
+              "keyword": "pedacinho",
               "sfx": "long stretching puff-up, big confetti pop, impact",
               "hold_after_s": 0.4
             },
             {
-              "speaker": "Lumi",
-              "line": "Fala uma verdade, vai.",
-              "action": "Low angle from Pip's view on the floor: Lumi stands over him, brows raised, rest pose.",
-              "delivery": "[deadpan]",
-              "keyword": "verdade",
-              "hold_after_s": 0
-            },
-            {
               "speaker": "Pip",
-              "line": "T\u00e1, t\u00e1! Sou um inventor ruim.",
-              "action": "Quick cut: Pip hops up, crosses into shrug pose, rolling his eyes, talking fast and grumpy. Bop next to him.",
-              "delivery": "[annoyed]",
-              "keyword": "ruim",
+              "line": "T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.",
+              "action": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+              "delivery": "[sighs]",
+              "keyword": "HORR\u00cdVEL",
               "hold_after_s": 0
             },
             {
@@ -2541,17 +4394,17 @@
             },
             {
               "speaker": "Pip",
-              "line": "Pera... ent\u00e3o eu sou BOM?!",
-              "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop does NOT pop: he hops happily toward Pip. Sparkles around Pip.",
+              "line": "Pera... EU SOU BOM?!",
+              "action": "Close-up: Pip on his back, eyes going wide; he jumps up. Bop stays normal size and hops happily toward Pip.",
               "delivery": "[whispers] then [excited]",
-              "keyword": "BOM",
-              "sfx": "happy Bop squeak, sparkle ding",
+              "keyword": "horr\u00edvel",
+              "sfx": "happy Bop squeak",
               "hold_after_s": 0.2
             },
             {
               "speaker": "Pip",
               "line": "Sou o melhor inventor do mundo!",
-              "action": "Wide: Pip poses arms_up in triumph, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip is blasted across the room and lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
+              "action": "Wide: Pip poses arms_up, fanfare starts. Bop puffs up until he fills half the frame, then POPS: white flash, giant shockwave ring, confetti fills the workshop. Pip lands flat on his back beside the half-built robot. Biggest camera shake of the Short.",
               "delivery": "[shouting]",
               "keyword": "melhor",
               "sfx": "fanfare stinger cut off by a huge confetti pop, big impact",
@@ -2559,72 +4412,91 @@
             },
             {
               "speaker": "Lumi",
-              "line": "Calma a\u00ed. Bom. S\u00f3 bom.",
-              "action": "Close-up on Lumi, half-smile, looking down at Pip on the floor as confetti keeps falling. Bop hops up next to her and does NOT pop, squeaking happily.",
+              "line": "\u00d3... voc\u00ea at\u00e9 que manda bem.",
+              "action": "Close-up on Lumi looking down at Pip on the floor, confetti still falling. Beside her, Bop slowly starts to puff up.",
               "delivery": "[deadpan]",
               "keyword": "bom",
+              "sfx": "slow creaky puff-up stretch",
+              "hold_after_s": 0
+            },
+            {
+              "speaker": "SFX",
+              "line": "",
+              "action": "Two-shot: Lumi and Pip (still on his back) both turn their heads slowly to Bop, who keeps swelling. Lumi raises her brows.",
+              "sfx": "puff-up stretch keeps going, tense",
+              "visual_only_s": 1
+            },
+            {
+              "speaker": "Lumi",
+              "line": "...Mais ou menos.",
+              "action": "Close-up on Bop: he deflates back to normal size with a whistle and hops happily.",
+              "delivery": "[deadpan]",
+              "keyword": "Razo\u00e1vel",
+              "sfx": "deflating whistle, happy Bop squeak",
+              "hold_after_s": 0.2
+            },
+            {
+              "speaker": "Pip",
+              "line": "...T\u00e1. Eu aceito.",
+              "delivery": "[whispers]",
+              "action": "Pip, still flat on his back among the confetti, doesn't even lift his head. Bop hops onto his chest, squeaking happily.",
               "sfx": "happy Bop squeak",
-              "hold_after_s": 0.8
+              "hold_after_s": 0.8,
+              "keyword": "aceito"
             }
           ],
           "story_card": {
-            "premise_line": "O Bop estoura quando algu\u00e9m mente, e o Pip s\u00f3 mente",
+            "premise_line": "O Bop estoura com mentira, e o Pip s\u00f3 conta vantagem",
             "hero": "Pip",
             "want": "Impressionar a irm\u00e3zinha, a Lumi, contando vantagem",
             "rule": "O Bop estoura (e derruba quem est\u00e1 perto) sempre que algu\u00e9m mente",
             "turns": [
               {
                 "beat": 2,
-                "cause": "A Lumi, pequenininha, diz que \u00e9 mais alta que o Pip",
+                "cause": "A Lumi testa com uma mentira \u00f3bvia: 'Eu sou um dinossauro'",
                 "visible_effect": "Bop estoura e a Lumi cai de costas"
               },
               {
-                "beat": 6,
-                "cause": "O Pip grita que n\u00e3o mentiu sobre o rob\u00f4 pela metade",
-                "visible_effect": "Bop incha o dobro e estoura, o Pip cai de costas de novo"
+                "beat": 8,
+                "cause": "O Pip diz que \u00e9 um inventor horr\u00edvel",
+                "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
               },
               {
-                "beat": 9,
-                "cause": "O Pip diz que \u00e9 um inventor ruim",
-                "visible_effect": "Bop estoura: at\u00e9 isso era mentira"
+                "beat": 12,
+                "cause": "A Lumi diz que o Pip \u00e9 bom",
+                "visible_effect": "Bop come\u00e7a a inchar e s\u00f3 murcha quando ela troca pra 'razo\u00e1vel'"
               }
             ],
-            "ending_means": "O Pip \u00e9 bom de verdade, mas n\u00e3o o melhor do mundo, e a irm\u00e3 faz quest\u00e3o de dizer isso sem o Bop estourar.",
-            "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. A\u00ed ele disse que era ruim e o Bop explodiu, ent\u00e3o ele \u00e9 bom, mas n\u00e3o o melhor!"
+            "ending_means": "O Pip n\u00e3o \u00e9 horr\u00edvel nem o melhor: \u00e9 mais ou menos, e ele aceita.",
+            "kid_retelling": "O Bop explode toda vez que algu\u00e9m mente, e o Pip ficava se gabando pra irm\u00e3 e caindo toda hora. At\u00e9 'horr\u00edvel' era mentira, e no final o Bop quase explodiu com 'bom', a\u00ed a Lumi disse que ele \u00e9 s\u00f3 razo\u00e1vel!"
           },
           "lang": "pt-BR"
         },
         "gates": {
           "passed": true,
-          "runtime_s": 25.0,
+          "runtime_s": 27.0,
           "fails": [],
           "warnings": []
         },
         "review": {
           "editor": {
             "swipe_second": null,
-            "swipe_reason": "N\u00e3o sai: a regra fica clara em 2s, a primeira explos\u00e3o vem aos 5s com uma mentira visual (Lumi min\u00fascula dizendo que \u00e9 mais alta), e a escalada (rob\u00f4 pela metade \u2192 'Eu N\u00c3O menti!' \u2192 virada do 'inventor ruim' \u2192 explos\u00e3o gigante) renova o interesse a cada 3 segundos.",
+            "swipe_reason": "N\u00e3o pularia: a regra aparece na primeira fala e o primeiro estouro vem antes dos 5s. Cada mentira gera um estouro maior, e a virada no 'inventor HORR\u00cdVEL' renova o interesse bem quando a f\u00f3rmula come\u00e7aria a cansar.",
             "issues": [
               {
-                "quote": "Calma a\u00ed. Bom. S\u00f3 bom.",
-                "problem": "Final perde for\u00e7a: depois da maior explos\u00e3o do v\u00eddeo, o fechamento \u00e9 uma fala morna sem rea\u00e7\u00e3o do Bop. Fica fofo, mas sem piada, e a energia cai nos \u00faltimos 3 segundos.",
-                "fix": "Lumi: \"Calma a\u00ed. Ele \u00e9 bom.\" [Bop come\u00e7a a inchar devagar, os dois olham pra ele] Lumi: \"...Razo\u00e1vel.\" [Bop murcha, guincho feliz]",
+                "quote": "Pip [whispers]: \"...T\u00e1. Eu aceito.\"",
+                "problem": "Fala com cara de tradu\u00e7\u00e3o ('I'll take it'). Nenhuma crian\u00e7a brasileira diria 'Eu aceito' nesse contexto. Como \u00e9 a \u00faltima fala, o final perde for\u00e7a bem depois da melhor risada.",
+                "fix": "Pip [whispers]: \"...T\u00e1. Serve.\"",
                 "severity": "major"
               },
               {
-                "quote": "T\u00e1, t\u00e1! Sou um inventor ruim.",
-                "problem": "Soa meio dublado, e 'ruim' \u00e9 uma palavra fraca no fim da frase, logo antes da explos\u00e3o que vira a hist\u00f3ria.",
-                "fix": "\"T\u00e1 bom, t\u00e1 bom! Eu sou um inventor HORR\u00cdVEL.\"",
-                "severity": "minor"
-              },
-              {
-                "quote": "Bop, estoura se algu\u00e9m mentir.",
-                "problem": "Gancho com cara de exposi\u00e7\u00e3o: soa como ordem estranha pra um bichinho e a palavra-chave fica sem for\u00e7a no fim da frase.",
-                "fix": "\"Bop, se algu\u00e9m mentir perto de voc\u00ea... voc\u00ea ESTOURA!\"",
+                "quote": "Pip gets up grumpy, shrug pose, rolling his eyes at Lumi, talking fast. Bop sits next to him.",
+                "problem": "Ritmo lento antes da virada: s\u00e3o 3,3s para uma fala curta dita r\u00e1pido, e ainda vem 1s de sil\u00eancio antes do estouro. A pausa antes da virada fica longa e o ritmo cai antes do melhor momento.",
+                "fix": "[10.77-12.70] Pip [sighs]: \"T\u00e1 bom, t\u00e1 bom! Sou um inventor HORR\u00cdVEL.\" e em seguida o snap zoom silencioso no Bop com 0,6s antes do estouro.",
                 "severity": "minor"
               }
             ],
-            "best_line": "Pera... ent\u00e3o eu sou BOM?!",
+            "best_line": "Pera... EU SOU BOM?!",
             "score": 7,
             "verdict": "ship",
             "voided_issues": [],
@@ -2634,51 +4506,50 @@
             "swiper_11": {
               "swipe_second": null,
               "laughs": [
-                "Pera... ent\u00e3o eu sou BOM?!",
-                "Calma a\u00ed. Bom. S\u00f3 bom."
+                "T\u00e1. Eu sou um dinossauro.",
+                "Pera... EU SOU BOM?!"
               ],
               "confusing": [
-                "Viu, maninha? Funciona!"
+                "\u00d3... voc\u00ea at\u00e9 que manda bem."
               ],
               "block_flags": [],
               "rewatch": false,
-              "reaction": "Mano, o come\u00e7o \u00e9 r\u00e1pido e a ideia \u00e9 boa: o Bop estoura quando mentem. A Lumi se zoando sozinha com \"Eu sou mais alta que voc\u00ea\" j\u00e1 me prendeu. O Pip se ferrando de novo e de novo \u00e9 engra\u00e7ado. O final com \"Calma a\u00ed. Bom. S\u00f3 bom.\" \u00e9 bem confiante e fecha bem. Eu assistiria at\u00e9 o fim, mas n\u00e3o sei se reveria."
+              "reaction": "Mano, a ideia \u00e9 boa e come\u00e7a r\u00e1pido, o Bop estourando j\u00e1 no come\u00e7o prende. A Lumi falando \"dinossauro\" na cara lavada \u00e9 engra\u00e7ada. O final do \"mais ou menos\" \u00e9 bom tamb\u00e9m, mas o meio repete muito o estouro. Eu ia at\u00e9 o final, mas n\u00e3o ia rever. Talvez mandasse pra um amigo."
             },
             "slapstick_8": {
               "swipe_second": null,
               "laughs": [
-                "Pera... ent\u00e3o eu sou BOM?!",
-                "Eu N\u00c3O menti!"
+                "T\u00e1, falta S\u00d3 um parafusinho!",
+                "\u00d3... voc\u00ea at\u00e9 que manda bem."
               ],
               "confusing": [
-                "Viu, maninha? Funciona!"
+                "T\u00e1. Eu sou um dinossauro."
               ],
               "block_flags": [],
               "rewatch": false,
-              "reaction": "Gostei do Bop estourando e o Pip voando de costas, muito engra\u00e7ado! O final com \"Sou o melhor inventor do mundo!\" e a explos\u00e3o gigante foi o melhor. S\u00f3 achei que demorou um pouquinho no come\u00e7o, mas fiquei at\u00e9 o fim."
+              "reaction": "Gostei do bichinho que estoura em confete e derruba o Pip toda hora, \u00e9 engra\u00e7ado. Ficou um pouco repetido no meio, mas o final com o \"Mais ou menos\" foi bom. N\u00e3o ia rever, mas tamb\u00e9m n\u00e3o pulei."
             },
             "parent": {
               "swipe_second": null,
               "laughs": [
-                "Pera... ent\u00e3o eu sou BOM?!",
-                "Calma a\u00ed. Bom. S\u00f3 bom."
+                "T\u00e1. Eu sou um dinossauro.",
+                "...Mais ou menos."
               ],
               "confusing": [
-                "Viu, maninha? Funciona!",
-                "Ah \u00e9? Eu sou mais alta que voc\u00ea.",
-                "Fala uma verdade, vai."
+                "T\u00e1, falta S\u00d3 um parafusinho!",
+                "T\u00e1. Eu aceito."
               ],
               "block_flags": [],
-              "rewatch": false,
-              "reaction": "Nada de perigoso, nada assustador, nada de empurrar compra. \u00c9 pastel\u00e3o inofensivo com confete e o irm\u00e3o levando tombo. A piada do \"s\u00f3 bom\" at\u00e9 tem gra\u00e7a, mas o Pip \u00e9 jogado no ch\u00e3o umas cinco vezes, e isso cansa. Algumas falas soam meio traduzidas, tipo \"Ah \u00e9? Eu sou mais alta que voc\u00ea\" e \"Fala uma verdade, vai\". No geral \u00e9 filler de joguinho, esquec\u00edvel, mas eu deixaria passar sem problema."
+              "rewatch": true,
+              "reaction": "Nada de perigoso, nada de compra e nada de susto: \u00e9 pastel\u00e3o com confete e uma criaturinha que estoura quando algu\u00e9m mente. A piada da \"mentira\" \u00e9 boba, e o irm\u00e3o que se acha o melhor inventor do mundo s\u00f3 leva bronca de leve. A repeti\u00e7\u00e3o do estouro cansa um pouco e o final \u00e9 meio sem gra\u00e7a, ent\u00e3o \u00e9 um Short de preenchimento. N\u00e3o me incomoda se passar de novo, mas tamb\u00e9m n\u00e3o vou lembrar dele."
             }
           }
         },
         "decision": {
           "ship": false,
           "reasons": [
-            "editor has 1 fatal/major issue(s) open: \"Calma a\u00ed. Bom. S\u00f3 bom.\"",
-            "panel found it confusing: swiper_11: ['Viu, maninha? Funciona!']; slapstick_8: ['Viu, maninha? Funciona!']; parent: ['Viu, maninha? Funciona!', 'Ah \u00e9? Eu sou mais alta que voc\u00ea.', 'Fala uma verdade, vai.']"
+            "editor has 1 fatal/major issue(s) open: \"Pip [whispers]: \"...T\u00e1. Eu aceito.\"\"",
+            "panel found it confusing: swiper_11: ['\u00d3... voc\u00ea at\u00e9 que manda bem.']; slapstick_8: ['T\u00e1. Eu sou um dinossauro.']; parent: ['T\u00e1, falta S\u00d3 um parafusinho!', 'T\u00e1. Eu aceito.']"
           ]
         }
       }
