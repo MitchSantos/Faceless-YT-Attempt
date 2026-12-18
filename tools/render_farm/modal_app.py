@@ -31,7 +31,7 @@ JOBS = "/jobs"
 # ---- spending fail-safes (enforced here on the server, so no client can skip them) ----
 GPU_USD_PER_S = 0.000553 * 1.15    # L40S list price + ~15% for CPU/RAM, rounded up on purpose
 MONTH_CAP_USD = 15.0               # refuse new jobs past this (Modal's own $20 budget is the last backstop)
-DAY_CAP_USD = 4.0
+DAY_CAP_USD = 8.0
 JOB_CAP_USD = 2.5                  # refuse a job whose estimate is over this
 MAX_RES_PIXELS = 720 * 1280        # previews only for now; 1080p comes later
 MAX_SAMPLES = 32
