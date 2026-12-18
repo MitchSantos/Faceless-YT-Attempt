@@ -1,0 +1,15 @@
+{
+ "_note": "R15 animation asset ids. The *_default ones are the stock R15 Animate-script animations (Roblox-owned, playable on any NPC). 'verified' is set by `python -m tools.studio.drive verify-anims` on the Studio PC; anything that fails to load falls back to the procedural pose in Acts.luau.",
+ "verified": false,
+ "idle": "rbxassetid://507766666",
+ "idle2": "rbxassetid://507766951",
+ "walk": "rbxassetid://507777826",
+ "run": "rbxassetid://507767714",
+ "jump": "rbxassetid://507765000",
+ "fall": "rbxassetid://507767968",
+ "wave": "rbxassetid://507770239",
+ "point": "rbxassetid://507770453",
+ "laugh": "rbxassetid://507770818",
+ "cheer": "rbxassetid://507770677",
+ "dance": "rbxassetid://507771019"
+}

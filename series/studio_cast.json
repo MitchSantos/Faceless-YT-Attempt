@@ -1,0 +1,19 @@
+{
+ "_note": "Roblox looks for the recurring cast. Colours are filled now; catalog asset ids (hair, accessories, shirt/pants templates, face) are filled on Studio setup day by searching the catalog from the Studio PC (`want` says what to look for). Until then the runtime builds simple part hair so every character still reads.",
+ "maps": {"square": null, "workshop": null, "edge": null, "glitch": null},
+ "cast": {
+  "pip": {"name": "Pip", "skin": "#f2c49b", "shirt": "#ff7a1a", "pants": "#2f3b59", "hair": "#4a2c1a", "hair_style": "spiky",
+          "height": 1.0, "want": "brown spiky anime-style hair, cyan goggles on the forehead, orange hoodie with a yellow lightning bolt, navy pants",
+          "accessories": [], "shirt_template": null, "pants_template": null, "face": null},
+  "lumi": {"name": "Lumi", "skin": "#f5cfa8", "shirt": "#ffd23f", "pants": "#ff9fb2", "hair": "#7a4a24", "hair_style": "long",
+           "height": 0.88, "want": "long brown hair with bangs, yellow shirt under pink overalls with a heart, younger/smaller kid",
+           "accessories": [], "shirt_template": null, "pants_template": null, "face": null},
+  "moss": {"name": "Moss", "skin": "#b9d99a", "shirt": "#3f8f4a", "pants": "#2c5a33", "hair": "#2f5a2a", "hair_style": "messy",
+           "height": 0.96, "want": "messy dark-green hair, sleepy face, green leaf t-shirt",
+           "accessories": [], "shirt_template": null, "pants_template": null, "face": null},
+  "bento": {"name": "Bento", "skin": "#e7b48d", "shirt": "#7b4fc9", "pants": "#3a2a5c", "hair": "#6a6a6a", "hair_style": "side_part",
+            "height": 1.08, "want": "grey side-parted hair, grey moustache, purple shirt with a white shop apron, grown-up shopkeeper",
+            "accessories": [], "shirt_template": null, "pants_template": null, "face": null},
+  "bop": {"name": "Bop", "color": "#9ff0d6", "belly": "#e8fff7", "size": [0.6, 0.55, 0.5]}
+ }
+}
