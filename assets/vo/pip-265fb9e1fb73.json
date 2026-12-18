@@ -1,0 +1,50 @@
+{
+ "who": "pip",
+ "text": "[shouting] Sou o melhor inventor do mundo!",
+ "tts": "[shouting] Sou o melhor inventor do mundo! ...",
+ "file": "assets/vo/pip-265fb9e1fb73.mp3",
+ "duration": 2.508,
+ "speech_end": 2.047,
+ "words": [
+  {
+   "w": "Sou",
+   "s": 0.171,
+   "e": 0.195
+  },
+  {
+   "w": "o",
+   "s": 0.244,
+   "e": 0.292
+  },
+  {
+   "w": "melhor",
+   "s": 0.334,
+   "e": 0.585
+  },
+  {
+   "w": "inventor",
+   "s": 0.639,
+   "e": 1.072
+  },
+  {
+   "w": "do",
+   "s": 1.137,
+   "e": 1.267
+  },
+  {
+   "w": "mundo!",
+   "s": 1.381,
+   "e": 2.047
+  }
+ ],
+ "caption": "Sou o melhor inventor do mundo!",
+ "listen": {
+  "heard": "Sou o melhor inventor do mundo!",
+  "missing": [],
+  "audio": [],
+  "wps": 3.2,
+  "rushed": false,
+  "stretched": 0.821,
+  "takes": 3
+ }
+}

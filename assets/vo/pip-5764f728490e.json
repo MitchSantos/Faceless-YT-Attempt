@@ -1,0 +1,39 @@
+{
+ "who": "pip",
+ "text": "[whispers] [excited] Pera... EU SOU BOM?!",
+ "tts": "[whispers] [excited] Pera... EU SOU BOM?! ...",
+ "file": "assets/vo/pip-5764f728490e.mp3",
+ "duration": 2.116,
+ "speech_end": 2.0,
+ "words": [
+  {
+   "w": "Pera...",
+   "s": 0.076,
+   "e": 0.8
+  },
+  {
+   "w": "EU",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "SOU",
+   "s": 1.12,
+   "e": 1.44
+  },
+  {
+   "w": "BOM?!",
+   "s": 1.52,
+   "e": 2.0
+  }
+ ],
+ "caption": "Pera... EU SOU BOM?!",
+ "listen": {
+  "heard": "Pera, eu sou bom?",
+  "missing": [],
+  "audio": [],
+  "wps": 2.08,
+  "rushed": false,
+  "takes": 1
+ }
+}

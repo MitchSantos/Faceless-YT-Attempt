@@ -1,0 +1,29 @@
+{
+ "who": "pip",
+ "text": "[excited] Viu? FUNCIONA!",
+ "tts": "[excited] Viu? FUNCIONA! ...",
+ "file": "assets/vo/pip-01d4af00e744.mp3",
+ "duration": 1.724,
+ "speech_end": 1.48,
+ "words": [
+  {
+   "w": "Viu?",
+   "s": 0.208,
+   "e": 0.6
+  },
+  {
+   "w": "FUNCIONA!",
+   "s": 0.656,
+   "e": 1.48
+  }
+ ],
+ "caption": "Viu? FUNCIONA!",
+ "listen": {
+  "heard": "Viu? Funciona!",
+  "missing": [],
+  "audio": [],
+  "wps": 1.57,
+  "rushed": false,
+  "takes": 2
+ }
+}

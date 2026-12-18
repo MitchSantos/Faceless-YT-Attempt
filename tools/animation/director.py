@@ -53,6 +53,13 @@ def name_tags(actors):
             c.influence = val
             c.keyframe_insert("influence", frame=fr)
     import sets
+    # Blender drops a key whose value equals the default (influence 1.0 on frame 1): shot 0's tag then faced the
+    # world origin and read mirrored. Put every "on" key straight onto the F-curve.
+    fcs = {fc.data_path: fc for fc in sets._fcurves(follow)}
+    for c, (f, _cam) in zip(follow.constraints, marks):
+        fc = fcs.get(f'constraints["{c.name}"].influence')
+        if fc is not None:
+            fc.keyframe_points.insert(f, 1.0)
     for fc in sets._fcurves(follow):
         for kp in fc.keyframe_points:
             kp.interpolation = "CONSTANT"

@@ -1,0 +1,44 @@
+{
+ "who": "lumi",
+ "text": "[deadpan] Tá. Eu sou um dinossauro.",
+ "tts": "[deadpan] Tá. Eu sou um dinossauro. ...",
+ "file": "assets/vo/lumi-46b93e121898.mp3",
+ "duration": 2.429,
+ "speech_end": 2.16,
+ "words": [
+  {
+   "w": "Tá.",
+   "s": 0.15,
+   "e": 0.4
+  },
+  {
+   "w": "Eu",
+   "s": 0.587,
+   "e": 0.96
+  },
+  {
+   "w": "sou",
+   "s": 1.0,
+   "e": 1.12
+  },
+  {
+   "w": "um",
+   "s": 1.147,
+   "e": 1.2
+  },
+  {
+   "w": "dinossauro.",
+   "s": 1.24,
+   "e": 2.16
+  }
+ ],
+ "caption": "Tá. Eu sou um dinossauro.",
+ "listen": {
+  "heard": "Tá, eu sou um dinossauro.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.49,
+  "rushed": false,
+  "takes": 1
+ }
+}

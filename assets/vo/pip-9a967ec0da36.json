@@ -1,0 +1,44 @@
+{
+ "who": "pip",
+ "text": "[excited] E meu robô tá prontinho!",
+ "tts": "[excited] E meu robô tá prontinho! ...",
+ "file": "assets/vo/pip-9a967ec0da36.mp3",
+ "duration": 2.194,
+ "speech_end": 1.8,
+ "words": [
+  {
+   "w": "E",
+   "s": 0.072,
+   "e": 0.08
+  },
+  {
+   "w": "meu",
+   "s": 0.12,
+   "e": 0.24
+  },
+  {
+   "w": "robô",
+   "s": 0.28,
+   "e": 0.48
+  },
+  {
+   "w": "tá",
+   "s": 0.533,
+   "e": 0.64
+  },
+  {
+   "w": "prontinho!",
+   "s": 0.667,
+   "e": 1.8
+  }
+ ],
+ "caption": "E meu robô tá prontinho!",
+ "listen": {
+  "heard": "E meu robô tá prontinho.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.89,
+  "rushed": false,
+  "takes": 1
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "who": "pip",
+ "text": "[proud] Se mentir, o Bop ESTOURA!",
+ "tts": "[proud] Se mentir, o Bop ESTOURA! ...",
+ "file": "assets/vo/pip-8831cef90fa7.mp3",
+ "duration": 1.959,
+ "speech_end": 1.84,
+ "words": [
+  {
+   "w": "Se",
+   "s": 0.133,
+   "e": 0.16
+  },
+  {
+   "w": "mentir,",
+   "s": 0.224,
+   "e": 0.64
+  },
+  {
+   "w": "o",
+   "s": 0.68,
+   "e": 0.72
+  },
+  {
+   "w": "Bop",
+   "s": 0.76,
+   "e": 1.04
+  },
+  {
+   "w": "ESTOURA!",
+   "s": 1.12,
+   "e": 1.84
+  }
+ ],
+ "caption": "Se mentir, o Bop ESTOURA!",
+ "listen": {
+  "heard": "Se mentir, o Bob estoura!",
+  "missing": [
+   "Bop"
+  ],
+  "audio": [],
+  "wps": 2.93,
+  "rushed": false,
+  "takes": 3
+ }
+}

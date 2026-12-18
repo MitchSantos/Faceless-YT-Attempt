@@ -265,10 +265,13 @@ class Character:
             step = max((we - ws) / n, 0.06)
             for i in range(n):
                 ts = ws + i * step
-                self.key(self.mouth, "scale", sec(ts), (1, 1, 1.15))
-                self.key(self.mouth, "scale", sec(ts + step * 0.5), (1.1 if loud else 1, 1, open_z * (1.15 if i == n - 1 else 1)))
-            self.key(self.mouth, "scale", sec(we), (1, 1, 1.15))
-        self.key(self.mouth, "scale", sec(t1 + 0.05), (1, 1, 1))
+                for m in self._all_mouths():
+                    self.key(m, "scale", sec(ts), (1, 1, 1.15))
+                    self.key(m, "scale", sec(ts + step * 0.5), (1.1 if loud else 1, 1, open_z * (1.15 if i == n - 1 else 1)))
+            for m in self._all_mouths():
+                self.key(m, "scale", sec(we), (1, 1, 1.15))
+        for m in self._all_mouths():
+            self.key(m, "scale", sec(t1 + 0.05), (1, 1, 1))
         # head nods land on word starts (X rotation only)
         for k, (ws, _, _) in enumerate(spans[::2]):
             self.neck.rotation_euler.x = (0.09 if k % 2 else -0.03) * (1.6 if loud else 1)
@@ -362,10 +365,23 @@ class Character:
             self.key(e, "scale", sec(t + 0.06), (1, 1, 0.1))
             self.key(e, "scale", sec(t + 0.14), (1, 1, 1))
 
+    def _all_mouths(self):
+        return [self.mouth] + list(getattr(self, "alt_mouths", {}).values())
+
+    def set_mouth(self, t: float, kind: str = "smile"):
+        """Expression atlas: show one mouth from t on (hide_render is a constant-interpolated key)."""
+        alts = getattr(self, "alt_mouths", None)
+        if not alts:
+            return
+        for k, ob in [("smile", self.mouth)] + list(alts.items()):
+            ob.hide_render = k != kind
+            ob.keyframe_insert("hide_render", frame=max(1, sec(t)))
+
     def set_brows(self, t: float, mood: str):
         base = getattr(self, "brow_z", 0.64)
         z = base + {"up": 0.06, "flat": 0.0, "down": -0.04}[mood]
         rz = {"up": 0.15, "flat": 0.0, "down": -0.25}[mood]
+        self.set_mouth(t + 0.05, "frown" if mood == "down" else "smile")
         for i, b in enumerate(self.brow_parts):
             s = -1 if i == 0 else 1
             self.key(b, "location", sec(t), b.location.copy())
@@ -374,6 +390,8 @@ class Character:
 
     def knocked_over(self, t: float, back: bool = True):
         """Cartoon fall: anticipation squash, then flat on the back with legs up."""
+        self.set_mouth(t, "o")
+        self.set_mouth(t + 1.3, "smile")
         r = self.root
         self._stand = (r.location.copy(), r.rotation_euler.copy())
         self.key(r, "rotation_euler", sec(t), r.rotation_euler.copy())
@@ -412,6 +430,8 @@ class Character:
 
     def step_back(self, t: float, dist: float = 0.7, dur: float = 0.45):
         """Startled step backwards, away from whatever is in front."""
+        self.set_mouth(t, "o")
+        self.set_mouth(t + 0.8, "smile")
         to = self.root.location - self.forward() * dist
         self.walk(t, (to.x, to.y), dur)
 
@@ -594,7 +614,7 @@ def world(seed: int = 1, size: int = 14):
 SHOT_SPECS = {"close": (2.9, 24, 2.15, -0.42), "reaction": (2.5, 26, 2.1, -0.4),
               "medium": (3.4, 20, 1.6, -0.3), "two": (3.6, 18, 1.5, -0.1),
               "wide": (4.3, 17, 1.8, 0.0), "low": (3.2, 18, 0.5, 0.3),
-              "down": (2.1, 22, 1.5, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
+              "down": (0.9, 22, 2.3, 0.0), "floor": (1.5, 22, 0.35, 0.0)}
 
 
 def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float | None = None):
@@ -602,7 +622,7 @@ def place(target, kind: str, side: float = 0.0, yaw: float = 0.0, height: float 
     dist, lens, h, aim_dz = SHOT_SPECS[kind]
     tgt = target if isinstance(target, Vector) else Vector(target)
     if kind == "down":   # top-down on a face lying on the ground (camera above the body, looking at the face)
-        h = tgt.z + 1.5   # from beyond the feet, raised: the face reads upright and the whole fallen body is in frame
+        h = tgt.z + 2.3   # high above, a little toward the feet: a face lying on the ground points at the sky
     elif kind == "floor":  # ground level, beyond the head, for someone face-down in the grass
         h = 0.35
     elif tgt.z < 1.2 and kind in ("close", "reaction", "low"):   # small or lying subject: get down to its level

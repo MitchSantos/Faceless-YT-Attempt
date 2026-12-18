@@ -1,0 +1,59 @@
+{
+ "who": "pip",
+ "text": "[sighs] Tá bom, tá bom! Sou um inventor HORRÍVEL.",
+ "tts": "[sighs] Tá bom, tá bom! Sou um inventor HORRÍVEL. ...",
+ "file": "assets/vo/pip-8f41603e501e.mp3",
+ "duration": 4.598,
+ "speech_end": 4.32,
+ "words": [
+  {
+   "w": "Tá",
+   "s": 0.44,
+   "e": 0.56
+  },
+  {
+   "w": "bom,",
+   "s": 0.64,
+   "e": 0.96
+  },
+  {
+   "w": "tá",
+   "s": 1.013,
+   "e": 1.12
+  },
+  {
+   "w": "bom!",
+   "s": 1.24,
+   "e": 1.96
+  },
+  {
+   "w": "Sou",
+   "s": 2.05,
+   "e": 2.32
+  },
+  {
+   "w": "um",
+   "s": 2.347,
+   "e": 2.4
+  },
+  {
+   "w": "inventor",
+   "s": 2.471,
+   "e": 3.04
+  },
+  {
+   "w": "HORRÍVEL.",
+   "s": 3.2,
+   "e": 4.32
+  }
+ ],
+ "caption": "Tá bom, tá bom! Sou um inventor HORRÍVEL.",
+ "listen": {
+  "heard": "Tá bom, tá bom! Sou um inventor horrível!",
+  "missing": [],
+  "audio": [],
+  "wps": 2.06,
+  "rushed": false,
+  "takes": 1
+ }
+}

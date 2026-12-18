@@ -1,0 +1,64 @@
+[
+ {
+  "t0": 0.05,
+  "who": "pip",
+  "caption": "Se mentir, o Bop ESTOURA!",
+  "problems": []
+ },
+ {
+  "t0": 2.337,
+  "who": "lumi",
+  "caption": "Tá. Eu sou um dinossauro.",
+  "problems": []
+ },
+ {
+  "t0": 5.607,
+  "who": "pip",
+  "caption": "Viu? FUNCIONA!",
+  "problems": []
+ },
+ {
+  "t0": 7.059,
+  "who": "pip",
+  "caption": "E meu robô tá prontinho!",
+  "problems": []
+ },
+ {
+  "t0": 9.167,
+  "who": "pip",
+  "caption": "Tá, falta SÓ um parafusinho!",
+  "problems": []
+ },
+ {
+  "t0": 11.515,
+  "who": "pip",
+  "caption": "Tá bom, tá bom! Sou um inventor HORRÍVEL.",
+  "problems": [
+   "13.5s speaker off frame (s06_down_lumi)"
+  ]
+ },
+ {
+  "t0": 16.655,
+  "who": "pip",
+  "caption": "Pera... EU SOU BOM?!",
+  "problems": []
+ },
+ {
+  "t0": 18.959,
+  "who": "pip",
+  "caption": "Sou o melhor inventor do mundo!",
+  "problems": []
+ },
+ {
+  "t0": 21.715,
+  "who": "lumi",
+  "caption": "Ó... você até que manda bem.",
+  "problems": []
+ },
+ {
+  "t0": 24.815,
+  "who": "lumi",
+  "caption": "...Mais ou menos.",
+  "problems": []
+ }
+]

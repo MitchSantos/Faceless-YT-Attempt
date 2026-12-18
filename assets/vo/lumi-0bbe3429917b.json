@@ -1,0 +1,34 @@
+{
+ "who": "lumi",
+ "text": "[deadpan] ...Mais ou menos.",
+ "tts": "[deadpan] ...Mais ou menos. ...",
+ "file": "assets/vo/lumi-0bbe3429917b.mp3",
+ "duration": 1.672,
+ "speech_end": 1.28,
+ "words": [
+  {
+   "w": "...Mais",
+   "s": 0.145,
+   "e": 0.4
+  },
+  {
+   "w": "ou",
+   "s": 0.427,
+   "e": 0.48
+  },
+  {
+   "w": "menos.",
+   "s": 0.6,
+   "e": 1.28
+  }
+ ],
+ "caption": "...Mais ou menos.",
+ "listen": {
+  "heard": "Mais ou menos.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.64,
+  "rushed": false,
+  "takes": 1
+ }
+}

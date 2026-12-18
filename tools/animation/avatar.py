@@ -73,6 +73,17 @@ def mouth_tex() -> Path:
     return _tex("mouth", d, (200, 100))
 
 
+def mouth_alt_tex(kind: str) -> Path:
+    """Expression mouths that share the lip-sync of the main one: frown (annoyed) and o (shocked)."""
+    def d(dr, w, h):
+        if kind == "frown":   # upside-down D: the same mouth, sulking
+            dr.chord((w * .05, h * .05, w * .95, h * 1.9), 180, 360, fill=(70, 18, 24, 255))
+        else:                 # round "O"
+            dr.ellipse((w * .3, h * .02, w * .7, h * .98), fill=(70, 18, 24, 255))
+            dr.ellipse((w * .4, h * .55, w * .6, h * .9), fill=(230, 110, 120, 255))
+    return _tex(f"mouth_{kind}", d, (200, 100))
+
+
 def brow_tex() -> Path:
     return _tex("brow", lambda dr, w, h: dr.rounded_rectangle((0, h * .2, w, h * .8), radius=int(h * .3),
                                                              fill=(25, 20, 20, 255)), (160, 40))
@@ -230,6 +241,11 @@ class Avatar(B.Character):
         m_at = anchor("mouth", 0, 0.17)
         m_at.scale = (1, 1, 0.3)
         self.mouth = decal(f"{key}_mouth", mouth_tex(), m_at, 0.17, 0.085)
+        # expression atlas: every mouth gets the same talk() keys; set_mouth() shows exactly one of them
+        self.alt_mouths = {k: decal(f"{key}_mouth_{k}", mouth_alt_tex(k), m_at, 0.17, 0.085) for k in ("frown", "o")}
+        for ob in self.alt_mouths.values():
+            ob.hide_render = True
+            ob.keyframe_insert("hide_render", frame=1)
         self.brow_parts = [decal(f"{key}_brow{sx}", brow_tex(), anchor(f"brow{sx}", sx, 0.45), 0.11, 0.028)
                            for sx in (-0.1, 0.1)]
         getattr(self, f"_hair_{c['hair_style']}")(c)

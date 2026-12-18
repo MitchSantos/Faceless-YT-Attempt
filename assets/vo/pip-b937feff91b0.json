@@ -1,0 +1,44 @@
+{
+ "who": "pip",
+ "text": "[shouting] Tá, falta SÓ um parafusinho!",
+ "tts": "[shouting] Tá, falta SÓ um parafusinho! ...",
+ "file": "assets/vo/pip-b937feff91b0.mp3",
+ "duration": 2.22,
+ "speech_end": 1.84,
+ "words": [
+  {
+   "w": "Tá,",
+   "s": 0.072,
+   "e": 0.32
+  },
+  {
+   "w": "falta",
+   "s": 0.347,
+   "e": 0.48
+  },
+  {
+   "w": "SÓ",
+   "s": 0.56,
+   "e": 0.72
+  },
+  {
+   "w": "um",
+   "s": 0.827,
+   "e": 1.04
+  },
+  {
+   "w": "parafusinho!",
+   "s": 1.08,
+   "e": 1.84
+  }
+ ],
+ "caption": "Tá, falta SÓ um parafusinho!",
+ "listen": {
+  "heard": "Tá, falta só um parafusinho.",
+  "missing": [],
+  "audio": [],
+  "wps": 2.83,
+  "rushed": false,
+  "takes": 1
+ }
+}

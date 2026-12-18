@@ -1,0 +1,49 @@
+{
+ "who": "lumi",
+ "text": "[deadpan] Ó... você até que manda bem.",
+ "tts": "[deadpan] Ó... você até que manda bem. ...",
+ "file": "assets/vo/lumi-0622d767888a.mp3",
+ "duration": 2.56,
+ "speech_end": 2.16,
+ "words": [
+  {
+   "w": "Ó...",
+   "s": 0.32,
+   "e": 0.8
+  },
+  {
+   "w": "você",
+   "s": 0.848,
+   "e": 1.04
+  },
+  {
+   "w": "até",
+   "s": 1.12,
+   "e": 1.36
+  },
+  {
+   "w": "que",
+   "s": 1.4,
+   "e": 1.52
+  },
+  {
+   "w": "manda",
+   "s": 1.56,
+   "e": 1.84
+  },
+  {
+   "w": "bem.",
+   "s": 1.92,
+   "e": 2.16
+  }
+ ],
+ "caption": "Ó... você até que manda bem.",
+ "listen": {
+  "heard": "Ó, você até que manda bem.",
+  "missing": [],
+  "audio": [],
+  "wps": 3.26,
+  "rushed": false,
+  "takes": 1
+ }
+}
