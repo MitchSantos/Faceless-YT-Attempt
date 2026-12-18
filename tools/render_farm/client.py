@@ -108,6 +108,34 @@ def render_stills(tl_path: Path, out: Path, res: str = "720x1280", samples: int 
     return sorted(out.glob("*.png"))
 
 
+def images(items: list[dict], out: Path, model: str = "flux-schnell", log=print, max_wait: int = 3300) -> list[Path]:
+    """Still images. items: [{"id", "prompt", "negative"?, "seed"?, "w"?, "h"?, "steps"?, "cfg"?}] -> out/<id>.png"""
+    sub = json.loads(_req("POST", "/submit", {"mode": "images", "model": model, "items": items}))
+    job = sub["job"]
+    log(f"[farm] image job {job}: {len(items)} x {model}, estimate ${sub.get('estimate_usd')}")
+    t0 = time.time()
+    while time.time() - t0 < max_wait:
+        time.sleep(15)
+        try:
+            st = json.loads(_req("GET", f"/status/{job}"))
+        except Exception as e:  # noqa: BLE001
+            log(f"[farm] status error {e}; retrying")
+            continue
+        if st["state"] == "error":
+            raise RuntimeError(f"image job {job} failed: {st['error']}")
+        if st["state"] == "done":
+            out.mkdir(parents=True, exist_ok=True)
+            zipfile.ZipFile(io.BytesIO(_req("GET", f"/result/{job}", timeout=600))).extractall(out)
+            log(f"[farm] {len(items)} images in {time.time() - t0:.0f}s")
+            return [out / f"{i['id']}.png" for i in items]
+        log(f"[farm] {st.get('done')}/{st.get('total')} images ({time.time() - t0:.0f}s)")
+    try:
+        _req("POST", f"/cancel/{job}")
+    except Exception:  # noqa: BLE001
+        pass
+    raise TimeoutError(f"image job {job} took longer than {max_wait}s; cancelled")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("timeline")

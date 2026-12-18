@@ -7,7 +7,9 @@ tools/render_farm/client.py.
   POST /submit   {"mode": "video"|"stills", "timeline": {...}, "res": "1080x1920", "samples": 16,
                   "engine": "cycles", "chunk": 150}           -> {"job": id}
   GET  /status/{job}                                          -> {"state", "done", "total", "error"}
-  GET  /result/{job}                                          -> video.mp4 (no audio) or stills.zip
+  POST /submit   {"mode": "images", "model": "flux-schnell"|"qwen-image",
+                  "items": [{"id", "prompt", "negative"?, "seed"?, "w"?, "h"?, "steps"?, "cfg"?}]}
+  GET  /result/{job}                                          -> video.mp4 (no audio), stills.zip or images.zip
 
 Every request needs the header X-Render-Token matching the Modal secret "cubopolis-render-token".
 """
@@ -49,6 +51,23 @@ gpu_image = (
     .add_local_dir("assets/fonts", f"{REPO}/assets/fonts")
     .add_local_dir("assets/clips", f"{REPO}/assets/clips")        # baked CC0 motion clips (talk, walk)
 )
+# ---- still images (survival channel): open-weight models whose licences allow commercial use ----
+# weights are cached in their own volume, downloaded once by a CPU function (no GPU billed for downloads)
+models_vol = modal.Volume.from_name("cubopolis-models", create_if_missing=True)
+MODELS = "/models"
+IMAGE_MODELS = {
+    # name: (Hugging Face repo, GPU, $/s with ~15% margin, est. GPU s per image, est. load s, default steps, cfg)
+    "flux-schnell": ("black-forest-labs/FLUX.1-schnell", "L40S", 0.000553 * 1.15, 6, 120, 4, 0.0),     # Apache-2.0
+    "qwen-image": ("Qwen/Qwen-Image", "H100", 0.001097 * 1.15, 35, 240, 30, 4.0),                     # Apache-2.0
+}
+MAX_IMAGES = 40
+MAX_IMAGE_PIXELS = 1088 * 1920
+img_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install("torch==2.8.0", "diffusers>=0.35", "transformers>=4.51,<5", "accelerate", "sentencepiece",
+                 "protobuf", "huggingface_hub", "pillow")
+    .env({"HF_HOME": f"{MODELS}/hf", "HF_HUB_DISABLE_TELEMETRY": "1"})
+)
 web_image = modal.Image.debian_slim(python_version="3.13").pip_install("fastapi[standard]")
 
 
@@ -77,6 +96,10 @@ def _bill(seconds: float) -> None:
     u["gpu_s"][d] = u["gpu_s"].get(d, 0) + seconds
     (Path(JOBS) / "_usage.json").write_text(json.dumps(u))
     vol.commit()
+
+
+def _bill_at(seconds: float, usd_per_s: float) -> None:
+    _bill(seconds * usd_per_s / GPU_USD_PER_S)
 
 
 def _director(tl_path: str, extra: list[str], res: str, samples: int, engine: str) -> None:
@@ -132,6 +155,65 @@ def render_stills(job: str, res: str, samples: int, engine: str) -> str:
     return "stills.zip"
 
 
+@app.function(image=img_image, timeout=3600, volumes={MODELS: models_vol})
+def fetch_model(repo: str) -> None:
+    from huggingface_hub import snapshot_download
+    # diffusers layout only (FLUX also ships one-file copies of the same weights at the repo root)
+    snapshot_download(repo, ignore_patterns=["*.md", "*.png", "*.jpg", "*.gif", "flux1-*.safetensors", "ae.safetensors"])
+    models_vol.commit()
+
+
+def _gen_images(job: str, model: str) -> str:
+    import time
+    import zipfile
+    import torch
+    t = time.time()
+    jd = _job(job)
+    vol.reload()
+    models_vol.reload()
+    repo, _, _, _, _, steps0, cfg0 = IMAGE_MODELS[model]
+    items = json.loads((jd / "items.json").read_text())
+    try:
+        if model == "flux-schnell":
+            from diffusers import FluxPipeline
+            pipe = FluxPipeline.from_pretrained(repo, torch_dtype=torch.bfloat16).to("cuda")
+        else:
+            from diffusers import DiffusionPipeline
+            pipe = DiffusionPipeline.from_pretrained(repo, torch_dtype=torch.bfloat16).to("cuda")
+        out = jd / "images"
+        out.mkdir(exist_ok=True)
+        for k, it in enumerate(items):
+            g = torch.Generator("cuda").manual_seed(int(it.get("seed", 0)))
+            kw = dict(prompt=it["prompt"], width=int(it.get("w", 768)), height=int(it.get("h", 1344)),
+                      num_inference_steps=int(it.get("steps", steps0)), generator=g)
+            if model == "flux-schnell":
+                kw.update(guidance_scale=0.0, max_sequence_length=256)
+            else:
+                kw.update(true_cfg_scale=float(it.get("cfg", cfg0)), negative_prompt=it.get("negative") or " ")
+            pipe(**kw).images[0].save(out / f"{it['id']}.png")
+            (jd / f"done_{k:05d}").write_text("1")
+            vol.commit()
+        with zipfile.ZipFile(jd / "images.zip", "w") as z:
+            for f in sorted(out.glob("*.png")):
+                z.write(f, f.name)
+        vol.commit()
+    finally:
+        _bill_at(time.time() - t, IMAGE_MODELS[model][2])
+    return "images.zip"
+
+
+@app.function(image=img_image, gpu="L40S", timeout=CHUNK_TIMEOUT, scaledown_window=10,
+              volumes={JOBS: vol, MODELS: models_vol})
+def images_l40s(job: str, model: str) -> str:
+    return _gen_images(job, model)
+
+
+@app.function(image=img_image, gpu="H100", timeout=CHUNK_TIMEOUT, scaledown_window=10,
+              volumes={JOBS: vol, MODELS: models_vol})
+def images_h100(job: str, model: str) -> str:
+    return _gen_images(job, model)
+
+
 @app.function(image=gpu_image, timeout=JOB_TIMEOUT, scaledown_window=10, volumes={JOBS: vol})
 def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int) -> None:
     jd = _job(job)
@@ -140,6 +222,12 @@ def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int
         if mode == "stills":
             render_stills.remote(job, res, samples, engine)
             (jd / "result").write_text("stills.zip")
+        elif mode == "images":
+            model = (jd / "model").read_text()
+            fetch_model.remote(IMAGE_MODELS[model][0])     # no-op once cached
+            fn = images_h100 if IMAGE_MODELS[model][1] == "H100" else images_l40s
+            fn.remote(job, model)
+            (jd / "result").write_text("images.zip")
         else:
             tl = json.loads((jd / "timeline.json").read_text())
             last = int(round(tl["end"] * FPS)) + 1
@@ -177,22 +265,40 @@ def web():
         auth(x_render_token)
         vol.reload()
         w, h = map(int, b.get("res", "720x1280").split("x"))
-        if w * h > MAX_RES_PIXELS or int(b.get("samples", 16)) > MAX_SAMPLES:
+        images = b.get("mode") == "images"
+        if images:
+            model, items = b.get("model", "flux-schnell"), b.get("items") or []
+            if model not in IMAGE_MODELS:
+                raise HTTPException(400, f"unknown model {model}; have {sorted(IMAGE_MODELS)}")
+            if not 0 < len(items) <= MAX_IMAGES:
+                raise HTTPException(400, f"1..{MAX_IMAGES} images per job")
+            if any(int(i.get("w", 768)) * int(i.get("h", 1344)) > MAX_IMAGE_PIXELS for i in items):
+                raise HTTPException(400, f"image over {MAX_IMAGE_PIXELS} px")
+            _, _, rate, per, load, steps0, _ = IMAGE_MODELS[model]
+            est = (load + per * sum(int(i.get("steps", steps0)) / steps0 for i in items)) * rate
+            w = h = 1
+        elif w * h > MAX_RES_PIXELS or int(b.get("samples", 16)) > MAX_SAMPLES:
             raise HTTPException(400, f"over preview limits ({MAX_RES_PIXELS} px, {MAX_SAMPLES} samples)")
         import time
         if any(not (d / "result").exists() and not (d / "error").exists() and (d / "started").exists()
                and time.time() - (d / "started").stat().st_mtime < JOB_TIMEOUT + 120
                for d in Path(JOBS).glob("*/")):
             raise HTTPException(429, "another job is still running; one at a time")
-        frames = 30 if b.get("mode") == "stills" else int(round(b["timeline"]["end"] * FPS)) + 1
-        est = frames * EST_S_PER_FRAME * (w * h) / MAX_RES_PIXELS * max(1, int(b.get("samples", 16))) / 16 * GPU_USD_PER_S
+        if not images:
+            frames = 30 if b.get("mode") == "stills" else int(round(b["timeline"]["end"] * FPS)) + 1
+            est = frames * EST_S_PER_FRAME * (w * h) / MAX_RES_PIXELS * max(1, int(b.get("samples", 16))) / 16 * GPU_USD_PER_S
         if est > JOB_CAP_USD:
             raise HTTPException(402, f"job estimate ${est:.2f} is over the ${JOB_CAP_USD} per-job cap")
         if _spent(False) + est > DAY_CAP_USD or _spent(True) + est > MONTH_CAP_USD:
             raise HTTPException(402, f"spending cap: day ${_spent(False):.2f}/{DAY_CAP_USD}, month ${_spent(True):.2f}/{MONTH_CAP_USD}")
         job = uuid.uuid4().hex[:12]
         jd = _job(job)
-        (jd / "timeline.json").write_text(json.dumps(b["timeline"]))
+        if images:
+            (jd / "items.json").write_text(json.dumps(items))
+            (jd / "model").write_text(model)
+            (jd / "total").write_text(str(len(items)))
+        else:
+            (jd / "timeline.json").write_text(json.dumps(b["timeline"]))
         vol.commit()   # the job runs in another container: it must see the timeline before it starts
         call = run_job.spawn(job, b.get("mode", "video"), b.get("res", "720x1280"), int(b.get("samples", 16)),
                              b.get("engine", "cycles"), int(b.get("chunk", 150)))
