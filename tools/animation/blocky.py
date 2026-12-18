@@ -800,8 +800,9 @@ def use_gpu(prefer: str = "auto") -> str:
                 d.use = d.type == backend
             sc = bpy.context.scene
             sc.cycles.device = "GPU"
-            if backend == "OPTIX":
-                sc.cycles.denoiser = "OPTIX"
+            # OpenImageDenoise runs on the GPU too; the OptiX denoiser fails to start on Modal's L40S workers
+            sc.cycles.denoiser = "OPTIX" if backend == "OPTIX" and os.environ.get("DENOISER") == "OPTIX" \
+                else "OPENIMAGEDENOISE"
             return backend
     return "CPU"
 
