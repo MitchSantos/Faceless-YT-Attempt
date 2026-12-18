@@ -1,0 +1,16 @@
+name: render
+# Bridge to Modal GPUs: this session can't speak Modal's gRPC, GitHub Actions can.
+# Runs only when a job file is pushed to render_jobs/ on a claude/ branch.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["render_jobs/**"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ping
+        run: echo "bridge ok"; ls render_jobs
