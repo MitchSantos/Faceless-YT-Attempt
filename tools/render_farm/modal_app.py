@@ -47,6 +47,9 @@ gpu_image = (
     .add_local_dir("tools", f"{REPO}/tools", ignore=["**/__pycache__/**"])
     .add_local_dir("series", f"{REPO}/series")
     .add_local_dir("assets/fonts", f"{REPO}/assets/fonts")
+    .add_local_dir("assets/clips", f"{REPO}/assets/clips")        # baked CC0 motion clips (talk, walk)
+    .add_local_dir("assets/avatar", f"{REPO}/assets/avatar")
+    .add_local_dir("assets/textures", f"{REPO}/assets/textures")
 )
 web_image = modal.Image.debian_slim(python_version="3.13").pip_install("fastapi[standard]")
 
