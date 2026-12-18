@@ -38,3 +38,7 @@ Constant ambience bed (rumble, wind), SFX on every beat (phones, gun cock, gunsh
 - Horror for teens/adults: NOT made for kids, separate channel from Cubópolis. Scary, not gory: no blood close-ups.
 - Images: one fixed character sheet per recurring character, reused as reference in every image.
 - Pipeline reuse: ElevenLabs narration + STT listen-back, word captions (restyle: yellow keyword), loudnorm. New: story bible with season arcs, image-shot list writer, Ken Burns motion + UI-graphic overlays made in code (sharp text, no AI-garbled letters), SFX bed.
+
+## Status: PINNED (Dec 18, 2026)
+
+On hold by the owner's call while Cubópolis gets fixed. Decided so far: both English and Brazilian Portuguese, as two separate channels sharing the same images. Season not picked yet (candidates: The Lighthouse / O Farol, Station Zero / Estação Zero, Zero Score / Nota Zero).
