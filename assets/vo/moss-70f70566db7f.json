@@ -1,0 +1,32 @@
+{
+ "who": "moss",
+ "text": "Claro que tava.",
+ "tts": "Claro que tava. ...",
+ "file": "assets/vo/moss-70f70566db7f.mp3",
+ "duration": 1.985,
+ "speech_end": 1.6,
+ "words": [
+  {
+   "w": "Claro",
+   "s": 0.0,
+   "e": 0.32
+  },
+  {
+   "w": "que",
+   "s": 0.36,
+   "e": 0.48
+  },
+  {
+   "w": "tava.",
+   "s": 0.56,
+   "e": 1.6
+  }
+ ],
+ "caption": "Claro que tava.",
+ "listen": {
+  "heard": "Claro que tava.",
+  "missing": [],
+  "audio": [],
+  "takes": 2
+ }
+}

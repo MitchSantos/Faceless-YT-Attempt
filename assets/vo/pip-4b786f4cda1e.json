@@ -1,0 +1,47 @@
+{
+ "who": "pip",
+ "text": "Devolver? Mas ele é MEU agora!",
+ "tts": "Devolver? Mas ele é MEU agora! ...",
+ "file": "assets/vo/pip-4b786f4cda1e.mp3",
+ "duration": 2.273,
+ "speech_end": 2.0,
+ "words": [
+  {
+   "w": "Devolver?",
+   "s": 0.0,
+   "e": 0.84
+  },
+  {
+   "w": "Mas",
+   "s": 0.89,
+   "e": 1.04
+  },
+  {
+   "w": "ele",
+   "s": 1.08,
+   "e": 1.2
+  },
+  {
+   "w": "é",
+   "s": 1.24,
+   "e": 1.28
+  },
+  {
+   "w": "MEU",
+   "s": 1.333,
+   "e": 1.52
+  },
+  {
+   "w": "agora!",
+   "s": 1.587,
+   "e": 2.0
+  }
+ ],
+ "caption": "Devolver? Mas ele é MEU agora!",
+ "listen": {
+  "heard": "Devolver? Mas ele é meu agora.",
+  "missing": [],
+  "audio": [],
+  "takes": 1
+ }
+}

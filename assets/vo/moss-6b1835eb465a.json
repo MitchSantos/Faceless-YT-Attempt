@@ -1,0 +1,32 @@
+{
+ "who": "moss",
+ "text": "Que legal. Devolve.",
+ "tts": "Que legal. Devolve. ...",
+ "file": "assets/vo/moss-6b1835eb465a.mp3",
+ "duration": 1.959,
+ "speech_end": 1.84,
+ "words": [
+  {
+   "w": "Que",
+   "s": 0.0,
+   "e": 0.08
+  },
+  {
+   "w": "legal.",
+   "s": 0.213,
+   "e": 1.12
+  },
+  {
+   "w": "Devolve.",
+   "s": 1.18,
+   "e": 1.84
+  }
+ ],
+ "caption": "Que legal. Devolve.",
+ "listen": {
+  "heard": "Que legal! Devolve.",
+  "missing": [],
+  "audio": [],
+  "takes": 1
+ }
+}

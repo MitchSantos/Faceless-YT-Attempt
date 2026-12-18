@@ -1,0 +1,57 @@
+{
+ "who": "pip",
+ "text": "[excited] Moss! Eu achei um cubo brilhante no parque!",
+ "tts": "[excited] Moss! Eu achei um cubo brilhante no parque! ...",
+ "file": "assets/vo/pip-d97eb337f58e.mp3",
+ "duration": 2.586,
+ "speech_end": 2.48,
+ "words": [
+  {
+   "w": "Moss!",
+   "s": 0.403,
+   "e": 0.6
+  },
+  {
+   "w": "Eu",
+   "s": 0.64,
+   "e": 0.72
+  },
+  {
+   "w": "achei",
+   "s": 0.768,
+   "e": 1.0
+  },
+  {
+   "w": "um",
+   "s": 1.013,
+   "e": 1.04
+  },
+  {
+   "w": "cubo",
+   "s": 1.08,
+   "e": 1.28
+  },
+  {
+   "w": "brilhante",
+   "s": 1.307,
+   "e": 1.76
+  },
+  {
+   "w": "no",
+   "s": 1.787,
+   "e": 1.84
+  },
+  {
+   "w": "parque!",
+   "s": 1.92,
+   "e": 2.48
+  }
+ ],
+ "caption": "Moss! Eu achei um cubo brilhante no parque!",
+ "listen": {
+  "heard": "Móss, eu achei um cubo brilhante no parque!",
+  "missing": [],
+  "audio": [],
+  "takes": 3
+ }
+}

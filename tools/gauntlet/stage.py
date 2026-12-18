@@ -166,7 +166,15 @@ def stage(script: dict, feedback: str | None = None, tries: int = 3, model: str 
     if errs:
         return {"stage": None, "errors": errs, "unstageable": []}
     ids = [c["id"] for c in base["cast"]]
-    user = (llm.fence("script", numbered(script)) + f"\nCAST IDS ON SET: {ids}\nSET: {base['set']}: {setlist.get(base['set'])['desc']}\nPLACES ON THIS SET: {sorted(setlist.places(base['set']))}\nNumber of beats: {len(base['beats'])} (#0-#{len(base['beats']) - 1}).\n")
+    card = script.get("story_card")
+    story = ""
+    if card:   # the stager serves the story: every turn's visible effect must actually be seen
+        story = llm.fence("story", json.dumps(card, ensure_ascii=False, indent=1)) + (
+            "\nEach turn's visible_effect must be ON SCREEN in its beat, in a shot ON the character it happens to. "
+            "Show the rule clearly the first time it is used. Don't add falls, pops or effects the story doesn't need: "
+            "Bop pops knock flat anyone within 1 m (step back within 1.6 m), so keep others away unless the script wants it. "
+            "Nobody walks off or turns their back while saying their own line.\n")
+    user = (story + llm.fence("script", numbered(script)) + f"\nCAST IDS ON SET: {ids}\nSET: {base['set']}: {setlist.get(base['set'])['desc']}\nPLACES ON THIS SET: {sorted(setlist.places(base['set']))}\nNumber of beats: {len(base['beats'])} (#0-#{len(base['beats']) - 1}).\n")
     if feedback:
         user += "\n" + llm.fence("notes-from-the-frame-review-of-the-last-render", feedback) + "\nRe-stage to fix these notes.\n"
     user += "\nStage every beat."

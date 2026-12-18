@@ -216,9 +216,13 @@ def build(tl: dict, seed: int = 7):
                 fx.append({"do": "_pop", "who": who, "t": t})
                 # the poof rule: anyone close gets knocked flat (unless the stage already says so)
                 for cid, ch in actors.items():
-                    near = (ch.root.location.xy - p.root.location.xy).length < 1.6
-                    told = any(x["who"] == cid and x["do"] == "knocked_over" and abs(x["t"] - t) < 0.4 for x in tl["acts"])
-                    if near and not told and not getattr(ch, "_stand", None):
+                    dist = (ch.root.location.xy - p.root.location.xy).length
+                    near = dist < 1.6
+                    told = any(x["who"] == cid and x["do"] in ("knocked_over", "step_back") and abs(x["t"] - t) < 0.4
+                               for x in tl["acts"])
+                    if near and not told and not getattr(ch, "_stand", None) and dist >= 1.0:
+                        ch.step_back(t + 0.03)   # one effect, one meaning: only the person right next to Bop falls
+                    elif near and not told and not getattr(ch, "_stand", None):
                         ch.knocked_over(t + 0.03)
                         fx.append({"do": "_fall", "who": cid, "t": t + 0.03})
                         ch.hair_frazzle(t + 0.03)

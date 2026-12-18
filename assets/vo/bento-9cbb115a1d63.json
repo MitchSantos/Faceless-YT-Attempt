@@ -1,0 +1,52 @@
+{
+ "who": "bento",
+ "text": "[angry] Ei! Esse cubo é da minha venda!",
+ "tts": "[angry] Ei! Esse cubo é da minha venda! ...",
+ "file": "assets/vo/bento-9cbb115a1d63.mp3",
+ "duration": 3.344,
+ "speech_end": 2.96,
+ "words": [
+  {
+   "w": "Ei!",
+   "s": 0.29,
+   "e": 0.56
+  },
+  {
+   "w": "Esse",
+   "s": 0.747,
+   "e": 1.2
+  },
+  {
+   "w": "cubo",
+   "s": 1.3,
+   "e": 1.64
+  },
+  {
+   "w": "é",
+   "s": 1.66,
+   "e": 1.68
+  },
+  {
+   "w": "da",
+   "s": 1.733,
+   "e": 1.84
+  },
+  {
+   "w": "minha",
+   "s": 1.907,
+   "e": 2.24
+  },
+  {
+   "w": "venda!",
+   "s": 2.347,
+   "e": 2.96
+  }
+ ],
+ "caption": "Ei! Esse cubo é da minha venda!",
+ "listen": {
+  "heard": "Ei, esse cubo é da minha venda.",
+  "missing": [],
+  "audio": [],
+  "takes": 1
+ }
+}

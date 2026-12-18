@@ -1,0 +1,62 @@
+{
+ "who": "pip",
+ "text": "[nervous] Ah... é seu? Eu... só tava segurando pra você.",
+ "tts": "[nervous] Ah... é seu? Eu... só tava segurando pra você. ...",
+ "file": "assets/vo/pip-a4cc2de7b0bd.mp3",
+ "duration": 4.153,
+ "speech_end": 3.76,
+ "words": [
+  {
+   "w": "Ah...",
+   "s": 0.208,
+   "e": 0.88
+  },
+  {
+   "w": "é",
+   "s": 0.92,
+   "e": 0.96
+  },
+  {
+   "w": "seu?",
+   "s": 1.08,
+   "e": 1.84
+  },
+  {
+   "w": "Eu...",
+   "s": 1.973,
+   "e": 2.48
+  },
+  {
+   "w": "só",
+   "s": 2.507,
+   "e": 2.56
+  },
+  {
+   "w": "tava",
+   "s": 2.6,
+   "e": 2.8
+  },
+  {
+   "w": "segurando",
+   "s": 2.84,
+   "e": 3.2
+  },
+  {
+   "w": "pra",
+   "s": 3.24,
+   "e": 3.36
+  },
+  {
+   "w": "você.",
+   "s": 3.424,
+   "e": 3.76
+  }
+ ],
+ "caption": "Ah... é seu? Eu... só tava segurando pra você.",
+ "listen": {
+  "heard": "Ah, é seu? Eu só tava segurando pra você.",
+  "missing": [],
+  "audio": [],
+  "takes": 1
+ }
+}
