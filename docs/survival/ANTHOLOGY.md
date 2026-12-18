@@ -23,23 +23,39 @@ Never two episodes of the same world in a row once there are three worlds runnin
 3. The loop: the last line leads back into the first image (occasionally, once 1 and 2 are working).
 Never all three in one episode.
 
-## World 1: "Os Girassóis" / "The Sunflowers" (running story)
+## World 1: "Os Girassóis" / "The Sunflowers" (running story, set in a big city)
+Look: realistic, cinematic (owner's decision, Dec 18). Not the ink-noir look of the earlier stills.
 - The infected are driven by a plant growing through them. It feeds on sunlight. By day they are fast and
   they all turn their faces to follow the sun, like a field of sunflowers. That image is the series' signature.
 - In the dark they stop: standing, rooted, eyes open. Humanity now lives at night and hides in dark places
   by day. Sunrise is the deadline in every episode. Clouds slow them. Strong lamps wake the ones nearby.
-- Survivor: Elias, a lighthouse keeper (beanie, mustard raincoat, grey beard) and his dog Nemo (grey, one white
-  ear, red collar). Irony at the core: a man whose job was to keep a light on must now keep it off.
+- Protagonist (proposal, to be confirmed): Caio, 24, a delivery rider who knows every street of the city.
+  Strong, athletic, short dark hair, a small scar through the left eyebrow, olive bomber jacket over a white
+  T-shirt, dark jeans, a plain grey courier backpack (no logos). Calm under pressure, talks little.
 - Arc (each episode still stands alone):
-  1. "Blackout rules": Elias paints the last window black before dawn. We learn the rule by watching him.
-  2. "The field": crossing a road at night between hundreds of standing figures. Nemo growls at one.
-  3. "Clouds": a storm day makes people careless. The sun comes out for forty seconds.
-  4. "Full moon": Elias goes out as always. The figures are swaying. One takes a step. He looks up.
+  1. "Meio-dia" / "Noon": a packed square at midday. It starts. Caio runs, and ends up in a metro
+     station as the power dies. The ones chasing him stop at the edge of the dark. He does not know why.
+  2. "A primeira noite" / "First night": he comes up after sunset. The streets are full of people standing
+     still, all facing east. Waiting.
+  3. "Ela" / "Her": a second survivor, already living by the rule he has not understood yet.
+  4. "Nuvens" / "Clouds": a storm day makes people careless. The sun comes out for forty seconds.
+  5. "Lua cheia" / "Full moon": they go out as always. The figures are swaying. One takes a step.
      (Moonlight is reflected sunlight, far weaker: they move slowly, but they move.)
-  5. "The lamp": someone has been running grow lamps in a cellar. Why would anyone keep them awake?
-  6. "The lighthouse": the only light for miles could draw every one of them away from a town. Or to him.
-- Planted details to use later: sunflower seeds in Elias's pocket; Nemo never barks at night; a calendar
-  with moon phases crossed out by someone who lived there before.
+  6. "A lâmpada" / "The lamp": someone is running grow lamps in a cellar. Why keep them awake?
+- Planted details to use later: sunflowers in a flower stall in episode 1; a street dog that never barks
+  at night; a wall calendar with the moon phases circled.
+
+### Episode 1 story card: "Meio-dia" / "Noon"
+- Who: Caio, on a delivery, crossing the busiest square in the city. Where/when: 12:00, full sun.
+- The rule (not explained yet): they need light.
+- Goal: get out of the open. The turn: the only way out is down, into a metro station going dark.
+- Last line: "They stopped where the light stopped. He would spend the night working out why."
+- Narration (EN, about 85 words): "At noon, the square was full. At 12:01, a man by the fountain turned
+  his face up to the sun and did not look away. Then a woman. Then forty people. Caio was halfway across
+  when the first one ran at him. He did not fight. He ran: past the flower stall, down the metro stairs,
+  as the lights below went out one by one. He stopped in the dark, out of breath. Behind him, on the
+  stairs, they stood in the last strip of sunlight. They stopped where the light stopped. He would spend
+  the night working out why."
 
 ## World 2: "Depois do clarão" / "After the Flash" (one-offs and short runs)
 Years after the bombs. A sealed shelter, rationed air, rules painted on walls, the surface unknown.
@@ -51,7 +67,8 @@ Desert highways, fuel as money, patched vehicles, convoys. Situations: a trade t
 map with a town nobody remembers; the engine noise that follows at the same distance all night.
 
 ## World 4: "Sozinho" / "Alone" (one-offs)
-One person, one place, long after everyone left: a flooded city, a mountain station, a ship.
+One person, one place, long after everyone left: a flooded city, a mountain station, a ship, a lighthouse
+(Elias the keeper and his dog Nemo from the earlier tests can live here).
 Situations: fresh footprints; a light in a window across the water; a clock that someone keeps winding.
 
 ## How an episode is made (the chain)
