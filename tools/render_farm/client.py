@@ -31,10 +31,20 @@ def _url() -> str:
     return u.rstrip("/")
 
 
+TOKEN_FILE = Path.home() / ".config/cubopolis/render_token"   # local only, never in the repo; read on every call
+
+
+def _token() -> str:
+    """Every deploy rotates the token: a file read per request lets a long run pick up the new one."""
+    if TOKEN_FILE.exists():
+        return TOKEN_FILE.read_text().strip()
+    return os.environ.get("RENDER_TOKEN", "proxy-injected")
+
+
 def _req(method: str, path: str, body: dict | None = None, timeout: int = 120) -> bytes:
     data = json.dumps(body).encode() if body is not None else None
     r = urllib.request.Request(_url() + path, data=data, method=method, headers={
-        "Content-Type": "application/json", "X-Render-Token": os.environ.get("RENDER_TOKEN", "proxy-injected")})
+        "Content-Type": "application/json", "X-Render-Token": _token()})
     with urllib.request.urlopen(r, timeout=timeout) as resp:
         return resp.read()
 
