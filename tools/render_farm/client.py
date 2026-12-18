@@ -48,7 +48,7 @@ def available() -> bool:
 
 
 def run(timeline: dict, mode: str = "video", res: str = "540x960", samples: int = 16, engine: str = "cycles",
-        chunk: int = 150, log=print, poll: int = 15, max_wait: int = 2700) -> bytes:
+        chunk: int = 85, log=print, poll: int = 15, max_wait: int = 2700) -> bytes:
     sub = json.loads(_req("POST", "/submit", {"mode": mode, "timeline": timeline, "res": res, "samples": samples,
                                               "engine": engine, "chunk": chunk}))
     job = sub["job"]

@@ -135,6 +135,7 @@ def render_stills(job: str, res: str, samples: int, engine: str) -> str:
 @app.function(image=gpu_image, timeout=JOB_TIMEOUT, scaledown_window=10, volumes={JOBS: vol})
 def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int) -> None:
     jd = _job(job)
+    vol.reload()
     try:
         if mode == "stills":
             render_stills.remote(job, res, samples, engine)
@@ -192,6 +193,7 @@ def web():
         job = uuid.uuid4().hex[:12]
         jd = _job(job)
         (jd / "timeline.json").write_text(json.dumps(b["timeline"]))
+        vol.commit()   # the job runs in another container: it must see the timeline before it starts
         call = run_job.spawn(job, b.get("mode", "video"), b.get("res", "720x1280"), int(b.get("samples", 16)),
                              b.get("engine", "cycles"), int(b.get("chunk", 150)))
         (jd / "started").write_text(call.object_id)
