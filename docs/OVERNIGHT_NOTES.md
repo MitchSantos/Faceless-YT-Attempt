@@ -80,19 +80,42 @@ The editor still rated it 6-7/10 and contradicted itself between rounds. I rende
 anyway (flagged `--allow-unshipped`), because the real test is whether a cold viewer can retell it
 from the video. See `episodes/o-bop-estoura-quando-algu-m-mente/report.md`.
 
-RESULT_PLACEHOLDER
+**Cold-viewer results.** Three isolated viewers watch the draft and retell it. A judge compares each
+retelling to the story card. A pass needs 2 of 3.
+
+| Render | Result | What changed / what they still missed |
+|---|---|---|
+| 1 | 0/3 | Lost early; the rule wasn't clear |
+| 2 | 0/3 | Endings now match 2/3 |
+| 3 | 0/3 | Turn 1 reads; the "horrível" pop was filmed from behind Pip, so nobody linked it to the lie |
+| 4 | 0/3 | **All 3 now state the rule correctly** ("Bop is a lie detector"). Bop is shown in the hook. Pip's face is in the frame when it pops |
+
+What still fails after render 4:
+1. Viewers think *Pip* says "Eu sou um dinossauro" (it's Lumi). Her line needs her face, on her own shot.
+2. They still read "Sou um inventor HORRÍVEL" as true. The pop lands 0.6 s after the line, and "Pera... EU
+   SOU BOM?!" starts right after it, so the pop gets read as part of the next beat. Next fix: the pop
+   lands on the last word, with a beat of silence before the next line.
+3. Nobody notices Bop swelling before Lumi's "...mais ou menos". It needs a dedicated shot on Bop.
+4. The hook is still misheard as "vou à pistola" by speech-to-text. Possibly a voice re-take.
+
+This is a story-clarity problem now, not a broken-camera problem. Each render fixes the specific things the
+viewers name.
+
 
 ## Needs you
 
-1. **Render farm approval.** The farm is deployed on Modal and the caps are in place:
+1. **Render farm: working (thanks for approving).** It runs on Modal GPUs (L40S) and has these caps:
    - $15/month
    - $4/day
    - $2.50/job
    - preview resolution only
 
-   This sandbox just needs permission to reach `mitchsantos--render.us-east.modal.run`. I've asked for it
-   (an approval prompt in the app). Once approved, drafts take minutes instead of the ~80 min a 27 s
-   draft takes on this CPU.
+   The full 27 s draft takes **3 minutes instead of ~70 on this CPU**, at twice the samples, for about
+   $0.42. Total spent so far: $0.56. I fixed 4 farm bugs along the way:
+   - the submit endpoint rejected every request;
+   - the motion clips were missing from the image;
+   - the OptiX denoiser failed, so it now uses OpenImageDenoise;
+   - a job could start before its timeline was saved.
 2. **Moss's name.** Text-to-speech says "Moss" and speech-to-text hears Moço / Boss / Vamos. I tried 4
    spellings and none came through reliably. Either listen and tell me if it sounds right to you, or
    we rename him to something unambiguous in Portuguese (e.g. "Musgo" is the literal meaning).
