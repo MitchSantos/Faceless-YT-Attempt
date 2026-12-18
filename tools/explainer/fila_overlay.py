@@ -1,4 +1,4 @@
-"""fila.py frames (12 fps) + labels.json -> finished 24 fps vertical clip: title, captions, tags, counters, sound.
+"""fila.py frames (24 fps) + labels.json -> finished 24 fps vertical clip: title, captions, tags, counters, sound.
 
   python tools/explainer/fila_overlay.py FRAMES_DIR OUT.mp4 [MUSIC.wav]
 """

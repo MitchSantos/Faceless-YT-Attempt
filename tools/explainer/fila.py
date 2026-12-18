@@ -1,8 +1,8 @@
-"""CuboLab pilot: "Por que a outra fila sempre anda mais rápido?" (clay look, animated on twos).
+"""CuboLab pilot: "Por que a outra fila sempre anda mais rápido?" (clay look, smooth 24 fps).
 
 A small queue simulation drives blocky clay people through three checkouts, then through one shared line.
     python tools/explainer/fila.py OUT_DIR [--frames a-b] [--res 720x1280] [--samples 24] [--still N] [--labels-only]
-Writes f_0001.png ... (12 fps) and labels.json for fila_overlay.py.
+Writes f_0001.png ... (24 fps) and labels.json for fila_overlay.py.
 """
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import style_frames as sf  # noqa: E402
 
-FPS = 12                      # animation rate ("on twos"); the final video is 24 fps
+FPS = 24
 T_STALL, T_WHY, T_SIM, T_FIX, T_RECAP, END = 3.0, 14.0, 22.0, 32.0, 43.5, 47.5
 LAPSE = 6                     # time-lapse speed between T_SIM and T_FIX
 DT = 1 / FPS
 LANES = (-1.95, 0.0, 1.95)
 STAND = 0.12                  # customers stand this far right of the lane centre
 TILL_Y, GAP, EXIT_Y, AISLE_Y = -2.55, 0.85, -3.85, 3.0
-SPEED = 1.9
+SPEED = 2.4
 SINGLE = [Vector((STAND, -1.25)), Vector((STAND, 2.75)), Vector((2.75, 2.75))]   # the shared line's path
 SGAP = 0.68
 N_RIGS = 34
@@ -114,7 +114,7 @@ class Sim:
             else:
                 tgt = Vector((LANES[p.lane] + STAND, EXIT_Y))
             d = tgt - p.pos
-            step = SPEED * DT
+            step = min(SPEED * DT, max(d.length * 0.3, 0.015))      # ease into the stop
             p.moving = d.length > 0.03
             if d.length <= step:
                 p.pos = tgt.copy()
@@ -128,9 +128,10 @@ class Sim:
                     p.state = "out"
             else:
                 p.pos += d.normalized() * step
-                p.heading = d.normalized()
+                want = d.normalized()
+                p.heading = (p.heading * 0.75 + want * 0.25).normalized() if (p.heading + want).length > 0.2 else want
             if not p.moving and p.state in ("queue", "till"):
-                p.heading = Vector((0, -1))
+                p.heading = (p.heading * 0.8 + Vector((0, -1)) * 0.2).normalized()
 
 
 def simulate():
@@ -457,31 +458,33 @@ def apply(sc, O, frames, i):
             root.scale = (0, 0, 0)
             continue
         s = r["size"] * (p["s"] * (1.15 if 0 < p["s"] < 1 else 1.0))
-        hop = 0.07 if (p["moving"] and i % 2) else 0.0
+        cyc = math.sin(t * 2 * math.pi * 2.6)
+        hop = 0.06 * abs(cyc) if p["moving"] else 0.0
         rot = math.atan2(p["hy"], p["hx"]) + math.pi / 2 + r["jitter"]
         annoyed = False
         if k == 0:
             you_xy = (p["x"], p["y"])
             if p["state"] == "queue" and not p["moving"] and p["wait"] > 4.5 and fr["phase"] == "lanes":
                 annoyed = True
-                rot += 0.55 * round(math.sin(p["wait"] * 1.9))        # glances at the other queues
-                hop = 0.09 if int(p["wait"] * FPS) % 14 in (0, 1) else 0.0
-            parts["arrow"].location.z = 1.62 + (0.06 if (i // 3) % 2 else 0.0)
+                rot += 0.55 * max(-1.0, min(1.0, 2.2 * math.sin(p["wait"] * 1.9)))   # glances at the other queues
+                ph = p["wait"] % 1.3
+                hop = 0.10 * math.sin(math.pi * ph / 0.28) if ph < 0.28 else 0.0
+            parts["arrow"].location.z = 1.65 + 0.05 * math.sin(t * 5.0)
             parts["ring"].location.z = -hop / max(s, 0.01)
         root.location = (p["x"], p["y"], 0.03 + hop)
         root.rotation_euler.z = rot
         root.scale = (s, s, s)
         up = 0.06 if p["moving"] else 0.0
-        parts["legL"].location.z = 0.15 + (up if i % 2 else 0.0)
-        parts["legR"].location.z = 0.15 + (0.0 if i % 2 else up)
+        parts["legL"].location.z = 0.15 + up * max(0.0, cyc)
+        parts["legR"].location.z = 0.15 + up * max(0.0, -cyc)
         for e in ("eyeL", "eyeR"):
             parts[e].scale.z = 0.3 if annoyed else 1.0
     for l in range(3):
         stuck = fr["stuck"][l]
-        O["lamps"][l].color = RED if (stuck and (fr["phase"] == "lapse" or (i // 3) % 2 == 0)) else WARM
+        O["lamps"][l].color = RED if (stuck and (fr["phase"] == "lapse" or (t * 2.0) % 1.0 < 0.5)) else WARM
         m = O["marks"][l]
         m.scale = (1, 1, 1) if stuck else (0, 0, 0)
-        m.location.z = 2.25 + (0.07 if (i // 3) % 2 else 0.0)
+        m.location.z = 2.28 + 0.06 * math.sin(t * 5.0)
     show = fr["phase"] == "single"
     for o in O["posts"]:
         o.scale = (1, 1, 1) if show else (0, 0, 0)
