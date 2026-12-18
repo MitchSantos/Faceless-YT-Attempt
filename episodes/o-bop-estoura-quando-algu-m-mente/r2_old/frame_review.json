@@ -1,0 +1,83 @@
+{
+ "first_impression": "A close shot of Pip pointing, with a blurry green blob (Bop) cut off in the bottom-left corner. At 1.0s it cuts wide and Pip becomes a small figure. The \"Bop pops if you lie\" setup gets across, but the first second has no strong image to hook on. Pip's face shows for only half a second before it cuts away.",
+ "swipe_second": 9.5,
+ "issues": [
+  {
+   "t": 3,
+   "problem": "Lumi says \"Tá. Eu sou um dinossauro\" (2.3–4.3s), but the camera sits over Pip's shoulder and his arm hides her completely. We never see the face telling the lie that sets off the first pop, so the gag's setup is lost.",
+   "fix": "Cut to a medium close-up on Lumi, angled from Pip's side so the Bop is in the lower corner of the frame. Hold it through her line, then cut wide on the pop at 4.5.",
+   "severity": "major"
+  },
+  {
+   "t": 7,
+   "problem": "Pip says \"Viu? FUNCIONA! E meu robô tá prontinho\" (5.6–8.8s) while lying tiny in the background behind Lumi's back. His face can't be read, and the same wide shot stays on screen almost unchanged from 6.0 to 8.0.",
+   "fix": "Cut to a low close-up of Pip getting up off the floor, covered in confetti, and saying the line to camera. Use Lumi's reverse shot only for a short reaction.",
+   "severity": "major"
+  },
+  {
+   "t": 10,
+   "problem": "For \"falta SÓ um parafusinho\" we see only the back of Pip's head and his shoulder. Nobody can see him speaking, and the lie that causes the second pop has no visible face behind it.",
+   "fix": "Show the same moment from the front: a medium shot of Pip with the robot behind him, so we see his face as he tells the lie.",
+   "severity": "major"
+  },
+  {
+   "t": 12.5,
+   "problem": "The low angle cuts off the top of Pip's head and his eyes at the frame edge during \"Tá bom, tá bom!\" The same framing comes back at 19.0–20.0 for \"Sou o melhor inventor\", with his head cut off again, and it plays as a repeat of the earlier shot.",
+   "fix": "Tilt up or widen so his whole head fits in the frame. At 19.0, use a new angle (for example a push-in close-up) so it doesn't look like the 11.5 shot again.",
+   "severity": "major"
+  },
+  {
+   "t": 16,
+   "problem": "The punchline pop for \"inventor HORRÍVEL\" is shot at floor level on a blurry pink object. You can't tell what popped or where the Bop is. This is the twist that makes Pip realize \"Eu sou bom?!\", and it doesn't read.",
+   "fix": "Cut to a wide two-shot with Pip and the Bop both clearly in frame, so we see the Bop burst right after his line. Then cut to a close-up of Pip's surprised face.",
+   "severity": "major"
+  },
+  {
+   "t": 22.5,
+   "problem": "During Lumi's line \"Ó... você até que manda bem\", the camera looks straight down at her lying on the floor with her head sideways, and the captions \"VOCÊ\" and \"MANDA\" sit right over her face. At 25.0, \"...MAIS\" covers her face again. The payoff line has no readable face.",
+   "fix": "Move the captions to the lower third, below her head. Use a side close-up at her eye level so her face reads upright on the phone screen.",
+   "severity": "major"
+  }
+ ],
+ "best_moment": 14.5,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 3,
+   "problem": "Lumi says \"Tá. Eu sou um dinossauro\" (2.3–4.3s), but the camera sits over Pip's shoulder and his arm hides her completely. We never see the face telling the lie that sets off the first pop, so the gag's setup is lost.",
+   "fix": "Cut to a medium close-up on Lumi, angled from Pip's side so the Bop is in the lower corner of the frame. Hold it through her line, then cut wide on the pop at 4.5.",
+   "severity": "major"
+  },
+  {
+   "t": 7,
+   "problem": "Pip says \"Viu? FUNCIONA! E meu robô tá prontinho\" (5.6–8.8s) while lying tiny in the background behind Lumi's back. His face can't be read, and the same wide shot stays on screen almost unchanged from 6.0 to 8.0.",
+   "fix": "Cut to a low close-up of Pip getting up off the floor, covered in confetti, and saying the line to camera. Use Lumi's reverse shot only for a short reaction.",
+   "severity": "major"
+  },
+  {
+   "t": 10,
+   "problem": "For \"falta SÓ um parafusinho\" we see only the back of Pip's head and his shoulder. Nobody can see him speaking, and the lie that causes the second pop has no visible face behind it.",
+   "fix": "Show the same moment from the front: a medium shot of Pip with the robot behind him, so we see his face as he tells the lie.",
+   "severity": "major"
+  },
+  {
+   "t": 12.5,
+   "problem": "The low angle cuts off the top of Pip's head and his eyes at the frame edge during \"Tá bom, tá bom!\" The same framing comes back at 19.0–20.0 for \"Sou o melhor inventor\", with his head cut off again, and it plays as a repeat of the earlier shot.",
+   "fix": "Tilt up or widen so his whole head fits in the frame. At 19.0, use a new angle (for example a push-in close-up) so it doesn't look like the 11.5 shot again.",
+   "severity": "major"
+  },
+  {
+   "t": 16,
+   "problem": "The punchline pop for \"inventor HORRÍVEL\" is shot at floor level on a blurry pink object. You can't tell what popped or where the Bop is. This is the twist that makes Pip realize \"Eu sou bom?!\", and it doesn't read.",
+   "fix": "Cut to a wide two-shot with Pip and the Bop both clearly in frame, so we see the Bop burst right after his line. Then cut to a close-up of Pip's surprised face.",
+   "severity": "major"
+  },
+  {
+   "t": 22.5,
+   "problem": "During Lumi's line \"Ó... você até que manda bem\", the camera looks straight down at her lying on the floor with her head sideways, and the captions \"VOCÊ\" and \"MANDA\" sit right over her face. At 25.0, \"...MAIS\" covers her face again. The payoff line has no readable face.",
+   "fix": "Move the captions to the lower third, below her head. Use a side close-up at her eye level so her face reads upright on the phone screen.",
+   "severity": "major"
+  }
+ ]
+}

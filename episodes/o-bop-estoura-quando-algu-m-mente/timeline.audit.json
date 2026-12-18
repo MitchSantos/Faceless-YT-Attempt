@@ -10,12 +10,10 @@
   "who": "lumi",
   "caption": "Tá. Eu sou um dinossauro.",
   "problems": [
-   "2.4s speaker blocked (s02_two_lumi)",
-   "2.7s speaker blocked (s02_two_lumi)",
-   "3.0s speaker blocked (s02_two_lumi)",
-   "3.3s speaker blocked (s02_two_lumi)",
-   "3.6s speaker blocked (s02_two_lumi)",
-   "3.9s speaker blocked (s02_two_lumi)"
+   "3.0s speaker blocked (s02_wide_lumi)",
+   "3.3s speaker blocked (s02_wide_lumi)",
+   "3.6s speaker blocked (s02_wide_lumi)",
+   "4.2s speaker blocked (s02_wide_lumi)"
   ]
  },
  {
@@ -28,13 +26,18 @@
   "t0": 7.059,
   "who": "pip",
   "caption": "E meu robô tá prontinho!",
-  "problems": []
+  "problems": [
+   "8.4s speaker blocked (s04_wide_pip)",
+   "8.7s speaker blocked (s04_wide_pip)"
+  ]
  },
  {
   "t0": 9.167,
   "who": "pip",
   "caption": "Tá, falta SÓ um parafusinho!",
-  "problems": []
+  "problems": [
+   "9.3s speaker faces away (178 deg, s05_wide_pip)"
+  ]
  },
  {
   "t0": 11.515,

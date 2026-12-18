@@ -1,0 +1,545 @@
+{
+ "title": "O Bop estoura quando alguém mente",
+ "set": "workshop",
+ "mode": "comedy",
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "lumi",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "who": "pip",
+   "line": "[proud] Se mentir, o Bop ESTOURA!",
+   "keyword": "ESTOURA",
+   "hold": 0.2,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.2,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 0,
+     "hold": 1.8
+    },
+    {
+     "who": "bop",
+     "do": "blink",
+     "at": 0.5
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "who": "lumi",
+   "line": "[deadpan] Tá. Eu sou um dinossauro.",
+   "keyword": "dinossauro",
+   "shot": {
+    "kind": "two",
+    "on": "lumi",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "walk",
+     "arg": "bop",
+     "at": 0,
+     "dur": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "lumi",
+     "at": 0.1
+    },
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "pip",
+     "at": 0.6
+    },
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.7
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1.2,
+     "dur": 0.6
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 1.3
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 1.8,
+     "back": 0.6
+    }
+   ],
+   "shake": 1.8
+  },
+  {
+   "who": null,
+   "dur": 0.8,
+   "shot": {
+    "kind": "reaction",
+    "on": "lumi",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "get_up",
+     "at": 0.1
+    },
+    {
+     "who": "lumi",
+     "do": "blink",
+     "at": 0.45
+    },
+    {
+     "who": "lumi",
+     "do": "blink",
+     "at": 0.65
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "at": 0.2
+    },
+    {
+     "name": "squeak",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[excited] Viu? FUNCIONA!",
+   "keyword": "Funciona",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "lumi",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0,
+     "hold": 0.8
+    },
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[excited] E meu robô tá prontinho!",
+   "keyword": "prontinho",
+   "hold": 0.2,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "robot",
+     "at": 0,
+     "dur": 1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.4
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.9
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "present",
+     "at": 1,
+     "hold": 0.9
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1.3,
+     "dur": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 1.9,
+     "back": 1
+    }
+   ],
+   "shake": 1.9
+  },
+  {
+   "who": "pip",
+   "line": "[shouting] Tá, falta SÓ um parafusinho!",
+   "keyword": "pedacinho",
+   "hold": 0.4,
+   "shot": {
+    "kind": "medium",
+    "on": "pip",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.5,
+     "hold": 1.4
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.9,
+     "dur": 1.2
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 2.1,
+     "back": 1.2
+    },
+    {
+     "who": "bop",
+     "do": "ring",
+     "arg": "white",
+     "at": 2.1
+    }
+   ],
+   "shake": 2.1
+  },
+  {
+   "who": "pip",
+   "line": "[sighs] Tá bom, tá bom! Sou um inventor HORRÍVEL.",
+   "keyword": "HORRÍVEL",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.4
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "lumi",
+     "at": 0.6
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "shrug",
+     "at": 0.7,
+     "hold": 1.8
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 1.0,
+   "shot": {
+    "kind": "close",
+    "on": "bop",
+    "side": 0.3,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0,
+     "dur": 0.5
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.5,
+     "back": 1
+    }
+   ],
+   "shake": 0.5
+  },
+  {
+   "who": "pip",
+   "line": "[whispers] [excited] Pera... EU SOU BOM?!",
+   "keyword": "horrível",
+   "hold": 0.2,
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "blink",
+     "at": 0.1
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0.6
+    },
+    {
+     "who": "pip",
+     "do": "jump",
+     "at": 1.1
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 1.3
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[shouting] Sou o melhor inventor do mundo!",
+   "keyword": "melhor",
+   "hold": 0.5,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 0,
+     "hold": 2.2
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.4,
+     "dur": 1.9
+    },
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 2.3,
+     "back": 1
+    },
+    {
+     "who": "pip",
+     "do": "flash",
+     "at": 2.3
+    },
+    {
+     "who": "bop",
+     "do": "ring",
+     "arg": "gold",
+     "at": 2.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-fanfare-short",
+     "at": 0.1
+    }
+   ],
+   "shake": 2.3
+  },
+  {
+   "who": "lumi",
+   "line": "[deadpan] Ó... você até que manda bem.",
+   "keyword": "bom",
+   "shot": {
+    "kind": "close",
+    "on": "lumi",
+    "side": 0.4,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "pip",
+     "at": 0
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.6,
+     "dur": 1.9
+    }
+   ],
+   "react": "bop"
+  },
+  {
+   "who": null,
+   "dur": 1.0,
+   "shot": {
+    "kind": "two",
+    "on": "bop",
+    "side": -0.3,
+    "push": 0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0,
+     "dur": 1
+    },
+    {
+     "who": "lumi",
+     "do": "look",
+     "arg": "bop",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bop",
+     "at": 0.15
+    },
+    {
+     "who": "lumi",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock-tick",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "who": "lumi",
+   "line": "[deadpan] ...Mais ou menos.",
+   "keyword": "Razoável",
+   "hold": 0.8,
+   "shot": {
+    "kind": "close",
+    "on": "bop",
+    "side": 0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "deflate",
+     "at": 1,
+     "dur": 0.5
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide-down",
+     "at": 1
+    },
+    {
+     "name": "squeak",
+     "at": 1.7
+    }
+   ],
+   "punch": true
+  }
+ ],
+ "tail": 0.7,
+ "music": "music-funky-house"
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import math
 import os as _os
+import re
 import json
 import random
 import sys
@@ -479,10 +480,16 @@ def build(tl: dict, seed: int = 7):
                     sc.frame_set(B.sec(te - 0.05))
                     if not framed(subject_pt(who, te - 0.05), pos, aim, kind, margin=0.9):
                         return False
+            if s.get("_liar") in actors:
+                tl_ = s["_liar_t"]
+                sc.frame_set(B.sec(tl_))
+                if not framed(live_head(s["_liar"], tl_), pos, aim, kind, margin=0.85) or \
+                        face_angle(s["_liar"], pos) > 70:
+                    return False
             if on in props and kind != "wide":
                 tm = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
                 sc.frame_set(B.sec(tm))
-                if props[on].root.scale.x > 0.2 and face_angle(on, pos) > 80:
+                if props[on].root.scale.x > 0.2 and not s.get("_liar") and face_angle(on, pos) > 80:
                     return False
         speak_t = set(s.get("_speak_t") or [])
         for ts in sorted({s["t0"] + 0.05, s["t0"] + (s["t1"] - s["t0"]) / 2, s["t1"] - 0.05} | speak_t):
@@ -559,6 +566,32 @@ def build(tl: dict, seed: int = 7):
         s["_events"] = ev
         if RULES and ev and s["on"] != "group" and s["kind"] in ("close", "reaction", "low", "medium"):
             s["kind"], s["_with"] = "two", ev[0][0]
+        # RULE 8: a pop is the PROOF of a lie: the face of whoever just spoke must be in the same frame, facing us,
+        # when it pops. Render 3 filmed the "horrivel" pop on Bop from behind the liar and nobody linked the two.
+        pops = [x["t"] for x in tl["acts"] if x["do"] == "pop" and x["who"] == s["on"] and s["t0"] - 0.1 <= x["t"] <= s["t1"]]
+        if RULES and pops and s["on"] in props:
+            prev = [ln for ln in tl["lines"] if ln["who"] in actors and ln["t1"] <= pops[0] + 0.2 and pops[0] - ln["t1"] < 2.0]
+            if prev:
+                liar = max(prev, key=lambda ln: ln["t1"])["who"]
+                s["_liar"], s["_liar_t"] = liar, pops[0] - 0.1
+                if s["kind"] in ("close", "reaction", "low", "medium"):
+                    s["kind"], s["_with"] = "two", liar
+
+    # RULE 9: a line that NAMES a prop ("se mentir, o Bop ESTOURA!") shows that prop with the speaker: viewers never
+    # learned what Bop was because the hook was a close-up of Pip with Bop cut off at the frame edge.
+    for s in tl["shots"]:
+        sp = s.get("_speaker")
+        if not (RULES and sp in actors and s["on"] == sp and s["kind"] in ("close", "reaction", "medium")):
+            continue
+        for ln in tl["lines"]:
+            if ln["who"] != sp or ln["t1"] < s["t0"] or ln["t0"] > s["t1"]:
+                continue
+            named = [pid for pid in props if pid.lower() in re.findall(r"\w+", ln["caption"].lower())]
+            if named:
+                te = max(s["t0"], ln["t0"]) + 0.3
+                s["kind"], s["_with"] = "two", named[0]
+                s["_events"] = s.get("_events", []) + [(named[0], te + 0.05)]
+                break
 
     def parts_of(cid):
         return [ob for ob in sc.objects if ob.type == "MESH" and ob.name.startswith(f"{cid}_")]
@@ -610,8 +643,9 @@ def build(tl: dict, seed: int = 7):
                 side = 2.25 if side >= 0 else -2.25
         subjects = people if s["on"] == "group" or kind in ("two", "wide") else [s["on"]]
         sc.frame_set(B.sec(mid))
+        liar_base = facing_yaw(s["_liar"]) if s.get("_liar") in actors else None   # RULE 8: shoot from the liar's front
         yaw = best_yaw(s, kind, tgt, side, subjects,
-                       base=(head_axis_yaw(s["on"]) + (math.pi if kind == "floor" else 0.0)) if kind in ("floor", "down") else None)
+                       base=(head_axis_yaw(s["on"]) + (math.pi if kind == "floor" else 0.0)) if kind in ("floor", "down") else liar_base)
         # nothing clear at this size (walls, other bodies): step wider until something is
         for wider in ("medium", "two", "wide"):
             if yaw is not None:
@@ -621,14 +655,15 @@ def build(tl: dict, seed: int = 7):
                 continue
             kind, side = wider, side * 0.5
             subjects = people if wider in ("two", "wide") else subjects
-            yaw = best_yaw(s, kind, tgt, side, subjects)
+            yaw = best_yaw(s, kind, tgt, side, subjects, base=liar_base)
         if yaw is None and RULES:
             # nothing passes every rule: take the least-bad candidate instead of a blind wide shot
             best = None
             sp = s.get("_speaker")
             for k2 in ("medium", "two", "wide"):
                 subj = people if k2 in ("two", "wide") else [s["on"]]
-                base = facing_yaw(sp) if sp in actors else (facing_yaw(s["on"]) if s["on"] in actors else 0.0)
+                base = liar_base if liar_base is not None else \
+                    facing_yaw(sp) if sp in actors else (facing_yaw(s["on"]) if s["on"] in actors else 0.0)
                 for dy in [math.radians(d) for d in range(-180, 180, 20)]:
                     pos, aim, _, _ = B.place(tgt, k2, 0.0, base + dy)
                     pen = 0.0 if path_clear(s, pos, aim) else 2000.0   # a lens through a body is the worst frame
@@ -641,6 +676,11 @@ def build(tl: dict, seed: int = 7):
                             sc.frame_set(B.sec(te - 0.05))
                             if not framed(subject_pt(who, te - 0.05), pos, aim, k2, margin=0.9):
                                 pen += 400   # a pop nobody sees is a story beat that didn't happen
+                    if s.get("_liar") in actors:
+                        sc.frame_set(B.sec(s["_liar_t"]))
+                        if not framed(live_head(s["_liar"], s["_liar_t"]), pos, aim, k2, margin=0.9):
+                            pen += 400   # the pop has to land next to the face that lied
+                        pen += 6 * max(0.0, face_angle(s["_liar"], pos) - 45)
                     for ts in sorted({s["t0"] + 0.05, (s["t0"] + s["t1"]) / 2, s["t1"] - 0.05} | set(s.get("_speak_t") or [])):
                         sc.frame_set(B.sec(ts))
                         if inside_someone(pos):
@@ -713,6 +753,17 @@ def build(tl: dict, seed: int = 7):
             if not (0.05 <= v.x <= 0.95 and 0.03 <= v.y <= 0.97 and v.z > 0):
                 report.append({"t0": round(x["t"], 2), "who": x["who"], "caption": f"({x['do']})",
                                "problems": [f"{x['t']:.1f}s {x['who']} {x['do']} happens off screen ({cam.name})"]})
+            if x["do"] == "pop" and x["who"] in props:   # ...and the liar's face is in the frame when it pops
+                prev = [ln for ln in tl["lines"] if ln["who"] in actors and ln["t1"] <= x["t"] + 0.2 and x["t"] - ln["t1"] < 2.0]
+                if prev:
+                    liar = max(prev, key=lambda ln: ln["t1"])["who"]
+                    ts = x["t"] - 0.1
+                    sc.frame_set(B.sec(ts))
+                    cp = cam.matrix_world.translation.copy()
+                    v = world_to_camera_view(sc, cam, live_head(liar, ts))
+                    if not (0.05 <= v.x <= 0.95 and 0.03 <= v.y <= 0.97 and v.z > 0) or face_angle(liar, cp) > 80:
+                        report.append({"t0": round(x["t"], 2), "who": liar, "caption": "(pop proof)",
+                                       "problems": [f"{x['t']:.1f}s pop without {liar}'s face in frame ({cam.name})"]})
     for f0, cam in marks:   # whole-shot check on the real (moving) camera: never inside or brushing a body
         f1 = next((f for f, c in marks if f > f0), sc.frame_end)
         for fr in range(f0, f1, 3):

@@ -1,0 +1,71 @@
+{
+ "first_impression": "A close on Pip in his workshop with a blurry mint blob at the bottom left. It's colourful, but nothing has happened yet. The Bop isn't readable as a balloon-like lie detector until the 1.0s wide shot, so the hook rests on the caption and not the picture.",
+ "swipe_second": 16,
+ "issues": [
+  {
+   "t": 16,
+   "problem": "The key reversal pop (Pip says 'horrível', Bop bursts, so he's actually good) happens in a motion-blurred whip from behind Pip. Bop is an out-of-focus green lump, and at 16.5 the burst is only confetti beside Pip's back. Kids can't see that Bop popped or why, so 'Pera... EU SOU BOM?!' doesn't land.",
+   "fix": "Hold a steady medium shot of Bop from the front with Pip's face in frame from 15.4s. Let Bop swell and burst clearly, then cut to a close on Pip's shocked face for 'Pera...'.",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "On 'um inventor' the edit cuts to a wide where the speaker, Pip, is tiny and cut off by the left frame edge, with Lumi a speck in the back. At 14.0 it cuts straight back to nearly the same close as 13.0, which plays as a jump cut.",
+   "fix": "Drop the 13.5 wide and stay on the Pip close through 'Tá bom, tá bom! Sou um inventor'. If you need a cut, use a reaction close on Bop starting to inflate.",
+   "severity": "major"
+  },
+  {
+   "t": 19.5,
+   "problem": "During 'Sou o melhor inventor do mundo!' (19.0–21.5) Pip's head is cropped at the top-left edge, half his face is out of frame, and his arm covers the background. His big brag gets no readable face, and the shot doesn't change for 2.5s.",
+   "fix": "Frame Pip in a medium close with his whole head in frame for the brag. Then cut to a close on Bop swelling and popping at 21.5.",
+   "severity": "major"
+  },
+  {
+   "t": 24,
+   "problem": "A dead beat with no caption: Lumi is seen from behind with her head cut off at the top, plus a blurry Bop blob. This is the pause before the punchline, and we can't see her face or her smirk.",
+   "fix": "Stay on the frontal Lumi close from 22.0–23.5 and let her give a sly side-glance during the pause. Or cut to a tight shot of Bop staying intact to set up 'mais ou menos'.",
+   "severity": "major"
+  },
+  {
+   "t": 26.5,
+   "problem": "The ending has Lumi in profile turning away. Nothing confirms the button (does Bop pop or not?), and the last 1.5s is a static shot of her shoulder.",
+   "fix": "End on a two-shot of Lumi and Bop: Bop wobbles but doesn't pop, and Lumi shrugs to camera. Cut out at 26.0.",
+   "severity": "minor"
+  },
+  {
+   "t": 7.5,
+   "problem": "6.0–11.0 is one over-the-shoulder angle held for about 5s. Pip's head is clipped at the top with his name tag cut, and the robot he's lying about is a tiny object in the background, so the 9.5 robot pop is mostly a white flash.",
+   "fix": "Cut to an insert of the robot when Pip says 'meu robô tá prontinho', then go back to a two-shot of Pip and the robot. That way the 9.5 burst is clearly the robot or Bop reacting.",
+   "severity": "minor"
+  }
+ ],
+ "best_moment": 5,
+ "score": 4,
+ "voided_issues": [],
+ "blocking": [
+  {
+   "t": 16,
+   "problem": "The key reversal pop (Pip says 'horrível', Bop bursts, so he's actually good) happens in a motion-blurred whip from behind Pip. Bop is an out-of-focus green lump, and at 16.5 the burst is only confetti beside Pip's back. Kids can't see that Bop popped or why, so 'Pera... EU SOU BOM?!' doesn't land.",
+   "fix": "Hold a steady medium shot of Bop from the front with Pip's face in frame from 15.4s. Let Bop swell and burst clearly, then cut to a close on Pip's shocked face for 'Pera...'.",
+   "severity": "fatal"
+  },
+  {
+   "t": 13.5,
+   "problem": "On 'um inventor' the edit cuts to a wide where the speaker, Pip, is tiny and cut off by the left frame edge, with Lumi a speck in the back. At 14.0 it cuts straight back to nearly the same close as 13.0, which plays as a jump cut.",
+   "fix": "Drop the 13.5 wide and stay on the Pip close through 'Tá bom, tá bom! Sou um inventor'. If you need a cut, use a reaction close on Bop starting to inflate.",
+   "severity": "major"
+  },
+  {
+   "t": 19.5,
+   "problem": "During 'Sou o melhor inventor do mundo!' (19.0–21.5) Pip's head is cropped at the top-left edge, half his face is out of frame, and his arm covers the background. His big brag gets no readable face, and the shot doesn't change for 2.5s.",
+   "fix": "Frame Pip in a medium close with his whole head in frame for the brag. Then cut to a close on Bop swelling and popping at 21.5.",
+   "severity": "major"
+  },
+  {
+   "t": 24,
+   "problem": "A dead beat with no caption: Lumi is seen from behind with her head cut off at the top, plus a blurry Bop blob. This is the pause before the punchline, and we can't see her face or her smirk.",
+   "fix": "Stay on the frontal Lumi close from 22.0–23.5 and let her give a sly side-glance during the pause. Or cut to a tight shot of Bop staying intact to set up 'mais ou menos'.",
+   "severity": "major"
+  }
+ ]
+}
