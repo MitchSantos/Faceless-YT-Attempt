@@ -1,0 +1,203 @@
+{
+  "title": "O Bop do Pip nunca tinha brilhado",
+  "premise": "O Pip quer que o Bop brilhe pra provar que \u00e9 corajoso, mas toda coragem de pose faz o Bop estourar, at\u00e9 o Pip defender o Bop de verdade e o Bop brilhar e come\u00e7ar a inchar.",
+  "game": "cubopolis",
+  "mode": "story",
+  "series": "O Bichinho que Brilha",
+  "part": 1,
+  "set": "square",
+  "cast": [
+    "Pip",
+    "Bento",
+    "Bop"
+  ],
+  "ending": "cliffhanger",
+  "beats": [
+    {
+      "speaker": "Narrador",
+      "line": "Pela primeira vez, o Bop brilhou.",
+      "action": "FLASH-FORWARD. Close-up do Bop no centro da pra\u00e7a: uma aura dourada explode em volta dele e um raio de luz desce do c\u00e9u. Snap zoom no Pip atr\u00e1s, de olhos arregalados.",
+      "delivery": "[dramatic] [awed]",
+      "keyword": "brilhou",
+      "sfx": "brilho m\u00e1gico subindo + guincho feliz do Bop",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pera... por que ele t\u00e1 inchando?!",
+      "action": "O Bop, ainda brilhando, come\u00e7a a inflar. O Pip d\u00e1 um passo pra tr\u00e1s, assustado. A c\u00e2mera treme e tudo some num flash branco.",
+      "delivery": "[panicked] [voice cracks]",
+      "keyword": "inchando",
+      "sfx": "Bop inflando, guincho cada vez mais agudo + flash",
+      "hold_after_s": 0.1
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Dez minutos antes.",
+      "action": "Whip pan rebobinando: a pra\u00e7a calma, de dia. O Pip sentado no banco, o Bop do lado, apagado, sem brilho nenhum.",
+      "delivery": "[storyteller] [quick]",
+      "keyword": "antes",
+      "sfx": "whoosh de rebobinar",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Se o dono \u00e9 corajoso, o bichinho brilha.",
+      "action": "Close-up do Pip olhando pro Bop e soltando um suspiro. Corte pro Bop, apagado, piscando devagar.",
+      "delivery": "[storyteller] [clear]",
+      "keyword": "brilha",
+      "sfx": "suspiro do Pip",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "Olha, Bop! Coragem pura!",
+      "action": "O Pip pula do banco e cai em p\u00e9 no centro, de bra\u00e7os pra cima. Do lado, o Bop come\u00e7a a inflar, empolgado.",
+      "delivery": "[excited] [shouting]",
+      "keyword": "Coragem",
+      "sfx": "pulo + aterrissagem + Bop inflando",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Mas se for s\u00f3 pose... ele estoura.",
+      "action": "C\u00e2mera lenta: o Bop infla ao m\u00e1ximo e ESTOURA em confete bem do lado do Pip. O Pip cai de costas no ch\u00e3o. Confete chovendo.",
+      "delivery": "[slow] [uh-oh]",
+      "keyword": "pose",
+      "sfx": "POP! + chuva de confete + baque",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Pip",
+      "line": "T\u00e1... essa n\u00e3o valeu.",
+      "action": "O Pip se levanta com o cabelo todo arrepiado, cara de nada. O Bop, inteirinho de novo e apagado, pula do lado dele.",
+      "delivery": "[deadpan] [muffled]",
+      "keyword": "valeu",
+      "sfx": "cuspida de confete + guincho confuso do Bop",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "Pip",
+      "line": "Ent\u00e3o eu vou encarar o Bento.",
+      "action": "O Pip vira e aponta decidido pra porta da venda. O Bop pula animado do lado.",
+      "delivery": "[determined] [fast]",
+      "keyword": "encarar",
+      "sfx": "guincho animado do Bop",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "O Bento da venda. Ningu\u00e9m grita com o Bento.",
+      "action": "Whip pan at\u00e9 a porta da venda: o Bento, de bigode quadrado e avental roxo, sobrancelhas baixas. O Pip anda at\u00e9 ele, devagar.",
+      "delivery": "[storyteller] [playful, ominous]",
+      "keyword": "grita",
+      "sfx": "trov\u00e3o de brincadeira + passos",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "Bento! Eu n\u00e3o tenho MEDO de voc\u00ea!",
+      "action": "C\u00e2mera baixa, plano de her\u00f3i: o Pip aponta pro Bento. O Bento levanta uma sobrancelha. Do lado, o Bop come\u00e7a a inflar de novo.",
+      "delivery": "[shouting] [overconfident]",
+      "keyword": "MEDO",
+      "sfx": "Bop inflando, guincho agudo",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Ih. Era pose de novo.",
+      "action": "O Bop ESTOURA em confete na cara do Bento. O Bento cai de costas no ch\u00e3o. A c\u00e2mera treme, confete cobre a pra\u00e7a.",
+      "delivery": "[fast] [uh-oh]",
+      "keyword": "pose",
+      "sfx": "POP! + chuva de confete + baque do Bento",
+      "hold_after_s": 0.4
+    },
+    {
+      "speaker": "Bento",
+      "line": "Bicho que explode n\u00e3o pisa mais na minha pra\u00e7a!",
+      "action": "O Bento se levanta coberto de confete e aponta pro Bop. O Bop, inteiro de novo, d\u00e1 um passo pra tr\u00e1s, assustado.",
+      "delivery": "[furious] [theatrical]",
+      "keyword": "pra\u00e7a",
+      "sfx": "guincho assustado do Bop",
+      "hold_after_s": 0.2
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Close-up do Pip: os olhos dele v\u00e3o do Bento pro Bop. Corte pro Bop olhando pro Pip, piscando devagar. Corte de volta: o Pip baixa as sobrancelhas.",
+      "sfx": "guincho baixinho e triste do Bop",
+      "visual_only_s": 2,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "Fui eu que gritei. Expulsa eu, n\u00e3o ele.",
+      "action": "O Pip anda at\u00e9 ficar na frente do Bop, encarando o Bento, m\u00e3o estendida, com a voz tremendo. Assim que ele termina, uma aura dourada explode em volta do Bop.",
+      "delivery": "[nervous] [firm]",
+      "keyword": "Expulsa",
+      "sfx": "brilho m\u00e1gico subindo",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "SFX",
+      "line": "",
+      "action": "Plano aberto: um raio de luz desce do c\u00e9u em cima do Bop, fa\u00edscas e uma onda de choque em anel espalham o confete. Corte r\u00e1pido: o Pip de boca aberta. Corte r\u00e1pido: o Bento pisca duas vezes.",
+      "sfx": "acorde m\u00e1gico + guincho feliz do Bop",
+      "visual_only_s": 2,
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "S\u00f3 que o Bop ficou empolgado. Muito empolgado.",
+      "action": "O Bop, brilhando, pula feliz e come\u00e7a a inflar, com o brilho cada vez mais forte. O Bento d\u00e1 um passo pra tr\u00e1s. O sorriso do Pip some.",
+      "delivery": "[playful] [building]",
+      "keyword": "empolgado",
+      "sfx": "Bop inflando + brilho zumbindo",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Pip",
+      "line": "Pera... por que ele t\u00e1 inchando?!",
+      "action": "Igualzinho \u00e0 abertura: o Pip d\u00e1 um passo pra tr\u00e1s, de olhos arregalados, e o Bop dourado incha ao m\u00e1ximo. Snap zoom no Bop.",
+      "delivery": "[panicked] [voice cracks]",
+      "keyword": "inchando",
+      "sfx": "guincho agud\u00edssimo",
+      "hold_after_s": 0
+    },
+    {
+      "speaker": "Narrador",
+      "line": "Bop apagado estoura em confete. Bop brilhando... ningu\u00e9m sabe o que sobra.",
+      "action": "A c\u00e2mera treme forte, o Bop pisca dourado e a tela inteira vira um flash branco. Corte seco.",
+      "delivery": "[whispers] [dramatic]",
+      "keyword": "sobra",
+      "sfx": "zumbido subindo + corte no sil\u00eancio",
+      "hold_after_s": 1
+    }
+  ],
+  "story_card": {
+    "premise_line": "O bichinho do Pip s\u00f3 brilha se ele for corajoso de verdade",
+    "hero": "Pip",
+    "want": "Fazer o Bop brilhar pra provar que \u00e9 corajoso",
+    "rule": "Se o dono \u00e9 corajoso de verdade, o bichinho brilha; se \u00e9 s\u00f3 pose, ele estoura",
+    "turns": [
+      {
+        "beat": 6,
+        "cause": "O Pip faz pose de corajoso pulando do banco",
+        "visible_effect": "O Bop estoura em confete e o Pip cai de costas"
+      },
+      {
+        "beat": 11,
+        "cause": "O Pip grita com o Bento s\u00f3 pra se exibir",
+        "visible_effect": "O Bop estoura na cara do Bento e o Bento cai de costas"
+      },
+      {
+        "beat": 14,
+        "cause": "O Pip assume a culpa e protege o Bop do Bento",
+        "visible_effect": "O Bop explode numa aura dourada, com um raio de luz do c\u00e9u"
+      }
+    ],
+    "ending_means": "O Pip foi corajoso de verdade e o Bop brilhou, mas agora ele est\u00e1 brilhando e inchando, e ningu\u00e9m sabe o que sai quando um Bop brilhando estoura.",
+    "kid_retelling": "O Pip fingia ser corajoso e o Bop s\u00f3 estourava, at\u00e9 estourar na cara do Bento, que quis expulsar o Bop. A\u00ed o Pip disse que a culpa era dele, o Bop brilhou e come\u00e7ou a inchar, e ningu\u00e9m sabe o que vai acontecer."
+  },
+  "lang": "pt-BR"
+}

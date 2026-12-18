@@ -1,0 +1,54 @@
+[
+ {
+  "t0": 3.156,
+  "who": "pip",
+  "caption": "Pera... por que ele tá inchando?!",
+  "problems": []
+ },
+ {
+  "t0": 9.632,
+  "who": "pip",
+  "caption": "Olha, Bop! Coragem pura!",
+  "problems": []
+ },
+ {
+  "t0": 16.864,
+  "who": "pip",
+  "caption": "Tá... essa não valeu.",
+  "problems": []
+ },
+ {
+  "t0": 18.613,
+  "who": "pip",
+  "caption": "Então eu vou encarar o Bento.",
+  "problems": []
+ },
+ {
+  "t0": 24.581,
+  "who": "pip",
+  "caption": "Bento! Eu não tenho MEDO de você!",
+  "problems": [
+   "25.9s speaker blocked (s13_two_pip)",
+   "26.2s speaker blocked (s13_two_pip)",
+   "26.5s speaker blocked (s13_two_pip)"
+  ]
+ },
+ {
+  "t0": 29.434,
+  "who": "bento",
+  "caption": "Bicho que explode não pisa mais na minha praça!",
+  "problems": []
+ },
+ {
+  "t0": 36.539,
+  "who": "pip",
+  "caption": "Fui eu que gritei. Expulsa eu, não ele.",
+  "problems": []
+ },
+ {
+  "t0": 44.384,
+  "who": "pip",
+  "caption": "Pera... por que ele tá inchando?!",
+  "problems": []
+ }
+]

@@ -1,0 +1,2209 @@
+{
+ "title": "O Bop do Pip nunca tinha brilhado",
+ "set": "square",
+ "mode": "story",
+ "end": 52.868,
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "bento",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "i": 0,
+   "t0": 0.05,
+   "t1": 2.606,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Pela",
+     "s": 0.05,
+     "e": 0.086
+    },
+    {
+     "w": "primeira",
+     "s": 0.157,
+     "e": 0.726
+    },
+    {
+     "w": "vez,",
+     "s": 0.846,
+     "e": 1.286
+    },
+    {
+     "w": "o",
+     "s": 1.486,
+     "e": 1.686
+    },
+    {
+     "w": "Bop",
+     "s": 1.766,
+     "e": 2.086
+    },
+    {
+     "w": "brilhou.",
+     "s": 2.139,
+     "e": 2.606
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "t0": 3.156,
+   "t1": 4.746,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Pera...",
+     "s": 3.156,
+     "e": 3.446
+    },
+    {
+     "w": "por",
+     "s": 3.496,
+     "e": 3.646
+    },
+    {
+     "w": "que",
+     "s": 3.671,
+     "e": 3.746
+    },
+    {
+     "w": "ele",
+     "s": 3.771,
+     "e": 3.846
+    },
+    {
+     "w": "tá",
+     "s": 3.912,
+     "e": 4.046
+    },
+    {
+     "w": "inchando?!",
+     "s": 4.086,
+     "e": 4.746
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "t0": 5.296,
+   "t1": 6.189,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Dez",
+     "s": 5.296,
+     "e": 5.309
+    },
+    {
+     "w": "minutos",
+     "s": 5.359,
+     "e": 5.709
+    },
+    {
+     "w": "antes.",
+     "s": 5.776,
+     "e": 6.189
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "t0": 6.369,
+   "t1": 8.982,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Se",
+     "s": 6.369,
+     "e": 6.582
+    },
+    {
+     "w": "o",
+     "s": 6.622,
+     "e": 6.662
+    },
+    {
+     "w": "dono",
+     "s": 6.722,
+     "e": 6.942
+    },
+    {
+     "w": "é",
+     "s": 6.962,
+     "e": 6.982
+    },
+    {
+     "w": "corajoso,",
+     "s": 7.022,
+     "e": 7.862
+    },
+    {
+     "w": "o",
+     "s": 7.902,
+     "e": 7.942
+    },
+    {
+     "w": "bichinho",
+     "s": 7.982,
+     "e": 8.422
+    },
+    {
+     "w": "brilha.",
+     "s": 8.475,
+     "e": 8.982
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "t0": 9.632,
+   "t1": 11.444,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Olha,",
+     "s": 9.632,
+     "e": 9.804
+    },
+    {
+     "w": "Bop!",
+     "s": 9.844,
+     "e": 10.324
+    },
+    {
+     "w": "Coragem",
+     "s": 10.374,
+     "e": 10.764
+    },
+    {
+     "w": "pura!",
+     "s": 10.864,
+     "e": 11.444
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "t0": 11.894,
+   "t1": 16.014,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Mas",
+     "s": 11.894,
+     "e": 12.374
+    },
+    {
+     "w": "se",
+     "s": 12.427,
+     "e": 12.534
+    },
+    {
+     "w": "for",
+     "s": 12.614,
+     "e": 12.854
+    },
+    {
+     "w": "só",
+     "s": 12.934,
+     "e": 13.094
+    },
+    {
+     "w": "pose...",
+     "s": 13.27,
+     "e": 15.254
+    },
+    {
+     "w": "ele",
+     "s": 15.294,
+     "e": 15.414
+    },
+    {
+     "w": "estoura.",
+     "s": 15.474,
+     "e": 16.014
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "t0": 16.864,
+   "t1": 18.233,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Tá...",
+     "s": 16.864,
+     "e": 17.353
+    },
+    {
+     "w": "essa",
+     "s": 17.401,
+     "e": 17.593
+    },
+    {
+     "w": "não",
+     "s": 17.633,
+     "e": 17.753
+    },
+    {
+     "w": "valeu.",
+     "s": 17.817,
+     "e": 18.233
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "t0": 18.613,
+   "t1": 20.35,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Então",
+     "s": 18.613,
+     "e": 18.71
+    },
+    {
+     "w": "eu",
+     "s": 18.737,
+     "e": 18.79
+    },
+    {
+     "w": "vou",
+     "s": 18.83,
+     "e": 18.95
+    },
+    {
+     "w": "encarar",
+     "s": 18.99,
+     "e": 19.27
+    },
+    {
+     "w": "o",
+     "s": 19.31,
+     "e": 19.35
+    },
+    {
+     "w": "Bento.",
+     "s": 19.39,
+     "e": 20.35
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "t0": 20.8,
+   "t1": 24.131,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "O",
+     "s": 20.8,
+     "e": 20.817
+    },
+    {
+     "w": "Bento",
+     "s": 20.834,
+     "e": 21.331
+    },
+    {
+     "w": "da",
+     "s": 21.464,
+     "e": 21.731
+    },
+    {
+     "w": "venda.",
+     "s": 21.824,
+     "e": 22.611
+    },
+    {
+     "w": "Ninguém",
+     "s": 22.771,
+     "e": 23.171
+    },
+    {
+     "w": "grita",
+     "s": 23.219,
+     "e": 23.491
+    },
+    {
+     "w": "com",
+     "s": 23.531,
+     "e": 23.651
+    },
+    {
+     "w": "o",
+     "s": 23.691,
+     "e": 23.731
+    },
+    {
+     "w": "Bento.",
+     "s": 23.771,
+     "e": 24.131
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "t0": 24.581,
+   "t1": 26.641,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Bento!",
+     "s": 24.581,
+     "e": 24.801
+    },
+    {
+     "w": "Eu",
+     "s": 24.854,
+     "e": 24.961
+    },
+    {
+     "w": "não",
+     "s": 25.001,
+     "e": 25.121
+    },
+    {
+     "w": "tenho",
+     "s": 25.161,
+     "e": 25.361
+    },
+    {
+     "w": "MEDO",
+     "s": 25.481,
+     "e": 25.921
+    },
+    {
+     "w": "de",
+     "s": 25.948,
+     "e": 26.001
+    },
+    {
+     "w": "você!",
+     "s": 26.113,
+     "e": 26.641
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "t0": 27.091,
+   "t1": 28.584,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Ih.",
+     "s": 27.091,
+     "e": 27.424
+    },
+    {
+     "w": "Era",
+     "s": 27.474,
+     "e": 27.624
+    },
+    {
+     "w": "pose",
+     "s": 27.704,
+     "e": 28.024
+    },
+    {
+     "w": "de",
+     "s": 28.051,
+     "e": 28.104
+    },
+    {
+     "w": "novo.",
+     "s": 28.184,
+     "e": 28.584
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "t0": 29.434,
+   "t1": 33.879,
+   "who": "bento",
+   "words": [
+    {
+     "w": "Bicho",
+     "s": 29.434,
+     "e": 29.919
+    },
+    {
+     "w": "que",
+     "s": 29.959,
+     "e": 30.079
+    },
+    {
+     "w": "explode",
+     "s": 30.189,
+     "e": 30.959
+    },
+    {
+     "w": "não",
+     "s": 31.139,
+     "e": 31.679
+    },
+    {
+     "w": "pisa",
+     "s": 31.759,
+     "e": 32.159
+    },
+    {
+     "w": "mais",
+     "s": 32.239,
+     "e": 32.559
+    },
+    {
+     "w": "na",
+     "s": 32.612,
+     "e": 32.719
+    },
+    {
+     "w": "minha",
+     "s": 32.772,
+     "e": 33.039
+    },
+    {
+     "w": "praça!",
+     "s": 33.139,
+     "e": 33.879
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "t0": 34.159,
+   "t1": 36.159,
+   "who": null,
+   "words": []
+  },
+  {
+   "i": 13,
+   "t0": 36.539,
+   "t1": 38.759,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Fui",
+     "s": 36.539,
+     "e": 36.599
+    },
+    {
+     "w": "eu",
+     "s": 36.626,
+     "e": 36.679
+    },
+    {
+     "w": "que",
+     "s": 36.719,
+     "e": 36.839
+    },
+    {
+     "w": "gritei.",
+     "s": 36.866,
+     "e": 37.319
+    },
+    {
+     "w": "Expulsa",
+     "s": 37.399,
+     "e": 37.879
+    },
+    {
+     "w": "eu,",
+     "s": 37.932,
+     "e": 38.119
+    },
+    {
+     "w": "não",
+     "s": 38.179,
+     "e": 38.359
+    },
+    {
+     "w": "ele.",
+     "s": 38.439,
+     "e": 38.759
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "t0": 38.839,
+   "t1": 40.839,
+   "who": null,
+   "words": []
+  },
+  {
+   "i": 15,
+   "t0": 41.289,
+   "t1": 43.934,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Só",
+     "s": 41.289,
+     "e": 41.374
+    },
+    {
+     "w": "que",
+     "s": 41.394,
+     "e": 41.454
+    },
+    {
+     "w": "o",
+     "s": 41.494,
+     "e": 41.534
+    },
+    {
+     "w": "Bop",
+     "s": 41.614,
+     "e": 41.934
+    },
+    {
+     "w": "ficou",
+     "s": 41.974,
+     "e": 42.174
+    },
+    {
+     "w": "empolgado.",
+     "s": 42.214,
+     "e": 42.974
+    },
+    {
+     "w": "Muito",
+     "s": 43.054,
+     "e": 43.294
+    },
+    {
+     "w": "empolgado.",
+     "s": 43.334,
+     "e": 43.934
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "t0": 44.384,
+   "t1": 45.974,
+   "who": "pip",
+   "words": [
+    {
+     "w": "Pera...",
+     "s": 44.384,
+     "e": 44.674
+    },
+    {
+     "w": "por",
+     "s": 44.724,
+     "e": 44.874
+    },
+    {
+     "w": "que",
+     "s": 44.899,
+     "e": 44.974
+    },
+    {
+     "w": "ele",
+     "s": 44.999,
+     "e": 45.074
+    },
+    {
+     "w": "tá",
+     "s": 45.14,
+     "e": 45.274
+    },
+    {
+     "w": "inchando?!",
+     "s": 45.314,
+     "e": 45.974
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "t0": 46.424,
+   "t1": 51.168,
+   "who": "narrator",
+   "words": [
+    {
+     "w": "Bop",
+     "s": 46.424,
+     "e": 46.448
+    },
+    {
+     "w": "apagado",
+     "s": 46.528,
+     "e": 47.008
+    },
+    {
+     "w": "estoura",
+     "s": 47.048,
+     "e": 47.408
+    },
+    {
+     "w": "em",
+     "s": 47.435,
+     "e": 47.488
+    },
+    {
+     "w": "confete.",
+     "s": 47.568,
+     "e": 48.208
+    },
+    {
+     "w": "Bop",
+     "s": 48.328,
+     "e": 48.688
+    },
+    {
+     "w": "brilhando...",
+     "s": 48.715,
+     "e": 49.808
+    },
+    {
+     "w": "ninguém",
+     "s": 49.848,
+     "e": 50.208
+    },
+    {
+     "w": "sabe",
+     "s": 50.256,
+     "e": 50.448
+    },
+    {
+     "w": "o",
+     "s": 50.488,
+     "e": 50.528
+    },
+    {
+     "w": "que",
+     "s": 50.548,
+     "e": 50.608
+    },
+    {
+     "w": "sobra.",
+     "s": 50.688,
+     "e": 51.168
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "t0": 0.05,
+   "t1": 2.606,
+   "caption": "Pela primeira vez, o Bop brilhou.",
+   "keyword": "brilhou",
+   "words": [
+    {
+     "w": "Pela",
+     "s": 0.05,
+     "e": 0.086
+    },
+    {
+     "w": "primeira",
+     "s": 0.157,
+     "e": 0.726
+    },
+    {
+     "w": "vez,",
+     "s": 0.846,
+     "e": 1.286
+    },
+    {
+     "w": "o",
+     "s": 1.486,
+     "e": 1.686
+    },
+    {
+     "w": "Bop",
+     "s": 1.766,
+     "e": 2.086
+    },
+    {
+     "w": "brilhou.",
+     "s": 2.139,
+     "e": 2.606
+    }
+   ],
+   "audio": "assets/vo/narrator-acb0c873d6e8.mp3",
+   "audio_at": -0.154,
+   "voice_issues": [
+    "misheard? Bop"
+   ]
+  },
+  {
+   "who": "pip",
+   "t0": 3.156,
+   "t1": 4.746,
+   "caption": "Pera... por que ele tá inchando?!",
+   "keyword": "inchando",
+   "words": [
+    {
+     "w": "Pera...",
+     "s": 3.156,
+     "e": 3.446
+    },
+    {
+     "w": "por",
+     "s": 3.496,
+     "e": 3.646
+    },
+    {
+     "w": "que",
+     "s": 3.671,
+     "e": 3.746
+    },
+    {
+     "w": "ele",
+     "s": 3.771,
+     "e": 3.846
+    },
+    {
+     "w": "tá",
+     "s": 3.912,
+     "e": 4.046
+    },
+    {
+     "w": "inchando?!",
+     "s": 4.086,
+     "e": 4.746
+    }
+   ],
+   "audio": "assets/vo/pip-976421aca608.mp3",
+   "audio_at": 2.846,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 5.296,
+   "t1": 6.189,
+   "caption": "Dez minutos antes.",
+   "keyword": "antes",
+   "words": [
+    {
+     "w": "Dez",
+     "s": 5.296,
+     "e": 5.309
+    },
+    {
+     "w": "minutos",
+     "s": 5.359,
+     "e": 5.709
+    },
+    {
+     "w": "antes.",
+     "s": 5.776,
+     "e": 6.189
+    }
+   ],
+   "audio": "assets/vo/narrator-2eabfdcc92e3.mp3",
+   "audio_at": 5.149,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 6.369,
+   "t1": 8.982,
+   "caption": "Se o dono é corajoso, o bichinho brilha.",
+   "keyword": "brilha",
+   "words": [
+    {
+     "w": "Se",
+     "s": 6.369,
+     "e": 6.582
+    },
+    {
+     "w": "o",
+     "s": 6.622,
+     "e": 6.662
+    },
+    {
+     "w": "dono",
+     "s": 6.722,
+     "e": 6.942
+    },
+    {
+     "w": "é",
+     "s": 6.962,
+     "e": 6.982
+    },
+    {
+     "w": "corajoso,",
+     "s": 7.022,
+     "e": 7.862
+    },
+    {
+     "w": "o",
+     "s": 7.902,
+     "e": 7.942
+    },
+    {
+     "w": "bichinho",
+     "s": 7.982,
+     "e": 8.422
+    },
+    {
+     "w": "brilha.",
+     "s": 8.475,
+     "e": 8.982
+    }
+   ],
+   "audio": "assets/vo/narrator-cb56be6c19ef.mp3",
+   "audio_at": 5.302,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 9.632,
+   "t1": 11.444,
+   "caption": "Olha, Bop! Coragem pura!",
+   "keyword": "Coragem",
+   "words": [
+    {
+     "w": "Olha,",
+     "s": 9.632,
+     "e": 9.804
+    },
+    {
+     "w": "Bop!",
+     "s": 9.844,
+     "e": 10.324
+    },
+    {
+     "w": "Coragem",
+     "s": 10.374,
+     "e": 10.764
+    },
+    {
+     "w": "pura!",
+     "s": 10.864,
+     "e": 11.444
+    }
+   ],
+   "audio": "assets/vo/pip-4549968db020.mp3",
+   "audio_at": 9.484,
+   "voice_issues": [
+    "misheard? Bop"
+   ]
+  },
+  {
+   "who": "narrator",
+   "t0": 11.894,
+   "t1": 16.014,
+   "caption": "Mas se for só pose... ele estoura.",
+   "keyword": "pose",
+   "words": [
+    {
+     "w": "Mas",
+     "s": 11.894,
+     "e": 12.374
+    },
+    {
+     "w": "se",
+     "s": 12.427,
+     "e": 12.534
+    },
+    {
+     "w": "for",
+     "s": 12.614,
+     "e": 12.854
+    },
+    {
+     "w": "só",
+     "s": 12.934,
+     "e": 13.094
+    },
+    {
+     "w": "pose...",
+     "s": 13.27,
+     "e": 15.254
+    },
+    {
+     "w": "ele",
+     "s": 15.294,
+     "e": 15.414
+    },
+    {
+     "w": "estoura.",
+     "s": 15.474,
+     "e": 16.014
+    }
+   ],
+   "audio": "assets/vo/narrator-57f109e4d74a.mp3",
+   "audio_at": 11.174,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 16.864,
+   "t1": 18.233,
+   "caption": "Tá... essa não valeu.",
+   "keyword": "valeu",
+   "words": [
+    {
+     "w": "Tá...",
+     "s": 16.864,
+     "e": 17.353
+    },
+    {
+     "w": "essa",
+     "s": 17.401,
+     "e": 17.593
+    },
+    {
+     "w": "não",
+     "s": 17.633,
+     "e": 17.753
+    },
+    {
+     "w": "valeu.",
+     "s": 17.817,
+     "e": 18.233
+    }
+   ],
+   "audio": "assets/vo/pip-94b95606bbd1.mp3",
+   "audio_at": 16.713,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 18.613,
+   "t1": 20.35,
+   "caption": "Então eu vou encarar o Bento.",
+   "keyword": "encarar",
+   "words": [
+    {
+     "w": "Então",
+     "s": 18.613,
+     "e": 18.71
+    },
+    {
+     "w": "eu",
+     "s": 18.737,
+     "e": 18.79
+    },
+    {
+     "w": "vou",
+     "s": 18.83,
+     "e": 18.95
+    },
+    {
+     "w": "encarar",
+     "s": 18.99,
+     "e": 19.27
+    },
+    {
+     "w": "o",
+     "s": 19.31,
+     "e": 19.35
+    },
+    {
+     "w": "Bento.",
+     "s": 19.39,
+     "e": 20.35
+    }
+   ],
+   "audio": "assets/vo/pip-3377369c2c9b.mp3",
+   "audio_at": 18.47,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 20.8,
+   "t1": 24.131,
+   "caption": "O Bento da venda. Ninguém grita com o Bento.",
+   "keyword": "grita",
+   "words": [
+    {
+     "w": "O",
+     "s": 20.8,
+     "e": 20.817
+    },
+    {
+     "w": "Bento",
+     "s": 20.834,
+     "e": 21.331
+    },
+    {
+     "w": "da",
+     "s": 21.464,
+     "e": 21.731
+    },
+    {
+     "w": "venda.",
+     "s": 21.824,
+     "e": 22.611
+    },
+    {
+     "w": "Ninguém",
+     "s": 22.771,
+     "e": 23.171
+    },
+    {
+     "w": "grita",
+     "s": 23.219,
+     "e": 23.491
+    },
+    {
+     "w": "com",
+     "s": 23.531,
+     "e": 23.651
+    },
+    {
+     "w": "o",
+     "s": 23.691,
+     "e": 23.731
+    },
+    {
+     "w": "Bento.",
+     "s": 23.771,
+     "e": 24.131
+    }
+   ],
+   "audio": "assets/vo/narrator-cbef014e865f.mp3",
+   "audio_at": 20.531,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 24.581,
+   "t1": 26.641,
+   "caption": "Bento! Eu não tenho MEDO de você!",
+   "keyword": "MEDO",
+   "words": [
+    {
+     "w": "Bento!",
+     "s": 24.581,
+     "e": 24.801
+    },
+    {
+     "w": "Eu",
+     "s": 24.854,
+     "e": 24.961
+    },
+    {
+     "w": "não",
+     "s": 25.001,
+     "e": 25.121
+    },
+    {
+     "w": "tenho",
+     "s": 25.161,
+     "e": 25.361
+    },
+    {
+     "w": "MEDO",
+     "s": 25.481,
+     "e": 25.921
+    },
+    {
+     "w": "de",
+     "s": 25.948,
+     "e": 26.001
+    },
+    {
+     "w": "você!",
+     "s": 26.113,
+     "e": 26.641
+    }
+   ],
+   "audio": "assets/vo/pip-143bce4d425e.mp3",
+   "audio_at": 24.081,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 27.091,
+   "t1": 28.584,
+   "caption": "Ih. Era pose de novo.",
+   "keyword": "pose",
+   "words": [
+    {
+     "w": "Ih.",
+     "s": 27.091,
+     "e": 27.424
+    },
+    {
+     "w": "Era",
+     "s": 27.474,
+     "e": 27.624
+    },
+    {
+     "w": "pose",
+     "s": 27.704,
+     "e": 28.024
+    },
+    {
+     "w": "de",
+     "s": 28.051,
+     "e": 28.104
+    },
+    {
+     "w": "novo.",
+     "s": 28.184,
+     "e": 28.584
+    }
+   ],
+   "audio": "assets/vo/narrator-32582ab3efdc.mp3",
+   "audio_at": 26.504,
+   "voice_issues": []
+  },
+  {
+   "who": "bento",
+   "t0": 29.434,
+   "t1": 33.879,
+   "caption": "Bicho que explode não pisa mais na minha praça!",
+   "keyword": "praça",
+   "words": [
+    {
+     "w": "Bicho",
+     "s": 29.434,
+     "e": 29.919
+    },
+    {
+     "w": "que",
+     "s": 29.959,
+     "e": 30.079
+    },
+    {
+     "w": "explode",
+     "s": 30.189,
+     "e": 30.959
+    },
+    {
+     "w": "não",
+     "s": 31.139,
+     "e": 31.679
+    },
+    {
+     "w": "pisa",
+     "s": 31.759,
+     "e": 32.159
+    },
+    {
+     "w": "mais",
+     "s": 32.239,
+     "e": 32.559
+    },
+    {
+     "w": "na",
+     "s": 32.612,
+     "e": 32.719
+    },
+    {
+     "w": "minha",
+     "s": 32.772,
+     "e": 33.039
+    },
+    {
+     "w": "praça!",
+     "s": 33.139,
+     "e": 33.879
+    }
+   ],
+   "audio": "assets/vo/bento-228f5863cc27.mp3",
+   "audio_at": 29.279,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 36.539,
+   "t1": 38.759,
+   "caption": "Fui eu que gritei. Expulsa eu, não ele.",
+   "keyword": "Expulsa",
+   "words": [
+    {
+     "w": "Fui",
+     "s": 36.539,
+     "e": 36.599
+    },
+    {
+     "w": "eu",
+     "s": 36.626,
+     "e": 36.679
+    },
+    {
+     "w": "que",
+     "s": 36.719,
+     "e": 36.839
+    },
+    {
+     "w": "gritei.",
+     "s": 36.866,
+     "e": 37.319
+    },
+    {
+     "w": "Expulsa",
+     "s": 37.399,
+     "e": 37.879
+    },
+    {
+     "w": "eu,",
+     "s": 37.932,
+     "e": 38.119
+    },
+    {
+     "w": "não",
+     "s": 38.179,
+     "e": 38.359
+    },
+    {
+     "w": "ele.",
+     "s": 38.439,
+     "e": 38.759
+    }
+   ],
+   "audio": "assets/vo/pip-143d4112b0a6.mp3",
+   "audio_at": 36.199,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 41.289,
+   "t1": 43.934,
+   "caption": "Só que o Bop ficou empolgado. Muito empolgado.",
+   "keyword": "empolgado",
+   "words": [
+    {
+     "w": "Só",
+     "s": 41.289,
+     "e": 41.374
+    },
+    {
+     "w": "que",
+     "s": 41.394,
+     "e": 41.454
+    },
+    {
+     "w": "o",
+     "s": 41.494,
+     "e": 41.534
+    },
+    {
+     "w": "Bop",
+     "s": 41.614,
+     "e": 41.934
+    },
+    {
+     "w": "ficou",
+     "s": 41.974,
+     "e": 42.174
+    },
+    {
+     "w": "empolgado.",
+     "s": 42.214,
+     "e": 42.974
+    },
+    {
+     "w": "Muito",
+     "s": 43.054,
+     "e": 43.294
+    },
+    {
+     "w": "empolgado.",
+     "s": 43.334,
+     "e": 43.934
+    }
+   ],
+   "audio": "assets/vo/narrator-59ea0a43313d.mp3",
+   "audio_at": 41.214,
+   "voice_issues": []
+  },
+  {
+   "who": "pip",
+   "t0": 44.384,
+   "t1": 45.974,
+   "caption": "Pera... por que ele tá inchando?!",
+   "keyword": "inchando",
+   "words": [
+    {
+     "w": "Pera...",
+     "s": 44.384,
+     "e": 44.674
+    },
+    {
+     "w": "por",
+     "s": 44.724,
+     "e": 44.874
+    },
+    {
+     "w": "que",
+     "s": 44.899,
+     "e": 44.974
+    },
+    {
+     "w": "ele",
+     "s": 44.999,
+     "e": 45.074
+    },
+    {
+     "w": "tá",
+     "s": 45.14,
+     "e": 45.274
+    },
+    {
+     "w": "inchando?!",
+     "s": 45.314,
+     "e": 45.974
+    }
+   ],
+   "audio": "assets/vo/pip-976421aca608.mp3",
+   "audio_at": 44.074,
+   "voice_issues": []
+  },
+  {
+   "who": "narrator",
+   "t0": 46.424,
+   "t1": 51.168,
+   "caption": "Bop apagado estoura em confete. Bop brilhando... ninguém sabe o que sobra.",
+   "keyword": "sobra",
+   "words": [
+    {
+     "w": "Bop",
+     "s": 46.424,
+     "e": 46.448
+    },
+    {
+     "w": "apagado",
+     "s": 46.528,
+     "e": 47.008
+    },
+    {
+     "w": "estoura",
+     "s": 47.048,
+     "e": 47.408
+    },
+    {
+     "w": "em",
+     "s": 47.435,
+     "e": 47.488
+    },
+    {
+     "w": "confete.",
+     "s": 47.568,
+     "e": 48.208
+    },
+    {
+     "w": "Bop",
+     "s": 48.328,
+     "e": 48.688
+    },
+    {
+     "w": "brilhando...",
+     "s": 48.715,
+     "e": 49.808
+    },
+    {
+     "w": "ninguém",
+     "s": 49.848,
+     "e": 50.208
+    },
+    {
+     "w": "sabe",
+     "s": 50.256,
+     "e": 50.448
+    },
+    {
+     "w": "o",
+     "s": 50.488,
+     "e": 50.528
+    },
+    {
+     "w": "que",
+     "s": 50.548,
+     "e": 50.608
+    },
+    {
+     "w": "sobra.",
+     "s": 50.688,
+     "e": 51.168
+    }
+   ],
+   "audio": "assets/vo/narrator-1af0e9e049da.mp3",
+   "audio_at": 46.208,
+   "voice_issues": []
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.466,
+   "kind": "close",
+   "on": "bop",
+   "side": 0.2,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 1.466,
+   "t1": 3.116,
+   "kind": "medium",
+   "on": "bop",
+   "side": -0.2,
+   "push": 0.3,
+   "whip_in": null,
+   "punch_at": 2.139
+  },
+  {
+   "t0": 3.116,
+   "t1": 5.256,
+   "kind": "two",
+   "on": "pip",
+   "side": -0.4,
+   "shake_at": 4.956
+  },
+  {
+   "t0": 5.256,
+   "t1": 6.329,
+   "kind": "wide",
+   "on": "group",
+   "side": 0.3,
+   "whip_in": true
+  },
+  {
+   "t0": 6.329,
+   "t1": 7.962,
+   "kind": "close",
+   "on": "pip",
+   "side": -0.3,
+   "push": 0.1,
+   "whip_in": null
+  },
+  {
+   "t0": 7.962,
+   "t1": 9.592,
+   "kind": "medium",
+   "on": "pip",
+   "side": 0.3,
+   "push": 0.1,
+   "whip_in": null
+  },
+  {
+   "t0": 9.592,
+   "t1": 11.854,
+   "kind": "wide",
+   "on": "pip",
+   "side": 0.4
+  },
+  {
+   "t0": 11.854,
+   "t1": 13.25,
+   "kind": "two",
+   "on": "bop",
+   "side": -0.3,
+   "whip_in": null,
+   "shake_at": 12.794
+  },
+  {
+   "t0": 13.25,
+   "t1": 15.274,
+   "kind": "close",
+   "on": "bop",
+   "side": -0.15,
+   "whip_in": null
+  },
+  {
+   "t0": 15.274,
+   "t1": 16.824,
+   "kind": "medium",
+   "on": "bop",
+   "side": 0.15,
+   "whip_in": null
+  },
+  {
+   "t0": 16.824,
+   "t1": 20.76,
+   "kind": "medium",
+   "on": "pip",
+   "side": -0.15,
+   "punch_at": 17.817
+  },
+  {
+   "t0": 20.76,
+   "t1": 22.751,
+   "kind": "wide",
+   "on": "bento",
+   "side": 0.3,
+   "whip_in": true
+  },
+  {
+   "t0": 22.751,
+   "t1": 24.541,
+   "kind": "medium",
+   "on": "bento",
+   "side": -0.3,
+   "whip_in": false
+  },
+  {
+   "t0": 24.541,
+   "t1": 27.051,
+   "kind": "low",
+   "on": "pip",
+   "side": -0.3,
+   "push": 0.2
+  },
+  {
+   "t0": 27.051,
+   "t1": 29.394,
+   "kind": "two",
+   "on": "bop",
+   "side": 0.25,
+   "shake_at": 27.391
+  },
+  {
+   "t0": 29.394,
+   "t1": 31.739,
+   "kind": "close",
+   "on": "bento",
+   "side": 0.35
+  },
+  {
+   "t0": 31.739,
+   "t1": 34.119,
+   "kind": "medium",
+   "on": "bento",
+   "side": 0.17,
+   "whip_in": false
+  },
+  {
+   "t0": 34.119,
+   "t1": 36.499,
+   "kind": "close",
+   "on": "pip",
+   "side": 0.1,
+   "push": 0.15,
+   "whip_in": null
+  },
+  {
+   "t0": 36.499,
+   "t1": 38.799,
+   "kind": "two",
+   "on": "pip",
+   "side": -0.23,
+   "push": 0.1
+  },
+  {
+   "t0": 38.799,
+   "t1": 41.249,
+   "kind": "wide",
+   "on": "group",
+   "side": 0.1,
+   "whip_in": null
+  },
+  {
+   "t0": 41.249,
+   "t1": 43.034,
+   "kind": "medium",
+   "on": "bop",
+   "side": 0.32,
+   "whip_in": null
+  },
+  {
+   "t0": 43.034,
+   "t1": 44.344,
+   "kind": "close",
+   "on": "bop",
+   "side": 0.08,
+   "whip_in": null
+  },
+  {
+   "t0": 44.344,
+   "t1": 46.384,
+   "kind": "two",
+   "on": "pip",
+   "side": 0.06,
+   "punch_at": 45.314
+  },
+  {
+   "t0": 46.384,
+   "t1": 48.308,
+   "kind": "close",
+   "on": "bop",
+   "side": 0.1,
+   "push": 0.3,
+   "whip_in": null,
+   "shake_at": 47.024
+  },
+  {
+   "t0": 48.308,
+   "t1": 49.828,
+   "kind": "medium",
+   "on": "bop",
+   "side": -0.1,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 49.828,
+   "t1": 50.668,
+   "kind": "two",
+   "on": "bop",
+   "side": 0.24,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 50.668,
+   "t1": 51.268,
+   "kind": "close",
+   "on": "bop",
+   "side": 0.05,
+   "push": 0.3,
+   "whip_in": null
+  },
+  {
+   "t0": 51.268,
+   "t1": 52.868,
+   "kind": "reaction",
+   "on": "pip",
+   "side": 0.3,
+   "punch_at": 51.418
+  }
+ ],
+ "acts": [
+  {
+   "who": "bop",
+   "do": "aura",
+   "arg": "gold",
+   "at": 0,
+   "dur": 3,
+   "t": 0.05
+  },
+  {
+   "who": "bop",
+   "do": "beam",
+   "arg": "gold",
+   "at": 0.3,
+   "dur": 2,
+   "t": 0.35
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.8,
+   "t": 0.85
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 0,
+   "dur": 2.2,
+   "t": 3.156
+  },
+  {
+   "who": "pip",
+   "do": "step_back",
+   "at": 0.5,
+   "t": 3.656
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "bench",
+   "at": 0,
+   "dur": 1.2,
+   "t": 5.296
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "bench",
+   "at": 0.2,
+   "t": 5.496
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bop",
+   "at": 0.2,
+   "t": 6.569
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 1.2,
+   "t": 7.569
+  },
+  {
+   "who": "bop",
+   "do": "blink",
+   "at": 2.2,
+   "t": 8.569
+  },
+  {
+   "who": "pip",
+   "do": "jump",
+   "at": 0,
+   "t": 9.632
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "center",
+   "at": 0.2,
+   "dur": 0.8,
+   "t": 9.832
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "arms_up",
+   "at": 1,
+   "hold": 2,
+   "t": 10.632
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "pip",
+   "at": 0.6,
+   "t": 10.232
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 1.1,
+   "dur": 1.4,
+   "t": 10.732
+  },
+  {
+   "who": "bop",
+   "do": "pop",
+   "at": 0.9,
+   "back": 1.5,
+   "t": 12.794
+  },
+  {
+   "who": "pip",
+   "do": "get_up",
+   "at": 0,
+   "t": 16.864
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "pip",
+   "at": 0.8,
+   "t": 17.664
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bento",
+   "at": 0,
+   "t": 18.613
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "point",
+   "at": 0.3,
+   "hold": 1.8,
+   "t": 18.913
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "at": 1.2,
+   "t": 19.813
+  },
+  {
+   "who": "bento",
+   "do": "brows",
+   "arg": "down",
+   "at": 0.2,
+   "t": 21.0
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "bento",
+   "at": 0.8,
+   "dur": 2.6,
+   "t": 21.6
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "bento",
+   "at": 1.5,
+   "t": 22.3
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "point",
+   "at": 0.2,
+   "hold": 2.4,
+   "t": 24.781
+  },
+  {
+   "who": "bento",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.9,
+   "t": 25.481
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "bento",
+   "at": 0.4,
+   "t": 24.981
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 1.2,
+   "dur": 1.9,
+   "t": 25.781
+  },
+  {
+   "who": "bop",
+   "do": "pop",
+   "at": 0.3,
+   "back": 1.5,
+   "t": 27.391
+  },
+  {
+   "who": "bento",
+   "do": "get_up",
+   "at": 0,
+   "t": 29.434
+  },
+  {
+   "who": "bento",
+   "do": "pose",
+   "arg": "point",
+   "at": 0.9,
+   "hold": 2.5,
+   "t": 30.334
+  },
+  {
+   "who": "bop",
+   "do": "step_back",
+   "at": 1.4,
+   "t": 30.834
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bento",
+   "at": 0,
+   "t": 34.159
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bop",
+   "at": 0.7,
+   "t": 34.859
+  },
+  {
+   "who": "bop",
+   "do": "blink",
+   "at": 1,
+   "t": 35.159
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 1.4,
+   "t": 35.559
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "bop",
+   "at": 0,
+   "dur": 0.8,
+   "t": 36.539
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bento",
+   "at": 0.9,
+   "t": 37.439
+  },
+  {
+   "who": "pip",
+   "do": "pose",
+   "arg": "hold_out",
+   "at": 1,
+   "hold": 2.3,
+   "t": 37.539
+  },
+  {
+   "who": "bop",
+   "do": "aura",
+   "arg": "gold",
+   "at": 3.1,
+   "dur": 3,
+   "t": 39.639
+  },
+  {
+   "who": "bop",
+   "do": "beam",
+   "arg": "gold",
+   "at": 0,
+   "dur": 2,
+   "t": 38.839
+  },
+  {
+   "who": "bop",
+   "do": "ring",
+   "arg": "gold",
+   "at": 0.4,
+   "t": 39.239
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.6,
+   "t": 39.439
+  },
+  {
+   "who": "bento",
+   "do": "blink",
+   "at": 1.1,
+   "t": 39.939
+  },
+  {
+   "who": "bento",
+   "do": "blink",
+   "at": 1.5,
+   "t": 40.339
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "at": 0,
+   "t": 41.289
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 0.6,
+   "dur": 2.6,
+   "t": 41.889
+  },
+  {
+   "who": "bento",
+   "do": "step_back",
+   "at": 1.5,
+   "t": 42.789
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "down",
+   "at": 2.3,
+   "t": 43.589
+  },
+  {
+   "who": "pip",
+   "do": "step_back",
+   "at": 0.3,
+   "t": 44.684
+  },
+  {
+   "who": "pip",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.4,
+   "t": 44.784
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 0.2,
+   "dur": 2.2,
+   "t": 44.584
+  },
+  {
+   "who": "bop",
+   "do": "sparkle",
+   "arg": "gold",
+   "at": 2.5,
+   "t": 48.924
+  },
+  {
+   "who": "bop",
+   "do": "flash",
+   "at": 5.4,
+   "t": 51.824
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.05,
+   "name": "power-up"
+  },
+  {
+   "t": 0.35,
+   "name": "power-up"
+  },
+  {
+   "t": 2.306,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 3.456,
+   "name": "riser-short-2s"
+  },
+  {
+   "t": 5.136,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 5.296,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 5.496,
+   "name": "squeak"
+  },
+  {
+   "t": 9.632,
+   "name": "boing"
+  },
+  {
+   "t": 9.882,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 10.232,
+   "name": "squeak"
+  },
+  {
+   "t": 12.794,
+   "name": "pop-1"
+  },
+  {
+   "t": 17.664,
+   "name": "squeak"
+  },
+  {
+   "t": 17.864,
+   "name": "squeak"
+  },
+  {
+   "t": 19.813,
+   "name": "squeak"
+  },
+  {
+   "t": 20.64,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 21.0,
+   "name": "stinger-serious-low"
+  },
+  {
+   "t": 22.3,
+   "name": "squeak"
+  },
+  {
+   "t": 24.931,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 24.981,
+   "name": "squeak"
+  },
+  {
+   "t": 27.391,
+   "name": "pop-1"
+  },
+  {
+   "t": 30.934,
+   "name": "squeak"
+  },
+  {
+   "t": 38.839,
+   "name": "power-up"
+  },
+  {
+   "t": 39.239,
+   "name": "whoosh-short"
+  },
+  {
+   "t": 39.639,
+   "name": "power-up"
+  },
+  {
+   "t": 41.039,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 41.289,
+   "name": "squeak"
+  },
+  {
+   "t": 43.734,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 47.624,
+   "name": "riser-medium-4s"
+  },
+  {
+   "t": 48.924,
+   "name": "sparkle"
+  },
+  {
+   "t": 51.824,
+   "name": "stinger-hit-short"
+  }
+ ],
+ "music": "music-energetic-jazz-funk",
+ "qc": {
+  "passed": true,
+  "fails": [],
+  "warnings": [
+   "shot 9.59-11.85s is 2.26s long",
+   "shot 16.82-20.76s is 3.94s long",
+   "shot 24.54-27.05s is 2.51s long",
+   "shot 27.05-29.39s is 2.34s long",
+   "shot 29.39-31.74s is 2.35s long",
+   "shot 31.74-34.12s is 2.38s long",
+   "shot 34.12-36.50s is 2.38s long",
+   "shot 36.50-38.80s is 2.30s long",
+   "shot 38.80-41.25s is 2.45s long",
+   "line 3.16s 'Pera... por que ele tá inchand' is fast (3.8 words/s)",
+   "line 18.61s 'Então eu vou encarar o Bento.' is fast (3.5 words/s)",
+   "line 36.54s 'Fui eu que gritei. Expulsa eu,' is fast (3.6 words/s)",
+   "line 44.38s 'Pera... por que ele tá inchand' is fast (3.8 words/s)",
+   "voice 0.05s 'Pela primeira vez, o Bop brilh': misheard? Bop",
+   "voice 9.63s 'Olha, Bop! Coragem pura!': misheard? Bop"
+  ],
+  "shots": 28,
+  "avg_shot_s": 1.89,
+  "runtime_s": 52.868
+ }
+}

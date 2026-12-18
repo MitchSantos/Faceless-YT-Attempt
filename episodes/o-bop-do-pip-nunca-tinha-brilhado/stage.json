@@ -1,0 +1,624 @@
+{
+ "title": "O Bop do Pip nunca tinha brilhado",
+ "set": "square",
+ "mode": "story",
+ "cast": [
+  {
+   "id": "pip",
+   "x": -0.9,
+   "y": 0.0,
+   "face": -15
+  },
+  {
+   "id": "bento",
+   "x": 1.9,
+   "y": 0.9,
+   "face": 35
+  },
+  {
+   "id": "bop",
+   "x": -0.55,
+   "y": -0.95
+  }
+ ],
+ "beats": [
+  {
+   "who": "narrator",
+   "line": "[dramatic] [awed] Pela primeira vez, o Bop brilhou.",
+   "keyword": "brilhou",
+   "hold": 0.1,
+   "shot": {
+    "kind": "close",
+    "on": "bop",
+    "side": 0.2,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "aura",
+     "arg": "gold",
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "who": "bop",
+     "do": "beam",
+     "arg": "gold",
+     "at": 0.3,
+     "dur": 2
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.8
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[panicked] [voice cracks] Pera... por que ele tá inchando?!",
+   "keyword": "inchando",
+   "hold": 0.1,
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0,
+     "dur": 2.2
+    },
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser-short-2s",
+     "at": 0.3
+    }
+   ],
+   "shake": 1.8
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] [quick] Dez minutos antes.",
+   "keyword": "antes",
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": 0.3,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bench",
+     "at": 0,
+     "dur": 1.2
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "bench",
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh-reverse-1s",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] [clear] Se o dono é corajoso, o bichinho brilha.",
+   "keyword": "brilha",
+   "hold": 0.2,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.3,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bop",
+     "at": 0.2
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 1.2
+    },
+    {
+     "who": "bop",
+     "do": "blink",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[excited] [shouting] Olha, Bop! Coragem pura!",
+   "keyword": "Coragem",
+   "shot": {
+    "kind": "wide",
+    "on": "pip",
+    "side": 0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "jump",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "center",
+     "at": 0.2,
+     "dur": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "arms_up",
+     "at": 1,
+     "hold": 2
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.6
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1.1,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[slow] [uh-oh] Mas se for só pose... ele estoura.",
+   "keyword": "pose",
+   "hold": 0.4,
+   "shot": {
+    "kind": "wide",
+    "on": "pip",
+    "side": -0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.9,
+     "back": 1.5
+    }
+   ],
+   "shake": 0.9
+  },
+  {
+   "who": "pip",
+   "line": "[deadpan] [muffled] Tá... essa não valeu.",
+   "keyword": "valeu",
+   "hold": 0.2,
+   "shot": {
+    "kind": "medium",
+    "on": "pip",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 1
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "pip",
+   "line": "[determined] [fast] Então eu vou encarar o Bento.",
+   "keyword": "encarar",
+   "shot": {
+    "kind": "medium",
+    "on": "pip",
+    "side": -0.4
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bento",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.3,
+     "hold": 1.8
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[storyteller] [playful, ominous] O Bento da venda. Ninguém grita com o Bento.",
+   "keyword": "grita",
+   "shot": {
+    "kind": "wide",
+    "on": "bento",
+    "side": 0.3,
+    "whip_in": true
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "down",
+     "at": 0.2
+    },
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bento",
+     "at": 0.8,
+     "dur": 2.6
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "bento",
+     "at": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger-serious-low",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[shouting] [overconfident] Bento! Eu não tenho MEDO de você!",
+   "keyword": "MEDO",
+   "shot": {
+    "kind": "low",
+    "on": "pip",
+    "side": -0.3,
+    "push": 0.2
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.2,
+     "hold": 2.4
+    },
+    {
+     "who": "bento",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.9
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "bento",
+     "at": 0.4
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1.2,
+     "dur": 1.9
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[fast] [uh-oh] Ih. Era pose de novo.",
+   "keyword": "pose",
+   "hold": 0.4,
+   "shot": {
+    "kind": "wide",
+    "on": "bento",
+    "side": -0.5
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "pop",
+     "at": 0.3,
+     "back": 1.5
+    }
+   ],
+   "shake": 0.3
+  },
+  {
+   "who": "bento",
+   "line": "[furious] [theatrical] Bicho que explode não pisa mais na minha praça!",
+   "keyword": "praça",
+   "hold": 0.2,
+   "shot": {
+    "kind": "close",
+    "on": "bento",
+    "side": 0.35
+   },
+   "acts": [
+    {
+     "who": "bento",
+     "do": "get_up",
+     "at": 0
+    },
+    {
+     "who": "bento",
+     "do": "pose",
+     "arg": "point",
+     "at": 0.9,
+     "hold": 2.5
+    },
+    {
+     "who": "bop",
+     "do": "step_back",
+     "at": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 2.0,
+   "shot": {
+    "kind": "close",
+    "on": "pip",
+    "side": -0.2,
+    "push": 0.15
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bento",
+     "at": 0
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bop",
+     "at": 0.7
+    },
+    {
+     "who": "bop",
+     "do": "blink",
+     "at": 1
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[nervous] [firm] Fui eu que gritei. Expulsa eu, não ele.",
+   "keyword": "Expulsa",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": 0.45,
+    "push": 0.1
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "walk",
+     "arg": "bop",
+     "at": 0,
+     "dur": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "bento",
+     "at": 0.9
+    },
+    {
+     "who": "pip",
+     "do": "pose",
+     "arg": "hold_out",
+     "at": 1,
+     "hold": 2.3
+    },
+    {
+     "who": "bop",
+     "do": "aura",
+     "arg": "gold",
+     "at": 3.1,
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "who": null,
+   "dur": 2.0,
+   "shot": {
+    "kind": "wide",
+    "on": "group",
+    "side": -0.2
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "beam",
+     "arg": "gold",
+     "at": 0,
+     "dur": 2
+    },
+    {
+     "who": "bop",
+     "do": "ring",
+     "arg": "gold",
+     "at": 0.4
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.6
+    },
+    {
+     "who": "bento",
+     "do": "blink",
+     "at": 1.1
+    },
+    {
+     "who": "bento",
+     "do": "blink",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "line": "[playful] [building] Só que o Bop ficou empolgado. Muito empolgado.",
+   "keyword": "empolgado",
+   "shot": {
+    "kind": "medium",
+    "on": "bop",
+    "side": 0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "hop",
+     "at": 0
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.6,
+     "dur": 2.6
+    },
+    {
+     "who": "bento",
+     "do": "step_back",
+     "at": 1.5
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "down",
+     "at": 2.3
+    }
+   ]
+  },
+  {
+   "who": "pip",
+   "line": "[panicked] [voice cracks] Pera... por que ele tá inchando?!",
+   "keyword": "inchando",
+   "shot": {
+    "kind": "two",
+    "on": "pip",
+    "side": -0.35
+   },
+   "acts": [
+    {
+     "who": "pip",
+     "do": "step_back",
+     "at": 0.3
+    },
+    {
+     "who": "pip",
+     "do": "brows",
+     "arg": "up",
+     "at": 0.4
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0.2,
+     "dur": 2.2
+    }
+   ],
+   "punch": true
+  },
+  {
+   "who": "narrator",
+   "line": "[whispers] [dramatic] Bop apagado estoura em confete. Bop brilhando... ninguém sabe o que sobra.",
+   "keyword": "sobra",
+   "hold": 1.0,
+   "shot": {
+    "kind": "close",
+    "on": "bop",
+    "side": 0.1,
+    "push": 0.3
+   },
+   "acts": [
+    {
+     "who": "bop",
+     "do": "sparkle",
+     "arg": "gold",
+     "at": 2.5
+    },
+    {
+     "who": "bop",
+     "do": "flash",
+     "at": 5.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser-medium-4s",
+     "at": 1.2
+    }
+   ],
+   "shake": 0.6
+  }
+ ],
+ "tail": 0.7,
+ "music": "music-energetic-jazz-funk"
+}
