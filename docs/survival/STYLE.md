@@ -55,3 +55,13 @@ FLUX.1-schnell is now gated on Hugging Face (needs a login), so it was dropped.
 - E clay stop-motion: charming, maybe too cute for horror; the tower shot invented extra clay people.
 - F low-poly retro: style only half-applied (reads as painted).
 Shortlist: B and D. Waiting on the owner's pick.
+
+## Decision: style B (ink noir), Dec 18, 2026
+
+Owner picked B. Consistency test v1 (`consistency_v1.jpg`, 10 shots, prompt-only identity, $0.35):
+- Keeper holds well: same beanie, mustard raincoat, grey sweater, beard in all 10. Face age drifts a little (10 looks younger).
+- Dog: grey + red collar every time, but the white ear and breed drift (06 looks like a husky).
+- Weak: framing. The model defaults to a centred full-body pose; close-up (01), bracing the door (06) and the
+  monster-hand-at-window (07) didn't come out as asked. Two shots (04, 05) drifted to a cream paper border.
+Next: stronger camera/pose wording; if that isn't enough, a reference-image edit model (Qwen-Image-Edit, Apache-2.0)
+to place the same keeper sheet into each shot.

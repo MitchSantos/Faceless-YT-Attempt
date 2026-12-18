@@ -393,11 +393,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     dots, frames = simulate()
     sc, cam, lights = build(frames, dots)
+    w, h = map(int, a.res.split("x"))
+    r = sc.render
+    r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100   # before labels: projection needs the aspect
     labels(sc, cam, frames, lights, out)
     if a.labels_only:
         return
-    w, h = map(int, a.res.split("x"))
-    r = sc.render
     r.engine = "CYCLES"
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "None"
