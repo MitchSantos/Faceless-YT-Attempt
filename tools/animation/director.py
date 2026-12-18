@@ -230,6 +230,8 @@ def build(tl: dict, seed: int = 7):
                 p.hop(t, toward=spot(a["arg"]) if a.get("arg") else None)
             elif do == "puff":
                 p.puff(t, t + float(a.get("dur", 1.1)))
+            elif do == "deflate":
+                p.deflate(t, float(a.get("dur", 0.5)))
             elif do == "pop":
                 p.pop(t, reappear=(t + float(a["back"])) if a.get("back") else None)
                 fx.append({"do": "_pop", "who": who, "t": t})
@@ -239,9 +241,9 @@ def build(tl: dict, seed: int = 7):
                     near = dist < 1.6
                     told = any(x["who"] == cid and x["do"] in ("knocked_over", "step_back") and abs(x["t"] - t) < 0.4
                                for x in tl["acts"])
-                    if near and not told and not getattr(ch, "_stand", None) and dist >= 1.0:
-                        ch.step_back(t + 0.03)   # one effect, one meaning: only the person right next to Bop falls
-                    elif near and not told and not getattr(ch, "_stand", None):
+                    if not near and dist < 2.4 and not told and not getattr(ch, "_stand", None):
+                        ch.step_back(t + 0.03)   # just outside the blast: flinch
+                    elif near and not told and not getattr(ch, "_stand", None):   # the rule kids learn: near Bop = flat
                         ch.knocked_over(t + 0.03)
                         fx.append({"do": "_fall", "who": cid, "t": t + 0.03})
                         ch.hair_frazzle(t + 0.03)
@@ -446,6 +448,11 @@ def build(tl: dict, seed: int = 7):
                 sc.frame_set(B.sec(tm))
                 if not framed(subject_pt(on, tm), pos, aim, kind, margin=0.85):
                     return False
+            for who, te in s.get("_events", []):
+                if who in actors or who in props:
+                    sc.frame_set(B.sec(te - 0.05))
+                    if not framed(subject_pt(who, te - 0.05), pos, aim, kind, margin=0.9):
+                        return False
             if on in props and kind != "wide":
                 tm = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
                 sc.frame_set(B.sec(tm))
@@ -517,6 +524,14 @@ def build(tl: dict, seed: int = 7):
             if s["kind"] == "two":
                 s["kind"] = "medium"
 
+    # RULE 7: when something happens (a pop, a fall), the one it happens to is in the frame at that moment
+    for s in tl["shots"]:
+        ev = [(x["who"], x["t"]) for x in tl["acts"] if x["do"] in ("pop", "knocked_over")
+              and s["t0"] <= x["t"] <= s["t1"] - 0.05 and x["who"] != s["on"]]
+        s["_events"] = ev
+        if RULES and ev and s["on"] != "group" and s["kind"] in ("close", "reaction", "low", "medium"):
+            s["kind"], s["_with"] = "two", ev[0][0]
+
     def parts_of(cid):
         return [ob for ob in sc.objects if ob.type == "MESH" and ob.name.startswith(f"{cid}_")]
 
@@ -551,7 +566,8 @@ def build(tl: dict, seed: int = 7):
         if s["kind"] == "two" and s["on"] != "group":
             others = [c for c in list(actors) + list(props) if c != s["on"]]
             if others:
-                near = min(others, key=lambda c: (live_head(c, mid).xy - tgt.xy).length)
+                near = s.get("_with") if s.get("_with") in others else \
+                    min(others, key=lambda c: (live_head(c, mid).xy - tgt.xy).length)
                 tgt = (tgt + live_head(near, mid)) / 2
         if s["kind"] in ("medium", "two", "wide") and s["on"] != "group":
             tgt = tgt - Vector((0, 0, 0.6))
@@ -592,6 +608,11 @@ def build(tl: dict, seed: int = 7):
                         sc.frame_set(B.sec(ts))
                         if sp in actors and not framed(live_head(sp, ts), pos, aim, k2):
                             pen += 150
+                    for who, te in s.get("_events", []):
+                        if who in actors or who in props:
+                            sc.frame_set(B.sec(te - 0.05))
+                            if not framed(subject_pt(who, te - 0.05), pos, aim, k2, margin=0.9):
+                                pen += 400   # a pop nobody sees is a story beat that didn't happen
                     for ts in sorted({s["t0"] + 0.05, (s["t0"] + s["t1"]) / 2, s["t1"] - 0.05} | set(s.get("_speak_t") or [])):
                         sc.frame_set(B.sec(ts))
                         if inside_someone(pos):
@@ -653,6 +674,17 @@ def build(tl: dict, seed: int = 7):
             if ins:
                 probs.append(f"{ts:.1f}s camera inside {ins} ({cam.name})")
         report.append({"t0": ln["t0"], "who": ln["who"], "caption": ln["caption"], "problems": sorted(set(probs))})
+    for x in tl["acts"]:   # every pop and fall is seen when it happens
+        if x["do"] in ("pop", "knocked_over") and (x["who"] in actors or x["who"] in props):
+            fr = B.sec(x["t"] - 0.05)
+            cam = next((c for f, c in reversed(marks) if f <= fr), None)
+            if cam is None:
+                continue
+            sc.frame_set(fr)
+            v = world_to_camera_view(sc, cam, subject_pt(x["who"], x["t"] - 0.05))
+            if not (0.05 <= v.x <= 0.95 and 0.03 <= v.y <= 0.97 and v.z > 0):
+                report.append({"t0": round(x["t"], 2), "who": x["who"], "caption": f"({x['do']})",
+                               "problems": [f"{x['t']:.1f}s {x['who']} {x['do']} happens off screen ({cam.name})"]})
     for f0, cam in marks:   # whole-shot check on the real (moving) camera: never inside or brushing a body
         f1 = next((f for f, c in marks if f > f0), sc.frame_end)
         for fr in range(f0, f1, 3):

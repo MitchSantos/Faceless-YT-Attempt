@@ -543,6 +543,13 @@ class Popper:
             self.body.scale = (s + jitter, s - jitter, s + jitter)
             self.body.keyframe_insert("scale", frame=sec(t0 + i * 0.08))
 
+    def deflate(self, t: float, dur: float = 0.5):
+        """Air whistles out of a puffed-up Popper: a visible 'no, that was true after all'."""
+        self.body.keyframe_insert("scale", frame=sec(t))
+        for k, (dt, sx) in enumerate([(dur * 0.5, 0.85), (dur * 0.75, 1.08), (dur, 1.0)]):
+            self.body.scale = (sx, sx, 2 - sx if k == 0 else sx)
+            self.body.keyframe_insert("scale", frame=sec(t + dt))
+
     def pop(self, t: float, reappear: float | None = None, seed: int = 3):
         self.body.keyframe_insert("scale", frame=sec(t) - 1)
         self.root.scale = (1, 1, 1)

@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 FPS = 24
 COLORS = {"pip": "&H00FFFFFF", "moss": "&H0096F0C8", "lumi": "&H0080E6FF", "bento": "&H00F0B4D2", "glitch": "&H00FFFF80"}
 HIGHLIGHT = "&H0000E1FF"  # yellow (ASS is BGR)
+# who is talking: the coloured word matches the speaker's shirt (cold viewers couldn't tell Pip's lines from Lumi's)
+_SHIRT = {"pip": "#ff7a1a", "moss": "#5fcf6a", "lumi": "#ffd23f", "bento": "#a77cf0"}
+SPEAKER_COL = {k: f"&H{v[5:7]}{v[3:5]}{v[1:3]}&".upper() for k, v in _SHIRT.items()}   # \\c wants &HBBGGRR&
 
 
 def ts(t: float) -> str:
@@ -115,7 +118,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cs = word_chunks(ln["words"]) if one else chunks(ln["words"], max_words=3, max_chars=13)
         nxt = lines[li + 1]["t0"] - 0.02 if li + 1 < len(lines) else 1e9
         kw = line_keyword(ln)
-        col = PALETTE[n % len(PALETTE)]
+        col = SPEAKER_COL.get(ln["who"]) or PALETTE[n % len(PALETTE)]   # the keyword wears the speaker's colour
         n += 1
         for ci, ch in enumerate(cs):
             c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else min(ln["t1"] + 0.3, nxt)
@@ -123,7 +126,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 k = next((j for j, x in enumerate(ch) if _bare(x["w"]) == kw), None)
             else:
                 k = pick_keyword(ch, ln.get("keyword"))
-                col = PALETTE[n % len(PALETTE)]
+                col = SPEAKER_COL.get(ln["who"]) or PALETTE[n % len(PALETTE)]
                 n += 1
             txt = " ".join((f"{{\\c{col}}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == k else x["w"].upper()) for j, x in enumerate(ch))
             pop = "{\\fscx70\\fscy70\\t(0,90,\\fscx108\\fscy108)\\t(90,150,\\fscx100\\fscy100)}"

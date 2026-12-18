@@ -50,13 +50,13 @@ ACTS = {
     "pose": {"present", "point", "shrug", "arms_up", "hold_out", "rest"},
     "look": None, "jump": None, "nod": None, "shake_head": None, "walk": None, "turn": None,
     "blink": None, "brows": {"up", "flat", "down"}, "knocked_over": None, "frazzle": None,
-    "puff": None, "pop": None, "hop": None,
+    "puff": None, "pop": None, "hop": None, "deflate": None,
     "get_up": None, "step_back": None, "wink": None,
     # effects (vfx.py); arg = colour
     "aura": FX_COLORS, "sparkle": FX_COLORS, "ring": FX_COLORS, "beam": FX_COLORS, "flash": None,
 }
 PLACES = setlist.places("island")   # legacy default; each set has its own named spots (setlist.py)
-AUTO_SFX = {"jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
+AUTO_SFX = {"deflate": "whoosh-reverse-1s", "jump": "boing", "hop": "squeak", "pop": "pop-1", "knocked_over": "impact-soft-1",
             "puff": "whoosh-reverse-1s", "walk": None, "shake_head": None,
             "aura": "power-up", "sparkle": "sparkle", "beam": "power-up", "ring": "whoosh-short", "flash": "stinger-hit-short"}
 SHOT_KINDS = {"close", "reaction", "medium", "two", "wide", "low"}
@@ -105,7 +105,7 @@ def validate(stage: dict) -> list[str]:
                     float(a.get("arg"))
                 except (TypeError, ValueError):
                     errs.append(f"beat {i}: turn needs arg = degrees")
-            if a.get("do") in ("puff", "pop", "hop") and a.get("who") not in PROPS:
+            if a.get("do") in ("puff", "pop", "hop", "deflate") and a.get("who") not in PROPS:
                 errs.append(f"beat {i}: {a['do']} only works on a Popper")
         for s in b.get("sfx", []):
             if not voice_sfx_exists(s["name"]):

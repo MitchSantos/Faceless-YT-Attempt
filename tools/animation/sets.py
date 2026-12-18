@@ -451,12 +451,16 @@ def _workshop(end, r):
     part("robot_panel", (0.5, 0.04, 0.4), (rx, ry - 0.36, 1.2), "#2b2f3a", bevel=0.01)
     for k, c in enumerate(["#e8453c", "#ffd23f", "#36d6ff"]):
         part(f"robot_wire{k}", (0.06, 0.06, 0.35), (rx - 0.15 + k * 0.15, ry - 0.39, 1.2), c, emit=0.5, bevel=0.0)
-    part("robot_head", (0.62, 0.52, 0.5), (rx, ry, 1.9), "#c9d1d9", bevel=0.07, rough=0.3)
-    part("robot_eye", (0.38, 0.04, 0.12), (rx, ry - 0.27, 1.95), "#36d6ff", emit=3.0, bevel=0.02)
+    # unmistakably unfinished: the head sits on the floor beside it, loose wires spark out of the empty neck
+    hx, hy = rx - 0.75, ry - 0.95
+    part("robot_head", (0.62, 0.52, 0.5), (hx, hy, 0.25), "#c9d1d9", rot=(0, 0, 0.45), bevel=0.07, rough=0.3)
+    part("robot_eye", (0.38, 0.04, 0.12), (hx + 0.12, hy - 0.24, 0.3), "#36d6ff", rot=(0, 0, 0.45), emit=3.0, bevel=0.02)
+    for k, (c, dx, tilt) in enumerate([("#e8453c", -0.14, 0.5), ("#ffd23f", 0.0, -0.2), ("#36d6ff", 0.15, -0.6)]):
+        part(f"robot_neckwire{k}", (0.05, 0.05, 0.45), (rx + dx, ry, 1.82), c, rot=(tilt, 0.3 * tilt, 0), emit=1.2, bevel=0.0)
     part("robot_arm", (0.26, 0.26, 0.8), (rx + 0.62, ry, 1.2), "#9aa3ad", bevel=0.04, rough=0.3)
     part("robot_arm_floor", (0.26, 0.8, 0.26), (rx - 1.1, ry - 0.5, 0.13), "#9aa3ad", rot=(0, 0, 0.6), bevel=0.04)
-    cyl("robot_antenna", 0.03, 0.35, (rx, ry, 2.15), "#2b2f3a", bevel=0.0)
-    cyl("robot_antenna_tip", 0.07, 0.1, (rx, ry, 2.48), "#e8453c", emit=2.0, bevel=0.03)
+    cyl("robot_antenna", 0.03, 0.35, (hx, hy, 0.67), "#2b2f3a", bevel=0.0)
+    cyl("robot_antenna_tip", 0.07, 0.1, (hx, hy, 1.0), "#e8453c", emit=2.0, bevel=0.03)
     # crates and shelves (left side)
     for k, (cx, cy, cz, rz) in enumerate([(-5.6, 3.6, 0.45, 0.1), (-4.6, 3.9, 0.45, -0.08), (-5.2, 3.7, 1.35, 0.25)]):
         part(f"crate{k}", (0.9, 0.9, 0.9), (cx, cy, cz), "#c98f4f", "planks", 0.45, rot=(0, 0, rz), bevel=0.04)
