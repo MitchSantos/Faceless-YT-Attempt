@@ -46,12 +46,24 @@ def G(r, u):
     return r * R + u * U
 
 
-PLAZA = G(-1.1, 6.2)
-JUNCTION = G(0.2, 0.6)
-SERVERS = {1: G(1.9, -4.2), 2: G(2.6, 1.4), 3: G(-2.4, -3.6)}
-HOME = G(-3.0, 1.0)
-ROUTER = G(-1.55, 0.55)
-YOU_PATH = [HOME + U * 0.0 + R * 0.45, ROUTER, JUNCTION]
+def P(a, b):
+    """A spot on the iso grid: every track runs along A or B, so corners are clean right angles."""
+    return a * A + b * B
+
+
+DOT_Z = 0.145           # dots ride on the track top
+PLAZA = P(4.6, 5.4)
+PLAZA_EXIT = P(2.64, 4.0)
+TRUNK_CORNER = P(0.5, 4.0)
+JUNCTION = P(0.5, 0.5)
+MERGE = P(0.5, 1.75)    # where your router's line joins the main track
+SERVERS = {1: P(0.5, -3.0), 2: P(4.0, 0.5), 3: P(-2.1, -2.1)}
+BRANCH_CORNER = {3: P(-2.1, 0.5)}      # server 3's line turns once (keeps it out from in front of YOU)
+HOME = P(-0.9, 2.9)
+ROUTER = P(-0.25, 1.75)
+CABLE_CORNER = P(-0.9, 1.75)
+WIFI_PATH = [HOME, ROUTER, MERGE, JUNCTION]
+CABLE_PATH = [HOME, CABLE_CORNER, ROUTER, MERGE, JUNCTION]
 
 COL = {"dot": (0.25, 1.0, 0.75, 1), "late": (1.0, 0.35, 0.3, 1), "ok": (0.2, 1.0, 0.45, 1),
        "hot": (1.0, 0.1, 0.25, 1), "idle": (0.1, 0.13, 0.22, 1), "you": (1.0, 0.75, 0.2, 1),
@@ -61,8 +73,10 @@ COL = {"dot": (0.25, 1.0, 0.75, 1), "late": (1.0, 0.35, 0.3, 1), "ok": (0.2, 1.0
 # ------------------------------------------------------------------------------------------------ simulation
 def path(server: int) -> list[Vector]:
     s = SERVERS[server]
-    entry = s + (JUNCTION - s).normalized() * 0.95
-    return [PLAZA - U * 1.9, JUNCTION, entry]
+    mid = [BRANCH_CORNER[server]] if server in BRANCH_CORNER else []
+    last = mid[0] if mid else JUNCTION
+    entry = s + (last - s).normalized() * 0.72
+    return [PLAZA_EXIT, TRUNK_CORNER, JUNCTION] + mid + [entry]
 
 
 def plen(p):
@@ -152,7 +166,7 @@ def simulate_you(frames):
             if d["state"] == "wait" and t >= d["t0"]:
                 d["state"] = "move"
             if d["state"] == "move":
-                p = YOU_PATH + [path(d["server"])[-1]]
+                p = (WIFI_PATH if d["t0"] < T_CABLE else CABLE_PATH) + [path(d["server"])[-1]]
                 wifi_len = (p[1] - p[0]).length
                 slow = d["t0"] < T_CABLE and d["d"] < wifi_len
                 d["d"] += (0.75 if slow else SPEED) * dt
@@ -166,7 +180,7 @@ def simulate_you(frames):
                     fr["you"][i] = (pos, hop, "you")
             if d["state"] == "lost" and d["lost_f"] < 8:       # flashes red, then it's gone
                 d["lost_f"] += 1
-                p = YOU_PATH + [path(d["server"])[-1]]
+                p = WIFI_PATH + [path(d["server"])[-1]]
                 fr["you"][i] = (along(p, d["d"]), 0.35 * math.sin(math.pi * d["lost_at"]), "lost")
         if t < T_WIFI:
             ping = 40 + fr["queue"][1] * 45
@@ -213,20 +227,89 @@ def box(name, loc, size, m, parent=None, bevel=0.04):
     return o
 
 
-def segment(a, b, m, width=0.42, z=0.02, grow_at=None, grow_s=0.35):
-    """A flat track piece from a to b; with grow_at it extends out from a at that time."""
-    v = b - a
-    o = box("track", (a.x, a.y, z), (v.length + 0.36, width, 0.04), m, bevel=0.01)
-    for vert in o.data.vertices:          # origin at the start so scaling x grows it from a
-        vert.co.x += v.length / 2 - 0.18
-    o.rotation_euler.z = math.atan2(v.y, v.x)
+def _perp(v):
+    v = Vector((v.x, v.y, 0)).normalized()
+    return Vector((-v.y, v.x, 0))
+
+
+def _offset(pts, d):
+    """The polyline moved sideways by d, with mitred corners (exact for the 90 deg corners we use)."""
+    out = []
+    for i, p in enumerate(pts):
+        if i == 0:
+            n = _perp(pts[1] - pts[0])
+        elif i == len(pts) - 1:
+            n = _perp(pts[-1] - pts[-2])
+        else:
+            n0, n1 = _perp(p - pts[i - 1]), _perp(pts[i + 1] - p)
+            n = (n0 + n1).normalized()
+            n = n / max(n.dot(n0), 0.2)
+        out.append(p + n * d)
+    return out
+
+
+def _ribbon(name, pts, half, z0, z1, m, off=0.0):
+    """A solid strip of width 2*half along pts (left/right walls, top, end caps)."""
+    L, Rr = _offset(pts, off + half), _offset(pts, off - half)
+    verts, faces = [], []
+    for l, r in zip(L, Rr):
+        verts += [(l.x, l.y, z1), (r.x, r.y, z1), (l.x, l.y, z0), (r.x, r.y, z0)]
+    for i in range(len(pts) - 1):
+        a, b = 4 * i, 4 * (i + 1)
+        faces += [(a, a + 1, b + 1, b), (a + 2, a, b, b + 2), (a + 1, a + 3, b + 3, b + 1)]
+    n = 4 * (len(pts) - 1)
+    faces += [(0, 2, 3, 1), (n, n + 1, n + 3, n + 2)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    return o
+
+
+TRACK_W = 0.5
+
+
+def track(pts, m_top, m_rail, grow_at=None, grow_s=0.35, w=TRACK_W, ext0=0.0, ext1=0.0, rails=True):
+    """A raised track with glowing edge rails along a grid polyline. A two-point track can grow out of its start."""
+    pts = [Vector((p.x, p.y, 0)) for p in pts]
+    pts[0] = pts[0] - (pts[1] - pts[0]).normalized() * ext0
+    pts[-1] = pts[-1] + (pts[-1] - pts[-2]).normalized() * ext1
+    root = bpy.data.objects.new("track", None)
+    bpy.context.collection.objects.link(root)
+    if len(pts) == 2:                    # local frame along the segment so scale.x grows it
+        v = pts[1] - pts[0]
+        root.location = pts[0]
+        root.rotation_euler.z = math.atan2(v.y, v.x)
+        local = [Vector((0, 0, 0)), Vector((v.length, 0, 0))]
+    else:
+        local = pts
+    parts = [_ribbon("track_top", local, w / 2, -0.03, 0.05, m_top)]
+    if rails:
+        for side in (-1, 1):
+            parts.append(_ribbon("rail", local, 0.025, 0.05, 0.075, m_rail, off=side * (w / 2 - 0.03)))
+    for o in parts:
+        o.parent = root
     if grow_at is not None:
         f0 = int(grow_at * FPS) + 1
         for f, sx in ((f0 - 1, 0.0), (f0, 0.0), (f0 + int(grow_s * FPS), 1.0)):
-            k = max(sx, 0.001)
-            o.scale = (k, 1.0 if sx else 0.001, 1.0 if sx else 0.001)   # fully gone until it grows
-            o.keyframe_insert("scale", frame=f)
-    return o
+            root.scale = (max(sx, 0.001), 1.0 if sx else 0.001, 1.0 if sx else 0.001)
+            root.keyframe_insert("scale", frame=f)
+    return root
+
+
+def plate(loc, size, m_base, m_edge, appear_at=None):
+    """The glowing tile an object stands on (servers, router), like the plaza."""
+    root = bpy.data.objects.new("plate", None)
+    bpy.context.collection.objects.link(root)
+    root.location = loc
+    root.rotation_euler.z = ISO
+    box("plate_edge", (0, 0, -0.06), (size[0] + 0.12, size[1] + 0.12, 0.12), m_edge, root, 0.03)
+    box("plate_top", (0, 0, 0.0), (size[0], size[1], 0.06), m_base, root, 0.015)
+    if appear_at is not None:
+        pop_in(root, appear_at, 1.1)
+    return root
 
 
 def tile_floor(center, n, size, m_tile, m_line):
@@ -300,6 +383,7 @@ def pop_in(o, t, overshoot=1.2):
 
 ROUTER_BARS = []
 CABLE = []
+M_RAIL = []
 
 
 def build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow):
@@ -307,9 +391,9 @@ def build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow):
     root = bpy.data.objects.new("home", None)
     bpy.context.collection.objects.link(root)
     root.location = HOME
-    base = box("home_base", (0, 0, -0.08), (1.5, 1.5, 0.16), m_line, root, 0.04)
+    base = box("home_base", (0, 0, -0.08), (1.3, 1.3, 0.16), m_line, root, 0.04)
     base.rotation_euler.z = ISO
-    tile = box("home_tile", (0, 0, 0.01), (1.3, 1.3, 0.04), m_tile, root, 0.01)
+    tile = box("home_tile", (0, 0, 0.01), (1.12, 1.12, 0.04), m_tile, root, 0.01)
     tile.rotation_euler.z = ISO
     you = player("you", Vector((0, 0, 0.03)), (1.0, 0.72, 0.2, 1), m_obj, m_eye)
     you.parent = root
@@ -327,9 +411,11 @@ def build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow):
         bar = box(f"bar_{i}", (-0.18 + i * 0.18, -0.05, 0.3 + i * 0.05), (0.12, 0.12, 0.12 + i * 0.1), m_glow, r, 0.01)
         ROUTER_BARS.append(bar)
     pop_in(r, T_WIFI + 0.25)
-    segment(ROUTER, JUNCTION, m_track, grow_at=T_WIFI + 0.4)
+    plate(ROUTER, (0.95, 0.75), m_tile, m_line, appear_at=T_WIFI + 0.2)
+    track([ROUTER, MERGE - A * (TRACK_W / 2 - 0.01)], m_track, M_RAIL[0], grow_at=T_WIFI + 0.45)
     m_cable = mat("cable", (0.2, 0.5, 0.3), 0.3, emit=(0.25, 1.0, 0.5), strength=2.5)
-    CABLE.append(segment(YOU_PATH[0], ROUTER, m_cable, width=0.12, z=0.05, grow_at=T_CABLE, grow_s=0.5))
+    CABLE.append(track([HOME, CABLE_CORNER], m_cable, m_cable, grow_at=T_CABLE, grow_s=0.3, w=0.1, rails=False, ext1=0.05))
+    CABLE.append(track([CABLE_CORNER, ROUTER], m_cable, m_cable, grow_at=T_CABLE + 0.3, grow_s=0.25, w=0.1, rails=False))
 
 
 def build(frames, dots, you_dots):
@@ -346,7 +432,8 @@ def build(frames, dots, you_dots):
     m_floor = mat("floor", (0.018, 0.02, 0.03), 0.8)
     m_tile = mat("tile", (0.07, 0.08, 0.11), 0.6)
     m_line = mat("line", (0.04, 0.05, 0.07), 0.5, emit=(0.25, 0.45, 0.9), strength=0.6)
-    m_track = mat("track", (0.05, 0.055, 0.08), 0.85)
+    m_track = mat("track", (0.075, 0.08, 0.115), 0.7)
+    M_RAIL.append(mat("rail", (0.05, 0.08, 0.15), 0.4, emit=(0.3, 0.55, 1.0), strength=1.4))
     m_case = mat("case", (0.16, 0.17, 0.2), 0.35, metal=0.3)
     m_slot = mat("slot", (0.1, 0.12, 0.15), 0.4, emit=(0.4, 0.8, 1.0), strength=2.0)
     m_obj = mat("objcol", (1, 1, 1), 0.5, use_obj_color=True, strength=0.0)
@@ -358,10 +445,13 @@ def build(frames, dots, you_dots):
     bpy.context.object.data.materials.append(m_floor)
     tile_floor(PLAZA, 6, 0.62, m_tile, m_line)
     p1 = path(1)
-    segment(p1[0], p1[1], m_track)
-    for k in SERVERS:
-        pk = path(k)
-        segment(pk[1], pk[2], m_track, grow_at=None if k == 1 else T_FIX - 0.1)
+    track([PLAZA_EXIT, TRUNK_CORNER, JUNCTION, SERVERS[1]], m_track, M_RAIL[0], ext0=0.2)
+    track([JUNCTION, SERVERS[2]], m_track, M_RAIL[0], grow_at=T_FIX - 0.1, grow_s=0.4)   # branches grow out
+    track([JUNCTION, BRANCH_CORNER[3]], m_track, M_RAIL[0], grow_at=T_FIX - 0.1, grow_s=0.25, ext1=TRACK_W / 2)
+    c3 = BRANCH_CORNER[3]
+    track([c3 + (SERVERS[3] - c3).normalized() * TRACK_W / 2, SERVERS[3]], m_track, M_RAIL[0], grow_at=T_FIX + 0.15, grow_s=0.3)
+    for k, loc in SERVERS.items():
+        plate(loc, (1.45, 1.45), m_tile, m_line, appear_at=None if k == 1 else T_FIX)
     build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow)
 
     # players: 1 from the start, 49 pop in during the rush
@@ -395,7 +485,7 @@ def build(frames, dots, you_dots):
                 root.location.z = z
                 root.keyframe_insert("location", index=2, frame=f)
     # splitter pad at the junction
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.55, depth=0.08, location=(JUNCTION.x, JUNCTION.y, 0.06))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.5, depth=0.06, vertices=48, location=(JUNCTION.x, JUNCTION.y, 0.085))
     pad = bpy.context.object
     pad.data.materials.append(m_pad)
     bpy.ops.mesh.primitive_cone_add(radius1=0.22, depth=0.06, vertices=3, location=(0, 0, 0.07))
@@ -430,7 +520,7 @@ def build(frames, dots, you_dots):
             light.color = c
             light.keyframe_insert("color", frame=f)
         if fr["t"] >= T_FIX and f % 6 == 0:
-            arrow.rotation_euler.z = math.atan2(*(SERVERS[1 + (f // 6) % 3] - JUNCTION).yx) - math.pi / 2
+            arrow.rotation_euler.z = math.atan2(*(BRANCH_CORNER.get(1 + (f // 6) % 3, SERVERS[1 + (f // 6) % 3]) - JUNCTION).yx) - math.pi / 2
             arrow.keyframe_insert("rotation_euler", index=2, frame=f)
 
     # dots
@@ -452,7 +542,7 @@ def build(frames, dots, you_dots):
                     hop = 0
                 else:
                     p, hop, ck = fr["you"][i]
-                o.location = (p.x, p.y, 0.16 + hop)
+                o.location = (p.x, p.y, DOT_Z + hop)
                 o.color = COL[ck]
                 o.scale = (1, 1, 1)
                 o.keyframe_insert("location", frame=f)
@@ -488,7 +578,7 @@ def build(frames, dots, you_dots):
     cam.data.ortho_scale = 14.0
     cam.rotation_euler = (math.radians(58), 0, CAM_YAW)
     back = cam.rotation_euler.to_matrix() @ Vector((0, 0, 30))
-    wide, wide_s = G(0.0, 0.9) + Vector((0, 0, 0.4)), 14.0
+    wide, wide_s = G(0.0, 3.6) + Vector((0, 0, 0.4)), 12.8
     close, close_s = (HOME + ROUTER) / 2 + U * 0.5 + Vector((0, 0, 0.4)), 6.0
     for t, tgt, s in ((0, wide, wide_s), (T_WIFI - 0.5, wide, wide_s), (T_WIFI + 0.7, close, close_s),
                       (T_RECAP - 0.6, close, close_s), (T_RECAP + 0.4, wide, wide_s)):
@@ -522,7 +612,7 @@ def labels(sc, cam, frames, lights, out):
             p = world_to_camera_view(sc, cam, ROUTER + Vector((0, 0, 0.95)))
             row["router"] = [round(p.x, 4), round(1 - p.y, 4)]
         row["lost"] = [[round(q.x, 4), round(1 - q.y, 4)] for q in
-                       (world_to_camera_view(sc, cam, pp + Vector((0, 0, 0.16 + h))) for pp, h, c in fr["you"].values() if c == "lost")]
+                       (world_to_camera_view(sc, cam, pp + Vector((0, 0, DOT_Z + h))) for pp, h, c in fr["you"].values() if c == "lost")]
         res.append(row)
     (out / "labels.json").write_text(json.dumps(res))
 
