@@ -32,6 +32,9 @@ def make_character(cid, loc, face):
 NAMES = {"pip": "Pip", "moss": "Moss", "lumi": "Lumi", "bento": "Bento", "bop": "Bop"}
 
 
+CLIPS = _os.environ.get("CLIPS", "1") != "0"   # 0 = the old canned point/shrug gestures
+
+
 def name_tags(actors):
     """Floating name over each character, always upright and turned to whichever camera is live
     (the top story channels all do this: a new viewer knows who is who in one glance)."""
@@ -187,7 +190,15 @@ def build(tl: dict, seed: int = 7):
         if others:
             sp.look(ln["t0"] - 0.05, head(others[0]))
         has_pose = any(w == ln["who"] and ln["t0"] - 0.3 <= t <= ln["t1"] for (w, t) in explicit_pose)
-        if not has_pose and ln["t1"] - ln["t0"] > 1.4:
+        body = {"walk", "jump", "knocked_over", "get_up", "step_back", "pose", "turn"}
+        busy = any(x["who"] == ln["who"] and x["do"] in body and ln["t0"] - 0.4 <= x["t"] <= ln["t1"] + 0.3 for x in tl["acts"])
+        downs = [x["t"] for x in tl["acts"] if x["who"] == ln["who"] and x["do"] == "knocked_over" and x["t"] < ln["t0"]]
+        ups = [x["t"] for x in tl["acts"] if x["who"] == ln["who"] and x["do"] == "get_up" and x["t"] < ln["t0"]]
+        lying = bool(downs) and (not ups or max(ups) < max(downs))
+        if CLIPS and not busy and not lying and ln["t1"] - ln["t0"] > 0.8:
+            # real talking gestures (CC0 clip) instead of a canned point/shrug
+            sp.play_clip(ln["t0"], ln["t1"] + 0.25, "Idle_Talking_Loop", weight=0.75 if ln["who"] != "moss" else 0.45)
+        elif not has_pose and ln["t1"] - ln["t0"] > 1.4:
             sp.pose(ln["t0"] + 0.1, "shrug" if "?" in ln["caption"] else "point", hold=min(1.2, ln["t1"] - ln["t0"] - 0.4))
             sp.pose(ln["t1"] + 0.05, "rest")
     # scripted acts

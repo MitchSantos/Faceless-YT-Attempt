@@ -30,27 +30,21 @@
    "shot": {
     "kind": "close",
     "on": "pip",
-    "side": -0.3,
+    "side": 0.3,
     "push": 0.1
    },
    "acts": [
     {
      "who": "pip",
-     "do": "look",
-     "arg": "bop",
-     "at": 0
-    },
-    {
-     "who": "pip",
      "do": "pose",
      "arg": "present",
-     "at": 0.1,
+     "at": 0,
      "hold": 1.6
     },
     {
      "who": "bop",
      "do": "blink",
-     "at": 0.5
+     "at": 0.4
     },
     {
      "who": "bop",
@@ -72,7 +66,7 @@
    "shot": {
     "kind": "two",
     "on": "lumi",
-    "side": 0.3,
+    "side": -0.3,
     "push": 0.1
    },
    "acts": [
@@ -84,16 +78,10 @@
      "dur": 0.8
     },
     {
-     "who": "bop",
-     "do": "hop",
-     "arg": "lumi",
-     "at": 0.1
-    },
-    {
      "who": "lumi",
      "do": "look",
      "arg": "pip",
-     "at": 0.85
+     "at": 0.8
     },
     {
      "who": "lumi",
@@ -102,25 +90,25 @@
      "at": 0.9
     },
     {
-     "who": "bop",
-     "do": "puff",
-     "at": 0.9,
-     "dur": 0.55
-    },
-    {
      "who": "pip",
      "do": "step_back",
-     "at": 1
+     "at": 0.9
+    },
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 1,
+     "dur": 0.6
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 1.5,
-     "back": 0.9
+     "at": 1.6,
+     "back": 1
     }
    ],
    "punch": true,
-   "shake": 1.55
+   "shake": 1.65
   },
   {
    "who": null,
@@ -128,7 +116,7 @@
    "shot": {
     "kind": "reaction",
     "on": "lumi",
-    "side": -0.2
+    "side": 0.4
    },
    "acts": [
     {
@@ -139,12 +127,7 @@
     {
      "who": "lumi",
      "do": "blink",
-     "at": 0.4
-    },
-    {
-     "who": "lumi",
-     "do": "blink",
-     "at": 0.65
+     "at": 0.5
     }
    ],
    "sfx": [
@@ -161,15 +144,21 @@
    "shot": {
     "kind": "two",
     "on": "pip",
-    "side": -0.4
+    "side": -0.2
    },
    "acts": [
     {
      "who": "pip",
      "do": "pose",
      "arg": "arms_up",
-     "at": 0.05,
-     "hold": 0.7
+     "at": 0,
+     "hold": 0.8
+    },
+    {
+     "who": "pip",
+     "do": "look",
+     "arg": "lumi",
+     "at": 0
     },
     {
      "who": "lumi",
@@ -187,7 +176,7 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": 0.2
+    "side": 0
    },
    "acts": [
     {
@@ -195,41 +184,35 @@
      "do": "walk",
      "arg": "robot",
      "at": 0,
-     "dur": 1
-    },
-    {
-     "who": "bop",
-     "do": "hop",
-     "arg": "pip",
-     "at": 0.5
-    },
-    {
-     "who": "bop",
-     "do": "hop",
-     "arg": "pip",
-     "at": 0.9
+     "dur": 0.9
     },
     {
      "who": "pip",
      "do": "pose",
      "arg": "present",
-     "at": 1.05,
-     "hold": 0.7
+     "at": 1,
+     "hold": 0.8
+    },
+    {
+     "who": "bop",
+     "do": "hop",
+     "arg": "pip",
+     "at": 0.7
     },
     {
      "who": "bop",
      "do": "puff",
-     "at": 1.25,
-     "dur": 0.5
+     "at": 1.3,
+     "dur": 0.6
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 1.8,
+     "at": 1.9,
      "back": 1
     }
    ],
-   "shake": 1.85
+   "shake": 1.95
   },
   {
    "who": "pip",
@@ -239,8 +222,7 @@
    "shot": {
     "kind": "medium",
     "on": "pip",
-    "side": -0.3,
-    "push": 0.1
+    "side": 0.5
    },
    "acts": [
     {
@@ -252,29 +234,29 @@
      "who": "pip",
      "do": "pose",
      "arg": "point",
-     "at": 0.5,
-     "hold": 1.2
+     "at": 0.4,
+     "hold": 1.3
     },
     {
      "who": "bop",
      "do": "puff",
      "at": 0.9,
-     "dur": 1.05
+     "dur": 1
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 2,
-     "back": 1.3
+     "at": 1.9,
+     "back": 1
     },
     {
      "who": "bop",
      "do": "ring",
      "arg": "gold",
-     "at": 2
+     "at": 1.9
     }
    ],
-   "shake": 2.05
+   "shake": 1.95
   },
   {
    "who": "pip",
@@ -283,35 +265,35 @@
    "shot": {
     "kind": "medium",
     "on": "pip",
-    "side": 0.35
+    "side": -0.4
    },
    "acts": [
     {
      "who": "pip",
      "do": "get_up",
-     "at": 0.1
+     "at": 0
     },
     {
      "who": "pip",
      "do": "look",
      "arg": "lumi",
-     "at": 0.7
+     "at": 0.5
     },
     {
      "who": "pip",
      "do": "brows",
      "arg": "down",
-     "at": 0.9
+     "at": 0.6
     },
     {
      "who": "pip",
      "do": "pose",
      "arg": "shrug",
-     "at": 1,
-     "hold": 1.8
+     "at": 0.8,
+     "hold": 2
     }
    ],
-   "react": "lumi"
+   "punch": true
   },
   {
    "who": null,
@@ -319,7 +301,7 @@
    "shot": {
     "kind": "close",
     "on": "bop",
-    "side": 0,
+    "side": 0.1,
     "push": 0.3,
     "whip_in": true
    },
@@ -333,16 +315,11 @@
     {
      "who": "bop",
      "do": "pop",
-     "at": 0.55,
+     "at": 0.5,
      "back": 1.5
-    },
-    {
-     "who": "pip",
-     "do": "blink",
-     "at": 0.85
     }
    ],
-   "shake": 0.6
+   "shake": 0.55
   },
   {
    "who": "pip",
@@ -352,15 +329,20 @@
    "shot": {
     "kind": "low",
     "on": "pip",
-    "side": -0.2,
+    "side": 0.2,
     "push": 0.1
    },
    "acts": [
     {
      "who": "pip",
+     "do": "blink",
+     "at": 0.1
+    },
+    {
+     "who": "pip",
      "do": "brows",
      "arg": "up",
-     "at": 0.1
+     "at": 0.3
     },
     {
      "who": "pip",
@@ -382,7 +364,7 @@
    "sfx": [
     {
      "name": "squeak",
-     "at": 1.45
+     "at": 1.4
     }
    ],
    "punch": true
@@ -395,7 +377,7 @@
    "shot": {
     "kind": "wide",
     "on": "group",
-    "side": -0.1
+    "side": -0.3
    },
    "acts": [
     {
@@ -403,30 +385,30 @@
      "do": "pose",
      "arg": "arms_up",
      "at": 0.2,
-     "hold": 1.7
+     "hold": 2
     },
     {
      "who": "bop",
      "do": "puff",
      "at": 0.6,
-     "dur": 1.45
+     "dur": 1.7
     },
     {
      "who": "bop",
      "do": "pop",
-     "at": 2.1,
-     "back": 1.2
+     "at": 2.3,
+     "back": 1.5
     },
     {
      "who": "bop",
      "do": "flash",
-     "at": 2.1
+     "at": 2.3
     },
     {
      "who": "bop",
      "do": "ring",
      "arg": "white",
-     "at": 2.1
+     "at": 2.3
     }
    ],
    "sfx": [
@@ -435,7 +417,7 @@
      "at": 0.3
     }
    ],
-   "shake": 2.15
+   "shake": 2.35
   },
   {
    "who": "lumi",
@@ -459,25 +441,13 @@
      "who": "lumi",
      "do": "look",
      "arg": "pip",
-     "at": 0.85
-    },
-    {
-     "who": "bop",
-     "do": "hop",
-     "arg": "lumi",
-     "at": 0.5
+     "at": 0.8
     },
     {
      "who": "bop",
      "do": "puff",
      "at": 1.2,
      "dur": 1.3
-    }
-   ],
-   "sfx": [
-    {
-     "name": "swell-soft-3s",
-     "at": 1.2
     }
    ]
   },
@@ -486,11 +456,17 @@
    "dur": 1.0,
    "shot": {
     "kind": "two",
-    "on": "lumi",
-    "side": -0.35,
+    "on": "bop",
+    "side": -0.2,
     "push": 0.2
    },
    "acts": [
+    {
+     "who": "bop",
+     "do": "puff",
+     "at": 0,
+     "dur": 1
+    },
     {
      "who": "lumi",
      "do": "look",
@@ -507,13 +483,13 @@
      "who": "lumi",
      "do": "brows",
      "arg": "up",
-     "at": 0.45
-    },
+     "at": 0.4
+    }
+   ],
+   "sfx": [
     {
-     "who": "bop",
-     "do": "puff",
-     "at": 0,
-     "dur": 1
+     "name": "riser-short-2s",
+     "at": 0
     }
    ]
   },
@@ -525,7 +501,7 @@
    "shot": {
     "kind": "close",
     "on": "bop",
-    "side": 0.2
+    "side": 0.4
    },
    "acts": [
     {
@@ -539,6 +515,10 @@
     {
      "name": "slide-down",
      "at": 0.1
+    },
+    {
+     "name": "squeak",
+     "at": 0.8
     },
     {
      "name": "stinger-pizzicato-short",

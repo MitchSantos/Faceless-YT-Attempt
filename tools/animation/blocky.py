@@ -5,12 +5,15 @@ Coordinates: Z is up, characters face -Y (toward a camera placed at -Y) at rotat
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import random
 
+from pathlib import Path
+
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 FPS = 24
 
@@ -243,6 +246,44 @@ class Character:
         if value is not None:
             setattr(ob, path, value)
         ob.keyframe_insert(data_path=path, frame=frame)
+
+    _CLIPS: dict = {}
+    # our arm_l hangs at -X, which is the clip rig's right side (both face -Y)
+    _CLIP_PART = {"arm_l": "arm_r", "arm_r": "arm_l", "leg_l": "leg_r", "leg_r": "leg_l"}
+
+    @classmethod
+    def _clip(cls, name: str) -> dict:
+        if name not in cls._CLIPS:
+            root = Path(__file__).resolve().parents[2] / "assets/clips"
+            cls._CLIPS[name] = json.loads((root / f"{name}.json").read_text())
+            if "_base" not in cls._CLIPS:
+                cls._CLIPS["_base"] = json.loads((root / "Idle_Loop.json").read_text())["frames"][0]
+        return cls._CLIPS[name]
+
+    def play_clip(self, t0: float, t1: float, name: str, weight: float = 0.7, parts=("arm_l", "arm_r"),
+                  ramp: float = 0.25, step: float = 2 / 30):
+        """Motion from a CC0 mocap-style clip (Quaternius UAL, baked by bake_clips.py) on our rigid limbs:
+        each part turns by the clip's change from its idle pose, so our rest look stays and the motion is real.
+        Blends in and out over `ramp` and hands the parts back exactly as they were."""
+        c, base = self._clip(name), self._CLIPS["_base"]
+        fr = c["frames"]
+        obs = {p: getattr(self, p) for p in parts}
+        rest = {p: ob.rotation_euler.copy() for p, ob in obs.items()}
+        for p, ob in obs.items():
+            self.key(ob, "rotation_euler", sec(t0), rest[p])
+        t = t0 + step
+        while t < t1:
+            i = int((t - t0) * c["fps"])
+            f = fr[i % len(fr)] if c["loop"] else fr[min(i, len(fr) - 1)]
+            w = weight * min(1.0, (t - t0) / ramp, max(0.0, (t1 - t) / ramp))
+            for p, ob in obs.items():
+                k = self._CLIP_PART.get(p, p)
+                q = Vector(base[k]).rotation_difference(Vector(f[k]))
+                q = Quaternion().slerp(q, w)
+                self.key(ob, "rotation_euler", sec(t), (q @ rest[p].to_quaternion()).to_euler("XYZ", rest[p]))
+            t += step
+        for p, ob in obs.items():
+            self.key(ob, "rotation_euler", sec(t1), rest[p])
 
     def idle(self, t0: float, t1: float, energy: float = 1.0):
         """Breathing bob + slight arm sway so nobody is ever a frozen statue."""
