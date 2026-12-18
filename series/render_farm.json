@@ -1,1 +1,1 @@
-{"_note": "Filled in after the first deploy: the URL GitHub Actions prints for the Modal web endpoint.", "url": ""}
+{"_note": "Modal web endpoint deployed by .github/workflows/render.yml (spending caps live in tools/render_farm/modal_app.py).", "url": "https://mitchsantos--render.us-east.modal.run"}
