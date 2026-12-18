@@ -508,6 +508,15 @@ def build(tl: dict, seed: int = 7):
                 return False   # nobody steps between the lens and the speaker's face while they talk
         return True
 
+    # interiors with an open front (the workshop): a camera on the far side looking out shows grey void
+    yaw_limit = {"workshop": math.radians(100)}.get(tl.get("set"))
+
+    def yaw_ok(yaw, side=0.0):
+        if yaw_limit is None:
+            return True
+        a = (yaw + side * 0.6 + math.pi) % (2 * math.pi) - math.pi
+        return abs(a) <= yaw_limit
+
     def best_yaw(s, kind, tgt, side, subjects, base=None):
         """First clear camera direction near the ideal one, or None if every candidate is blocked."""
         if base is None:
@@ -515,6 +524,8 @@ def build(tl: dict, seed: int = 7):
             if kind == "two":
                 base *= 0.5
         for dy in (0.0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.2, -2.2, math.pi):
+            if not yaw_ok(base + dy, side):
+                continue
             pos, aim, _, _ = B.place(tgt, kind, side, base + dy)
             if face_ok(s, kind, pos, aim) and clear_throughout(pos, aim, subjects, s):
                 return base + dy
@@ -665,6 +676,8 @@ def build(tl: dict, seed: int = 7):
                 base = liar_base if liar_base is not None else \
                     facing_yaw(sp) if sp in actors else (facing_yaw(s["on"]) if s["on"] in actors else 0.0)
                 for dy in [math.radians(d) for d in range(-180, 180, 20)]:
+                    if not yaw_ok(base + dy):
+                        continue
                     pos, aim, _, _ = B.place(tgt, k2, 0.0, base + dy)
                     pen = 0.0 if path_clear(s, pos, aim) else 2000.0   # a lens through a body is the worst frame
                     for ts in sorted(set(s.get("_speak_t") or [])):
@@ -692,7 +705,10 @@ def build(tl: dict, seed: int = 7):
                     pen += {"medium": 0, "two": 5, "wide": 15}[k2]
                     if best is None or pen < best[0]:
                         best = (pen, k2, base + dy)
-            _pen, kind, yaw = best
+            if best:
+                _pen, kind, yaw = best
+            else:
+                kind, yaw = "wide", 0.0
             side = 0.0
         if yaw is None:
             kind, yaw = "wide", 0.0

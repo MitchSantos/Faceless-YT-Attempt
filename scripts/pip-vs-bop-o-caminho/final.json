@@ -1,0 +1,14 @@
+{"title": "Pip vs. o Bop no caminho", "mode": "silent",
+ "story_card": {
+  "premise_line": "O Pip quer chegar no robô dele, mas o Bop está no caminho",
+  "hero": "Pip",
+  "want": "Passar pelo Bop e chegar no robô",
+  "rule": "Se o Pip chega perto, o Bop incha e estoura, derrubando ele",
+  "turns": [
+   {"beat": 3, "cause": "O Pip anda devagar até o Bop", "visible_effect": "O Bop incha, o Pip recua, o Bop murcha"},
+   {"beat": 5, "cause": "O Pip tenta pular por cima", "visible_effect": "O Bop estoura e o Pip cai no chão"},
+   {"beat": 7, "cause": "A Lumi passa tranquila pelo Bop", "visible_effect": "O Bop pula feliz até ela, sem estourar"}
+  ],
+  "ending_means": "O Bop só implica com o Pip: ele tenta de novo, cai de novo, e a Lumi pisca pra câmera.",
+  "kid_retelling": "O Pip queria passar pelo Bop, mas toda vez que chegava perto o Bop explodia e derrubava ele. Aí a Lumi passou de boa e o Bop amou ela!"
+ }}
