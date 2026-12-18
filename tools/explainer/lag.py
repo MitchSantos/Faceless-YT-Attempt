@@ -2,9 +2,12 @@
 
 Players send messages (dots) down a track to a server. Each server handles CAP dots/s; extra dots queue up in
 front of it, and the queue IS the lag (ping is computed from it). Beats:
-  1  (0-4 s)    1 player, 1 server, ping low
-  2  (4-8.5 s)  49 more players pop in, traffic x10, the queue grows, server goes red, ping climbs
-  3  (8.5-16 s) 2 more servers rise + a splitter pad: traffic shared, queue drains, ping back down
+  1  (0-5 s)    1 player, 1 server, ping low
+  2  (5-11 s)   49 more players pop in, traffic x10, the queue grows, server goes red, ping climbs
+  3  (11-19 s)  2 more servers rise (their tracks grow with them) + a splitter pad: queue drains, ping down
+  4  (19-28 s)  camera moves to YOU at home: weak Wi-Fi, your messages float slowly to the router, some get lost
+  5  (28-36 s)  a cable plugs you in: your messages fly, your ping drops
+  6  (36-40 s)  wide shot for the recap card
 
   blender-python: python tools/explainer/lag.py OUT_DIR [--frames 1-384] [--res 720x1280] [--samples 16] [--still N]
 Also writes OUT_DIR/labels.json (screen positions + values for the 2D overlay, per frame).
@@ -22,8 +25,8 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 FPS = 24
-END = 16.0
-T_RUSH, T_FIX = 4.0, 9.0
+END = 40.0
+T_RUSH, T_FIX, T_WIFI, T_CABLE, T_RECAP = 5.0, 11.0, 19.0, 28.0, 36.0
 SPEED = 3.2            # units/s along the track
 SPACING = 0.24         # queue spacing
 CAP = {1: 3.0, 2: 3.0, 3: 3.0}
@@ -46,9 +49,13 @@ def G(r, u):
 PLAZA = G(-1.1, 6.2)
 JUNCTION = G(0.2, 0.6)
 SERVERS = {1: G(1.9, -4.2), 2: G(2.6, 1.4), 3: G(-2.4, -3.6)}
+HOME = G(-3.0, 1.0)
+ROUTER = G(-1.55, 0.55)
+YOU_PATH = [HOME + U * 0.0 + R * 0.45, ROUTER, JUNCTION]
 
 COL = {"dot": (0.25, 1.0, 0.75, 1), "late": (1.0, 0.35, 0.3, 1), "ok": (0.2, 1.0, 0.45, 1),
-       "hot": (1.0, 0.1, 0.25, 1), "idle": (0.1, 0.13, 0.22, 1)}
+       "hot": (1.0, 0.1, 0.25, 1), "idle": (0.1, 0.13, 0.22, 1), "you": (1.0, 0.75, 0.2, 1),
+       "lost": (1.0, 0.15, 0.2, 1)}
 
 
 # ------------------------------------------------------------------------------------------------ simulation
@@ -123,7 +130,52 @@ def simulate():
                 late = d["state"] == "queue" and len(q[d["server"]]) > 3
                 pos[i] = (along(path(d["server"]), d["d"]), "late" if late else "dot")
         frames.append({"t": t, "pos": pos, "queue": {k: len(q[k]) for k in SERVERS}, "active": active})
-    return dots, frames
+    you = simulate_you(frames)
+    return dots, frames, you
+
+
+def simulate_you(frames):
+    """YOUR messages: home -> router (Wi-Fi, slow, some lost) -> junction -> a server. Adds pos + your ping."""
+    rnd = random.Random(7)
+    dt = 1 / FPS
+    ts, t = [], T_WIFI + 0.8
+    while t < T_RECAP - 0.4:
+        ts.append(t)
+        t += 0.42
+    you = [{"t0": t0, "d": 0.0, "lost_at": (rnd.uniform(0.35, 0.8) if t0 < T_CABLE and rnd.random() < 0.4 else None),
+            "server": 1 + i % 3, "state": "wait", "lost_f": 0} for i, t0 in enumerate(ts)]
+    ping = 40.0
+    for f, fr in enumerate(frames):
+        t = fr["t"]
+        fr["you"] = {}
+        for i, d in enumerate(you):
+            if d["state"] == "wait" and t >= d["t0"]:
+                d["state"] = "move"
+            if d["state"] == "move":
+                p = YOU_PATH + [path(d["server"])[-1]]
+                wifi_len = (p[1] - p[0]).length
+                slow = d["t0"] < T_CABLE and d["d"] < wifi_len
+                d["d"] += (0.75 if slow else SPEED) * dt
+                if d["lost_at"] is not None and d["d"] >= d["lost_at"] * wifi_len:
+                    d["state"] = "lost"
+                elif d["d"] >= plen(p):
+                    d["state"] = "gone"
+                else:
+                    pos = along(p, d["d"])
+                    hop = 0.35 * math.sin(math.pi * min(d["d"] / wifi_len, 1)) if d["t0"] < T_CABLE and d["d"] < wifi_len else 0
+                    fr["you"][i] = (pos, hop, "you")
+            if d["state"] == "lost" and d["lost_f"] < 8:       # flashes red, then it's gone
+                d["lost_f"] += 1
+                p = YOU_PATH + [path(d["server"])[-1]]
+                fr["you"][i] = (along(p, d["d"]), 0.35 * math.sin(math.pi * d["lost_at"]), "lost")
+        if t < T_WIFI:
+            ping = 40 + fr["queue"][1] * 45
+        elif t < T_CABLE:
+            ping += (rnd.uniform(320, 720) - ping) * 0.25
+        else:
+            ping += (rnd.uniform(30, 42) - ping) * 0.2
+        fr["your_ping"] = round(ping)
+    return you
 
 
 # ------------------------------------------------------------------------------------------------ scene
@@ -161,11 +213,20 @@ def box(name, loc, size, m, parent=None, bevel=0.04):
     return o
 
 
-def track(p, m):
-    for a, b in zip(p, p[1:]):
-        mid, v = (a + b) / 2, b - a
-        o = box("track", (mid.x, mid.y, 0.02), (v.length + 0.36, 0.42, 0.04), m, bevel=0.01)
-        o.rotation_euler.z = math.atan2(v.y, v.x)
+def segment(a, b, m, width=0.42, z=0.02, grow_at=None, grow_s=0.35):
+    """A flat track piece from a to b; with grow_at it extends out from a at that time."""
+    v = b - a
+    o = box("track", (a.x, a.y, z), (v.length + 0.36, width, 0.04), m, bevel=0.01)
+    for vert in o.data.vertices:          # origin at the start so scaling x grows it from a
+        vert.co.x += v.length / 2 - 0.18
+    o.rotation_euler.z = math.atan2(v.y, v.x)
+    if grow_at is not None:
+        f0 = int(grow_at * FPS) + 1
+        for f, sx in ((f0 - 1, 0.0), (f0, 0.0), (f0 + int(grow_s * FPS), 1.0)):
+            k = max(sx, 0.001)
+            o.scale = (k, 1.0 if sx else 0.001, 1.0 if sx else 0.001)   # fully gone until it grows
+            o.keyframe_insert("scale", frame=f)
+    return o
 
 
 def tile_floor(center, n, size, m_tile, m_line):
@@ -218,7 +279,60 @@ def server(k, loc, m_case, m_slot, m_light):
     return root, light
 
 
-def build(frames, dots):
+def fcurves(o):
+    """F-curves of an object's action (Blender 4.4+ keeps them per slot in a channelbag)."""
+    ad = o.animation_data
+    if not ad or not ad.action:
+        return []
+    if hasattr(ad.action, "fcurves"):
+        return list(ad.action.fcurves)
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    return list(cb.fcurves) if cb else []
+
+
+def pop_in(o, t, overshoot=1.2):
+    f0 = int(t * FPS) + 1
+    for f, s in ((f0 - 1, 0.001), (f0, 0.001), (f0 + 4, overshoot), (f0 + 8, 1.0)):
+        o.scale = (s, s, s)
+        o.keyframe_insert("scale", frame=f)
+
+
+ROUTER_BARS = []
+CABLE = []
+
+
+def build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow):
+    """YOU at home + your router; it all appears at T_WIFI."""
+    root = bpy.data.objects.new("home", None)
+    bpy.context.collection.objects.link(root)
+    root.location = HOME
+    base = box("home_base", (0, 0, -0.08), (1.5, 1.5, 0.16), m_line, root, 0.04)
+    base.rotation_euler.z = ISO
+    tile = box("home_tile", (0, 0, 0.01), (1.3, 1.3, 0.04), m_tile, root, 0.01)
+    tile.rotation_euler.z = ISO
+    you = player("you", Vector((0, 0, 0.03)), (1.0, 0.72, 0.2, 1), m_obj, m_eye)
+    you.parent = root
+    you.location = (0, 0, 0.03)
+    you.scale = (1.5, 1.5, 1.5)
+    pop_in(root, T_WIFI)
+    r = bpy.data.objects.new("router", None)
+    bpy.context.collection.objects.link(r)
+    r.location = ROUTER
+    r.rotation_euler.z = ISO
+    box("router_body", (0, 0, 0.14), (0.7, 0.45, 0.2), m_case, r, 0.04)
+    for x in (-0.22, 0.22):
+        box("antenna", (x, 0.12, 0.42), (0.05, 0.05, 0.4), m_case, r, 0.01)
+    for i in range(3):
+        bar = box(f"bar_{i}", (-0.18 + i * 0.18, -0.05, 0.3 + i * 0.05), (0.12, 0.12, 0.12 + i * 0.1), m_glow, r, 0.01)
+        ROUTER_BARS.append(bar)
+    pop_in(r, T_WIFI + 0.25)
+    segment(ROUTER, JUNCTION, m_track, grow_at=T_WIFI + 0.4)
+    m_cable = mat("cable", (0.2, 0.5, 0.3), 0.3, emit=(0.25, 1.0, 0.5), strength=2.5)
+    CABLE.append(segment(YOU_PATH[0], ROUTER, m_cable, width=0.12, z=0.05, grow_at=T_CABLE, grow_s=0.5))
+
+
+def build(frames, dots, you_dots):
     random.seed(4)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -243,8 +357,12 @@ def build(frames, dots):
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -0.25))
     bpy.context.object.data.materials.append(m_floor)
     tile_floor(PLAZA, 6, 0.62, m_tile, m_line)
+    p1 = path(1)
+    segment(p1[0], p1[1], m_track)
     for k in SERVERS:
-        track(path(k), m_track)
+        pk = path(k)
+        segment(pk[1], pk[2], m_track, grow_at=None if k == 1 else T_FIX - 0.1)
+    build_home(m_track, m_tile, m_line, m_obj, m_eye, m_case, m_glow)
 
     # players: 1 from the start, 49 pop in during the rush
     cols = [(1, .45, .2, 1), (.3, .7, 1, 1), (1, .8, .2, 1), (.6, .4, 1, 1), (.3, .9, .5, 1), (1, .4, .7, 1)]
@@ -290,6 +408,17 @@ def build(frames, dots):
         pad.scale = (s, s, s)
         pad.keyframe_insert("scale", frame=f)
 
+    # router bars: one red bar on Wi-Fi, all green on the cable
+    for f, cols in ((1, ("idle",) * 3), (int(T_WIFI * FPS), ("lost", "idle", "idle")),
+                    (int(T_CABLE * FPS) + 10, ("ok", "ok", "ok"))):
+        for bar, c in zip(ROUTER_BARS, cols):
+            bar.color = COL[c]
+            bar.keyframe_insert("color", frame=f)
+    for bar in ROUTER_BARS:
+        for fc in fcurves(bar):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
     # status lights + arrow direction follow the simulation
     for f, fr in enumerate(frames, start=1):
         if f % 2 and f != 1:
@@ -300,7 +429,7 @@ def build(frames, dots):
             c = COL["idle"] if not on else (COL["hot"] if ql > 3 else COL["ok"])
             light.color = c
             light.keyframe_insert("color", frame=f)
-        if fr["t"] >= T_FIX:
+        if fr["t"] >= T_FIX and f % 6 == 0:
             arrow.rotation_euler.z = math.atan2(*(SERVERS[1 + (f // 6) % 3] - JUNCTION).yx) - math.pi / 2
             arrow.keyframe_insert("rotation_euler", index=2, frame=f)
 
@@ -310,15 +439,20 @@ def build(frames, dots):
     proto.data.materials.append(m_glow)
     proto.hide_render = True
     proto.location = (0, 0, -50)
-    for i in range(len(dots)):
-        o = bpy.data.objects.new(f"dot_{i}", proto.data)
+    jobs = [("pos", i) for i in range(len(dots))] + [("you", i) for i in range(len(you_dots))]
+    for key, i in jobs:
+        o = bpy.data.objects.new(f"dot_{key}_{i}", proto.data)
         bpy.context.collection.objects.link(o)
         was = False
         for f, fr in enumerate(frames, start=1):
-            vis = i in fr["pos"]
+            vis = i in fr[key]
             if vis:
-                p, ck = fr["pos"][i]
-                o.location = (p.x, p.y, 0.16)
+                if key == "pos":
+                    p, ck = fr["pos"][i]
+                    hop = 0
+                else:
+                    p, hop, ck = fr["you"][i]
+                o.location = (p.x, p.y, 0.16 + hop)
                 o.color = COL[ck]
                 o.scale = (1, 1, 1)
                 o.keyframe_insert("location", frame=f)
@@ -331,10 +465,10 @@ def build(frames, dots):
         if not o.animation_data:
             continue
         # constant interpolation for colour/scale, linear for moves
-        for fc in getattr(o.animation_data.action, "fcurves", []):
+        for fc in fcurves(o):
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR" if fc.data_path == "location" else "CONSTANT"
-        first = next(fi for fi, fr in enumerate(frames, start=1) if i in fr["pos"])
+        first = next(fi for fi, fr in enumerate(frames, start=1) if i in fr[key])
         o.scale = (0.001, 0.001, 0.001)
         o.keyframe_insert("scale", frame=first - 1)
 
@@ -353,8 +487,16 @@ def build(frames, dots):
     cam.data.type = "ORTHO"
     cam.data.ortho_scale = 14.0
     cam.rotation_euler = (math.radians(58), 0, CAM_YAW)
-    target = G(0.0, 0.9) + Vector((0, 0, 0.4))
-    cam.location = target + cam.rotation_euler.to_matrix() @ Vector((0, 0, 30))
+    back = cam.rotation_euler.to_matrix() @ Vector((0, 0, 30))
+    wide, wide_s = G(0.0, 0.9) + Vector((0, 0, 0.4)), 14.0
+    close, close_s = (HOME + ROUTER) / 2 + U * 0.5 + Vector((0, 0, 0.4)), 6.0
+    for t, tgt, s in ((0, wide, wide_s), (T_WIFI - 0.5, wide, wide_s), (T_WIFI + 0.7, close, close_s),
+                      (T_RECAP - 0.6, close, close_s), (T_RECAP + 0.4, wide, wide_s)):
+        cam.location = tgt + back
+        cam.data.ortho_scale = s
+        f = int(t * FPS) + 1
+        cam.keyframe_insert("location", frame=f)
+        cam.data.keyframe_insert("ortho_scale", frame=f)
     cam.data.clip_end = 100
     cam.data.shift_y = 0.06     # leave the top quarter for the title + counters
     sc.camera = cam
@@ -373,6 +515,14 @@ def labels(sc, cam, frames, lights, out):
             row["servers"][k] = [round(p.x, 4), round(1 - p.y, 4)]
         p = world_to_camera_view(sc, cam, PLAZA + Vector((0, 0, 1.0)))
         row["plaza"] = [round(p.x, 4), round(1 - p.y, 4)]
+        row["your_ping"] = fr["your_ping"]
+        if fr["t"] >= T_WIFI + 0.3:
+            p = world_to_camera_view(sc, cam, HOME + Vector((0, 0, 1.15)))
+            row["you"] = [round(p.x, 4), round(1 - p.y, 4)]
+            p = world_to_camera_view(sc, cam, ROUTER + Vector((0, 0, 0.95)))
+            row["router"] = [round(p.x, 4), round(1 - p.y, 4)]
+        row["lost"] = [[round(q.x, 4), round(1 - q.y, 4)] for q in
+                       (world_to_camera_view(sc, cam, pp + Vector((0, 0, 0.16 + h))) for pp, h, c in fr["you"].values() if c == "lost")]
         res.append(row)
     (out / "labels.json").write_text(json.dumps(res))
 
@@ -391,8 +541,8 @@ def main():
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    dots, frames = simulate()
-    sc, cam, lights = build(frames, dots)
+    dots, frames, you = simulate()
+    sc, cam, lights = build(frames, dots, you)
     w, h = map(int, a.res.split("x"))
     r = sc.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100   # before labels: projection needs the aspect
@@ -405,6 +555,7 @@ def main():
     r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100
     sc.cycles.samples = a.samples
     sc.cycles.use_denoising = True
+    r.use_persistent_data = True
     sc.cycles.max_bounces = 4
     if a.device == "gpu":
         prefs = bpy.context.preferences.addons["cycles"].preferences
