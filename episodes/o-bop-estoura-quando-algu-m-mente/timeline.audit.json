@@ -15,13 +15,21 @@
   "t0": 5.607,
   "who": "pip",
   "caption": "Viu? FUNCIONA!",
-  "problems": []
+  "problems": [
+   "5.8s speaker blocked (s04_wide_pip)",
+   "6.2s speaker blocked (s04_wide_pip)",
+   "6.7s speaker blocked (s04_wide_pip)"
+  ]
  },
  {
   "t0": 7.059,
   "who": "pip",
   "caption": "E meu robô tá prontinho!",
-  "problems": []
+  "problems": [
+   "7.2s speaker blocked (s04_wide_pip)",
+   "7.9s speaker blocked (s04_wide_pip)",
+   "8.6s speaker blocked (s04_wide_pip)"
+  ]
  },
  {
   "t0": 9.167,

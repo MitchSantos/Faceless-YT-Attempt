@@ -745,7 +745,7 @@
    "t1": 1.017,
    "kind": "close",
    "on": "pip",
-   "side": 0.3,
+   "side": -0.3,
    "push": 0.1
   },
   {
@@ -753,7 +753,7 @@
    "t1": 2.297,
    "kind": "medium",
    "on": "pip",
-   "side": -0.3,
+   "side": 0.3,
    "push": 0.1,
    "whip_in": false
   },
@@ -762,33 +762,32 @@
    "t1": 4.387,
    "kind": "two",
    "on": "lumi",
-   "side": -0.3,
-   "push": 0.1,
-   "punch_at": 3.427,
-   "shake_at": 3.987
+   "side": 0.4,
+   "shake_at": 4.137
   },
   {
    "t0": 4.387,
    "t1": 5.567,
    "kind": "reaction",
    "on": "lumi",
-   "side": 0.4
+   "side": -0.2
   },
   {
    "t0": 5.567,
    "t1": 9.127,
    "kind": "two",
    "on": "pip",
-   "side": -0.2,
-   "shake_at": 9.009
+   "side": 0.3,
+   "shake_at": 8.859
   },
   {
    "t0": 9.127,
    "t1": 13.402,
    "kind": "medium",
    "on": "pip",
-   "side": -0.25,
-   "shake_at": 11.117
+   "side": -0.2,
+   "punch_at": 10.175,
+   "shake_at": 11.167
   },
   {
    "t0": 13.402,
@@ -796,18 +795,16 @@
    "kind": "close",
    "on": "pip",
    "side": -0.2,
-   "whip_in": false,
-   "punch_at": 14.275
+   "whip_in": false
   },
   {
    "t0": 15.435,
    "t1": 16.615,
    "kind": "close",
    "on": "bop",
-   "side": 0.1,
    "push": 0.3,
    "whip_in": true,
-   "shake_at": 16.025
+   "shake_at": 15.975
   },
   {
    "t0": 16.615,
@@ -823,39 +820,38 @@
    "t1": 20.149,
    "kind": "two",
    "on": "pip",
-   "side": 0.15
+   "side": -0.15
   },
   {
    "t0": 20.149,
    "t1": 21.675,
    "kind": "close",
    "on": "pip",
-   "side": 0.32,
+   "side": 0.08,
    "whip_in": false,
-   "shake_at": 21.309
+   "shake_at": 20.959
   },
   {
    "t0": 21.675,
    "t1": 23.595,
    "kind": "close",
    "on": "lumi",
-   "side": 0.3,
+   "side": -0.3,
    "push": 0.1
   },
   {
    "t0": 23.595,
    "t1": 24.775,
    "kind": "two",
-   "on": "bop",
-   "side": -0.2,
-   "push": 0.2
+   "on": "lumi",
+   "side": -0.25
   },
   {
    "t0": 24.775,
    "t1": 27.45,
    "kind": "close",
    "on": "lumi",
-   "side": -0.2,
+   "side": 0.2,
    "whip_in": null,
    "punch_at": 25.27
   }
@@ -866,20 +862,27 @@
    "do": "pose",
    "arg": "present",
    "at": 0,
-   "hold": 1.6,
+   "hold": 1.8,
    "t": 0.05
   },
   {
    "who": "bop",
    "do": "blink",
-   "at": 0.4,
-   "t": 0.45
+   "at": 0.6,
+   "t": 0.65
   },
   {
    "who": "bop",
    "do": "hop",
-   "at": 0.9,
-   "t": 0.95
+   "at": 1.2,
+   "t": 1.25
+  },
+  {
+   "who": "bop",
+   "do": "hop",
+   "arg": "center",
+   "at": 0,
+   "t": 2.337
   },
   {
    "who": "lumi",
@@ -904,24 +907,24 @@
    "t": 3.237
   },
   {
-   "who": "pip",
-   "do": "step_back",
-   "at": 0.9,
-   "t": 3.237
-  },
-  {
    "who": "bop",
    "do": "puff",
-   "at": 1,
-   "dur": 0.6,
-   "t": 3.337
+   "at": 1.1,
+   "dur": 0.7,
+   "t": 3.437
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.6,
-   "back": 1,
-   "t": 3.937
+   "at": 1.8,
+   "back": 0.6,
+   "t": 4.137
+  },
+  {
+   "who": "pip",
+   "do": "step_back",
+   "at": 1.9,
+   "t": 4.237
   },
   {
    "who": "lumi",
@@ -932,8 +935,21 @@
   {
    "who": "lumi",
    "do": "blink",
-   "at": 0.5,
-   "t": 4.927
+   "at": 0.45,
+   "t": 4.877
+  },
+  {
+   "who": "lumi",
+   "do": "blink",
+   "at": 0.65,
+   "t": 5.077
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "lumi",
+   "at": 0,
+   "t": 5.607
   },
   {
    "who": "pip",
@@ -941,13 +957,6 @@
    "arg": "arms_up",
    "at": 0,
    "hold": 0.8,
-   "t": 5.607
-  },
-  {
-   "who": "pip",
-   "do": "look",
-   "arg": "lumi",
-   "at": 0,
    "t": 5.607
   },
   {
@@ -962,7 +971,7 @@
    "do": "walk",
    "arg": "robot",
    "at": 0,
-   "dur": 0.9,
+   "dur": 1,
    "t": 7.059
   },
   {
@@ -983,16 +992,16 @@
   {
    "who": "bop",
    "do": "puff",
-   "at": 1.3,
+   "at": 1.2,
    "dur": 0.6,
-   "t": 8.359
+   "t": 8.259
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.9,
-   "back": 1,
-   "t": 8.959
+   "at": 1.8,
+   "back": 0.8,
+   "t": 8.859
   },
   {
    "who": "pip",
@@ -1004,43 +1013,36 @@
    "who": "pip",
    "do": "pose",
    "arg": "point",
-   "at": 0.4,
-   "hold": 1.3,
-   "t": 9.567
+   "at": 0.5,
+   "hold": 1.2,
+   "t": 9.667
   },
   {
    "who": "bop",
    "do": "puff",
    "at": 0.9,
-   "dur": 1,
+   "dur": 1.1,
    "t": 10.067
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.9,
-   "back": 1,
-   "t": 11.067
+   "at": 2,
+   "back": 0.8,
+   "t": 11.167
   },
   {
    "who": "bop",
    "do": "ring",
-   "arg": "gold",
-   "at": 1.9,
-   "t": 11.067
+   "arg": "white",
+   "at": 2,
+   "t": 11.167
   },
   {
    "who": "pip",
    "do": "get_up",
-   "at": 0,
-   "t": 11.515
-  },
-  {
-   "who": "pip",
-   "do": "look",
-   "arg": "lumi",
-   "at": 0.5,
-   "t": 12.015
+   "at": 0.1,
+   "t": 11.615
   },
   {
    "who": "pip",
@@ -1051,11 +1053,18 @@
   },
   {
    "who": "pip",
+   "do": "look",
+   "arg": "lumi",
+   "at": 0.8,
+   "t": 12.315
+  },
+  {
+   "who": "pip",
    "do": "pose",
    "arg": "shrug",
-   "at": 0.8,
-   "hold": 2,
-   "t": 12.315
+   "at": 1,
+   "hold": 1.8,
+   "t": 12.515
   },
   {
    "who": "bop",
@@ -1073,14 +1082,14 @@
   },
   {
    "who": "pip",
-   "do": "blink",
+   "do": "brows",
+   "arg": "up",
    "at": 0.1,
    "t": 16.755
   },
   {
    "who": "pip",
-   "do": "brows",
-   "arg": "up",
+   "do": "blink",
    "at": 0.3,
    "t": 16.955
   },
@@ -1100,65 +1109,86 @@
    "who": "bop",
    "do": "hop",
    "arg": "pip",
-   "at": 1.3,
-   "t": 17.955
+   "at": 1.2,
+   "t": 17.855
   },
   {
    "who": "pip",
    "do": "pose",
    "arg": "arms_up",
-   "at": 0.2,
-   "hold": 2,
-   "t": 19.159
+   "at": 0,
+   "hold": 1.9,
+   "t": 18.959
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 0.6,
-   "dur": 1.7,
-   "t": 19.559
+   "at": 0.5,
+   "dur": 1.5,
+   "t": 19.459
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 2.3,
+   "at": 2,
    "back": 1.5,
-   "t": 21.259
+   "t": 20.959
   },
   {
    "who": "bop",
    "do": "flash",
-   "at": 2.3,
-   "t": 21.259
+   "at": 2,
+   "t": 20.959
   },
   {
    "who": "bop",
    "do": "ring",
-   "arg": "white",
-   "at": 2.3,
-   "t": 21.259
+   "arg": "gold",
+   "at": 2,
+   "t": 20.959
   },
   {
    "who": "lumi",
    "do": "walk",
    "arg": "pip",
-   "at": 0,
+   "at": 2.2,
    "dur": 0.8,
-   "t": 21.715
+   "t": 21.159
   },
   {
    "who": "lumi",
    "do": "look",
    "arg": "pip",
-   "at": 0.8,
-   "t": 22.515
+   "at": 0,
+   "t": 21.715
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 1.2,
-   "dur": 1.3,
-   "t": 22.915
+   "at": 0.8,
+   "dur": 1.7,
+   "t": 22.515
+  },
+  {
+   "who": "lumi",
+   "do": "look",
+   "arg": "bop",
+   "at": 0,
+   "t": 23.635
+  },
+  {
+   "who": "pip",
+   "do": "look",
+   "arg": "bop",
+   "at": 0.1,
+   "t": 23.735
+  },
+  {
+   "who": "lumi",
+   "do": "brows",
+   "arg": "up",
+   "at": 0.5,
+   "t": 24.135
   },
   {
    "who": "bop",
@@ -1168,57 +1198,50 @@
    "t": 23.635
   },
   {
-   "who": "lumi",
-   "do": "look",
-   "arg": "bop",
-   "at": 0.1,
-   "t": 23.735
-  },
-  {
-   "who": "pip",
-   "do": "look",
-   "arg": "bop",
-   "at": 0.2,
-   "t": 23.835
-  },
-  {
-   "who": "lumi",
-   "do": "brows",
-   "arg": "up",
-   "at": 0.4,
-   "t": 24.035
-  },
-  {
    "who": "bop",
    "do": "hop",
    "arg": "pip",
-   "at": 0.6,
-   "t": 25.415
+   "at": 0.9,
+   "t": 25.715
+  },
+  {
+   "who": "pip",
+   "do": "blink",
+   "at": 1.4,
+   "t": 26.215
   }
  ],
  "sfx": [
   {
-   "t": 0.95,
+   "t": 1.25,
    "name": "squeak"
   },
   {
-   "t": 1.05,
+   "t": 1.35,
    "name": "squeak"
   },
   {
-   "t": 2.487,
+   "t": 2.337,
+   "name": "squeak"
+  },
+  {
+   "t": 2.587,
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 3.937,
+   "t": 4.137,
    "name": "pop-1"
   },
   {
-   "t": 4.727,
+   "t": 4.427,
    "name": "boing"
   },
   {
-   "t": 7.509,
+   "t": 4.827,
+   "name": "squeak"
+  },
+  {
+   "t": 7.409,
    "name": "whoosh-reverse-1s"
   },
   {
@@ -1226,7 +1249,7 @@
    "name": "squeak"
   },
   {
-   "t": 8.959,
+   "t": 8.859,
    "name": "pop-1"
   },
   {
@@ -1234,11 +1257,11 @@
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 11.067,
+   "t": 11.167,
    "name": "pop-1"
   },
   {
-   "t": 11.067,
+   "t": 11.167,
    "name": "whoosh-short"
   },
   {
@@ -1258,7 +1281,7 @@
    "name": "boing"
   },
   {
-   "t": 17.955,
+   "t": 17.855,
    "name": "squeak"
   },
   {
@@ -1266,27 +1289,27 @@
    "name": "squeak"
   },
   {
-   "t": 18.709,
+   "t": 18.609,
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 19.259,
+   "t": 19.159,
    "name": "stinger-fanfare-short"
   },
   {
-   "t": 21.259,
+   "t": 20.959,
    "name": "pop-1"
   },
   {
-   "t": 21.259,
+   "t": 20.959,
    "name": "stinger-hit-short"
   },
   {
-   "t": 21.259,
+   "t": 20.959,
    "name": "whoosh-short"
   },
   {
-   "t": 22.065,
+   "t": 21.665,
    "name": "whoosh-reverse-1s"
   },
   {
@@ -1295,18 +1318,18 @@
   },
   {
    "t": 23.635,
-   "name": "riser-short-2s"
+   "name": "swell-soft-3s"
   },
   {
-   "t": 24.915,
+   "t": 25.115,
    "name": "slide-down"
   },
   {
-   "t": 25.415,
+   "t": 25.715,
    "name": "squeak"
   },
   {
-   "t": 25.615,
+   "t": 25.815,
    "name": "squeak"
   },
   {

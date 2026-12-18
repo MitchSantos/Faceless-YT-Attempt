@@ -37,6 +37,17 @@ lines. That made an endless whack-a-mole: fix one line and another got flagged. 
 only if 2+ reviewers trip on the *same* line. I replayed this on 12 past rounds: real confusion
 ("Eu sou mais alta que você", flagged by all 3) still blocks.
 
+**Animation.** I found a CC0 copy of Quaternius's Universal Animation Library (46 real motion clips)
+and baked it onto our block characters:
+- Talking characters now gesture with a real talking motion instead of a canned point or shrug.
+- Walking uses a real walk cycle, with arms and legs swinging together.
+
+Licence and source are in `assets/clips/`.
+
+**Camera through bodies.** Testing the walk turned up an older bug. A camera that travels with a
+walking character could pass straight through a bystander, giving solid black frames. The checks
+now test the camera's real moving path, and the audit flags any shot where the lens meets a body.
+
 **Faces.** Mouths now change with emotion: a frown when brows go down, an "O" when someone falls or
 flinches. Lip-sync is still timed to the real words.
 
@@ -71,9 +82,7 @@ RESULT_PLACEHOLDER
 3. **Voice A/B.** Still waiting on your pick of the 4 samples I sent (v3 per line vs v4 dialogue).
 
 ## Still on the list
-- Animation clips (CC0 Quaternius/Kenney).
-- Dressed sets.
+- More clips: hit reactions, jumps, falls.
+- Dressed sets from CC0 kits. Kenney's site isn't reachable from here, so I'm looking for GitHub
+  mirrors with clear licences.
 - Remotion finishing layer.
-
-Kenney's and Quaternius's sites are not reachable from this sandbox. I'll look for GitHub mirrors
-with clear CC0 licences before asking for another host.

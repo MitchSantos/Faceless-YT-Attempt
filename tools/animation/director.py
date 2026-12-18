@@ -32,7 +32,8 @@ def make_character(cid, loc, face):
 NAMES = {"pip": "Pip", "moss": "Moss", "lumi": "Lumi", "bento": "Bento", "bop": "Bop"}
 
 
-CLIPS = _os.environ.get("CLIPS", "1") != "0"   # 0 = the old canned point/shrug gestures
+CLIPS = _os.environ.get("CLIPS", "1") != "0"
+CAUSAL = {"pop", "puff", "knocked_over", "jump", "beam", "ring", "flash", "hop"}   # the visible effects of a turn   # 0 = the old canned point/shrug gestures
 
 
 def name_tags(actors):
@@ -261,9 +262,10 @@ def build(tl: dict, seed: int = 7):
             # STAGING RULE: finish your line, then walk (a speaker walking off turns their face away from every camera)
             if _os.environ.get("CAMERA_RULES", "1") != "0":
                 for ln in tl["lines"]:
-                    if ln["who"] == who and ln["t0"] - 0.1 <= t < ln["t1"] - 0.25 and ln["t1"] - t <= 2.5:
-                        print(f"[stage] {who}: walk at {t:.2f} waits for the end of their line ({ln['t1']:.2f})")
-                        t = ln["t1"] + 0.05
+                    if ln["who"] == who and ln["t0"] - 0.1 <= t < ln["t1"] - 0.5 and ln["t1"] - t <= 2.5:
+                        # still for most of the line, moving off on the last word (a full wait broke gag timing)
+                        print(f"[stage] {who}: walk at {t:.2f} waits for the last word of their line ({ln['t1'] - 0.5:.2f})")
+                        t = ln["t1"] - 0.5
             if getattr(c, "_stand", None):   # can't walk while lying down: scramble up first
                 c.get_up(t)
                 t += 0.45
@@ -408,11 +410,47 @@ def build(tl: dict, seed: int = 7):
             return False
         return True
 
-    def face_ok(s, kind, pos):
+    def framed(pt, pos, aim, kind, margin=0.76):
+        """Is a point well inside a vertical frame from pos looking at aim (not at the edge, not behind)?"""
+        lens = B.SHOT_SPECS.get(kind, (0, 20))[1] * B.LANDSCAPE_ZOOM
+        fwd = (aim - pos).normalized()
+        right = fwd.cross(Vector((0, 0, 1)))
+        if right.length < 1e-4:
+            return True
+        right.normalize()
+        up = right.cross(fwd)
+        d = pt - pos
+        z = d.dot(fwd)
+        if z <= 0.2:
+            return False
+        half_h, half_v = math.atan(36 * 9 / 16 / 2 / lens), math.atan(18 / lens)
+        return abs(math.atan2(d.dot(right), z)) < margin * half_h and abs(math.atan2(d.dot(up), z)) < 0.92 * half_v
+
+    def subject_pt(cid, ts):
+        return live_head(cid, ts) if cid in actors else props[cid].root.matrix_world.translation + Vector((0, 0, 0.35))
+
+    def face_ok(s, kind, pos, aim=None):
         """RULE 2: the speaker's face points at the camera (within 70 degrees for close shots, 95 for wider ones),
-        RULE 3: the camera is never inside anybody."""
+        RULE 3: the camera is never inside anybody. RULE 5: speaker (and the cause of a causal beat) well inside
+        the frame, not at its edge. RULE 6: a shot on Bop shows Bop's face."""
         if not RULES:
             return True
+        if aim is not None and kind not in ("down", "floor"):
+            sp, on = s.get("_speaker"), s["on"]
+            for ts in sorted(set(s.get("_speak_t") or [])):
+                sc.frame_set(B.sec(ts))
+                if sp in actors and not framed(live_head(sp, ts), pos, aim, kind):
+                    return False
+            if s.get("_cause") and (on in actors or on in props):
+                tm = s["t0"] + (s["t1"] - s["t0"]) / 2
+                sc.frame_set(B.sec(tm))
+                if not framed(subject_pt(on, tm), pos, aim, kind, margin=0.85):
+                    return False
+            if on in props and kind != "wide":
+                tm = s["t0"] + min(0.3, (s["t1"] - s["t0"]) / 2)
+                sc.frame_set(B.sec(tm))
+                if props[on].root.scale.x > 0.2 and face_angle(on, pos) > 80:
+                    return False
         speak_t = set(s.get("_speak_t") or [])
         for ts in sorted({s["t0"] + 0.05, s["t0"] + (s["t1"] - s["t0"]) / 2, s["t1"] - 0.05} | speak_t):
             sc.frame_set(B.sec(ts))
@@ -426,6 +464,8 @@ def build(tl: dict, seed: int = 7):
             if sp and ts in speak_t and sp in actors and kind not in ("down", "floor") and live_head(sp, ts).z > 0.8:
                 if face_angle(sp, pos) > (70 if kind in ("close", "reaction", "low", "medium") else 95):
                     return False
+            if sp and ts in speak_t and sp in actors and not center_clear(pos, live_head(sp, ts), [sp]):
+                return False   # nobody steps between the lens and the speaker's face while they talk
         return True
 
     def best_yaw(s, kind, tgt, side, subjects, base=None):
@@ -436,7 +476,7 @@ def build(tl: dict, seed: int = 7):
                 base *= 0.5
         for dy in (0.0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.2, -2.2, math.pi):
             pos, aim, _, _ = B.place(tgt, kind, side, base + dy)
-            if face_ok(s, kind, pos) and clear_throughout(pos, aim, subjects, s):
+            if face_ok(s, kind, pos, aim) and clear_throughout(pos, aim, subjects, s):
                 return base + dy
         return None
 
@@ -454,7 +494,8 @@ def build(tl: dict, seed: int = 7):
                 continue
             a, b = max(s["t0"], ln["t0"]), min(s["t1"], ln["t1"])
             if b - a >= min(0.5, 0.5 * (ln["t1"] - ln["t0"])) and b - a > cover:
-                best, cover, when = ln["who"], b - a, [a + 0.1, (a + b) / 2, b - 0.1]
+                k = max(2, int((b - a - 0.2) / 0.3))   # dense: the audit samples every 0.3 s, so the picker must too
+                best, cover, when = ln["who"], b - a, [a + 0.1 + (b - a - 0.2) * i / k for i in range(k + 1)]
         return best, when
 
     # RULE 1: whoever talks is the subject. A reaction shot of a listener is allowed only when it's short
@@ -463,7 +504,15 @@ def build(tl: dict, seed: int = 7):
     for s in tl["shots"]:
         sp, when = speaker_during(s)
         s["_speaker"], s["_speak_t"] = sp, when
-        if RULES and sp and s["on"] not in (sp, "group") and s["kind"] not in ("wide",) and (s["t1"] - s["t0"]) >= 0.9:
+        cause = s["on"] not in (sp, "group", None) and any(
+            x["who"] == s["on"] and x["do"] in CAUSAL and s["t0"] - 0.1 <= x["t"] <= s["t1"] for x in tl["acts"])
+        if RULES and sp and cause:
+            # RULE 1b: the shot is ON what makes the story happen (Bop pops, someone falls): keep it, and widen to a
+            # two-shot so the speaker is in it too. Moving it to the speaker hid every proof of the rule.
+            s["_cause"] = True
+            if s["kind"] in ("close", "reaction", "low", "medium"):
+                s["kind"] = "two"
+        elif RULES and sp and s["on"] not in (sp, "group") and s["kind"] not in ("wide",) and (s["t1"] - s["t0"]) >= 0.9:
             s["_was_on"], s["on"] = s["on"], sp
             if s["kind"] == "two":
                 s["kind"] = "medium"
@@ -484,6 +533,11 @@ def build(tl: dict, seed: int = 7):
 
     def face_angle(cid, pos):
         """Degrees between where this character's face points and the direction to the camera (0 = straight at us)."""
+        if cid in props:
+            bd = props[cid].body
+            f = (bd.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+            to_cam = (pos - (bd.matrix_world @ Vector((0, 0, 0.3)))).normalized()
+            return math.degrees(f.angle(to_cam)) if f.length > 0 and to_cam.length > 0 else 0.0
         if cid not in actors:
             return 0.0
         hd = actors[cid].head
@@ -534,6 +588,10 @@ def build(tl: dict, seed: int = 7):
                 for dy in [math.radians(d) for d in range(-180, 180, 20)]:
                     pos, aim, _, _ = B.place(tgt, k2, 0.0, base + dy)
                     pen = 0.0 if path_clear(s, pos, aim) else 2000.0   # a lens through a body is the worst frame
+                    for ts in sorted(set(s.get("_speak_t") or [])):
+                        sc.frame_set(B.sec(ts))
+                        if sp in actors and not framed(live_head(sp, ts), pos, aim, k2):
+                            pen += 150
                     for ts in sorted({s["t0"] + 0.05, (s["t0"] + s["t1"]) / 2, s["t1"] - 0.05} | set(s.get("_speak_t") or [])):
                         sc.frame_set(B.sec(ts))
                         if inside_someone(pos):
@@ -571,7 +629,8 @@ def build(tl: dict, seed: int = 7):
         if ln["who"] not in actors:
             continue
         probs = []
-        for ts in (ln["t0"] + 0.15, (ln["t0"] + ln["t1"]) / 2, ln["t1"] - 0.15):
+        n_s = max(2, int((ln["t1"] - ln["t0"]) / 0.3))
+        for ts in [ln["t0"] + 0.1 + (ln["t1"] - ln["t0"] - 0.2) * i / n_s for i in range(n_s + 1)]:
             if ts <= ln["t0"]:
                 continue
             fr = B.sec(ts)
@@ -584,6 +643,8 @@ def build(tl: dict, seed: int = 7):
             v = world_to_camera_view(sc, cam, hp)
             if not (0.04 <= v.x <= 0.96 and 0.04 <= v.y <= 0.96 and v.z > 0):
                 probs.append(f"{ts:.1f}s speaker off frame ({cam.name})")
+            elif not (0.1 <= v.x <= 0.9 and v.y <= 0.94) and hp.z > 0.8:
+                probs.append(f"{ts:.1f}s speaker at the frame edge ({cam.name})")
             elif hp.z > 0.8 and face_angle(ln["who"], cp) > 100:
                 probs.append(f"{ts:.1f}s speaker faces away ({face_angle(ln['who'], cp):.0f} deg, {cam.name})")
             elif not center_clear(cp, hp, [ln["who"]]):

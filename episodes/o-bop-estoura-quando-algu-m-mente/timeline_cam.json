@@ -743,17 +743,17 @@
   {
    "t0": 0.0,
    "t1": 1.017,
-   "kind": "close",
+   "kind": "two",
    "on": "pip",
-   "side": 0.2,
+   "side": -0.3,
    "push": 0.1
   },
   {
    "t0": 1.017,
    "t1": 2.297,
-   "kind": "medium",
+   "kind": "close",
    "on": "pip",
-   "side": -0.2,
+   "side": 0.3,
    "push": 0.1,
    "whip_in": false
   },
@@ -762,7 +762,9 @@
    "t1": 4.387,
    "kind": "two",
    "on": "lumi",
-   "side": -0.3,
+   "side": 0.4,
+   "push": 0.1,
+   "punch_at": 3.427,
    "shake_at": 4.037
   },
   {
@@ -770,48 +772,71 @@
    "t1": 5.567,
    "kind": "reaction",
    "on": "lumi",
-   "side": 0.3
+   "side": -0.4
   },
   {
    "t0": 5.567,
+   "t1": 7.019,
+   "kind": "two",
+   "on": "pip",
+   "side": -0.25
+  },
+  {
+   "t0": 7.019,
+   "t1": 9.127,
+   "kind": "medium",
+   "on": "pip",
+   "side": -0.4,
+   "push": 0.1,
+   "shake_at": 8.859
+  },
+  {
+   "t0": 9.127,
    "t1": 11.475,
    "kind": "two",
    "on": "pip",
-   "side": 0.4,
-   "punch_at": 6.055,
-   "shake_at": 8.809
+   "side": 0.36,
+   "shake_at": 11.267
   },
   {
    "t0": 11.475,
-   "t1": 13.402,
+   "t1": 13.125,
    "kind": "close",
    "on": "pip",
    "side": 0.15
   },
   {
-   "t0": 13.402,
+   "t0": 13.125,
+   "t1": 14.225,
+   "kind": "reaction",
+   "on": "lumi",
+   "side": -0.15
+  },
+  {
+   "t0": 14.225,
    "t1": 15.435,
-   "kind": "medium",
+   "kind": "close",
    "on": "pip",
-   "side": -0.15,
+   "side": 0.32,
    "whip_in": false,
    "punch_at": 14.275
   },
   {
    "t0": 15.435,
    "t1": 16.615,
-   "kind": "two",
+   "kind": "close",
    "on": "bop",
-   "whip_in": true,
+   "side": 0.2,
    "push": 0.3,
-   "shake_at": 16.025
+   "whip_in": true,
+   "shake_at": 15.975
   },
   {
    "t0": 16.615,
    "t1": 18.919,
-   "kind": "low",
+   "kind": "close",
    "on": "pip",
-   "side": 0.2,
+   "side": 0.3,
    "punch_at": 18.099
   },
   {
@@ -819,39 +844,39 @@
    "t1": 20.149,
    "kind": "two",
    "on": "pip",
-   "side": -0.15
+   "side": -0.5
   },
   {
    "t0": 20.149,
    "t1": 21.675,
    "kind": "close",
    "on": "pip",
-   "side": 0.08,
+   "side": -0.25,
    "whip_in": false,
-   "shake_at": 21.159
+   "shake_at": 21.259
   },
   {
    "t0": 21.675,
    "t1": 23.595,
-   "kind": "two",
+   "kind": "close",
    "on": "lumi",
-   "side": -0.2,
+   "side": 0.4,
    "push": 0.1
   },
   {
    "t0": 23.595,
    "t1": 24.775,
    "kind": "two",
-   "on": "pip",
-   "side": 0.04,
+   "on": "lumi",
+   "side": 0.2,
    "push": 0.2
   },
   {
    "t0": 24.775,
    "t1": 27.45,
-   "kind": "two",
+   "kind": "close",
    "on": "lumi",
-   "side": 0.32,
+   "side": -0.15,
    "whip_in": null,
    "punch_at": 25.27
   }
@@ -862,20 +887,20 @@
    "do": "pose",
    "arg": "present",
    "at": 0,
-   "hold": 1.8,
+   "hold": 1.6,
    "t": 0.05
   },
   {
    "who": "bop",
    "do": "blink",
-   "at": 0.4,
-   "t": 0.45
+   "at": 0.3,
+   "t": 0.35
   },
   {
    "who": "bop",
    "do": "hop",
-   "at": 0.9,
-   "t": 0.95
+   "at": 0.8,
+   "t": 0.85
   },
   {
    "who": "bop",
@@ -888,43 +913,43 @@
    "who": "lumi",
    "do": "walk",
    "arg": "bop",
-   "at": 0.1,
-   "dur": 0.6,
-   "t": 2.437
+   "at": 0,
+   "dur": 0.5,
+   "t": 2.337
+  },
+  {
+   "who": "pip",
+   "do": "step_back",
+   "at": 0.2,
+   "t": 2.537
   },
   {
    "who": "lumi",
    "do": "look",
    "arg": "pip",
-   "at": 0.7,
-   "t": 3.037
+   "at": 0.6,
+   "t": 2.937
   },
   {
    "who": "lumi",
    "do": "brows",
    "arg": "up",
-   "at": 0.8,
-   "t": 3.137
+   "at": 0.7,
+   "t": 3.037
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 1.1,
+   "at": 1,
    "dur": 0.6,
-   "t": 3.437
-  },
-  {
-   "who": "pip",
-   "do": "step_back",
-   "at": 1.2,
-   "t": 3.537
+   "t": 3.337
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.7,
-   "back": 0.9,
-   "t": 4.037
+   "at": 1.6,
+   "back": 0.8,
+   "t": 3.937
   },
   {
    "who": "lumi",
@@ -935,14 +960,22 @@
   {
    "who": "lumi",
    "do": "blink",
-   "at": 0.45,
-   "t": 4.877
+   "at": 0.4,
+   "t": 4.827
   },
   {
    "who": "lumi",
    "do": "blink",
-   "at": 0.65,
-   "t": 5.077
+   "at": 0.6,
+   "t": 5.027
+  },
+  {
+   "who": "pip",
+   "do": "walk",
+   "arg": "robot",
+   "at": 0,
+   "dur": 0.8,
+   "t": 4.427
   },
   {
    "who": "pip",
@@ -956,7 +989,7 @@
    "do": "pose",
    "arg": "arms_up",
    "at": 0.05,
-   "hold": 0.7,
+   "hold": 0.6,
    "t": 5.657
   },
   {
@@ -968,40 +1001,32 @@
   },
   {
    "who": "pip",
-   "do": "walk",
-   "arg": "robot",
-   "at": 0,
-   "dur": 0.9,
-   "t": 7.059
-  },
-  {
-   "who": "pip",
    "do": "pose",
    "arg": "present",
-   "at": 0.95,
-   "hold": 0.8,
-   "t": 8.009
+   "at": 0.1,
+   "hold": 1.3,
+   "t": 7.159
   },
   {
    "who": "bop",
    "do": "hop",
    "arg": "pip",
-   "at": 0.8,
-   "t": 7.859
+   "at": 0.5,
+   "t": 7.559
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 1.2,
-   "dur": 0.5,
-   "t": 8.259
+   "at": 1.1,
+   "dur": 0.6,
+   "t": 8.159
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.75,
-   "back": 0.7,
-   "t": 8.809
+   "at": 1.7,
+   "back": 0.5,
+   "t": 8.759
   },
   {
    "who": "pip",
@@ -1013,30 +1038,30 @@
    "who": "pip",
    "do": "pose",
    "arg": "point",
-   "at": 0.6,
+   "at": 0.4,
    "hold": 1,
-   "t": 9.767
+   "t": 9.567
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 0.8,
+   "at": 0.9,
    "dur": 1.1,
-   "t": 9.967
+   "t": 10.067
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 1.95,
-   "back": 0.5,
-   "t": 11.117
+   "at": 2,
+   "back": 0.8,
+   "t": 11.167
   },
   {
    "who": "bop",
    "do": "ring",
-   "arg": "gold",
-   "at": 1.95,
-   "t": 11.117
+   "arg": "white",
+   "at": 2,
+   "t": 11.167
   },
   {
    "who": "pip",
@@ -1048,49 +1073,55 @@
    "who": "pip",
    "do": "look",
    "arg": "lumi",
-   "at": 0.6,
-   "t": 12.115
+   "at": 0.4,
+   "t": 11.915
   },
   {
    "who": "pip",
    "do": "pose",
    "arg": "shrug",
-   "at": 0.7,
-   "hold": 2,
-   "t": 12.215
+   "at": 0.6,
+   "hold": 1.4,
+   "t": 12.115
   },
   {
    "who": "bop",
    "do": "puff",
    "at": 0,
-   "dur": 0.5,
+   "dur": 0.4,
    "t": 15.475
   },
   {
    "who": "bop",
    "do": "pop",
-   "at": 0.55,
-   "back": 1.2,
-   "t": 16.025
+   "at": 0.4,
+   "back": 1,
+   "t": 15.875
+  },
+  {
+   "who": "pip",
+   "do": "blink",
+   "at": 0,
+   "t": 16.655
   },
   {
    "who": "pip",
    "do": "brows",
    "arg": "up",
-   "at": 0.1,
-   "t": 16.755
+   "at": 0.2,
+   "t": 16.855
   },
   {
    "who": "pip",
    "do": "get_up",
-   "at": 0.5,
-   "t": 17.155
+   "at": 0.6,
+   "t": 17.255
   },
   {
    "who": "pip",
    "do": "jump",
-   "at": 1.1,
-   "t": 17.755
+   "at": 1.2,
+   "t": 17.855
   },
   {
    "who": "bop",
@@ -1104,21 +1135,21 @@
    "do": "pose",
    "arg": "arms_up",
    "at": 0.1,
-   "hold": 2,
+   "hold": 1.2,
    "t": 19.059
   },
   {
    "who": "bop",
    "do": "puff",
-   "at": 0.4,
-   "dur": 1.8,
-   "t": 19.359
+   "at": 0.5,
+   "dur": 1.7,
+   "t": 19.459
   },
   {
    "who": "bop",
    "do": "pop",
    "at": 2.2,
-   "back": 0.5,
+   "back": 1,
    "t": 21.159
   },
   {
@@ -1130,17 +1161,9 @@
   {
    "who": "bop",
    "do": "ring",
-   "arg": "white",
+   "arg": "gold",
    "at": 2.2,
    "t": 21.159
-  },
-  {
-   "who": "lumi",
-   "do": "walk",
-   "arg": "pip",
-   "at": 2.3,
-   "dur": 0.7,
-   "t": 21.259
   },
   {
    "who": "lumi",
@@ -1151,10 +1174,17 @@
   },
   {
    "who": "bop",
+   "do": "hop",
+   "arg": "lumi",
+   "at": 0.3,
+   "t": 22.015
+  },
+  {
+   "who": "bop",
    "do": "puff",
-   "at": 0.9,
-   "dur": 1.6,
-   "t": 22.615
+   "at": 0.8,
+   "dur": 1.7,
+   "t": 22.515
   },
   {
    "who": "lumi",
@@ -1167,8 +1197,15 @@
    "who": "pip",
    "do": "look",
    "arg": "bop",
-   "at": 0.15,
-   "t": 23.785
+   "at": 0.1,
+   "t": 23.735
+  },
+  {
+   "who": "bop",
+   "do": "puff",
+   "at": 0,
+   "dur": 1,
+   "t": 23.635
   },
   {
    "who": "lumi",
@@ -1179,26 +1216,19 @@
   },
   {
    "who": "bop",
-   "do": "puff",
-   "at": 0,
-   "dur": 1,
-   "t": 23.635
-  },
-  {
-   "who": "bop",
    "do": "hop",
    "arg": "pip",
-   "at": 0.7,
-   "t": 25.515
+   "at": 0.6,
+   "t": 25.415
   }
  ],
  "sfx": [
   {
-   "t": 0.95,
+   "t": 0.75,
    "name": "squeak"
   },
   {
-   "t": 0.95,
+   "t": 0.85,
    "name": "squeak"
   },
   {
@@ -1206,39 +1236,43 @@
    "name": "squeak"
   },
   {
-   "t": 2.587,
+   "t": 2.487,
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 4.037,
+   "t": 3.937,
    "name": "pop-1"
   },
   {
-   "t": 4.927,
+   "t": 4.727,
    "name": "boing"
   },
   {
-   "t": 7.409,
-   "name": "whoosh-reverse-1s"
-  },
-  {
-   "t": 7.859,
+   "t": 4.927,
    "name": "squeak"
   },
   {
-   "t": 8.809,
-   "name": "pop-1"
-  },
-  {
-   "t": 9.117,
+   "t": 7.309,
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 11.117,
+   "t": 7.559,
+   "name": "squeak"
+  },
+  {
+   "t": 8.759,
    "name": "pop-1"
   },
   {
-   "t": 11.117,
+   "t": 9.217,
+   "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 11.167,
+   "name": "pop-1"
+  },
+  {
+   "t": 11.167,
    "name": "whoosh-short"
   },
   {
@@ -1250,11 +1284,11 @@
    "name": "whoosh-short"
   },
   {
-   "t": 16.025,
+   "t": 15.875,
    "name": "pop-1"
   },
   {
-   "t": 17.755,
+   "t": 17.855,
    "name": "boing"
   },
   {
@@ -1266,7 +1300,7 @@
    "name": "squeak"
   },
   {
-   "t": 18.509,
+   "t": 18.609,
    "name": "whoosh-reverse-1s"
   },
   {
@@ -1286,28 +1320,36 @@
    "name": "whoosh-short"
   },
   {
-   "t": 21.765,
+   "t": 21.665,
    "name": "whoosh-reverse-1s"
+  },
+  {
+   "t": 22.015,
+   "name": "squeak"
   },
   {
    "t": 22.785,
    "name": "whoosh-reverse-1s"
   },
   {
-   "t": 23.635,
-   "name": "riser-short-2s"
+   "t": 23.835,
+   "name": "clock-tick"
   },
   {
    "t": 24.815,
    "name": "slide-down"
   },
   {
-   "t": 25.515,
+   "t": 25.415,
    "name": "squeak"
   },
   {
-   "t": 25.715,
+   "t": 25.815,
    "name": "squeak"
+  },
+  {
+   "t": 26.315,
+   "name": "stinger-outro-soft"
   }
  ],
  "music": "music-energetic-jazz-funk",
@@ -1315,13 +1357,13 @@
   "passed": true,
   "fails": [],
   "warnings": [
-   "shot 5.57-11.47s is 5.91s long",
+   "shot 9.13-11.47s is 2.35s long",
    "shot 16.61-18.92s is 2.30s long",
    "shot 24.77-27.45s is 2.68s long",
    "voice 0.05s 'Se mentir, o Bop ESTOURA!': misheard? Bop"
   ],
-  "shots": 14,
-  "avg_shot_s": 1.96,
+  "shots": 17,
+  "avg_shot_s": 1.61,
   "runtime_s": 27.45
  }
 }
