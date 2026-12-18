@@ -44,7 +44,8 @@ def render(tl_path: Path, out: Path, res: str, samples: int) -> None:
     frames = out.parent / f"{out.stem}_frames"
     from tools.render_farm import client as farm
     if farm.available() and os.environ.get("RENDER_LOCAL") != "1":
-        farm.render_frames(tl_path, frames, res, samples)   # Modal GPUs: minutes instead of hours
+        # Modal GPUs, preview quality while we fix story and camera (the farm refuses more than 720p/32 samples)
+        farm.render_frames(tl_path, frames, "540x960", 16)
     else:
         subprocess.run([PY, str(llm.ROOT / "tools/animation/director.py"), str(tl_path), "--render", str(frames),
                         "--res", res, "--samples", str(samples)], check=True, stdout=subprocess.DEVNULL)

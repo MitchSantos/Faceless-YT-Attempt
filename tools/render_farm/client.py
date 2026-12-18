@@ -47,11 +47,12 @@ def available() -> bool:
         return False
 
 
-def run(timeline: dict, mode: str = "video", res: str = "1080x1920", samples: int = 48, engine: str = "cycles",
-        chunk: int = 120, log=print, poll: int = 15, max_wait: int = 3 * 3600) -> bytes:
-    job = json.loads(_req("POST", "/submit", {"mode": mode, "timeline": timeline, "res": res, "samples": samples,
-                                              "engine": engine, "chunk": chunk}))["job"]
-    log(f"[farm] job {job} submitted ({mode}, {res}, {samples} samples, {engine})")
+def run(timeline: dict, mode: str = "video", res: str = "540x960", samples: int = 16, engine: str = "cycles",
+        chunk: int = 150, log=print, poll: int = 15, max_wait: int = 2700) -> bytes:
+    sub = json.loads(_req("POST", "/submit", {"mode": mode, "timeline": timeline, "res": res, "samples": samples,
+                                              "engine": engine, "chunk": chunk}))
+    job = sub["job"]
+    log(f"[farm] job {job} submitted ({mode}, {res}, {samples} samples), estimate ${sub.get('estimate_usd')}")
     t0, last = time.time(), None
     while time.time() - t0 < max_wait:
         time.sleep(poll)
@@ -69,7 +70,11 @@ def run(timeline: dict, mode: str = "video", res: str = "1080x1920", samples: in
         if msg != last:
             log(f"[farm] {msg} ({time.time() - t0:.0f}s)")
             last = msg
-    raise TimeoutError(f"render farm job {job} took longer than {max_wait}s")
+    try:   # never leave a job running when we stop waiting for it
+        _req("POST", f"/cancel/{job}")
+    except Exception:  # noqa: BLE001
+        pass
+    raise TimeoutError(f"render farm job {job} took longer than {max_wait}s; cancelled")
 
 
 def render_frames(tl_path: Path, frames: Path, res: str, samples: int, engine: str = "cycles", log=print) -> None:
@@ -85,7 +90,7 @@ def render_frames(tl_path: Path, frames: Path, res: str, samples: int, engine: s
         os.unlink(f.name)
 
 
-def render_stills(tl_path: Path, out: Path, res: str = "720x1280", samples: int = 32, log=print) -> list[Path]:
+def render_stills(tl_path: Path, out: Path, res: str = "720x1280", samples: int = 16, log=print) -> list[Path]:
     data = run(json.loads(tl_path.read_text()), "stills", res, samples, log=log, poll=8)
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
@@ -97,8 +102,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("timeline")
     ap.add_argument("out", help="mp4 path (video) or directory (--stills)")
-    ap.add_argument("--res", default="1080x1920")
-    ap.add_argument("--samples", type=int, default=48)
+    ap.add_argument("--res", default="540x960")
+    ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--engine", default="cycles")
     ap.add_argument("--stills", action="store_true")
     a = ap.parse_args()
