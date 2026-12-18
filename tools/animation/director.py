@@ -431,6 +431,7 @@ if __name__ == "__main__":
     ap.add_argument("timeline")
     ap.add_argument("--preview")
     ap.add_argument("--render")
+    ap.add_argument("--resume", action="store_true", help="keep frames already in the --render folder (after a crash)")
     ap.add_argument("--res", default="540x960")
     ap.add_argument("--samples", type=int, default=8)
     ap.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"],
@@ -464,4 +465,5 @@ if __name__ == "__main__":
         print(f"wrote {len(times)} preview stills to {out}")
     if a.render:
         sc.render.filepath = str(Path(a.render) / "f_")
+        sc.render.use_overwrite = not a.resume
         bpy.ops.render.render(animation=True)
