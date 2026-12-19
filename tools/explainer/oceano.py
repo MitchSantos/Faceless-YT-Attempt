@@ -26,7 +26,7 @@ ZS = ZB + HT                           # sea surface
 PY = -1.15                             # the subject's y (in front of the slab)
 # stretched scale for the descent: (true depth in m, model units below the surface)
 KNOTS = [(0, 0.0), (40, 2.6), (332, 4.4), (1000, 6.0), (2992, 8.0), (3800, 9.4), (DMAX, HT)]
-T_LAMP, T_LAND, T_PULL, T_MORPH, T_EV, T_CARD = 11.7, 31.2, 32.6, 34.7, 36.5, 41.0
+T_LAMP, T_LAND, T_PULL, T_MORPH, T_EV, T_CARD = 12.6, 31.2, 32.6, 34.7, 36.5, 41.0
 # (time, model units below the surface) for the subject's feet: slow at landmarks, steady in between
 KEYS = [(0, 1.5), (2.7, 2.5), (4.3, 2.72), (6.7, 4.3), (8.5, 4.52), (11.0, 5.9), (13.1, 6.12), (16.1, 7.9),
         (18.1, 8.12), (19.2, 9.1), (20.8, 9.3), (22.7, 9.5), (30.2, 14.55), (T_LAND, HT), (END + 2, HT)]
@@ -94,7 +94,7 @@ def _gear(M, r, lamp=False):
         d.color, d.shadow_soft_size, d.energy = (1.0, 0.82, 0.55), 0.35, 0.0
         o = kit.bpy.data.objects.new("lampL", d)
         kit.bpy.context.scene.collection.objects.link(o)
-        o.location = (0, -0.85, 0.75)
+        o.location = (0, 0.42, 0.70)          # between the subject and the slab: a halo on the clay behind
         r["light"] = d
         add.append(o)
     for o in add:
@@ -108,12 +108,18 @@ def _fish(name, body, belly, M, L=1.7, teeth=False, beak=False):
           box(name + "Belly", (-0.02 * L, -0.012, -h * 0.30), (L * 0.60, w, h * 0.38), belly, 0.07),
           box(name + "Tail", (L * 0.43, 0, 0), (L * 0.20, w * 0.5, h * 0.52), body, 0.06),
           box(name + "Fluke", (L * 0.56, 0, 0), (L * 0.10, w * 0.4, h * 1.15), body, 0.04),
-          box(name + "Fin", (0.05 * L, 0, h * 0.62), (L * 0.16, w * 0.3, h * 0.42), body, 0.04),
+          box(name + "Fin", (0.12 * L, 0, h * 0.60), (L * 0.14, w * 0.3, h * 0.34), body, 0.04),
           box(name + "Flip", (-0.12 * L, -w * 0.5, -h * 0.34), (L * 0.16, 0.05, h * 0.30), body, 0.02),
           box(name + "Eye", (-L * 0.24, -w * 0.5 - 0.004, h * 0.16), (0.07, 0.02, 0.09), M["eye"], 0.01)]
-    if teeth:
-        ps.append(box(name + "Snout", (-L * 0.41, 0, 0.02), (L * 0.14, w * 0.8, h * 0.66), body, 0.07))
-        ps.append(box(name + "Teeth", (-L * 0.34, -w * 0.5 - 0.004, -h * 0.20), (L * 0.20, 0.02, 0.06), M["white"], 0.008))
+    if teeth:                                   # a shark: pointed snout, big dorsal fin, a mouth full of teeth
+        ps.append(box(name + "Snout", (-L * 0.41, 0, 0.03), (L * 0.16, w * 0.8, h * 0.60), body, 0.08))
+        ps.append(box(name + "Mouth", (-L * 0.33, -w * 0.5 - 0.004, -h * 0.17), (L * 0.24, 0.02, 0.13), M["eye"], 0.008))
+        for j in range(4):
+            ps.append(box(name + "Tooth", (-L * (0.42 - 0.06 * j), -w * 0.5 - 0.012, -h * 0.13), (0.055, 0.02, 0.06),
+                          M["white"], 0.006))
+        fin = box(name + "Dorsal", (0.04 * L, 0, h * 0.52), (L * 0.22, w * 0.3, L * 0.22), body, 0.03)
+        fin.rotation_euler.y = math.pi / 4
+        ps.append(fin)
     if beak:
         ps.append(box(name + "Beak", (-L * 0.43, 0, -h * 0.10), (L * 0.20, w * 0.5, h * 0.34), body, 0.06))
     return kit.group(name, ps)
@@ -133,7 +139,7 @@ def build():
     for k in range(11):
         anchor.append((box("tick", (-2.83, -0.05, 0), (0.22 if k % 5 == 0 else 0.14, 0.05, 0.05), M["dark"], 0.01),
                        k * 1000.0, -0.025 if k == 0 else 0.0, False))
-    sand = mat("sand", (0.66, 0.56, 0.42))
+    sand = mat("sand", (0.56, 0.46, 0.33))
     box("seabed", (0, -0.55, (ZB + 0.03) / 2), (6.2, 2.6, ZB - 0.03), sand, 0.08)
     # water: bands of blue clay, darker with depth, each one a little proud of the one above
     blues = [(0.40, 0.66, 0.84), (0.25, 0.50, 0.76), (0.15, 0.34, 0.62), (0.060, 0.125, 0.32),
@@ -168,7 +174,7 @@ def build():
                               box("flag", (-0.10, 0, 0.76), (0.22, 0.03, 0.15), M["shirt"][0], 0.015)],
                      (1.45, 0.05, ZS + 0.02))
     # hook: a shark right next to the subject
-    shark = _fish("shark", mat("shark", (0.42, 0.47, 0.52)), M["white"], M, 1.75, teeth=True)
+    shark = _fish("shark", mat("shark", (0.30, 0.36, 0.44)), M["white"], M, 1.75, teeth=True)
     # 40 m: a recreational diver. 332 m: the record diver, with a flag
     diver = kit.person(M, rng, shirt=M["shirt"][0])
     _gear(M, diver)
@@ -179,7 +185,7 @@ def build():
                                     box("rfPlate", (0.19, 0, 0.92), (0.34, 0.04, 0.24), gold, 0.02)])
     # 2,992 m: a beaked whale. 3,800 m: the wreck, broken in two on the plain
     whale = _fish("whale", mat("whale", (0.36, 0.38, 0.44)), mat("whaleB", (0.62, 0.62, 0.62)), M, 1.85, beak=True)
-    whale.rotation_euler.z = math.pi           # faces +x, towards the subject
+    whale.scale.x = -1                         # mirrored: faces +x, towards the subject
     hull, rust = mat("wreckH", (0.23, 0.19, 0.18)), mat("wreckR", (0.52, 0.27, 0.14))
     wp = [box("bow", (-0.36, 0, 0.19), (0.74, 0.30, 0.30), hull, 0.06),
           box("bowDeck", (-0.34, 0, 0.36), (0.60, 0.24, 0.07), rust, 0.02),
@@ -195,14 +201,15 @@ def build():
     anchor.append((wreck, 3800.0, 0.0, False))
     # Everest: a stepped clay mountain standing on the trench floor (only shown on the true scale)
     ev = []
-    mA, mB = mat("mountA", (0.50, 0.42, 0.34)), mat("mountB", (0.43, 0.36, 0.30))
-    widths = [4.5, 3.85, 3.2, 2.6, 2.0, 1.45, 0.95, 0.52]
-    th = HE / len(widths)
-    for k, w in enumerate(widths):
-        snowy = k == len(widths) - 1
-        ev.append(box("everest", ((0.05, -0.04, 0.06, -0.03, 0.05, 0.0, 0.04, 0.02)[k], 0.02 * k, th * (k + 0.5)),
-                      (w, 0.5 - 0.03 * k, th + 0.04), M["white"] if snowy else (mA if k % 2 == 0 else mB), 0.10))
-    ev.append(box("snow", (0.04, 0.12, th * 7 - 0.02), (1.0, 0.34, 0.14), M["white"], 0.05))
+    mA, mB = mat("mountA", (0.40, 0.33, 0.27)), mat("mountB", (0.33, 0.27, 0.23))
+    nt = 12
+    th = HE / nt
+    for k in range(nt):
+        u = k / (nt - 1)
+        w = 0.34 + 4.3 * (1 - u) ** 1.35
+        col = M["white"] if k >= nt - 2 else (mA if k % 2 == 0 else mB)
+        ev.append(box("everest", (0.07 * math.sin(k * 2.1), 0.015 * k, th * (k + 0.5)), (w, 0.5 - 0.02 * k, th + 0.04),
+                      col, 0.10))
     everest = kit.group("everest", ev, (0.0, -0.62, ZB))
     # the subject and their bubbles
     you = kit.person(M, rng, you=True)
@@ -211,10 +218,10 @@ def build():
     bubbles = [kit.ball("bubble", (0, 0, 0), 0.06, foam, 16) for _ in range(6)]
     key = M["_key"]
     key.location = (-10, -17, ZS + 6)
-    key.data.energy, key.data.size = 7000, 9.0
+    key.data.energy, key.data.size = 3000, 9.0
     key.rotation_euler = (kit.Vector((0, 0, ZS * 0.55)) - key.location).to_track_quat("-Z", "Y").to_euler()
     d = kit.bpy.data.lights.new("fill", "AREA")
-    d.energy, d.color, d.size = 2600, (1.0, 0.9, 0.8), 6.0
+    d.energy, d.color, d.size = 800, (1.0, 0.9, 0.8), 6.0
     o = kit.bpy.data.objects.new("fill", d)
     sc.collection.objects.link(o)
     o.location = (5, -16, 3.0)
@@ -249,7 +256,7 @@ def pose(sc, O, i):
     kit.pose_person(you, (0.0, PY, feet), (0.0, -1.0), False, t, 1.0, arms_up=not landed, tilt=tilt)
     k = kit.pop(t, T_LAMP, 0.35)
     you["lamp"].scale = (k, k, k)
-    you["light"].energy = 240.0 * kit.ramp(t, T_LAMP, T_LAMP + 0.5)
+    you["light"].energy = 52.0 * kit.ramp(t, T_LAMP, T_LAMP + 0.5)
     for j, b in enumerate(O["bubbles"]):
         ph = (t * 0.75 + j * 0.37) % 1.0
         r = min(ph / 0.12, 1.0) * (1 - ph) * (0.7 + 0.12 * (j % 3)) * sink
