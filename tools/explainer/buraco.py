@@ -17,7 +17,7 @@ from kit import FPS, box, mat  # noqa: E402
 
 END = 45.5
 N = int(END * FPS)
-R, CZ, PY = 3.2, 4.5, -0.62           # planet radius, centre height, the faller's y (in front of the shaft)
+R, CZ, PY = 3.2, 4.9, -0.62           # planet radius, centre height, the faller's y (in front of the shaft)
 T_JUMP, T_ARRIVE, T_BACK, T_HOME, T_CARD = 3.2, 24.0, 26.6, 33.4, 40.5
 # (time, tau): tau counts crossings. Slow motion around the centre, a pause on the far side, then the way back
 # and a faster and faster yo-yo.
@@ -67,7 +67,7 @@ def build():
         box("shaftEdge", (sx * 0.40, -0.50, CZ), (0.07, 0.08, 2 * R + 0.3), M["trim"], 0.02)
     # the cradle that holds the planet
     for sx in (-1, 1):
-        box("leg", (sx * 2.45, 0.0, 1.22), (0.55, 1.0, 2.5), M["baseA"], 0.08)
+        box("leg", (sx * 2.45, 0.0, 1.42), (0.55, 1.0, 2.9), M["baseA"], 0.08)
         box("foot", (sx * 2.45, 0.0, 0.12), (0.95, 1.4, 0.22), M["baseB"], 0.06)
     # this side: a patch of home on top
     grass = mat("grass", (0.36, 0.56, 0.28))
@@ -77,12 +77,11 @@ def build():
     box("house", (-1.45, -0.1, top + 0.45), (0.8, 0.7, 0.7), M["white"], 0.05)
     box("roof", (-1.45, -0.1, top + 0.92), (0.95, 0.85, 0.26), M["red"], 0.08)
     box("door", (-1.45, -0.46, top + 0.30), (0.2, 0.04, 0.4), M["shelf"], 0.02)
-    box("trunk", (1.55, 0.0, top + 0.35), (0.16, 0.16, 0.5), M["shelf"], 0.04)
+    box("trunk", (1.95, 0.0, top + 0.35), (0.16, 0.16, 0.5), M["shelf"], 0.04)
     for dz, s in ((0.72, 0.62), (1.0, 0.46), (1.22, 0.28)):
-        box("leaf", (1.55, 0.0, top + dz), (s, s, 0.3), M["leaf"], 0.09, rot=rng.uniform(0, 1))
-    sign = box("signPost", (0.95, -0.75, top + 0.32), (0.06, 0.06, 0.45), M["trim"], 0.02)
-    box("signPlate", (0.95, -0.76, top + 0.62), (0.5, 0.06, 0.3), M["red"], 0.03)
-    del sign
+        box("leaf", (1.95, 0.0, top + dz), (s, s, 0.3), M["leaf"], 0.09, rot=rng.uniform(0, 1))
+    box("signPost", (-0.72, -0.2, top + 0.32), (0.06, 0.06, 0.45), M["trim"], 0.02)
+    box("signPlate", (-0.72, -0.21, top + 0.62), (0.5, 0.06, 0.3), M["red"], 0.03)
     # the far side: sea, upside down
     sea = mat("sea", (0.16, 0.42, 0.60))
     bot = CZ - R
@@ -101,6 +100,12 @@ def build():
     key.location = (-8, -11, 15)
     key.data.energy, key.data.size = 2600, 7.0
     key.rotation_euler = (kit.Vector((0, 0, CZ)) - key.location).to_track_quat("-Z", "Y").to_euler()
+    d = kit.bpy.data.lights.new("fill", "AREA")
+    d.energy, d.color, d.size = 500, (1.0, 0.9, 0.8), 4.0
+    o = kit.bpy.data.objects.new("fill", d)
+    sc.collection.objects.link(o)
+    o.location = (2.5, -10, 1.2)
+    o.rotation_euler = (kit.Vector((0, 0, CZ - R - 0.4)) - o.location).to_track_quat("-Z", "Y").to_euler()
     return sc, dict(M=M, you=you, wind=wind)
 
 
@@ -123,7 +128,7 @@ def pose(sc, O, i):
         x = 0.85 * (1 - k)
         z = CZ + R + 0.1 + 0.45 * math.sin(math.pi * k) * (1 - 0.3 * k)
         if t < 1.0:
-            x = 0.85 + 0.9 * (1 - kit.ramp(t, 0.0, 1.0))
+            x = 0.85 + 0.55 * (1 - kit.ramp(t, 0.0, 1.0))
             moving, heading = True, (-1.0, -0.4)
         elif t < 2.3:
             heading = (-0.75, -0.65)
@@ -135,7 +140,7 @@ def pose(sc, O, i):
             z += 0.05 * math.sin((t - T_ARRIVE) * 6.0)
     kit.pose_person(you, (x, PY, z), heading, moving, t, 1.0, arms_up=arms, tilt=tilt)
     # wind lines trail behind the fall
-    sp = min(abs(v) / 1.2, 1.0) if t >= T_JUMP else 0.0
+    sp = abs(math.sin(math.pi * tau)) if t >= T_JUMP else 0.0
     for k, w in enumerate(O["wind"]):
         L = 0.15 + 1.1 * sp
         off = (L / 2 + 0.75) * (1 if v > 0 else -1)
@@ -143,23 +148,19 @@ def pose(sc, O, i):
         w.scale = (1, 1, L) if sp > 0.08 else (0, 0, 0)
     # camera: close for the jump, rides along through the layers, wide for the far side and the yo-yo
     wide = (kit.Vector((0, 0, CZ + 0.1)), 96.0)
-    k_close = 1 - kit.ramp(t, 3.4, 5.2)                                   # the jump
-    k_ride = kit.ramp(t, 5.0, 7.0) * (1 - kit.ramp(t, 19.0, 21.5))        # riding along
+    k_close = 1 - kit.ramp(t, 6.0, 7.0)                                   # the jump
+    k_ride = kit.ramp(t, 3.5, 5.6) * (1 - kit.ramp(t, 19.0, 21.5))        # riding along
     k_far = kit.ramp(t, 22.6, 24.0) * (1 - kit.ramp(t, T_BACK + 0.6, T_BACK + 2.4))
     tgt, lens = wide
-    if k_close > 0:
-        ct = kit.Vector((0.25, 0, CZ + R + 0.2))
-        tgt, lens = wide[0].lerp(ct, k_close), kit.lerp(wide[1], 235.0, k_close)
-    if k_ride > 0:
-        tgt, lens = wide[0].lerp(kit.Vector((0, 0, c)), k_ride), kit.lerp(wide[1], 185.0, k_ride)
-    if k_far > 0:
-        tgt, lens = wide[0].lerp(kit.Vector((0, 0, CZ - R - 0.5)), k_far), kit.lerp(wide[1], 215.0, k_far)
+    tgt, lens = tgt.lerp(kit.Vector((0.3, 0, CZ + R + 0.1)), k_close), kit.lerp(lens, 205.0, k_close)
+    tgt, lens = tgt.lerp(kit.Vector((0, 0, c)), k_ride), kit.lerp(lens, 185.0, k_ride)
+    tgt, lens = tgt.lerp(kit.Vector((0, 0, CZ - R - 0.5)), k_far), kit.lerp(lens, 215.0, k_far)
     kit.aim(M, tgt, az=-90, el=5, dist=40.0, lens=lens, focus=(0, PY, tgt.z))
     Rk = 6371.0
     return {"pts": {"you": (x, PY, z + 1.75), "body": (x, PY, z + 0.5), "top": (0, PY, CZ + R + 0.1),
                     "centre": (0, PY, CZ), "bottom": (0, PY, CZ - R - 0.1),
                     "crust": (-R * 0.60, -0.3, CZ + R * 0.86), "mantle": (-R * 0.80, -0.3, CZ + R * 0.25),
-                    "outer": (-R * 0.42, -0.3, CZ - R * 0.02), "sign": (0.95, -0.76, CZ + R + 0.62)},
+                    "outer": (-R * 0.42, -0.3, CZ - R * 0.02), "sign": (-0.72, -0.21, CZ + R + 0.62)},
             "tau": round(tau, 5), "depth": round(Rk * (1 - math.cos(math.pi * tau)), 1),
             "speed": round(28440 * abs(math.sin(math.pi * tau)), 0), "minutes": round(42.2 * tau, 2),
             "r": round(abs(math.cos(math.pi * tau)), 4)}
