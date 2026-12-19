@@ -69,6 +69,15 @@ def update_channel(auth, meta):
     c = ch["brandingSettings"].setdefault("channel", {})
     c.update({"description": meta["description"], "keywords": meta["keywords"],
               "defaultLanguage": meta.get("lang", "pt-BR"), "country": meta.get("country", "BR")})
+    if meta.get("banner"):
+        data = open(meta["banner"], "rb").read()
+        st, _, body = call(urllib.request.Request(
+            "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert?uploadType=media", data,
+            {**auth, "Content-Type": "image/jpeg", "Content-Length": str(len(data))}))
+        if st != 200:
+            sys.exit("BANNER UPLOAD FAILED: %s %s" % (st, body[:500].decode("utf-8", "replace")))
+        ch["brandingSettings"]["image"] = {"bannerExternalUrl": json.loads(body)["url"]}
+        print("BANNER UPLOADED")
     api(auth, "PUT", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings",
         {"id": ch["id"], "brandingSettings": ch["brandingSettings"]})
     print("CHANNEL UPDATED id=%s" % ch["id"])
