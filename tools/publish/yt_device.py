@@ -28,6 +28,9 @@ def main(out):
         sys.exit("DEVICE CODE REFUSED: %s %s" % (st, {k: d.get(k) for k in ("error", "error_description")}))
     print("LOGIN_URL=%s" % d["verification_url"], flush=True)
     print("LOGIN_CODE=%s" % d["user_code"], flush=True)
+    # Job logs are hidden until the job ends, so hand the code over as a release file.
+    open("yt_login_code.txt", "w").write("%s %s\n" % (d["verification_url"], d["user_code"]))
+    subprocess.run(["gh", "release", "upload", "cubolab-renders", "yt_login_code.txt", "--clobber"], check=False)
     wait, end = int(d.get("interval", 5)), time.time() + min(int(d.get("expires_in", 1800)), 1500)
     tok = None
     while time.time() < end:
@@ -59,6 +62,7 @@ def main(out):
     subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "600000", "-salt",
                     "-pass", "env:YT_CLIENT_SECRET", "-out", out],
                    input=tok["refresh_token"].encode(), check=True)
+    subprocess.run(["gh", "release", "delete-asset", "cubolab-renders", "yt_login_code.txt", "-y"], check=False)
     print("LOGIN_OK")
 
 
