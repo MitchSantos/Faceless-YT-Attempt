@@ -63,3 +63,32 @@ Every fact above gets a source check before scripting (numbers stated here are t
 Nobody can guarantee millions of views; most new channels' Shorts stay under 10K. What we control: the
 filter above, a first frame that stops the scroll, an answer worth waiting for, a consistent good-looking
 world, and volume (3–5 uploads a week once the kit exists) so the winners can be found and repeated.
+
+## Stock plan (Dec 19): two Shorts a day, 15 days of stock = 30 videos
+
+Posting slots: 12:00 and 18:00 Brasília (15:00Z and 21:00Z). Done and scheduled: 01 fila, 02 transito, 03 buraco,
+04 bilhao, 05 papel, 06 oceano, 07 elevador. Being written: 08 sono, 09 ouro, 10 nuvem, 11 zumbi.
+
+Backlog to reach 30 (check every number again when writing the brief):
+
+| # | Name | Question | Key number |
+|---|---|---|---|
+| 12 | virus | Quão pequeno é um vírus? | zoom: sand, hair, cell, bacteria, virus |
+| 13 | descarga | Pra onde vai a água da descarga? | pipes, treatment plant, river |
+| 14 | pulo | E se todo mundo pulasse ao mesmo tempo? | Earth moves less than the width of an atom |
+| 15 | teleporte | Teletransporte: por que é péssima ideia? | you are a huge file; is the copy you? |
+| 16 | girar | E se a Terra parasse de girar? | 1.670 km/h at the equator |
+| 17 | dormindo | Quanto da vida você passa dormindo? | about one third: ~26 years |
+| 18 | espaco | Quão longe fica o espaço? | 100 km: one hour by car, straight up |
+| 19 | coracao | Quanto sangue seu coração bombeia? | ~100.000 beats and ~7.000 litres a day |
+| 20 | luz | Quão rápida é a luz? | 7,5 laps of the Earth per second; Sun 8 min |
+| 21 | pessoas | Quantas pessoas já viveram? | about 117 bilhões |
+| 22 | sol | Quantas Terras cabem no Sol? | about 1,3 milhão |
+| 23 | agua | Quanta água existe na Terra? | one ball about 1.385 km across |
+| 24 | aniversario | 23 pessoas: dois aniversários iguais? | 50,7% |
+| 25 | portas | O problema das 3 portas | switching wins 2 times in 3 |
+| 26 | raio | Qual a chance de um raio te acertar? | check a solid source first |
+| 27 | lua | E se a Lua sumisse? | tides, tilt |
+| 28 | aviao | Por que o avião não cai? | wing pushes air down |
+| 29 | ceu | Por que o céu é azul? | blue light scatters most |
+| 30 | lixo | Quanto lixo você produz na vida? | about 1 kg a day |
