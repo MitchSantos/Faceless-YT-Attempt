@@ -102,7 +102,7 @@ def set_box(o, x0, x1, y0, y1, z0, z1):
 
 def paper_mat():
     """Teal clay with fine layer lines, like the edge of a stack of paper."""
-    m = mat("paper", (0.05, 0.72, 0.68), emit=(0.05, 0.72, 0.68), strength=0.3)
+    m = mat("paper", (0.03, 0.60, 0.57), emit=(0.03, 0.60, 0.57), strength=0.14)
     nt = m.node_tree
     mix = next(n for n in nt.nodes if n.type == "MIX")
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -111,8 +111,8 @@ def paper_mat():
     wave.inputs["Scale"].default_value = 5.0
     wave.inputs["Distortion"].default_value = 0.6
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.035, 0.50, 0.50, 1)
-    ramp.color_ramp.elements[1].color = (0.06, 0.78, 0.72, 1)
+    ramp.color_ramp.elements[0].color = (0.015, 0.36, 0.37, 1)
+    ramp.color_ramp.elements[1].color = (0.03, 0.66, 0.62, 1)
     nt.links.new(tc.outputs["Object"], wave.inputs["Vector"])
     nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], mix.inputs["A"])
@@ -163,11 +163,10 @@ def build():
     parts = [kit.ball("moon", (0, 0, 0), 1.0, moon, 40)]
     for (a, b, r) in ((-0.5, 0.35, 0.26), (0.45, -0.2, 0.2), (0.15, 0.55, 0.15), (-0.2, -0.5, 0.17), (0.6, 0.45, 0.12)):
         y = -math.sqrt(max(0.0, 1 - a * a - b * b))
-        parts.append(kit.cyl("crater", (a * 0.985, y * 0.985, b * 0.985), r, 0.05, crater, 20,
-                             rot=(math.atan2(math.hypot(a, y), b) if False else math.pi / 2, 0, math.atan2(-a, -y))))
+        n = kit.Vector((a, y, b))
+        parts.append(kit.cyl("crater", n * 0.985, r, 0.05, crater, 20, rot=n.to_track_quat("Z", "Y").to_euler()))
     O["moon"] = kit.group("moonG", parts)
-    O["rod"] = quad("rod", M["dark"], 0.012)
-    O["rodFoot"] = kit.cyl("rodFoot", (0, 0.6, G + 0.05), 0.24, 0.1, M["baseA"], 24)
+    O["rod"] = quad("wire", M["dark"], 0.012)
     O["earth"] = kit.ball("earth", (0, 0, 0), 1.0, earth_mat(), 64)
     # landmarks: each is built in its own units with its base at the origin and scaled per frame.
     # (root, real height in metres, height in its own units, c): it stands GAP + c x its height to the right.
@@ -204,10 +203,28 @@ def build():
     # 4. Mount Everest, 8.85 km (1 unit = 1 km), with an airliner cruising at 11 km (drawn much too big)
     rock = [mat("rock0", (0.42, 0.30, 0.22)), mat("rock1", (0.50, 0.38, 0.29)), mat("rock2", (0.58, 0.50, 0.44))]
     mt = []
-    for k, (w, d, z0, h, dx) in enumerate(((11.0, 2.4, 0.0, 1.7, 0.0), (8.6, 2.1, 1.5, 1.8, 0.2), (6.4, 1.8, 3.1, 1.8, -0.1),
-                                           (4.4, 1.5, 4.7, 1.7, 0.15), (2.8, 1.2, 6.2, 1.5, 0.0), (1.4, 0.9, 7.5, 1.35, 0.1))):
-        mt.append(box("mt", (dx, 0, z0 + h / 2), (w, d, h), M["white"] if k >= 4 else rock[min(k, 2)], 0.45))
-    for (x, z, s) in ((-4.6, 4.3, 1.0), (4.9, 6.0, 0.8)):
+
+    def peak(name, x, r, h, m, z0=0.0, turn=0.0):
+        kit.bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=r, radius2=0.0, depth=h, location=(x, 0, z0 + h / 2),
+                                            rotation=(0, 0, turn))
+        o = kit.bpy.context.object
+        o.name = name
+        o.scale = (1, 0.42, 1)
+        bv = o.modifiers.new("bevel", "BEVEL")
+        bv.width, bv.segments = 0.16, 3
+        for p in o.data.polygons:
+            p.use_smooth = True
+        o.modifiers.new("wn", "WEIGHTED_NORMAL").keep_sharp = True
+        o.data.materials.append(m)
+        mt.append(o)
+    peak("everest", 0.0, 5.2, 8.85, rock[1], turn=0.3)
+    peak("snow", 0.0, 5.2 * 0.31, 8.85 * 0.30, M["white"], z0=8.85 * 0.715, turn=0.3)
+    peak("ridgeL", -3.1, 3.2, 5.6, rock[0], turn=1.1)
+    peak("snowL", -3.1, 3.2 * 0.2, 5.6 * 0.19, M["white"], z0=5.6 * 0.83, turn=1.1)
+    peak("ridgeR", 3.3, 2.6, 4.4, rock[2], turn=2.0)
+    mt[0].location.y = 0.3
+    mt[1].location.y = 0.3
+    for (x, z, s) in ((-4.9, 6.6, 1.0), (4.6, 6.0, 0.8)):
         mt.append(box("cloud", (x, 0.9, z), (2.6 * s, 0.8, 0.8 * s), M["white"], 0.38))
         mt.append(box("cloud", (x + 0.7 * s, 0.9, z + 0.45 * s), (1.5 * s, 0.8, 0.7 * s), M["white"], 0.33))
     O["marks"].append(dict(root=kit.group("everestG", mt), real=8848.0, native=8.85, c=0.90, name="everest"))
@@ -242,10 +259,10 @@ def pose(sc, O, i):
     M = O["M"]
     km = V / 1000.0
     # the Earth: flat ground until the view is thousands of km wide, then a dome that rises into a ball
-    zb = 1.0 * kit.ramp(f, 33.5, 37.6)
+    zb = 1.0 * kit.ramp(f, 36.3, 37.8)
     re = math.hypot(EARTH_KM / km, 0.5)              # drawn radius: true, but never under 0.5
     earth = O["earth"]
-    if f > 33.4:
+    if f > 36.3:
         earth.location, earth.scale = (XC, 0, G + zb - re), (re, re, re)
     else:
         earth.location, earth.scale = (XC, 0, -5), (0, 0, 0)
@@ -259,7 +276,14 @@ def pose(sc, O, i):
     k = int(fold) if fold < 3 else 3
     a = math.pi * kit.smooth(fold - k)
     flap.rotation_euler, flap.scale = (0, 0, 0), (1, 1, 1)
-    if k == 0:
+    col.location, col.rotation_euler = (0, 0, 0), (0, 0, 0)
+    if t < T_FOLD:                                    # the sheet hovers upright, then lies down
+        d = kit.ramp(t, 1.7, 2.8)
+        set_box(col, -1.0, 1.0, -0.55, 0.55, 0, th)
+        col.location = (XC + 0.25, -0.275, kit.lerp(2.75 + 0.10 * math.sin(t * 3.0), G, d))
+        col.rotation_euler = (math.pi / 2 * (1 - d), 0, 0.22 * (1 - d) * math.sin(t * 1.9 + 0.6))
+        flap.location, flap.scale = (0, 0, -5), (0, 0, 0)
+    elif k == 0:
         set_box(col, XC - 0.75, XC + 0.25, -0.825, 0.275, G, G + th)
         set_box(flap, 0, 1.0, -0.825, 0.275, -th, 0)
         flap.location, flap.rotation_euler = (XC + 0.25, 0, G + th), (0, -a, 0)
@@ -293,7 +317,7 @@ def pose(sc, O, i):
     ev = O["marks"][-1]
     px = -5.6 + 1.5 * (t - 22.4)
     O["plane"].location = (px, 0.0, 11.0)
-    O["plane"].scale = (1, 1, 1) if 21.0 < t < 28.5 else (0, 0, 0)
+    O["plane"].scale = (1.6, 1.6, 1.6) if 21.0 < t < 28.5 else (0, 0, 0)
     es = ev["root"].scale[0]
     pts["plane"] = (ev["root"].location[0] + px * es, 0, G + 11.0 * es)
     # the subject: looks at the sheet, measures up against the stack at fold 14, cheers at the end
@@ -305,10 +329,13 @@ def pose(sc, O, i):
         look = 0.16 * kit.ramp(t, 0.9, 1.5) * (1 - kit.ramp(t, 2.0, 2.4))       # leans back to look at the Moon
         kit.pose_person(you, (x, 0.0, G + hop * hu / 3.0), (-1.0, -0.75), False, t, hu / (1.115 * you["size"]) * vis(hu),
                         arms_up=(11.2 < t < 13.0), tilt=(-look, 0.0))
+        ar = 1 - kit.ramp(hu, 5.5, 7.5)                 # the arrow would be huge in the close-up
+        you["parts"]["arrow"].scale = (ar, ar, ar)
         pts["you"] = (x, 0, G + hu * 1.66)
         pts["head"] = (x, 0, G + hu)
     else:
         s = kit.pop(t, 34.0, 0.4) * 1.25
+        you["parts"]["arrow"].scale = (1, 1, 1)
         x = 1.9
         hop = 0.3 * abs(math.sin((t - T_42) * 5.2)) * kit.ramp(t, T_42, T_42 + 0.2) * (1 - kit.ramp(t, T_42 + 2.4, T_42 + 3.0))
         kit.pose_person(you, (x, -0.2, G + hop), (-0.8, -0.6), False, t, s, arms_up=t > T_42, tilt=(-0.12, 0.0))
@@ -319,12 +346,12 @@ def pose(sc, O, i):
     w = kit.ramp(t, 10.0, 12.0)
     mx = kit.lerp(XC + 0.9 * min(k, 3.0), XC + 0.9, w)
     mz = min(7.4 * k, 16.0) if t < 11.0 else min(base + MOON_KM / km, 16.0)
-    mr = kit.lerp(0.55 * min(k, 2.5), 0.30, w)
+    mr = kit.lerp(0.55 * min(k, 2.5), 0.38, w)
     O["moon"].location, O["moon"].scale = (mx, 0.6, mz), (mr, mr, mr)
     O["moon"].rotation_euler = (0, 0, 0.25 * math.sin(t * 0.7))
-    set_box(O["rod"], mx - 0.03, mx + 0.03, 0.57, 0.63, G, mz)
-    O["rodFoot"].location.x = mx
+    set_box(O["rod"], mx - 0.022, mx + 0.022, 0.578, 0.622, mz, 40.0)
     kit.aim(M, (0, 0, 4.2), az=-90, el=6, dist=40.0, lens=96.0, focus=(0, 0, 4.2))
+    pts["sheet"] = (XC + 0.25, -0.275, col.location.z + 0.6) if t < T_FOLD else (XC, 0, G)
     pts.update(top=(XC, 0, top), base=(XC, 0, base), moon=(mx, 0.6, mz + mr), moonc=(mx, 0.6, mz),
                space=(2.6, 3.85, sky_top), earth=(XC, 0, G + zb - re))
     return {"pts": pts, "f": round(f, 4), "n": int(f + 0.03), "v": V}
