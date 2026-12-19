@@ -1,6 +1,7 @@
 """Upload one video to YouTube as PRIVATE from a headless machine.
 
-Usage: yt_upload.py TOKEN.enc VIDEO.mp4 META.json
+Usage: yt_upload.py TOKEN.enc META.json [VIDEO.mp4]
+META with "video_id" only updates that video's text; META with "channel": true updates the channel text.
 Needs YT_CLIENT_ID and YT_CLIENT_SECRET in the environment. Never prints a token.
 """
 import json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
@@ -14,8 +15,7 @@ def call(req):
         return e.code, e.headers, e.read()
 
 
-def main(enc, video, meta_path):
-    meta = json.load(open(meta_path))
+def token(enc):
     refresh = subprocess.run(
         ["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "600000",
          "-pass", "env:YT_CLIENT_SECRET", "-in", enc],
@@ -28,15 +28,51 @@ def main(enc, video, meta_path):
     if st != 200:
         err = json.loads(body or b"{}")
         sys.exit("TOKEN REFRESH FAILED: %s %s (login again if invalid_grant)" % (st, err.get("error")))
-    auth = {"Authorization": "Bearer " + json.loads(body)["access_token"]}
-    resource = {
-        "snippet": {
-            "title": meta["title"][:100], "description": meta.get("description", ""),
-            "tags": meta.get("tags", []), "categoryId": str(meta.get("category", 27)),
-            "defaultLanguage": meta.get("lang", "pt-BR"), "defaultAudioLanguage": meta.get("lang", "pt-BR"),
-        },
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+    return {"Authorization": "Bearer " + json.loads(body)["access_token"]}
+
+
+def snippet(meta):
+    return {
+        "title": meta["title"][:100], "description": meta.get("description", ""),
+        "tags": meta.get("tags", []), "categoryId": str(meta.get("category", 27)),
+        "defaultLanguage": meta.get("lang", "pt-BR"), "defaultAudioLanguage": meta.get("lang", "pt-BR"),
     }
+
+
+def api(auth, method, url, obj=None):
+    st, _, body = call(urllib.request.Request(
+        url, json.dumps(obj).encode() if obj is not None else None,
+        {**auth, "Content-Type": "application/json; charset=UTF-8"}, method=method))
+    if st != 200:
+        sys.exit("API FAILED: %s %s %s" % (method, st, body[:500].decode("utf-8", "replace")))
+    return json.loads(body)
+
+
+def update_video(auth, meta):
+    """Change the text of a video that is already uploaded. Never touches its visibility."""
+    v = api(auth, "PUT", "https://www.googleapis.com/youtube/v3/videos?part=snippet",
+            {"id": meta["video_id"], "snippet": snippet(meta)})
+    print("UPDATED id=%s title=%s" % (v["id"], v["snippet"]["title"]))
+
+
+def update_channel(auth, meta):
+    ch = api(auth, "GET", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings&mine=true")["items"][0]
+    c = ch["brandingSettings"].setdefault("channel", {})
+    c.update({"description": meta["description"], "keywords": meta["keywords"],
+              "defaultLanguage": meta.get("lang", "pt-BR"), "country": meta.get("country", "BR")})
+    api(auth, "PUT", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings",
+        {"id": ch["id"], "brandingSettings": ch["brandingSettings"]})
+    print("CHANNEL UPDATED id=%s" % ch["id"])
+
+
+def main(enc, meta_path, video=None):
+    meta = json.load(open(meta_path))
+    auth = token(enc)
+    if meta.get("channel"):
+        return update_channel(auth, meta)
+    if meta.get("video_id"):
+        return update_video(auth, meta)
+    resource = {"snippet": snippet(meta), "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
     size = os.path.getsize(video)
     st, hdr, body = call(urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",

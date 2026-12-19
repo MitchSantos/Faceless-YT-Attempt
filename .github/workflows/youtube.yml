@@ -38,7 +38,7 @@ jobs:
           set -e
           for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- publish_queue | grep -v '/login.json$' || true); do
             [ -f yt_token.enc ] || gh release download cubolab-renders -p yt_token.enc
-            v=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['file'])" "$f")
-            gh release download cubolab-renders -p "$v" --clobber
-            python tools/publish/yt_upload.py yt_token.enc "$v" "$f"
+            v=$(python -c "import json,sys; m=json.load(open(sys.argv[1])); print('' if m.get('video_id') or m.get('channel') else m['file'])" "$f")
+            if [ -n "$v" ]; then gh release download cubolab-renders -p "$v" --clobber; fi
+            python tools/publish/yt_upload.py yt_token.enc "$f" $v
           done
