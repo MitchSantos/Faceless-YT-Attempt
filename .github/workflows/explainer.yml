@@ -1,0 +1,94 @@
+name: explainer-render
+# Renders CuboLab videos on GitHub's free machines. Push a file to render_queue/ and the video is split
+# into chunks rendered in parallel, joined, given its captions and sound, and attached to the
+# "cubolab-renders" release. No paid service is used.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["render_queue/**"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+      jobs: ${{ steps.p.outputs.jobs }}
+      any: ${{ steps.p.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        run: python3 tools/ci/plan.py >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    if: needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/ci/requirements.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
+          pip install -q -r tools/ci/requirements.txt
+      - name: render ${{ matrix.slug }} ${{ matrix.frames }}
+        run: python tools/explainer/${{ matrix.script }}.py frames --frames ${{ matrix.frames }} --res ${{ matrix.res }} --samples ${{ matrix.samples }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.slug }}-${{ matrix.c }}
+          path: frames/f_*.png
+          retention-days: 1
+          compression-level: 0
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/ci/requirements.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
+          pip install -q -r tools/ci/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ matrix.slug }}-*
+          path: frames
+          merge-multiple: true
+      - name: captions, sound, encode
+        run: |
+          ls frames | wc -l
+          python tools/explainer/${{ matrix.script }}.py frames --labels-only --res ${{ matrix.res }}
+          MUSIC="${{ matrix.music }}"
+          if [ -z "$MUSIC" ]; then MUSIC=music.wav; python -m tools.explainer.music music.wav --end ${{ matrix.end }}; fi
+          python tools/explainer/${{ matrix.overlay }}.py frames "${{ matrix.out }}" "$MUSIC"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.slug }}
+          path: ${{ matrix.out }}
+          retention-days: 14
+      - name: attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view cubolab-renders >/dev/null 2>&1 || gh release create cubolab-renders --prerelease --target "$GITHUB_SHA" --title "CuboLab renders" --notes "Finished videos from the render workflow."
+          gh release upload cubolab-renders "${{ matrix.out }}" --clobber
