@@ -49,10 +49,17 @@ def api(auth, method, url, obj=None):
 
 
 def update_video(auth, meta):
-    """Change the text of a video that is already uploaded. Never touches its visibility."""
-    v = api(auth, "PUT", "https://www.googleapis.com/youtube/v3/videos?part=snippet",
-            {"id": meta["video_id"], "snippet": snippet(meta)})
+    """Change the text of an uploaded video. Visibility changes only when META has "privacy"."""
+    body, part = {"id": meta["video_id"], "snippet": snippet(meta)}, "snippet"
+    if meta.get("privacy"):
+        part = "snippet,status"
+        body["status"] = {"privacyStatus": meta["privacy"], "selfDeclaredMadeForKids": False}
+        if meta.get("publish_at"):
+            body["status"]["publishAt"] = meta["publish_at"]
+    v = api(auth, "PUT", "https://www.googleapis.com/youtube/v3/videos?part=" + part, body)
     print("UPDATED id=%s title=%s" % (v["id"], v["snippet"]["title"]))
+    s = api(auth, "GET", "https://www.googleapis.com/youtube/v3/videos?part=status&id=" + meta["video_id"])["items"][0]["status"]
+    print("STATUS id=%s %s" % (meta["video_id"], json.dumps(s)))
 
 
 def update_channel(auth, meta):
