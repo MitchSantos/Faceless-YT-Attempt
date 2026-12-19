@@ -4,7 +4,7 @@ Usage: yt_upload.py TOKEN.enc META.json [VIDEO.mp4]
 META with "video_id" only updates that video's text; META with "channel": true updates the channel text.
 Needs YT_CLIENT_ID and YT_CLIENT_SECRET in the environment. Never prints a token.
 """
-import json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
+import json, os, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
 
 
 def call(req):
@@ -59,6 +59,7 @@ def update_video(auth, meta):
             body["status"]["publishAt"] = meta["publish_at"]
     v = api(auth, "PUT", "https://www.googleapis.com/youtube/v3/videos?part=" + part, body)
     print("UPDATED id=%s title=%s" % (v["id"], v["snippet"]["title"]))
+    time.sleep(6)  # the read-back lags a few seconds behind a change
     s = api(auth, "GET", "https://www.googleapis.com/youtube/v3/videos?part=status&id=" + meta["video_id"])["items"][0]["status"]
     print("STATUS id=%s %s" % (meta["video_id"], json.dumps(s)))
 
@@ -81,6 +82,8 @@ def main(enc, meta_path, video=None):
     if meta.get("video_id"):
         return update_video(auth, meta)
     resource = {"snippet": snippet(meta), "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
+    if meta.get("publish_at"):  # stays private until this time, then YouTube publishes it
+        resource["status"]["publishAt"] = meta["publish_at"]
     size = os.path.getsize(video)
     st, hdr, body = call(urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
