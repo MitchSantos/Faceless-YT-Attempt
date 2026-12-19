@@ -29,6 +29,16 @@ Look: realistic, cinematic (owner's decision, Dec 18). Not the ink-noir look of 
   they all turn their faces to follow the sun, like a field of sunflowers. That image is the series' signature.
 - In the dark they stop: standing, rooted, eyes open. Humanity now lives at night and hides in dark places
   by day. Sunrise is the deadline in every episode. Clouds slow them. Strong lamps wake the ones nearby.
+- Creature design (owner's direction, Dec 19; our own design, never name another show or game in a prompt):
+  thin dark roots spread under the skin from the neck up across the face like veins; yellow petals bloom out
+  of the eye sockets, so each face carries two small sunflowers instead of eyes; leaves and shoots in the
+  hair, moss and vines on the clothes. In sunlight the flowers are wide open and the body is fast and violent.
+  In the dark the petals close into tight buds and the body stands still. Under a full moon they half open.
+  Body horror without blood: unsettling and strangely beautiful, never gory.
+- World look: months after the outbreak the city is overrun by plants. Vines over buildings, trees through
+  car roofs, roots splitting the asphalt, flowers in every crack, wrecked and abandoned streets.
+- Camera language: dynamic. Handheld tracking, low angles, fast drone dives, whip pans, something crossing
+  the foreground. Avoid static, centred, walking-toward-camera shots.
 - Protagonist (proposal, to be confirmed): Caio, 24, a delivery rider who knows every street of the city.
   Strong, athletic, short dark hair, a small scar through the left eyebrow, olive bomber jacket over a white
   T-shirt, dark jeans, a plain grey courier backpack (no logos). Calm under pressure, talks little.
