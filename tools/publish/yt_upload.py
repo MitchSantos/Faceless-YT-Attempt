@@ -53,7 +53,8 @@ def update_video(auth, meta):
     body, part = {"id": meta["video_id"], "snippet": snippet(meta)}, "snippet"
     if meta.get("privacy"):
         part = "snippet,status"
-        body["status"] = {"privacyStatus": meta["privacy"], "selfDeclaredMadeForKids": False}
+        body["status"] = {"privacyStatus": meta["privacy"], "selfDeclaredMadeForKids": False,
+                          "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
         if meta.get("publish_at"):
             body["status"]["publishAt"] = meta["publish_at"]
     v = api(auth, "PUT", "https://www.googleapis.com/youtube/v3/videos?part=" + part, body)
