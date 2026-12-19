@@ -34,3 +34,10 @@ dele, na escada, eles ficaram na última faixa de sol. Pararam onde a luz parava
 tentando entender por quê."
 
 Planted detail: the sunflowers at the stall (shots 1 and 4). Open end: why did they stop?
+
+## Log
+- Dec 19: shot 1 generated twice in Kling 4.5 Draft (480x848, 24 fps, 5 s, with sound). Take A (old-town square,
+  ends on Caio looking up into the camera) is chosen as the real Caio: `docs/survival/caio/caio_kling_ref.jpg`.
+  The two takes show two different men from the same description, so words alone do not hold the face.
+- Downloads carry an "AI" badge and a "KlingAI 4.5 Preview" watermark: need the watermark-free download.
+- Plan change: shot 3 starts from the last frame of take A (he looks up, camera pulls back, everyone has stopped).
