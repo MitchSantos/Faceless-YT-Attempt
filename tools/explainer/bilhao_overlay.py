@@ -13,7 +13,7 @@ END, T_GROW0, T_GROW1, T_MAQ, T_PILE0, T_PILE1 = 45.5, 4.4, 11.2, 12.6, 14.8, 18
 T_WALK0, T_SEC0, T_SEC1, T_SEC2, T_SEC3, T_LINE = 20.3, 22.0, 24.0, 25.2, 29.2, 30.3
 T_M0, T_M1, T_BACK0, T_BACK1, T_CARD = 31.4, 32.6, 33.4, 38.2, 40.4
 T_PASS = 17.6        # the pile passes 828 m
-T_PYR = 35.55        # the subject passes the pyramids
+T_PYR = 34.9        # the subject passes the pyramids
 YEAR = 31557600.0    # seconds in a year (365.25 days)
 CAPS = [
     (0.3, "R$ 1 MILHÃO: UMA PILHA ATÉ A CINTURA", CREAM, INK),
@@ -66,18 +66,20 @@ def draw(d, t, row, L):
             ("plinth", "MAQUETE EM ESCALA", 13.2, 20.4, INK, CREAM, 28),
             ("today", "HOJE", T_LINE + 0.5, T_CARD + 9, CREAM, INK, 32),
             ("peg", "1 MILHÃO: 17 ANOS", T_M1, T_BACK0 + 0.9, GOLD, INK, 32),
-            ("pyr", "PIRÂMIDES: HÁ 4.500 ANOS", T_PYR - 1.2, T_CARD + 9, CREAM, INK, 30),
-            ("flag", "COMEÇO: HÁ 16.667 ANOS", T_BACK1 - 0.4, T_CARD + 9, GOLD, INK, 30)):
+            ("pyr", "PIRÂMIDES: HÁ 4.500 ANOS", T_PYR - 0.9, T_CARD + 9, CREAM, INK, 30),
+            ("flag", "HÁ 16.667 ANOS", T_BACK1 - 0.4, T_CARD + 9, GOLD, INK, 30)):
         a = fade(t0, t1)
+        if name == "today":      # steps aside while the subject walks past the sign
+            a = int(a * min(1.0, max(0.0, (abs(p["you"][0] - p["today"][0]) - 0.11) / 0.06)))
         if a and p[name][1] > 0.235:
             hud.tag(d, p[name], text, size, fill, ink, a=a)
-    if (t < 4.6 or 11.3 < t < 12.4 or 19.0 < t < 20.3 or T_LINE + 1.5 < t < T_BACK0) and p["you"][1] > 0.26:
+    if (t < 4.6 or 11.3 < t < 12.2 or 19.0 < t < 20.3 or T_LINE + 1.5 < t < T_BACK0) and p["you"][1] > 0.26:
         hud.tag(d, p["you"], "VOCÊ", 36)
 
     if t >= T_CARD:
         hud.card(d, t, T_CARD, [(TEAL, "1 KM DE NOTAS DE R$ 100", "R$ 1 bilhão numa pilha só (1 milhão: 1 metro)"),
                                 (RED, "31,7 ANOS", "é 1 bilhão de segundos (1 milhão: 11,6 dias)"),
-                                (GOLD, "16.667 ANOS", "guardando R$ 5.000 por mês (1 milhão: uns 17)")],
+                                (GOLD, "16.667 ANOS", "guardando R$ 5.000 por mês (1 milhão: uns 17 anos)")],
                  "PRÓXIMO: QUANTAS DOBRAS PRO PAPEL CHEGAR NA LUA?", y0=1240)
         return
     sub_y = 1736
