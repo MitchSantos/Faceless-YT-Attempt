@@ -71,12 +71,16 @@ One person, one place, long after everyone left: a flooded city, a mountain stat
 (Elias the keeper and his dog Nemo from the earlier tests can live here).
 Situations: fresh footprints; a light in a window across the water; a clock that someone keeps winding.
 
-## How an episode is made (the chain)
-1. Story card + shot list (5 to 7 shots of 5 to 10 s). Each shot: prompt, camera, what must stay the same.
-2. Start frame for shot 1: an image of the character from the reference sheet (always use the reference).
-3. Generate shot 1 in Kling (draft mode). Upload it here.
-4. `python tools/kling/chain.py add EPISODE clip.mp4` saves its LAST FRAME and the running length.
-   The next shot starts from that frame, so the action continues. The tool flags a join that jumps.
-5. Chain at most 2 or 3 shots from last frames, then start the next scene from a fresh reference image
-   (`--cut`): long chains slowly lose the character's face and the image quality.
-6. `chain.py build` joins everything (1080x1920, never over 45 s). Then narration, captions, sound.
+## How an episode is made (shot like a film, cut here)
+1. Story card + shot list. Shots are separate pieces, not one continuous take: hero shots, shots with no hero
+   (the infected alone, a horde facing the sun), aerials of the city, close details. Mix them in the edit.
+2. The owner generates each shot in Kling (4.5 Draft, 9:16) with Kling's own sound on: ambience, the
+   infected, effects that match the picture. No speech and no music from Kling.
+3. Each clip is uploaded here. `tools/kling/chain.py add` saves its last frame for a shot that must continue
+   the action (use at most 2 or 3 in a row; long chains lose the face and the quality).
+4. Reusable b-roll goes in a library (`episodes_kling/_broll/`): aerials, hordes, empty streets, sunrise,
+   sunset. One good aerial can serve several episodes.
+5. `tools/kling/edit.py EPISODE` cuts it from `edit.json`: trims, cuts, fades, dips to black, each clip's own
+   sound at a chosen level, then narration (ElevenLabs) and music (Suno or Mureka, made by the owner) on top,
+   with the music lowered automatically under the voice. Never over 45 s. Captions come from the narration.
+6. Music: instrumental only, no vocals; one theme per world so the series is recognisable by ear.
