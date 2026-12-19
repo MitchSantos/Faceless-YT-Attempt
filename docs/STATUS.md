@@ -2,7 +2,19 @@
 
 One page so any thread can be picked up later. Newest decision first.
 
-## Pinned: CuboLab (explainer channel, PT-BR, general audience)
+## Pinned (Dec 19): dystopia channel made with Kling ("Os Girassóis" and other worlds)
+- Owner's verdict: unique, has an edge; paused only because generating clips by hand is too much work.
+- Everything needed to resume: bible `docs/survival/ANTHOLOGY.md`, prompting skill `.claude/skills/kling-shot`,
+  prompt log `docs/kling/PROMPT_LOG.md`, model and credit research `docs/kling/RESEARCH_FORMATS.md`,
+  editor `tools/kling/edit.py` (+ `chain.py`), creature reference `docs/survival/creature_ref.jpg`,
+  Caio reference `docs/survival/caio/caio_kling_ref.jpg`, shot prompts `docs/survival/episodes/`.
+- Measured: Kling 4.5 Draft = 2 credits/s; owner has about 7,700 credits. One close subject per shot works
+  best; crowds with detailed faces are weak.
+- To resume: automate generation (browser control on the owner's PC after checking Kling's terms, or a paid
+  API), captions in the editor, music themes from Suno/Mureka, YouTube upload.
+
+## ACTIVE (Dec 19): CuboLab (explainer channel, PT-BR, general audience)
+- Goal now: start posting, one video a day.
 - Channel created by the owner. Look decided: clay model on a desk, night variant (`docs/explainer/STYLE.md`).
 - Format menu and launch slate of 12 topics: `docs/explainer/FORMATS.md`, `docs/explainer/SLATE.md`.
 - Pilot 1 done: "Por que a outra fila sempre anda mais rápido?" (47 s, smooth 24 fps).
@@ -10,7 +22,6 @@ One page so any thread can be picked up later. Newest decision first.
 - Earlier test: "Por que o Roblox laga?" (`tools/explainer/lag.py` + `overlay.py`).
 - Open when resumed: people too small in wide shots; music is a code-made placeholder (ElevenLabs music
   permission missing on the key); no narration yet; pilots #1 (ocean depth) and #3 (hole through the Earth).
-- Owner's verdict when pinned: not worth continuing right now.
 
 ## Pinned: rendering on the owner's RTX 5090
 - Would make renders free. Needs the owner at the PC once: share a folder via the Claude desktop app
