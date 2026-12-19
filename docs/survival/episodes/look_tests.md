@@ -24,3 +24,15 @@ petals. No text, no logos, no blood."
    A crowd of infected with yellow flowers in their eye sockets and roots across their faces rush to the edge of
    the shadow and stop dead exactly at the line where the sunlight ends, leaning forward, not crossing. In the
    dark foreground, the silhouette of a young man with curly hair backs away slowly. Slow pull-back."
+
+## Owner's shots (Dec 19): the horde wakes. More mature look: graphic, but no blood (dark sap instead).
+Workflow from now on: the owner describes the shot, Claude turns it into a Kling prompt
+(order: camera, subject, action in timed beats, place, light, sound, style).
+
+Creature line for these: "infected people with grey decaying skin, dark roots bulging under the skin of their
+faces and necks and bursting through in places, bright yellow flowers forced out of their eye sockets, cracked
+lips stained with dark sap, torn clothes tangled with vines".
+
+A. Aerial, 10 s: helicopter view pushing in on the still horde; a noise; every head snaps left; they sprint and roar.
+B. From inside a shop, 5 s: the horde sprinting past the broken window, trampling each other.
+C. Body-mounted camera, 5 s: locked on one runner's face as it sprints.
