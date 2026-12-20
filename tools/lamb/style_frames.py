@@ -121,8 +121,9 @@ def lamb(mats, rng, host=False, face=None):
         smooth_obj(t)
         t.data.materials.append(mats["ribbon"])
         o.append(t)
-        o.append(ball((0, hy - 0.03, hz - 0.2), 0.05, mats["brass"], scale=(1, 1, 1.15), name="bell"))
-        o.append(ball((0, hy - 0.035, hz - 0.255), 0.018, mats["pupil"], name="clapper"))
+        o.append(ball((0, hy - 0.06, hz - 0.22), 0.078, mats["brass"], scale=(1, 1, 1.12), name="bell"))
+        o.append(cone((0, hy - 0.06, hz - 0.3), 0.085, 0.085, 0.025, mats["brass"], name="bellrim", bevel=0.01))
+        o.append(ball((0, hy - 0.07, hz - 0.32), 0.026, mats["pupil"], name="clapper"))
     return o
 
 
@@ -154,7 +155,9 @@ def figure(mats, robe, skin, cloth=None, beard=False, arms="down", sash=None, kn
     hands = {}
     for sx in (-1, 1):
         sh = Vector((sx * 0.2, 0, h - 0.02))
-        if arms == "up":
+        if arms == "pray":  # hands together in front of the chest
+            hand = Vector((sx * 0.035, -0.26, h + 0.06))
+        elif arms == "up":
             hand = Vector((sx * 0.3, -0.12, h + 0.42))
         elif arms == "carry":  # cradling something in front of the chest
             hand = Vector((sx * 0.17, -0.27, h - 0.2))
@@ -229,8 +232,7 @@ def setup(look):
                 nose=M("nose", (0.12, 0.06, 0.06), rough=0.5),
                 band=M("band", (0.55, 0.20, 0.14)), wood=M("wood", (0.46, 0.30, 0.17)),
                 muzzle=M("muzzle", (0.93, 0.82, 0.62)),
-                lioneye=M("lioneye", (1.0, 0.7, 0.2), emit=(1.0, 0.6, 0.15), strength=1.2 if look == "night" else 0.0,
-                          clay=0),
+                lioneye=M("lioneye", (0.06, 0.04, 0.03), rough=0.3, clay=0),
                 glow=M("glow", (1.0, 0.62, 0.25), emit=(1.0, 0.6, 0.22), strength=14, clay=0))
     table = sf.wood(S["table"]) if look != "night" else M("table", S["table"], rough=0.6, clay=0)
     bpy.ops.mesh.primitive_plane_add(size=300, location=(0, 0, -0.62))
@@ -341,7 +343,7 @@ def scene_pasture(look, rng, host_close=False):
     stones(mats, rng)
     sky_card(mats, look)
     sunm = M("sun", (1.0, 0.86, 0.5), emit=(1.0, 0.8, 0.45), strength=4.0, clay=0.2)
-    ball((1.9, 4.3, 3.3), 0.5, sunm, scale=(1, 0.3, 1), name="sun")
+    ball((1.15, 4.4, 3.0), 0.5, sunm, scale=(1, 0.3, 1), name="sun")
     clouds(mats, rng, [(-2.4, 4.0, 4.6, 1.0), (1.0, 4.1, 5.3, 0.8)], M("cloudm", (0.98, 0.96, 0.92), rough=0.9))
     for loc, s in [((-2.6, 2.4, 0), 1.1), ((2.9, 2.2, 0), 0.9), ((-1.2, 3.2, 0), 0.8)]:
         tree(mats, rng, loc, s)
@@ -349,19 +351,20 @@ def scene_pasture(look, rng, host_close=False):
                     ((-0.9, 1.8, 0), -0.8)]:
         parent(lamb(mats, rng), "sheep", loc, rz, 0.55)
     # host lamb, front and centre-left
-    host = parent(lamb(mats, rng, host=True), "pip", (-0.55, -0.9, 0), 0.25, 0.9)
+    hx, hy = (-0.55, -0.9) if host_close else (-0.4, -0.75)
+    host = parent(lamb(mats, rng, host=True), "pip", (hx, hy, 0), 0.25, 0.9)
     # the shepherd, carrying a lamb across his shoulders
     objs, hands = figure(mats, M("srobe", (0.60, 0.42, 0.27)), mats["skin"], cloth=mats["cloth"], beard=True,
                          arms="carry", sash=mats["sash"])
     carried = parent(lamb(mats, rng), "carried", (0.0, -0.3, 0.5), math.pi / 2 + 0.25, 0.55)
-    sh = parent(objs + [carried], "shepherd", (0.55, 0.1, 0), -0.3, 1.15)
-    for o in staff(mats, (0.42, -0.25), top=1.6):
+    sh = parent(objs + [carried], "shepherd", (0.42, 0.15, 0), -0.3, 1.15)
+    for o in staff(mats, (0.36, -0.22), top=1.6):
         o.parent = sh
     if host_close:
         aim(co, (-0.55, -0.9, 0.55), -82, 9, 4.4, 55)
         co.data.dof.focus_distance = (Vector((-0.55, -1.25, 0.6)) - co.location).length
     else:
-        aim(co, (0.05, 0.1, 1.15), -86, 7, 7.2, 50)
+        aim(co, (0.08, 0.3, 1.2), -86, 5, 6.2, 50)
         co.data.dof.focus_distance = (Vector((0.3, -0.2, 0.8)) - co.location).length
     return sc
 
@@ -385,7 +388,7 @@ def scene_den(rng):
             ball((r * math.cos(a), r * math.sin(a), z + rng.uniform(-0.1, 0.1)), rng.uniform(0.42, 0.6),
                  mats["rock" if rng.random() < 0.5 else "rock2"], scale=(1.1, 1.0, 0.75), seg=24, name="rock")
     # Daniel kneeling, praying, in a pool of moonlight
-    objs, _ = figure(mats, mats["robe3"], mats["skin2"], cloth=None, beard=True, arms="up", kneel=True,
+    objs, _ = figure(mats, mats["robe3"], mats["skin2"], cloth=None, beard=True, arms="pray", kneel=True,
                      sash=mats["sash"])
     parent(objs, "daniel", (0, 0.1, 0), 0.0, 1.0)
     fl = bpy.data.lights.new("fill", "AREA")
@@ -394,7 +397,7 @@ def scene_den(rng):
     sc.collection.objects.link(fo)
     fo.location = (-0.5, -3.0, 1.6)
     fo.rotation_euler = (Vector((0, 0.1, 1.0)) - fo.location).to_track_quat("-Z", "Y").to_euler()
-    for loc, rz, ly in [((-1.4, 0.6, 0), -0.9, True), ((1.5, 0.8, 0), 0.8, True), ((0.9, 1.9, 0), 0.3, False),
+    for loc, rz, ly in [((-1.05, 0.75, 0), -0.9, True), ((1.1, 0.9, 0), 0.8, True), ((0.9, 1.9, 0), 0.3, False),
                         ((-0.9, 2.0, 0), -0.3, False)]:
         parent(lion(mats, rng, lying=ly), "lion", loc, rz, 1.0)
     # moonbeam from above + a warm oil lamp on a ledge
@@ -411,7 +414,7 @@ def scene_den(rng):
     po = bpy.data.objects.new("lampl", pl)
     sc.collection.objects.link(po)
     po.location = (2.0, 0.2, 0.35)
-    aim(co, (0, 0.7, 0.95), -90, 12, 6.8, 40)
+    aim(co, (0, 0.8, 1.05), -90, 9, 5.6, 40)
     return sc
 
 
@@ -420,14 +423,14 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--res", default="1080x1920")
     ap.add_argument("--samples", type=int, default=64)
-    ap.add_argument("--only", default="host,shepherd,story,den")
+    ap.add_argument("--only", default="host,story,den")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     for key in a.only.split(","):
         rng = random.Random(7)
         if key == "host":
-            sc = scene_pasture("day", rng, host_close=True)
+            sc = scene_pasture("story", rng, host_close=True)
         elif key == "shepherd":
             sc = scene_pasture("day", rng)
         elif key == "story":
