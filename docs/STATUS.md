@@ -50,3 +50,8 @@ One page so any thread can be picked up later. Newest decision first.
 ## Render farm (Modal)
 - Caps: $8/day, $15/month, $2.50/job. Spent this month: $5.52 (all on Dec 18).
 - Measured: 47 s clay video at 630x1120 = 9 minutes, $1.25.
+
+## 2026-12-20 — CuboLab stock: 30/30 rendered
+All 30 episodes rendered on GitHub runners and checked (1080x1920, ~45-46 s, audio, mean volume -15.7 to -16.9 dB, contact sheet).
+Schedule runs to 2027-01-03 at 2/day (15:00Z, 21:00Z). Uploads: 07-12 on Dec 20, 13-18 Dec 21, 19-24 Dec 22, 25-30 Dec 23 (scheduled tasks).
+YouTube login expires ~Dec 26 (Testing mode, 7 days): re-run login before any upload after that.
