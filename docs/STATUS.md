@@ -55,3 +55,10 @@ One page so any thread can be picked up later. Newest decision first.
 All 30 episodes rendered on GitHub runners and checked (1080x1920, ~45-46 s, audio, mean volume -15.7 to -16.9 dB, contact sheet).
 Schedule runs to 2027-01-03 at 2/day (15:00Z, 21:00Z). Uploads: 07-12 on Dec 20, 13-18 Dec 21, 19-24 Dec 22, 25-30 Dec 23 (scheduled tasks).
 YouTube login expires ~Dec 26 (Testing mode, 7 days): re-run login before any upload after that.
+
+## 2026-12-20 — CuboLab episodes 31-60 written and queued
+Specs: `docs/explainer/SLATE2.md`. All 30 scripts + overlays committed; render jobs in `render_queue/31..60`.
+Metadata in `publish_hold/31..60` (publish_at 2027-01-03T21Z to 2027-01-18T15Z, 2/day).
+Rendering on GitHub runners, one run at a time (~40 min each, runs share the 20-job runner limit).
+Before uploading 31-60: re-login (bump rev in `publish_queue/login.json`), then move ≤6 a day to `publish_queue`.
+Accepted weak spots: see the 31-60 notes in the session (small VOCÊ in muralha/continentes/lado, plain mountain in mar).
