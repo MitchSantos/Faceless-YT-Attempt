@@ -9,7 +9,7 @@ import stage  # noqa: E402
 PI2 = math.pi / 2
 HURT = (0.2, -0.75)
 INN_DOOR = (2.85, 0.45)
-TALK = (-2.9, -1.55)          # Jesus and the man who asked, at the front of the model
+TALK = (-3.0, -2.45)          # Jesus and the man who asked, at the front of the model
 
 EP = dict(
     slug="samaritan", title="THE GOOD SAMARITAN", ref="Luke 10:25\u201337",
