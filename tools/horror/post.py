@@ -1,0 +1,136 @@
+"""Post looks for the folklore-survival style frames (grain, grade, found-footage camera, ink) + the choice screen.
+    python -I tools/horror/post.py RAW_DIR OUT_DIR
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+W, H = 1080, 1920
+FONT = str(ROOT / "assets/fonts/Inter-Black.otf")
+
+
+def F(n):
+    return ImageFont.truetype(FONT, n)
+
+
+def load(p):
+    return np.asarray(Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+
+
+def save(a, p):
+    Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).save(p, quality=92)
+
+
+def grain(a, amt, seed=1):
+    g = np.random.default_rng(seed).normal(0, amt, a.shape[:2])[..., None]
+    return a + g
+
+
+def vignette(a, k=0.55):
+    y, x = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
+    return a * (1 - k * np.clip(r - 0.35, 0, 1) ** 1.6)[..., None]
+
+
+def cine(a):
+    lum = a.mean(2, keepdims=True)
+    shadows = np.array([0.80, 0.95, 1.10])   # teal shadows, warm highlights
+    highs = np.array([1.08, 1.0, 0.90])
+    m = np.clip(lum * 1.6, 0, 1)
+    a = a * (shadows * (1 - m) + highs * m)
+    return grain(vignette(a, 0.6), 0.035)
+
+
+def vhs(a):
+    lum = (a * [0.3, 0.59, 0.11]).sum(2)
+    lum = np.clip((lum - 0.02) * 2.2, 0, 1) ** 0.8
+    g = np.stack([lum * 0.35, lum * 1.0, lum * 0.45], 2)
+    g = grain(g, 0.07, 3)
+    g[::4] *= 0.82                               # scanlines
+    sh = np.roll(g, 3, axis=1)
+    g[..., 0] = sh[..., 0]                       # slight colour fringing
+    g = vignette(g, 0.75)
+    img = Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    d.ellipse((70, 92, 110, 132), fill=(230, 40, 30))
+    d.text((128, 112), "REC", font=F(54), fill=(235, 255, 235), anchor="lm")
+    d.text((W - 70, 112), "03:12 AM", font=F(46), fill=(235, 255, 235), anchor="rm")
+    d.text((70, H - 110), "NIGHT  \u25B6  SP", font=F(40), fill=(220, 250, 220), anchor="lm")
+    for i in range(4):                           # viewfinder corners
+        x0, y0 = (60 if i % 2 == 0 else W - 60), (200 if i < 2 else H - 200)
+        sx, sy = (1 if i % 2 == 0 else -1), (1 if i < 2 else -1)
+        d.line((x0, y0, x0 + 80 * sx, y0), fill=(235, 255, 235), width=5)
+        d.line((x0, y0, x0, y0 + 80 * sy), fill=(235, 255, 235), width=5)
+    return np.asarray(img).astype(np.float32) / 255
+
+
+def ink(a):
+    red = (a[..., 0] > 0.35) & (a[..., 0] > a[..., 1] * 2.2)
+    lum = (a * [0.3, 0.59, 0.11]).sum(2)
+    lum = np.clip((lum - 0.03) * 2.4, 0, 1)
+    post = np.round(lum * 4) / 4                  # 5 flat ink tones
+    img = Image.fromarray((lum * 255).astype(np.uint8))
+    edges = np.asarray(img.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))).astype(np.float32) / 255
+    out = np.clip(post - edges * 1.6, 0, 1)
+    paper = np.array([0.93, 0.90, 0.84])
+    o = out[..., None] * paper
+    # hatching in the darks
+    y, x = np.mgrid[0:H, 0:W]
+    hatch = ((x + y) % 14 < 2) & (out < 0.3) & (out > 0.05)
+    o[hatch] *= 0.35
+    o[red] = [0.85, 0.06, 0.04]
+    glow = Image.fromarray((red * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10))
+    gl = np.asarray(glow).astype(np.float32)[..., None] / 255
+    o = o * (1 - gl) + np.array([0.9, 0.05, 0.03]) * gl
+    return grain(o, 0.02, 5)
+
+
+def dusk(a):
+    lum = a.mean(2, keepdims=True)
+    a = a * 0.45 + lum * 0.55                    # drained colour
+    a = a * 0.9 + 0.04                           # lifted blacks
+    return grain(vignette(a, 0.4), 0.03, 7)
+
+
+def choice(a):
+    """The interactive beat: freeze, darken, two options and a 5 s countdown."""
+    img = Image.fromarray((np.clip(a * 0.55, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.text((W / 2, 300), "SHE HASN'T SEEN YOU YET.", font=F(56), fill=(245, 240, 230, 255), anchor="mm")
+    d.text((W / 2, 385), "WHAT DO YOU DO?", font=F(78), fill=(235, 60, 45, 255), anchor="mm")
+    for i, (k, txt) in enumerate((("A", "RUN BACK THE WAY YOU CAME"), ("B", "BLOW OUT YOUR LIGHT. STAY STILL."))):
+        y = 1260 + i * 190
+        d.rounded_rectangle((90, y - 70, W - 90, y + 70), 30, fill=(10, 10, 12, 215), outline=(245, 240, 230, 255),
+                            width=4)
+        d.ellipse((120, y - 45, 210, y + 45), fill=(245, 240, 230, 255))
+        d.text((165, y), k, font=F(56), fill=(15, 15, 15, 255), anchor="mm")
+        d.text((240, y), txt, font=F(37), fill=(245, 240, 230, 255), anchor="lm")
+    cx, cy, r = W / 2, 1700, 70                   # countdown ring at "3"
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(90, 90, 90, 255), width=10)
+    d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * 3 / 5, fill=(235, 60, 45, 255), width=10)
+    d.text((cx, cy), "3", font=F(70), fill=(245, 240, 230, 255), anchor="mm")
+    return np.asarray(Image.alpha_composite(img, lay).convert("RGB")).astype(np.float32) / 255
+
+
+def main(raw, out):
+    raw, out = Path(raw), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    looks = {"cine": cine, "vhs": vhs, "ink": ink, "dusk": dusk}
+    for k, f in looks.items():
+        p = raw / f"raw_{k}.png"
+        if p.exists():
+            r = f(load(p))
+            save(r, out / f"horror_{k}.jpg")
+            if k == "cine":
+                save(choice(r), out / "horror_cine_choice.jpg")
+    print("ok")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
