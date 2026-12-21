@@ -38,7 +38,8 @@ jobs:
           cache: pip
           cache-dependency-path: tools/ci/requirements.txt
       - run: |
-          sudo apt-get update -qq
+          sudo rm -f /etc/apt/sources.list.d/microsoft*  # a broken third-party mirror once failed whole chunks
+          sudo apt-get update -qq || (sleep 20; sudo apt-get update -qq) || true
           sudo apt-get install -y -qq libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
           pip install -q -r tools/ci/requirements.txt
       - name: render ${{ matrix.slug }} ${{ matrix.frames }}
@@ -66,7 +67,8 @@ jobs:
           cache: pip
           cache-dependency-path: tools/ci/requirements.txt
       - run: |
-          sudo apt-get update -qq
+          sudo rm -f /etc/apt/sources.list.d/microsoft*  # a broken third-party mirror once failed whole chunks
+          sudo apt-get update -qq || (sleep 20; sudo apt-get update -qq) || true
           sudo apt-get install -y -qq ffmpeg libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
           pip install -q -r tools/ci/requirements.txt
       - uses: actions/download-artifact@v4
