@@ -432,3 +432,51 @@ def p_bigfish(m, rng, W, kit, n):
         o.append(W.ball((sx * 0.53, -0.76, 0.84), 0.018, m["spark"], seg=10, name=n + "_spk"))
         o.append(W.ball((sx * 0.75, 0.0, 0.3), 0.2, B, scale=(0.3, 1.0, 0.6), rot=(0, sx * 0.6, 0), name=n + "_flip"))
     return o
+
+
+# ---------------------------------------------------------------- Noah
+def p_ark(m, rng, W, kit, n, L=1.15):
+    """The ark: a big wooden hull along X with a cabin, little windows and a door on the camera side."""
+    o = [W.ball((0, 0, 0.2), 1.0, m["plank"], scale=(L, 0.48, 0.42), name=n + "_hull"),
+         W.ball((0, 0, 0.5), 1.0, m["wood"], scale=(L * 0.95, 0.45, 0.02), name=n + "_deck"),
+         kit.box(n + "_cabin", (0, 0, 0.78), (L * 1.2, 0.62, 0.52), m["chestwood"], 0.03),
+         kit.box(n + "_roof", (0, 0, 1.08), (L * 1.32, 0.76, 0.1), m["roof"], 0.03),
+         kit.box(n + "_door", (0.25, -0.315, 0.72), (0.26, 0.03, 0.38), m["door"], 0.02)]
+    for x in (-0.45, -0.15, 0.55):
+        o.append(kit.box(n + "_win", (x, -0.315, 0.86), (0.13, 0.03, 0.11), m["door"], 0.01))
+    for z in (0.1, 0.24, 0.38):
+        o.append(W.ball((0, -0.01, z), 1.0, m["chestwood"], scale=(L * (1.0 - 0.25 * (0.38 - z)), 0.485, 0.008),
+                        name=n + "_plank"))
+    return o
+
+
+def p_flood(m, rng, W, kit, n, r=4.15):
+    """Flood water: a flat disc over the whole base, raised and lowered by z."""
+    return [W.cone((0, 0, 0.0), r, r, 0.06, m["lake"], name=n + "_water", bevel=0.02)]
+
+
+def p_rainbow(m, rng, W, kit, n, r=1.9):
+    """A clay rainbow arch standing in the sky, facing the camera."""
+    cols = [(0.86, 0.30, 0.26), (0.92, 0.56, 0.24), (0.94, 0.80, 0.34), (0.46, 0.70, 0.36), (0.34, 0.56, 0.80),
+            (0.52, 0.42, 0.72)]
+    o = []
+    for k, c in enumerate(cols):
+        mat = W.M(f"rainbow{k}", c, rough=0.8)
+        rr = r - k * 0.11
+        for i in range(34):
+            a = math.pi * i / 33
+            o.append(W.ball((rr * math.cos(a), 0, rr * math.sin(a)), 0.065, mat, seg=12, name=n + "_band"))
+    return o
+
+
+def p_dove(m, rng, W, kit, n):
+    """A small white dove holding an olive leaf, facing -Y."""
+    D = m["wing"]
+    o = [W.ball((0, 0, 0), 0.07, D, scale=(0.9, 1.5, 0.9), name=n + "_body"),
+         W.ball((0, -0.1, 0.05), 0.045, D, name=n + "_head"),
+         W.cone((0, -0.15, 0.05), 0.012, 0.0, 0.03, m["gold"], rot=(math.pi / 2, 0, 0), name=n + "_beak", bevel=0.0),
+         W.ball((0, -0.17, 0.035), 0.03, m["sycamore"], scale=(1.6, 0.5, 0.25), name=n + "_leaf")]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.08, 0.02, 0.04), 0.06, D, scale=(1.3, 0.8, 0.25), rot=(0, sx * 0.4, 0), name=n + "_wing"))
+        o.append(W.ball((sx * 0.025, -0.13, 0.065), 0.008, m["pupil"], seg=10, name=n + "_eye"))
+    return o
