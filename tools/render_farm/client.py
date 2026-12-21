@@ -108,6 +108,16 @@ def render_stills(tl_path: Path, out: Path, res: str = "720x1280", samples: int 
     return sorted(out.glob("*.png"))
 
 
+def script_stills(script: str, frames: list[int], out: Path, res: str = "540x960", samples: int = 24, log=print) -> list[Path]:
+    """Chosen frames of a procedural scene ("horror_lantern", or a CuboLab scene name)."""
+    data = run({"script": script, "end": 1, "frames": frames}, "script", res, samples, log=log, poll=5)
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("still_*.png"):
+        f.unlink()
+    zipfile.ZipFile(io.BytesIO(data)).extractall(out)
+    return sorted(out.glob("still_*.png"))
+
+
 def images(items: list[dict], out: Path, model: str = "flux-schnell", log=print, max_wait: int = 3300) -> list[Path]:
     """Still images. items: [{"id", "prompt", "negative"?, "seed"?, "w"?, "h"?, "steps"?, "cfg"?}] -> out/<id>.png"""
     sub = json.loads(_req("POST", "/submit", {"mode": "images", "model": model, "items": items}))

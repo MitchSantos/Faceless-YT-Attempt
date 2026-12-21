@@ -269,6 +269,23 @@ def run(build, pose, n_frames, default_samples=16):
     sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 4
     r.use_persistent_data = True
+    if a.device == "gpu":
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA"):
+            try:
+                prefs.compute_device_type = kind
+                prefs.get_devices()
+            except Exception:  # noqa: BLE001
+                continue
+            gpus = [d for d in prefs.devices if d.type == kind]
+            if gpus:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                sc.cycles.device = "GPU"
+                break
+        else:
+            sys.exit("--device gpu asked for, but Blender found no GPU")   # never pay for a GPU and render on the CPU
+        print("[kit] device", prefs.compute_device_type, flush=True)
     r.image_settings.file_format = "PNG"
     if a.still is not None:
         todo, name = [int(x) for x in a.still.split(",")], "still_{:04d}.png"

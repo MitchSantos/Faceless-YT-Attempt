@@ -50,6 +50,7 @@ gpu_image = (
     .add_local_dir("tools", f"{REPO}/tools", ignore=["**/__pycache__/**"])
     .add_local_dir("series", f"{REPO}/series")
     .add_local_dir("assets/fonts", f"{REPO}/assets/fonts")
+    .add_local_dir("assets/horror", f"{REPO}/assets/horror")      # narration timings (Nightmare Minutes)
     .add_local_dir("assets/clips", f"{REPO}/assets/clips")        # baked CC0 motion clips (talk, walk)
 )
 # ---- still images (survival channel): open-weight models whose licences allow commercial use ----
@@ -70,6 +71,12 @@ img_image = (
     .env({"HF_HOME": f"{MODELS}/hf", "HF_HUB_DISABLE_TELEMETRY": "1"})
 )
 web_image = modal.Image.debian_slim(python_version="3.13").pip_install("fastapi[standard]")
+
+
+def _script(name: str) -> str:
+    """Scene name -> file in the deployed repo. "horror_x" is a Nightmare Minutes episode."""
+    sub = f"horror/eps/{name[7:]}" if name.startswith("horror_") else f"explainer/{name}"
+    return f"{REPO}/tools/{sub}.py"
 
 
 def _job(job: str) -> Path:
@@ -124,7 +131,7 @@ def render_chunk(job: str, f0: int, f1: int, res: str, samples: int, engine: str
     frames.mkdir(parents=True, exist_ok=True)
     try:
         if script:   # a procedural explainer scene from the deployed repo (never code sent by the client)
-            r = subprocess.run(["python", f"{REPO}/tools/explainer/{script}.py", str(frames), "--frames", f"{f0}-{f1}",
+            r = subprocess.run(["python", _script(script), str(frames), "--frames", f"{f0}-{f1}",
                                 "--res", res, "--samples", str(samples), "--device", "gpu"], capture_output=True, text=True)
             if r.returncode:
                 raise RuntimeError(f"{script} failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}")
@@ -159,6 +166,27 @@ def render_stills(job: str, res: str, samples: int, engine: str) -> str:
     shutil.make_archive(str(jd / "stills"), "zip", out)
     vol.commit()
     _bill(time.time() - t)
+    return "stills.zip"
+
+
+@app.function(image=gpu_image, gpu="L40S", timeout=CHUNK_TIMEOUT, scaledown_window=10, volumes={JOBS: vol})
+def render_script_stills(job: str, script: str, frames: list[int], res: str, samples: int) -> str:
+    """A handful of frames from a procedural scene, for a quick look."""
+    import shutil
+    import time
+    t = time.time()
+    jd = _job(job)
+    out = Path("/tmp/sstills")
+    shutil.rmtree(out, ignore_errors=True)
+    try:
+        r = subprocess.run(["python", _script(script), str(out), "--still", ",".join(map(str, frames)), "--res", res,
+                            "--samples", str(samples), "--device", "gpu"], capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"{script} failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}")
+        shutil.make_archive(str(jd / "stills"), "zip", out)
+    finally:
+        _bill(time.time() - t)
+        vol.commit()
     return "stills.zip"
 
 
@@ -238,6 +266,11 @@ def run_job(job: str, mode: str, res: str, samples: int, engine: str, chunk: int
         else:
             tl = json.loads((jd / "timeline.json").read_text())
             script = tl.get("script") if mode == "script" else None
+            if script and tl.get("frames"):
+                render_script_stills.remote(job, script, [int(f) for f in tl["frames"]], res, samples)
+                (jd / "result").write_text("stills.zip")
+                vol.commit()
+                return
             last = int(round(tl["end"] * FPS)) + 1
             ranges = [(a, min(a + chunk - 1, last)) for a in range(1, last + 1, chunk)]
             (jd / "total").write_text(str(len(ranges)))
@@ -286,7 +319,9 @@ def web():
             est = (load + per * sum(int(i.get("steps", steps0)) / steps0 for i in items)) * rate
             w = h = 1
         elif b.get("mode") == "script" and not re.fullmatch(r"[a-z_]{1,40}", str(b.get("timeline", {}).get("script", ""))):
-            raise HTTPException(400, "script must be a scene name under tools/explainer/")
+            raise HTTPException(400, "script must be a scene name under tools/explainer/ (or horror_<slug>)")
+        elif len(b.get("timeline", {}).get("frames") or []) > 60:
+            raise HTTPException(400, "at most 60 stills per job")
         elif w * h > MAX_RES_PIXELS or int(b.get("samples", 16)) > MAX_SAMPLES:
             raise HTTPException(400, f"over preview limits ({MAX_RES_PIXELS} px, {MAX_SAMPLES} samples)")
         import time
@@ -295,7 +330,8 @@ def web():
                for d in Path(JOBS).glob("*/")):
             raise HTTPException(429, "another job is still running; one at a time")
         if not images:
-            frames = 30 if b.get("mode") == "stills" else int(round(b["timeline"]["end"] * FPS)) + 1
+            picks = b["timeline"].get("frames") if b.get("mode") == "script" else None
+            frames = 30 if b.get("mode") == "stills" else len(picks) + 10 if picks else int(round(b["timeline"]["end"] * FPS)) + 1
             est = frames * EST_S_PER_FRAME * (w * h) / MAX_RES_PIXELS * max(1, int(b.get("samples", 16))) / 16 * GPU_USD_PER_S
         if est > JOB_CAP_USD:
             raise HTTPException(402, f"job estimate ${est:.2f} is over the ${JOB_CAP_USD} per-job cap")
