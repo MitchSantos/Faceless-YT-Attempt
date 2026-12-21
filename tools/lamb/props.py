@@ -33,6 +33,8 @@ def materials(W):
         wing=M("wing", (0.97, 0.95, 0.90), rough=0.7),
         pig=M("pig", (0.93, 0.68, 0.64)), pig2=M("pig2", (0.80, 0.50, 0.48)),
         mud=M("mud", (0.42, 0.30, 0.20), rough=0.6),
+        lake=M("lake", (0.30, 0.52, 0.66), rough=0.3, clay=0.05), foam=M("foam", (0.92, 0.95, 0.97), rough=0.5),
+        stormc=M("stormc", (0.40, 0.42, 0.50), rough=0.9), sail=M("sail", (0.93, 0.89, 0.80), rough=0.8),
     )
 
 
@@ -371,3 +373,42 @@ def p_pouch(m, rng, W, kit, n):
             W.cone((0, 0, -0.02), 0.03, 0.045, 0.04, m["chestwood"], name=n + "_neck", bevel=0.01),
             W.rod((0, 0, -0.035), (0, 0, 0.0), 0.012, m["thorn"], name=n + "_tie"),
             W.cone((0.03, -0.05, -0.04), 0.03, 0.03, 0.008, m["gold"], rot=(1.2, 0, 0), name=n + "_coin", bevel=0.002)]
+
+
+
+# ---------------------------------------------------------------- the lake
+def p_lake(m, rng, W, kit, n, rx=3.7, ry=1.9):
+    """A flat clay lake laid over the ground, with a sandy shore line."""
+    return [W.ball((0, 0, -0.01), 1.0, m["road"], scale=(rx + 0.15, ry + 0.12, 0.03), name=n + "_shore"),
+            W.ball((0, 0, 0.0), 1.0, m["lake"], scale=(rx, ry, 0.03), name=n + "_water")]
+
+
+def p_boat(m, rng, W, kit, n, length=1.25):
+    """A fishing boat along X, sitting in the water (the lake hides the lower half), with mast and sail."""
+    L = length
+    o = [W.ball((0, 0, 0.05), 1.0, m["plank"], scale=(L, 0.36, 0.36), name=n + "_hull"),
+         W.ball((0, 0, 0.12), 1.0, m["chestwood"], scale=(L * 0.9, 0.29, 0.28), name=n + "_inside"),
+         W.ball((0, 0, 0.395), 1.0, m["wood"], scale=(L * 0.95, 0.33, 0.014), name=n + "_rim"),
+         W.rod((-0.25, 0, 0.1), (-0.25, 0, 1.55), 0.03, m["wood"], name=n + "_mast"),
+         kit.box(n + "_sail", (-0.25 + 0.27, 0.0, 1.0), (0.5, 0.02, 0.85), m["sail"], 0.02)]
+    for x in (-0.6, 0.3, 0.75):
+        o.append(kit.box(n + "_seat", (x, 0, 0.3), (0.08, 0.56, 0.03), m["wood"], 0.01))
+    return o
+
+
+def p_wave(m, rng, W, kit, n, r=0.35, count=5):
+    """A clump of rolling clay waves with foamy tops."""
+    o = []
+    for i in range(count):
+        x, rr = (i - (count - 1) / 2) * r * 0.7, r * rng.uniform(0.6, 1.0)
+        o.append(W.ball((x, rng.uniform(-0.05, 0.05), 0.0), rr, m["lake"], scale=(1.1, 0.7, 0.6), name=n + "_w"))
+        o.append(W.ball((x + rr * 0.15, -0.03, rr * 0.5), rr * 0.45, m["foam"], scale=(1.2, 0.8, 0.45), name=n + "_f"))
+    return o
+
+
+def p_stormcloud(m, rng, W, kit, n, r=0.6):
+    o = []
+    for i in range(6):
+        o.append(W.ball((rng.uniform(-1.3, 1.3) * r, rng.uniform(-0.2, 0.2) * r, rng.uniform(-0.3, 0.3) * r),
+                        r * rng.uniform(0.6, 1.0), m["stormc"], scale=(1.3, 0.8, 0.8), name=n + "_c"))
+    return o
