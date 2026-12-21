@@ -28,7 +28,7 @@ def weather(t, up, dur=0.8):
 
 
 EP = dict(
-    push=False, slug="jonah", title="JONAH AND THE BIG FISH", ref="Jonah 1-3",
+    slug="jonah", title="JONAH AND THE BIG FISH", ref="Jonah 1-3",
     verse=["\u201cI cried by reason of mine affliction", "unto the LORD, and he heard me.\u201d"],
     verse_ref="JONAH 2:2 (KJV)",
     vo=dict(
@@ -59,15 +59,15 @@ EP = dict(
                     ("rocks", dict(at=(3.4, -0.9), r=0.4, count=4))]),
     cast=dict(
         jonah=dict(preset="man1", robe=(0.46, 0.38, 0.58), x=SHORE[0] - 0.15, y=SHORE[1] + 0.25, face=-0.6),
-        s1=dict(preset="man3", x=SHIP[0] - 0.65, y=SHIP[1], face=PI2 - 0.3, kneel=0.5),
-        s2=dict(preset="man4", x=SHIP[0] + 0.15, y=SHIP[1], face=-0.2, kneel=0.5),
+        s1=dict(preset="man3", hold="ship.robe", x=-0.68, y=0.0, face=PI2 - 0.3, kneel=0.7),
+        s2=dict(preset="man4", hold="ship.robe", x=0.08, y=0.0, face=-0.2, kneel=0.7),
         p1=dict(preset="woman1", x=CITY[0] + 0.55, y=CITY[1] + 0.25, face=-PI2 + 0.3),
         p2=dict(preset="king", x=CITY[0] + 0.15, y=CITY[1] + 0.55, face=-PI2 + 0.5),
         p3=dict(preset="man2", x=CITY[0] + 0.85, y=CITY[1] - 0.2, face=-PI2 + 0.2),
         pip=dict(kind="pip", x=0.6, y=-1.75, face=-0.3),
     ),
     props=dict(
-        ship=dict(kind="boat", x=SHIP[0], y=SHIP[1], z=0.0),
+        ship=dict(kind="boat", x=SHIP[0], y=SHIP[1], z=0.0, args=dict(length=1.5, width=0.46)),
         fish=dict(kind="bigfish", x=FISH[0], y=FISH[1], z=-1.4, s=0.85),
         **{f"w{j}": dict(kind="wave", x=x, y=y, s=0.0) for j, (x, y) in enumerate(FW)},
         **{f"c{j}": dict(kind="stormcloud", args=dict(r=0.85), x=x + (6 if j % 2 else -6), y=y, z=z + 1.0)
@@ -82,7 +82,7 @@ EP = dict(
         ("m:nineveh+0.4", "jonah", dict(face=PI2 - 0.2, armR="point"), 0.4),
         ("m:didnt-0.3", "jonah", dict(armR="down", arms="hips", face=-0.3, sad=0.6, head=(0, 0, 0.2)), 0.4),
         # (cut) on the ship going the other way
-        ("m:ship-0.6", "jonah", dict(x=SHIP[0] + 0.6, y=SHIP[1], face=-0.4, kneel=0.5, arms="down", head=(0, 0, 0)), 0.05),
+        ("m:ship-0.6", "jonah", dict(x=SHIP[0] + 0.72, y=SHIP[1], face=-0.4, kneel=0.7, arms="down", head=(0, 0, 0)), 0.05),
         # the storm; "throw me into the sea"
         *weather("m:storm-0.5", up=True, dur=1.0),
         ("m:storm+0.2", "s1", dict(sad=1.0, arms="up", lean=-0.2), 0.3), ("m:storm+0.3", "s2", dict(sad=1.0, armL="hug", armR="hug"), 0.3),
@@ -91,15 +91,17 @@ EP = dict(
         ("m:storm+1.9", "ship", dict(rx=0.06), 0.45), ("m:storm+2.35", "ship", dict(rx=-0.06), 0.45),
         ("m:storm+2.8", "ship", dict(rx=0.05), 0.45), ("m:storm+3.25", "ship", dict(rx=-0.05), 0.45),
         ("m:fault-0.3", "jonah", dict(sad=1.0, head=(0.35, 0, 0)), 0.5),
-        ("m:throw-0.3", "jonah", dict(head=(0, 0, 0), face=-PI2 + 0.3, armL="open", armR="open"), 0.4),
-        ("m:stop", "s1", dict(face="@jonah", arms="down", lean=0.0), 0.4),
+        ("m:throw-0.3", "jonah", dict(head=(0, 0, 0), face=-PI2 + 0.3, armL=(-1.9, 0.45), armR=(-1.9, 0.45)), 0.4),
+        ("m:stop", "s1", dict(face=PI2 - 0.2, arms="down", lean=0.0), 0.4),
         # over the side, and the sea goes calm
-        ("b3", "jonah", dict(x=EDGE[0] + 0.4, y=EDGE[1] - 0.35, kneel=0.0, arms="up"), 0.6),
+        ("b3", "jonah", dict(x=EDGE[0] + 0.55, y=EDGE[1] - 0.62, z=0.35, kneel=0.0, arms="up"), 0.6),
         ("b3+0.6", "jonah", dict(z=-0.9, s=0.6), 0.6), ("b3+1.2", "jonah", dict(s=0.0), 0.05),
         ("m:calm-0.6", "ship", dict(rx=0.0), 0.8),
         *weather("m:calm-0.6", up=False, dur=1.2),
         ("m:calm", "s1", dict(sad=0.2, arms="down", lean=0.0), 0.5), ("m:calm", "s2", dict(sad=0.2, arms="down"), 0.5),
-        # the giant fish rises and swallows him
+        # the ship sails off, and only then the giant fish rises and swallows him
+        ("m:calm+0.2", "ship", dict(x=SHIP[0] - 2.4, y=SHIP[1] + 1.1, rz=-0.5), "m:fish+0.1"),
+        ("m:fish+0.15", "ship", dict(s=0.0), 0.05),
         ("m:fish-0.4", "fish", dict(z=0.1), 1.2),
         ("m:swallowed", "fish", dict(z=0.02), 0.3), ("m:swallowed+0.3", "fish", dict(z=0.1), 0.3),
         # three days praying inside (he kneels in the fish's open mouth)

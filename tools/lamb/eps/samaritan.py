@@ -49,7 +49,7 @@ EP = dict(
         asker=dict(preset="rich", robe=(0.30, 0.33, 0.52), x=TALK[0] + 0.45, y=TALK[1] + 0.05, face=-1.4),
         pip=dict(kind="pip", x=0.9, y=-1.9, face=-0.2),
     ),
-    props=dict(oil=dict(kind="urn", x=HURT[0] - 0.45, y=HURT[1] - 0.15, s=0.0),
+    props=dict(oil=dict(kind="urn", x=HURT[0] - 0.40, y=HURT[1] - 0.52, s=0.0),
                pay=dict(kind="coins", args=dict(count=6), x=INN_DOOR[0] + 0.15, y=INN_DOOR[1] - 0.05, s=0.0)),
     keys=[
         # the question
@@ -79,14 +79,12 @@ EP = dict(
         # onto the donkey
         ("m:donkey-0.6", "donkey", dict(x=HURT[0] + 0.15, y=HURT[1] + 0.55), 0.8),
         ("m:donkey-0.2", "sam", dict(kneel=0.0, arms="down"), 0.4),
-        ("m:donkey", "hurt", dict(lie=0.0, kneel=0.5, x=HURT[0] + 0.15, y=HURT[1] + 0.55, z=0.62, face=PI2,
-                                  s=0.95), 0.6),
+        ("m:donkey", "hurt", dict(lie=0.0, kneel=0.8, hold="donkey.robe", x=0.0, y=0.13, z=0.80, face=0.0, s=0.9), 0.05),
         ("m:donkey+0.4", "oil", dict(s=0.0), 0.3),
         # to the inn
         ("m:donkey+0.8", "sam", dict(face=PI2), 0.3),
         ("m:donkey+1.0", "sam", dict(x=INN_DOOR[0] - 0.85, y=INN_DOOR[1] - 0.45), "m:inn+0.8"),
-        ("m:donkey+1.0", "donkey", dict(x=INN_DOOR[0] - 1.35, y=INN_DOOR[1] - 0.55), "m:inn+0.8"),
-        ("m:donkey+1.0", "hurt", dict(x=INN_DOOR[0] - 1.35, y=INN_DOOR[1] - 0.55), "m:inn+0.8"),
+        ("m:donkey+1.0", "donkey", dict(x=INN_DOOR[0] - 1.75, y=INN_DOOR[1] - 0.45), "m:inn+0.8"),
         ("m:inn+0.6", "keeper", dict(x=INN_DOOR[0], y=INN_DOOR[1], face="@sam"), 0.8),
         ("m:paid-0.6", "sam", dict(face="@keeper", armR="reach"), 0.4),
         ("m:paid", "pay", dict(s=1.0), 0.3), ("m:paid+0.8", "sam", dict(armR="down"), 0.4),

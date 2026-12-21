@@ -349,8 +349,24 @@ class Stage:
                 if hit():
                     bpy.data.objects.remove(o)
         bpy.context.view_layer.update()
+        # solid scenery people walk around: walls, rocks, trunks and low leaves, urns, columns, fences
+        self.blocks = []
+        mine = {o for a in self.A.values() for o in self.family(a["root"])}
+        for o in bpy.data.objects:
+            part = o.name.split(".")[0]
+            if o.type != "MESH" or o in mine or not any(k in part for k in (
+                    "walls", "rock", "trunk", "leaves", "urn_body", "bush", "col_", "column", "fence", "post")):
+                continue
+            q = [o.matrix_world @ Vector(v) for v in o.bound_box]
+            x0, x1, y0, y1, z0, z1 = (f(getattr(v, k) for v in q) for k in "xyz" for f in (min, max))
+            if z0 < 1.0 and z1 > 0.10 and x1 - x0 < 3:
+                self.blocks.append(((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, "walls" in part))
         self.mounds = [(*o.location, *self.half(o)) for o in bpy.data.objects if o.name.split(".")[0] == "hill"]
         return sc, self.A
+
+    @classmethod
+    def family(cls, o):
+        return [o] + [x for c in o.children for x in cls.family(c)]
 
     @staticmethod
     def half(o):
@@ -458,7 +474,8 @@ class Stage:
             who, where = c["hold"].split(".")
             h, r = self.A[who], self.A[name]["root"]
             if where == "robe":              # worn: (x, y, z) from the wearer's feet, turning with them
-                r.matrix_world = h["root"].matrix_world @ Matrix.Translation((c["x"], c["y"], c["z"])) @ Matrix.Scale(
+                r.matrix_world = h["root"].matrix_world @ Matrix.Translation(
+                    (c["x"], c["y"], c["z"])) @ Matrix.Rotation(c["face"], 4, "Z") @ Matrix.Scale(
                     max(c["s"], 1e-4), 4)
             elif where in ("L", "R"):
                 r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
@@ -480,26 +497,64 @@ class Stage:
         people on a boat, a deck or anything else above the ground are left alone. EP["near"] = {("a", "b"): 0.45}
         lets a pair stand closer (an embrace); tools/ci/clipcheck.py checks the result."""
         near = {frozenset(k): v for k, v in self.ep.get("near", {}).items()}
-        who = []
+        who = []                                       # [name, state, circles in the actor's own frame, how easily it yields]
         for n, c in self.state.items():
             a, s = self.A[n], c["s"] if c["vis"] >= 0.5 else 0.0
             if s < 0.15 or c.get("hold") or abs(c["z"]) > 0.03 or a["kind"] == "prop":
                 continue
-            r = {"person": 0.255 if a.get("h", 0.85) < 0.7 else 0.295, "lamb": 0.42, "animal": 0.45 * a.get("h", 0.9)}[a["kind"]]
-            who.append((n, c, r * min(1.0, s * 1.05) if a["kind"] == "person" else r * s))
-        for _ in range(14):
+            if a["kind"] == "person":
+                r, h = (0.255 if a.get("h", 0.85) < 0.7 else 0.295) * min(1.0, s * 1.05), a.get("h", 0.85) * s
+                lie = c["lie"]
+                shape = [(0, 0, r)] if abs(lie) < 0.5 else [(0, math.copysign(u, lie), 0.24 * s) for u in (0.1, 0.4 * h, 0.8 * h, h + 0.15)]
+                w = 1.0 if abs(lie) < 0.5 else 0.0
+            elif a["kind"] == "lamb":
+                shape, w = [(0, 0.05 * s, 0.40 * s), (0, -0.45 * s, 0.20 * s)], 0.7
+            else:
+                shape, w = [(0, 0.1 * s, 0.33 * s), (0, -0.2 * s, 0.26 * s), (0, -0.6 * s, 0.22 * s)], 0.3
+            who.append((n, c, shape, w))
+
+        def circles(c, shape):
+            f = c["face"] if isinstance(c["face"], (int, float)) else 0.0
+            cs, sn = math.cos(f + c["rz"]), math.sin(f + c["rz"])
+            return [(c["x"] + x * cs - y * sn, c["y"] + x * sn + y * cs, r) for x, y, r in shape]
+        for _ in range(16):
             moved = False
-            for i, (n, c, r) in enumerate(who):
-                for m, d, q in who[i + 1:]:
-                    dx, dy = d["x"] - c["x"], d["y"] - c["y"]
-                    gap, dist = near.get(frozenset((n, m)), r + q), math.hypot(dx, dy)
-                    if dist >= gap - 1e-4:
+            for i, (n, c, sh, w) in enumerate(who):
+                for m, d, sg, v in who[i + 1:]:
+                    if w + v == 0:
                         continue
-                    if dist < 1e-3:
-                        dx, dy, dist = 1e-3, 0.0, 1e-3
-                    k = 0.5 * (gap - dist) / dist
-                    c["x"], c["y"], d["x"], d["y"] = c["x"] - dx * k, c["y"] - dy * k, d["x"] + dx * k, d["y"] + dy * k
-                    moved = True
+                    for x, y, r in circles(c, sh):
+                        for X, Y, R in circles(d, sg):
+                            dx, dy = X - x, Y - y
+                            gap, dist = near.get(frozenset((n, m)), r + R), math.hypot(dx, dy)
+                            if dist >= gap - 1e-4:
+                                continue
+                            if dist < 1e-3:
+                                dx, dy, dist = 1e-3, 0.0, 1e-3
+                            k = (gap - dist) / dist / (w + v)
+                            c["x"], c["y"] = c["x"] - dx * k * w, c["y"] - dy * k * w
+                            d["x"], d["y"] = d["x"] + dx * k * v, d["y"] + dy * k * v
+                            moved = True
+                if w == 0:
+                    continue
+                for ox, oy, hx, hy, box in self.blocks:   # walls, rocks and trunks do not move
+                    for x, y, r in circles(c, sh):
+                        qx, qy = min(max(x, ox - hx), ox + hx), min(max(y, oy - hy), oy + hy)
+                        if not box:                       # round things
+                            t = math.hypot(x - ox, y - oy) or 1e-3
+                            k = min(1.0, (hx + hy) / 2 / t)
+                            qx, qy = ox + (x - ox) * k, oy + (y - oy) * k
+                        dx, dy = x - qx, y - qy
+                        dist = math.hypot(dx, dy)
+                        if dist >= r - 1e-4:
+                            continue
+                        if dist < 1e-4:                   # the centre is inside: leave by the nearest side
+                            sides = [(x - ox + hx, -1, 0), (ox + hx - x, 1, 0), (y - oy + hy, 0, -1), (oy + hy - y, 0, 1.5)]
+                            t, dx, dy = min(sides, key=lambda q: q[0])
+                            c["x"], c["y"] = c["x"] + dx * (t + r), c["y"] + dy * (t + r)
+                        else:
+                            c["x"], c["y"] = c["x"] + dx / dist * (r - dist), c["y"] + dy / dist * (r - dist)
+                        moved = True
             if not moved:
                 break
         for n, c in self.state.items():
@@ -510,7 +565,7 @@ class Stage:
     def hands_off(self):
         """An arm stops at the surface of whoever it reaches: never a hand inside a body or a head."""
         people = [(n, self.A[n], c) for n, c in self.state.items()
-                  if self.A[n]["kind"] == "person" and c["s"] > 0.1 and c["vis"] >= 0.5]
+                  if self.A[n]["kind"] == "person" and c["s"] > 0.1 and c["vis"] >= 0.5 and not c.get("hold")]
         body = {}
         for n, a, c in people:
             body[n] = (a["root"].matrix_world.to_translation(), c["s"], a["h"] * (1 - 0.5 * c["kneel"]),

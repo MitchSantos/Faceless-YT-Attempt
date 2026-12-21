@@ -7,9 +7,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import stage  # noqa: E402
 
 PI2 = math.pi / 2
-BOAT = (-0.75, 0.2)
+BOAT = (-1.75, 0.2)
 SEAT_Z = 0.0
-RIDERS = {"d1": -0.8, "d2": 0.0, "peter": 0.42}
+RIDERS = {"d1": -0.98, "d2": 0.06, "peter": 0.64}
 WAVES = [(-1.9, -0.35), (1.9, -0.3), (-1.3, 0.95), (2.3, 1.2), (0.2, -0.75), (0.6, 0.9)]
 CLOUDS = [(-1.6, 2.4, 2.4), (0.4, 2.6, 2.7), (2.0, 2.3, 2.3)]
 SEA = 0.03          # the top of the water
@@ -96,7 +96,7 @@ EP = dict(
         pip=dict(kind="pip", x=1.9, y=-1.75, face=-0.3),
     ),
     props=dict(
-        boat=dict(kind="boat", x=BOAT[0], y=BOAT[1], z=0.0),
+        boat=dict(kind="boat", x=BOAT[0], y=BOAT[1], z=0.0, args=dict(length=1.75, width=0.48)),
         **{f"w{j}": dict(kind="wave", x=x, y=y, s=0.6) for j, (x, y) in enumerate(WAVES)},
         **{f"c{j}": dict(kind="stormcloud", args=dict(r=0.85), x=x, y=y, z=z) for j, (x, y, z) in enumerate(CLOUDS)},
     ),
@@ -126,11 +126,12 @@ EP = dict(
         ("m:afraid+0.2", "peter", dict(sad=0.0, lean=0.1, arms="down"), 0.6),
         ("b4", "jesus", dict(arms="down"), 0.5),
         # Peter asks; "Come."
-        ("b4", "peter", dict(face="@jesus", armR="reach", joy=0.4), 0.4),
+        ("b4", "peter", dict(face="@jesus", armR=(-1.75, 0.1), joy=0.4), 0.4),
         ("m:come-0.4", "jesus", dict(armR="reach", joy=0.9), 0.4),
         # Peter climbs out and walks on the water
-        ("b5-0.2", "peter", dict(armR="down", kneel=0.0, z=0.25, x=BOAT[0] + 0.65, joy=0.6), 0.7),
-        ("m:climbed+0.4", "peter", dict(x=0.5, y=0.28, z=SEA, face=PI2 - 0.3), 0.7),
+        ("b5-0.2", "peter", dict(armR="down", kneel=0.0, z=0.0, x=BOAT[0] + 1.12, joy=0.6), 0.7),
+        ("m:climbed+0.1", "peter", dict(x=BOAT[0] + 1.62, z=0.46), 0.38),
+        ("m:climbed+0.48", "peter", dict(x=0.45, y=0.28, z=SEA, face=PI2 - 0.3), 0.5),
         ("m:toward-0.6", "peter", dict(x=0.75, y=0.3, arms="open", joy=1.0), "b6"),
         # the waves rise, he looks at them, and sinks
         *waves("b6", 1.4, 1.0), *clouds("b6", True, 1.4),
@@ -145,7 +146,7 @@ EP = dict(
         ("m:doubt", "peter", dict(sad=0.4, armR="down", head=(-0.2, 0, 0)), 0.4),
         # back in the boat: the wind stops; they worship
         seat("peter", "b8", face=PI2 - 0.4, sad=0.0, head=(0, 0, 0), joy=0.5),
-        ("b8", "jesus", dict(x=BOAT[0] + 0.85, y=BOAT[1], z=SEAT_Z, kneel=0.8, face=-PI2 + 0.3, joy=0.7), 0.05),
+        ("b8", "jesus", dict(x=BOAT[0] + 1.2, y=BOAT[1], z=SEAT_Z, kneel=0.8, face=-PI2 + 0.3, joy=0.7), 0.05),
         ("b8", "d1", dict(sad=0.0, joy=0.4, arms="down", lean=0.0), 0.05),
         ("b8", "d2", dict(sad=0.0, joy=0.4, arms="down", lean=0.0, face=0.9), 0.05),
         *waves("b8", 1.2, 0.05),
@@ -160,7 +161,7 @@ EP = dict(
     ],
     shots=[
         ("b1", "@peter|jesus", -90, 20, 3.0, 44, 0.05),
-        ("b2", (BOAT[0] + 0.2, BOAT[1], 0.6), -90, 10, 3.6, 40, 0.04),
+        ("b2", (BOAT[0] + 0.1, BOAT[1], 0.6), -90, 10, 4.6, 40, 0.04),
         ("m:ghost-0.6", "@jesus", -88, 16, 3.0, 44, 0.04),
         ("b3", "@d2|peter", -78, 5, 2.4, 50, 0.05),
         ("b4", "@jesus", -105, 6, 2.2, 52, 0.06),
@@ -169,7 +170,7 @@ EP = dict(
         ("b6", "@peter|jesus", -90, 20, 3.0, 44, 0.05),
         ("b7", "@peter", -95, 18, 2.5, 48, 0.05),
         ("b8", "@peter|jesus", -90, 18, 2.8, 46, 0.05),
-        ("b9", (BOAT[0] + 0.3, BOAT[1], 0.6), -90, 10, 3.6, 40, 0.03),
+        ("b9", (BOAT[0] + 0.35, BOAT[1], 0.6), -90, 10, 4.6, 40, 0.03),
         ("end-5.2", "@jesus", -85, 5, 2.0, 55, 0.08),
         (None, "@pip", -95, 6, 2.5, 60, 0.12),
     ],

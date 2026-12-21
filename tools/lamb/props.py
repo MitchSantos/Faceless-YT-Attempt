@@ -385,16 +385,39 @@ def p_lake(m, rng, W, kit, n, rx=3.7, ry=1.9):
             W.ball((0, 0, 0.0), 1.0, m["lake"], scale=(rx, ry, 0.03), name=n + "_water")]
 
 
-def p_boat(m, rng, W, kit, n, length=1.25):
-    """A fishing boat along X, sitting in the water (the lake hides the lower half), with mast and sail."""
-    L = length
-    o = [W.ball((0, 0, 0.05), 1.0, m["plank"], scale=(L, 0.36, 0.36), name=n + "_hull"),
-         W.ball((0, 0, 0.12), 1.0, m["chestwood"], scale=(L * 0.9, 0.29, 0.28), name=n + "_inside"),
-         W.ball((0, 0, 0.395), 1.0, m["wood"], scale=(L * 0.95, 0.33, 0.014), name=n + "_rim"),
-         W.rod((-0.25, 0, 0.1), (-0.25, 0, 1.55), 0.03, m["wood"], name=n + "_mast"),
-         kit.box(n + "_sail", (-0.25 + 0.27, 0.0, 1.0), (0.5, 0.02, 0.85), m["sail"], 0.02)]
-    for x in (-0.6, 0.3, 0.75):
-        o.append(kit.box(n + "_seat", (x, 0, 0.3), (0.08, 0.56, 0.03), m["wood"], 0.01))
+def _bowl(W, name, rx, ry, depth, z, mat, thick=0.035, n=72, rows=16):
+    """An open clay bowl (half an ellipsoid, open side up, rim at height z): a hull people can sit inside."""
+    vs, fs = [], []
+    for k in range(rows + 1):
+        a = math.pi / 2 * k / rows
+        for i in range(n):
+            t = 2 * math.pi * i / n
+            vs.append((rx * math.cos(t) * math.cos(a) ** 0.8, ry * math.sin(t) * math.cos(a) ** 0.8, z - depth * math.sin(a)))
+    for k in range(rows):
+        for i in range(n):
+            a, b = k * n + i, k * n + (i + 1) % n
+            fs.append((a, a + n, b + n, b))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    sd = o.modifiers.new("t", "SOLIDIFY")
+    sd.thickness, sd.offset = thick, 0
+    W.smooth_obj(o)
+    return o
+
+
+def p_boat(m, rng, W, kit, n, length=1.25, width=0.36):
+    """A fishing boat along X, sitting in the water (the lake hides the lower half), open on top, with mast and sail."""
+    L, w = length, width
+    o = [_bowl(W, n + "_hull", L, w, 0.62, 0.395, m["plank"]),
+         _bowl(W, n + "_inside", L - 0.05, w - 0.035, 0.57, 0.392, m["chestwood"], 0.01)]
+    o.append(W.ball((0, 0, 0.07), 1.0, m["wood"], scale=(L * 0.80, w * 0.78, 0.014), name=n + "_deck"))
+    pts = [(L * math.cos(t), w * math.sin(t), 0.4) for t in [2 * math.pi * i / 64 for i in range(64)]]
+    o += [W.rod(a, b, 0.024, m["wood"], name=n + "_rim") for a, b in zip(pts, pts[1:] + pts[:1])]
+    o += [W.rod((-0.25, 0, 0.0), (-0.25, 0, 1.55), 0.03, m["wood"], name=n + "_mast"),
+          kit.box(n + "_sail", (-0.25 + 0.27, 0.0, 1.0), (0.5, 0.02, 0.85), m["sail"], 0.02)]
     return o
 
 
