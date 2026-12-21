@@ -36,8 +36,19 @@ EPISODES = {
 }
 
 
+def spec(ep):
+    if ep in EPISODES:
+        return EPISODES[ep]
+    import importlib.util
+    f = Path(__file__).resolve().parent / "eps" / f"{ep}.py"
+    m = importlib.util.spec_from_file_location("ep_" + ep, f)
+    mod = importlib.util.module_from_spec(m)
+    m.loader.exec_module(mod)
+    return mod.EP["vo"]
+
+
 def main(ep):
-    E = EPISODES[ep]
+    E = spec(ep)
     body = {"text": E["text"], "model_id": NARRATOR["model_id"], "voice_settings": NARRATOR["voice_settings"]}
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{NARRATOR['voice_id']}/with-timestamps?output_format=mp3_44100_128",
@@ -74,7 +85,7 @@ def main(ep):
         cur, prev = cur + ch, b
     if cur:
         words.append({"w": cur, "s": round(s0, 3), "e": round(prev, 3)})
-    end = round(words[-1]["e"] + E["hold"], 2)
+    end = round(words[-1]["e"] + E.get("hold", 3.6), 2)
     (OUT / f"{ep}_vo.json").write_text(json.dumps({"voice": NARRATOR["name"], "beats": beats, "marks": marks,
                                                    "end": end, "words": words}, indent=1))
     print(ep, "end", end, "beats", beats)

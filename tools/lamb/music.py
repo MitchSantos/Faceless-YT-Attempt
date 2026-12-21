@@ -48,7 +48,7 @@ def main():
     ap.add_argument("--resolve", type=float, default=1e9)
     a = ap.parse_args()
     n = int(a.end * SR)
-    mix = np.zeros(n + SR * 4)
+    mix = np.zeros(n + SR * 8)
     bar = 4 * BEAT
     t, k = 0.0, 0
     while t < a.end:

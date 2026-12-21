@@ -1,0 +1,546 @@
+"""Little Lamb Stories stage: one engine for every episode. An episode is a plain spec (tools/lamb/eps/<slug>.py):
+the narration, the set, the cast, timed keys for what each one does, the camera shots and the on-screen text.
+
+Times in a spec are numbers (seconds) or strings tied to the narration: "b3" (beat 3 starts), "b3+0.5",
+"m:sell-0.3" (a marked word), "end". Beats and marks come from assets/lamb/<slug>_vo.json (tools/lamb/vo.py).
+
+    python tools/lamb/eps/<slug>.py OUT_DIR [--frames a-b] [--res 720x1280] [--samples 16] [--still N,..]
+    python tools/lamb/eps/<slug>.py FRAMES_DIR OUT.mp4 [MUSIC]          # captions, cards, sound (finish job)
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent / "explainer"))
+sys.path.insert(0, str(HERE))
+FPS = 24
+
+# ---------------------------------------------------------------- time
+class Clock:
+    def __init__(self, ep):
+        f = ROOT / f"assets/lamb/{ep['slug']}_vo.json"
+        if f.exists():
+            v = json.loads(f.read_text())
+            self.beats, self.marks, self.end, self.words = v["beats"], v["marks"], v["end"], v["words"]
+        else:  # blocking before the voice exists: evenly spaced beats
+            n = len(ep["vo"]["beats"])
+            self.beats = [i * 6.0 for i in range(n)]
+            self.marks = {k: 3.0 + 2.0 * i for i, k in enumerate(ep["vo"].get("marks", {}))}
+            self.end, self.words = n * 6.0 + 3, []
+
+    def __call__(self, x):
+        if isinstance(x, (int, float)):
+            return float(x)
+        t = 0.0
+        for sign, tok in re.findall(r"([+-]?)\s*([^+-]+)", x.replace(" ", "")):
+            if tok == "end":
+                v = self.end
+            elif tok.startswith("m:"):
+                v = self.marks[tok[2:]]
+            elif tok.startswith("w:"):    # a spoken word: "w:What" (its first use)
+                v = next(w["s"] for w in self.words if w["w"].strip('".,?!').startswith(tok[2:]))
+            elif tok.startswith("b") and tok[1:].isdigit():
+                v = self.beats[int(tok[1:])]
+            else:
+                v = float(tok)
+            t += -v if sign == "-" else v
+        return t
+
+
+def smooth(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def lerp(a, b, k):
+    if isinstance(a, tuple):
+        return tuple(lerp(x, y, k) for x, y in zip(a, b))
+    return a + (b - a) * k
+
+
+def pop(t, t0, d=0.35):
+    k = (t - t0) / d
+    if k <= 0:
+        return 0.0
+    if k >= 1:
+        return 1.0
+    return 1 + 0.2 * math.sin(k * math.pi) - (1 - k) ** 2
+
+
+ARMS = {  # (forward, out) shoulder angles, radians
+    "down": (0.1, 0.12), "pray": (-1.1, 0.25), "open": (-0.45, 0.65), "point": (-1.25, 0.25),
+    "up": (-2.7, 0.3), "reach": (-1.0, 0.12), "hug": (-1.15, -0.32), "carry": (-0.8, -0.05),
+    "shoulder": (-2.2, 0.5), "sling": (-2.9, 0.2), "hold": (-0.7, 0.1), "back": (0.5, 0.15), "hips": (0.35, 0.5),
+}
+
+PEOPLE = {  # robe, skin, + extras
+    "jesus": dict(robe=(0.93, 0.90, 0.83), skin=(0.60, 0.40, 0.26), beard=True, mantle=(0.66, 0.16, 0.13),
+                  hair=(0.24, 0.15, 0.09)),
+    "rich": dict(robe=(0.42, 0.20, 0.48), skin=(0.68, 0.47, 0.32), sash="gold", hair=(0.12, 0.08, 0.05),
+                 brows=True, necklace="gold"),
+    "man1": dict(robe=(0.36, 0.42, 0.56), skin=(0.58, 0.38, 0.24), cloth=(0.88, 0.82, 0.70), beard=True),
+    "man2": dict(robe=(0.48, 0.52, 0.36), skin=(0.66, 0.45, 0.30), cloth=(0.80, 0.74, 0.60)),
+    "man3": dict(robe=(0.56, 0.36, 0.24), skin=(0.52, 0.34, 0.22), cloth=(0.90, 0.86, 0.76), beard=True),
+    "man4": dict(robe=(0.62, 0.56, 0.40), skin=(0.62, 0.42, 0.27), hair=(0.16, 0.10, 0.06), beard=True),
+    "elder": dict(robe=(0.86, 0.84, 0.80), skin=(0.64, 0.45, 0.31), cloth=(0.32, 0.36, 0.58), beard=True,
+                  sash=(0.70, 0.55, 0.20), beard_col=(0.88, 0.86, 0.82), brows=True),
+    "woman1": dict(robe=(0.50, 0.44, 0.38), skin=(0.58, 0.38, 0.25), cloth=(0.62, 0.56, 0.48)),
+    "woman2": dict(robe=(0.40, 0.48, 0.62), skin=(0.66, 0.46, 0.31), cloth=(0.90, 0.84, 0.72)),
+    "woman3": dict(robe=(0.66, 0.36, 0.30), skin=(0.54, 0.35, 0.22), cloth=(0.88, 0.76, 0.52)),
+    "shepherd": dict(robe=(0.62, 0.48, 0.32), skin=(0.60, 0.40, 0.26), cloth=(0.90, 0.86, 0.74), beard=True,
+                     sash=(0.62, 0.22, 0.16), brows=True),
+    "boy": dict(robe=(0.56, 0.48, 0.40), skin=(0.62, 0.42, 0.28), hair=(0.14, 0.09, 0.05), child=True, h=0.55),
+    "girl": dict(robe=(0.70, 0.42, 0.40), skin=(0.60, 0.40, 0.26), hair=(0.18, 0.11, 0.06), child=True, h=0.55),
+}
+
+
+# ---------------------------------------------------------------- engine (needs bpy; imported lazily)
+def _blender():
+    global bpy, Vector, Matrix, kit, W
+    import bpy  # noqa: F401
+    from mathutils import Matrix, Vector  # noqa: F401
+    import kit  # noqa: F401
+    import lworld as W  # noqa: F401
+    import props as P  # noqa: F401
+    globals()["P"] = P
+
+
+def empty(name, children=(), loc=(0, 0, 0)):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    for o in children:
+        o.parent = e
+    e.location = loc
+    return e
+
+
+def _m(mats, name, col):
+    if isinstance(col, str):
+        return mats[col]
+    return W.M(name, col)
+
+
+def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=None, hair=None, brows=False,
+           necklace=None, h=0.85, child=False, beard_col=None):
+    """Nativity-set person with pivots: root (feet) > robe (squashes from the floor) + torso > head, shoulders."""
+    robe_m, skin_m = _m(mats, name + "_robe", robe), _m(mats, name + "_skin", skin)
+    hair_m = _m(mats, name + "_hair", hair) if hair else mats["hair"]
+    robe_o = W.cone((0, 0, 0), 0.30 * (h / 0.85) ** 0.5, 0.17, h, robe_m, name=name + "_robe")
+    robe_o.data.transform(Matrix.Translation((0, 0, h / 2)))
+    robe_o.location = (0, 0, 0)
+    parts = [W.ball((0, 0, 0.03), 0.17, robe_m, scale=(1.15, 1.0, 0.6), name=name + "_shoulders")]
+    if sash:
+        s = W.cone((0, 0, h * 0.62), 0.215, 0.205, 0.07, _m(mats, name + "_sash", sash), name=name + "_sash",
+                   bevel=0.02)
+        s.parent = robe_o
+    if mantle:
+        parts.append(W.ball((0.05, 0.0, -0.12), 0.2, _m(mats, name + "_mantle", mantle), scale=(0.95, 0.78, 1.35),
+                            rot=(0, 0.35, 0), name=name + "_mantle"))
+    if necklace:
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.018, location=(0, -0.02, 0.06),
+                                         rotation=(0.35, 0, 0))
+        nk = bpy.context.object
+        W.smooth_obj(nk)
+        nk.data.materials.append(_m(mats, name + "_nk", necklace))
+        parts += [nk, W.ball((0, -0.16, -0.02), 0.035, _m(mats, name + "_nk", necklace), name=name + "_pendant")]
+    hz = 0.13
+    hp = [W.ball((0, 0, hz), 0.17, skin_m, name=name + "_head")]
+    if cloth:
+        cm = _m(mats, name + "_cloth", cloth)
+        hp.append(W.ball((0, 0.075, hz + 0.03), 0.2, cm, scale=(1.0, 0.85, 1.0), name=name + "_hood"))
+        hp.append(W.ball((0, 0.11, hz - 0.12), 0.2, cm, scale=(1.05, 0.7, 1.15), name=name + "_drape"))
+        hp.append(W.cone((0, 0.045, hz + 0.1), 0.19, 0.19, 0.045, mats["band"], name=name + "_band", bevel=0.01))
+    else:
+        hp.append(W.ball((0, 0.03, hz + 0.06), 0.172, hair_m, scale=(1.02, 1, 0.85), name=name + "_hair"))
+        if hair and not child:
+            hp.append(W.ball((0, 0.07, hz - 0.06), 0.16, hair_m, scale=(1.0, 0.75, 1.1), name=name + "_hairback"))
+    fy = -0.165
+    eyes = []
+    for sx in (-1, 1):
+        e = W.ball((sx * 0.06, fy - 0.005, hz + 0.025), 0.032, mats["pupil"], scale=(0.9, 0.6, 1.15), seg=16,
+                   name=name + "_eye")
+        eyes.append(e)
+        hp += [e, W.ball((sx * 0.06 - 0.008, fy - 0.028, hz + 0.04), 0.007, mats["spark"], seg=10, name=name + "_spk")]
+    hp.append(W.ball((0, fy - 0.01, hz - 0.03), 0.028, skin_m, scale=(1, 1.1, 1.2), seg=16, name=name + "_nose"))
+    if beard:
+        bm = _m(mats, name + "_beard", beard_col) if beard_col else hair_m
+        hp.append(W.ball((0, -0.115, hz - 0.115), 0.095, bm, scale=(1.2, 0.7, 0.8), name=name + "_beard"))
+    brow = []
+    if brows:
+        for sx in (-1, 1):
+            b = kit.box(name + "_brow", (sx * 0.06, -0.15, hz + 0.085), (0.075, 0.025, 0.018), mats["pupil"],
+                        0.008)
+            brow.append(b)
+            hp.append(b)
+    head = empty(name + "_neck", hp, (0, 0, 0.12))
+    sh, hands = {}, {}
+    for sx, k in ((-1, "L"), (1, "R")):
+        arm = W.rod((0, 0, 0), (0, 0, -0.36), 0.06, robe_m, name=name + "_arm")
+        hand = W.ball((0, 0, -0.39), 0.06, skin_m, seg=20, name=name + "_hand")
+        hands[k] = hand
+        sh[k] = empty(name + "_sh" + k, [arm, hand], (sx * 0.2, 0, -0.02))
+    torso = empty(name + "_torso", parts + [head, sh["L"], sh["R"]], (0, 0, h))
+    tilt = empty(name + "_tilt", [robe_o, torso])     # lying down rotates here, about the feet
+    root = empty(name, [tilt])
+    return dict(kind="person", root=root, tilt=tilt, robe=robe_o, torso=torso, head=head, sh=sh, hands=hands,
+                eyes=eyes, brows=brow, h=h)
+
+
+def pose_person(p, c, t, seed):
+    """c: the actor's channels at time t."""
+    walk = c["walk"]
+    bob = 0.05 * abs(math.sin(t * math.pi * 2 * 1.6)) * walk
+    p["root"].location = (c["x"], c["y"], c["z"] + bob)
+    p["root"].rotation_euler = (0, 0, c["face"])
+    s = c["s"]
+    p["root"].scale = (s, s, s)
+    p["tilt"].rotation_euler = (-math.pi / 2 * c["lie"], 0, 0)
+    p["tilt"].location = (0, 0, 0.17 * c["lie"])
+    h, kneel = p["h"], c["kneel"]
+    p["robe"].scale = (1, 1, 1 - 0.5 * kneel)
+    p["torso"].location = (0, 0, h * (1 - 0.5 * kneel))
+    p["torso"].rotation_euler = (-c["lean"] + 0.12 * c["proud"], 0, 0.05 * math.sin(t * 3.1) * walk)
+    hx, hy, hz = c["head"]
+    p["head"].rotation_euler = (hx + 0.35 * c["sad"] - 0.12 * c["proud"] - 0.15 * c["joy"], hy, hz)
+    sw = 0.35 * math.sin(t * math.pi * 2 * 1.6) * walk
+    wave = c["wave"] * 0.35 * math.sin(t * 9.0)
+    aL, aR = c["armL"], c["armR"]
+    p["sh"]["L"].rotation_euler = (aL[0] + sw, -aL[1], 0)
+    p["sh"]["R"].rotation_euler = (aR[0] - sw, -aR[1] - wave, 0)
+    ph = (t + seed) % 3.7
+    bl = 0.15 if ph < 0.09 else 1.0
+    closed = c["eyes"]
+    for e in p["eyes"]:
+        e.scale = (0.9, 0.6, max(0.08, 1.15 * bl * (1 - 0.45 * c["sad"]) * (1 - 0.9 * closed)))
+    for i, b in enumerate(p["brows"]):
+        sx = -1 if i == 0 else 1
+        b.rotation_euler = (0, sx * 0.45 * c["sad"] * (1 - c["joy"]), 0)
+        b.location.z = 0.215 + 0.012 * c["sad"] + 0.01 * c["joy"]
+
+
+DEFAULTS = dict(x=0.0, y=0.0, z=0.0, face=0.0, kneel=0.0, lean=0.0, sad=0.0, proud=0.0, joy=0.0, lie=0.0,
+                head=(0.0, 0.0, 0.0), armL=ARMS["down"], armR=ARMS["down"], s=1.0, wave=0.0, eyes=0.0, rz=0.0,
+                rx=0.0, ry=0.0, look=0.0, walk=None, hold=None, vis=1.0)
+
+
+class Track:
+    """Channel values over time: each key eases from the value before it to its own over `dur` seconds."""
+
+    def __init__(self, init):
+        self.init = dict(DEFAULTS, **init)
+        self.keys = []   # (t0, dur, {channel: value})
+
+    def add(self, t0, dur, vals):
+        self.keys.append((t0, dur, vals))
+        self.keys.sort(key=lambda k: k[0])
+
+    def at(self, t, resolve):
+        c = {k: resolve(v, t) for k, v in self.init.items()}
+        for t0, dur, vals in self.keys:
+            if t < t0:
+                break
+            k = smooth((t - t0) / dur) if dur > 0 else 1.0
+            for ch, v in vals.items():
+                v = resolve(v, t)
+                if isinstance(v, str) and ch != "hold":
+                    continue          # an unresolved '@name' (first pass)
+                if ch in ("hold",):
+                    c[ch] = v
+                elif ch == "face":
+                    a = c[ch] if not isinstance(c[ch], str) else v
+                    d = (v - a + math.pi) % (2 * math.pi) - math.pi
+                    c[ch] = a + d * k
+                elif v is None or c[ch] is None:
+                    c[ch] = v
+                else:
+                    c[ch] = lerp(c[ch], v, k)
+        return c
+
+
+class Stage:
+    def __init__(self, ep):
+        self.ep = ep
+        self.T = Clock(ep)
+        self.n_frames = int(round(self.T.end * FPS))
+        self.A = {}       # name -> built object(s)
+        self.tracks = {}
+        self.rng = random.Random(ep.get("seed", 7))
+
+    # ------------------------------------------------ build
+    def build(self):
+        ep, rng = self.ep, self.rng
+        S = ep.get("set", {})
+        sc, mats, co = W.setup(ep.get("look", "story"))
+        self.cam, self.mats = co, mats
+        mats.update(P.materials(W))
+        W.base(mats, r=S.get("r", 4.4))
+        if S.get("road", True):
+            y, wd = S["road"] if isinstance(S.get("road"), tuple) else (-0.05, 0.95)
+            kit.box("road", (0, y, -0.005), (8.6, wd, 0.03), mats["road"], 0.02)
+        W.hills(mats, rng, n=S.get("hills", 10), r=4.2, ymin=0.9)
+        W.stones(mats, rng, n=S.get("stones", 16), r=3.8)
+        W.sky_card(mats, ep.get("look", "story"))
+        if S.get("sun", (-1.6, 4.4, 2.6)):
+            sun = W.M("sun", (1.0, 0.86, 0.5), emit=(1.0, 0.8, 0.45), strength=4.0, clay=0.2)
+            W.ball(S.get("sun", (-1.6, 4.4, 2.6)), 0.55, sun, scale=(1, 0.3, 1), name="sun")
+        W.clouds(mats, rng, S.get("clouds", [(-2.6, 4.0, 4.4, 1.0), (1.4, 4.1, 5.2, 0.8), (3.0, 4.0, 3.9, 0.7)]),
+                 W.M("cloudm", (0.98, 0.93, 0.88), rough=0.9))
+        for x, y, s in S.get("trees", [(-2.9, 2.0, 1.1), (2.9, 1.8, 0.95), (-0.6, 2.9, 0.85), (1.6, 3.0, 0.8)]):
+            W.tree(mats, rng, (x, y, 0), s)
+        for x, y, rz in S.get("sheep", []):
+            W.parent(W.lamb(mats, rng), "sheep", (x, y, 0), rz, 0.45)
+        for kind, kw in S.get("decor", []):
+            P.build(kind, mats, rng, dict(kw), W, kit)
+        for name, a in ep["cast"].items():
+            self.add_actor(name, dict(a))
+        for name, a in ep.get("props", {}).items():
+            obj = P.build(a["kind"], mats, rng, dict(a.get("args", {})), W, kit, name=name)
+            init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "hold", "vis") if k in a}
+            self.A[name] = dict(kind="prop", root=obj)
+            self.tracks[name] = Track(init)
+        for k in ep.get("keys", []):
+            t0, name, vals = k[0], k[1], dict(k[2])
+            dur = k[3] if len(k) > 3 else 0.6
+            if isinstance(dur, str):     # "until" a time
+                dur = max(0.05, self.T(dur) - self.T(t0))
+            for ch in ("armL", "armR"):
+                if isinstance(vals.get(ch), str):
+                    vals[ch] = ARMS[vals[ch]]
+            if "arms" in vals:
+                a = vals.pop("arms")
+                vals["armL"] = vals["armR"] = ARMS[a] if isinstance(a, str) else a
+            self.tracks[name].add(self.T(t0), dur, vals)
+        return sc, self.A
+
+    def add_actor(self, name, a):
+        kind = a.pop("kind", "person")
+        init = {k: a.pop(k) for k in list(a) if k in DEFAULTS}
+        if "arms" in a:
+            arms = a.pop("arms")
+            init["armL"] = init["armR"] = ARMS[arms] if isinstance(arms, str) else arms
+        for ch in ("armL", "armR"):
+            if isinstance(init.get(ch), str):
+                init[ch] = ARMS[init[ch]]
+        if kind == "person":
+            preset = dict(PEOPLE[a.pop("preset", "man1")])
+            preset.update(a)
+            obj = person(self.mats, name, **preset)
+            self.A[name] = obj
+        elif kind in ("lamb", "pip"):
+            parts = W.lamb(self.mats, self.rng, host=(kind == "pip"))
+            root = W.parent(parts, name, (0, 0, 0), 0.0, 1.0)
+            heads = [o for o in root.children if o.name.split(".")[0] in
+                     ("head", "tuft", "ear", "eye", "pupil", "spark", "nose", "bell", "bellrim", "clapper")]
+            neck = empty(name + "_neck", [], (0, -0.44, 0.55))
+            neck.parent = root
+            for o in heads:
+                o.parent = neck
+                o.location = o.location - Vector((0, -0.44, 0.55))
+            self.A[name] = dict(kind="lamb", root=root, neck=neck, h=0.75)
+            init.setdefault("s", 0.62 if kind == "pip" else 0.45)
+        else:  # any animal or creature from props.py, posed as a whole
+            obj = P.build(kind, self.mats, self.rng, a.get("args", {}), W, kit, name=name)
+            self.A[name] = dict(kind="animal", root=obj, h=a.get("h", 0.9))
+        self.tracks[name] = Track(init)
+
+    # ------------------------------------------------ evaluation
+    def pos(self, name):
+        a = self.A[name]
+        if a["kind"] == "person":
+            return a["head"].matrix_world.to_translation() + Vector((0, 0, 0.12))
+        if a["kind"] == "lamb":
+            return a["neck"].matrix_world.to_translation()
+        c = self.state[name]
+        return a["root"].matrix_world.to_translation() + Vector((0, 0, 0.6 * a.get("h", 0.5) * c["s"]))
+
+    def pose_frame(self, sc, O_, i):
+        t = i / FPS
+        keep = lambda v, tt: v   # noqa: E731  (pass 1: '@name' faces are left as they were)
+        first = {n: tr.at(t, keep) for n, tr in self.tracks.items()}
+
+        def facing(me):
+            def r(v, tt):
+                if isinstance(v, str) and v.startswith("@"):
+                    o = first[v[1:]]
+                    return math.atan2(o["x"] - first[me]["x"], -(o["y"] - first[me]["y"]))
+                return v
+            return r
+        self.state = {}
+        for name, tr in self.tracks.items():
+            c = tr.at(t, facing(name))
+            if c["walk"] is None:   # walking is automatic while moving across the ground
+                c2 = tr.at(max(0.0, t - 0.1), facing(name))
+                sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
+                c["walk"] = min(1.0, sp / 0.6) if sp > 0.05 else 0.0
+            self.state[name] = c
+        for name, c in self.state.items():
+            a = self.A[name]
+            s = c["s"] if c["vis"] >= 0.5 else 0.0
+            if a["kind"] == "person":
+                pose_person(a, dict(c, s=s), t, (sum(map(ord, name)) % 37) / 10)
+                continue
+            r = a["root"]
+            if a["kind"] == "lamb":
+                bob = 0.04 * abs(math.sin(t * math.pi * 2 * 2.0)) * c["walk"]
+                r.location = (c["x"], c["y"], c["z"] + bob)
+                r.rotation_euler = (c["rx"], c["ry"] + 1.4 * c["lie"], c["face"] + c["rz"])
+                a["neck"].rotation_euler = (-0.45 * c["look"] + 0.04 * math.sin(t * 2.0 + len(name)), 0,
+                                            0.15 * math.sin(t * 0.8 + len(name)))
+            else:
+                bob = 0.03 * abs(math.sin(t * math.pi * 2 * 1.4)) * c["walk"]
+                r.location = (c["x"], c["y"], c["z"] + bob)
+                r.rotation_euler = (c["rx"], c["ry"] + (1.4 * c["lie"] if a["kind"] == "animal" else 0),
+                                    c["rz"] + c["face"])
+            r.scale = (s, s, s)
+        bpy.context.view_layer.update()
+        for name, c in self.state.items():   # carried things follow a hand, or sit across the shoulders
+            if not c.get("hold"):
+                continue
+            who, where = c["hold"].split(".")
+            h, r = self.A[who], self.A[name]["root"]
+            if where in ("L", "R"):
+                r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
+            else:
+                r.location = h["torso"].matrix_world @ Vector((0.0, 0.1, -0.33))
+                r.rotation_euler = (0, 0, self.state[who]["face"] + math.pi / 2)
+        bpy.context.view_layer.update()
+        self.camera(t)
+        pts = {}
+        for name, a in self.A.items():
+            if a["kind"] == "person":
+                pts[name] = tuple(self.pos(name) + Vector((0, 0, 0.3)))
+            else:
+                pts[name] = tuple(a["root"].matrix_world.to_translation() + Vector((0, 0, 0.45)))
+        return {"pts": pts}
+
+    def target(self, tgt, t, t0, t1):
+        if isinstance(tgt, str):
+            names = tgt.lstrip("@").split("|")
+            vs = [self.pos(n) for n in names]
+            return sum(vs, Vector((0, 0, 0))) / len(vs)
+        if isinstance(tgt, list):   # keyframed target: [(time, target), ...]
+            pts = [(self.T(k), v) for k, v in tgt]
+            prev = pts[0]
+            for kt, kv in pts:
+                if t < kt:
+                    a = self.target(prev[1], t, t0, t1)
+                    b = self.target(kv, t, t0, t1)
+                    return a.lerp(b, smooth((t - prev[0]) / max(0.05, kt - prev[0])))
+                prev = (kt, kv)
+            return self.target(prev[1], t, t0, t1)
+        return Vector(tgt)
+
+    def camera(self, t):
+        t0 = 0.0
+        shots = self.ep["shots"]
+        for j, sh in enumerate(shots):
+            until, tgt, az, el, dist, lens = sh[:6]
+            drift = sh[6] if len(sh) > 6 else 0.05
+            u = self.T(until) if until is not None else self.T.end + 1
+            if t < u or j == len(shots) - 1:
+                k = (t - t0) / max(0.1, u - t0)
+                v = self.target(tgt, t, t0, u)
+                W.aim(self.cam, v, az + 4 * k, el, dist * (1 - drift * k), lens)
+                return
+            t0 = u
+
+    # ------------------------------------------------ overlay
+    def overlay(self, argv):
+        from PIL import ImageFont
+        import hud
+        ep, T = self.ep, self.T
+        Wd, Hd = hud.W, hud.H
+        CREAM, INK, GOLD, WINE = (250, 242, 226), (58, 36, 24), (226, 164, 58), (150, 40, 34)
+        fonts = {}
+
+        def F(n, s):
+            if (n, s) not in fonts:
+                fonts[(n, s)] = ImageFont.truetype(str(ROOT / "assets/fonts" / n), s)
+            return fonts[(n, s)]
+        caps = chunks(T.words)
+        tags = [(T(a), T(b), who, label) for a, b, who, label in ep.get("tags", [])]
+        endt = T(ep.get("endcard_at", "b%d-0.2" % (len(T.beats) - 1)))
+
+        def draw(d, t, row, L):
+            if t < T.beats[1]:
+                a = int(255 * (1 - hud.ease((t - T.beats[1] + 0.6) / 0.6)))
+                size = 60
+                while d.textlength(ep["title"], font=F("Lora-Bold.ttf", size)) > Wd - 120:
+                    size -= 2
+                d.text((Wd / 2, 170), ep["title"], font=F("Lora-Bold.ttf", size), fill=CREAM + (a,), anchor="mm",
+                       stroke_width=6, stroke_fill=INK + (int(a * 0.85),))
+                d.text((Wd / 2, 238), ep["ref"], font=F("Lora-MediumItalic.ttf", 40), fill=CREAM + (a,),
+                       anchor="mm", stroke_width=4, stroke_fill=INK + (int(a * 0.8),))
+            for t0, t1, who, label in tags:
+                if t0 <= t < t1 and who in row["pts"]:
+                    x, y = row["pts"][who]
+                    a = int(255 * hud.ease((t - t0) / 0.2) * (1 - hud.ease((t - t1 + 0.3) / 0.3)))
+                    hud.chip(d, x * Wd, y * Hd - 26, label, 26, fill=CREAM, ink=WINE, a=a, pad=(18, 12))
+            if t >= endt:
+                k = hud.ease((t - endt) / 0.5)
+                a = int(255 * k)
+                lines = ep["verse"]
+                hgt = 130 + 78 * len(lines) + 90
+                x0, y0, x1 = 90, 250 + int(30 * (1 - k)), Wd - 90
+                d.rounded_rectangle((x0, y0, x1, y0 + hgt), 34, fill=(250, 240, 220, int(235 * k)), outline=GOLD + (a,),
+                                    width=5)
+                size = 50
+                while max(d.textlength(s, font=F("Lora-MediumItalic.ttf", size)) for s in lines) > x1 - x0 - 70:
+                    size -= 2
+                for i, line in enumerate(lines):
+                    d.text((Wd / 2, y0 + 100 + i * 78), line, font=F("Lora-MediumItalic.ttf", size), fill=INK + (a,),
+                           anchor="mm")
+                d.text((Wd / 2, y0 + hgt - 75), ep["verse_ref"], font=F("Nunito-Black.ttf", 36), fill=WINE + (a,),
+                       anchor="mm")
+            for c in caps:
+                if c["s"] - 0.05 <= t < c["e"]:
+                    k = hud.ease((t - c["s"] + 0.05) / 0.12)
+                    size = 66
+                    txt = c["text"].upper()
+                    while d.textlength(txt, font=F("Nunito-Black.ttf", size)) > Wd - 140:
+                        size -= 2
+                    x = Wd / 2 - d.textlength(txt, font=F("Nunito-Black.ttf", size)) / 2
+                    y = 1405 + 18 * (1 - k)
+                    for w in c["words"]:
+                        s = w["w"].replace('"', "").replace("...", "\u2026").upper()
+                        col = GOLD if w["s"] <= t < w["e"] + 0.05 else CREAM
+                        d.text((x, y), s, font=F("Nunito-Black.ttf", size), fill=col + (int(255 * k),), anchor="lm",
+                               stroke_width=7, stroke_fill=INK + (int(230 * k),))
+                        x += d.textlength(s + " ", font=F("Nunito-Black.ttf", size))
+                    break
+        cues = [(0.0, str(ROOT / f"assets/lamb/{ep['slug']}_vo.mp3"), 1.0), (0.05, "ding.wav", 0.16)]
+        cues += [(T(a), s, v) for a, s, v in ep.get("sfx", [])]
+        cues += [(endt, "ding.wav", 0.16), (endt + 0.6, "sparkle.wav", 0.10)]
+        hud.run(draw, cues, T.end, argv)
+
+
+def chunks(words, maxw=4):
+    """Caption groups: up to 4 words, broken at punctuation and at pauses; a group stays up through short gaps."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(w)
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        brk = len(cur) >= maxw or w["w"][-1] in ".,?!\u2026\"" or (nxt and nxt["s"] - w["e"] > 0.35)
+        if brk or nxt is None:
+            out.append({"text": " ".join(x["w"] for x in cur).replace('"', "").replace("...", "\u2026"),
+                        "s": cur[0]["s"], "e": cur[-1]["e"], "words": list(cur)})
+            cur = []
+    for a, b in zip(out, out[1:]):
+        a["e"] = min(a["e"] + 0.6, b["s"])
+    return out
+
+
+def main(ep):
+    argv = sys.argv[1:]
+    if len(argv) >= 2 and argv[1].endswith(".mp4"):
+        return Stage(ep).overlay(argv)
+    _blender()
+    st = Stage(ep)
+    kit.run(st.build, st.pose_frame, st.n_frames)

@@ -1,0 +1,253 @@
+"""Little Lamb Stories props, set pieces and animals, in the same hand-made clay look.
+
+build(kind, mats, rng, args, W, kit, name=...) returns one empty holding the pieces, origin at its base
+(a held thing: at the grip), facing -Y like the people.
+"""
+from __future__ import annotations
+
+import math
+
+import bpy
+
+
+def materials(W):
+    M = W.M
+    return dict(
+        tablet=M("tablet", (0.66, 0.62, 0.56)), tabline=M("tabline", (0.42, 0.38, 0.34)),
+        chestwood=M("chestwood", (0.42, 0.24, 0.12)),
+        gold=M("gold", (0.95, 0.70, 0.22), rough=0.35, emit=(0.9, 0.6, 0.15), strength=0.15, clay=0.1),
+        copper=M("copper", (0.62, 0.36, 0.20), rough=0.45, clay=0.1),
+        clayjar=M("clayjar", (0.74, 0.42, 0.26)), road=M("road", (0.80, 0.64, 0.44)),
+        wall=M("wall", (0.88, 0.78, 0.62)), wall2=M("wall2", (0.80, 0.68, 0.52)), roof=M("roof", (0.62, 0.48, 0.34)),
+        door=M("door", (0.30, 0.18, 0.10)), marble=M("marble", (0.93, 0.90, 0.84)),
+        donkey=M("donkey", (0.52, 0.47, 0.42)), donkey2=M("donkey2", (0.86, 0.82, 0.76)),
+        mane2=M("mane2", (0.22, 0.18, 0.16)), bush=M("bush", (0.30, 0.42, 0.22)),
+        thorn=M("thorn", (0.40, 0.28, 0.18)), sycamore=M("sycamore", (0.40, 0.55, 0.28)),
+        water=M("water", (0.36, 0.62, 0.78), rough=0.25, clay=0.05), cloth2=M("cloth2", (0.94, 0.92, 0.86)),
+        bread=M("bread", (0.82, 0.58, 0.30)), basketm=M("basketm", (0.66, 0.48, 0.26)),
+        fish=M("fishm", (0.62, 0.66, 0.70)), armor=M("armor", (0.55, 0.55, 0.52), rough=0.45, clay=0.1),
+        red=M("redcloth", (0.66, 0.16, 0.13)),
+    )
+
+
+def _grp(name, objs, loc=(0, 0, 0), rz=0.0, s=1.0):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    for o in objs:
+        o.parent = e
+    e.location, e.rotation_euler.z, e.scale = loc, rz, (s, s, s)
+    return e
+
+
+def build(kind, mats, rng, args, W, kit, name=None):
+    name = name or kind
+    loc = args.pop("at", (0, 0, 0))
+    if len(loc) == 2:
+        loc = (*loc, 0)
+    rz, s = args.pop("rz", 0.0), args.pop("s", 1.0)
+    objs = globals()["p_" + kind](mats, rng, W, kit, name, **args)
+    return _grp(name, objs, loc, rz, s)
+
+
+# ---------------------------------------------------------------- small things
+def p_tablet(m, rng, W, kit, n):
+    o = [kit.box(n + "_slab", (0, 0, 0.16), (0.24, 0.06, 0.26), m["tablet"], 0.03),
+         W.cone((0, 0, 0.29), 0.12, 0.12, 0.05, m["tablet"], rot=(math.pi / 2, 0, 0), name=n + "_top", bevel=0.02)]
+    for z in (0.22, 0.17, 0.12):
+        o.append(kit.box(n + "_line", (0, -0.032, z), (0.15, 0.01, 0.014), m["tabline"], 0.004))
+    return o
+
+
+def p_chest(m, rng, W, kit, n):
+    o = [kit.box(n + "_box", (0, 0, 0.13), (0.42, 0.28, 0.26), m["chestwood"], 0.03),
+         kit.box(n + "_lid", (0, 0.02, 0.3), (0.43, 0.29, 0.09), m["chestwood"], 0.04),
+         kit.box(n + "_band", (0, -0.142, 0.17), (0.05, 0.01, 0.3), m["gold"], 0.005)]
+    for i in range(9):
+        o.append(W.cone((-0.15 + 0.04 * i, -0.17 - 0.02 * (i % 3), 0.01 + 0.015 * (i % 2)), 0.045, 0.045, 0.014,
+                        m["gold"], name=n + "_coin", bevel=0.004))
+    return o
+
+
+def p_coins(m, rng, W, kit, n, count=26, metal="gold"):
+    o = []
+    for i in range(count):
+        a, r = rng.uniform(0, 6.3), rng.uniform(0, 0.2) * (1 - i / (count + 8))
+        o.append(W.cone((r * math.cos(a), r * math.sin(a), 0.012 + i * 0.008), 0.05, 0.05, 0.014, m[metal],
+                        name=n + "_coin", bevel=0.004))
+    return o
+
+
+def p_coin(m, rng, W, kit, n, metal="gold", r=0.05):
+    """One coin, standing up so it reads from the side."""
+    return [W.cone((0, 0, 0), r, r, 0.016, m[metal], rot=(math.pi / 2, 0, 0), name=n + "_c", bevel=0.004)]
+
+
+def p_urn(m, rng, W, kit, n):
+    return [W.ball((0, 0, 0.16), 0.13, m["clayjar"], scale=(1, 1, 1.25), name=n + "_body"),
+            W.cone((0, 0, 0.33), 0.06, 0.07, 0.08, m["clayjar"], name=n + "_neck", bevel=0.01)]
+
+
+def p_staff(m, rng, W, kit, n, top=0.95, bottom=-0.8):
+    """Shepherd's crook, origin at the hand grip."""
+    o = [W.rod((0, 0, bottom), (0, 0, top), 0.028, m["wood"], name=n + "_pole")]
+    pts = [(0.12 * (1 - math.cos(a)), 0, top + 0.12 * math.sin(a)) for a in [i * math.pi / 6 for i in range(7)]]
+    for a, b in zip(pts, pts[1:]):
+        o.append(W.rod(a, b, 0.028, m["wood"], name=n + "_crook"))
+    return o
+
+
+def p_basket(m, rng, W, kit, n, loaves=5, fish=2):
+    o = [W.cone((0, 0, 0.08), 0.16, 0.2, 0.16, m["basketm"], name=n + "_b", bevel=0.03)]
+    for i in range(loaves):
+        a = i / max(1, loaves) * 6.28
+        o.append(W.ball((0.09 * math.cos(a), 0.09 * math.sin(a), 0.18), 0.06, m["bread"], scale=(1.2, 1, 0.7),
+                        name=n + "_loaf"))
+    for i in range(fish):
+        o.append(W.ball((-0.04 + 0.08 * i, 0.0, 0.22), 0.05, m["fish"], scale=(2.0, 0.6, 0.7), rot=(0, 0, 0.4 * i),
+                        name=n + "_fish"))
+    return o
+
+
+def p_stone(m, rng, W, kit, n, r=0.05):
+    return [W.ball((0, 0, 0), r, m["stone"], scale=(1.2, 1.0, 0.85), seg=20, name=n + "_s")]
+
+
+def p_bandage(m, rng, W, kit, n):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.17, minor_radius=0.03, location=(0, 0, 0))
+    t = bpy.context.object
+    W.smooth_obj(t)
+    t.data.materials.append(m["cloth2"])
+    return [t]
+
+
+# ---------------------------------------------------------------- set pieces
+def p_house(m, rng, W, kit, n, w=1.3, d=1.0, h=0.95, wall="wall"):
+    o = [kit.box(n + "_walls", (0, 0, h / 2), (w, d, h), m[wall], 0.06),
+         kit.box(n + "_roof", (0, 0, h + 0.04), (w + 0.14, d + 0.14, 0.1), m["roof"], 0.04),
+         kit.box(n + "_door", (0.2, -d / 2 - 0.005, 0.3), (0.3, 0.04, 0.58), m["door"], 0.03),
+         W.cone((0.2, -d / 2 - 0.005, 0.59), 0.15, 0.15, 0.04, m["door"], rot=(math.pi / 2, 0, 0), name=n + "_arch",
+                bevel=0.01),
+         kit.box(n + "_win", (-0.32, -d / 2 - 0.005, 0.6), (0.2, 0.04, 0.18), m["door"], 0.02)]
+    for i in range(5):  # the parapet's little clay bumps
+        o.append(W.ball((-w / 2 + 0.1 + i * (w - 0.2) / 4, -d / 2 - 0.02, h + 0.1), 0.05, m["roof"], seg=16,
+                        name=n + "_bump"))
+    return o
+
+
+def p_column(m, rng, W, kit, n, h=2.2):
+    return [W.cone((0, 0, 0.06), 0.24, 0.24, 0.12, m["marble"], name=n + "_base", bevel=0.03),
+            W.cone((0, 0, h / 2), 0.15, 0.13, h - 0.2, m["marble"], name=n + "_shaft", bevel=0.02),
+            kit.box(n + "_cap", (0, 0, h - 0.05), (0.42, 0.42, 0.12), m["marble"], 0.03)]
+
+
+def p_temple(m, rng, W, kit, n, cols=5, span=4.6, depth=1.2, h=2.2):
+    o = [kit.box(n + "_step1", (0, 0, 0.05), (span + 0.6, depth + 0.6, 0.1), m["marble"], 0.03),
+         kit.box(n + "_step2", (0, 0.1, 0.15), (span + 0.3, depth + 0.3, 0.1), m["marble"], 0.03),
+         kit.box(n + "_back", (0, depth / 2 + 0.05, h / 2 + 0.2), (span + 0.2, 0.2, h), m["wall"], 0.04),
+         kit.box(n + "_lintel", (0, 0.1, h + 0.35), (span + 0.5, depth + 0.4, 0.3), m["marble"], 0.04)]
+    for i in range(cols):
+        x = -span / 2 + i * span / (cols - 1)
+        for c in p_column(m, rng, W, kit, n + "_c", h=h):
+            c.location.x += x
+            c.location.y += -depth / 2 + 0.1
+            c.location.z += 0.2
+            o.append(c)
+    return o
+
+
+def p_offering_box(m, rng, W, kit, n):
+    """The temple's offering chest with a trumpet-shaped mouth."""
+    return [kit.box(n + "_box", (0, 0, 0.22), (0.5, 0.4, 0.44), m["chestwood"], 0.04),
+            kit.box(n + "_band", (0, -0.202, 0.3), (0.52, 0.02, 0.06), m["gold"], 0.01),
+            W.cone((0, 0, 0.55), 0.06, 0.17, 0.26, m["gold"], name=n + "_horn", bevel=0.02)]
+
+
+def p_sycamore(m, rng, W, kit, n, s=1.0):
+    """A big low-branched sycamore fig: the branch at about 1.35 is where someone can sit."""
+    t = m["trunk"]
+    o = [W.rod((0, 0, 0), (0.05, 0, 1.2), 0.17, t, name=n + "_trunk"),
+         W.rod((0.04, 0, 0.85), (0.8, -0.05, 1.15), 0.09, t, name=n + "_branch"),
+         W.rod((0.0, 0, 1.05), (-0.6, 0.1, 1.55), 0.08, t, name=n + "_branch"),
+         W.rod((0.05, 0, 1.15), (0.1, 0.25, 2.1), 0.08, t, name=n + "_branch")]
+    leaves = 0
+    while leaves < 26:
+        x, y, z = rng.uniform(-1.1, 1.2), rng.uniform(-0.2, 0.7), rng.uniform(1.85, 2.6)
+        if (x - 0.5) ** 2 + (y + 0.05) ** 2 + (z - 1.7) ** 2 < 0.62 ** 2:
+            continue        # keep the sitter's head clear of leaves
+        leaves += 1
+        o.append(W.ball((x, y, z), rng.uniform(0.22, 0.34), m["sycamore" if rng.random() < 0.6 else "olive"], seg=24,
+                        name=n + "_leaves"))
+    return o
+
+
+def p_bush(m, rng, W, kit, n, thorns=True, r=0.45):
+    o = []
+    for _ in range(9):
+        o.append(W.ball((rng.uniform(-r, r), rng.uniform(-r * 0.6, r * 0.6), rng.uniform(0.12, 0.35)),
+                        rng.uniform(0.14, 0.2), m["bush"], seg=20, name=n + "_leaf"))
+    if thorns:
+        for _ in range(14):
+            a = rng.uniform(0, 6.28)
+            x0, y0 = rng.uniform(-r * 0.6, r * 0.6), rng.uniform(-r * 0.4, r * 0.4)
+            o.append(W.rod((x0, y0, 0.1), (x0 + 0.35 * math.cos(a), y0 + 0.25 * math.sin(a), rng.uniform(0.3, 0.55)),
+                           0.014, m["thorn"], name=n + "_twig"))
+    return o
+
+
+def p_rocks(m, rng, W, kit, n, r=0.6, count=6):
+    o = []
+    for i in range(count):
+        a = i / count * 6.28 + rng.uniform(-0.3, 0.3)
+        o.append(W.ball((r * 0.6 * math.cos(a), r * 0.4 * math.sin(a), 0.1), rng.uniform(0.2, 0.34),
+                        m["rock" if i % 2 else "rock2"], scale=(1.2, 1.0, 0.8), seg=24, name=n + "_rock"))
+    return o
+
+
+def p_stream(m, rng, W, kit, n, length=8.6, w=0.5):
+    o = [kit.box(n + "_water", (0, 0, -0.005), (length, w, 0.035), m["water"], 0.015)]
+    for i in range(12):
+        o.append(W.ball((rng.uniform(-length / 2, length / 2), rng.choice([-1, 1]) * (w / 2 + 0.03), 0.0),
+                        rng.uniform(0.05, 0.1), m["stone"], scale=(1.2, 1, 0.6), seg=16, name=n + "_pebble"))
+    return o
+
+
+def p_fence(m, rng, W, kit, n, length=2.0, posts=6):
+    o = []
+    for i in range(posts):
+        x = -length / 2 + i * length / (posts - 1)
+        o.append(W.rod((x, 0, 0), (x, 0, 0.45), 0.035, m["wood"], name=n + "_post"))
+    for z in (0.18, 0.36):
+        o.append(W.rod((-length / 2, 0, z), (length / 2, 0, z), 0.025, m["wood"], name=n + "_rail"))
+    return o
+
+
+# ---------------------------------------------------------------- animals
+def p_donkey(m, rng, W, kit, n):
+    D, L = m["donkey"], m["donkey2"]
+    o = [W.ball((0, 0.05, 0.62), 0.24, D, scale=(0.95, 1.75, 0.95), name=n + "_body"),
+         W.rod((0, -0.3, 0.7), (0, -0.48, 0.98), 0.1, D, name=n + "_neck"),
+         W.ball((0, -0.58, 0.98), 0.13, D, scale=(0.9, 1.6, 0.95), rot=(0.5, 0, 0), name=n + "_head"),
+         W.ball((0, -0.74, 0.9), 0.09, L, scale=(1.05, 1.0, 0.9), name=n + "_muzzle"),
+         W.rod((0, 0.42, 0.72), (0, 0.55, 0.45), 0.025, D, name=n + "_tail"),
+         W.ball((0, 0.56, 0.42), 0.04, m["mane2"], name=n + "_tailtip"),
+         W.ball((0, 0.05, 0.62), 0.2, m["red"], scale=(1.12, 0.7, 0.9), name=n + "_blanket")]
+    for i in range(5):
+        o.append(W.ball((0, -0.3 - 0.05 * i, 0.82 + 0.05 * i), 0.04, m["mane2"], seg=16, name=n + "_mane"))
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.07, -0.5, 1.15), 0.05, D, scale=(0.6, 0.5, 2.1), rot=(0.2, sx * 0.25, 0),
+                        name=n + "_ear"))
+        o.append(W.ball((sx * 0.085, -0.66, 1.03), 0.025, m["pupil"], seg=16, name=n + "_eye"))
+        o.append(W.ball((sx * 0.085 - 0.006, -0.68, 1.04), 0.006, m["spark"], seg=10, name=n + "_spk"))
+        for y in (-0.22, 0.32):
+            o.append(W.rod((sx * 0.13, y, 0.0), (sx * 0.13, y, 0.5), 0.05, D, name=n + "_leg"))
+            o.append(W.ball((sx * 0.13, y - 0.01, 0.03), 0.055, m["mane2"], scale=(1, 1.2, 0.6), seg=16,
+                            name=n + "_hoof"))
+    return o
+
+
+def p_lion(m, rng, W, kit, n, lying=False):
+    return W.lion(m, rng, lying=lying)
+
+
+def p_sheep(m, rng, W, kit, n):
+    return W.lamb(m, rng)
