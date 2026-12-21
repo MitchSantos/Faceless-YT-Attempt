@@ -13,17 +13,24 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
       - id: what
+        # publish_queue/login.json logs in the CuboLab channel (yt_token.enc); login_<name>.json logs in another
+        # channel and keeps its own token (yt_token_<name>.enc).
         run: |
-          if git diff --name-only --diff-filter=AM HEAD~1 HEAD -- publish_queue | grep -qx publish_queue/login.json; then echo "login=1" >> "$GITHUB_OUTPUT"; fi
+          f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- publish_queue | grep -E '^publish_queue/login(_[a-z0-9]+)?\.json$' | head -1 || true)
+          if [ -n "$f" ]; then
+            a=$(basename "$f" .json); a=${a#login}; a=${a#_}
+            echo "login=1" >> "$GITHUB_OUTPUT"
+            echo "token=yt_token${a:+_$a}.enc" >> "$GITHUB_OUTPUT"
+          fi
       - if: steps.what.outputs.login == '1'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/publish/yt_device.py yt_token.enc
+          python tools/publish/yt_device.py ${{ steps.what.outputs.token }}
           gh release view cubolab-renders >/dev/null 2>&1 || gh release create cubolab-renders --prerelease --title "CuboLab renders" --notes "Rendered videos"
-          gh release upload cubolab-renders yt_token.enc --clobber
+          gh release upload cubolab-renders ${{ steps.what.outputs.token }} --clobber
   upload:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -36,9 +43,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- publish_queue | grep -v '/login.json$' || true); do
-            [ -f yt_token.enc ] || gh release download cubolab-renders -p yt_token.enc
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- publish_queue | grep -vE '/login(_[a-z0-9]+)?\.json$' || true); do
+            tok=$(python -c "import json,sys; m=json.load(open(sys.argv[1])); a=m.get('account'); print('yt_token_%s.enc' % a if a else 'yt_token.enc')" "$f")
+            [ -f "$tok" ] || gh release download cubolab-renders -p "$tok"
             v=$(python -c "import json,sys; m=json.load(open(sys.argv[1])); print('' if m.get('video_id') or m.get('channel') else m['file'])" "$f")
             if [ -n "$v" ]; then gh release download cubolab-renders -p "$v" --clobber; fi
-            python tools/publish/yt_upload.py yt_token.enc "$f" $v
+            python tools/publish/yt_upload.py "$tok" "$f" $v
           done

@@ -56,7 +56,11 @@ def main(out):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             items = json.load(r).get("items", [])
-        print("CHANNEL=%s" % (items[0]["snippet"]["title"] if items else "(account has no channel)"))
+        name = items[0]["snippet"]["title"] if items else "(account has no channel)"
+        print("CHANNEL=%s" % name)
+        # which channel this login reached (a name, not a secret), so the session can check it
+        open("yt_login_result.txt", "w").write("%s %s\n" % (out, name))
+        subprocess.run(["gh", "release", "upload", "cubolab-renders", "yt_login_result.txt", "--clobber"], check=False)
     except urllib.error.HTTPError as e:
         print("CHANNEL CHECK FAILED: %s %s" % (e.code, e.read()[:300]))
     subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "600000", "-salt",
