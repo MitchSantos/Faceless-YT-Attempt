@@ -10,17 +10,18 @@ PI2 = math.pi / 2
 JESUS = (0.95, 0.4)
 AT_FEET = (0.52, 0.32)
 # the ten, waiting in two rows far from the road; l0 (front right) is the one who comes back
-SPOTS = [(-0.85, 0.7), (-1.1, 0.72), (-1.35, 0.68), (-1.6, 0.72), (-1.85, 0.7),
-         (-0.98, 1.0), (-1.23, 1.02), (-1.48, 0.98), (-1.73, 1.02), (-1.98, 1.0)]
+SPOTS = [(-0.62, 0.50), (-1.24, 0.46), (-1.86, 0.52),
+         (-0.40, 1.06), (-1.00, 1.08), (-1.60, 1.04), (-2.20, 1.10),
+         (-0.72, 1.64), (-1.34, 1.66), (-1.96, 1.68)]
 PRESETS = ["man3", "man1", "man2", "man4", "shepherd", "man2", "man4", "man1", "elder", "man3"]
 MEN = [f"l{i}" for i in range(10)]
-GONE = (-1.6, 1.5)   # the far side, toward the town and the priests (they walk out of the set)
+GONE = (-1.7, 1.15)   # the far side, toward the town and the priests (they walk out of the set)
 BZ = 0.3             # height of the bandage ring round each sick man
 
 
 def move(t, n, x, y, dur, **kw):
     """Keys that move a sick man and his bandage ring together."""
-    return [(t, n, dict(x=x, y=y, **kw), dur), (t, "b" + n, dict(x=x, y=y), dur), (t, "c" + n, dict(x=x, y=y), dur)]
+    return [(t, n, dict(x=x, y=y, **kw), dur)]
 
 
 EP = dict(
@@ -51,9 +52,9 @@ EP = dict(
     music=dict(sad="b1", resolve="b4"),
     endcard_at="w:What-0.2",
     set=dict(road=(0.6, 0.45), hills=10, stones=10, sun=(-1.8, 4.4, 2.5),
-             trees=[(-3.6, 2.3, 0.9), (-2.3, 2.9, 0.8), (2.4, 2.8, 0.85), (3.6, 2.0, 0.9)],
-             decor=[("rocks", dict(at=(-1.4, 1.45), r=0.5, count=6)), ("rocks", dict(at=(3.3, -0.9), r=0.4, count=4)),
-                    ("bush", dict(at=(-2.5, 0.4), thorns=True, r=0.35))]),
+             trees=[(-0.7, 3.3, 0.95), (0.9, 3.4, 0.8), (2.4, 2.8, 0.85), (3.6, 2.0, 0.9)],
+             decor=[("rocks", dict(at=(3.3, -0.9), r=0.4, count=4)),
+                    ("bush", dict(at=(-3.2, -0.9), thorns=True, r=0.35))]),
     cast=dict(
         # the hook: the one who came back, kneeling at Jesus' feet
         jesus=dict(preset="jesus", x=JESUS[0], y=JESUS[1], face=-PI2 + 0.5, joy=0.8),
@@ -64,9 +65,9 @@ EP = dict(
         pip=dict(kind="pip", x=1.95, y=-1.6, face=-0.3),
     ),
     props={
-        **{"b" + n: dict(kind="bandage", x=SPOTS[i][0], y=SPOTS[i][1], z=BZ, s=0.0 if i == 0 else 1.6)
+        **{"b" + n: dict(kind="bandage", hold=n + ".robe", z=BZ, s=0.0 if i == 0 else 1.47)
            for i, n in enumerate(MEN)},
-        **{"c" + n: dict(kind="bandage", x=SPOTS[i][0], y=SPOTS[i][1], z=BZ + 0.2, s=0.0 if i == 0 else 1.35)
+        **{"c" + n: dict(kind="bandage", hold=n + ".robe", z=BZ + 0.2, s=0.0 if i == 0 else 1.27)
            for i, n in enumerate(MEN)},
     },
     keys=[
@@ -74,7 +75,7 @@ EP = dict(
         # (cut) the ten, alone and sick, far from everyone
         ("b1", "l0", dict(x=SPOTS[0][0], y=SPOTS[0][1], face=0.3, kneel=0.0, lean=0.0, joy=0.0, sad=0.8,
                           arms="down"), 0.05),
-        ("b1", "bl0", dict(s=1.6), 0.05), ("b1", "cl0", dict(s=1.35), 0.05),
+        ("b1", "bl0", dict(s=1.47), 0.05), ("b1", "cl0", dict(s=1.27), 0.05),
         ("b1", "jesus", dict(x=2.6, y=0.3, s=0.0, joy=0.0), 0.05),
         *[(f"m:alone-{0.1 * i:.1f}", n, dict(head=(0.25, 0, 0)), 0.6) for i, n in enumerate(MEN[:5])],
         # Jesus walks by on the road
@@ -99,7 +100,7 @@ EP = dict(
         # nine keep running; one turns around
         *[k for i, n in enumerate(MEN[1:], 1) for k in [
             (f"b5-0.2", n, dict(arms="down", face=PI2 + 2.4), 0.3),
-            (f"b5+{0.05 * i:.2f}", n, dict(x=GONE[0] - 0.9 - 0.15 * i, y=GONE[1] + 0.25 * (i % 3)), 2.4),
+            (f"b5+{0.05 * i:.2f}", n, dict(x=GONE[0] - 1.2 - 0.62 * ((i - 1) // 3), y=0.60 + 0.62 * ((i - 1) % 3)), 2.4),
             (f"b5+{2.2 + 0.05 * i:.2f}", n, dict(s=0.0), 0.3)]],
         ("b5-0.2", "l0", dict(arms="down"), 0.3),
         ("m:turned-0.2", "l0", dict(face=PI2 - 0.4), 0.5),
@@ -121,18 +122,18 @@ EP = dict(
         ("b10+0.5", "pip", dict(look=1.0, face=-0.5), 0.8),
     ],
     shots=[
-        ("b1", "@l0|jesus", -90, 10, 2.5, 50, 0.05),
-        ("b2", (-1.4, 0.85, 0.45), -90, 12, 3.9, 40, 0.04),
+        ("b1", "@l0|jesus", -90, 10, 3.0, 48, 0.05),
+        ("b2", (-1.3, 0.95, 0.50), -90, 15, 4.7, 40, 0.04),
         ("m:shouted-0.2", "@jesus", -95, 8, 2.6, 48, 0.05),
-        ("b3", (-1.4, 0.85, 0.5), -80, 9, 3.5, 42, 0.05),
+        ("b3", (-1.3, 0.95, 0.55), -82, 13, 4.3, 42, 0.05),
         ("b4", "@jesus", -108, 6, 2.2, 52, 0.06),
-        ("b5", (-1.6, 1.05, 0.45), -95, 12, 3.4, 40, 0.04),
-        ("m:turned-0.3", (-1.6, 1.25, 0.45), -90, 12, 4.0, 40, 0.04),
+        ("b5", (-1.4, 1.2, 0.50), -93, 15, 4.7, 40, 0.04),
+        ("m:turned-0.3", (-1.4, 1.3, 0.50), -92, 14, 4.6, 40, 0.04),
         ("b6", "@l0", -72, 8, 2.6, 48, 0.05),
         ("m:knelt-0.6", "@l0", -80, 8, 2.4, 48, 0.05),
-        ("b7", "@l0|jesus", -90, 10, 2.4, 50, 0.05),
+        ("b7", "@l0|jesus", -90, 10, 2.9, 48, 0.05),
         ("b8", "@jesus", -108, 6, 2.2, 52, 0.05),
-        ("end-5.2", "@l0|jesus", -90, 8, 2.4, 50, 0.05),
+        ("end-5.2", "@l0|jesus", -90, 8, 3.0, 48, 0.05),
         (None, "@pip", -95, 6, 2.5, 60, 0.12),
     ],
     tags=[("m:healed", "b5", "l5", "ALL 10 HEALED"), ("m:thankyou-0.4", "b7", "l0", "ONLY 1 CAME BACK")],

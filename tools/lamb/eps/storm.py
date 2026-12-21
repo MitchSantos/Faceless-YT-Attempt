@@ -55,7 +55,7 @@ def weather(t, up, dur=0.8):
 
 
 EP = dict(
-    slug="storm", title="JESUS CALMS THE STORM", ref="Mark 4",
+    push=False, slug="storm", title="JESUS CALMS THE STORM", ref="Mark 4",
     verse=["\u201cAnd he arose, and rebuked the wind,", "and said unto the sea, Peace, be still.",
            "And the wind ceased,", "and there was a great calm.\u201d"],
     verse_ref="MARK 4:39 (KJV)",

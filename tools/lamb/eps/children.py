@@ -11,7 +11,7 @@ JESUS = (0.6, 0.75)
 # where each family member waits once the disciples stop them, and where each child ends up by Jesus
 WAIT = {"mom1": (-0.65, 0.4), "girl": (-0.3, 0.15), "mom2": (-0.75, 0.9), "boy": (-0.4, 0.62),
         "dad": (-0.95, 0.2), "kid3": (-0.55, -0.05)}
-BY_JESUS = {"girl": (0.27, 0.66), "boy": (0.93, 0.68), "kid3": (0.0, 0.85)}
+BY_JESUS = {"girl": (0.06, 0.92), "boy": (1.14, 0.84), "kid3": (0.02, 0.38)}
 KIDS = ("girl", "boy", "kid3")
 GROWN = ("mom1", "mom2", "dad")
 
@@ -47,7 +47,7 @@ EP = dict(
         # the hook: the children already stopped, the disciples shooing them, Jesus behind not pleased
         jesus=dict(preset="jesus", x=JESUS[0], y=JESUS[1], face=-PI2 + 0.5, sad=0.6),
         d1=dict(preset="man4", x=0.05, y=0.3, face=-PI2 + 0.3, armR="point", lean=0.1),
-        d2=dict(preset="man1", x=0.2, y=0.95, face=-PI2 + 0.2, arms="open"),
+        d2=dict(preset="man1", x=0.25, y=1.1, face=-PI2 + 0.2, arms="open"),
         mom1=dict(preset="woman2", x=WAIT["mom1"][0], y=WAIT["mom1"][1], face=PI2 - 0.3, sad=0.5),
         girl=dict(preset="girl", x=WAIT["girl"][0], y=WAIT["girl"][1], face=PI2 - 0.3, sad=0.8),
         mom2=dict(preset="woman3", x=WAIT["mom2"][0], y=WAIT["mom2"][1], face=PI2 - 0.2, sad=0.5),
@@ -67,7 +67,7 @@ EP = dict(
         *[("b1+0.3", n, dict(x=WAIT[n][0] + 0.05, y=WAIT[n][1]), "m:bless+0.2") for n in WAIT],
         # the disciples stop them
         ("b2-0.4", "d1", dict(x=0.05, y=0.3, face=-PI2 + 0.3), 0.6),
-        ("b2-0.3", "d2", dict(x=0.2, y=0.95, face=-PI2 + 0.2), 0.6),
+        ("b2-0.3", "d2", dict(x=0.25, y=1.1, face=-PI2 + 0.2), 0.6),
         ("m:away-0.3", "d1", dict(armR="point", lean=0.1), 0.3),
         ("m:away-0.2", "d2", dict(arms="open"), 0.3),
         *[("m:away", n, dict(x=WAIT[n][0], y=WAIT[n][1]), 0.6) for n in WAIT],
@@ -105,15 +105,15 @@ EP = dict(
         ("b8+0.5", "pip", dict(look=1.0, face=-0.5), 0.8),
     ],
     shots=[
-        ("b1", (-0.15, 0.55, 0.45), -90, 18, 4.4, 38, 0.05),
+        ("b1", (-0.12, 0.6, 0.45), -90, 17, 5.0, 40, 0.05),
         ("b2", "@mom1|girl", -84, 12, 3.2, 42, 0.04),
         ("m:busy+0.4", "@d1", -125, 6, 2.2, 52, 0.06),
         ("b3", "@girl|mom1", -68, 6, 2.2, 52, 0.05),
         ("m:letcome-0.3", "@jesus", -112, 6, 2.2, 52, 0.06),
         ("b5", "@jesus", -105, 6, 2.4, 50, 0.05),
-        ("m:hands-0.4", (JESUS[0] - 0.1, JESUS[1], 0.4), -90, 16, 2.8, 44, 0.05),
-        ("b7", (JESUS[0] - 0.15, JESUS[1], 0.42), -90, 12, 2.2, 50, 0.05),
-        ("end-5.2", (0.0, 0.7, 0.45), -90, 16, 4.3, 38, 0.04),
+        ("m:hands-0.4", (JESUS[0] - 0.05, JESUS[1], 0.45), -90, 16, 3.3, 44, 0.05),
+        ("b7", (JESUS[0], JESUS[1], 0.45), -90, 13, 2.9, 46, 0.05),
+        ("end-5.2", (0.1, 0.75, 0.45), -90, 16, 4.9, 40, 0.04),
         (None, "@pip", -95, 6, 2.5, 60, 0.12),
     ],
     tags=[("m:busy-0.2", "b3", "d1", "\u201cTOO BUSY\u201d"), ("m:letcome+0.3", "b4", "jesus", "LET THEM COME")],

@@ -108,9 +108,9 @@ PEOPLE = {  # robe, skin, + extras
 
 # ---------------------------------------------------------------- engine (needs bpy; imported lazily)
 def _blender():
-    global bpy, Vector, Matrix, kit, W
+    global bpy, Vector, Matrix, Euler, kit, W
     import bpy  # noqa: F401
-    from mathutils import Matrix, Vector  # noqa: F401
+    from mathutils import Euler, Matrix, Vector  # noqa: F401
     import kit  # noqa: F401
     import lworld as W  # noqa: F401
     import props as P  # noqa: F401
@@ -327,7 +327,44 @@ class Stage:
                 a = vals.pop("arms")
                 vals["armL"] = vals["armR"] = ARMS[a] if isinstance(a, str) else a
             self.tracks[name].add(self.T(t0), dur, vals)
+        if ep.get("push", True):
+            feet = set()
+            for n, tr in self.tracks.items():
+                if self.A[n]["kind"] != "prop":
+                    for i in range(0, self.n_frames, 6):
+                        c = tr.at(i / FPS, lambda v, tt: 0.0 if isinstance(v, str) else v)
+                        if c["s"] > 0.1:
+                            feet.add((round(c["x"], 1), round(c["y"], 1)))
+            for o in [o for o in bpy.data.objects if o.name.split(".")[0] == "stone"]:
+                if any((o.location.x - x) ** 2 + (o.location.y - y) ** 2 < 0.42 ** 2 for x, y in feet):
+                    bpy.data.objects.remove(o)
+            # mounds slide back, out of the way of everyone who stands or walks there
+            for o in [o for o in bpy.data.objects if o.name.split(".")[0] == "hill"]:
+                hx, hy, hz = self.half(o)
+                e = 1 / math.sqrt(max(1e-6, 1 - min(0.999, (o.location.z / hz) ** 2)))     # its outline at ground level
+                rx, ry = hx / e + 0.36, hy / e + 0.36
+                hit = lambda: any(((o.location.x - x) / rx) ** 2 + ((o.location.y - y) / ry) ** 2 < 1 for x, y in feet)  # noqa: E731
+                while hit() and o.location.y < 3.9:
+                    o.location.y += 0.1
+                if hit():
+                    bpy.data.objects.remove(o)
+        bpy.context.view_layer.update()
+        self.mounds = [(*o.location, *self.half(o)) for o in bpy.data.objects if o.name.split(".")[0] == "hill"]
         return sc, self.A
+
+    @staticmethod
+    def half(o):
+        """Half sizes of an ellipsoid object, whatever mix of mesh size and scale made it."""
+        return tuple(d / 2 for d in o.dimensions)
+
+    def ground(self, x, y):
+        """Height of the ground at a spot: 0, or the top of the mound there."""
+        g = 0.0
+        for a, b, z, rx, ry, rz in self.mounds:
+            q = 1 - ((x - a) / rx) ** 2 - ((y - b) / ry) ** 2
+            if q > 0:
+                g = max(g, z + rz * math.sqrt(q))
+        return g
 
     def add_actor(self, name, a):
         kind = a.pop("kind", "person")
@@ -390,6 +427,8 @@ class Stage:
                 sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
                 c["walk"] = min(1.0, sp / 0.6) if sp > 0.05 else 0.0
             self.state[name] = c
+        if self.ep.get("push", True):
+            self.personal_space()
         for name, c in self.state.items():
             a = self.A[name]
             s = c["s"] if c["vis"] >= 0.5 else 0.0
@@ -410,12 +449,18 @@ class Stage:
                                     c["rz"] + c["face"])
             r.scale = (s, s, s)
         bpy.context.view_layer.update()
+        if self.ep.get("push", True):
+            self.hands_off()
+            bpy.context.view_layer.update()
         for name, c in self.state.items():   # carried things follow a hand, or sit across the shoulders
             if not c.get("hold"):
                 continue
             who, where = c["hold"].split(".")
             h, r = self.A[who], self.A[name]["root"]
-            if where in ("L", "R"):
+            if where == "robe":              # worn: (x, y, z) from the wearer's feet, turning with them
+                r.matrix_world = h["root"].matrix_world @ Matrix.Translation((c["x"], c["y"], c["z"])) @ Matrix.Scale(
+                    max(c["s"], 1e-4), 4)
+            elif where in ("L", "R"):
                 r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             else:
                 r.location = h["torso"].matrix_world @ Vector((0.0, 0.08, -0.03))
@@ -429,6 +474,75 @@ class Stage:
             else:
                 pts[name] = tuple(a["root"].matrix_world.to_translation() + Vector((0, 0, 0.45)))
         return {"pts": pts}
+
+    def personal_space(self):
+        """Nudge characters apart so that no body stands inside another. A robe is 0.29 wide at the hem (a child's 0.24);
+        people on a boat, a deck or anything else above the ground are left alone. EP["near"] = {("a", "b"): 0.45}
+        lets a pair stand closer (an embrace); tools/ci/clipcheck.py checks the result."""
+        near = {frozenset(k): v for k, v in self.ep.get("near", {}).items()}
+        who = []
+        for n, c in self.state.items():
+            a, s = self.A[n], c["s"] if c["vis"] >= 0.5 else 0.0
+            if s < 0.15 or c.get("hold") or abs(c["z"]) > 0.03 or a["kind"] == "prop":
+                continue
+            r = {"person": 0.255 if a.get("h", 0.85) < 0.7 else 0.295, "lamb": 0.42, "animal": 0.45 * a.get("h", 0.9)}[a["kind"]]
+            who.append((n, c, r * min(1.0, s * 1.05) if a["kind"] == "person" else r * s))
+        for _ in range(14):
+            moved = False
+            for i, (n, c, r) in enumerate(who):
+                for m, d, q in who[i + 1:]:
+                    dx, dy = d["x"] - c["x"], d["y"] - c["y"]
+                    gap, dist = near.get(frozenset((n, m)), r + q), math.hypot(dx, dy)
+                    if dist >= gap - 1e-4:
+                        continue
+                    if dist < 1e-3:
+                        dx, dy, dist = 1e-3, 0.0, 1e-3
+                    k = 0.5 * (gap - dist) / dist
+                    c["x"], c["y"], d["x"], d["y"] = c["x"] - dx * k, c["y"] - dy * k, d["x"] + dx * k, d["y"] + dy * k
+                    moved = True
+            if not moved:
+                break
+        for n, c in self.state.items():
+            if self.A[n]["kind"] != "prop" and not c.get("hold") and abs(c["z"]) <= 0.03:
+                g = self.ground(c["x"], c["y"])
+                c["z"] += max(0.0, g - 0.015) if g > 0.02 else 0.0
+
+    def hands_off(self):
+        """An arm stops at the surface of whoever it reaches: never a hand inside a body or a head."""
+        people = [(n, self.A[n], c) for n, c in self.state.items()
+                  if self.A[n]["kind"] == "person" and c["s"] > 0.1 and c["vis"] >= 0.5]
+        body = {}
+        for n, a, c in people:
+            body[n] = (a["root"].matrix_world.to_translation(), c["s"], a["h"] * (1 - 0.5 * c["kneel"]),
+                       a["head"].matrix_world @ Vector((0, 0.03, 0.14)))
+
+        def deep(p, m):
+            """How far point p is inside person m (0 outside), hand size included."""
+            root, s, h, head = body[m]
+            z, d = (p.z - root.z) / s, math.hypot(p.x - root.x, p.y - root.y) / s
+            r = 0.29 - 0.115 * z / h if z < h else 0.20
+            k = r + 0.05 - d if -0.05 < z < h + 0.12 else 0.0
+            return max(k, 0.255 - (p - head).length / s, 0.0) * s
+        for n, a, c in people:
+            others = [m for m, _, _ in people if m != n and (body[m][0] - body[n][0]).length < 1.3]
+            if not others or c["lie"]:
+                continue
+            for side, sx in (("L", -1), ("R", 1)):
+                e, M = a["sh"][side], a["torso"].matrix_world
+                full, rest = Vector(e.rotation_euler), Vector((0.1, -0.12, 0))
+
+                def worst(k):
+                    r = rest.lerp(full, k)
+                    R = Euler(r).to_matrix()
+                    pts = [M @ (e.location + R @ Vector((0, 0, -u))) for u in (0.41, 0.30, 0.18)]
+                    return max(deep(p, m) - 0.05 * j for j, p in enumerate(pts) for m in others)
+                if worst(1.0) <= 0.004:
+                    continue
+                lo, hi = 0.0, 1.0
+                for _ in range(8):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if worst(mid) <= 0.004 else (lo, mid)
+                e.rotation_euler = Euler(rest.lerp(full, lo))
 
     def target(self, tgt, t, t0, t1):
         if isinstance(tgt, str):

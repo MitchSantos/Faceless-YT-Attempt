@@ -58,7 +58,7 @@ def seat(n, t, **kw):
 
 
 EP = dict(
-    slug="water", title="JESUS WALKS ON WATER", ref="Matthew 14",
+    push=False, slug="water", title="JESUS WALKS ON WATER", ref="Matthew 14",
     verse=["\u201cAnd immediately Jesus", "stretched forth his hand,", "and caught him.\u201d"],
     verse_ref="MATTHEW 14:31 (KJV)",
     vo=dict(

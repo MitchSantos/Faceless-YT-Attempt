@@ -28,7 +28,7 @@ def weather(t, up, dur=0.8):
 
 
 EP = dict(
-    slug="jonah", title="JONAH AND THE BIG FISH", ref="Jonah 1-3",
+    push=False, slug="jonah", title="JONAH AND THE BIG FISH", ref="Jonah 1-3",
     verse=["\u201cI cried by reason of mine affliction", "unto the LORD, and he heard me.\u201d"],
     verse_ref="JONAH 2:2 (KJV)",
     vo=dict(
