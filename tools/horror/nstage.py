@@ -106,18 +106,18 @@ class Stage:
                     bpy.data.objects.remove(o)
         # lanterns: each gets its own candle material and light, so it can go out
         self.L = []
+        moss = D.mat("mossy", (0.17, 0.17, 0.155), 0.95, (0.060, 0.072, 0.042), 7, 1.0)
+        wood = D.mat("lattice", (0.03, 0.02, 0.012), 0.9)
         for i, l in enumerate(self.lanterns):
             cm = mats["candle"].copy()
             cm.name = f"candle{i}"
-            before = set(bpy.data.objects)
-            sf.lantern(dict(mats, candle=cm), (l["x"], l["y"]))
-            for dx, dy in ((0, 0.205), (-0.205, 0)):       # windows on the other two sides as well
-                sf.boxo((l["x"] + dx, l["y"] + dy, 1.33), (0.16 if dy else 0.02, 0.02 if dy else 0.16, 0.18), cm)
-            new = [o for o in bpy.data.objects if o not in before]
-            for o in new:                                 # let the flame light the ground around the lantern
-                if o.type == "MESH" and (o.data.materials[0] == mats["stone_dark"] or o.data.materials[0] == cm):
-                    o.visible_shadow = False
-            light = next(o for o in new if o.type == "LIGHT")
+            for o in D.lantern(l["x"], l["y"], moss, wood, cm, random.Random(40 + i)):
+                o.visible_shadow = False                 # let the flame light the ground around the lantern
+            ld = bpy.data.lights.new(f"flame{i}", "POINT")
+            ld.color = (1.0, 0.55, 0.2)
+            light = bpy.data.objects.new(f"flame{i}", ld)
+            light.location = (l["x"], l["y"], 1.33)
+            sc.collection.objects.link(light)
             light.data.energy = self.ep.get("candle", 22)
             light.data.shadow_soft_size = 0.06
             bsdf = next(n for n in cm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -136,11 +136,10 @@ class Stage:
             sf.boxo((0.2, ty, 2.85), (3.0, 0.14, 0.16), red)
             D.rope(-1.1, 1.5, ty - 0.16, 2.80)
         D.undergrowth(random.Random(11))
-        # mossy, weathered lantern stone
-        moss = D.mat("mossy", (0.17, 0.17, 0.155), 0.95, (0.055, 0.075, 0.035), 5, 0.9)
-        for o in bpy.data.objects:
-            if o.type == "MESH" and o.data.materials and o.data.materials[0] == mats["stone"]:
-                o.data.materials[0] = moss
+        for o in list(bpy.data.objects):                 # the test frame's plain trees
+            if o.type == "MESH" and o.data.materials and o.data.materials[0] == mats["bark"]:
+                bpy.data.objects.remove(o)
+        D.forest(random.Random(self.ep.get("seed", 5) + 100), mats["bark"], keep=[(l["x"], l["y"]) for l in self.lanterns])
         # the figure, on an empty so it can be moved and turned
         self.fig = bpy.data.objects.new("figure", None)
         sc.collection.objects.link(self.fig)

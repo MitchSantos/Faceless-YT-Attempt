@@ -342,3 +342,140 @@ def rope(x0, x1, y, z, sag=0.22):
             bm.faces.new([bm.verts.new(c + Vector(v)) for v in ((dx - 0.045, 0.012 * k, zz), (dx + 0.045, 0.012 * k, zz),
                                                                 (dx + 0.045, 0.012 * k - 0.01, zz - 0.12), (dx - 0.045, 0.012 * k - 0.01, zz - 0.12))])
         obj("paper", bm, pm, shade=False)
+
+
+# ---------------------------------------------------------------- trees and lanterns
+def tree_mesh(rng, m, moss):
+    """An old cedar: flared roots, a trunk that is never quite straight or round, crooked branches with twigs."""
+    bm = bmesh.new()
+    h, r0 = rng.uniform(11, 16), rng.uniform(0.22, 0.40)
+    o = Vector((rng.uniform(0, 99), rng.uniform(0, 99), 0))
+    lobes, ph = rng.randint(4, 6), rng.uniform(0, 6)
+    axis = lambda z: Vector((0.35 * noise.noise((z * 0.22, o.x, 0)), 0.35 * noise.noise((z * 0.22, o.y, 7)), z))   # noqa: E731
+    base = axis(0)
+
+    def rad(z):
+        return r0 * (1 - 0.72 * z / h)
+    n, prev = 28, None
+    zs = [-0.3, 0, 0.08, 0.18, 0.32, 0.5, 0.75, 1.0, 1.35, 1.7, 2.1, 2.6, 3.2, 3.9, 4.7, 5.6, 6.7, 8, 9.5, h]
+    for z in zs:
+        c, row = axis(z) - Vector((base.x, base.y, 0)), []
+        fl = math.exp(-max(z, 0) * 2.6)
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            r = rad(max(z, 0)) * (1 + fl * (0.35 + 0.75 * max(0, math.cos(a * lobes + ph)) ** 2)
+                                  + 0.10 * noise.noise((math.cos(a) * 2 + o.x, math.sin(a) * 2, z * 0.5)))
+            row.append(bm.verts.new(c + Vector((math.cos(a) * r, math.sin(a) * r, 0))))
+        if prev:
+            for i in range(n):
+                f = bm.faces.new((prev[i], prev[(i + 1) % n], row[(i + 1) % n], row[i]))
+                f.material_index = 1 if z < 0.6 and rng.random() < 0.55 else 0
+        prev = row
+
+    def limb(p, d, L, r, depth):
+        seg, rows, q = 7, [], p.copy()
+        for k in range(seg + 1):
+            u = k / seg
+            x = d.cross(Vector((0.3, 0.2, 1))).normalized()
+            y = d.cross(x).normalized()
+            rr = r * (1 - 0.88 * u)
+            rows.append([bm.verts.new(q + x * math.cos(t) * rr + y * math.sin(t) * rr) for t in
+                         [2 * math.pi * i / 6 for i in range(6)]])
+            if depth and k in (3, 4, 5, 6):
+                s = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(-0.1, 0.5))).normalized()
+                limb(q, (d + s * 0.9).normalized(), L * rng.uniform(0.25, 0.45), rr * 0.65, depth - 1)
+            d = (d + Vector((rng.gauss(0, 0.16), rng.gauss(0, 0.16), rng.gauss(-0.03, 0.12)))).normalized()
+            q = q + d * L / seg
+        for a, b in zip(rows, rows[1:]):
+            for i in range(6):
+                bm.faces.new((a[i], a[(i + 1) % 6], b[(i + 1) % 6], b[i]))
+    for _ in range(rng.randint(7, 11)):
+        z, a = rng.uniform(2.4, h * 0.85), rng.uniform(0, 6.283)
+        c = axis(z) - Vector((base.x, base.y, 0))
+        limb(c, Vector((math.cos(a), math.sin(a), rng.uniform(-0.35, 0.45))).normalized(), rng.uniform(1.0, 2.6),
+             rad(z) * rng.uniform(0.16, 0.28), 2)
+    me = bpy.data.meshes.new("tree")
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(m)
+    me.materials.append(moss)
+    return me
+
+
+def forest(rng, bark, y0=-12, y1=52, keep=None):
+    moss = mat("treemoss", (0.050, 0.062, 0.026), 0.95, (0.030, 0.026, 0.018), 7, 0.9)
+    V = [tree_mesh(rng, bark, moss) for _ in range(9)]
+    spots = []
+    for _ in range(900):
+        x = 0.2 + rng.choice((-1, 1)) * (2.0 + 13 * rng.random() ** 1.3)
+        y = rng.uniform(y0, y1)
+        if any((x - a) ** 2 + (y - b) ** 2 < 1.15 ** 2 for a, b in spots) or (keep and any(
+                (x - a) ** 2 + (y - b) ** 2 < 1.3 ** 2 for a, b in keep)):
+            continue
+        spots.append((x, y))
+        s = rng.uniform(0.75, 1.25)
+        put(rng.choice(V), x, y, 0.08, s, rng.uniform(0, 6.283))
+        if len(spots) >= 170:
+            break
+
+
+def lantern(x, y, stone, dark, glow, rng):
+    """A carved six-sided stone lantern: footing, shaft with rings, platform, fire box with paper windows, upturned
+    roof, jewel. Returns the objects that must not block the flame's light."""
+    turn = rng.uniform(-0.06, 0.06)
+    e = bpy.data.objects.new("lantern", None)
+    e.location, e.rotation_euler = (x, y, 0), (rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), turn)
+    bpy.context.scene.collection.objects.link(e)
+
+    def hexa(rows, name, m, n=6, lift=0.0, sub=8):
+        """rows: (z, radius). Six-sided rings with softened corners; lift raises the corners (roof)."""
+        rings = []
+        for z, r, *k in rows:
+            up, ring = (k[0] if k else 0.0), []
+            for i in range(n * sub):
+                a = 2 * math.pi * i / (n * sub) + math.pi / 6
+                u = (i % sub) / sub                      # position along one side
+                ang = (u - 0.5) * 2 * math.pi / n
+                flat = math.cos(math.pi / n) / math.cos(ang)
+                corner = abs(u - 0.5) * 2
+                rr = r * min(flat, 0.985)
+                p = Vector((math.cos(a) * rr, math.sin(a) * rr, z + up * corner ** 3))
+                p += Vector((1, 1, 0.6)) * 0.004 * noise.noise(p * 14 + Vector((x, y, 0)))
+                ring.append(p)
+            rings.append(ring)
+        o = loft(name, rings, m, e)
+        for f in o.data.polygons:
+            f.use_smooth = False
+        return o
+    hexa([(-0.1, 0.42), (0.10, 0.42), (0.13, 0.39), (0.20, 0.37), (0.24, 0.30), (0.28, 0.22)], "l_base", stone)
+    pro = [(0.26, 0.155), (0.31, 0.165), (0.34, 0.15), (0.36, 0.125), (0.60, 0.118), (0.62, 0.135), (0.66, 0.14), (0.68, 0.135),
+           (0.70, 0.118), (0.93, 0.122), (0.95, 0.15), (0.99, 0.165)]
+    loft("l_shaft", [[(math.cos(t) * r, math.sin(t) * r, z) for t in [2 * math.pi * i / 32 for i in range(32)]]
+                     for z, r in pro], stone, e)
+    hexa([(0.97, 0.18), (1.03, 0.30), (1.07, 0.335), (1.14, 0.335), (1.155, 0.30)], "l_plate", stone)
+    open_ = [hexa([(1.15, 0.225), (1.19, 0.225)], "l_sill", stone), hexa([(1.47, 0.225), (1.52, 0.24)], "l_head", stone)]
+    for i in range(6):                                                     # corner posts and glowing paper
+        a = 2 * math.pi * i / 6 + math.pi / 6
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * 0.205, math.sin(a) * 0.205, 1.33))
+        p = bpy.context.object
+        p.scale, p.rotation_euler, p.parent = (0.045, 0.055, 0.30), (0, 0, a), e
+        p.data.materials.append(stone)
+        b = a + math.pi / 6
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(math.cos(b) * 0.165, math.sin(b) * 0.165, 1.33), rotation=(math.pi / 2, 0, b + math.pi / 2))
+        w = bpy.context.object
+        w.scale, w.parent = (0.19, 0.29, 1), e
+        w.data.materials.append(glow)
+        open_ += [p, w]
+        for q in (-0.033, 0.033):                                          # thin wooden lattice over the paper
+            c = Vector((math.cos(b), math.sin(b), 0)) * 0.176 + Vector((-math.sin(b), math.cos(b), 0)) * q
+            open_.append(tube("l_lat", [c + Vector((0, 0, 1.18)), c + Vector((0, 0, 1.33)), c + Vector((0, 0, 1.48))], 0.0045, dark, e))
+        c0, s0 = Vector((math.cos(b), math.sin(b), 0)) * 0.176 + Vector((0, 0, 1.33)), Vector((-math.sin(b), math.cos(b), 0)) * 0.10
+        open_.append(tube("l_lat", [c0 - s0, c0, c0 + s0], 0.0045, dark, e))
+    hexa([(1.50, 0.25), (1.52, 0.46, 0.05), (1.545, 0.50, 0.075), (1.585, 0.495, 0.075), (1.62, 0.38, 0.03), (1.67, 0.26, 0.01),
+          (1.73, 0.16), (1.79, 0.095)], "l_roof", stone)
+    jw = [(1.78, 0.085), (1.80, 0.10), (1.82, 0.07), (1.845, 0.082), (1.875, 0.088), (1.91, 0.066), (1.94, 0.028), (1.955, 0.004)]
+    loft("l_jewel", [[(math.cos(t) * r, math.sin(t) * r, z) for t in [2 * math.pi * i / 24 for i in range(24)]]
+                     for z, r in jw], stone, e)
+    return open_
