@@ -46,6 +46,15 @@ def cine(a):
     return grain(vignette(a, 0.6), 0.035)
 
 
+def amber(a):
+    """Lantern light on a cold night: teal shadows, amber highlights, a little more colour than cine."""
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.7, 0, 1)
+    a = lum + (a - lum) * 1.12
+    a = a * (np.array([0.78, 1.00, 1.04]) * (1 - m) + np.array([1.10, 1.0, 0.84]) * m)
+    return grain(vignette(a, 0.55), 0.032)
+
+
 def vhs(a):
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
     lum = np.clip((lum - 0.02) * 1.15, 0, 1) ** 1.1

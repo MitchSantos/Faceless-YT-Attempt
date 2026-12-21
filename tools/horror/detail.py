@@ -321,7 +321,30 @@ def put(me, x, y, z, s, rot, tilt=0.0):
     return o
 
 
-def undergrowth(rng, y0=-7, y1=40):
+def merged(name, me, spots):
+    """Thousands of copies of a small mesh as one object. spots: (x, y, z, size, turn, tilt)."""
+    import numpy as np
+    n = len(me.vertices)
+    v = np.empty(n * 3)
+    me.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3)
+    a = np.array(spots, float)
+    c, s, ct, st = np.cos(a[:, 4]), np.sin(a[:, 4]), np.cos(a[:, 5]), np.sin(a[:, 5])
+    y, z = v[None, :, 1] * ct[:, None] - v[None, :, 2] * st[:, None], v[None, :, 1] * st[:, None] + v[None, :, 2] * ct[:, None]
+    x = np.repeat(v[None, :, 0], len(a), 0)
+    k = a[:, 3:4]
+    out = np.stack([(x * c[:, None] - y * s[:, None]) * k + a[:, 0:1], (x * s[:, None] + y * c[:, None]) * k + a[:, 1:2], z * k + a[:, 2:3]], -1)
+    f = [tuple(p.vertices) for p in me.polygons]
+    big = bpy.data.meshes.new(name)
+    big.from_pydata(out.reshape(-1, 3).tolist(), [], [tuple(i + n * j for i in q) for j in range(len(a)) for q in f])
+    for m in me.materials:
+        big.materials.append(m)
+    o = bpy.data.objects.new(name, big)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def undergrowth(rng, y0=-7, y1=40, slabs=True, density=1.0):
     grass = mat("grass", (0.050, 0.060, 0.026), 0.9, (0.085, 0.072, 0.035), 3)
     fernm = mat("fernm", (0.028, 0.050, 0.020), 0.85, (0.050, 0.058, 0.022), 4)
     leafm = mat("leafm", (0.13, 0.060, 0.022), 0.9, (0.055, 0.032, 0.015), 5)
@@ -337,7 +360,7 @@ def undergrowth(rng, y0=-7, y1=40):
     bm.to_mesh(lf)
     bm.free()
     lf.materials.append(leafm)
-    n = y1 - y0
+    n = (y1 - y0) * density
     for _ in range(int(n * 34)):                          # thick at the path edges, thinner into the trees
         s = rng.choice((-1, 1))
         x = 0.2 + s * (0.80 + abs(rng.gauss(0, 0.9)))
@@ -349,7 +372,7 @@ def undergrowth(rng, y0=-7, y1=40):
         s = rng.choice((-1, 1))
         put(rng.choice(R), 0.2 + s * rng.uniform(1.0, 4.0), rng.uniform(y0, y1), 0.10, rng.uniform(0.07, 0.30), rng.uniform(0, 6.3))
     y = y0
-    while y < y1:                                         # old paving stones, uneven, some missing
+    while slabs and y < y1:                               # old paving stones, uneven, some missing
         if rng.random() < 0.90:
             two = rng.random() < 0.55
             for x in ((-0.13, 0.52) if two else (0.2,)):
@@ -357,7 +380,7 @@ def undergrowth(rng, y0=-7, y1=40):
                     (rng.uniform(0.25, 0.31) if two else rng.uniform(0.40, 0.52), rng.uniform(0.24, 0.30), 0.32),
                     rng.uniform(-0.25, 0.25), rng.uniform(-0.03, 0.03))
         y += rng.uniform(0.60, 0.74)
-    for _ in range(int(n * 45)):
+    for _ in range(int(n * 45) if slabs else 0):
         put(lf, rng.gauss(0.2, 1.1), rng.uniform(y0, y1), rng.uniform(0.175, 0.20), rng.uniform(0.025, 0.055), rng.uniform(0, 6.3),
             rng.uniform(-0.4, 0.4))
 
@@ -447,12 +470,12 @@ def tree_mesh(rng, m, moss):
     return me
 
 
-def forest(rng, bark, y0=-12, y1=52, keep=None):
+def forest(rng, bark, y0=-12, y1=52, keep=None, xmin=2.0, count=170):
     moss = mat("treemoss", (0.030, 0.034, 0.016), 0.95, (0.022, 0.018, 0.013), 16, 1.0)
     V = [tree_mesh(rng, bark, moss) for _ in range(9)]
     spots = []
     for _ in range(900):
-        x = 0.2 + rng.choice((-1, 1)) * (2.0 + 13 * rng.random() ** 1.3)
+        x = 0.2 + rng.choice((-1, 1)) * (xmin + 13 * rng.random() ** 1.3)
         y = rng.uniform(y0, y1)
         if any((x - a) ** 2 + (y - b) ** 2 < 1.15 ** 2 for a, b in spots) or (keep and any(
                 (x - a) ** 2 + (y - b) ** 2 < 1.3 ** 2 for a, b in keep)):
@@ -460,7 +483,7 @@ def forest(rng, bark, y0=-12, y1=52, keep=None):
         spots.append((x, y))
         s = rng.uniform(0.75, 1.25)
         put(rng.choice(V), x, y, 0.08, s, rng.uniform(0, 6.283))
-        if len(spots) >= 170:
+        if len(spots) >= count:
             break
 
 

@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import random
+import shutil
 import sys
 from pathlib import Path
 
@@ -293,7 +294,10 @@ def run(build, pose, n_frames, default_samples=16):
         f0, f1 = map(int, a.frames.split("-")) if a.frames else (1, n_frames)
         todo, name = range(f0, f1 + 1), "f_{:04d}.png"
     for f in todo:
-        pose(sc, O, f - 1)
+        info = pose(sc, O, f - 1) or {}
         bpy.context.view_layer.update()
         r.filepath = str(out / name.format(f))
+        if info.get("still") and a.still is None and (out / name.format(f - 1)).exists():
+            shutil.copy(out / name.format(f - 1), r.filepath)      # a frozen picture: nothing new to render
+            continue
         bpy.ops.render.render(write_still=True)

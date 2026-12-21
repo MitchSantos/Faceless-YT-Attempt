@@ -1,0 +1,98 @@
+"""Narration in separate takes laid on a timeline with exact gaps, for stories with silence, choices and rewinds.
+    python tools/horror/say.py wolf
+
+EP["say"] is a list of dict(id, text) spoken takes and dict(id, hold=seconds) silent stretches, in order. Each take may
+have pre / post silence. Writes <slug>_vo.mp3 and <slug>_vo.json: marks["id"] and marks["id_e"] are the start and end of
+every entry, words are the captions. EP["spoken"] = {"Dokkoisho": "Doh-koy-show"} changes only what the voice reads.
+"""
+import base64
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parents[1] / "assets/horror"
+VOICE = "iP95p4xoKVk53GoZ742B"      # Chris (down-to-earth, American)
+SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
+
+
+def tts(text, before, after):
+    body = dict(text=text, model_id="eleven_multilingual_v2", voice_settings=SET, seed=11)
+    if before:
+        body["previous_text"] = before[-300:]
+    if after:
+        body["next_text"] = after[:200]
+    r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
+                               data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})
+    return json.loads(urllib.request.urlopen(r, timeout=180).read())
+
+
+def main(slug):
+    s = importlib.util.spec_from_file_location("ep", HERE / "eps" / f"{slug}.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    ep = m.EP
+    say, spoken = ep["say"], ep.get("spoken", {})
+    cache = OUT / "takes" / slug
+    cache.mkdir(parents=True, exist_ok=True)
+    texts = [e.get("text") for e in say]
+    t, marks, words, parts = 0.0, {}, [], []
+    for i, e in enumerate(say):
+        if "hold" in e:
+            marks[e["id"]], marks[e["id"] + "_e"] = round(t, 3), round(t + e["hold"], 3)
+            t += e["hold"]
+            continue
+        txt = e["text"]
+        for a, b in spoken.items():
+            txt = txt.replace(a, b)
+        f, key = cache / f"{e['id']}.json", [txt, SET, VOICE]
+        d = json.loads(f.read_text()) if f.exists() else {}
+        if d.get("key") != key:
+            r = tts(txt, " ".join(x for x in texts[:i] if x), " ".join(x for x in texts[i + 1:] if x))
+            (cache / f"{e['id']}.mp3").write_bytes(base64.b64decode(r["audio_base64"]))
+            d = dict(key=key, al=r["alignment"])
+            f.write_text(json.dumps(d))
+        al = d["al"]
+        t += e.get("pre", 0.0)
+        cur, s0, last, ws = "", None, 0.0, []
+        for ch, a, b in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+            if ch.isspace():
+                if cur:
+                    ws.append(dict(w=cur, s=s0, e=last))
+                cur, s0 = "", None
+                continue
+            s0 = a if s0 is None else s0
+            cur, last = cur + ch, b
+        if cur:
+            ws.append(dict(w=cur, s=s0, e=last))
+        for w in ws:
+            for a, b in spoken.items():
+                w["w"] = w["w"].replace(b, a)
+            words.append(dict(w=w["w"], s=round(t + w["s"], 3), e=round(t + w["e"], 3), id=e["id"]))
+        marks[e["id"]], marks[e["id"] + "_e"] = round(t, 3), round(t + ws[-1]["e"], 3)
+        for k, phrase in e.get("marks", {}).items():
+            j = next(q for q, w in enumerate(ws) if w["w"].strip('".,?!').lower() == phrase.lower())
+            marks[k] = round(t + ws[j]["s"], 3)
+        parts.append((t, cache / f"{e['id']}.mp3"))
+        t += ws[-1]["e"] + e.get("post", 0.25)
+    end = round(t, 2)
+    inp, flt = [], []
+    for k, (at, f) in enumerate(parts):
+        inp += ["-i", str(f)]
+        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,adelay={int(at * 1000)}:all=1[a{k}]")
+    flt.append("".join(f"[a{k}]" for k in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0,apad=whole_dur={end}[o]")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(flt), "-map", "[o]", "-b:a", "160k",
+                    str(OUT / f"{slug}_vo.mp3")], check=True)
+    (OUT / f"{slug}_vo.json").write_text(json.dumps(dict(voice="Chris", beats=[0.0], marks=marks, end=end, words=words), indent=1))
+    print(slug, "end", end)
+    for k, v in marks.items():
+        if not k.endswith("_e"):
+            print(f"  {k:8s} {v:6.2f} - {marks.get(k + '_e', v):6.2f}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

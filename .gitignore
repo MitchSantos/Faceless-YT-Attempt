@@ -22,3 +22,4 @@ secrets/
 # Kling pipeline: generated frames and spend ledger stay local
 episodes_kling/**/*.png
 episodes_kling/ledger.jsonl
+assets/horror/takes/
