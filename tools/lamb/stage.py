@@ -94,7 +94,7 @@ PEOPLE = {  # robe, skin, + extras
     "woman1": dict(robe=(0.50, 0.44, 0.38), skin=(0.58, 0.38, 0.25), cloth=(0.62, 0.56, 0.48)),
     "woman2": dict(robe=(0.40, 0.48, 0.62), skin=(0.66, 0.46, 0.31), cloth=(0.90, 0.84, 0.72)),
     "woman3": dict(robe=(0.66, 0.36, 0.30), skin=(0.54, 0.35, 0.22), cloth=(0.88, 0.76, 0.52)),
-    "shepherd": dict(robe=(0.62, 0.48, 0.32), skin=(0.60, 0.40, 0.26), cloth=(0.90, 0.86, 0.74), beard=True,
+    "shepherd": dict(robe=(0.40, 0.27, 0.17), skin=(0.60, 0.40, 0.26), cloth=(0.90, 0.86, 0.74), beard=True,
                      sash=(0.62, 0.22, 0.16), brows=True),
     "boy": dict(robe=(0.56, 0.48, 0.40), skin=(0.62, 0.42, 0.28), hair=(0.14, 0.09, 0.05), child=True, h=0.55),
     "girl": dict(robe=(0.70, 0.42, 0.40), skin=(0.60, 0.40, 0.26), hair=(0.18, 0.11, 0.06), child=True, h=0.55),
@@ -408,7 +408,7 @@ class Stage:
             if where in ("L", "R"):
                 r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             else:
-                r.location = h["torso"].matrix_world @ Vector((0.0, 0.1, -0.33))
+                r.location = h["torso"].matrix_world @ Vector((0.0, 0.08, -0.03))
                 r.rotation_euler = (0, 0, self.state[who]["face"] + math.pi / 2)
         bpy.context.view_layer.update()
         self.camera(t)
