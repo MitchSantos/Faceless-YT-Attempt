@@ -35,6 +35,8 @@ def materials(W):
         mud=M("mud", (0.42, 0.30, 0.20), rough=0.6),
         lake=M("lake", (0.30, 0.52, 0.66), rough=0.3, clay=0.05), foam=M("foam", (0.92, 0.95, 0.97), rough=0.5),
         stormc=M("stormc", (0.40, 0.42, 0.50), rough=0.9), sail=M("sail", (0.93, 0.89, 0.80), rough=0.8),
+        fishbody=M("fishbody", (0.38, 0.52, 0.64)), fishbelly=M("fishbelly", (0.82, 0.86, 0.84)),
+        mouth=M("mouth", (0.18, 0.08, 0.08), rough=0.9), eyewhite=M("eyewhite", (0.97, 0.96, 0.92)),
     )
 
 
@@ -411,4 +413,22 @@ def p_stormcloud(m, rng, W, kit, n, r=0.6):
     for i in range(6):
         o.append(W.ball((rng.uniform(-1.3, 1.3) * r, rng.uniform(-0.2, 0.2) * r, rng.uniform(-0.3, 0.3) * r),
                         r * rng.uniform(0.6, 1.0), m["stormc"], scale=(1.3, 0.8, 0.8), name=n + "_c"))
+    return o
+
+
+
+def p_bigfish(m, rng, W, kit, n):
+    """Jonah's great fish: a big, friendly clay fish facing the camera (-Y) with a wide open mouth."""
+    B, L = m["fishbody"], m["fishbelly"]
+    o = [W.ball((0, 0.3, 0.35), 1.0, B, scale=(0.75, 1.35, 0.7), name=n + "_body"),
+         W.ball((0, 0.1, 0.12), 1.0, L, scale=(0.62, 1.15, 0.42), name=n + "_belly"),
+         W.ball((0, -0.86, 0.3), 1.0, m["mouth"], scale=(0.5, 0.24, 0.38), name=n + "_mouth"),
+         W.ball((0, -0.9, 0.7), 1.0, B, scale=(0.56, 0.2, 0.12), name=n + "_lip"),
+         W.cone((0, 1.75, 0.5), 0.05, 0.5, 0.55, B, rot=(math.pi / 2, 0, 0), name=n + "_tail", bevel=0.03),
+         W.cone((0, 0.4, 1.05), 0.3, 0.02, 0.4, B, rot=(0.5, 0, 0), name=n + "_fin", bevel=0.02)]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.48, -0.6, 0.78), 0.14, m["eyewhite"], name=n + "_eyew"))
+        o.append(W.ball((sx * 0.52, -0.7, 0.8), 0.07, m["pupil"], seg=16, name=n + "_eye"))
+        o.append(W.ball((sx * 0.53, -0.76, 0.84), 0.018, m["spark"], seg=10, name=n + "_spk"))
+        o.append(W.ball((sx * 0.75, 0.0, 0.3), 0.2, B, scale=(0.3, 1.0, 0.6), rot=(0, sx * 0.6, 0), name=n + "_flip"))
     return o
