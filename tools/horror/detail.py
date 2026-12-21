@@ -88,7 +88,7 @@ def woman(parent, seed=3):
     cloth = mat("w_cloth", (0.50, 0.49, 0.45), 0.95, (0.34, 0.33, 0.30), 6, 0.35, (0.0, 0.75, (0.07, 0.06, 0.045)))
     sash = mat("w_sash", (0.20, 0.19, 0.17), 0.95, (0.12, 0.115, 0.10), 10, 0.3)
     skin = mat("w_skin", (0.36, 0.35, 0.33), 0.7, (0.24, 0.24, 0.24), 14, 0.2)
-    hair = mat("w_hair", (0.006, 0.006, 0.007), 0.45)
+    hair = mat("w_hair", (0.006, 0.006, 0.007), 0.62)
     # body: (z, half width, half depth, y centre, fold depth)
     prof = [(0.0, 0.31, 0.25, 0.02, 0.040), (0.35, 0.235, 0.19, 0.01, 0.030), (0.80, 0.185, 0.145, 0.0, 0.014),
             (0.98, 0.165, 0.125, 0.0, 0.004), (1.20, 0.185, 0.125, 0.0, 0.006), (1.36, 0.195, 0.105, -0.005, 0.004),
@@ -120,6 +120,9 @@ def woman(parent, seed=3):
             k = j / 25
             c = Vector((s * (0.165 + 0.10 * k ** 0.8), -0.01 - 0.05 * k, 1.385 - 0.60 * k))
             rx, ry = 0.055 + 0.028 * k, 0.062 + 0.095 * k ** 1.5
+            if j < 6:                                     # a sloping, rounded shoulder
+                q = math.sin(math.pi / 2 * (j + 0.15) / 6)
+                rx, ry, c = rx * q, ry * q, c + Vector((-s * 0.035 * (1 - q), 0, 0.022 * (1 - q)))
             r = []
             for i in range(40):
                 a = 2 * math.pi * i / 40
@@ -138,15 +141,12 @@ def woman(parent, seed=3):
                  parent)
     # head, bowed forward
     hc = Vector((0, -0.075, 1.615))
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1, location=hc)
-    h = bpy.context.object
-    h.scale, h.rotation_euler, h.parent = (0.078, 0.092, 0.112), (0.45, 0, 0), parent
-    h.data.materials.append(skin)
+    face_mesh(hc, skin, parent)
     tube("w_neck", [Vector((0, -0.02, 1.47)), hc], 0.042, skin, parent)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1, location=hc + Vector((0, 0.012, 0.022)))
     sc = bpy.context.object
     sc.scale, sc.rotation_euler, sc.parent = (0.090, 0.100, 0.118), (0.45, 0, 0), parent
-    sc.data.materials.append(hair)
+    sc.data.materials.append(mat("w_scalp", (0.004, 0.004, 0.005), 1.0))
     # hair: hundreds of strands from the parting, over the face and down to the waist
     cu = bpy.data.curves.new("w_hair", "CURVE")
     cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 0.0034, 1
@@ -154,7 +154,7 @@ def woman(parent, seed=3):
     for _ in range(950):
         a = rng.uniform(0, 2 * math.pi)
         dx, dy = math.cos(a), math.sin(a)
-        if dy < -0.93 and rng.random() < 0.8:         # the curtain parts a little: a sliver of face
+        if dy < 0 and abs(dx - 0.05) < 0.40 and rng.random() < 0.93:   # the curtain parts over the bowed face
             continue
         L = rng.uniform(0.62, 0.92) if dy < 0.2 else rng.uniform(0.75, 1.0)
         rr = rng.uniform(0.94, 1.12)
@@ -178,6 +178,49 @@ def woman(parent, seed=3):
     o = bpy.data.objects.new("w_hair", cu)
     bpy.context.scene.collection.objects.link(o)
     o.parent = parent
+
+
+def face_mesh(hc, skin, parent):
+    """A drawn, bowed face: brow, hollow eyes kept shut, nose, thin mouth, narrow chin. Meant for half shadow."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=72, radius=1)
+    g = lambda x, z, cx, cz, sx, sz: math.exp(-((x - cx) / sx) ** 2 - ((z - cz) / sz) ** 2)    # noqa: E731
+    lay = bm.loops.layers.color.new("dark")
+    dark = {}
+    for v in bm.verts:
+        x, y, z = v.co
+        k = 1 - 0.30 * max(0, -z) ** 1.5                               # narrow jaw
+        d, sh = 0.0, 0.0
+        if y < 0:
+            d += -0.20 * (g(x, z, 0.36, 0.10, 0.22, 0.15) + g(x, z, -0.36, 0.10, 0.22, 0.15))      # sockets
+            d += 0.07 * (g(x, z, 0.36, 0.05, 0.13, 0.06) + g(x, z, -0.36, 0.05, 0.13, 0.06))        # lids
+            d += 0.06 * (g(x, z, 0.36, 0.30, 0.26, 0.07) + g(x, z, -0.36, 0.30, 0.26, 0.07))        # brow
+            d += 0.20 * g(x, z, 0, -0.18, 0.085, 0.10) + 0.10 * g(x, z, 0, 0.02, 0.07, 0.20)          # nose
+            d += -0.07 * (g(x, z, 0.52, -0.32, 0.16, 0.22) + g(x, z, -0.52, -0.32, 0.16, 0.22))    # hollow cheeks
+            d += 0.05 * g(x, z, 0, -0.44, 0.19, 0.035) + 0.05 * g(x, z, 0, -0.55, 0.16, 0.035) - 0.06 * g(x, z, 0, -0.495, 0.21, 0.014)
+            d += 0.06 * g(x, z, 0, -0.80, 0.22, 0.12)
+            sh = 0.85 * (g(x, z, 0.36, 0.06, 0.24, 0.17) + g(x, z, -0.36, 0.06, 0.24, 0.17)) + 0.8 * g(x, z, 0, -0.495, 0.21, 0.025) \
+                + 0.4 * (g(x, z, 0.5, -0.35, 0.2, 0.3) + g(x, z, -0.5, -0.35, 0.2, 0.3))
+        dark[v] = min(1.0, sh)
+        v.co = Vector((x * k * (1 + d * 0.3), y * k - d if y < 0 else y, z))
+    for f in bm.faces:
+        for lp in f.loops:
+            c = 1 - dark[lp.vert]
+            lp[lay] = (c, c, c, 1)
+    m = skin.copy()
+    nt, b = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+    src = b.inputs["Base Color"].links[0].from_socket
+    vc = nt.nodes.new("ShaderNodeVertexColor")
+    vc.layer_name = "dark"
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+    mx.inputs["Factor"].default_value = 1.0
+    nt.links.new(src, mx.inputs["A"])
+    nt.links.new(vc.outputs["Color"], mx.inputs["B"])
+    nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
+    o = obj("w_face", bm, m, parent)
+    o.location, o.scale, o.rotation_euler = hc, (0.078, 0.094, 0.108), (0.38, 0, 0)
+    return o
 
 
 def bez(pts, n):
@@ -405,7 +448,7 @@ def tree_mesh(rng, m, moss):
 
 
 def forest(rng, bark, y0=-12, y1=52, keep=None):
-    moss = mat("treemoss", (0.050, 0.062, 0.026), 0.95, (0.030, 0.026, 0.018), 7, 0.9)
+    moss = mat("treemoss", (0.030, 0.034, 0.016), 0.95, (0.022, 0.018, 0.013), 16, 1.0)
     V = [tree_mesh(rng, bark, moss) for _ in range(9)]
     spots = []
     for _ in range(900):

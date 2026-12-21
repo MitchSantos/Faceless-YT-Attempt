@@ -28,7 +28,7 @@ EP = dict(
     sound=dict(hush="m:dark-0.15", booms=["m:dark", "m:woman"], heart=("m:head", "m:gone-0.6"),
                silence=("m:gone-0.3", "m:gone+0.95"), sting="m:gone+0.95"),
     # stone lanterns up the right side of the path; the fourth is already out, the third goes out at the end
-    lanterns=[dict(x=1.45, y=5.0), dict(x=1.45, y=11.0), dict(x=1.45, y=17.0, out="m:turned+0.9"),
+    lanterns=[dict(x=1.45, y=5.0), dict(x=1.45, y=11.0), dict(x=1.45, y=17.0, out="m:turned+0.3"),
               dict(x=1.45, y=23.0, out=-1.0), ],
     # (time, (x, y, z, yaw)): past the fourth lantern; then, once he has turned, at the third
     figure=[(0, (0.3, 26.5, 0.12, 0)), ("b1", None), ("m:dark-0.2", (0.3, 26.5, 0.12, 0)),

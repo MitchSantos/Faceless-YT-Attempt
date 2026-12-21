@@ -249,59 +249,73 @@ class Stage:
 
 
 # ---------------------------------------------------------------- finish: grade, captions, sound
-def finish(ep, argv):
+def _finish_init(ep, fd, tmp):
+    """Per process: the grade, fonts and captions."""
+    global G
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFont
-    s = importlib.util.spec_from_file_location("horror_post", HERE / "post.py")
-    post = importlib.util.module_from_spec(s)
-    s.loader.exec_module(post)
+    from PIL import ImageFont
+    sp = importlib.util.spec_from_file_location("horror_post", HERE / "post.py")
+    post = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(post)
+    y, x = np.mgrid[0:post.H, 0:post.W].astype(np.float32)
+    r = np.sqrt(((x - post.W / 2) / (post.W / 2)) ** 2 + ((y - post.H / 2) / (post.H / 2)) ** 2)
+    edge = np.clip(r - 0.35, 0, 1) ** 1.6
+    post.vignette = lambda a, k=0.55: a * (1 - k * edge)[..., None]
+    noise = np.random.default_rng(1).normal(0, 1, (post.H + 400, post.W + 400)).astype(np.float32)
+    for ax in (0, 1):                                 # soft, film-sized grain (single-pixel grain dies in compression)
+        noise = (np.roll(noise, 1, ax) + 2 * noise + np.roll(noise, -1, ax)) / 4
+    noise *= 0.55 / noise.std()
+    G = dict(post=post, noise=noise, i=0, T=Clock(ep), ep=ep, fd=Path(fd), tmp=Path(tmp),
+             font=lambda n: ImageFont.truetype(str(ROOT / "assets/fonts/Lora-Bold.ttf"), n))
+    G["caps"] = _chunks(G["T"].words)
+
+    def grain(a, amt, seed=1):                        # moving grain: one big noise field, a new corner every frame
+        g = random.Random(G["i"] * 7 + seed)
+        oy, ox = g.randrange(400), g.randrange(400)
+        return a + amt * noise[oy:oy + post.H, ox:ox + post.W][..., None]
+    post.grain = grain
+
+
+def _finish_frame(i):
+    import numpy as np
+    from PIL import Image, ImageDraw
+    post, ep, T = G["post"], G["ep"], G["T"]
+    f = next((x for x in (G["fd"] / f"f_{i + 1:04d}.png", G["fd"] / f"still_{i + 1:04d}.png") if x.exists()), None)
+    if f is None:
+        return
+    t, G["i"] = i / FPS, i
+    a = {"cine": post.cine, "vhs": post.vhs, "ink": post.ink, "dusk": post.dusk}[ep.get("look", "cine")](post.load(f))
+    if ep.get("black_from") and t >= T(ep["black_from"]):
+        a = a * 0.0
+    img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for c in G["caps"]:
+        if c["s"] - 0.04 <= t < c["e"]:
+            k, sz = min(1.0, (t - c["s"] + 0.04) / 0.10), 74
+            while d.textlength(c["text"], font=G["font"](sz)) > post.W - 150:
+                sz -= 3
+            d.text((post.W / 2, 1400), c["text"], font=G["font"](sz), fill=(244, 240, 232, int(255 * k)), anchor="mm",
+                   stroke_width=6, stroke_fill=(0, 0, 0, int(200 * k)))
+            break
+    Image.alpha_composite(img, lay).convert("RGB").save(G["tmp"] / f"o_{i + 1:04d}.jpg", quality=94)
+
+
+def finish(ep, argv):
+    from multiprocessing import Pool
     T = Clock(ep)
     fd, out = Path(argv[0]), argv[1]
     bed = argv[2] if len(argv) > 2 and argv[2] else str(ROOT / f"assets/horror/{ep['slug']}_bed.mp3")
-    grade = {"cine": post.cine, "vhs": post.vhs, "ink": post.ink, "dusk": post.dusk}[ep.get("look", "cine")]
-    font = ImageFont.truetype(str(ROOT / "assets/fonts/Lora-Bold.ttf"), 70)
-    n = int(round(T.end * FPS))
-    caps = _chunks(T.words)
-    black_from = T(ep["black_from"]) if ep.get("black_from") else 1e9
+    vo = str(ROOT / f"assets/horror/{ep['slug']}_vo.mp3")
     with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        for i in range(n):
-            f = fd / f"f_{i + 1:04d}.png"
-            if not f.exists():
-                f = fd / f"still_{i + 1:04d}.png"
-            if not f.exists():
-                continue
-            t = i / FPS
-            a = post.load(f)
-            post_rng = i % 97                         # animated grain
-            g0 = np.random.default_rng
-            np.random.default_rng = lambda *_: g0(post_rng)
-            a = grade(a)
-            np.random.default_rng = g0
-            if t >= black_from:
-                a = a * 0.0
-            img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
-            lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
-            d = ImageDraw.Draw(lay)
-            for c in caps:
-                if c["s"] - 0.04 <= t < c["e"]:
-                    k = min(1.0, (t - c["s"] + 0.04) / 0.10)
-                    txt, sz = c["text"], 70
-                    fnt = font
-                    while d.textlength(txt, font=fnt) > post.W - 150:
-                        sz -= 3
-                        fnt = ImageFont.truetype(str(ROOT / "assets/fonts/Lora-Bold.ttf"), sz)
-                    d.text((post.W / 2, 1400), txt, font=fnt, fill=(244, 240, 232, int(255 * k)), anchor="mm",
-                           stroke_width=6, stroke_fill=(0, 0, 0, int(200 * k)))
-                    break
-            Image.alpha_composite(img, lay).convert("RGB").save(tmp / f"o_{i + 1:04d}.jpg", quality=94)
-        vo = str(ROOT / f"assets/horror/{ep['slug']}_vo.mp3")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(tmp / "o_%04d.jpg"),
+        with Pool(initializer=_finish_init, initargs=(ep, str(fd), tmp)) as p:
+            p.map(_finish_frame, range(int(round(T.end * FPS))), chunksize=8)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{tmp}/o_%04d.jpg",
                         "-i", vo, "-i", bed, "-filter_complex",
-                        f"[1:a]volume=1.15,apad[v];[2:a]volume={ep.get('bed_vol', 0.9)},apad[b];"
+                        f"[1:a]volume={ep.get('vo_vol', 1.15)},apad[v];[2:a]volume={ep.get('bed_vol', 0.9)},apad[b];"
                         "[v][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]",
-                        "-map", "0:v", "-map", "[a]", "-t", f"{T.end}", "-c:v", "libx264", "-crf", "18", "-preset",
-                        "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", out], check=True)
+                        "-map", "0:v", "-map", "[a]", "-t", f"{T.end}", "-c:v", "libx264", "-crf", "20", "-maxrate", "16M",
+                        "-bufsize", "32M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", out], check=True)
     print(out)
 
 
