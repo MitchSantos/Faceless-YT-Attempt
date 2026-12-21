@@ -27,6 +27,10 @@ def materials(W):
         bread=M("bread", (0.82, 0.58, 0.30)), basketm=M("basketm", (0.66, 0.48, 0.26)),
         fish=M("fishm", (0.62, 0.66, 0.70)), armor=M("armor", (0.64, 0.44, 0.22), rough=0.38, clay=0.1),
         red=M("redcloth", (0.66, 0.16, 0.13)),
+        straw=M("straw", (0.88, 0.72, 0.38)), plank=M("plank", (0.50, 0.33, 0.18)),
+        swaddle=M("swaddle", (0.96, 0.94, 0.88)), babyskin=M("babyskin", (0.70, 0.50, 0.36)),
+        starm=M("starm", (1.0, 0.90, 0.55), emit=(1.0, 0.85, 0.45), strength=6.0, clay=0.1),
+        wing=M("wing", (0.97, 0.95, 0.90), rough=0.7),
     )
 
 
@@ -277,3 +281,63 @@ def p_armor(m, rng, W, kit, n, h=0.95):
 def p_tent(m, rng, W, kit, n, cloth="cloth2"):
     return [W.cone((0, 0, 0.45), 0.6, 0.02, 0.9, m[cloth], name=n + "_tent", bevel=0.02),
             kit.box(n + "_door", (0, -0.42, 0.2), (0.22, 0.12, 0.38), m["door"], 0.03)]
+
+
+# ---------------------------------------------------------------- the nativity
+def p_stable(m, rng, W, kit, n, w=1.7, d=1.0, h=1.15):
+    """An open wooden stable: back wall, corner posts, a sloped roof with straw on the floor."""
+    o = [kit.box(n + "_back", (0, d / 2, h / 2), (w, 0.1, h), m["plank"], 0.03),
+         kit.box(n + "_floor", (0, 0.05, 0.03), (w - 0.1, d - 0.1, 0.04), m["straw"], 0.01),
+         kit.box(n + "_roof", (0, 0.02, h + 0.1), (w + 0.25, d + 0.35, 0.08), m["roof"], 0.03)]
+    o[-1].rotation_euler.x = -0.18
+    for sx in (-1, 1):
+        o.append(kit.box(n + "_side", (sx * w / 2, d / 4, h / 2), (0.08, d / 2, h), m["plank"], 0.02))
+        o.append(W.rod((sx * w / 2, -d / 2 + 0.05, 0), (sx * w / 2, -d / 2 + 0.05, h + 0.02), 0.045, m["wood"],
+                       name=n + "_post"))
+    for i in range(14):
+        x, y = rng.uniform(-w / 2 + 0.1, w / 2 - 0.1), rng.uniform(-d / 2 + 0.05, d / 2 - 0.1)
+        o.append(W.ball((x, y, 0.03), rng.uniform(0.05, 0.09), m["straw"], scale=(1.6, 1.0, 0.4), seg=16,
+                        name=n + "_hay"))
+    return o
+
+
+def p_manger(m, rng, W, kit, n):
+    o = [kit.box(n + "_box", (0, 0, 0.2), (0.42, 0.24, 0.12), m["plank"], 0.02)]
+    for sx in (-1, 1):
+        o.append(W.rod((sx * 0.18, -0.1, 0), (sx * 0.18, -0.1, 0.22), 0.025, m["plank"], name=n + "_leg"))
+        o.append(W.rod((sx * 0.18, 0.1, 0), (sx * 0.18, 0.1, 0.22), 0.025, m["plank"], name=n + "_leg"))
+    for i in range(7):
+        o.append(W.ball((rng.uniform(-0.15, 0.15), rng.uniform(-0.07, 0.07), 0.27), 0.05, m["straw"],
+                        scale=(1.8, 0.8, 0.5), seg=16, name=n + "_hay"))
+    return o
+
+
+def p_baby(m, rng, W, kit, n):
+    """Baby Jesus, swaddled and propped up on the hay, looking out (-Y); origin under him."""
+    return [W.ball((0, 0.03, 0.08), 0.075, m["swaddle"], scale=(0.95, 0.85, 1.25), rot=(0.5, 0, 0), name=n + "_wrap"),
+            W.ball((0, 0.0, 0.175), 0.055, m["babyskin"], name=n + "_head"),
+            W.ball((0, 0.025, 0.19), 0.062, m["swaddle"], scale=(1.1, 0.9, 1.05), name=n + "_hood"),
+            W.ball((-0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, name=n + "_eye"),
+            W.ball((0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, name=n + "_eye"),
+            W.ball((0, -0.054, 0.163), 0.007, m["babyskin"], seg=10, name=n + "_nose")]
+
+
+def p_star(m, rng, W, kit, n, r=0.16):
+    """The star over Bethlehem: a warm glowing ball with four rays, facing the camera (-Y)."""
+    o = [W.ball((0, 0, 0), r, m["starm"], name=n + "_core")]
+    for i in range(4):
+        a = i * math.pi / 2
+        o.append(W.cone((math.sin(a) * r * 1.3, 0, math.cos(a) * r * 1.3), r * 0.6, 0.0, r * 2.2, m["starm"],
+                        rot=(0, a, 0), name=n + "_ray", bevel=0.0))
+    return o
+
+
+def p_wings(m, rng, W, kit, n):
+    """Soft clay wings, to stand behind the angel."""
+    o = []
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.2, 0.08, 0.95), 0.2, m["wing"], scale=(0.9, 0.25, 1.6), rot=(0, sx * 0.5, 0),
+                        name=n + "_wing"))
+        o.append(W.ball((sx * 0.3, 0.1, 0.72), 0.14, m["wing"], scale=(0.9, 0.25, 1.4), rot=(0, sx * 0.7, 0),
+                        name=n + "_wing"))
+    return o
