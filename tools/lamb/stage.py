@@ -96,6 +96,11 @@ PEOPLE = {  # robe, skin, + extras
     "woman3": dict(robe=(0.66, 0.36, 0.30), skin=(0.54, 0.35, 0.22), cloth=(0.88, 0.76, 0.52)),
     "shepherd": dict(robe=(0.40, 0.27, 0.17), skin=(0.60, 0.40, 0.26), cloth=(0.90, 0.86, 0.74), beard=True,
                      sash=(0.62, 0.22, 0.16), brows=True),
+    "soldier": dict(robe=(0.55, 0.30, 0.22), skin=(0.60, 0.40, 0.26), cloth="armor", beard=True, brows=True),
+    "king": dict(robe=(0.46, 0.18, 0.30), skin=(0.62, 0.42, 0.28), mantle="gold", hair=(0.20, 0.13, 0.08),
+                 beard=True, brows=True, sash="gold", necklace="gold"),
+    "giant": dict(robe="armor", skin=(0.62, 0.43, 0.30), cloth="armor", beard=True, brows=True,
+                  hair=(0.16, 0.10, 0.06), sash=(0.42, 0.26, 0.16)),
     "boy": dict(robe=(0.56, 0.48, 0.40), skin=(0.62, 0.42, 0.28), hair=(0.14, 0.09, 0.05), child=True, h=0.55),
     "girl": dict(robe=(0.70, 0.42, 0.40), skin=(0.60, 0.40, 0.26), hair=(0.18, 0.11, 0.06), child=True, h=0.55),
 }
@@ -202,7 +207,7 @@ def pose_person(p, c, t, seed):
     s = c["s"]
     p["root"].scale = (s, s, s)
     p["tilt"].rotation_euler = (-math.pi / 2 * c["lie"], 0, 0)
-    p["tilt"].location = (0, 0, 0.17 * c["lie"])
+    p["tilt"].location = (0, 0, 0.17 * abs(c["lie"]))   # lie < 0 falls forward, on the face
     h, kneel = p["h"], c["kneel"]
     p["robe"].scale = (1, 1, 1 - 0.5 * kneel)
     p["torso"].location = (0, 0, h * (1 - 0.5 * kneel))

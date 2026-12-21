@@ -25,7 +25,7 @@ def materials(W):
         thorn=M("thorn", (0.40, 0.28, 0.18)), sycamore=M("sycamore", (0.40, 0.55, 0.28)),
         water=M("water", (0.36, 0.62, 0.78), rough=0.25, clay=0.05), cloth2=M("cloth2", (0.94, 0.92, 0.86)),
         bread=M("bread", (0.82, 0.58, 0.30)), basketm=M("basketm", (0.66, 0.48, 0.26)),
-        fish=M("fishm", (0.62, 0.66, 0.70)), armor=M("armor", (0.55, 0.55, 0.52), rough=0.45, clay=0.1),
+        fish=M("fishm", (0.62, 0.66, 0.70)), armor=M("armor", (0.64, 0.44, 0.22), rough=0.38, clay=0.1),
         red=M("redcloth", (0.66, 0.16, 0.13)),
     )
 
@@ -251,3 +251,29 @@ def p_lion(m, rng, W, kit, n, lying=False):
 
 def p_sheep(m, rng, W, kit, n):
     return W.lamb(m, rng)
+
+
+# ---------------------------------------------------------------- armour and weapons (nothing sharp shown up close)
+def p_spear(m, rng, W, kit, n, top=1.2, bottom=-0.9):
+    """A long spear held upright, origin at the grip."""
+    return [W.rod((0, 0, bottom), (0, 0, top), 0.03, m["wood"], name=n + "_shaft"),
+            W.cone((0, 0, top + 0.08), 0.05, 0.0, 0.18, m["armor"], name=n + "_tip", bevel=0.0)]
+
+
+def p_sling(m, rng, W, kit, n):
+    """A shepherd's sling hanging from the hand: two cords and a little pouch."""
+    return [W.rod((0, 0, 0), (0.03, 0, -0.28), 0.008, m["thorn"], name=n + "_cord"),
+            W.rod((0, 0, 0), (-0.03, 0, -0.28), 0.008, m["thorn"], name=n + "_cord"),
+            W.ball((0, 0, -0.3), 0.04, m["basketm"], scale=(1.2, 0.8, 0.7), name=n + "_pouch")]
+
+
+def p_armor(m, rng, W, kit, n, h=0.95):
+    """King Saul's armour, far too big: a bronze coat and helmet that swallow a boy."""
+    return [W.cone((0, 0, h / 2), 0.36, 0.22, h, m["armor"], name=n + "_coat", bevel=0.04),
+            W.ball((0, 0, h + 0.16), 0.22, m["armor"], scale=(1, 1, 0.8), name=n + "_helm"),
+            W.cone((0, 0, h + 0.33), 0.03, 0.01, 0.12, m["armor"], name=n + "_crest", bevel=0.0)]
+
+
+def p_tent(m, rng, W, kit, n, cloth="cloth2"):
+    return [W.cone((0, 0, 0.45), 0.6, 0.02, 0.9, m[cloth], name=n + "_tent", bevel=0.02),
+            kit.box(n + "_door", (0, -0.42, 0.2), (0.22, 0.12, 0.38), m["door"], 0.03)]
