@@ -31,6 +31,8 @@ def materials(W):
         swaddle=M("swaddle", (0.96, 0.94, 0.88)), babyskin=M("babyskin", (0.70, 0.50, 0.36)),
         starm=M("starm", (1.0, 0.90, 0.55), emit=(1.0, 0.85, 0.45), strength=6.0, clay=0.1),
         wing=M("wing", (0.97, 0.95, 0.90), rough=0.7),
+        pig=M("pig", (0.93, 0.68, 0.64)), pig2=M("pig2", (0.80, 0.50, 0.48)),
+        mud=M("mud", (0.42, 0.30, 0.20), rough=0.6),
     )
 
 
@@ -341,3 +343,31 @@ def p_wings(m, rng, W, kit, n):
         o.append(W.ball((sx * 0.3, 0.1, 0.72), 0.14, m["wing"], scale=(0.9, 0.25, 1.4), rot=(0, sx * 0.7, 0),
                         name=n + "_wing"))
     return o
+
+
+def p_pig(m, rng, W, kit, n):
+    """A round clay pig about 0.4 tall, facing -Y."""
+    P, Q = m["pig"], m["pig2"]
+    o = [W.ball((0, 0.05, 0.24), 0.17, P, scale=(0.95, 1.4, 0.9), name=n + "_body"),
+         W.ball((0, -0.2, 0.3), 0.12, P, name=n + "_head"),
+         W.cone((0, -0.32, 0.28), 0.055, 0.05, 0.06, Q, rot=(math.pi / 2, 0, 0), name=n + "_snout", bevel=0.01)]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.07, -0.21, 0.42), 0.04, Q, scale=(1, 0.5, 1.3), rot=(0.4, sx * 0.3, 0), name=n + "_ear"))
+        o.append(W.ball((sx * 0.045, -0.3, 0.34), 0.016, m["pupil"], seg=12, name=n + "_eye"))
+        o.append(W.ball((sx * 0.018, -0.36, 0.28), 0.01, m["pupil"], seg=10, name=n + "_nostril"))
+        for y in (-0.09, 0.18):
+            o.append(W.rod((sx * 0.08, y, 0), (sx * 0.08, y, 0.16), 0.035, P, name=n + "_leg"))
+    o.append(W.ball((0, 0.28, 0.3), 0.025, Q, name=n + "_tail"))
+    return o
+
+
+def p_mud(m, rng, W, kit, n, r=0.9):
+    return [W.ball((0, 0, 0.0), r, m["mud"], scale=(1.0, 0.7, 0.03), name=n + "_mud")]
+
+
+def p_pouch(m, rng, W, kit, n):
+    """A small money pouch hanging from the hand, with a gold coin peeking out."""
+    return [W.ball((0, 0, -0.1), 0.075, m["chestwood"], scale=(1, 1, 1.1), name=n + "_bag"),
+            W.cone((0, 0, -0.02), 0.03, 0.045, 0.04, m["chestwood"], name=n + "_neck", bevel=0.01),
+            W.rod((0, 0, -0.035), (0, 0, 0.0), 0.012, m["thorn"], name=n + "_tie"),
+            W.cone((0.03, -0.05, -0.04), 0.03, 0.03, 0.008, m["gold"], rot=(1.2, 0, 0), name=n + "_coin", bevel=0.002)]
