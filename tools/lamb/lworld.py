@@ -2,7 +2,7 @@
 
 A hand-made clay diorama on a desk (same craft family as CuboLab, its own brand): rounded nativity-set
 people instead of cubes, and Pip the lamb as the host (red ribbon + brass bell).
-    python tools/lamb/style_frames.py OUT_DIR [--res 1080x1920] [--samples 64] [--only host,shepherd,story,den]
+    python tools/lamb/lworld.py OUT_DIR [--res 1080x1920] [--samples 64] [--only host,shepherd,story,den]
 """
 from __future__ import annotations
 
