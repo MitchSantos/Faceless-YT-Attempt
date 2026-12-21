@@ -48,7 +48,7 @@ def cine(a):
 
 def vhs(a):
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
-    lum = np.clip((lum - 0.02) * 2.2, 0, 1) ** 0.8
+    lum = np.clip((lum - 0.02) * 1.15, 0, 1) ** 1.1
     g = np.stack([lum * 0.35, lum * 1.0, lum * 0.45], 2)
     g = grain(g, 0.07, 3)
     g[::4] *= 0.82                               # scanlines
@@ -72,7 +72,7 @@ def vhs(a):
 def ink(a):
     red = (a[..., 0] > 0.35) & (a[..., 0] > a[..., 1] * 2.2)
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
-    lum = np.clip((lum - 0.03) * 2.4, 0, 1)
+    lum = np.clip((lum - 0.02) * 1.25, 0, 1) ** 1.2
     post = np.round(lum * 4) / 4                  # 5 flat ink tones
     img = Image.fromarray((lum * 255).astype(np.uint8))
     edges = np.asarray(img.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))).astype(np.float32) / 255
