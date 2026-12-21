@@ -75,7 +75,7 @@ EP = dict(
     ),
     keys=[
         # the hook: Jonah turns and runs from the city
-        ("1.0", "jonah", dict(face=PI2 + 0.9, sad=0.3), 0.3),
+        ("1.0", "jonah", dict(face=-PI2 + 0.55, sad=0.3), 0.3),
         ("1.3", "jonah", dict(x=SHORE[0] - 1.1, y=SHORE[1] + 0.1), "b1-0.1"),
         # (cut) God's call; he does not want to go
         ("b1", "jonah", dict(x=SHORE[0] + 0.2, y=SHORE[1] + 0.35, face=0.9, sad=0.0, head=(-0.35, 0, 0)), 0.05),
@@ -124,7 +124,7 @@ EP = dict(
         ("b8+0.5", "pip", dict(look=1.0, face=-0.5), 0.8),
     ],
     shots=[
-        ("b1", "@jonah", -70, 6, 2.6, 50, 0.06),
+        ("b1", "@jonah", -118, 6, 2.6, 50, 0.06),
         ("m:ship-0.6", "@jonah", -80, 4, 2.2, 55, 0.06),
         ("b2+0.2", (SHIP[0], SHIP[1], 0.6), -92, 10, 3.6, 40, 0.05),
         ("m:fault-0.3", (SHIP[0], SHIP[1], 0.6), -95, 8, 3.4, 40, 0.05),
