@@ -85,7 +85,7 @@ EP = dict(
                     ("bush", dict(at=(3.2, -1.1), thorns=False, r=0.35))]),
     cast=dict(
         jesus=dict(preset="jesus", x=BOAT[0] + RIDERS["jesus"], y=BOAT[1], z=SEAT_Z, face=-PI2 + 0.25, kneel=0.8,
-                   head=(0.45, 0, 0), eyes=1.0),
+                   head=(-0.35, 0, 0.2), eyes=1.0),
         d1=dict(preset="man4", x=BOAT[0] + RIDERS["d1"], y=BOAT[1], z=SEAT_Z, face=PI2 - 0.25, kneel=0.8),
         d2=dict(preset="man1", x=BOAT[0] + RIDERS["d2"], y=BOAT[1], z=SEAT_Z, face=-0.3, kneel=0.8),
         d3=dict(preset="man3", x=BOAT[0] + RIDERS["d3"], y=BOAT[1], z=SEAT_Z, face=0.3, kneel=0.8),
@@ -104,7 +104,7 @@ EP = dict(
         ("b1", "jesus", dict(kneel=0.8, head=(0, 0, 0), eyes=0.0, face=-0.2, joy=0.5), 0.05),
         ("b1", "d2", dict(joy=0.6), 0.05), ("b1", "d1", dict(joy=0.4), 0.05),
         ("m:lay-0.4", "jesus", dict(face=-PI2 + 0.25, joy=0.0), 0.5),
-        ("m:lay+0.2", "jesus", dict(head=(0.45, 0, 0), eyes=1.0), 0.8),
+        ("m:lay+0.2", "jesus", dict(head=(-0.35, 0, 0.2), eyes=1.0), 0.8),
         # the storm: waves up, clouds in, the boat tossed
         *weather("m:storm-0.6", up=True, dur=1.2),
         *(rocking(MARKS["storm"] - 0.6, MARKS["calm"] - 0.2) if MARKS else []),
@@ -140,12 +140,12 @@ EP = dict(
     ],
     shots=[
         ("m:asleep-1.6", (0.0, 0.2, 0.6), -90, 10, 3.8, 40, 0.05),
-        ("b1", "@jesus", -80, 6, 2.0, 55, 0.06),
+        ("b1", "@jesus", -105, 12, 1.9, 55, 0.06),
         ("m:lay-0.4", (0.0, 0.2, 0.55), -90, 12, 4.2, 40, 0.04),
         ("b2", "@jesus|d3", -82, 5, 2.4, 52, 0.06),
         ("m:crashed+0.6", (0.0, 0.2, 0.6), -95, 7, 3.8, 40, 0.05),
         ("b3", "@d1|d2", -85, 5, 2.6, 50, 0.05),
-        ("b4", "@d3|jesus", -88, 5, 2.4, 52, 0.05),
+        ("b4", "@d3|jesus", -100, 6, 2.6, 52, 0.05),
         ("m:calm-0.6", "@jesus", -92, -8, 2.4, 48, 0.05),
         ("b6", (0.0, 0.2, 0.6), -90, 10, 4.0, 40, 0.03),
         ("b7", "@jesus|d3", -80, 5, 2.3, 52, 0.05),

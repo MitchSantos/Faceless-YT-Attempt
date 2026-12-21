@@ -167,12 +167,14 @@ def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=No
         if hair and not child:
             hp.append(W.ball((0, 0.07, hz - 0.06), 0.16, hair_m, scale=(1.0, 0.75, 1.1), name=name + "_hairback"))
     fy = -0.165
-    eyes = []
+    eyes, sparks = [], []
     for sx in (-1, 1):
         e = W.ball((sx * 0.06, fy - 0.005, hz + 0.025), 0.032, mats["pupil"], scale=(0.9, 0.6, 1.15), seg=16,
                    name=name + "_eye")
         eyes.append(e)
-        hp += [e, W.ball((sx * 0.06 - 0.008, fy - 0.028, hz + 0.04), 0.007, mats["spark"], seg=10, name=name + "_spk")]
+        sp = W.ball((sx * 0.06 - 0.008, fy - 0.028, hz + 0.04), 0.007, mats["spark"], seg=10, name=name + "_spk")
+        sparks.append(sp)
+        hp += [e, sp]
     hp.append(W.ball((0, fy - 0.01, hz - 0.03), 0.028, skin_m, scale=(1, 1.1, 1.2), seg=16, name=name + "_nose"))
     if beard:
         bm = _m(mats, name + "_beard", beard_col) if beard_col else hair_m
@@ -195,7 +197,7 @@ def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=No
     tilt = empty(name + "_tilt", [robe_o, torso])     # lying down rotates here, about the feet
     root = empty(name, [tilt])
     return dict(kind="person", root=root, tilt=tilt, robe=robe_o, torso=torso, head=head, sh=sh, hands=hands,
-                eyes=eyes, brows=brow, h=h)
+                eyes=eyes, sparks=sparks, brows=brow, h=h)
 
 
 def pose_person(p, c, t, seed):
@@ -224,6 +226,9 @@ def pose_person(p, c, t, seed):
     closed = c["eyes"]
     for e in p["eyes"]:
         e.scale = (0.9, 0.6, max(0.08, 1.15 * bl * (1 - 0.45 * c["sad"]) * (1 - 0.9 * closed)))
+    shut = closed > 0.5 or bl < 1.0      # no catch-light floating over a closed or blinking eye
+    for sp in p.get("sparks", []):
+        sp.scale = (0.0, 0.0, 0.0) if shut else (1.0, 1.0, 1.0)
     for i, b in enumerate(p["brows"]):
         sx = -1 if i == 0 else 1
         b.rotation_euler = (0, sx * 0.45 * c["sad"] * (1 - c["joy"]), 0)
