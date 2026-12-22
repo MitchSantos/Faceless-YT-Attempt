@@ -192,7 +192,8 @@ def figure(M, loc):
             sph((x - 0.035, y - 0.125, 1.81), 0.011, M["eyes"])
 
 
-def build(look, rng):
+def build(look, rng, bare=False):
+    """bare: only camera, moon, sky and colour settings, for episodes that bring their own world."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     M = dict(bark=bark(), ground=ground(), stone=stone(), stone_dark=simple("sd", (0.02, 0.02, 0.02), 0.9),
@@ -201,36 +202,37 @@ def build(look, rng):
              paleskin=simple("pale", (0.62, 0.62, 0.60), 0.6),
              eyes=simple("eyes", (1, 1, 1), emit=(1.0, 0.92, 0.75) if look != "ink" else (1, 0.05, 0.02),
                          strength=6 if look != "dusk" else 0.0))
-    # ground with displacement
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 25, 0))
-    g = bpy.context.object
-    sub = g.modifiers.new("s", "SUBSURF")
-    sub.subdivision_type, sub.levels, sub.render_levels = "SIMPLE", 6, 6
-    tex = bpy.data.textures.new("gn", "CLOUDS")
-    tex.noise_scale = 1.4
-    dp = g.modifiers.new("d", "DISPLACE")
-    dp.texture, dp.strength = tex, 0.35
-    g.data.materials.append(M["ground"])
-    # path: a slightly paler, sunken strip
-    path = ground()
-    path.node_tree.nodes["Color Ramp"].color_ramp.elements[1].color = (0.075, 0.062, 0.045, 1)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.2, 20, 0.16))
-    p = bpy.context.object
-    p.scale = (1.6, 40, 1)
-    p.data.materials.append(path)
-    # trees: both sides of the path, thicker into the distance
-    for _ in range(120):
-        side = rng.choice((-1, 1))
-        x = side * rng.uniform(1.8, 14)
-        y = rng.uniform(1.0, 50)
-        tree(rng, x, y, M)
-    lantern(M, (1.7, 4.2))
-    figure(M, (0.35, 7.5))
-    # roots / rocks along the path
-    rock = simple("rock", (0.05, 0.048, 0.042), 0.9)
-    for _ in range(40):
-        sph((rng.uniform(-1.6, 1.9), rng.uniform(1.5, 25), 0.12), rng.uniform(0.05, 0.22), rock,
-            scale=(1.3, 1.0, 0.5))
+    if not bare:
+        # ground with displacement
+        bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 25, 0))
+        g = bpy.context.object
+        sub = g.modifiers.new("s", "SUBSURF")
+        sub.subdivision_type, sub.levels, sub.render_levels = "SIMPLE", 6, 6
+        tex = bpy.data.textures.new("gn", "CLOUDS")
+        tex.noise_scale = 1.4
+        dp = g.modifiers.new("d", "DISPLACE")
+        dp.texture, dp.strength = tex, 0.35
+        g.data.materials.append(M["ground"])
+        # path: a slightly paler, sunken strip
+        path = ground()
+        path.node_tree.nodes["Color Ramp"].color_ramp.elements[1].color = (0.075, 0.062, 0.045, 1)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0.2, 20, 0.16))
+        p = bpy.context.object
+        p.scale = (1.6, 40, 1)
+        p.data.materials.append(path)
+        # trees: both sides of the path, thicker into the distance
+        for _ in range(120):
+            side = rng.choice((-1, 1))
+            x = side * rng.uniform(1.8, 14)
+            y = rng.uniform(1.0, 50)
+            tree(rng, x, y, M)
+        lantern(M, (1.7, 4.2))
+        figure(M, (0.35, 7.5))
+        # roots / rocks along the path
+        rock = simple("rock", (0.05, 0.048, 0.042), 0.9)
+        for _ in range(40):
+            sph((rng.uniform(-1.6, 1.9), rng.uniform(1.5, 25), 0.12), rng.uniform(0.05, 0.22), rock,
+                scale=(1.3, 1.0, 0.5))
     # world + fog
     w = bpy.data.worlds.new("w")
     w.use_nodes = True
@@ -243,10 +245,11 @@ def build(look, rng):
     fnt.nodes.remove(fnt.nodes["Principled BSDF"])
     vol = fnt.nodes.new("ShaderNodeVolumePrincipled")
     fnt.links.new(vol.outputs["Volume"], fnt.nodes["Material Output"].inputs["Volume"])
-    bpy.ops.mesh.primitive_cube_add(location=(0, 22, 6))
-    fb = bpy.context.object
-    fb.scale = (22, 26, 6.5)
-    fb.data.materials.append(fm)
+    if not bare:
+        bpy.ops.mesh.primitive_cube_add(location=(0, 22, 6))
+        fb = bpy.context.object
+        fb.scale = (22, 26, 6.5)
+        fb.data.materials.append(fm)
     LOOK = {
         "cine": dict(sky=(0.010, 0.014, 0.024), sky_s=0.6, fog=0.016, fog_col=(0.50, 0.58, 0.72), moon=(1.3, (0.55, 0.65, 1.0)),
                      torch=900, exposure=1.0),

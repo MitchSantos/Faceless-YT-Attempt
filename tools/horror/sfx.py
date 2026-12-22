@@ -44,6 +44,18 @@ SFX = {
     "kitchen_clock": ("An old wooden wall clock ticking slowly in a silent farmhouse kitchen, close, no music", 10.0, 0.6),
     "cup_down": ("A ceramic cup set down slowly on a wooden table, single soft clink, close, no music", 1.5, 0.7),
     "blade_drag": ("A small curved iron blade sliding slowly through dry straw, one long soft scrape, close, no music", 3.0, 0.7),
+    "marsh_night": ("Southern salt marsh at night: tree frogs, crickets, gentle water lapping under a wooden walkway, one far heron, no music", 14.0, 0.5),
+    "walkway_steps": ("One person walking slowly on an old wooden boardwalk over water, boards creaking, close, no music", 6.0, 0.6),
+    "curtain_wind": ("Soft night wind coming in through an open window, thin curtains flapping gently, an old shutter creaking, no music", 8.0, 0.6),
+    "sill_climb": ("Something dragging itself slowly over a wooden window sill, long nails scratching dry wood, close, no music", 4.0, 0.7),
+    "bed_slide": ("Someone quickly sliding off an old iron bed onto wooden floorboards, bed springs squeaking, cloth, close, no music", 2.0, 0.7),
+    "bare_steps": ("Slow bare footsteps on creaking old floorboards, coming closer, then stopping, close, no music", 5.0, 0.7),
+    "broom_drop": ("A wooden broom falling flat onto wooden floorboards, one clack and a small bounce, close, no music", 1.5, 0.7),
+    "straw_pick": ("Dry straw pulled out of a broom one piece at a time, slow small crackles, very close, quiet, no music", 6.0, 0.7),
+    "broom_kick": ("A foot kicking a wooden broom that skids and spins across floorboards, close, no music", 1.5, 0.7),
+    "marsh_dawn": ("Early morning salt marsh: soft birdsong, a gentle breeze, water, peaceful, no music", 10.0, 0.5),
+    "bed_creak": ("Old iron bed springs groaning slowly under a heavy weight settling on top, close, no music", 3.0, 0.7),
+    "lamp_out": ("An oil lamp flame fluttering in a gust of wind and going out, soft puff, close, no music", 1.5, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

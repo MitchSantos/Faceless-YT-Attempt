@@ -59,12 +59,12 @@ def obj(name, bm, m, parent=None, shade=True):
     return o
 
 
-def loft(name, rings, m, parent, cap=True):
+def loft(name, rings, m, parent, cap=True, closed=True):
     bm = bmesh.new()
     vs = [[bm.verts.new(p) for p in r] for r in rings]
     n = len(rings[0])
     for a, b in zip(vs, vs[1:]):
-        for i in range(n):
+        for i in range(n if closed else n - 1):
             bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
     if cap:
         bm.faces.new(vs[-1])

@@ -253,10 +253,12 @@ class Chochin:
 
 
 def box(name, c, s, m, bevel=0.012, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=c, rotation=rot)
-    o = bpy.context.object
-    o.name, o.scale = name, s
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    me = bpy.data.meshes.new(name)                             # built directly: operators crawl once a scene holds hundreds of things
+    me.from_pydata([(i * s[0] / 2, j * s[1] / 2, k * s[2] / 2) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)], [],
+                   [(0, 1, 3, 2), (2, 3, 7, 6), (6, 7, 5, 4), (4, 5, 1, 0), (2, 6, 4, 0), (7, 3, 1, 5)])
+    o = bpy.data.objects.new(name, me)
+    o.location, o.rotation_euler = c, rot
+    bpy.context.scene.collection.objects.link(o)
     b = o.modifiers.new("b", "BEVEL")
     b.width, b.segments = min(bevel, min(s) * 0.3), 2
     o.data.materials.append(m)

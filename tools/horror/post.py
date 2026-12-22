@@ -75,6 +75,22 @@ def storm(a):
     return grain(vignette(a, 0.50), 0.030, 9)
 
 
+def haint(a):
+    """Moonlight on old blue paint: teal in the shadows, silver on top, the lamp stays amber."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * np.clip(glow - 0.45, 0, 1)
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.7, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.80, 1.05, 1.12]) * (1 - m) + np.array([0.93, 1.02, 1.05]) * m
+    a = (lum + (a - lum) * 1.08) * (cool * (1 - warm) + np.array([1.05, 0.98, 0.88]) * warm) + np.array([0.004, 0.010, 0.014])
+    return grain(vignette(a, 0.42), 0.030, 9)
+
+
 def noon(a):
     """White heat: bleached highlights that bloom, gold in the middle, shadows that stay warm."""
     small = a[::8, ::8]

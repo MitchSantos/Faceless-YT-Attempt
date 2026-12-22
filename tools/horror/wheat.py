@@ -110,7 +110,7 @@ def field(rng, keep, y0=-26, y1=118):
                 far.append((x, y, 0, rng.uniform(0.9, 1.12), rng.uniform(0, 6.283)))
         scatter("wheat", me, near), scatter("wheatfar", big, far)
     # the carpet of ears further out
-    top = D.mat("carpet", (0.60, 0.41, 0.15), 0.9, (0.42, 0.27, 0.085), 9, 1.0)
+    top = D.mat("carpet", (0.62, 0.42, 0.15), 0.9, (0.36, 0.225, 0.07), 1.3, 1.0)
     def f(u, v):
         x, y = -190 + 380 * u, 22 + 260 * v ** 1.6
         z = 0.90 + 0.045 * V.nz(x, y, 1.7) + 0.05 * V.nz(x, y, 0.12, 4) - 0.9 * (np.abs(x - 0.2) < 0.7) * (y < 90)
@@ -128,12 +128,14 @@ def field(rng, keep, y0=-26, y1=118):
     for k in range(120):
         a = rng.uniform(-1.25, 1.25)
         r = rng.uniform(190, 235)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1, location=(math.sin(a) * r, math.cos(a) * r, rng.uniform(0, 1.5)))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=1, location=(math.sin(a) * r, math.cos(a) * r, rng.uniform(0, 1.5)))
         o = bpy.context.object
         s = rng.uniform(2.5, 6)
         o.scale, o.name = (s * 1.6, s * 1.3, s), "hedge"
         for v in o.data.vertices:
-            v.co *= 1 + 0.35 * noise.noise(v.co * 2.2 + Vector((k, 0, 0)))
+            q = v.co + Vector((k * 3.1, 0, 0))
+            v.co *= 1 + 0.30 * noise.noise(q * 2.2) + 0.16 * noise.noise(q * 6) + 0.10 * noise.noise(q * 14)
+        o.data.shade_smooth()
         o.data.materials.append(hed)
 
 
@@ -155,6 +157,9 @@ def path(y0, y1):
         D.merged("clods", rk[k], [(0.2 + r.gauss(0, 0.30), r.uniform(y0, 30), 0.0, r.uniform(0.006, 0.022), r.uniform(0, 6), 0) for _ in range(420)])
 
 
+LOBES = [(0, 0, 5.3, 1.45), (1.35, 0.3, 4.6, 1.15), (-1.45, -0.2, 4.5, 1.20), (0.3, 1.4, 4.4, 1.2), (-0.2, -1.4, 4.2, 1.1), (0.5, -0.2, 6.2, 0.95), (-0.9, 0.7, 5.6, 0.95), (2.1, -0.5, 3.7, 0.75), (-2.2, 0.4, 3.6, 0.80), (0.9, -1.7, 3.6, 0.7)]
+
+
 def tree(x, y, rng, s=0.52):
     """One old lime tree with a full crown. Returns its objects (they lose their shadow when she comes)."""
     bark = D.mat("lbark", (0.20, 0.155, 0.115), 0.95, (0.12, 0.09, 0.066), 9, 1.0)
@@ -173,11 +178,10 @@ def tree(x, y, rng, s=0.52):
         bm.free()
         me.materials.append(lf)
         sp = []
-        while len(sp) < 620:
-            v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
-            if not 0.35 < v.length < 1 + 0.25 * noise.noise(v * 2.5):
-                continue
-            sp.append((x + v.x * 2.7, y + v.y * 2.7, 4.35 + v.z * 1.9, rng.uniform(0.8, 1.4), rng.uniform(0, 6.283)))
+        while len(sp) < 760:
+            lx, ly, lz, lr = rng.choice(LOBES)
+            v = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized() * rng.uniform(0.55, 1.0) ** 0.5
+            sp.append((x + lx + v.x * lr, y + ly + v.y * lr, lz + v.z * lr * 0.80, rng.uniform(0.8, 1.45), rng.uniform(0, 6.283)))
         p = scatter("lleaf", me, sp)
         o += [p, p.children[0]]
     return o
@@ -282,8 +286,8 @@ def _face(parent, hc, skin):
     """A still, sun-bleached face with shut eyes. Key 'smile' lifts the corners of the mouth, a little further than they should go."""
     def shape(sm):
         g = lambda x, z, cx, cz, sx, sz: math.exp(-((x - cx) / sx) ** 2 - ((z - cz) / sz) ** 2)    # noqa: E731
-        mz = lambda x: -0.495 + sm * (0.30 * min(abs(x), 0.5) ** 1.6 * 2.1 - 0.020)    # noqa: E731
-        wd = 0.20 + 0.20 * sm
+        mz = lambda x: -0.500 + sm * (0.98 * min(abs(x), 0.56) ** 3.3 + 0.03 * x - 0.010)    # noqa: E731
+        wd = 0.19 + 0.31 * sm
 
         def f(x, y, z):
             k = 1 - 0.27 * max(0, -z) ** 1.6
@@ -293,7 +297,7 @@ def _face(parent, hc, skin):
                 line = math.exp(-(x / wd) ** 4)
                 d += -0.17 * (g(x, z, 0.36, 0.10, 0.22, 0.14) + g(x, z, -0.36, 0.10, 0.22, 0.14)) + 0.095 * (g(x, z, 0.36, 0.055, 0.14, 0.075) + g(x, z, -0.36, 0.055, 0.14, 0.075))
                 d += 0.05 * (g(x, z, 0.36, 0.30, 0.27, 0.06) + g(x, z, -0.36, 0.30, 0.27, 0.06)) + 0.21 * g(x, z, 0, -0.19, 0.082, 0.095) + 0.11 * g(x, z, 0, 0.02, 0.065, 0.21)
-                d += (-0.05 + 0.10 * sm) * (g(x, z, 0.50, -0.26, 0.16, 0.15) + g(x, z, -0.50, -0.26, 0.16, 0.15))
+                d += (-0.05 + 0.13 * sm) * (g(x, z, 0.56, -0.24, 0.15, 0.13) + g(x, z, -0.56, -0.24, 0.15, 0.13)) - 0.055 * sm * (g(x, z, 0.50, -0.42, 0.05, 0.12) + g(x, z, -0.50, -0.42, 0.05, 0.12))
                 d += line * (0.050 * math.exp(-((z - m0 - 0.050) / 0.034) ** 2) + 0.056 * math.exp(-((z - m0 + 0.055) / 0.040) ** 2) - 0.065 * math.exp(-((z - m0) / 0.014) ** 2))
                 d += 0.06 * g(x, z, 0, -0.80, 0.22, 0.12)
                 ex = lambda s_: math.exp(-((x - s_ * 0.36) / 0.155) ** 4) * math.exp(-((z - 0.020 + 0.9 * (x - s_ * 0.36) ** 2) / 0.016) ** 2)    # noqa: E731
@@ -399,17 +403,17 @@ class Lady:
             for j in range(34):
                 k = j / 33
                 c = Vector((s * (0.02 + 0.045 * k), -0.01 - 0.025 * k, 0.02 - 0.60 * k))
-                rr = 0.058 - 0.014 * k + 0.030 * max(0, k - 0.35) + 0.004 * math.sin(k * 40)
-                if j < 5:
-                    rr *= math.sin(math.pi / 2 * (j + 0.4) / 5)
-                if j > 30:
-                    rr *= 0.74
-                rs.append([(c.x + math.cos(q) * rr * (1 + 0.05 * math.sin(3 * q + k * 14)), c.y + math.sin(q) * rr * (1 + 0.05 * math.sin(3 * q + k * 14)), c.z) for q in [2 * math.pi * i / 40 for i in range(40)]])
+                rr = 0.060 - 0.016 * k + 0.034 * max(0, k - 0.35)
+                if j < 7:
+                    rr *= math.sin(math.pi / 2 * (j + 0.4) / 7) ** 0.7
+                rr *= 1 - 0.36 * max(0, (k - 0.90) / 0.10) ** 1.5
+                pl = 0.045 + 0.05 * max(0, k - 0.6) + 0.05 * max(0, 0.25 - k)
+                rs.append([(c.x + math.cos(q) * rr * (1 + pl * math.sin(11 * q + 1.2 * math.sin(k * 5)) + 0.05 * math.sin(2 * q + k * 5)), c.y + math.sin(q) * rr * (1 + pl * math.sin(11 * q + 1.2 * math.sin(k * 5)) + 0.05 * math.sin(2 * q + k * 5)), c.z) for q in [2 * math.pi * i / 110 for i in range(110)]])
             D.loft("n_sleeve", rs, cl, a)
             c = Vector((s * 0.065, -0.035, -0.565))
             D.loft("n_cuff", [[(c.x + math.cos(q) * 0.0415, c.y + math.sin(q) * 0.0415, c.z - 0.012 * k) for q in [2 * math.pi * i / 40 for i in range(40)]] for k in range(4)], red, a, cap=False)
             if s < 0:                                          # her right hand: the sickle
-                h = E("n_hand", (c.x, c.y - 0.012, c.z - 0.175), a)
+                h = E("n_hand", (c.x - 0.034, c.y - 0.010, c.z - 0.150), a)
                 h.matrix_basis = Matrix.Translation(h.location) @ Matrix(((0, -1, 0), (-1, 0, 0), (0, 0, -1))).to_4x4()
                 P.fist(h, (0.50, 0.40, 0.33))
                 for o in list(h.children):
@@ -417,6 +421,12 @@ class Lady:
                         bpy.data.objects.remove(o)
                     else:
                         o.name = "n_fist"
+                        bm = bmesh.new()                       # hand only: her arm is inside the sleeve
+                        bm.from_mesh(o.data)
+                        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.105], context="VERTS")
+                        bm.to_mesh(o.data)
+                        bm.free()
+                D.tube("n_wrist", [c + Vector((0.004, 0.0, 0.030)), c + Vector((0.006, -0.004, -0.020)), c + Vector((0.013, -0.006, -0.066))], 0.0235, skin, a)
                 sickle(h)
             else:
                 w = c + Vector((0, 0, -0.01))
@@ -432,6 +442,19 @@ class Lady:
         D.tube("n_neck", [Vector((0, 0.0, -0.10)), Vector((0, -0.006, 0.0)), Vector((0, -0.016, 0.075))], 0.046, skin, self.head)
         self.key, self.fac = _face(self.head, hc, skin)
         _hood(self.head, hc + Vector((0, 0.012, 0.012)), kc)
+        rows = []
+        for i in range(26):
+            u = i / 25
+            row = []
+            for j in range(70):
+                a = (-1 + 2 * j / 69) * 1.62
+                f = 1 + (0.016 + 0.020 * u) * math.sin(a * 10 + 0.8 * math.sin(u * 3)) + 0.02 * noise.noise((a * 2, u * 2, 7))
+                p = 0.46 + 0.80 * min(1, u * 1.35)
+                x_, y_ = math.sin(a) * math.sin(p) * 0.099 * f, -math.cos(a) * math.sin(p) * (0.121 + 0.010 * u) * f
+                z_ = math.cos(p) * 0.150 - 0.094 * max(0, u - 0.45) / 0.55 + 0.004 * math.sin(a * 7)
+                row.append(hc + Vector((0, 0.010, 0.010)) + Vector((x_, y_ - 0.012 * u, z_)))
+            rows.append(row)
+        D.loft("n_veil", rows, kc, self.head, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
         self.feet = []
         for s in (-1, 1):
             f = E("n_foot", (s * 0.085, 0, 0), self.root)
@@ -497,6 +520,7 @@ def house(y, rng, sc):
                                                           (-w / 2 - 0.5, 0.65, 2.52), (w / 2 + 0.5, 0.65, 2.52), (-w / 2 - 0.5, -dp / 2, 5.2), (w / 2 + 0.5, -dp / 2, 5.2), (-w / 2 - 0.5, -dp - 0.8, 2.52), (w / 2 + 0.5, -dp - 0.8, 2.52))]
     for q in ((6, 7, 9, 8), (8, 9, 11, 10), (0, 1, 7, 6), (0, 2, 3, 1), (2, 4, 5, 3), (4, 10, 11, 5), (0, 6, 8, 2), (2, 8, 10, 4), (1, 3, 9, 7), (3, 5, 11, 9)):
         bm.faces.new([v[i] for i in q])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     D.obj("h_thatch", bm, rf, shade=False)
     bm = bmesh.new()
     for _ in range(3600):
@@ -542,7 +566,7 @@ def house(y, rng, sc):
     brs.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.9
     fy = ky - 0.112
     D.loft("k_dial", [[(kx + math.cos(t) * r, fy - e, kz + 0.02 + math.sin(t) * r) for t in [2 * math.pi * i / 72 for i in range(72)]] for r, e in ((0.128, 0.0), (0.128, 0.006), (0.001, 0.006))], fc, None)
-    D.tube("k_bezel", [Vector((kx + 0.130 * math.cos(t), fy - 0.006, kz + 0.02 + 0.130 * math.sin(t))) for t in [2 * math.pi * i / 40 for i in range(41)]], 0.0062, brs, None)
+    D.loft("k_bezel", [[(kx + math.cos(t) * r, fy - e, kz + 0.02 + math.sin(t) * r) for t in [2 * math.pi * i / 120 for i in range(120)]] for r, e in ((0.137, 0.0), (0.137, 0.007), (0.133, 0.0105), (0.128, 0.0085), (0.125, 0.006))], brs, None, cap=False)
     for k, t in enumerate(("XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI")):
         cu = bpy.data.curves.new("k_num", "FONT")
         cu.body, cu.size, cu.align_x, cu.align_y, cu.extrude, cu.offset = t, 0.034, "CENTER", "CENTER", 0.0004, 0.0006
@@ -597,16 +621,16 @@ def _grandmother(x, y, wood, sc):
     """She sits at the table with her back to us, facing the door (+Y). Returns the arm that holds the cup."""
     wl = D.mat("g_shawl", (0.105, 0.080, 0.075), 1.0, (0.060, 0.045, 0.045), 55, 1.0)
     sk = D.mat("g_skirt", (0.060, 0.070, 0.095), 1.0, (0.036, 0.042, 0.058), 12, 0.6)
-    ks = D.mat("g_kerchief", (0.30, 0.075, 0.060), 0.95, (0.44, 0.30, 0.20), 34, 0.3)
+    ks = D.mat("g_kerchief", (0.27, 0.060, 0.050), 0.95, (0.20, 0.045, 0.042), 34, 0.3)
     skin = D.mat("g_skin", (0.40, 0.27, 0.19), 0.7, (0.31, 0.20, 0.14), 60, 0.5)
     root = bpy.data.objects.new("grandma", None)
     root.matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.pi, 4, "Z")         # local -Y is her front
     sc.collection.objects.link(root)
     for sx in (-1, 1):
-        for sy in (-0.17, 0.19):
-            D.tube("g_chair", [Vector((sx * 0.20, sy, 0)), Vector((sx * 0.20, sy, 0.22)), Vector((sx * 0.20, sy, 0.43))], 0.018, wood, root)
+        for sy, wx in ((-0.10, 0.13), (0.19, 0.20)):
+            D.tube("g_chair", [Vector((sx * wx, sy, 0)), Vector((sx * wx, sy, 0.22)), Vector((sx * wx, sy, 0.42))], 0.016, wood, root)
         D.tube("g_chair", [Vector((sx * 0.20, 0.19, 0.43)), Vector((sx * 0.20, 0.215, 0.68)), Vector((sx * 0.195, 0.255, 0.94))], 0.018, wood, root)
-    o = V.box("g_seat", (0, 0.01, 0.44), (0.46, 0.44, 0.03), wood, 0.01)
+    o = V.box("g_seat", (0, 0.055, 0.435), (0.37, 0.30, 0.028), wood, 0.01)
     o.parent = root
     for zz in (0.62, 0.76, 0.89):
         o = V.box("g_slat", (0, 0.205 + 0.05 * (zz - 0.5) / 0.44 + 0.008, zz), (0.40, 0.016, 0.055), wood, 0.005, (-0.10, 0, 0))
@@ -644,8 +668,7 @@ def _grandmother(x, y, wood, sc):
     hd.location, hd.parent = (0, -0.115, 1.19), root
     sc.collection.objects.link(hd)
     D.tube("g_neck", [Vector((0, 0.03, -0.06)), Vector((0, 0.0, 0.0)), Vector((0, -0.02, 0.06))], 0.048, skin, hd)
-    f = D.face_mesh(Vector((0, -0.02, 0.125)), skin, hd)
-    f.name = "g_face"
+    _face(hd, Vector((0, -0.020, 0.125)), skin)
     _hood(hd, Vector((0, -0.010, 0.135)), ks, brim=0.0, s=0.94, seed=4)
     arms = []
     for s in (-1, 1):
@@ -662,6 +685,11 @@ def _grandmother(x, y, wood, sc):
         D.tube("g_wrist", [Vector((-s * 0.072, -0.22, 0)), Vector((-s * 0.082, -0.250, 0.002)), Vector((-s * 0.090, -0.275, 0.004))], 0.022, skin, el)
         c = Vector((-s * 0.100, -0.315, 0.006))
         D.tube("g_palm", [Vector((-s * 0.088, -0.268, 0.004)), c, c + Vector((-s * 0.004, -0.030, 0.0))], 0.027, skin, el)
+        if s > 0:                                              # the free hand lies on the cloth
+            for q in range(4):
+                b = c + Vector((-0.030 + 0.0165 * q, -0.030, -0.004))
+                D.tube("g_finger", [b, b + Vector((0, -0.034, 0.003)), b + Vector((0, -0.066 - 0.008 * (q in (1, 2)), -0.012))], 0.0082, skin, el)
+            D.tube("g_thumb", [c + Vector((-0.022, 0.018, -0.004)), c + Vector((-0.046, -0.010, -0.006)), c + Vector((-0.050, -0.036, -0.012))], 0.0092, skin, el)
         arms.append((sh, el))
     # the cup in her right hand (local +X is her left; the hand on the door side of the table)
     sh, el = arms[0]
