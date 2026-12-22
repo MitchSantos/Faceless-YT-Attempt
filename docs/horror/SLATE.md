@@ -2,7 +2,8 @@
 
 Pace (owner, Dec 22, 2026): one video a day. The owner lets Claude pick and approve the stories, and wants all three channels
 scheduled through Dec 28; after that the three are filled together, one of each, always level. A fourth channel comes later (the owner picks it).
-Slot: 9 pm Eastern (02:00Z the next day). EP01 to EP07 = nights Dec 22 to 28.
+Slot: 7 pm Eastern = 4 pm Pacific (00:00Z the next day). The owner's rule: post when most people in the US are scrolling YouTube, not when
+the genre feels right. Buffer's 1.8M-video study: Shorts do best at 4, 6 and 7 pm local. EP01 to EP07 = Dec 22 to 28.
 Told stories and decision videos alternate. Each one: a different place and its own colour theme. The rule comes from real folklore,
 checked in more than one source. Before an episode in a new world is built: story card, then style frames, then the owner's yes.
 
