@@ -538,6 +538,8 @@ class Stage:
             self.ep["each"](self, t)
             bpy.context.view_layer.update()
         self.camera(t)
+        if self.ep.get("after"):                          # an episode's own lens: the dark, a blur
+            self.ep["after"](self, t)
         pts = {}
         for name, a in self.A.items():
             if a["kind"] == "person":

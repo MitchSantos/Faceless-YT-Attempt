@@ -13,6 +13,8 @@ SFX = {
     "shofar_short": ("One ram's horn shofar, a short clear call outdoors, no music", 1.4, 0.6),
     "crowd_shout": ("A big crowd of men, women and children gives one long joyful victory shout outdoors, no words, no music", 2.4, 0.6),
     "wall_fall": ("A huge ancient stone wall collapses: deep rumble, big blocks tumbling and thudding on the ground, then dust settling, no screams, no music", 4.0, 0.6),
+    "fire_roar": ("A huge brick furnace roaring up: a deep whoosh as the fire grows, then strong crackling flames, no music, no voices", 4.0, 0.6),
+    "crowd_walk": ("A big friendly crowd walking past on a dirt road, many sandaled footsteps, excited murmuring voices with no clear words, outdoors, no music", 4.0, 0.6),
 }
 
 for n, (text, dur, infl) in SFX.items():

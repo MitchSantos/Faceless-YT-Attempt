@@ -42,7 +42,7 @@ def materials(W):
         sand=M("sand", (0.90, 0.76, 0.50)), soil=M("soil", (0.36, 0.24, 0.16)), soil2=M("soil2", (0.46, 0.31, 0.20)), rainm=M("rainm", (0.80, 0.88, 0.96), rough=0.3, clay=0), iron=M("iron", (0.42, 0.42, 0.44), rough=0.45),
         reed=M("reed", (0.45, 0.55, 0.26)), reedtop=M("reedtop", (0.42, 0.27, 0.16)), palmleaf=M("palmleaf", (0.34, 0.52, 0.26)), sandstone=M("sandstone", (0.86, 0.72, 0.50)), pitch=M("pitch", (0.13, 0.09, 0.07), rough=0.45),
         petal=M("petal", (0.95, 0.62, 0.60)), petal2=M("petal2", (0.98, 0.88, 0.70)), linen=M("linen", (0.95, 0.92, 0.86)), grape=M("grape", (0.36, 0.16, 0.36), rough=0.5),
-        mouth=M("mouth", (0.18, 0.08, 0.08), rough=0.9), eyewhite=M("eyewhite", (0.97, 0.96, 0.92)),
+        shine=M("shine", (1.0, 0.95, 0.84), emit=(1.0, 0.86, 0.60), strength=0.55, clay=0.3), mouth=M("mouth", (0.18, 0.08, 0.08), rough=0.9), eyewhite=M("eyewhite", (0.97, 0.96, 0.92)),
     )
 
 
@@ -1936,3 +1936,151 @@ def p_parade(m, rng, W, kit, n, R=2.36, s=0.30, only=None):
 def p_finger(m, rng, W, kit, n, col=(0.58, 0.38, 0.24)):
     """One raised finger, for "hush"."""
     return [W.ball((0, -0.030, 0.060), 1.0, W.M(n + "_skin", col), scale=(0.020, 0.020, 0.075), seg=18, name=n + "_finger")]
+
+
+# ---------------------------------------------------------------- Babylon
+def p_kiln(m, rng, W, kit, n, R=1.62, H=2.55, ow=1.06, spring=0.78, power=13.0):
+    """A beehive furnace of clay bricks, open in front (-y), hot inside. kiln.0 light sits deep in its belly."""
+    bm = [W.M(n + "_brick%d" % i, c) for i, c in enumerate(((0.66, 0.36, 0.22), (0.58, 0.30, 0.19), (0.72, 0.43, 0.27)))]
+    mortar, hot = W.M(n + "_mortar", (0.40, 0.27, 0.20)), W.M(n + "_hot", (0.42, 0.10, 0.03), emit=(1.0, 0.16, 0.02), strength=0.30, clay=0.2)
+    rad = lambda z: R * math.sqrt(max(0.02, 1 - (z / (H * 1.03)) ** 2.7))    # noqa: E731
+    top = lambda x: spring + 0.92 * math.sqrt(max(0.0, ow * ow - x * x))    # noqa: E731
+    gone = lambda x, y, z, g=0.0: y < 0 and abs(x) < ow + g and z < top(x * ow / (ow + g)) + g    # noqa: E731
+    vs, fs, k = [], [], [[], [], []]
+    rows, bh = 15, H * 0.955 / 15
+    for j in range(rows):                                       # the bricks, course by course
+        z, r = bh * (j + 0.5), rad(bh * (j + 0.5))
+        lean = math.atan2(rad(bh * j) - rad(bh * (j + 1)), bh)
+        c = max(7, int(2 * math.pi * r / 0.40))
+        for i in range(c):
+            a = 2 * math.pi * (i + 0.5 * (j % 2)) / c + rng.gauss(0, 0.006)
+            w = 2 * math.pi * r / c * 0.485
+            if any(gone((r) * math.sin(a + q * w / r), -r * math.cos(a), z + e, 0.05) for q in (-0.85, 0, 0.85) for e in (-0.4 * bh, 0.3 * bh)):
+                continue
+            k[rng.randrange(3)].append((r + rng.gauss(0, 0.008), a, z, w, bh * 0.445, lean, rng.gauss(0, 0.02)))
+    o = []
+    for q, mt in zip(k, bm):
+        vs, fs = [], []
+        for r, a, z, w, hh, lean, tw in q:
+            u, v, t = Vector((math.sin(a), -math.cos(a), 0)), Vector((math.cos(a), math.sin(a), 0)), Vector((0, 0, 1))
+            u, t = u * math.cos(lean) + t * math.sin(lean), t * math.cos(lean) - u * math.sin(lean)
+            c, s0 = Vector((r * math.sin(a), -r * math.cos(a), z)), len(vs)
+            for i in range(8):
+                x, y, e = (1 if i & 1 else -1), (1 if i & 2 else -1), (1 if i & 4 else -1)
+                vs.append(tuple(c + v * (w * x + tw * e * 0.3) + u * 0.085 * y + t * (hh * e + tw * x * 0.4)))
+            fs += [tuple(s0 + i for i in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
+        b = _mesh(W, n + "_bricks", vs, fs, mt)
+        e = b.modifiers.new("b", "BEVEL")
+        e.width, e.segments = 0.022, 3
+        o.append(b)
+    for name, d, mt in (("_mortarshell", -0.03, mortar), ("_hotshell", -0.17, hot)):
+        nt, nz, vs, fs = 96, 40, [], []
+        P = [[((rad(H * 0.955 * j / nz) + d) * math.sin(2 * math.pi * i / nt), -(rad(H * 0.955 * j / nz) + d) * math.cos(2 * math.pi * i / nt), H * 0.955 * j / nz) for i in range(nt)] for j in range(nz + 1)]
+        vs = [p for r in P for p in r]
+        for j in range(nz):
+            for i in range(nt):
+                q = [P[j][i], P[j][(i + 1) % nt], P[j + 1][(i + 1) % nt], P[j + 1][i]]
+                c = [sum(p[a] for p in q) / 4 for a in range(3)]
+                if not gone(*c, 0.085):
+                    fs.append((j * nt + i, j * nt + (i + 1) % nt, (j + 1) * nt + (i + 1) % nt, (j + 1) * nt + i))
+        o.append(_mesh(W, n + name, vs, fs, mt))
+    arch = []                                                   # the ring of stones round the mouth, thick enough to hide the edges
+    jamb = [(sx * (ow + 0.10), spring * (i + 0.5) / 4, 0.0) for sx in (-1, 1) for i in range(4)]
+    ring = [((ow + 0.10) * math.cos(a), spring + 0.92 * (ow + 0.10) * math.sin(a), a) for a in (math.pi * (i + 0.5) / 13 for i in range(13))]
+    for i, (x, z, a) in enumerate(jamb + ring):
+        y = -math.sqrt(max(0.05, rad(z) ** 2 - min(abs(x), rad(z) * 0.97) ** 2))
+        b = kit.box(n + "_arch", (x, y + 0.12, z), (0.25, 0.52, spring / 4 - 0.015) if i < 8 else (0.25, 0.52, 0.262), bm[i % 3], 0.03)
+        b.rotation_euler = (0, 0 if i < 8 else -a, 0)
+        b.location.z = z
+        arch.append(b)
+    bpy.context.view_layer.update()
+    o.append(_merge(W, n + "_archring", arch))
+    zt = H * 0.955                                              # the mouth on top
+    o.append(_lathe(W, n + "_rim", [(rad(zt) + 0.03, zt - 0.10), (rad(zt) + 0.09, zt - 0.04), (rad(zt) + 0.09, zt + 0.10), (rad(zt) - 0.02, zt + 0.13), (rad(zt) - 0.10, zt + 0.06), (rad(zt) - 0.12, zt - 0.10)], bm[1], 48))
+    o.append(kit.box(n + "_step", (0, -R - 0.05, 0.03), (2.7, 0.75, 0.06), m["sandstone"], 0.02))
+    o.append(_balls(W, n + "_embers", [((rng.uniform(-1.0, 1.0), rng.uniform(-0.9, 0.9), 0.02), (rng.uniform(0.05, 0.10),) * 3, None) for _ in range(60)], W.M(n + "_ember", (0.9, 0.3, 0.1), emit=(1.0, 0.28, 0.05), strength=1.3, clay=0.1)))
+    for i, (p, e, s) in enumerate((((0, 0.35, 1.0), power, 0.35), ((0, -1.05, 0.35), power * 0.55, 0.25))):
+        d = bpy.data.lights.new(n + "_light", "POINT")
+        d.energy, d.color, d.shadow_soft_size = e, (1.0, 0.44, 0.13), s
+        L = bpy.data.objects.new(n + "_light", d)
+        bpy.context.collection.objects.link(L)
+        L.location = p
+        o.append(L)
+    return o
+
+
+def p_fire(m, rng, W, kit, n, spots=((0, 0, 1),)):
+    """Big soft tongues of flame: spots = [(x, y, height)]. An episode's `each` makes them dance."""
+    o, a, b = [], W.M("bigflame", (1.0, 0.34, 0.05), emit=(1.0, 0.20, 0.010), strength=0.75, clay=0.1), W.M("bigflame2", (1.0, 0.62, 0.06), emit=(1.0, 0.50, 0.03), strength=1.0, clay=0)
+    for i, (x, y, h) in enumerate(spots):
+        bend, ph = rng.uniform(-0.10, 0.10), rng.uniform(0, 6)
+        for q, mt in ((1.0, a), (0.60, b)):
+            prof = ((0.03, 0.0), (0.125, 0.05), (0.165, 0.17), (0.150, 0.33), (0.105, 0.52), (0.060, 0.72), (0.026, 0.89), (0.002, 1.0))
+            f = _lathe(W, n + "_t%02d" % i, [(r * (0.75 + 0.25 * h) * (1.0 if q == 1 else 0.70), z * h * q) for r, z in prof], mt, 22)
+            for v in f.data.vertices:
+                u = v.co.z / h
+                v.co.x += bend * u * u + 0.045 * h * math.sin(4.4 * u + ph) * u
+                v.co.y += 0.03 * h * math.sin(3.7 * u + ph + 1) * u - (0.045 if q < 1 else 0)
+            f.location = (x, y, 0)
+            o.append(f)
+    return o
+
+
+def p_colossus(m, rng, W, kit, n):
+    """The golden image: a king as tall as a house, on a stone block."""
+    g = W.M(n + "_gold", (0.86, 0.47, 0.07), rough=0.30, emit=(0.9, 0.45, 0.05), strength=0.06, clay=0.12)
+    o = [kit.box(n + "_base", (0, 0, 0.17), (1.30, 1.05, 0.34), m["sandstone"], 0.03), kit.box(n + "_base2", (0, 0, 0.41), (1.05, 0.82, 0.16), m["marble"], 0.02),
+         _lathe(W, n + "_robe", [(0.36, 0.48), (0.375, 0.52), (0.335, 0.80), (0.300, 1.30), (0.290, 1.62), (0.330, 1.92), (0.345, 2.06), (0.290, 2.20), (0.140, 2.30)], g, 44),
+         W.ball((0, 0, 2.14), 0.30, g, scale=(1.45, 0.86, 0.62), name=n + "_chest"), W.ball((0, -0.02, 2.58), 0.235, g, scale=(0.95, 0.95, 1.12), name=n + "_face"),
+         _lathe(W, n + "_crown", [(0.236, 2.64), (0.252, 2.68), (0.250, 2.75), (0.225, 2.77), (0.235, 3.02), (0.262, 3.08), (0.10, 3.11)], g, 40)]
+    o.append(kit.box(n + "_beard", (0, -0.17, 2.30), (0.25, 0.14, 0.34), g, 0.04))
+    o += [kit.box(n + "_curl", (0, -0.243, 2.42 - 0.055 * i), (0.235, 0.022, 0.030), g, 0.010) for i in range(5)]
+    for z in (0.70, 0.86, 1.70):
+        o.append(_lathe(W, n + "_hem", [(0.345 if z < 1 else 0.300, z), (0.372 if z < 0.8 else 0.355 if z < 1 else 0.318, z + 0.012), (0.372 if z < 0.8 else 0.355 if z < 1 else 0.318, z + 0.05), (0.34 if z < 1 else 0.30, z + 0.062)], g, 44))
+    for sx in (-1, 1):
+        o += [W.rod((sx * 0.42, 0, 2.12), (sx * 0.435, -0.05, 1.62), 0.095, g, name=n + "_uparm"), W.rod((sx * 0.435, -0.05, 1.62), (sx * 0.16, -0.36, 1.66), 0.080, g, name=n + "_forearm"), W.ball((sx * 0.13, -0.38, 1.66), 0.095, g, name=n + "_fist"),
+              W.ball((sx * 0.085, -0.225, 2.63), 0.034, g, scale=(1.25, 0.6, 0.8), name=n + "_eye"), W.ball((sx * 0.19, 0.03, 2.46), 0.12, g, scale=(0.75, 0.9, 1.5), name=n + "_hairside"), W.ball((sx * 0.13, -0.33, 0.52), 0.085, g, scale=(0.9, 1.5, 0.55), name=n + "_toe")]
+    o.append(W.ball((0, -0.262, 2.565), 0.036, g, scale=(0.85, 1.0, 1.5), name=n + "_nose"))
+    return o
+
+
+def p_harp(m, rng, W, kit, n):
+    """A small harp held against the chest."""
+    pts = [(0.02 + 0.20 * math.sin(a * 0.5) * 1.05, 0, -0.17 + 0.40 * (a / math.pi)) for a in (math.pi * i / 12 for i in range(13))]
+    arm = [((0.24 * (i / 8)), 0, 0.23 + 0.05 * math.sin(math.pi * i / 8)) for i in range(9)]
+    return [_tubes(W, n + "_bow", [(a, b, 0.022) for a, b in zip(pts, pts[1:])], m["chestwood"]), _tubes(W, n + "_neck", [((x - 0.02, y, z), (p - 0.02, q, r), 0.018) for (x, y, z), (p, q, r) in zip(arm, arm[1:])], m["gold"]),
+            _tubes(W, n + "_strings", [((0.02 + 0.028 * i, 0, 0.245), (pts[min(12, 2 + i)][0] + 0.002, 0, pts[min(12, 2 + i)][2]), 0.0035) for i in range(7)], m["linen"])]
+
+
+def p_drum(m, rng, W, kit, n):
+    """A hand drum, held flat."""
+    return [_lathe(W, n + "_wood", [(0.150, -0.045), (0.160, -0.04), (0.160, 0.04), (0.150, 0.045)], m["chestwood"], 36), _lathe(W, n + "_skin", [(0.146, 0.044), (0.150, 0.052), (0.02, 0.056)], m["linen"], 36),
+            _balls(W, n + "_jingles", [((0.165 * math.cos(a), 0.165 * math.sin(a), 0), (0.018, 0.018, 0.010), None) for a in (2 * math.pi * i / 9 for i in range(9))], m["gold"])]
+
+
+def p_cloak(m, rng, W, kit, n, col=(0.30, 0.23, 0.18), h=0.62):
+    """An old cloak round the shoulders, open in front; origin at the wearer's shoulders."""
+    nu, nv, vs = 48, 14, []
+    for j in range(nv + 1):
+        v = j / nv
+        for i in range(nu + 1):
+            a = math.radians(54 + 252 * i / nu)
+            r = 0.235 + 0.175 * v ** 0.8 + 0.020 * v * math.sin(a * 9 + 2 * v) + 0.010 * v * math.sin(a * 17)
+            vs.append((r * math.sin(a), -r * math.cos(a) * 0.95 + 0.015, 0.075 - 0.02 * math.cos(a) - h * v * (1 + 0.03 * math.sin(a * 5))))
+    fs = [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)]
+    o = _mesh(W, n + "_cloth", vs, fs, W.M(n + "_wool", col))
+    q = o.modifiers.new("t", "SOLIDIFY")
+    q.thickness = 0.022
+    s = o.modifiers.new("s", "SUBSURF")
+    s.levels = s.render_levels = 1
+    return [o] + [kit.box(n + "_patch", (r * math.sin(a), -r * math.cos(a) * 0.95 + 0.015, z), (0.11, 0.012, 0.10), W.M(n + "_patchm%d" % i, c), 0.006) for i, (a, r, z, c) in enumerate(())]
+
+
+def p_begbowl(m, rng, W, kit, n, coins=1):
+    """A wooden bowl for coins."""
+    o = [_lathe(W, n + "_wood", [(0.045, 0.0), (0.060, 0.004), (0.105, 0.045), (0.118, 0.078), (0.110, 0.080), (0.092, 0.050), (0.045, 0.020), (0.001, 0.018)], m["plank"], 36)]
+    for i in range(coins):
+        c = W.cone((0.02 - 0.03 * i, 0.01 * i, 0.027 + 0.008 * i), 0.026, 0.026, 0.008, m["copper"], name=n + "_coin", bevel=0.002)
+        c.rotation_euler = (0.12, 0.1 * i, 0)
+        o.append(c)
+    return o
