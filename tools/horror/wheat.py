@@ -144,12 +144,17 @@ def path(y0, y1):
 
     def f(u, v):
         y = y0 + (y1 - y0) * v
-        x = 0.2 + (u * 2 - 1) * 0.62
-        k = np.abs(u * 2 - 1)
-        return x, y, 0.004 + 0.012 * V.nz(x, y, 2.4) + 0.006 * V.nz(x, y, 9, 3) - 0.03 * np.exp(-((k - 0.45) / 0.22) ** 2) + 0.05 * k ** 4
+        q = u * 2 - 1
+        k = np.abs(q)
+        x = 0.2 + q * (0.66 + 0.09 * V.nz(y, y * 0 + np.sign(q) * 5, 0.9) * k + 0.035 * V.nz(y, y * 0 + np.sign(q) * 9, 4.0) * k)
+        rut = 0.03 * np.clip((y - y0 - 0.9) / 1.6, 0, 1)      # trodden flat at the doorstep
+        return x, y, 0.004 + 0.012 * V.nz(x, y, 2.4) + 0.006 * V.nz(x, y, 9, 3) - rut * np.exp(-((k - 0.45) / 0.22) ** 2) + 0.018 * np.exp(-((k - 0.80) / 0.13) ** 2) - 0.075 * np.clip((k - 0.80) / 0.20, 0, 1) ** 1.6
     V.grid("road", 60, int((y1 - y0) / 0.06), f, m)
     g = D.mat("soil", (0.36, 0.27, 0.17), 1.0, (0.27, 0.19, 0.12), 5, 0.6)
-    V.grid("ground2", 220, 260, lambda u, v: (-45 + 90 * u, -46 + 100 * v, -0.012 + 0.012 * V.nz(-45 + 90 * u, -46 + 100 * v, 1.1)), g)
+    def soil(u, v):                                            # sinks a little under the path, or it shows through the ruts
+        x, y = -45 + 90 * u, -46 + 100 * v
+        return x, y, -0.012 + 0.012 * V.nz(x, y, 1.1) - 0.055 * np.exp(-((x - 0.2) / 0.50) ** 2) * (y > y0 - 0.5)
+    V.grid("ground2", 440, 260, soil, g)
     # dry clods and cracks' worth of small stones
     r = random.Random(4)
     rk = [D.rock_mesh(random.Random(60 + k), m, 0.7) for k in range(4)]
@@ -504,7 +509,7 @@ def house(y, rng, sc):
         V.box("h_side", (x0 + s * (w / 2 - 0.10), y - dp / 2 - 0.2, h / 2), (0.2, dp, h), wh)
         V.box("h_sideI", (x0 + s * (w / 2 - 0.215), y - dp / 2 - 0.2, h / 2), (0.03, dp - 0.1, h), inn)
         V.box("h_frame", (x0 + dx + s * (dw + 0.05), y + 0.01, dh / 2), (0.11, 0.30, dh), blu, 0.01)
-    for q, e in ((((a + b) / 2, y - 0.255, h / 2), (b - a, 0.03, h)), (((c + d) / 2, y - 0.255, h / 2), (d - c, 0.03, h)), ((x0 + dx, y - 0.255, (dh + h) / 2 + 0.05), (2 * dw + 0.2, 0.03, h - dh))):
+    for q, e in ((((a + b) / 2, y - 0.255, h / 2), (b - a, 0.03, h)), (((c + d) / 2, y - 0.255, h / 2), (d - c, 0.03, h)), ((x0 + dx, y - 0.255, (dh + h) / 2 + 0.05), (2 * dw - 0.002, 0.03, h - dh))):
         V.box("h_frontI", q, e, inn)
     V.box("h_frame", (x0 + dx, y + 0.01, dh + 0.055), (2 * dw + 0.22, 0.30, 0.11), blu, 0.01)
     V.box("h_sill", (x0 + dx, y - 0.10, 0.03), (2 * dw, 0.46, 0.07), wd, 0.01)

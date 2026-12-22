@@ -3,7 +3,7 @@
 A queue file: {"script": "fila", "overlay": "fila_overlay", "frames": 1140, "end": 47.5,
                "res": "720x1280", "samples": 16, "chunks": 16, "out": "cubolab_fila.mp4"}
 To finish a video of which some pieces are missing: "only": ["217-252", ...] renders just those frames and "from_run": "<run id>"
-takes the rest from that earlier run (pieces are kept for a day).
+takes the rest from that earlier run (pieces are kept for a day). Frames rendered again replace the earlier ones.
 """
 import json
 import subprocess

@@ -73,11 +73,6 @@ jobs:
           sudo apt-get install -y -qq ffmpeg libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
           pip install -q -r tools/ci/requirements.txt
       - uses: actions/download-artifact@v4
-        with:
-          pattern: frames-${{ matrix.slug }}-*
-          path: frames
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
         if: matrix.from_run != ''
         with:
           pattern: frames-${{ matrix.slug }}-*
@@ -85,6 +80,11 @@ jobs:
           merge-multiple: true
           run-id: ${{ matrix.from_run }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ matrix.slug }}-*
+          path: frames
+          merge-multiple: true
       - name: captions, sound, encode
         run: |
           have=$(ls frames/f_*.png | wc -l); echo "$have of ${{ matrix.n }} frames"

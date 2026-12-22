@@ -46,7 +46,7 @@ def build(st):
     st.bg = bg.inputs["Strength"]
     st.lady = Wh.Lady(sc)
     Wh.field(random.Random(3), keep)
-    Wh.path(HY + 0.4, 100)
+    Wh.path(HY + 0.02, 100)
     st.tree = Wh.tree(TX, TY, random.Random(6))
     Wh.church(CX, CY)
     st.home = Wh.house(HY, random.Random(8), sc)
