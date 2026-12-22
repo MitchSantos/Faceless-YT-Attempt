@@ -173,7 +173,8 @@ def cards(rng, spots, col=(0.62, 0.86, 0.80)):
 class Puffs:
     """Dust or smoke that hides what is behind it. set(k, at, camera, radius, how thick, colour)."""
 
-    def __init__(self, name, n):
+    def __init__(self, name, n, soft=False):
+        """soft: the edge of the disc itself can never show, however thick the smoke."""
         self.p = []
         for k in range(n):
             m = bpy.data.materials.new(f"{name}{k}")
@@ -193,6 +194,11 @@ class Puffs:
             pu.operation, pu.inputs[1].default_value, pu.inputs[2].default_value, ps.operation = "MULTIPLY_ADD", -1.9, 0.95, "ADD"
             ln(co.outputs["Object"], le.inputs[0]), ln(co.outputs["Object"], no.inputs["Vector"]), ln(no.outputs["Fac"], rp.inputs["Value"]), ln(no.outputs["Fac"], pu.inputs[0]), ln(pu.outputs[0], ps.inputs[0]), ln(le.outputs["Value"], ps.inputs[1]), ln(ps.outputs[0], fa.inputs["Value"])
             ln(fa.outputs[0], mu.inputs[0]), ln(rp.outputs[0], mu.inputs[1]), ln(mu.outputs[0], m2.inputs[0]), ln(m2.outputs[0], cl.inputs[0]), ln(cl.outputs[0], mx.inputs[0]), ln(tr_.outputs[0], mx.inputs[1]), ln(em.outputs[0], mx.inputs[2]), ln(mx.outputs[0], ou.inputs["Surface"])
+            if soft:
+                ed, m3 = N("ShaderNodeMapRange"), N("ShaderNodeMath")
+                ed.interpolation_type, m3.operation = "SMOOTHSTEP", "MULTIPLY"
+                ed.inputs["From Min"].default_value, ed.inputs["From Max"].default_value, ed.inputs["To Min"].default_value, ed.inputs["To Max"].default_value = 0.45, 0.97, 1.0, 0.0
+                ln(le.outputs["Value"], ed.inputs["Value"]), ln(cl.outputs[0], m3.inputs[0]), ln(ed.outputs["Result"], m3.inputs[1]), ln(m3.outputs[0], mx.inputs[0])
             bpy.ops.mesh.primitive_circle_add(vertices=40, radius=1, fill_type="NGON")
             o = bpy.context.object
             o.name = name

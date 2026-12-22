@@ -23,6 +23,7 @@ SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
 VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
           "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72}),
           "tailypo": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.55, "speed": 0.74}),
+          "kalli": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.28, "similarity_boost": 0.7, "style": 0.60, "speed": 0.76}),
           "nishi": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.45, "similarity_boost": 0.8, "style": 0.30, "speed": 0.72}),
           "nishi3": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.70}),
           "ma": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.40, "speed": 0.80}),
@@ -40,6 +41,7 @@ FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
       "girl2": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=120,aecho=0.9:0.35:19|41:0.16|0.08,volume=1.20",
       "girl3": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=105,treble=g=2:f=4200,vibrato=f=5.2:d=0.05,volume=1.30",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
+      "kalli": "asetrate=44100*1.22,aresample=44100,atempo=0.819672,highpass=f=170,treble=g=3:f=4200,aecho=0.9:0.4:13|27:0.22|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}
 
 

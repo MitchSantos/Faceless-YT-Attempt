@@ -23,6 +23,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 12 | The House That Turned Its Back | decision | Baba Yaga, Slavic | black lacquer: black-green night, birch white, ember red and gold (`lacquer`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 | 13 | The Girl at the Bend | told | Vanishing hitchhiker, USA | rain at night from a warm car: petrol blue, amber dials, headlight cream (`dashlight`) | staged, tested, in the render queue (Jan 3, 7 pm ET) |
 | 14 | The Comb on the Road | decision, 2 choices | The banshee's comb, Ireland | an Irish night: moss-green and silver moonlight outside, peat-fire orange inside (`peat`) | staged, tested, in the render queue (Jan 4, 7 pm ET) |
+| 15 | The Counting Goblin | told | Kallikantzaroi and the colander on the door, Greece | a Greek island at night: cobalt door, whitewash, copper, warm light under the door (`aegean`) | staged, tested, in the render queue (Jan 5, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -311,3 +312,10 @@ Draft narration (about 95 seconds with both countdowns):
 > And she never lost that comb. She left it for you. Nobody stops for crying... but everybody stops for silver.
 >
 > So if you ever do find one... go home. And wake everybody up.
+
+## 15 The Counting Goblin (story card, told)
+**Legend.** The kallikantzaroi: goblins that saw at the tree that holds up the world all year long and come up for the twelve days of Christmas, until Epiphany (January 6). People hung a colander on the door: the goblin has to count the holes, and it cannot say "three", the holy number, so it starts again until the sun comes up. They come in through the chimney, which is why the fire is kept burning.
+**Goes out on January 5,** the last of the twelve nights.
+**Ours:** somebody takes the colander, and hangs up a bowl with two holes. Two it can count. The grandmother drives a nail through it: three.
+
+> There's something on my grandmother's doorstep. And it's counting. One... two... One... two... In Greece, they come up from under the ground, for the twelve nights of Christmas. The rest of the year, they're down there, sawing at the tree that holds up the world. You keep the fire lit, so they can't come down the chimney. And on the door... you hang a colander. They can't walk past it. They have to count the holes. But three is a holy number. If they say it... they're gone. So all night long, they start again. One, two. One, two. I used to fall asleep to it. But last year, on the twelfth night... it stopped. Our colander was at the bottom of the steps. They had hung up their own. And it only had two holes. One. Two. Done. And the latch began to lift. My grandmother got a hammer. And one long nail. One. Two... Three? In the morning, there were two hoofprints, burned into the step. Tonight is the twelfth night again. And I can hear it counting. One. Two... Four. Five. Six.

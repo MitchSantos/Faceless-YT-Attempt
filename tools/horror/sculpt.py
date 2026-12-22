@@ -1,5 +1,5 @@
 """Sculpts made of smooth solids (signed distances), stored as plain meshes in assets/horror, so the render machines need nothing extra.
-    PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone]
+    PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone] [yiayia] [goblin]
 Front is -Y, up is +Z, metres. crone.npz also holds how each point moves: jaw (j), smile (sm), upper lids (l) and a colour map (c)."""
 import sys
 from pathlib import Path
@@ -84,7 +84,8 @@ def skull():
     save("skull", v, f, dict())
 
 
-def crone():
+def crone(kind="crone"):
+    kind_ = kind == "yiayia"                                    # a kind grandmother: a smaller nose, a rounder chin, no wart
     F = Field((-0.092, -0.158, -0.215), (0.092, 0.122, 0.128), 0.00125)
     x, y, z = (F.P[..., i] for i in range(3))
     ax = np.abs(x)
@@ -92,18 +93,24 @@ def crone():
     F.add(F.ell((0, -0.028, -0.034), (0.059, 0.060, 0.082)), 0.02)
     F.add(F.cap((0, 0.010, -0.080), (0, 0.030, -0.230), 0.034, 0.036), 0.02)
     both(lambda s: F.add(F.cap((s * 0.043, -0.004, -0.066), (s * 0.014, -0.066, -0.108), 0.0125, 0.0120), 0.018))
-    F.add(F.ell((0, -0.084, -0.110), (0.0165, 0.0165, 0.0150)), 0.014)                       # a chin that comes up to meet the nose
+    F.add(F.ell((0, -0.077, -0.110), (0.0195, 0.0165, 0.0150)) if kind_ else F.ell((0, -0.084, -0.110), (0.0165, 0.0165, 0.0150)), 0.014)                       # a chin that comes up to meet the nose
     F.add(F.ell((0, -0.068, -0.066), (0.034, 0.030, 0.030)), 0.012)
     both(lambda s: F.add(F.ell((s * 0.0400, -0.062, -0.022), (0.0210, 0.0175, 0.0140)), 0.022))
     both(lambda s: F.cut(F.ell((s * 0.0600, -0.066, -0.060), (0.0200, 0.0260, 0.0270)), 0.018))
     both(lambda s: F.add(F.cap((s * 0.009, -0.087, 0.0245), (s * 0.047, -0.066, 0.0310), 0.0088, 0.0070), 0.016))
     both(lambda s: F.cut(F.ell((s * 0.0305, -0.106, 0.007), (0.0195, 0.0190, 0.0150)), 0.009))
     F.add(F.ell((0, -0.080, -0.020), (0.0190, 0.0250, 0.0360)), 0.014)
-    F.add(F.cap((0, -0.082, 0.022), (0, -0.113, -0.006), 0.0070, 0.0088), 0.014)              # the nose: a hump, then down over the lip
-    F.add(F.cap((0, -0.113, -0.006), (0, -0.131, -0.036), 0.0088, 0.0098), 0.010)
-    F.add(F.cap((0, -0.131, -0.036), (0, -0.1310, -0.055), 0.0102, 0.0074), 0.006)
-    both(lambda s: F.add(F.ell((s * 0.0120, -0.1080, -0.0410), (0.0080, 0.0130, 0.0085)), 0.006))
-    both(lambda s: F.cut(F.ell((s * 0.0066, -0.1160, -0.0520), (0.0040, 0.0090, 0.0056)), 0.003))
+    if kind_:
+        F.add(F.cap((0, -0.082, 0.020), (0, -0.103, -0.010), 0.0068, 0.0084), 0.014)
+        F.add(F.cap((0, -0.103, -0.010), (0, -0.113, -0.030), 0.0084, 0.0108), 0.010)
+        both(lambda s: F.add(F.ell((s * 0.0125, -0.1000, -0.0350), (0.0086, 0.0115, 0.0086)), 0.006))
+        both(lambda s: F.cut(F.ell((s * 0.0066, -0.1060, -0.0450), (0.0040, 0.0080, 0.0050)), 0.003))
+    else:
+        F.add(F.cap((0, -0.082, 0.022), (0, -0.113, -0.006), 0.0070, 0.0088), 0.014)              # the nose: a hump, then down over the lip
+        F.add(F.cap((0, -0.113, -0.006), (0, -0.131, -0.036), 0.0088, 0.0098), 0.010)
+        F.add(F.cap((0, -0.131, -0.036), (0, -0.1310, -0.055), 0.0102, 0.0074), 0.006)
+        both(lambda s: F.add(F.ell((s * 0.0120, -0.1080, -0.0410), (0.0080, 0.0130, 0.0085)), 0.006))
+        both(lambda s: F.cut(F.ell((s * 0.0066, -0.1160, -0.0520), (0.0040, 0.0090, 0.0056)), 0.003))
     both(lambda s: F.cut(F.cap((s * 0.0205, -0.1010, -0.0360), (s * 0.0350, -0.0880, -0.0660), 0.0016, 0.0022), 0.005))
     both(lambda s: F.cut(F.cap((s * 0.0350, -0.0880, -0.0660), (s * 0.0310, -0.0790, -0.0960), 0.0022, 0.0012), 0.005))
     for s in (-1, 1):                                           # lids round the eyes, bags under them, crow's feet
@@ -126,8 +133,9 @@ def crone():
         F.add(np.sqrt((y - cy) ** 2 * 0.55 + (z - lip(x) - dz) ** 2) - r * w * 0.92 + 0.004 * (1 - w), 0.0035)
     F.cut(np.maximum(np.maximum(np.abs(z - lip(x)) - 0.0011, ax - 0.0235), np.maximum(y + 0.040, -(y + 0.115))), 0.0010)
     F.cut(F.ell((0, -0.066, -0.0705), (0.0200, 0.0180, 0.0120)), 0.002)                      # the inside of the mouth
-    F.add(F.cap((0, -0.098, -0.042), (0, -0.126, -0.046), 0.0060, 0.0062), 0.006)
-    F.add(F.ell((0.0088, -0.1205, -0.0225), (0.0036,) * 3), 0.0022)                          # a wart
+    F.add(F.cap((0, -0.096, -0.040), (0, -0.111, -0.040), 0.0060, 0.0062) if kind_ else F.cap((0, -0.098, -0.042), (0, -0.126, -0.046), 0.0060, 0.0062), 0.006)
+    if not kind_:
+        F.add(F.ell((0.0088, -0.1205, -0.0225), (0.0036,) * 3), 0.0022)                          # a wart
     front = 1 / (1 + np.exp((y + 0.035) / 0.010))
     near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
     F.d += front * (0.00050 * np.sin(x * 1450 + 1.5 * np.sin(z * 200)) * (near((0, -0.094, -0.0600), (0.022, 0.03, 0.0085)) + near((0, -0.094, -0.0815), (0.022, 0.03, 0.0080)))      # lines into the lips
@@ -158,9 +166,76 @@ def crone():
     inner = (y > -0.092) * (np.abs(z + 0.0705) < 0.014) * (ax < 0.0235) * (y > -0.090 + 13 * x * x + 0.004) * (y < -0.03)
     sock = np.exp(-((ax - 0.0305) / 0.021) ** 2 - ((z - 0.008) / 0.016) ** 2) * (y < -0.03)
     fold = np.exp(-(((ax - 0.030) / 0.007) ** 2 + ((z + 0.066) / 0.026) ** 2)) * (y < -0.05)
-    red = g(0.0, -0.133, -0.046, 0.017) + 0.7 * g(0.043, -0.075, -0.022, 0.018) + 0.8 * g(0.0, -0.096, -0.071, 0.013)
+    red = (0.35 * g(0.0, -0.115, -0.030, 0.015) if kind_ else g(0.0, -0.133, -0.046, 0.017)) + 0.7 * g(0.043, -0.075, -0.022, 0.018) + 0.8 * g(0.0, -0.096, -0.071, 0.013)
     col = np.stack([np.clip(0.42 * sock + 0.30 * fold + 1.0 * inner, 0, 1), np.clip(red, 0, 1), inner * 1.0], 1)
-    save("crone", v, f, dict(j=j, sm=sv, l=l, c=col))
+    save(kind, v, f, dict(j=j, sm=sv, l=l, c=col))
+
+
+def yiayia():
+    crone("yiayia")
+
+
+def goblin():
+    """A kallikantzaros: goat's brow and snout, a mouth from ear to ear. Same maps as the crone."""
+    F = Field((-0.108, -0.150, -0.170), (0.108, 0.118, 0.126), 0.00135)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    F.add(F.ell((0, 0.012, 0.030), (0.084, 0.092, 0.080)))
+    F.add(F.ell((0, -0.040, -0.044), (0.061, 0.052, 0.050)), 0.020)
+    F.add(F.cap((0, 0.015, -0.060), (0, 0.055, -0.190), 0.036, 0.042), 0.020)
+    both(lambda s: F.add(F.cap((s * 0.050, -0.010, -0.052), (s * 0.014, -0.066, -0.092), 0.0140, 0.0130), 0.018))
+    F.add(F.cap((0, -0.070, -0.090), (0, -0.090, -0.114), 0.0170, 0.0075), 0.012)             # a chin like a goat's
+    both(lambda s: F.add(F.ell((s * 0.0560, -0.050, -0.012), (0.0220, 0.0180, 0.0130)), 0.020))
+    both(lambda s: F.cut(F.ell((s * 0.0820, -0.050, -0.052), (0.0200, 0.0300, 0.0220)), 0.016))
+    both(lambda s: F.add(F.cap((s * 0.008, -0.090, 0.0255), (s * 0.062, -0.056, 0.0500), 0.0110, 0.0080), 0.013))
+    both(lambda s: F.cut(F.ell((s * 0.0370, -0.106, 0.0100), (0.0250, 0.0250, 0.0190)), 0.009))
+    F.add(F.cap((0, -0.084, 0.020), (0, -0.108, -0.014), 0.0100, 0.0125), 0.014)              # a short flat snout
+    both(lambda s: F.add(F.ell((s * 0.0125, -0.1040, -0.0190), (0.0100, 0.0115, 0.0090)), 0.007))
+    both(lambda s: F.cut(F.cap((s * 0.0070, -0.1190, -0.0225), (s * 0.0150, -0.1130, -0.0150), 0.0034, 0.0020), 0.0025))
+    F.cut(F.cap((0, -0.1210, -0.0100), (0, -0.1120, -0.0330), 0.0010, 0.0010), 0.0040)
+    for s in (-1, 1):
+        e = (s * 0.0370, -0.0700, 0.0100)
+        F.add(F.ell(e, (0.0208,) * 3), 0.003)
+        F.cut(F.ell((s * 0.0372, -0.0940, 0.0095), (0.0180, 0.0190, 0.0098)), 0.0020)
+        F.cut(F.ell(e, (0.0186,) * 3), 0.0008)
+        for dz, r in ((-0.0160, 0.0036), (-0.0235, 0.0028)):
+            for k in range(6):
+                a0, a1 = -1 + k / 3, -1 + (k + 1) / 3
+                q = lambda a: (s * (0.0370 + 0.0190 * a), -0.0890 + 0.013 * a * a + (0.004 if dz < -0.02 else 0.0) + 0.004 * a, 0.010 + dz + 0.0070 * a * a)    # noqa: B023, E731
+                F.add(F.cap(q(a0), q(a1), r * (1 - 0.5 * a0 * a0), r * (1 - 0.5 * a1 * a1)), 0.0035)
+    H = 0.0450                                                  # half the mouth
+    lip = lambda X: -0.0540 + 9.5 * X * X    # noqa: E731
+    w = np.exp(-(x / (H * 1.02)) ** 6)
+    for dz, r in ((0.0034, 0.0036), (-0.0040, 0.0042)):
+        cy = -0.0925 + 9.0 * x * x
+        F.add(np.sqrt((y - cy) ** 2 * 0.55 + (z - lip(x) - dz) ** 2) - r * w * 0.95 + 0.004 * (1 - w), 0.0035)
+    F.cut(np.maximum(np.maximum(np.abs(z - lip(x)) - 0.0012, ax - H), np.maximum(y + 0.036, -(y + 0.118))), 0.0010)
+    F.cut(np.maximum(((x / (H * 0.94)) ** 2 + ((y + 0.052) / 0.0300) ** 2 + ((z - lip(np.minimum(ax, H))) / 0.0135) ** 2) - 1, 0) * 0.012 - 0.0001 + 0.012 * (np.minimum(((x / (H * 0.94)) ** 2 + ((y + 0.052) / 0.0300) ** 2 + ((z - lip(np.minimum(ax, H))) / 0.0135) ** 2) - 1, 0)), 0.002)
+    near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
+    F.d += (0.00100 * np.sin((z - 0.9 * x * x * 5) * 620 + 1.3 * np.sin(x * 70)) * near((0, -0.08, 0.064), (0.055, 0.06, 0.020))
+            + 0.00090 * np.sin(z * 760 + 30 * ax) * near((0, -0.106, 0.010), (0.016, 0.03, 0.016))
+            + 0.00090 * np.sin((ax * 0.9 - z * 0.5) * 640) * (near((0.060, -0.055, -0.030), (0.016, 0.04, 0.026)) + near((-0.060, -0.055, -0.030), (0.016, 0.04, 0.026)))
+            + 0.00055 * np.sin(x * 310 + 2 * np.sin(z * 90)) * np.sin(z * 290 + 2 * np.sin(y * 80)) * np.sin(y * 300))
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ax = np.abs(x)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))    # noqa: E731
+    lp = lip(np.minimum(ax, H))
+    side = sm((ax - (H - 0.003)) / 0.018)
+    j = np.where(z < lp, 1.0 - 0.80 * np.clip(ax / H, 0, 1) ** 2.4 * np.exp(-((z - lp) / 0.014) ** 2), 0.0) * (1 - side) + side * sm((lp + 0.004 - z) / 0.050)
+    j *= sm((0.004 - y) / 0.045) * sm((z + 0.160) / 0.040)
+    j *= 1 - 0.85 * sm((-0.100 - z) / 0.030) * sm((y + 0.070) / 0.040)
+    g = lambda cx, cy, cz, r: np.exp(-(((ax - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / r ** 2))    # noqa: E731
+    sg = np.sign(x)
+    c, ch = g(0.047, -0.070, float(lip(0.045)), 0.0190), g(0.056, -0.060, -0.010, 0.024)
+    sv = np.stack([sg * (0.0095 * c + 0.0020 * ch), 0.0060 * c - 0.0045 * ch, 0.0135 * c + 0.0065 * ch], 1)
+    e = np.stack([ax - 0.0370, y + 0.0700, z - 0.0100], 1)
+    r = np.sqrt((e ** 2).sum(1))
+    l = (r < 0.0228) * (r > 0.0176) * (e[:, 1] < 0.0) * sm((e[:, 2] + 0.0004) / 0.0040) * sm((0.0240 - np.abs(e[:, 0])) / 0.007) * sm((0.0195 - e[:, 2]) / 0.007)
+    inner = (np.abs(z - lp) < 0.015) * (ax < H) * (y > -0.089 + 9.0 * x * x + 0.004) * (y < -0.02)
+    sock = np.exp(-((ax - 0.037) / 0.026) ** 2 - ((z - 0.010) / 0.020) ** 2) * (y < -0.03)
+    red = 0.9 * g(0.0, -0.118, -0.018, 0.018) + 0.9 * np.exp(-((z - lp) / 0.006) ** 2) * (ax < H) * (y < -0.055)
+    save("goblin", v, f, dict(j=j, sm=sv, l=l, c=np.stack([np.clip(0.55 * sock + 1.0 * inner, 0, 1), np.clip(red, 0, 1), inner * 1.0], 1)))
 
 
 def save(name, v, f, extra):

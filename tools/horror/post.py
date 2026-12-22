@@ -218,6 +218,22 @@ def peat(a):
     return grain(vignette(a, 0.40), 0.028, 9)
 
 
+def aegean(a):
+    """A white village by the sea at night: lapis in the shadows, moonlit lime that stays clean, ember gold that spills out of doors."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.32 * np.clip(glow - 0.42, 0, 1) * np.array([1.10, 0.98, 0.80])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.74, 0.92, 1.24]) * (1 - m) + np.array([0.95, 1.00, 1.05]) * m
+    a = (lum + (a - lum) * (1.10 + 0.12 * warm)) * (cool * (1 - warm) + np.array([1.07, 0.97, 0.80]) * warm) + np.array([0.003, 0.006, 0.016])
+    return grain(vignette(a, 0.40), 0.028, 9)
+
+
 def shimmer(a, t, y0, y1, amp):
     """Air shaking over hot ground, strongest between the heights y0 and y1 (0 top, 1 bottom); amp in pixels."""
     h, w = a.shape[:2]

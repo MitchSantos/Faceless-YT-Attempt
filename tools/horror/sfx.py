@@ -123,6 +123,13 @@ SFX = {
     "night_road": ("Quiet country lane in Ireland at night: soft wind in wet grass, a far away curlew, very faint, no music, no voices", 6.0, 0.6),
     "window_open": ("A small old wooden cottage window creaking open by itself, slow dry hinge, a breath of wind coming in, no music", 1.8, 0.6),
     "old_sleep": ("An old man asleep in a chair, slow heavy breathing with a faint gentle snore, two breaths, close, no music", 5.0, 0.6),
+    "island_night": ("Quiet winter night on a small Greek island: soft sea wind between stone houses, faint waves far below, no insects, no music, no voices", 8.0, 0.6),
+    "tin_tap": ("One long fingernail tapping a thin copper bowl that hangs on a wooden door, two small dry metallic ticks, very close, no music", 1.2, 0.7),
+    "two_saw": ("A big old two-man saw cutting slowly through a gigantic tree trunk, back and forth, deep rough strokes, echoing in a huge cave, no music, no voices", 5.0, 0.6),
+    "poof": ("A soft muffled burst of smoke, a deep airy whoomp with hot sparks fizzing out afterwards, close, no music", 2.0, 0.6),
+    "nail_blow": ("A heavy hammer drives a long iron nail through a wooden door and a thin iron pan in two fast hard blows, bang, bang, the pan rings, very close, no music", 1.6, 0.7),
+    "snicker": ("A small old goblin creature snickering quietly through its teeth, raspy, mischievous, very close, no words, no music", 1.6, 0.6),
+    "scamper": ("A small hooved creature scrambling away in panic down stone steps, quick clattering little hooves getting further away, no music, no voice", 2.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
