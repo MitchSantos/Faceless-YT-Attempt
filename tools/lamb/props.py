@@ -510,7 +510,7 @@ def p_dove(m, rng, W, kit, n):
 HOLE = (0.76, 0.40)      # half length and half width of the hole
 
 
-def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55):
+def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55, hole=True):
     """A flat-roofed village house cut open at the front (-Y), a doorway in the right wall, a hole in the middle of the roof."""
     t, hx, hy = 0.10, *HOLE
     o = [kit.box(n + "_back", (0, d / 2 - t / 2, h / 2), (w, t, h), m["wall"], 0.03),
@@ -518,7 +518,7 @@ def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55):
          kit.box(n + "_wallsR", (w / 2 - t / 2, d / 4 + 0.10, h / 2), (t, d / 2 - 0.2, h), m["wall"], 0.03),
          kit.box(n + "_lintel", (w / 2 - t / 2, -d / 4 + 0.02, h - 0.10), (t, d / 2 - 0.04, 0.20), m["wall"], 0.02),
          kit.box(n + "_floor", (0, 0, 0.005), (w - 0.05, d, 0.03), m["wall2"], 0.01)]
-    for x0, x1, y0, y1 in ((-w / 2 - 0.07, -hx, -d / 2 - 0.07, d / 2 + 0.07), (hx, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),
+    for x0, x1, y0, y1 in ((-w / 2 - 0.07, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),) if not hole else ((-w / 2 - 0.07, -hx, -d / 2 - 0.07, d / 2 + 0.07), (hx, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),
                            (-hx, hx, hy, d / 2 + 0.07), (-hx, hx, -d / 2 - 0.07, -hy)):
         o.append(kit.box(n + "_roofs", ((x0 + x1) / 2, (y0 + y1) / 2, h + 0.045), (x1 - x0, y1 - y0, 0.09), m["roof"], 0.012))
     for i in range(9):                                      # the parapet's clay bumps, as on the other houses
@@ -529,7 +529,7 @@ def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55):
     for x, r in ((-1.12, 0.055), (-0.95, 0.070), (-0.78, 0.050)):
         o.append(W.ball((x, d / 2 - 0.17, 1.375 + r * 0.95), r, m["clayjar"], seg=20, name=n + "_jar"))
         o.append(W.cone((x, d / 2 - 0.17, 1.375 + r * 2.0), r * 0.45, r * 0.6, r * 0.5, m["clayjar"], name=n + "_neck", bevel=0.004))
-    for loc, aim, e, size, col in (((0, -2.7, 1.25), (0, 1, -0.12), 34, 1.5, (1.0, 0.86, 0.70)), ((0, 0, h + 1.5), (0, 0.001, -1), 26, 0.7, (1.0, 0.88, 0.66))):
+    for loc, aim, e, size, col in (((0, -2.7, 1.25), (0, 1, -0.12), 34, 1.5, (1.0, 0.86, 0.70)), ((0, 0, h + 1.5), (0, 0.001, -1), 26, 0.7, (1.0, 0.88, 0.66)))[:2 if hole else 1]:
         ld = bpy.data.lights.new(n + "_light", "AREA")       # daylight through the open front, and through the hole once it is open
         ld.energy, ld.size, ld.color = e, size, col
         lo = bpy.data.objects.new(n + "_light", ld)
@@ -568,4 +568,79 @@ def p_matroll(m, rng, W, kit, n):
     o = [W.rod((0, -0.34, 0), (0, 0.34, 0), 0.085, m["straw"], name=n + "_roll")]
     for y in (-0.2, 0.2):
         o.append(W.rod((0, y - 0.022, 0), (0, y + 0.022, 0), 0.090, m["red"], name=n + "_tie"))
+    return o
+
+
+# ---------------------------------------------------------------- the wise men's journey
+def p_camel(m, rng, W, kit, n, blanket=(0.62, 0.16, 0.14), trim="gold"):
+    """A one-humped clay camel looking out along -Y: long bent neck, small sleepy head, woven saddle cloth with tassels."""
+    D, L = W.M("camel", (0.74, 0.55, 0.36)), W.M("camel2", (0.86, 0.72, 0.54))
+    cl = W.M(n + "_blanketm", blanket)
+    o = [W.ball((0, 0.05, 0.80), 0.25, D, scale=(0.92, 1.80, 0.98), name=n + "_body"),
+         W.ball((0, 0.10, 1.02), 0.17, D, scale=(0.85, 1.15, 1.10), name=n + "_hump"),
+         W.rod((0, -0.36, 0.80), (0, -0.60, 0.80), 0.105, D, name=n + "_neck"),
+         W.rod((0, -0.58, 0.78), (0, -0.70, 1.20), 0.088, D, name=n + "_neck"),
+         W.ball((0, -0.76, 1.25), 0.105, D, scale=(0.92, 1.35, 0.92), rot=(0.25, 0, 0), name=n + "_head"),
+         W.ball((0, -0.88, 1.20), 0.075, L, scale=(1.0, 1.15, 0.85), name=n + "_muzzle"),
+         W.ball((0, -0.71, 1.36), 0.055, W.M("camel3", (0.52, 0.36, 0.22)), scale=(1.1, 1.2, 0.8), seg=20, name=n + "_tuft"),
+         W.rod((0, 0.47, 0.88), (0, 0.55, 0.58), 0.020, D, name=n + "_tail"),
+         W.ball((0, 0.555, 0.54), 0.036, m["mane2"], name=n + "_tailtip"),
+         W.ball((0, 0.10, 0.89), 0.245, cl, scale=(1.04, 0.92, 1.06), name=n + "_blanket"),
+         W.ball((0, 0.10, 1.13), 0.10, m[trim], scale=(1.0, 1.25, 0.42), name=n + "_saddle")]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.078, -0.69, 1.34), 0.030, D, scale=(0.6, 0.7, 1.4), rot=(0, sx * 0.4, 0), seg=16, name=n + "_ear"))
+        o.append(W.ball((sx * 0.080, -0.80, 1.285), 0.022, m["pupil"], seg=16, name=n + "_eye"))
+        o.append(W.ball((sx * 0.080 - 0.005, -0.818, 1.294), 0.005, m["spark"], seg=10, name=n + "_spk"))
+        o.append(W.ball((sx * 0.026, -0.955, 1.215), 0.008, m["mane2"], seg=10, name=n + "_nostril"))
+        for y in (-0.05, 0.10, 0.25):                              # tassels along the edge of the cloth
+            o.append(W.ball((sx * 0.232, y, 0.69), 0.024, m[trim], scale=(0.8, 0.8, 1.6), seg=12, name=n + "_tassel"))
+        for y in (-0.27, 0.36):
+            o.append(W.rod((sx * 0.125, y, 0.0), (sx * 0.125, y, 0.68), 0.046, D, name=n + "_leg"))
+            o.append(W.ball((sx * 0.125, y, 0.36), 0.056, D, seg=16, name=n + "_knee"))
+            o.append(W.ball((sx * 0.125, y - 0.015, 0.03), 0.060, L, scale=(1, 1.25, 0.55), seg=16, name=n + "_foot"))
+    return o
+
+
+def p_gift(m, rng, W, kit, n, what="gold"):
+    """What the wise men carry: a little chest of gold, a lidded censer jar of frankincense, a tall stoppered flask of myrrh."""
+    if what == "gold":
+        o = [kit.box(n + "_box", (0, 0, 0.055), (0.20, 0.13, 0.11), m["chestwood"], 0.012), kit.box(n + "_band", (0, 0, 0.055), (0.03, 0.136, 0.116), m["gold"], 0.004),
+             kit.box(n + "_lid", (0, 0.080, 0.150), (0.20, 0.022, 0.12), m["chestwood"], 0.008)]
+        for i in range(16):
+            o.append(W.ball((rng.uniform(-0.075, 0.075), rng.uniform(-0.040, 0.040), 0.112 + rng.uniform(0, 0.020)), 0.021, m["gold"], scale=(1, 1, 0.5), seg=14, name=n + "_coin"))
+        return o
+    if what == "frankincense":
+        b = m["copper"]
+        return [W.ball((0, 0, 0.085), 0.080, b, scale=(1, 1, 0.85), name=n + "_bowl"), W.cone((0, 0, 0.012), 0.062, 0.030, 0.030, b, name=n + "_foot", bevel=0.006),
+                W.cone((0, 0, 0.165), 0.066, 0.020, 0.070, m["gold"], name=n + "_lid", bevel=0.008), W.ball((0, 0, 0.212), 0.018, m["gold"], seg=16, name=n + "_knob")]
+    g = W.M("myrrhjar", (0.20, 0.42, 0.44), rough=0.4)
+    return [W.ball((0, 0, 0.080), 0.068, g, scale=(1, 1, 1.12), name=n + "_flask"), W.cone((0, 0, 0.175), 0.030, 0.024, 0.075, g, name=n + "_neck", bevel=0.006),
+            W.ball((0, 0, 0.222), 0.027, m["chestwood"], scale=(1, 1, 0.9), seg=16, name=n + "_stopper"), W.cone((0, 0, 0.145), 0.040, 0.040, 0.016, m["gold"], name=n + "_ring", bevel=0.004)]
+
+
+def p_throne(m, rng, W, kit, n):
+    """Herod's seat on two steps, with a red runner in front."""
+    o = [kit.box(n + "_step", (0, 0, 0.05), (1.10, 0.90, 0.10), m["marble"], 0.02), kit.box(n + "_step2", (0, 0.10, 0.14), (0.84, 0.62, 0.08), m["marble"], 0.02),
+         kit.box(n + "_seatback", (0, 0.36, 0.72), (0.66, 0.09, 1.10), m["chestwood"], 0.03), kit.box(n + "_cushion", (0, 0.305, 0.76), (0.48, 0.03, 0.86), m["red"], 0.02),
+         kit.box(n + "_runner", (0, -1.05, 0.018), (0.62, 1.30, 0.022), m["red"], 0.006)]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.30, 0.36, 1.31), 0.055, m["gold"], name=n + "_knob"))
+        o.append(kit.box(n + "_arm", (sx * 0.36, 0.17, 0.46), (0.08, 0.40, 0.07), m["chestwood"], 0.02))
+        o.append(kit.box(n + "_armleg", (sx * 0.36, 0.02, 0.31), (0.07, 0.07, 0.28), m["chestwood"], 0.012))
+    return o
+
+
+def p_hall(m, rng, W, kit, n, w=3.4, d=2.7, h=2.35):
+    """The end of a palace hall: polished floor, back wall with two hangings, four columns."""
+    o = [kit.box(n + "_floor", (0, 0, 0.004), (w, d, 0.03), m["marble"], 0.01), kit.box(n + "_back", (0, d / 2, h / 2), (w, 0.12, h), m["wall2"], 0.03),
+         kit.box(n + "_cornice", (0, d / 2 - 0.03, h + 0.04), (w + 0.14, 0.24, 0.10), m["marble"], 0.02)]
+    for sx in (-1, 1):
+        o.append(kit.box(n + "_hanging", (sx * 0.78, d / 2 - 0.085, 1.30), (0.46, 0.03, 1.50), m["red"], 0.012))
+        o.append(kit.box(n + "_hem", (sx * 0.78, d / 2 - 0.088, 0.55), (0.47, 0.034, 0.07), m["gold"], 0.008))
+        o.append(W.rod((sx * 0.78 - 0.28, d / 2 - 0.10, 2.06), (sx * 0.78 + 0.28, d / 2 - 0.10, 2.06), 0.022, m["gold"], name=n + "_rail"))
+        for y in (d / 2 - 0.45, -d / 2 + 0.55):
+            x = sx * (w / 2 - 0.28)
+            o.append(W.cone((x, y, h / 2), 0.125, 0.105, h - 0.14, m["marble"], name=n + "_col", bevel=0.01))
+            o.append(kit.box(n + "_foot", (x, y, 0.05), (0.34, 0.34, 0.10), m["marble"], 0.02))
+            o.append(kit.box(n + "_cap", (x, y, h - 0.03), (0.34, 0.34, 0.10), m["marble"], 0.02))
     return o

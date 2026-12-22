@@ -16,6 +16,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 05 | The Woman at Noon | told | Psezpolnica / Lady Midday, Lusatia and Poland | blazing gold daylight, white heat (`noon`) | staged, tested, in the render queue |
 | 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (`haint`) | staged, tested, in the render queue |
 | 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (`aurora`) | staged, tested, in the render queue |
+| 08 | The Bell on the Mountain | decisions | jiangshi and corpse walkers, Hunan, China | red lantern mist, then a green candle (new: `cinnabar`) | script read cold and fixed Dec 22; building |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -93,3 +94,32 @@ Draft narration (about 95 seconds with both countdowns):
 ## 07 Under the Ice (idea, told)
 - The rule: humming under the sea ice, and knocking, draw children to thin ice (several sources, among them the Canadian Encyclopedia and CBC).
 - The turn (ours): safe in the fishing cabin, the knocking starts again. The cabin stands on the ice.
+
+## 08 The Bell on the Mountain (story card, decision video)
+- Who and where: you, alone on a mountain road in old Hunan, at night, in red lantern mist; then the last room of an inn.
+- Folklore, each point found in a written source: priests led the dead home for burial, at night, in a line, with a bell that warned people
+  not to look (World of Chinese, SCMP, Wikipedia); the inn where a corpse rises and the one who lives pulls up the quilt and holds his breath
+  (Pu Songling, 17th century); a raised board along the bottom of the door keeps them out (Wikipedia). Treat it with respect: it began with
+  labourers who died far from home. No film costume, no gore.
+- Choice 1: WATCH THEM PASS (wrong) / FACE THE ROCK. Choice 2: RUN FOR THE DOOR (wrong) / HOLD YOUR BREATH.
+- New: the viewer holds their breath for real, with the narrator, while the paper charm hangs a hand away.
+- The turn (ours): seven went past on the road; the priest counts six. The board keeps the seventh in, with you.
+- Fair play: seven thuds and seven bodies on the road, six hats in the next room, in plain sight before anyone says it.
+
+> Hear that bell? Someone is walking the dead home. And you're in the way.
+> You're on a mountain road in Hunan, in old China.
+> They died far away, so a priest brings them back to be buried. Always at night. Their legs are too stiff to walk... so they hop.
+> They're coming around the bend. What do you do?
+> [A: WATCH THEM PASS / B: FACE THE ROCK]
+> You look. And the last one... looks back. [rewind]
+> The bell means don't look. So you face the rock, and count them as they pass. Five. Six. Seven.
+> At the inn, there's one room left. Next door, the priest has his dead lined up against the wall.
+> At midnight, your candle turns green. One of them is close.
+> It's right by your bed. Quick.
+> [A: RUN FOR THE DOOR / B: HOLD YOUR BREATH]
+> You run. [rewind]
+> It hunts by breath. So hold yours. With me. Now. [6 seconds]
+> Okay... breathe. The hopping stopped.
+> You wedge the old board across the door. They can't hop over it. Nothing's getting in.
+> Next door, the priest counts his dead. Four. Five. Six. All here.
+> But on the road... you counted seven.

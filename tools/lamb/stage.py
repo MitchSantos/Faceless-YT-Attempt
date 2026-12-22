@@ -237,7 +237,7 @@ def pose_person(p, c, t, seed):
 
 DEFAULTS = dict(x=0.0, y=0.0, z=0.0, face=0.0, kneel=0.0, lean=0.0, sad=0.0, proud=0.0, joy=0.0, lie=0.0,
                 head=(0.0, 0.0, 0.0), armL=ARMS["down"], armR=ARMS["down"], s=1.0, wave=0.0, eyes=0.0, rz=0.0,
-                rx=0.0, ry=0.0, sz=1.0, look=0.0, walk=None, hold=None, vis=1.0)
+                rx=0.0, ry=0.0, sz=1.0, look=0.0, walk=None, hold=None, vis=1.0, lit=1.0)
 
 
 class Track:
@@ -348,6 +348,12 @@ class Stage:
                     o.location.y += 0.1
                 if hit():
                     bpy.data.objects.remove(o)
+        for x0, x1, y0, y1 in S.get("clear", []):        # floors where no mound or pebble may show
+            for o in [o for o in bpy.data.objects if o.name.split(".")[0] in ("hill", "stone")]:
+                hx, hy, _ = self.half(o)
+                if x0 - hx < o.location.x < x1 + hx and y0 - hy < o.location.y < y1 + hy:
+                    bpy.data.objects.remove(o)
+        self.lamps = {n: [(o, o.data.energy) for o in self.family(a["root"]) if o.type == "LIGHT"] for n, a in self.A.items()}
         bpy.context.view_layer.update()
         # solid scenery people walk around: walls, rocks, trunks and low leaves, urns, columns, fences
         self.blocks = []
@@ -410,7 +416,7 @@ class Stage:
             init.setdefault("s", 0.62 if kind == "pip" else 0.45)
         else:  # any animal or creature from props.py, posed as a whole
             obj = P.build(kind, self.mats, self.rng, a.get("args", {}), W, kit, name=name)
-            self.A[name] = dict(kind="animal", root=obj, h=a.get("h", 0.9))
+            self.A[name] = dict(kind="animal", root=obj, h=a.get("h", 0.9), circles=a.get("circles"))
         self.tracks[name] = Track(init)
 
     # ------------------------------------------------ evaluation
@@ -464,6 +470,8 @@ class Stage:
                 r.rotation_euler = (c["rx"], c["ry"] + (1.4 * c["lie"] if a["kind"] == "animal" else 0),
                                     c["rz"] + c["face"])
             r.scale = (s, s, max(1e-4, s * c["sz"]))      # sz: ropes that pay out
+            for o, e in self.lamps.get(name, ()):         # a hidden house is dark; lit=0 puts its lamps out
+                o.data.energy = e * min(1.0, s) * c["lit"]
         bpy.context.view_layer.update()
         if self.ep.get("push", True):
             self.hands_off()
@@ -510,7 +518,7 @@ class Stage:
             elif a["kind"] == "lamb":
                 shape, w = [(0, 0.05 * s, 0.40 * s), (0, -0.45 * s, 0.20 * s)], 0.7
             else:
-                shape, w = [(0, 0.1 * s, 0.33 * s), (0, -0.2 * s, 0.26 * s), (0, -0.6 * s, 0.22 * s)], 0.3
+                shape, w = [(0, y * s, q * s) for y, q in a.get("circles") or ((0.1, 0.33), (-0.2, 0.26), (-0.6, 0.22))], 0.3
             who.append((n, c, shape, w))
 
         def circles(c, shape):
