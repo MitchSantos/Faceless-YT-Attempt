@@ -22,6 +22,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 11 | The Third Call | told | Nishi / Nishir Daak, Bengal | jade mist over a pond, one marigold sari (`jade`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
 | 12 | The House That Turned Its Back | decision | Baba Yaga, Slavic | black lacquer: black-green night, birch white, ember red and gold (`lacquer`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 | 13 | The Girl at the Bend | told | Vanishing hitchhiker, USA | rain at night from a warm car: petrol blue, amber dials, headlight cream (`dashlight`) | staged, tested, in the render queue (Jan 3, 7 pm ET) |
+| 14 | The Comb on the Road | decision, 2 choices | The banshee's comb, Ireland | an Irish night: moss-green and silver moonlight outside, peat-fire orange inside (`peat`) | staged, tested, in the render queue (Jan 4, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -269,3 +270,44 @@ Draft narration (about 95 seconds with both countdowns):
 > It's mine.
 > [her] Same time next year, Danny. Just... slow down.
 > And then it's raining. And I'm driving. And up ahead...
+
+## 14 The Comb on the Road (story card, decision)
+**Legend.** The banshee's comb. In the Schools' Collection (Dúchas, 1937 to 1939) Irish schoolchildren wrote versions of it down: somebody picks up a comb on the road, she comes to the window at night to ask for it, the comb is handed out with the iron tongs, and the tongs come back broken or twisted. Patricia Lysaght writes about it as "the comb legend". In the legend she warns of a death; she does not cause it. **Ours:** the comb is not lost, she leaves it, because it is the only thing that makes people let her near enough to warn them.
+**You are** the grandchild who finds the comb and brings it home to a cottage where your grandfather sleeps by the fire.
+**Choice 1:** hand it to her (she takes your wrist, not the comb) or use the tongs (right: the tongs are ruined, your hand is not). **Choice 2:** lock the door (the crying stops, and then the roof beam breaks) or go out to her (right: she only cries for somebody, so nobody may stay in that house).
+**Clues that are fair:** dust falls from the beam over him in the very first shot of him; she looks past you, at him; "she is not looking at the comb".
+**The loop:** she lets the comb fall in the grass on the last word. The first picture of the film is that comb, and a pale figure walking away down the lane.
+
+> If you find a comb on the road at night... don't pick it up.
+>
+> You didn't know that. It was silver, and it was pretty. So you took it home.
+>
+> Home is your grandfather's cottage, in Ireland. He's asleep by the fire.
+>
+> And then somebody starts crying. Right outside.
+>
+> There's a woman at the window. And she wants her comb back.
+>
+> You hold it out to her. But she isn't looking at the comb.
+>
+> So you take the iron tongs from the fireplace. And you pass it out to her with those.
+>
+> She takes it.
+>
+> And this... is what's left of the tongs.
+>
+> So she has her comb. But she's still crying.
+>
+> A banshee only cries for one reason. Somebody in this house won't live till morning.
+>
+> You lock the door, and you stay close to him. And the crying stops.
+>
+> So you take your grandfather by the arm, and you walk out. Right up to her.
+>
+> And behind you... the whole roof comes down.
+>
+> She wasn't trying to scare you. She was trying to get you out.
+>
+> And she never lost that comb. She left it for you. Nobody stops for crying... but everybody stops for silver.
+>
+> So if you ever do find one... go home. And wake everybody up.

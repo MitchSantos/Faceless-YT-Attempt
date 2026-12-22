@@ -112,6 +112,17 @@ SFX = {
     "gravel_walk": ("One old person walking slowly on a wet gravel path, small careful steps, close, no music, no voice", 8.0, 0.7),
     "iron_gate": ("An old iron cemetery gate creaking slowly open, one long rusty creak, night, no music, no voice", 3.0, 0.7),
     "wool_coat": ("A heavy wool coat being laid over something and smoothed down gently by hand, soft cloth, very close, no music, no voice", 3.0, 0.7),
+    "keen_far": ("A woman wailing with grief far away outside at night, one long rising and falling wordless cry carried on the wind, old Irish keening, eerie and sad, no music, no words", 5.0, 0.6),
+    "keen_near": ("A woman crying softly very close, slow breathy sobs and a low wordless moan, sad and tired, quiet night, no music, no words", 5.0, 0.6),
+    "comb_pick": ("A small thin silver comb picked up out of wet grass: grass rustle, then one faint bright metallic ring, very close, no music", 1.4, 0.6),
+    "tongs_take": ("Long old iron fireplace tongs lifted off an iron hook beside a hearth, two dull iron clinks, close, no music", 1.4, 0.6),
+    "tongs_twist": ("Thick iron being bent and twisted by hand, a short tortured metal shriek ending in one sharp snap, close, no music", 1.6, 0.6),
+    "beam_crack": ("A huge old wooden roof beam inside a cottage groans and then cracks with one loud splitting snap, dust and straw trickling down after it, no music", 2.4, 0.6),
+    "roof_fall": ("The whole roof of an old stone cottage caves in: big timbers breaking, thatch and stones crashing down, then a long settling of dust and a few last pebbles, heard from outside at night, no music, no voices", 5.0, 0.6),
+    "comb_hair": ("A fine metal comb drawn slowly and gently through very long dry hair, two long strokes, extremely close, no music", 2.6, 0.6),
+    "night_road": ("Quiet country lane in Ireland at night: soft wind in wet grass, a far away curlew, very faint, no music, no voices", 6.0, 0.6),
+    "window_open": ("A small old wooden cottage window creaking open by itself, slow dry hinge, a breath of wind coming in, no music", 1.8, 0.6),
+    "old_sleep": ("An old man asleep in a chair, slow heavy breathing with a faint gentle snore, two breaths, close, no music", 5.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
