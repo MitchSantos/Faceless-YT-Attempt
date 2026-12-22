@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 
 import bpy
+from mathutils import Vector
 
 
 def materials(W):
@@ -502,4 +503,69 @@ def p_dove(m, rng, W, kit, n):
     for sx in (-1, 1):
         o.append(W.ball((sx * 0.08, 0.02, 0.04), 0.06, D, scale=(1.3, 0.8, 0.25), rot=(0, sx * 0.4, 0), name=n + "_wing"))
         o.append(W.ball((sx * 0.025, -0.13, 0.065), 0.008, m["pupil"], seg=10, name=n + "_eye"))
+    return o
+
+
+# ---------------------------------------------------------------- the house with the hole in its roof
+HOLE = (0.76, 0.40)      # half length and half width of the hole
+
+
+def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55):
+    """A flat-roofed village house cut open at the front (-Y), a doorway in the right wall, a hole in the middle of the roof."""
+    t, hx, hy = 0.10, *HOLE
+    o = [kit.box(n + "_back", (0, d / 2 - t / 2, h / 2), (w, t, h), m["wall"], 0.03),
+         kit.box(n + "_wallsL", (-w / 2 + t / 2, 0, h / 2), (t, d, h), m["wall"], 0.03),
+         kit.box(n + "_wallsR", (w / 2 - t / 2, d / 4 + 0.10, h / 2), (t, d / 2 - 0.2, h), m["wall"], 0.03),
+         kit.box(n + "_lintel", (w / 2 - t / 2, -d / 4 + 0.02, h - 0.10), (t, d / 2 - 0.04, 0.20), m["wall"], 0.02),
+         kit.box(n + "_floor", (0, 0, 0.005), (w - 0.05, d, 0.03), m["wall2"], 0.01)]
+    for x0, x1, y0, y1 in ((-w / 2 - 0.07, -hx, -d / 2 - 0.07, d / 2 + 0.07), (hx, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),
+                           (-hx, hx, hy, d / 2 + 0.07), (-hx, hx, -d / 2 - 0.07, -hy)):
+        o.append(kit.box(n + "_roofs", ((x0 + x1) / 2, (y0 + y1) / 2, h + 0.045), (x1 - x0, y1 - y0, 0.09), m["roof"], 0.012))
+    for i in range(9):                                      # the parapet's clay bumps, as on the other houses
+        o.append(W.ball((-w / 2 + 0.05 + i * (w - 0.1) / 8, -d / 2 - 0.05, h + 0.10), 0.05, m["roof"], seg=16, name=n + "_bump"))
+    for i in range(5):                                      # beam ends under the front edge
+        o.append(W.rod((-w / 2 + 0.3 + i * (w - 0.6) / 4, -d / 2 - 0.10, h - 0.045), (-w / 2 + 0.3 + i * (w - 0.6) / 4, -d / 2 + 0.12, h - 0.045), 0.035, m["plank"], name=n + "_beam"))
+    o.append(kit.box(n + "_shelf", (-0.95, d / 2 - 0.17, 1.36), (0.55, 0.14, 0.03), m["plank"], 0.01))
+    for x, r in ((-1.12, 0.055), (-0.95, 0.070), (-0.78, 0.050)):
+        o.append(W.ball((x, d / 2 - 0.17, 1.375 + r * 0.95), r, m["clayjar"], seg=20, name=n + "_jar"))
+        o.append(W.cone((x, d / 2 - 0.17, 1.375 + r * 2.0), r * 0.45, r * 0.6, r * 0.5, m["clayjar"], name=n + "_neck", bevel=0.004))
+    for loc, aim, e, size, col in (((0, -2.7, 1.25), (0, 1, -0.12), 34, 1.5, (1.0, 0.86, 0.70)), ((0, 0, h + 1.5), (0, 0.001, -1), 26, 0.7, (1.0, 0.88, 0.66))):
+        ld = bpy.data.lights.new(n + "_light", "AREA")       # daylight through the open front, and through the hole once it is open
+        ld.energy, ld.size, ld.color = e, size, col
+        lo = bpy.data.objects.new(n + "_light", ld)
+        lo.location, lo.rotation_euler = loc, Vector(aim).to_track_quat("-Z", "Y").to_euler()
+        bpy.context.collection.objects.link(lo)
+        o.append(lo)
+    return o
+
+
+def p_roofpiece(m, rng, W, kit, n):
+    """One lifted piece of roof: clay on top, sticks underneath. Long side along Y."""
+    o = [kit.box(n + "_clay", (0, 0, 0.0), (0.292, 2 * HOLE[1] - 0.012, 0.07), m["roof"], 0.014)]
+    for x in (-0.09, 0.0, 0.09):
+        o.append(W.rod((x, -HOLE[1] + 0.02, -0.045), (x, HOLE[1] - 0.02, -0.045), 0.016, m["straw"], name=n + "_stick"))
+    return o
+
+
+def p_mat(m, rng, W, kit, n, L=1.42, w=0.60):
+    """A woven sleeping mat with two poles, long side along X; origin under its middle."""
+    o = [kit.box(n + "_weave", (0, 0, 0.02), (L, w - 0.04, 0.035), m["straw"], 0.012)]
+    for i in range(5):
+        o.append(kit.box(n + "_band", (-L / 2 + 0.17 + i * (L - 0.34) / 4, 0, 0.022), (0.05, w - 0.03, 0.040), m["red"], 0.006))
+    for sy in (-1, 1):
+        o.append(W.rod((-L / 2 - 0.08, sy * (w / 2 - 0.01), 0.02), (L / 2 + 0.08, sy * (w / 2 - 0.01), 0.02), 0.022, m["wood"], name=n + "_pole"))
+    return o
+
+
+def p_ropes(m, rng, W, kit, n, L=1.42, w=0.60):
+    """Four ropes going straight up from the corners of the mat, one unit long: stretch with sz."""
+    return [W.rod((sx * (L / 2 - 0.02), sy * (w / 2 - 0.01), 0.0), (sx * (L / 2 - 0.02), sy * (w / 2 - 0.01), 1.0), 0.012, m["straw"], name=n + "_rope")
+            for sx in (-1, 1) for sy in (-1, 1)]
+
+
+def p_matroll(m, rng, W, kit, n):
+    """The mat rolled up, long side along Y: it rides on his shoulders."""
+    o = [W.rod((0, -0.34, 0), (0, 0.34, 0), 0.085, m["straw"], name=n + "_roll")]
+    for y in (-0.2, 0.2):
+        o.append(W.rod((0, y - 0.022, 0), (0, y + 0.022, 0), 0.090, m["red"], name=n + "_tie"))
     return o

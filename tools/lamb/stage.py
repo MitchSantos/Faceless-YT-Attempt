@@ -237,7 +237,7 @@ def pose_person(p, c, t, seed):
 
 DEFAULTS = dict(x=0.0, y=0.0, z=0.0, face=0.0, kneel=0.0, lean=0.0, sad=0.0, proud=0.0, joy=0.0, lie=0.0,
                 head=(0.0, 0.0, 0.0), armL=ARMS["down"], armR=ARMS["down"], s=1.0, wave=0.0, eyes=0.0, rz=0.0,
-                rx=0.0, ry=0.0, look=0.0, walk=None, hold=None, vis=1.0)
+                rx=0.0, ry=0.0, sz=1.0, look=0.0, walk=None, hold=None, vis=1.0)
 
 
 class Track:
@@ -312,7 +312,7 @@ class Stage:
             self.add_actor(name, dict(a))
         for name, a in ep.get("props", {}).items():
             obj = P.build(a["kind"], mats, rng, dict(a.get("args", {})), W, kit, name=name)
-            init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "hold", "vis") if k in a}
+            init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "sz", "hold", "vis") if k in a}
             self.A[name] = dict(kind="prop", root=obj)
             self.tracks[name] = Track(init)
         for k in ep.get("keys", []):
@@ -463,7 +463,7 @@ class Stage:
                 r.location = (c["x"], c["y"], c["z"] + bob)
                 r.rotation_euler = (c["rx"], c["ry"] + (1.4 * c["lie"] if a["kind"] == "animal" else 0),
                                     c["rz"] + c["face"])
-            r.scale = (s, s, s)
+            r.scale = (s, s, max(1e-4, s * c["sz"]))      # sz: ropes that pay out
         bpy.context.view_layer.update()
         if self.ep.get("push", True):
             self.hands_off()
