@@ -123,3 +123,27 @@ Draft narration (about 95 seconds with both countdowns):
 > You wedge the old board across the door. They can't hop over it. Nothing's getting in.
 > Next door, the priest counts his dead. Four. Five. Six. All here.
 > But on the road... you counted seven.
+
+## 09 Tailypo (story card, told)
+- Who and where: old Amos, alone up a hollow in the Appalachians, a winter with nothing left to eat. The narrator hears it from him by his fire.
+- Folklore, found in several sources (Wikipedia, the Story Museum, UAC Voice, Appalachian History): the hermit in a one-room cabin, the thing
+  with yellow eyes that comes in between the logs, the tail cut off, the dogs sent out that do not come back, the voice that wants its tailypo,
+  the foot of the bed. In the old tellings it gets him; we stop before that.
+- The turn (ours): he cannot give it back. It was a hungry winter. Nobody says it: he only looks at the cooking pot.
+- Ember and firelight look; the snow outside is the only cold colour. No blood: the hatchet hits the floor, the tail lies there.
+- The first picture is also the last one (the gap between the logs), so the video loops.
+
+> Something out there wants its tail back.
+> Old Amos lived way up a hollow in the Appalachian mountains. Just him, a fire, and three good dogs.
+> One winter, the food ran out. And that same night... something crawled in between the logs.
+> All he saw was two yellow eyes, and a long black tail. He swung his hatchet, and it ran. But the tail stayed.
+> The next night, he heard scratching. And a voice.
+> "Tailypo... Tailypo... All I want is my tailypo."
+> He sent the dogs out. Three ran into the trees. Only two came back.
+> The night after that, it was closer. So he sent those two. And nothing came back.
+> On the third night, the scratching was inside. At the foot of his bed.
+> "You know... and I know... all I want is my tailypo."
+> Amos told me this himself, by his fire. He says it still comes, every winter.
+> So I asked him. Why don't you just give it back?
+> And he looked at the cooking pot... for a long time.
+> It was a hungry winter, he said.

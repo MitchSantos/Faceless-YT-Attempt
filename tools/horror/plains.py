@@ -6,10 +6,11 @@ import random
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 import detail as D
 import village as V
+import wolf as WF
 
 ROAD = V.ROAD
 
@@ -465,15 +466,13 @@ def room(x, y, z, rng, sc):
 
 def fist(parent, skin_col=(0.30, 0.185, 0.125)):
     """A right hand closed round a grip that runs along X through the origin; forearm and rolled sleeve going down and back (-Z, -Y)."""
-    bpy.ops.object.select_all(action="DESELECT")
     obs = []
 
     def cap(a, b, r0, r1, n=6):
         a, b = Vector(a), Vector(b)
         for i in range(n):
             u = i / (n - 1)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r0 + (r1 - r0) * u, location=a + (b - a) * u)
-            obs.append(bpy.context.object)
+            obs.append(Matrix.Translation(a + (b - a) * u) @ Matrix.Diagonal((r0 + (r1 - r0) * u,) * 3).to_4x4())
     arc = lambda x, a, r: Vector((x, r * math.cos(math.radians(a)), r * math.sin(math.radians(a))))    # noqa: E731
     for j in range(4):
         x, r = -0.030 + 0.021 * j, (0.0098, 0.0108, 0.0112, 0.0108)[j]
@@ -484,12 +483,7 @@ def fist(parent, skin_col=(0.30, 0.185, 0.125)):
     cap((-0.026, -0.032, -0.062), (0.026, -0.030, -0.060), 0.023, 0.022, 6)
     cap((0.020, -0.020, -0.050), (0.044, 0.004, -0.026), 0.0165, 0.0135, 5), cap((0.044, 0.004, -0.026), (0.052, 0.024, 0.004), 0.0130, 0.0100, 4)
     cap((0.0, -0.036, -0.075), (-0.012, -0.066, -0.170), 0.027, 0.026, 7), cap((-0.012, -0.066, -0.170), (-0.03, -0.12, -0.33), 0.026, 0.040, 9)
-    for o in obs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = obs[0]
-    bpy.ops.object.join()
-    h = bpy.context.object
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    h = WF.balls_mesh("fist", obs, 2)
     m = h.modifiers.new("r", "REMESH")
     m.mode, m.voxel_size = "VOXEL", 0.0026
     m = h.modifiers.new("s", "SMOOTH")

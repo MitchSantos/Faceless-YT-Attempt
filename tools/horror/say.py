@@ -21,10 +21,12 @@ SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
 
 
 VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
-          "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72})}     # say entries: voice="lily"
+          "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72}),
+          "tailypo": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.55, "speed": 0.74})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
 FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
-      "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35"}
+      "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35",
+      "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}
 
 
 def tts(text, before, after, voice=None):

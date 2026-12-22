@@ -7,7 +7,7 @@ import math
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 # bone: (parent, head, tail) in (forward, side, up)
 R = {
@@ -66,26 +66,45 @@ def _balls():
     return out
 
 
+def balls_mesh(name, parts, sub):
+    """Many ball-like volumes as one object: parts are 4x4 matrices of a unit ico sphere (or (matrix, vertices, faces)). One mesh from
+    arrays: Blender's add operators walk the whole scene for every single ball."""
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1)
+    unit = (np.array([v.co for v in bm.verts]), [tuple(v.index for v in q.verts) for q in bm.faces])
+    bm.free()
+    vs, fs, n = [], [], 0
+    for q in parts:
+        m, (v, f) = (q[0], q[1:]) if isinstance(q, tuple) else (q, unit)
+        m = np.array(m)
+        vs.append(v @ m[:3, :3].T + m[:3, 3])
+        fs += [tuple(i + n for i in g) for g in f]
+        n += len(v)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.concatenate(vs).tolist(), [], fs)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+_BODY = []
+
+
 def _body():
-    bpy.ops.object.select_all(action="DESELECT")
-    obs = []
+    if _BODY:                                                 # the second dog of a pack has the same bones
+        return _BODY[0]
+    parts = []
     for c, r, sq in _balls():
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1, location=c)
-        o = bpy.context.object
-        o.scale = [r * q for q in sq]
-        obs.append(o)
+        m = np.eye(4)
+        m[:3, :3], m[:3, 3] = np.diag([r * q for q in sq]), c
+        parts.append(m)
+    t = [2 * math.pi * i / 20 for i in range(20)]
+    cone = (np.array([(0.043 * math.sin(a), 0.043 * math.cos(a), -0.0625) for a in t] + [(0.004 * math.sin(a), 0.004 * math.cos(a), 0.0625) for a in t]),
+            [(i, 20 + i, 20 + (i + 1) % 20, (i + 1) % 20) for i in range(20)] + [tuple(range(20)), tuple(range(39, 19, -1))])
     for s in (1, -1):                                         # ears: cupped triangles
-        bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.043, radius2=0.004, depth=0.125, location=(0.545, s * 0.056, 1.055),
-                                        rotation=(-s * 0.16, -0.10, 0))
-        o = bpy.context.object
-        o.scale = (0.55, 1, 1)
-        obs.append(o)
-    for o in obs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = obs[0]
-    bpy.ops.object.join()
-    o = bpy.context.object
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        parts.append((Matrix.LocRotScale(Vector((0.545, s * 0.056, 1.055)), Euler((-s * 0.16, -0.10, 0)), Vector((0.55, 1, 1))), *cone))
+    o = balls_mesh("body", parts, 3)
     m = o.modifiers.new("r", "REMESH")
     m.mode, m.voxel_size = "VOXEL", 0.0095
     s = o.modifiers.new("s", "SMOOTH")
@@ -96,6 +115,7 @@ def _body():
     f = [tuple(p.vertices) for p in me.polygons]
     v = v.reshape(-1, 3)
     bpy.data.objects.remove(o)
+    _BODY.append((v, f))
     return v, f
 
 

@@ -78,6 +78,12 @@ SFX = {
     "board_drop": ("A thick old wooden board sliding down into two wooden slots in a door frame and hitting the floor, one solid knock, close, no music", 1.6, 0.7),
     "breath_in": ("One slow long dry sniff of air through the nose, very close to the microphone, cold and quiet, no voice, no music", 3.0, 0.7),
     "cloth_tilt": ("Stiff old heavy cloth creaking and rustling as something leans over slowly, very close, no music", 3.0, 0.7),
+    "log_scratch": ("Long claws scratching slowly down the outside of an old log cabin wall, three slow scrapes with pauses, close, dry wood, no music", 5.0, 0.7),
+    "claw_bed": ("One slow scrape of claws along the wooden footboard of an old bed, wood creaks softly, very close, quiet room, no music", 3.0, 0.7),
+    "hatchet_floor": ("A hatchet swung down hard and biting into thick wooden floorboards, one solid thunk, then a quick scrabble of claws running away over wood, close, no voice, no music", 2.0, 0.7),
+    "hounds_out": ("Three hound dogs barking and baying as they run away from a cabin over snow into a forest at night, getting further and further away, no voice, no music", 6.0, 0.6),
+    "hollow_night": ("Cold winter night in a mountain forest: wind through bare trees, a branch creaking, one far owl, no insects, no music", 14.0, 0.5),
+    "pot_simmer": ("A heavy iron pot of stew bubbling slowly over a wood fire, thick slow bubbles, close, no music", 6.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
