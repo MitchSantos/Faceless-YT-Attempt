@@ -25,13 +25,15 @@ VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost
           "tailypo": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.55, "speed": 0.74}),
           "nishi": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.45, "similarity_boost": 0.8, "style": 0.30, "speed": 0.72}),
           "nishi3": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.70}),
-          "ma": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.40, "speed": 0.80})}     # say entries: voice="lily"
+          "ma": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.40, "speed": 0.80}),
+          "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
 FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
       "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "nishi": "highpass=f=260,lowpass=f=3400,aecho=0.8:0.6:140|290|470:0.34|0.22|0.12,volume=1.15",
       "nishi3": "highpass=f=170,vibrato=f=2.2:d=0.10,aecho=0.9:0.4:31|67:0.22|0.12,volume=1.30",
       "ma": "highpass=f=130,treble=g=2:f=5000,acompressor=threshold=0.08:ratio=3,volume=1.25",
+      "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}
 
 

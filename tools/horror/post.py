@@ -170,6 +170,22 @@ def jade(a):
     return grain(vignette(a, 0.42), 0.028, 9)
 
 
+def lacquer(a):
+    """A painted black box: black-green shadows, birch white, and every flame red and gold."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.36 * np.clip(glow - 0.38, 0, 1) * np.array([1.12, 0.92, 0.74])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.80, 1.03, 0.98]) * (1 - m) + np.array([0.99, 1.02, 0.97]) * m
+    a = (lum + (a - lum) * (1.05 + 0.22 * warm)) * (cool * (1 - warm) + np.array([1.08, 0.97, 0.80]) * warm) + np.array([0.004, 0.009, 0.008])
+    return grain(vignette(a, 0.42), 0.028, 9)
+
+
 def shimmer(a, t, y0, y1, amp):
     """Air shaking over hot ground, strongest between the heights y0 and y1 (0 top, 1 bottom); amp in pixels."""
     h, w = a.shape[:2]

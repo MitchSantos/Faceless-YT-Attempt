@@ -20,6 +20,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 09 | Tailypo | told | Tailypo, Appalachian mountains | firelight in the snow (`amber`) | staged, tested, in the render queue (Dec 30, 7 pm ET) |
 | 10 | The New Year's Eve crossroads | decision | see its card below | blue frost (`frost`) | staged, tested, in the render queue (Dec 31, 7 pm ET) |
 | 11 | The Third Call | told | Nishi / Nishir Daak, Bengal | jade mist over a pond, one marigold sari (`jade`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
+| 12 | The House That Turned Its Back | decision | Baba Yaga, Slavic | black lacquer: black-green night, birch white, ember red and gold (`lacquer`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -206,3 +207,35 @@ Draft narration (about 95 seconds with both countdowns):
 > It was my mother. She'd been standing there the whole time.
 > She put one finger to her lips. And she whispered: "It's learned to count."
 > So now, in our village, we only have one rule.
+
+## 12 The House That Turned Its Back (story card, decision video)
+- Who and where: you, in the birch woods of old Russia, at nightfall. Your fire at home went out and Baba Yaga is the only one who has any.
+- Folklore, each point found in a written source (Afanasyev's "Vasilisa the Beautiful", New World Encyclopedia, H2G2, Wikipedia): the hut on
+  chicken legs turns when you say the old words; the fence has a skull on every post, often with one post still empty; the white, red and black
+  riders are her day, her sun and her night; pairs of hands with nobody attached grind her corn; she praises the girl who asked only about what
+  she saw outside; the fire comes home in a skull whose eyes burn.
+- Choice 1: WALK AROUND IT (wrong) / SAY THE RHYME. Choice 2: ABOUT THE HANDS (wrong) / ABOUT THE RIDERS.
+- Fair play: the three riders go past before you get there; she says out loud that she does not like people poking around in her house.
+- The turns (ours): the house stops turning and starts following; the hands belong to the last guest who asked; and at the end your own house
+  stands up. The last picture runs straight into the first line, so the video loops.
+- Look: "lacquer", after the painted black boxes: black-green night, birch white, ember red and gold. No gore; the skulls are old and dry.
+
+> This house has legs. And it just turned its back on you.
+> You're deep in the woods of old Russia. Your fire at home went out, and only Baba Yaga can give you a new one.
+> On the way here, three riders passed you. One white. One red. One black. And behind the black one... came the night.
+> There's a skull on every post of her fence. Except one.
+> And there's no door on this side. Your grandmother taught you a rhyme for this. It always sounded so silly.
+> [A: WALK AROUND IT / B: SAY THE RHYME]
+> You walk around it. It turns with you. Round and round. Then you see the tracks. It isn't turning. It's following you. [rewind]
+> Little house, little house. Turn your back to the trees... and your front to me.
+> And it does.
+> She's waiting inside. And at her table, a pair of hands is grinding the flour. Just... the hands.
+> "You get one question. But I don't like people poking around in my house."
+> What do you ask her?
+> [A: ABOUT THE HANDS / B: ABOUT THE RIDERS]
+> Whose hands are those? "The last guest who asked me that." [rewind]
+> So you ask about the riders. The ones you saw outside.
+> "The white one is my morning. The red one is my sun. And the black one... is my night."
+> "Clever. You only asked about what's outside."
+> So she gives you your fire. It comes in a skull. You say thank you.
+> It lights your way, all the way home. And there's your house. Right where you left it.

@@ -77,6 +77,8 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
             mw = np.array(o.matrix_world)
             P += list(map(tuple, v @ mw[:3, :3].T + mw[:3, 3]))
         pts[n] = np.array(P) if P else np.zeros((0, 3))
+        if len(pts[n]) > 9000:                                  # enough points to notice anything, few enough to finish
+            pts[n] = pts[n][np.random.default_rng(i).permutation(len(pts[n]))[:9000]]
     pts["camera"] = np.array([tuple(st.cam_o.matrix_world.translation)])
     for n, P in pts.items():
         P = P[P[:, 1] > -80] if len(P) else P                   # spare bodies wait far away: leave those out, test the rest

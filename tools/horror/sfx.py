@@ -97,6 +97,11 @@ SFX = {
     "sari_move": ("Soft cotton cloth brushing slowly past, a long skirt trailing over the ground, very close, no music", 2.5, 0.7),
     "frog_jump": ("One frog jumping from a leaf into still water, single small plop and ripples, close, quiet night, no music", 1.6, 0.7),
     "net_hush": ("A warm quiet room at night, far away crickets heard through a wooden shutter, very soft oil lamp flutter, no voices, no music", 10.0, 0.5),
+    "hut_turn": ("A huge old log house creaking and groaning as it slowly turns round, heavy timber beams twisting under weight, deep wood creaks, then it settles, night outdoors, no music", 5.0, 0.6),
+    "claw_step": ("One single enormous heavy footstep of a giant bird, claws digging into soft earth and dry leaves, a deep thud with a dry crunch, no music, no voice", 1.5, 0.6),
+    "quern": ("Two old millstones grinding grain by hand, steady slow turning, stone on stone, inside a small wooden room, close, no music", 8.0, 0.6),
+    "hooves_slow": ("One horse walking slowly on a soft dirt forest road, steady four beat hooves, light bridle jingle, passing close, no music, no voice", 6.0, 0.6),
+    "hooves_run": ("One horse galloping past on a dirt forest road, fast heavy hooves, harness, no music, no voice", 6.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

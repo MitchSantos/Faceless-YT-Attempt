@@ -1,0 +1,173 @@
+"""Sculpts made of smooth solids (signed distances), stored as plain meshes in assets/horror, so the render machines need nothing extra.
+    PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone]
+Front is -Y, up is +Z, metres. crone.npz also holds how each point moves: jaw (j), smile (sm), upper lids (l) and a colour map (c)."""
+import sys
+from pathlib import Path
+
+import numpy as np
+from skimage import measure
+
+OUT = Path(__file__).resolve().parents[2] / "assets/horror"
+V = lambda *a: np.array(a, np.float32)    # noqa: E731
+
+
+class Field:
+    def __init__(self, lo, hi, h):
+        self.lo, self.h = np.array(lo, np.float32), h
+        ax = [np.arange(a, b, h, dtype=np.float32) for a, b in zip(lo, hi)]
+        self.P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
+        self.d = np.full(self.P.shape[:3], 9.0, np.float32)
+
+    def ell(self, c, r):
+        r = V(*r)
+        q = (self.P - V(*c)) / r
+        k = np.sqrt((q * q).sum(-1))
+        return (k - 1) * r.min() * 0.6 + (k - 1) * r.mean() * 0.4
+
+    def cap(self, a, b, r0, r1=None):
+        r1 = r0 if r1 is None else r1
+        a, b = V(*a), V(*b)
+        ab, ap = b - a, self.P - a
+        t = np.clip((ap @ ab) / (ab @ ab), 0, 1)
+        return np.sqrt(((ap - t[..., None] * ab) ** 2).sum(-1)) - (r0 + (r1 - r0) * t)
+
+    def add(self, e, k=0.004):
+        h = np.clip(0.5 + 0.5 * (self.d - e) / k, 0, 1)
+        self.d = self.d * (1 - h) + e * h - k * h * (1 - h)
+
+    def cut(self, e, k=0.004):
+        h = np.clip(0.5 - 0.5 * (self.d + e) / k, 0, 1)
+        self.d = self.d * (1 - h) - e * h + k * h * (1 - h)
+
+    def mesh(self):
+        v, f, n, _ = measure.marching_cubes(self.d, 0.0, spacing=(self.h,) * 3)
+        return v + self.lo, f[:, ::-1], n
+
+
+def both(fn):
+    for s in (-1, 1):
+        fn(s)
+
+
+def skull():
+    F = Field((-0.092, -0.120, -0.135), (0.092, 0.125, 0.130), 0.0015)
+    F.add(F.ell((0, 0.018, 0.046), (0.073, 0.093, 0.073)))
+    F.add(F.ell((0, -0.030, 0.050), (0.062, 0.058, 0.052)), 0.02)
+    F.add(F.ell((0, -0.044, -0.010), (0.046, 0.040, 0.052)), 0.018)
+    both(lambda s: F.add(F.cap((s * 0.012, -0.081, 0.026), (s * 0.050, -0.064, 0.030), 0.0095, 0.0085), 0.010))
+    F.add(F.ell((0, -0.070, -0.048), (0.030, 0.024, 0.026)), 0.012)
+    F.add(F.ell((0, -0.072, -0.068), (0.029, 0.021, 0.013)), 0.006)
+    both(lambda s: F.add(F.cap((s * 0.034, -0.072, -0.023), (s * 0.0535, -0.046, -0.018), 0.0098, 0.0072), 0.016))
+    both(lambda s: F.cut(F.ell((s * 0.090, -0.036, 0.016), (0.030, 0.036, 0.034)), 0.012))
+    both(lambda s: F.cut(F.ell((s * 0.062, -0.030, -0.042), (0.022, 0.030, 0.026)), 0.008))
+    both(lambda s: [F.add(F.cap((s * 0.0535, -0.046, -0.018), (s * 0.0600, -0.022, -0.013), 0.0060, 0.0050), 0.008), F.add(F.cap((s * 0.0600, -0.022, -0.013), (s * 0.0600, 0.008, -0.008), 0.0050, 0.0056), 0.008)])
+    both(lambda s: F.cut(F.ell((s * 0.0305, -0.086, 0.007), (0.0195, 0.036, 0.0175)), 0.005))
+    both(lambda s: F.cut(F.ell((s * 0.0290, -0.060, 0.006), (0.0165, 0.030, 0.0150)), 0.004))
+    both(lambda s: F.cut(F.ell((s * 0.0058, -0.092, -0.026), (0.0072, 0.030, 0.0115)), 0.003))
+    F.cut(F.ell((0, -0.092, -0.013), (0.0062, 0.028, 0.0120)), 0.003)
+    F.add(F.cap((0, -0.086, 0.012), (0, -0.0915, -0.004), 0.0060, 0.0048), 0.004)
+    rng = np.random.default_rng(4)
+    for i in range(12):                                         # teeth, a few of them gone
+        a = (i - 5.5) / 5.5
+        x, y = 0.0265 * np.sin(a * 1.35), -0.094 + 0.028 * (1 - np.cos(a * 1.35))
+        if i not in (3, 9):
+            F.add(F.ell((x, y + 0.003, -0.0800 + rng.uniform(-0.001, 0.001)), (0.0031, 0.0040, 0.0080)), 0.0012)
+        if i not in (1, 7):
+            x, y = x * 0.92, y + 0.0035
+            F.add(F.ell((x, y + 0.003, -0.0995 + rng.uniform(-0.001, 0.001)), (0.0028, 0.0038, 0.0070)), 0.0012)
+    F.add(F.cap((-0.013, -0.084, -0.115), (0.013, -0.084, -0.115), 0.0125, 0.0125), 0.003)      # the lower jaw
+    both(lambda s: F.add(F.cap((s * 0.014, -0.084, -0.112), (s * 0.049, -0.018, -0.090), 0.0115, 0.0085), 0.008))
+    both(lambda s: [F.add(F.cap((s * 0.049, -0.018 + q, -0.088 + 0.5 * q), (s * 0.056, 0.000 + q * 0.8, -0.020), 0.0078, 0.0056), 0.010) for q in (0.0, 0.010, 0.020)])
+    P = F.P * 1.0
+    F.d += 0.0006 * np.sin(P[..., 0] * 160 + 3 * np.sin(P[..., 2] * 70)) * np.sin(P[..., 1] * 150 + 2 * np.sin(P[..., 0] * 90)) * np.sin(P[..., 2] * 140)
+    v, f, n = F.mesh()
+    save("skull", v, f, dict())
+
+
+def crone():
+    F = Field((-0.092, -0.158, -0.215), (0.092, 0.122, 0.128), 0.00125)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    F.add(F.ell((0, 0.018, 0.034), (0.078, 0.097, 0.088)))
+    F.add(F.ell((0, -0.028, -0.034), (0.059, 0.060, 0.082)), 0.02)
+    F.add(F.cap((0, 0.010, -0.080), (0, 0.030, -0.230), 0.034, 0.036), 0.02)
+    both(lambda s: F.add(F.cap((s * 0.043, -0.004, -0.066), (s * 0.014, -0.066, -0.108), 0.0125, 0.0120), 0.018))
+    F.add(F.ell((0, -0.084, -0.110), (0.0165, 0.0165, 0.0150)), 0.014)                       # a chin that comes up to meet the nose
+    F.add(F.ell((0, -0.068, -0.066), (0.034, 0.030, 0.030)), 0.012)
+    both(lambda s: F.add(F.ell((s * 0.0400, -0.062, -0.022), (0.0210, 0.0175, 0.0140)), 0.022))
+    both(lambda s: F.cut(F.ell((s * 0.0600, -0.066, -0.060), (0.0200, 0.0260, 0.0270)), 0.018))
+    both(lambda s: F.add(F.cap((s * 0.009, -0.087, 0.0245), (s * 0.047, -0.066, 0.0310), 0.0088, 0.0070), 0.016))
+    both(lambda s: F.cut(F.ell((s * 0.0305, -0.106, 0.007), (0.0195, 0.0190, 0.0150)), 0.009))
+    F.add(F.ell((0, -0.080, -0.020), (0.0190, 0.0250, 0.0360)), 0.014)
+    F.add(F.cap((0, -0.082, 0.022), (0, -0.113, -0.006), 0.0070, 0.0088), 0.014)              # the nose: a hump, then down over the lip
+    F.add(F.cap((0, -0.113, -0.006), (0, -0.131, -0.036), 0.0088, 0.0098), 0.010)
+    F.add(F.cap((0, -0.131, -0.036), (0, -0.1310, -0.055), 0.0102, 0.0074), 0.006)
+    both(lambda s: F.add(F.ell((s * 0.0120, -0.1080, -0.0410), (0.0080, 0.0130, 0.0085)), 0.006))
+    both(lambda s: F.cut(F.ell((s * 0.0066, -0.1160, -0.0520), (0.0040, 0.0090, 0.0056)), 0.003))
+    both(lambda s: F.cut(F.cap((s * 0.0205, -0.1010, -0.0360), (s * 0.0350, -0.0880, -0.0660), 0.0016, 0.0022), 0.005))
+    both(lambda s: F.cut(F.cap((s * 0.0350, -0.0880, -0.0660), (s * 0.0310, -0.0790, -0.0960), 0.0022, 0.0012), 0.005))
+    for s in (-1, 1):                                           # lids round the eyes, bags under them, crow's feet
+        e = (s * 0.0300, -0.0735, 0.0070)
+        F.add(F.ell(e, (0.0156,) * 3), 0.003)
+        F.cut(F.ell((s * 0.0300, -0.0905, 0.0066), (0.0122, 0.0150, 0.0050)), 0.0016)
+        F.cut(F.ell(e, (0.0136,) * 3), 0.0008)
+        for r, dz in ((0.0036, -0.0125), (0.0030, -0.0195)):
+            for k in range(6):
+                a0, a1 = -1 + k / 3, -1 + (k + 1) / 3
+                q = lambda a: (s * 0.0305 + 0.0155 * a, -0.0885 + 0.010 * a * a + (0.004 if dz < -0.015 else 0.0) + 0.0035 * s * a, 0.007 + dz + 0.0055 * a * a)    # noqa: B023, E731
+                F.add(F.cap(q(a0), q(a1), r * (1 - 0.4 * a0 * a0), r * (1 - 0.4 * a1 * a1)), 0.0035)
+        for k in range(5):
+            a = -0.75 + 0.36 * k
+            F.cut(F.cap((s * 0.0500, -0.0690, 0.006 + 0.004 * a), (s * 0.0660, -0.0470, 0.006 + 0.021 * a), 0.0008, 0.0004), 0.0028)
+    lip = lambda X: -0.0705 + 0.0022 * np.cos(X * 130) - 2.2 * X * X    # noqa: E731
+    w = np.exp(-(x / 0.023) ** 4)
+    for dz, r in ((0.0042, 0.0042), (-0.0046, 0.0046)):         # thin lips, drawn in
+        cy = -0.0945 + 13.0 * x * x
+        F.add(np.sqrt((y - cy) ** 2 * 0.55 + (z - lip(x) - dz) ** 2) - r * w * 0.92 + 0.004 * (1 - w), 0.0035)
+    F.cut(np.maximum(np.maximum(np.abs(z - lip(x)) - 0.0011, ax - 0.0235), np.maximum(y + 0.040, -(y + 0.115))), 0.0010)
+    F.cut(F.ell((0, -0.066, -0.0705), (0.0200, 0.0180, 0.0120)), 0.002)                      # the inside of the mouth
+    F.add(F.cap((0, -0.098, -0.042), (0, -0.126, -0.046), 0.0060, 0.0062), 0.006)
+    F.add(F.ell((0.0088, -0.1205, -0.0225), (0.0036,) * 3), 0.0022)                          # a wart
+    front = 1 / (1 + np.exp((y + 0.035) / 0.010))
+    near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
+    F.d += front * (0.00050 * np.sin(x * 1450 + 1.5 * np.sin(z * 200)) * (near((0, -0.094, -0.0600), (0.022, 0.03, 0.0085)) + near((0, -0.094, -0.0815), (0.022, 0.03, 0.0080)))      # lines into the lips
+                    + 0.00085 * np.sin((z - 0.9 * x * x * 6) * 780 + 1.3 * np.sin(x * 70)) * near((0, -0.08, 0.060), (0.050, 0.05, 0.022))
+                    + 0.00060 * np.sin((ax * 0.75 + z * 0.66) * 760 + 1.2 * np.sin(z * 150)) * (near((0.049, -0.055, -0.052), (0.017, 0.04, 0.030)) + near((-0.049, -0.055, -0.052), (0.017, 0.04, 0.030)))
+                    + 0.00055 * np.sin(z * 900 + 40 * x) * near((0, -0.100, 0.018), (0.012, 0.02, 0.012)))
+    F.d += 0.0007 * np.sin(x * 420 + 3 * np.sin(z * 60)) * near((0, -0.02, -0.150), (0.05, 0.05, 0.050))                                        # a stringy neck
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ax = np.abs(x)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))    # noqa: E731
+    lower = z < lip(x)
+    infront = sm((-0.005 - y) / 0.045)
+    # below the slit the skin follows the jaw; beside the mouth it stretches softly between the two
+    side = sm((ax - 0.0215) / 0.016)
+    j = np.where(lower, 1.0 - 0.75 * np.clip(ax / 0.0235, 0, 1) ** 2.2 * np.exp(-((z - lip(x)) / 0.012) ** 2), 0.0) * (1 - side) + side * sm((lip(np.minimum(ax, 0.03)) + 0.020 - z) / 0.050)
+    j *= infront * sm((z + 0.175) / 0.045)
+    neck = sm((-0.112 - z) / 0.030) * sm((y + 0.080) / 0.040)
+    j *= 1 - 0.75 * neck
+    g = lambda cx, cy, cz, r: np.exp(-(((ax - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / r ** 2))    # noqa: E731
+    sg = np.sign(x)
+    c = g(0.0265, -0.086, -0.072, 0.0165)
+    ch = g(0.044, -0.070, -0.032, 0.022)
+    sv = np.stack([sg * (0.0125 * c + 0.0020 * ch), 0.0070 * c - 0.0045 * ch, 0.0145 * c + 0.0060 * ch], 1)
+    e = np.stack([ax - 0.0300, y + 0.0735, z - 0.0070], 1)
+    r = np.sqrt((e ** 2).sum(1))
+    l = (r < 0.0172) * (r > 0.0128) * (e[:, 1] < 0.0) * sm((e[:, 2] + 0.0004) / 0.0030) * sm((0.0185 - np.abs(e[:, 0])) / 0.006) * sm((0.0145 - e[:, 2]) / 0.006)
+    inner = (y > -0.092) * (np.abs(z + 0.0705) < 0.014) * (ax < 0.0235) * (y > -0.090 + 13 * x * x + 0.004) * (y < -0.03)
+    sock = np.exp(-((ax - 0.0305) / 0.021) ** 2 - ((z - 0.008) / 0.016) ** 2) * (y < -0.03)
+    fold = np.exp(-(((ax - 0.030) / 0.007) ** 2 + ((z + 0.066) / 0.026) ** 2)) * (y < -0.05)
+    red = g(0.0, -0.133, -0.046, 0.017) + 0.7 * g(0.043, -0.075, -0.022, 0.018) + 0.8 * g(0.0, -0.096, -0.071, 0.013)
+    col = np.stack([np.clip(0.42 * sock + 0.30 * fold + 1.0 * inner, 0, 1), np.clip(red, 0, 1), inner * 1.0], 1)
+    save("crone", v, f, dict(j=j, sm=sv, l=l, c=col))
+
+
+def save(name, v, f, extra):
+    np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
+    print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    for q in sys.argv[1:] or ("skull", "crone"):
+        globals()[q]()
