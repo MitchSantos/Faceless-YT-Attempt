@@ -534,6 +534,9 @@ class Stage:
                 r.location = h["torso"].matrix_world @ Vector((0.0, 0.08, -0.03))
                 r.rotation_euler = (0, 0, self.state[who]["face"] + math.pi / 2)
         bpy.context.view_layer.update()
+        if self.ep.get("each"):                           # an episode's own machinery
+            self.ep["each"](self, t)
+            bpy.context.view_layer.update()
         self.camera(t)
         pts = {}
         for name, a in self.A.items():

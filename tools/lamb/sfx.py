@@ -1,0 +1,25 @@
+"""Extra sound effects for Little Lamb Stories (ElevenLabs text-to-sound), kept as wav in assets/sfx.
+    python tools/lamb/sfx.py            # makes the ones that are missing
+The key is injected by the network proxy; nothing secret is stored here.
+"""
+import json
+import subprocess
+import urllib.request
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parents[2] / "assets/sfx"
+SFX = {
+    "shofar": ("Seven ancient ram's horn shofars blown together, one long powerful steady blast outdoors, bright and majestic, no music, no voices", 3.4, 0.6),
+    "shofar_short": ("One ram's horn shofar, a short clear call outdoors, no music", 1.4, 0.6),
+    "crowd_shout": ("A big crowd of men, women and children gives one long joyful victory shout outdoors, no words, no music", 2.4, 0.6),
+    "wall_fall": ("A huge ancient stone wall collapses: deep rumble, big blocks tumbling and thudding on the ground, then dust settling, no screams, no music", 4.0, 0.6),
+}
+
+for n, (text, dur, infl) in SFX.items():
+    if (OUT / f"{n}.wav").exists():
+        continue
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", data=json.dumps(dict(text=text, duration_seconds=dur, prompt_influence=infl)).encode(),
+                                 headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})
+    raw = urllib.request.urlopen(req, timeout=180).read()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "pipe:0", "-af", f"loudnorm=I=-18:TP=-2,afade=t=in:d=0.02,afade=t=out:st={dur - 0.5}:d=0.5", "-ar", "48000", str(OUT / f"{n}.wav")], input=raw, check=True)
+    print(n)

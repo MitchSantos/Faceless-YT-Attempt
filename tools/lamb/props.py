@@ -1753,3 +1753,186 @@ def p_pillow(m, rng, W, kit, n):
 def p_stool(m, rng, W, kit, n, h=0.27):
     """A small round table with three legs."""
     return [W.cone((0, 0, h), 0.17, 0.17, 0.035, m["chestwood"], name=n + "_top", bevel=0.01)] + [W.rod((0.09 * math.cos(a), 0.09 * math.sin(a), h), (0.14 * math.cos(a), 0.14 * math.sin(a), 0.015), 0.020, m["chestwood"], name=n + "_leg") for a in (0.5, 2.6, 4.7)]
+
+
+# ---------------------------------------------------------------- Jericho
+def _merge(W, name, objs):
+    """Several finished objects as one (their modifiers baked in): quick to draw and easy to move."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    vs, fs, mi, ms = [], [], [], []
+    for o in objs:
+        e = o.evaluated_get(dg)
+        me, k, M = e.to_mesh(), len(vs), o.matrix_basis
+        vs += [tuple(M @ v.co) for v in me.vertices]
+        mt = o.data.materials[0]
+        if mt not in ms:
+            ms.append(mt)
+        for p in me.polygons:
+            fs.append(tuple(k + i for i in p.vertices))
+            mi.append(ms.index(mt))
+        e.to_mesh_clear()
+    for o in objs:
+        bpy.data.objects.remove(o)
+    q = _mesh(W, name, vs, fs, ms[0])
+    for x in ms[1:]:
+        q.data.materials.append(x)
+    q.data.polygons.foreach_set("material_index", mi)
+    return q
+
+
+def p_jericho(m, rng, W, kit, n):
+    """The city: a ring wall of separate stones (jcity.py knows how they fall), the town inside, Rahab's house on the wall."""
+    import jcity as J
+    o = [W.cone((0, 0, 0.004), 1.62, 1.62, 0.016, m["road"], name=n + "_yard", bevel=0.004)]
+    pal = [m["sandstone"], m["wall"], m["wall2"]]
+    for x, y, w, d, h in J.houses():
+        c = pal[rng.randrange(3)]
+        o.append(kit.box(n + "_home", (x, y, h / 2), (w, d, h), c, 0.018))
+        for sx, sy, a, b in ((0, -1, w, 0.03), (0, 1, w, 0.03), (-1, 0, 0.03, d), (1, 0, 0.03, d)):
+            o.append(kit.box(n + "_rim", (x + sx * (w / 2 - 0.015), y + sy * (d / 2 - 0.015), h + 0.025), (a, b, 0.05), c, 0.008))
+        for k in range(2):
+            o.append(kit.box(n + "_win", (x + (k - 0.5) * w * 0.42, y - d / 2 - 0.001, h * 0.72), (0.055, 0.012, 0.085), m["door"], 0.004))
+    # the loose stones, in the order of jcity.chunks()
+    for k, c in enumerate(J.chunks()):
+        vs, fs, at = J.shape(c)
+        mt = m["chestwood"] if c[0] == "door" else m["marble"] if c[0] == "drum" and c[3] > J.TR else pal[(k * 7 + int(k / 5)) % 3]
+        q = _mesh(W, f"{n}_chunk{k:03d}", vs, fs, mt)
+        b = q.modifiers.new("bevel", "BEVEL")
+        b.width, b.segments, b.limit_method, b.angle_limit = 0.016, 3, "ANGLE", math.radians(50)
+        q.modifiers.new("wn", "WEIGHTED_NORMAL").keep_sharp = True
+        q.location = at
+        if c[0] == "door":                               # iron bands on the gate
+            hw, dd, hh = J.door_box(c[1])[1]
+            for z in (-0.18, 0.0, 0.18):
+                z_ = kit.box(n + "_band", (0, -dd / 2 - 0.004, z), (hw - 0.02, 0.014, 0.035), m["iron"], 0.004)
+                z_.parent = q
+        o.append(q)
+    # her house, built into the wall: it stays
+    a = math.radians(J.RAHAB)
+    e = [kit.box(n + "_rahab", (0, 0, J.RH / 2), (J.RW, J.RD, J.RH), m["wall"], 0.02), kit.box(n + "_rwin", (0, -J.RD / 2 - 0.002, 0.70), (0.15, 0.018, 0.19), m["warmroom"], 0.004), kit.box(n + "_rsill", (0, -J.RD / 2 - 0.018, 0.595), (0.20, 0.05, 0.025), m["chestwood"], 0.006)]
+    for sx, sy, w, d in ((0, -1, J.RW, 0.035), (0, 1, J.RW, 0.035), (-1, 0, 0.035, J.RD), (1, 0, 0.035, J.RD)):
+        e.append(kit.box(n + "_rrim", (sx * (J.RW / 2 - 0.018), sy * (J.RD / 2 - 0.018), J.RH + 0.035), (w, d, 0.07), m["wall"], 0.01))
+    cord = [(0.03, -J.RD / 2 - 0.040, 0.62), (0.034, -J.RD / 2 - 0.052, 0.60), (0.032, -J.RD / 2 - 0.048, 0.45), (0.040, -J.RD / 2 - 0.046, 0.28), (0.030, -J.RD / 2 - 0.050, 0.13)]
+    e.append(_tubes(W, n + "_cord", [(p, q, 0.0125) for p, q in zip(cord, cord[1:])], m["red"], 10))
+    e.append(_balls(W, n + "_knot", [((0.030, -J.RD / 2 - 0.050, 0.12), (0.022, 0.022, 0.028), None)], m["red"], 14, 8))
+    h = _grp(n + "_house", e, (J.RR * math.cos(a), J.RR * math.sin(a), 0), a + math.pi / 2)
+    return o + [h]
+
+
+def p_dust(m, rng, W, kit, n, count=64):
+    """Clay puffs of dust round the wall; the episode blows them up and lets them shrink."""
+    d = bpy.data.materials.new("dustpuff")               # soft at the edges, so it reads as dust and not as stones
+    d.use_nodes = True
+    nt = d.node_tree
+    b, lw, mr = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.93, 0.83, 0.67, 1), 1.0
+    lw.inputs["Blend"].default_value = 0.5
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.10, 0.85, 0.46, 0.0
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], b.inputs["Alpha"])
+    bpy.context.scene.cycles.transparent_max_bounces = 32
+    o = []
+    for k in range(count):
+        a = 2 * math.pi * (k + 0.5 * rng.random()) / count
+        q = _balls(W, f"{n}_puff{k:02d}", [((0, 0, 0), (1, 1, 0.80), None)], d, 32, 20)
+        q.visible_shadow = False
+        q["a"], q["r"], q["d"], q["s"], q["z"] = a, 1.02 + 0.80 * rng.random(), 0.35 * rng.random(), 0.26 + 0.22 * rng.random(), 0.02 + 0.45 * rng.random()
+        o.append(q)
+    return o
+
+
+def _horn(W, n, m, L=0.40):
+    """A ram's horn, held at its narrow end (the origin), opening towards -Y and up."""
+    vs, fs, k, N = [], [], 18, 22
+    for i in range(N + 1):
+        u = i / N
+        a = 1.15 * u ** 1.6
+        c = Vector((0.0, -L * (u - 0.10 * u * u), L * 0.62 * u ** 2.2 - 0.03 * math.sin(math.pi * u)))
+        r = 0.011 + 0.040 * u ** 1.5
+        y, z = Vector((0, -math.cos(a), math.sin(a))), Vector((0, math.sin(a), math.cos(a)))
+        vs += [tuple(c + Vector((1, 0, 0)) * r * math.cos(2 * math.pi * j / k) + z * r * 0.86 * math.sin(2 * math.pi * j / k)) for j in range(k)]
+    fs = [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(N) for j in range(k)]
+    fs += [tuple(reversed(range(k)))]
+    o = _mesh(W, n + "_horn", vs, fs, W.M("ramhorn", (0.62, 0.47, 0.30), rough=0.55))
+    s = o.modifiers.new("t", "SOLIDIFY")
+    s.thickness, s.offset = 0.006, -1
+    return o
+
+
+def p_horn(m, rng, W, kit, n):
+    return [_horn(W, n, m)]
+
+
+def p_covenant(m, rng, W, kit, n):
+    """The ark of the covenant on its two poles, 0.93 above the ground, moving to -Y."""
+    z = 0.93
+    o = [kit.box(n + "_box", (0, 0, z - 0.02), (0.34, 0.54, 0.30), m["gold"], 0.012), kit.box(n + "_lid", (0, 0, z + 0.145), (0.38, 0.58, 0.035), m["gold"], 0.01), kit.box(n + "_foot", (0, 0, z - 0.165), (0.37, 0.57, 0.03), m["gold"], 0.008)]
+    for x in (-0.235, 0.235):
+        o.append(W.rod((x, -0.98, z), (x, 0.98, z), 0.024, m["gold"], name=n + "_pole"))
+        for y in (-0.18, 0.18):
+            o.append(W.ball((x * 0.86, y, z), 0.035, m["gold"], seg=18, name=n + "_ring"))
+    for s in (-1, 1):                                    # the two cherubim, wings meeting over the middle
+        o += [W.ball((0, s * 0.20, z + 0.235), 1.0, m["gold"], scale=(0.055, 0.050, 0.085), seg=22, name=n + "_cherub"), W.ball((0, s * 0.185, z + 0.345), 0.036, m["gold"], seg=20, name=n + "_cherub")]
+        for q in (-1, 1):
+            o.append(W.ball((q * 0.075, s * 0.085, z + 0.355), 1.0, m["gold"], scale=(0.028, 0.135, 0.050), rot=(s * 0.42, 0, 0), seg=20, name=n + "_wing"))
+    return o
+
+
+def p_parade(m, rng, W, kit, n, R=2.36, s=0.30, only=None):
+    """Everyone who marched, on a ring round the origin: turn it with rz. Armed men, seven horns, the ark, the people."""
+    M, o = W.M, []
+    skin = [M(f"psk{i}", c) for i, c in enumerate([(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)])]
+    robe = [M(f"prb{i}", c) for i, c in enumerate([(0.36, 0.42, 0.56), (0.66, 0.36, 0.30), (0.48, 0.52, 0.36), (0.72, 0.56, 0.34), (0.42, 0.32, 0.46), (0.34, 0.50, 0.52)])]
+    cl = [M(f"pcl{i}", c) for i, c in enumerate([(0.90, 0.85, 0.74), (0.82, 0.66, 0.46), (0.88, 0.78, 0.62)])]
+    white, blue, mail = M("priestw", (0.95, 0.93, 0.87)), M("priestb", (0.22, 0.34, 0.62)), M("mailr", (0.50, 0.29, 0.22))
+    line, th = [], math.radians(-90)
+    k = 0
+
+    def put(kind, gap, i):
+        nonlocal th
+        th -= gap / R
+        line.append((kind, th, i))
+    for i in range(6):
+        put("soldier", 0.36, i)
+    for i in range(7):
+        put("priest", 0.40 if i else 0.50, i)
+    put("ark", 0.66, 0)
+    for i in range(4):
+        put("soldier", 0.60 if i == 0 else 0.36, 6 + i)
+    for i in range(17):
+        put("folk", 0.33 if i else 0.46, i)
+    for kind, a, i in line:
+        q = 1.0
+        if kind == "ark":
+            parts = p_covenant(m, rng, W, kit, n + "a")
+            for x in (-0.47, 0.47):
+                for y in (-0.72, 0.72):
+                    f, _ = W.figure(m, white, skin[(i + (x > 0) + (y > 0)) % 3], cloth=white, beard=y < 0, arms="down", sash=blue)
+                    for z in f:
+                        z.location.x += x
+                        z.location.y += y
+                    parts += f
+        elif kind == "priest":
+            parts, h = W.figure(m, white, skin[i % 3], cloth=white, beard=i % 2 == 0, arms="pray", sash=blue)
+            z = _horn(W, n + "h", m, 0.44)
+            z.location = (0, -0.235, 0.945)
+            parts.append(z)
+        elif kind == "soldier":
+            parts, h = W.figure(m, mail, skin[i % 3], cloth=m["armor"], beard=True, arms="staff", sash=m["chestwood"])
+            x, y, _ = h["R"]
+            parts += [W.rod((x, y - 0.03, 0.02), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
+        else:
+            q = 0.68 if i % 5 == 3 else rng.uniform(0.93, 1.03)
+            parts, h = W.figure(m, robe[i % 6], skin[(i * 2) % 3], cloth=None if q < 0.8 else cl[i % 3], beard=i % 4 == 0 and q > 0.8, arms="down")
+        bpy.context.view_layer.update()
+        f = _merge(W, f"{n}_fig{k:02d}", parts)
+        f.location, f.rotation_euler.z, f.scale = (R * math.cos(a), R * math.sin(a), 0), a + math.pi, (s * q,) * 3
+        f["ph"] = 0.0 if kind == "ark" else (k * 0.37) % 1.0
+        o.append(f)
+        k += 1
+    return o
+
+
+def p_finger(m, rng, W, kit, n, col=(0.58, 0.38, 0.24)):
+    """One raised finger, for "hush"."""
+    return [W.ball((0, -0.030, 0.060), 1.0, W.M(n + "_skin", col), scale=(0.020, 0.020, 0.075), seg=18, name=n + "_finger")]
