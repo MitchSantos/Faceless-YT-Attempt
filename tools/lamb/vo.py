@@ -47,6 +47,28 @@ def spec(ep):
     return mod.EP["vo"]
 
 
+def remark(ep):
+    """New beats and marks for a narration that is already recorded: `vo.py <slug> --marks` (no credits used)."""
+    E, f = spec(ep), OUT / f"{ep}_vo.json"
+    v = json.loads(f.read_text())
+    text, at_ = "", []
+    for w in v["words"]:
+        at_ += [w["s"] + (w["e"] - w["s"]) * i / max(1, len(w["w"])) for i in range(len(w["w"]))] + [w["e"]]
+        text += w["w"] + " "
+    assert text.split() == E["text"].split(), "the words changed: record it again"
+    pos, beats, marks = 0, [], {}
+    for b in E["beats"]:
+        pos = text.index(b, pos)
+        beats.append(round(at_[pos], 3))
+    beats[0], pos = 0.0, 0
+    for k, m in E["marks"].items():
+        pos = text.index(m, pos)
+        marks[k] = round(at_[pos], 3)
+    v.update(beats=beats, marks=marks, end=round(v["words"][-1]["e"] + E.get("hold", 3.6), 2))
+    f.write_text(json.dumps(v, indent=1))
+    print(ep, "end", v["end"], "beats", beats, "marks", marks)
+
+
 def main(ep):
     E = spec(ep)
     body = {"text": E["text"], "model_id": NARRATOR["model_id"], "voice_settings": NARRATOR["voice_settings"]}
@@ -92,4 +114,4 @@ def main(ep):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    (remark if "--marks" in sys.argv else main)(sys.argv[1])

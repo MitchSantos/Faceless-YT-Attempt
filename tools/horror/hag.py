@@ -318,7 +318,7 @@ class Hag:
         R = M.to_3x3()
         for i, a in enumerate(self.arms):
             if body in (None, "under"):
-                a.reach(Vector((0, -500, 0)), Vector((0, -500, -0.5)), Vector((0, 1, 0)))
+                a.reach(Vector((0, -500, -80)), Vector((0, -500, -80.5)), Vector((0, 1, 0)))
                 continue
             s = (-1, 1)[i]
             sh = M @ self.sh[body][i]

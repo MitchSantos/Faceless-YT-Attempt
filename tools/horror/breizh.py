@@ -613,7 +613,7 @@ class Gran:
         k.setdefault("s", 0.80)
         self.y.pose(*a, **k)
         for a_ in self.y.arms if bare else ():                 # both arms under the cloak
-            a_.reach(Vector((0, -500, 0)), Vector((0, -500, -0.5)), Vector((0, 1, 0)))
+            a_.reach(Vector((0, -500, -80)), Vector((0, -500, -80.5)), Vector((0, 1, 0)))
         for i, h in enumerate(self.hands):
             h.set(curl[i], thumb[i])
             h.place(B.grip(self.y.arms[i].h.matrix_world.translation, k["fingers"][i], k["palms"][i]))

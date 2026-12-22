@@ -1069,7 +1069,7 @@ class Yaga:
             sh = M @ Vector((s_ * 0.265, -0.045, 0.665))
             w = Vector(hands[i]) if hands[i] is not None else sh + R @ Vector((s_ * 0.05, -0.12, -0.54))
             if i in off:                                        # this arm is played by another hand
-                a.reach(Vector((0, -500, 0)), Vector((0, -500, -0.5)), Vector((0, 1, 0)))
+                a.reach(Vector((0, -500, -80)), Vector((0, -500, -80.5)), Vector((0, 1, 0)))
                 continue
             a.reach(sh, w, R @ Vector((s_ * 0.9, 0.35, -0.45)), palm=Vector(palms[i]) if palms[i] is not None else Vector((0, 0, -1)), fingers=Vector(fingers[i]) if fingers[i] is not None else None)
 

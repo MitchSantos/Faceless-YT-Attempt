@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 
 def materials(W):
@@ -2811,3 +2811,92 @@ def p_zzz(m, rng, W, kit, n):
         o += [W.rod(a, b, 0.17 * s, c, name=n + "_z") for a, b in zip(p, p[1:])] + [W.ball(a, 0.17 * s, c, seg=12, name=n + "_z") for a in p]
     return o
 
+
+
+# ---------------------------------------------------------------- the coin in the fish (Matthew 17)
+def p_tilapia(m, rng, W, kit, n, col=(0.42, 0.58, 0.70), belly=(0.98, 0.80, 0.64), dark=(0.26, 0.40, 0.52), u=0.0):
+    """A fat lake fish, half a metre long, nose towards +X. Its round mouth opens: fish_mouth()."""
+    A, B, C, K = W.M(n + "_a", col, rough=0.42), W.M(n + "_b", belly, rough=0.45), W.M(n + "_c", dark, rough=0.45), W.M("lips", (0.93, 0.56, 0.46), rough=0.45)
+    o = [W.ball((0, 0, 0), 0.15, A, scale=(1.45, 0.62, 1.05), name=n + "_body"), W.ball((0.012, 0, -0.042), 0.138, B, scale=(1.40, 0.625, 0.86), name=n + "_belly")]
+    for x in (-0.115, -0.045, 0.025):                       # bands over the back
+        q = math.sqrt(1 - (x / 0.2175) ** 2)
+        o.append(W.ball((x, 0, 0.020), 0.15, C, scale=(0.085, 0.632 * q, 0.945 * q), name=n + "_band"))
+    for s, r in ((1, 0.80), (-1, -0.80)):
+        o.append(W.ball((-0.285, 0, s * 0.062), 0.085, C, scale=(1.20, 0.22, 0.60), rot=(0, r, 0), name=n + "_tail"))
+    o += [W.ball((-0.055 + 0.052 * i, 0, 0.158 - 0.012 * abs(i - 1)), 0.036, C, scale=(1.05, 0.28, 1.25), rot=(0, -0.55, 0), name=n + "_fin") for i in range(-1, 4)]
+    o.append(W.ball((-0.075, 0, -0.150), 0.048, C, scale=(1.1, 0.25, 0.8), rot=(0, 0.6, 0), name=n + "_fin"))
+    for sy in (-1, 1):
+        o += [W.ball((0.128, sy * 0.066, 0.046), 0.038, m["eyewhite"], seg=22, name=n + "_eyew"), W.ball((0.143, sy * 0.092, 0.049), 0.021, m["pupil"], seg=16, name=n + "_eye"),
+              W.ball((0.150, sy * 0.109, 0.058), 0.006, m["spark"], seg=10, name=n + "_spk"), W.ball((0.020, sy * 0.098, -0.035), 0.055, C, scale=(1.15, 0.28, 0.62), rot=(0, 0.45, sy * 0.35), name=n + "_flip")]
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.052, minor_radius=0.019, major_segments=40, minor_segments=14)
+    t = bpy.context.object
+    t.data.transform(Matrix.Rotation(math.pi / 2, 4, "Y"))
+    t.name, t.location = n + "_lips", (0.205, 0, -0.014)
+    t.data.materials.append(K)
+    W.smooth_obj(t)
+    g = W.ball((0, 0, 0), 0.052, m["mouth"], scale=(1, 1, 1), seg=24, name=n + "_gape")
+    g.location = (0.196, 0, -0.014)
+    fish_mouth([t, g], u)
+    return o + [t, g]
+
+
+def fish_mouth(objs, u):
+    """Open the round mouth of a p_tilapia: 0 shut, 1 a big O."""
+    for o in objs:
+        if "_lips" in o.name:
+            o.scale = (1.0, 0.72 + 0.28 * u, 0.34 + 0.76 * u)
+        elif "_gape" in o.name:
+            o.scale = (0.42, 0.70 + 0.28 * u, max(0.05, 0.10 + 0.98 * u))
+
+
+def p_stater(m, rng, W, kit, n, r=0.050):
+    """One silver coin, standing up, its face towards the camera: a raised rim and a little palm."""
+    S = W.M("silver", (0.60, 0.65, 0.73), rough=0.22, emit=(0.75, 0.85, 1.0), strength=0.10, clay=0.04)
+    D_ = W.M("silver2", (0.26, 0.30, 0.38), rough=0.35, clay=0.04)
+    o = [W.cone((0, 0, 0), r, r, 0.014, S, rot=(math.pi / 2, 0, 0), name=n + "_c", bevel=0.003)]
+    bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.90, minor_radius=r * 0.10, major_segments=44, minor_segments=10)
+    t = bpy.context.object
+    t.data.transform(Matrix.Scale(1.5, 4, (0, 0, 1)) @ Matrix.Identity(4))
+    t.data.transform(Matrix.Rotation(math.pi / 2, 4, "X"))
+    t.name = n + "_rim"
+    t.data.materials.append(S)
+    W.smooth_obj(t)
+    o.append(t)
+    for sy in (-1, 1):
+        o.append(W.rod((0, sy * 0.008, -r * 0.62), (0, sy * 0.008, r * 0.10), r * 0.075, D_, name=n + "_palm"))
+        for a in (-1.25, -0.62, 0.0, 0.62, 1.25):
+            o.append(W.ball((r * 0.30 * math.sin(a), sy * 0.008, r * (0.16 + 0.26 * math.cos(a))), r * 0.25, D_, scale=(0.36, 0.22, 1.0), rot=(0, a, 0), seg=14, name=n + "_palm"))
+    return o
+
+
+def p_taxbox(m, rng, W, kit, n):
+    """The collectors' money box: a slot in the lid, two brass bands."""
+    o = [kit.box(n + "_case", (0, 0, 0.095), (0.30, 0.21, 0.19), m["chestwood"], 0.014), kit.box(n + "_lid", (0, 0, 0.202), (0.325, 0.235, 0.034), m["plank"], 0.010),
+         kit.box(n + "_slot", (0, 0, 0.2165), (0.130, 0.026, 0.010), m["mouth"], 0.003)]
+    for sx in (-1, 1):
+        o.append(kit.box(n + "_bnd", (sx * 0.095, 0, 0.100), (0.030, 0.222, 0.204), m["copper"], 0.006))
+    return o + [W.cone((0, -0.112, 0.105), 0.040, 0.040, 0.014, m["gold"], rot=(math.pi / 2, 0, 0), name=n + "_seal", bevel=0.004)]
+
+
+def p_fishheap(m, rng, W, kit, n, count=17, w=0.62):
+    """A heap of just-caught fish."""
+    out = []
+    for i in range(count):
+        a, q = 2.4 * i, math.sqrt(i / count)
+        x, y = w * q * math.cos(a), 0.55 * w * q * math.sin(a)
+        z = 0.10 + 0.40 * (1 - q) ** 1.1
+        col = ((0.42, 0.58, 0.70), (0.52, 0.62, 0.52), (0.62, 0.54, 0.56))[i % 3]
+        parts = p_tilapia(m, rng, W, kit, f"{n}{i % 3}", col=col, dark=tuple(0.62 * c for c in col), u=(0.9 if i % 4 == 0 else 0.25))
+        e = bpy.data.objects.new(f"{n}_f{i}", None)
+        bpy.context.collection.objects.link(e)
+        for p in parts:
+            p.parent = e
+        s = rng.uniform(0.78, 0.98)
+        e.location, e.rotation_euler, e.scale = (x, y, z), (rng.uniform(-0.5, 0.5), rng.uniform(-0.45, 0.35), rng.uniform(0, 6.28) if i % 4 else rng.uniform(-1.9, -1.2)), (s, s, s)
+        out.append(e)
+    return out
+
+
+def p_cork(m, rng, W, kit, n):
+    """The float of a fishing line."""
+    return [W.ball((0, 0, 0.02), 0.045, W.M("corkred", (0.86, 0.24, 0.16), rough=0.45), scale=(1, 1, 1.15), name=n + "_top"), W.cone((0, 0, 0.022), 0.0465, 0.0465, 0.018, m["cloth2"], name=n + "_ring", bevel=0.004)]

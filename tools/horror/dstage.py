@@ -159,6 +159,7 @@ class Stage:
         return self.sc, {}
 
     def pose(self, sc, O, i):
+        import bpy
         from mathutils import Euler, Matrix, Vector
         f = self.F[min(i, len(self.F) - 1)]
         t, k = f["tau"], min(1.0, f["sp"] / 1.0)
@@ -189,6 +190,9 @@ class Stage:
                 focus = -h.z
         self.cam_o.data.dof.focus_distance = focus
         self.ep["animate"](self, f)
+        for o in bpy.data.objects:                              # what is put away stands far out behind us: sink it, or it is a dot on the horizon when we look that way
+            if o.parent is None and o.location.y <= -399 and abs(o.location.x) < 1e-3 and o.location.z > -60:
+                o.location.z = -80.0
         return {"pts": {}, "still": f["still"]}
 
 

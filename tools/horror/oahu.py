@@ -22,7 +22,8 @@ import timber as W
 import umi as U
 import village as V
 
-C, S, PI, FAR = math.cos, math.sin, math.pi, B.FAR
+C, S, PI = math.cos, math.sin, math.pi
+FAR = B.FAR = R.FAR = Matrix.Translation((0, -450, -80))             # out of sight: under the sea, because we look out over it
 tr, rot = Matrix.Translation, Matrix.Rotation
 OUT = Path(__file__).resolve().parents[2] / "assets/horror"
 AIR = 0.020
