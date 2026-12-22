@@ -270,6 +270,24 @@ def umi(a):
     return grain(vignette(a + np.array([0.002, 0.008, 0.012]), 0.40), 0.028, 9)
 
 
+def ardoise(a):
+    """The last night of December in Brittany: blue slate and hoar frost outside, honey and polished oak inside. Real colours, soft light round the flames."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.36, 0, 1) * np.array([1.05, 0.98, 0.90])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.88, 0.97, 1.12]) * (1 - m) + np.array([0.97, 1.01, 1.05]) * m
+    a = (lum + (a - lum) * (1.08 - 0.08 * warm)) * (cool * (1 - warm) + np.array([1.04, 1.00, 0.92]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.12 * (a - 0.32) * np.clip(1 - np.abs(a - 0.36) * 1.9, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.42), 0.028, 9)
+
+
 def den(a):
     """A living room in 1987 after midnight: carpet orange and walnut under one lamp, television blue on the other side, and the shadows go plum."""
     small = a[::8, ::8]
