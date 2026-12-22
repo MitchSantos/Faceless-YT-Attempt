@@ -1,5 +1,6 @@
 # Nightmare Minutes: slate
 
+Pace (owner, Dec 22, 2026): one video a day. Launch with 7 finished.
 Told stories and decision videos alternate. Each one: a different place and its own colour theme. The rule comes from real folklore,
 checked in more than one source. Before an episode in a new world is built: story card, then style frames, then the owner's yes.
 
@@ -8,6 +9,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 01 | The Fourth Lantern | told | original, Japanese style | cine | rendered, approved |
 | 02 | The Wolf That Walks You Home | decisions | okuri-okami, Japan | amber | rendering; look and rewind approved |
 | 03 | The Tracks Into the Loch | told | kelpie, Scotland | loch (new: slate blue, last warm light) | look approved; rendering |
+| 04 | The Whistler | decisions | El Silbon, plains of Venezuela and Colombia | heat lightning: violet sky, wet green, lamp gold (new) | story card, waiting for the owner |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -30,3 +32,31 @@ Draft narration (about 48 seconds):
 > It didn't walk into the loch.
 > It walked out.
 > And that's when we heard it. Right outside the window... something dripping.
+
+## 04 The Whistler (story card, decision video)
+- Who and where: you, alone at night on the plains of Venezuela, silent heat lightning on the horizon, a ranch house far off.
+- The rule: the whistle is backwards. Loud and close means he is far; faint and far means he is next to you (told this way in most sources;
+  one we found says far simply means danger). A dog's bark keeps him away (several sources; also chili).
+- Choice 1: the whistle fades. STOP AND REST (wrong) / KEEP MOVING.
+- Choice 2: on the porch. GRAB THE MACHETE (wrong) / WAKE THE DOG.
+- The turn (ours): at the end the whistle stops completely. By the rule, silence is the closest of all.
+- Sound carries this one: the whistle itself is the clue, and headphones help. Each flash of lightning shows him nearer.
+- Left out: how he got the bones. No gore. The choices differ from EP02 (no "run or walk" again).
+
+Draft narration (about 95 seconds with both countdowns):
+
+> You're crossing the plains of Venezuela at night. And somebody starts whistling.
+> It's loud. So loud, he could be right behind you. You turn around... and nobody's there.
+> They call him El Silbon. The Whistler. Taller than the trees, with a wide hat, and a sack of bones on his back.
+> Then the whistle fades. You can barely hear it now. What do you do?
+> [A: STOP AND REST / B: KEEP MOVING]
+> You stop to catch your breath. [caught, rewind]
+> With the Whistler, it's all backwards. When he sounds close, he's far. And when he sounds far... he's right next to you.
+> So you keep moving, until you reach a ranch house. The whistle is just a breath now.
+> On the porch, there's a machete. And a dog, asleep. Quick.
+> [A: GRAB THE MACHETE / B: WAKE THE DOG]
+> You grab the machete. [caught, rewind]
+> A blade can't touch him. But there's one thing the Whistler can't stand. A barking dog.
+> And out in the dark, something very tall takes a step back.
+> You lock the door. You lie down. The dog goes quiet. And the whistling stops. You can't hear it at all.
+> It takes you a moment... to remember the rule.
