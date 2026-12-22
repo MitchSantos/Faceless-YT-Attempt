@@ -90,6 +90,13 @@ SFX = {
     "breath_cold": ("One person breathing out slowly through the mouth in freezing air, shaky, close, no voice, no music", 3.0, 0.7),
     "lanterns_out": ("Many small candle lanterns blown out at once by a sudden soft gust, then complete silence, no music", 2.0, 0.7),
     "latch_door": ("An old farmhouse door latch lifting and a heavy wooden door slowly creaking open, close, no music", 3.5, 0.7),
+    "frog_pond": ("Many frogs croaking and crickets chirping around a village pond in Bengal on a warm humid night, steady, no voices, no music", 12.0, 0.6),
+    "wet_steps": ("Slow bare wet feet walking on packed mud, four soft slapping steps, close, no voice, no music", 3.0, 0.7),
+    "wood_bolt": ("A small hand touching an old wooden door bolt, soft wooden rattle and creak, very close, no music", 1.6, 0.7),
+    "bangles": ("Two shell bangles clinking softly once as a woman's hand moves, very close, dry, no music", 1.2, 0.75),
+    "sari_move": ("Soft cotton cloth brushing slowly past, a long skirt trailing over the ground, very close, no music", 2.5, 0.7),
+    "frog_jump": ("One frog jumping from a leaf into still water, single small plop and ripples, close, quiet night, no music", 1.6, 0.7),
+    "net_hush": ("A warm quiet room at night, far away crickets heard through a wooden shutter, very soft oil lamp flutter, no voices, no music", 10.0, 0.5),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

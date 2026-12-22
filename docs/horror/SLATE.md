@@ -17,6 +17,9 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (`haint`) | staged, tested, in the render queue |
 | 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (`aurora`) | staged, tested, in the render queue |
 | 08 | The Bell on the Mountain | decision | Corpse walkers of Hunan, stiff ones who hunt by breath, China | lacquer red mist, then a green candle (`cinnabar`) | staged, tested, in the render queue (Dec 29, 7 pm ET) |
+| 09 | Tailypo | told | Tailypo, Appalachian mountains | firelight in the snow (`amber`) | staged, tested, in the render queue (Dec 30, 7 pm ET) |
+| 10 | The New Year's Eve crossroads | decision | see its card below | blue frost (`frost`) | staged, tested, in the render queue (Dec 31, 7 pm ET) |
+| 11 | The Third Call | told | Nishi / Nishir Daak, Bengal | jade mist over a pond, one marigold sari (`jade`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -180,3 +183,26 @@ Draft narration (about 95 seconds with both countdowns):
 > Thank God. It's morning.
 > They're gone. It's all yours. But you just grab the little horse, and run home.
 > Your father opens the door. And you look... for his breath.
+
+## 11 The Third Call (story card, told)
+- Who and where: a boy of eight at his grandmother's, a mud house by a pond in a village in Bengal. One night, two beds, one door.
+- Folklore, found in several sources (Wikipedia "Ghosts in Bengali culture", PBS Monstrum, Culture Trip, Mythlok): the Nishi, or Nishir Daak, "the call
+  of the night". It calls from outside in the voice of someone you love. It can only call twice, so nobody answers before the third call. Some
+  elders say: wake somebody else in the house before you answer. Its feet point backwards, as with other ghosts of Bengal (seen, never said).
+- The turn (ours): the third call comes. His mother's bed is empty, so it must be her. At the door her hand closes over his: it has learned to count.
+- Picture idea: he counts on his fingers under the mosquito net. In the last shot the thing outside counts on its own.
+- Colours: jade mist over a pond, and one marigold sari. New look `jade`. No blood, no face on the thing.
+- The last line leads straight into the first, so the video loops.
+
+> If someone calls your name at night... don't answer.
+> In my grandmother's village, in Bengal, they call it the Nishi. It stands out in the dark, and it uses the voice of someone you love.
+> But it has one weakness. It can only call you twice. So you lie still, and you count. If there's a third call, it's a real person. You can open the door.
+> One night, when I was eight, I heard my mother. Out by the pond.
+> "Robi..." One. "Robi..." Two.
+> And then, nothing. I lay there, and I waited. And all at once, the frogs stopped.
+> "Robi." Three.
+> I looked at her bed. It was empty. So it had to be her.
+> I ran to the door, and put my hand on the bolt. And in the dark, another hand closed over mine.
+> It was my mother. She'd been standing there the whole time.
+> She put one finger to her lips. And she whispered: "It's learned to count."
+> So now, in our village, we only have one rule.
