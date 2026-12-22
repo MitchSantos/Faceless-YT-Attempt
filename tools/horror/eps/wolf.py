@@ -55,8 +55,8 @@ def build(st):
         sd = 1 if k % 2 else -1
         tl.append((0.02 + 0.105 * sd, GATE + 0.75 + 0.66 * k, 4 * sd, sd))
     st.mud = V.tracks(-1.5, 2.1, GATE + 0.15, HOUSE - 1.42, wl, tl)
-    st.sandal = V.sandal(0.06, HOUSE - 1.10, 0.302, 0.35)
-    st.salt = V.salt(0.42, HOUSE - 1.12, 0.302, random.Random(2))
+    st.sandal = V.sandal(0.17, HOUSE - 1.10, 0.302, 0.35)
+    st.salt = V.salt(0.52, HOUSE - 1.12, 0.302, random.Random(2))
     st.hand = handprint(0.44, HOUSE + 0.004, 1.72)
     st.tall = V.tall_one(sc)
     st.ch = V.Chochin(sc)
@@ -195,6 +195,24 @@ EP = dict(
     choices=[dict(id="c1", title="WHAT DO YOU DO?", a="RUN", b="KEEP WALKING", wrong="a", rewind="rw1", again="rw1_e+1.5"),
              dict(id="c2", title="YOU FELL. NOW WHAT?", a="GET UP FAST", b="SIT DOWN AND REST", wrong="a", rewind="rw2", again="rw2_e+1.5")],
     black=[("run+3.42", "rw1"), ("lunge+1.05", "rw2")],
+    mute=[("run+3.45", "rw1"), ("lunge+1.2", "rw2")],
+    mix=[
+        ("night_bamboo", 0, "d6-0.12", 0.55, dict(fade=0.2, lp=3600)),
+        ("walk_leaves", 0, "a2-0.18", 0.15, dict(fade=0.1)), ("paws", 0.2, "a2-0.18", 0.40, dict(fade=0.1, pan=0.35)),
+        ("paws", "a2-0.1", "a2+6.1", 0.75, dict(fade=0.15)), ("wolf_growl", "a2+6.2", "q1+2.6", 0.40, dict(fade=0.6, fadein=0.8)),
+        ("paws", "q1-0.2", "c1", 0.55, dict(fade=0.05)), ("walk_leaves", "q1-0.2", "c1", 0.11, dict(fade=0.05)),
+        ("run_leaves", "w1+0.35", "run+2.1", 1.0, dict(fade=0.05, fadein=0.05)), ("body_fall", "run+1.98", "run+3.4", 1.0, dict(loop=False, fadein=0.01)),
+        ("paws", "run+2.3", "run+3.3", 0.8, dict(rate=2.3, fadein=0.1)), ("wolf_lunge", "run+2.72", "run+3.45", 1.0, dict(loop=False, fadein=0.03, fade=0.02)),
+        ("walk_leaves", "rw1_e+2.4", "trip", 0.17, dict(fade=0.05)), ("paws", "rw1_e+2.0", "trip", 0.26, dict(fade=0.1, pan=0.4)),
+        ("body_fall", "trip-0.02", "trip+1.6", 1.0, dict(loop=False, fadein=0.01)), ("paws", "trip+0.5", "c2-0.3", 0.7, dict(rate=1.5)),
+        ("wolf_growl", "q2+0.9", "c2", 0.45, dict(fade=0.05, fadein=0.5)), ("wolf_growl", "w2", "lunge+0.5", 0.6, dict(fade=0.1, start=1.0)),
+        ("wolf_lunge", "lunge+0.22", "lunge+1.2", 1.0, dict(loop=False, fadein=0.02, fade=0.02)),
+        ("wolf_growl", "rw2_e+0.2", "sit", 0.40, dict(fade=1.2)), ("wolf_calm", "d3-0.4", "d4-0.2", 0.22, dict(fade=0.3)),
+        ("walk_leaves", "d4-0.2", "d5-0.25", 0.15, dict(fade=0.1)), ("paws", "d4-0.2", "d5-0.25", 0.34, dict(fade=0.1, pan=0.4)),
+        ("wolf_calm", "d5+0.4", "d6-0.2", 0.14, dict(fade=0.4)), ("dawn", "d6-0.2", "d8_e-0.3", 0.55, dict(fade=1.2, fadein=0.3))],
+    sound=dict(drone=[(0, 0.8), ("a2", 0.5), ("q1", 0.9), ("c1_e", 1.0), ("rw1_e+1.5", 0.55), ("trip", 1.0), ("c2_e", 1.1), ("sit", 0.6), ("d3", 0.25),
+                      ("d4", 0.2), ("d5", 0.25), ("d6-0.2", 0.12), ("d7", 0.45), ("d8", 0.8), ("end", 1.3)],
+               booms=[("0", 0.30), ("trip+0.3", 0.30), ("d8_e-0.15", 0.55)], heart=[("d8", "end-0.8")], sting=[("d8_e+0.75", 0.15)]),
     camera=[
         # the hook: you look back while you walk
         (0, (0.05, 16.0, 1.74), 180, -5, 0, 26), ("a2-0.18", (0.12, 19.6, 1.74), 181, -6, 0, 29),

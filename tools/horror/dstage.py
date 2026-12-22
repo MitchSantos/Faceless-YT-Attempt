@@ -160,7 +160,7 @@ class Stage:
 
     def pose(self, sc, O, i):
         from mathutils import Euler, Matrix, Vector
-        f = self.F[i]
+        f = self.F[min(i, len(self.F) - 1)]
         t, k = f["tau"], min(1.0, f["sp"] / 1.0)
         run = max(0.0, min(1.0, (f["sp"] - 1.8) / 1.5))
         ph = 2 * math.pi * f["step"]
@@ -324,7 +324,7 @@ def _card(img, c, t, T, mode, k=1.0):
         pop = 1 + 0.25 * max(0, 1 - (n - left) / 0.16)
         d.text((cx, cy), str(n), font=F(int(80 * pop)), fill=(250, 246, 238, A(255)), anchor="mm")
     for i, key in enumerate("ab"):
-        y0, x0, x1 = 1060 + i * 178, 70, W - 190
+        y0, x0, x1 = 1262 + i * 142, 70, W - 190
         slide = 1 - (1 - min(1, max(0, (t - T(c["id"]) - 0.08 * i) / 0.22))) ** 3 if mode == "ask" else 1
         x0, x1 = x0 - (1 - slide) * 500, x1 - (1 - slide) * 500
         bad, good = mode == "answer" and c["wrong"] == key, mode == "answer" and c["wrong"] != key
@@ -332,17 +332,17 @@ def _card(img, c, t, T, mode, k=1.0):
         gk = min(1, max(0, (since - 0.55) / 0.2)) if good else 0
         fill = (44, 10, 9, A(215)) if bad else (12 + int(24 * gk), 13 + int(62 * gk), 15 + int(22 * gk), A(218))
         line = (222, 62, 44, A(255)) if bad else (244, 240, 230, A(255)) if not good else (244 - int(130 * gk), 240 - int(14 * gk), 230 - int(110 * gk), A(255))
-        d.rounded_rectangle((x0, y0, x1, y0 + 146), 34, fill=fill, outline=line, width=6)
-        d.ellipse((x0 + 26, y0 + 28, x0 + 116, y0 + 118), fill=line)
-        d.text((x0 + 71, y0 + 73), key.upper(), font=F(56), fill=(14, 13, 13, A(255)), anchor="mm")
+        d.rounded_rectangle((x0, y0, x1, y0 + 122), 32, fill=fill, outline=line, width=6)
+        d.ellipse((x0 + 22, y0 + 20, x0 + 104, y0 + 102), fill=line)
+        d.text((x0 + 63, y0 + 61), key.upper(), font=F(50), fill=(14, 13, 13, A(255)), anchor="mm")
         s = 50
         while d.textlength(c[key], font=F(s)) > x1 - x0 - 190:
             s -= 2
-        d.text((x0 + 146, y0 + 73), c[key], font=F(s), fill=(250, 246, 238, A(120 if bad else 255)), anchor="lm")
+        d.text((x0 + 130, y0 + 61), c[key], font=F(s), fill=(250, 246, 238, A(120 if bad else 255)), anchor="lm")
         if bad:                                                             # struck out, stroke by stroke
             u = min(1, max(0, (since - 0.12) / 0.22))
             w = d.textlength(c[key], font=F(s))
-            d.line((x0 + 138, y0 + 78, x0 + 138 + (w + 18) * u, y0 + 70), fill=(236, 70, 48, A(255)), width=11)
+            d.line((x0 + 122, y0 + 66, x0 + 122 + (w + 18) * u, y0 + 58), fill=(236, 70, 48, A(255)), width=11)
     return Image.alpha_composite(img, lay)
 
 
@@ -441,6 +441,8 @@ def main(ep):
     if len(argv) >= 2 and argv[1] == "--cards":              # a few finished frames: OUT_FRAMES --cards OUT_DIR n,n,n
         Path(argv[2]).mkdir(parents=True, exist_ok=True)
         return finish(ep, [argv[0], "x", "", argv[3]], only=argv[2])
+    if "--labels-only" in argv:                              # the finish job asks for this; nothing here needs it
+        return
     sys.path.insert(0, str(ROOT / "tools/explainer"))
     import kit
     st = Stage(ep)

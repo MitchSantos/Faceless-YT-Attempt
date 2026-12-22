@@ -15,7 +15,7 @@ for path in changed:
         continue
     q = json.load(open(path))
     slug = path.split("/")[-1][:-5]
-    n, k = int(q["frames"]), max(1, min(int(q.get("chunks", 16)), 18))
+    n, k = int(q["frames"]), max(1, min(int(q.get("chunks", 16)), 48))
     size = -(-n // k)
     for c, a in enumerate(range(1, n + 1, size)):
         chunks.append({"slug": slug, "script": q["script"], "res": q.get("res", "720x1280"),
