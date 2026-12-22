@@ -52,6 +52,11 @@ def update_video(auth, meta):
     """Change the text of an uploaded video. Visibility changes only when META has "privacy"."""
     body, part = {"id": meta["video_id"], "snippet": snippet(meta)}, "snippet"
     if meta.get("privacy"):
+        # the owner's rule: a video that is out keeps its views and likes, so nothing here ever takes it down
+        now = api(auth, "GET", "https://www.googleapis.com/youtube/v3/videos?part=status&id=" + meta["video_id"])["items"][0]["status"]
+        if now["privacyStatus"] == "public" and meta["privacy"] != "public":
+            print("LEFT ALONE id=%s: it is already public" % meta["video_id"])
+            return
         part = "snippet,status"
         body["status"] = {"privacyStatus": meta["privacy"], "selfDeclaredMadeForKids": False,
                           "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
