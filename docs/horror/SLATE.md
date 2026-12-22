@@ -1,6 +1,7 @@
 # Nightmare Minutes: slate
 
-Pace (owner, Dec 22, 2026): one video a day. The owner lets Claude pick and approve the stories, and wants all three channels
+Pace (owner, Dec 22, 2026, evening): **two videos a day from Dec 23**, at 2 pm and 7 pm Eastern (19:00Z and 00:00Z), one told story and one decision video where possible. The row notes further down that say "7 pm" for EP07 to EP09 and EP11 to EP14 are older than this; the publish cards hold the real times. EP10 stays on New Year's Eve and EP15 on Jan 5.
+Before that: one video a day. The owner lets Claude pick and approve the stories, and wants all three channels
 scheduled through Dec 28; after that the three are filled together, one of each, always level. A fourth channel comes later (the owner picks it).
 Slot: 7 pm Eastern = 4 pm Pacific (00:00Z the next day). The owner's rule: post when most people in the US are scrolling YouTube, not when
 the genre feels right. Buffer's 1.8M-video study: Shorts do best at 4, 6 and 7 pm local. EP01 to EP07 = Dec 22 to 28.
@@ -24,6 +25,11 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 13 | The Girl at the Bend | told | Vanishing hitchhiker, USA | rain at night from a warm car: petrol blue, amber dials, headlight cream (`dashlight`) | staged, tested, in the render queue (Jan 3, 7 pm ET) |
 | 14 | The Comb on the Road | decision, 2 choices | The banshee's comb, Ireland | an Irish night: moss-green and silver moonlight outside, peat-fire orange inside (`peat`) | staged, tested, in the render queue (Jan 4, 7 pm ET) |
 | 15 | The Counting Goblin | told | Kallikantzaroi and the colander on the door, Greece | a Greek island at night: cobalt door, whitewash, copper, warm light under the door (`aegean`) | staged, tested, in the render queue (Jan 5, 7 pm ET) |
+| 16 | Come In, We're Open | decision, 2 choices | Black-eyed children at the door, USA (modern legend) | gas station at 3 am: mint tube light, neon red, wet black (`fluoro`) | staged, tested, in the render queue (Dec 29, 7 pm ET) |
+| 17 | Seven Shadows | told | The Hide-Behind, North American lumber camps | golden larches in blue mist (`larch`) | story approved (Dec 29, 2 pm ET) |
+| 18 | The Ladle | told | Funayurei, Japan | black sea, ghost-blue fire, one paper lantern | planned (Dec 30, 2 pm ET) |
+| 19 | The Clown in the Corner | decision | The babysitter and the clown statue, USA | 1980s house: carpet orange, night-light violet | planned (Dec 30, 7 pm ET) |
+| 20 | The Last One This Year | told | The Ankou, Brittany | candle and slate, New Year's Eve | planned (Dec 31, 2 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -319,3 +325,15 @@ Draft narration (about 95 seconds with both countdowns):
 **Ours:** somebody takes the colander, and hangs up a bowl with two holes. Two it can count. The grandmother drives a nail through it: three.
 
 > There's something on my grandmother's doorstep. And it's counting. One... two... One... two... In Greece, they come up from under the ground, for the twelve nights of Christmas. The rest of the year, they're down there, sawing at the tree that holds up the world. You keep the fire lit, so they can't come down the chimney. And on the door... you hang a colander. They can't walk past it. They have to count the holes. But three is a holy number. If they say it... they're gone. So all night long, they start again. One, two. One, two. I used to fall asleep to it. But last year, on the twelfth night... it stopped. Our colander was at the bottom of the steps. They had hung up their own. And it only had two holes. One. Two. Done. And the latch began to lift. My grandmother got a hammer. And one long nail. One. Two... Three? In the morning, there were two hoofprints, burned into the step. Tonight is the twelfth night again. And I can hear it counting. One. Two... Four. Five. Six.
+
+## 16 Come In, We're Open (story card, decision)
+**Legend.** Black-eyed children: a modern American legend, told since the late 1990s. Two children, eyes black from side to side, knock at a door or a car window and ask to be let in. They cannot come in unless you say so.
+**Ours:** the shop has already said so. The sign on the glass says COME IN, WE'RE OPEN.
+**Choice 1:** say yes (wrong) or say nothing. **Choice 2:** lock the door (wrong: a lock does not stop somebody who has been invited) or flip the sign.
+**Clues that are fair:** the sign hangs next to them in the first wide shot; it has rained all night and they are dry.
+**The loop:** the mat at home says WELCOME. The last picture is framed like the first: two children in a doorway.
+
+## 17 Seven Shadows (story card, told)
+**Legend.** The Hide-Behind, one of the "fearsome critters" of the American lumber camps (Tryon, 1939): it was blamed when a logger did not come back, and nobody could describe it, because it is always behind something.
+**Ours:** the mirror, the big pine with nothing behind it, and the walk home.
+**The loop:** the last picture is seven shadows for six men, and the first line is "There's something behind you."

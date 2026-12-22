@@ -119,6 +119,37 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
             sink = float((g - low[::7, 2]).max()) if len(g) else 0
             if sink > 0.025 and P[:, 1].max() < 73.5 and sink > bad.get((n, "road"), (0,))[0]:
                 bad[(n, "road")] = (sink, i / 24, "road", True)
+    for a, b, *lim in m.EP.get("pairs", ()):                    # moving things that must not run into each other
+        P = pts.get(a, np.zeros((0, 3)))
+        P = P[P[:, 1] > -80] if len(P) else P
+        if not len(P):
+            continue
+        lo, hi = P.min(0) - 0.02, P.max(0) + 0.02
+        for o in moving[b]:
+            if o.hide_render or o.type != "MESH" or len(o.data.polygons) < 4 or len(o.data.polygons) > 60000:
+                continue
+            k = len(o.data.vertices)
+            v = np.empty(k * 3, np.float32)
+            o.data.vertices.foreach_get("co", v)
+            mw = np.array(o.matrix_world)
+            v = v.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+            if (v.min(0) > hi).any() or (v.max(0) < lo).any():
+                continue
+            near = P[((P > v.min(0)) & (P < v.max(0))).all(1)]
+            if not len(near):
+                continue
+            bv, w = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(q.vertices) for q in o.data.polygons]), 0.0
+            for q in near:
+                h = bv.find_nearest(Vector(q), 0.25)
+                if h[0] is not None and (Vector(q) - h[0]).dot(h[1]) < 0:
+                    # really inside: a line in any direction has to leave through a wall
+                    if all(bv.ray_cast(Vector(q), Vector(d))[0] is not None for d in ((1, 0.1, 0.2), (-1, 0.2, 0.1), (0.1, 1, -0.2), (0.2, -1, 0.1), (0.1, 0.2, 1), (0.2, 0.1, -1))):
+                        w = max(w, h[3])
+            if w > (lim[0] if lim else 0.012):
+                k = (a, b + ":" + o.name.split(".")[0])
+                if w > bad.get(k, (0,))[0]:
+                    e = world_to_camera_view(st.sc, st.cam_o, Vector((lo + hi) / 2))
+                    bad[k] = (w, i / 24, o.name, -0.3 < e.x < 1.3 and e.z > 0)
     A, B = pts.get("wolf", []), pts.get("lantern", [])
     if len(A) and len(B) and st.F[i]["t"] > 0:
         d = min(np.linalg.norm(A - b, axis=1).min() for b in B[::9])
