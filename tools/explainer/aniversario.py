@@ -266,14 +266,19 @@ def build():
     return sc, dict(M=M, guests=guests, signs=signs, glows=glows, strips=strips, balloons=balloons, flames=flames)
 
 
+GAIT = [(-3.05, v) for v in (3.0, 3.0, 3.0, 3.2, 2.8, 3.0, 3.0, 3.0, 3.7, 3.7, 3.0, 3.0, 3.0, 3.4, 3.4, 3.0, 3.0, 3.0, 3.0, 3.7, 3.0, 3.0, 3.0)]
+GAIT[5] = GAIT[20] = (-3.66, 3.0)       # each guest: which side of the walkway, how fast (solved so that nobody walks through anybody)
+
+
 def walk(k, tau):
     """Where guest k is, tau seconds before reaching the spot: along the aisle, up the free lane to the left
     of the column, then a side step onto the spot. Returns (x, y, heading angle) or None while off screen."""
     sx, sy = SPOTS[k]
     lx = sx - DX / 2
-    pts = [(X_IN, AY), (lx, AY), (lx, sy), (sx, sy)]
+    ly, v = GAIT[k]
+    pts = [(X_IN, ly), (lx, ly), (lx, sy), (sx, sy)]
     legs = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
-    rem = SPEED * (tau - T_STOP / 2) if tau >= T_STOP else SPEED * tau * tau / (2 * T_STOP)
+    rem = v * (tau - T_STOP / 2) if tau >= T_STOP else v * tau * tau / (2 * T_STOP)
     d = sum(legs) - rem
     if d < 0:
         return None

@@ -418,7 +418,7 @@ def pose(sc, O, i):
         if t < T_FLASH + 0.15:
             you_show = True
             k = clamp((t + 0.5) / 0.85)                         # the last step in (already moving on frame 1)
-            you_loc = (A_X, kit.lerp(BY - 0.55, BY, kit.smooth(k)), kit.lerp(0.03, FZ, kit.ramp(k, 0.3, 0.8)))
+            you_loc = (A_X, kit.lerp(BY - 0.55, BY, kit.smooth(k)), FZ + 0.10 * math.sin(math.pi * k))
             you_mov = k < 0.97
             ring(rA, A_X, FZ + (0.15 + 1.3 * (0.5 - 0.5 * math.cos(t * 9.0))) * PS, 1.0)
             v = kit.ramp(t, T_FLASH - 0.08, T_FLASH + 0.12)
@@ -502,9 +502,10 @@ def pose(sc, O, i):
             k = kit.smooth((t - T_OUT) / 1.3)
             mv = 0.0 < (t - T_OUT) < 1.3
             ya, yb = (A_X, BY), (-0.82, -0.85)
-            you_loc = (kit.lerp(ya[0], yb[0], k), kit.lerp(ya[1], yb[1], k), kit.lerp(FZ, 0.03, kit.smooth((t - T_OUT) / 0.5)))
+            down = lambda k, a, b: kit.lerp(FZ + 0.02, 0.03, kit.smooth((k * math.dist(a, b) - 1.02) / 0.22))    # noqa: E731  (only past the rim)
+            you_loc = (kit.lerp(ya[0], yb[0], k), kit.lerp(ya[1], yb[1], k), down(k, ya, yb))
             ca, cb = (B_X, BY), (0.82, -0.85)
-            cp_loc = (kit.lerp(ca[0], cb[0], k), kit.lerp(ca[1], cb[1], k), kit.lerp(FZ, 0.03, kit.smooth((t - T_OUT) / 0.5)))
+            cp_loc = (kit.lerp(ca[0], cb[0], k), kit.lerp(ca[1], cb[1], k), down(k, ca, cb))
             you_mov = cp_mov = mv
             turn = kit.ramp(t, T_OUT + 1.0, T_OUT + 1.5)
             you_head = (kit.lerp(0.9, 1.0, turn), kit.lerp(-0.5, -0.55, turn)) if mv else (kit.lerp(0.0, 1.0, turn), kit.lerp(-1.0, -0.55, turn))

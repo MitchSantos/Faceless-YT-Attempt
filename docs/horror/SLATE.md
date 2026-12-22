@@ -13,9 +13,9 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 02 | The Wolf That Walks You Home | decisions | okuri-okami, Japan | amber | rendering; look and rewind approved |
 | 03 | The Tracks Into the Loch | told | kelpie, Scotland | loch (new: slate blue, last warm light) | look approved; rendering |
 | 04 | The Whistler | decisions | El Silbon, plains of Venezuela and Colombia | heat lightning: violet sky, wet green, lamp gold (new) | story approved Dec 22; building |
-| 05 | The Woman at Noon | told | Psezpolnica / Lady Midday, Lusatia and Poland | blazing gold daylight, white heat (new) | story card shown Dec 22 |
-| 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (new) | idea shown Dec 22 |
-| 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (new) | idea shown Dec 22 |
+| 05 | The Woman at Noon | told | Psezpolnica / Lady Midday, Lusatia and Poland | blazing gold daylight, white heat (`noon`) | staged, tested, in the render queue |
+| 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (`haint`) | staged, tested, in the render queue |
+| 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (`aurora`) | staged, tested, in the render queue |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
