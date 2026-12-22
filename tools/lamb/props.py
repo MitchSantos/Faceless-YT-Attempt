@@ -515,14 +515,16 @@ def p_dove(m, rng, W, kit, n):
 HOLE = (0.76, 0.40)      # half length and half width of the hole
 
 
-def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55, hole=True):
+def p_openhouse(m, rng, W, kit, n, w=3.1, d=2.2, h=1.55, hole=True, jamb=0.0):
     """A flat-roofed village house cut open at the front (-Y), a doorway in the right wall, a hole in the middle of the roof."""
     t, hx, hy = 0.10, *HOLE
     o = [kit.box(n + "_back", (0, d / 2 - t / 2, h / 2), (w, t, h), m["wall"], 0.03),
          kit.box(n + "_wallsL", (-w / 2 + t / 2, 0, h / 2), (t, d, h), m["wall"], 0.03),
          kit.box(n + "_wallsR", (w / 2 - t / 2, d / 4 + 0.10, h / 2), (t, d / 2 - 0.2, h), m["wall"], 0.03),
-         kit.box(n + "_lintel", (w / 2 - t / 2, -d / 4 + 0.02, h - 0.10), (t, d / 2 - 0.04, 0.20), m["wall"], 0.02),
+         kit.box(n + "_lintel", (w / 2 - t / 2, -d / 4 + 0.02 + (0.10 if jamb else 0.0), h - 0.10), (t, d / 2 - 0.04 + (0.20 if jamb else 0.0), 0.20), m["wall"], 0.02),
          kit.box(n + "_floor", (0, 0, 0.005), (w - 0.05, d, 0.03), m["wall2"], 0.01)]
+    if jamb:                                                # a piece of wall in front of the doorway, so a door fits
+        o.append(kit.box(n + "_wallsF", (w / 2 - t / 2, -d / 2 + jamb / 2, (h - 0.2) / 2), (t, jamb, h - 0.2), m["wall"], 0.02))
     for x0, x1, y0, y1 in ((-w / 2 - 0.07, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),) if not hole else ((-w / 2 - 0.07, -hx, -d / 2 - 0.07, d / 2 + 0.07), (hx, w / 2 + 0.07, -d / 2 - 0.07, d / 2 + 0.07),
                            (-hx, hx, hy, d / 2 + 0.07), (-hx, hx, -d / 2 - 0.07, -hy)):
         o.append(kit.box(n + "_roofs", ((x0 + x1) / 2, (y0 + y1) / 2, h + 0.045), (x1 - x0, y1 - y0, 0.09), m["roof"], 0.012))
@@ -2520,3 +2522,292 @@ def p_traypile(m, rng, W, kit, n):
 def p_dumpling(m, rng, W, kit, n):
     """One soft dumpling with a little stew on it."""
     return [W.ball((0, 0, 0.022), 1.0, m["linen"], scale=(0.050, 0.046, 0.030), seg=28, name=n + "_dough"), W.ball((0.006, -0.006, 0.040), 1.0, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), scale=(0.030, 0.028, 0.016), seg=20, name=n + "_sauce")]
+
+
+# ---------------------------------------------------------------- the widow's oil
+POTS = {  # half profiles at height 1: up the outside, over the lip, down the inside; the number is where the inside starts
+    "round": ([(0.30, 0), (0.36, 0.02), (0.50, 0.28), (0.52, 0.45), (0.42, 0.70), (0.27, 0.84), (0.25, 0.90), (0.32, 0.98), (0.32, 1.0), (0.285, 1.0), (0.215, 0.90), (0.23, 0.84), (0.38, 0.68), (0.47, 0.45), (0.45, 0.28), (0.28, 0.06)], 9),
+    "tall": ([(0.12, 0), (0.14, 0.02), (0.27, 0.30), (0.31, 0.52), (0.24, 0.74), (0.135, 0.86), (0.125, 0.93), (0.175, 0.985), (0.175, 1.0), (0.145, 1.0), (0.095, 0.92), (0.105, 0.86), (0.21, 0.73), (0.275, 0.52), (0.235, 0.30), (0.10, 0.06)], 9),
+    "bowl": ([(0.40, 0), (0.45, 0.04), (0.80, 0.45), (0.98, 0.85), (1.0, 1.0), (0.93, 1.0), (0.90, 0.85), (0.72, 0.45), (0.35, 0.12)], 5),
+    "crock": ([(0.36, 0), (0.40, 0.03), (0.42, 0.50), (0.40, 0.85), (0.44, 0.93), (0.44, 1.0), (0.39, 1.0), (0.36, 0.88), (0.37, 0.50), (0.35, 0.08)], 6),
+    "cup": ([(0.28, 0), (0.30, 0.03), (0.38, 0.50), (0.46, 1.0), (0.41, 1.0), (0.33, 0.50), (0.25, 0.08)], 4),
+    "giant": ([(0.17, 0), (0.20, 0.02), (0.33, 0.35), (0.36, 0.58), (0.28, 0.82), (0.23, 0.90), (0.28, 0.97), (0.28, 1.0), (0.235, 1.0), (0.19, 0.90), (0.245, 0.81), (0.32, 0.58), (0.29, 0.35), (0.14, 0.06)], 8),
+}
+
+
+def _oil(W):
+    return W.M("oilm", (0.96, 0.68, 0.14), rough=0.16, emit=(1.0, 0.62, 0.10), strength=0.22, clay=0.0)
+
+
+def p_vessel(m, rng, W, kit, n, shape="round", h=0.40, col=(0.74, 0.42, 0.26), band=None):
+    """An empty borrowed pot, open at the top, with its own oil: oil_level() fills it. Origin under its foot."""
+    q, k = POTS[shape]
+    body = W.M(n + "_clay", col)
+    o = [_lathe(W, n + "_pot", [(r * h, z * h) for r, z in q], body, 48)]
+    if shape in ("tall", "giant"):                          # two ears
+        z0, z1, r0, r1 = (0.70, 0.90, 0.265, 0.13) if shape == "tall" else (0.68, 0.86, 0.335, 0.26)
+        for sx in (-1, 1):
+            pts = [(sx * r0 * h, 0, z0 * h), (sx * (r0 + 0.07) * h, 0, (z0 + 0.06) * h), (sx * (r1 + 0.125) * h, 0, (z1 - 0.02) * h), (sx * r1 * h, 0, z1 * h)]
+            o += [W.rod(a, b, 0.026 * h ** 0.5, body, name=n + "_ear") for a, b in zip(pts, pts[1:])]
+            o += [W.ball(a, 0.026 * h ** 0.5, body, seg=12, name=n + "_ear") for a in pts[1:3]]
+    if band:
+        out = q[:k - 1]
+        z = {"round": 0.58, "tall": 0.62, "bowl": 0.70, "crock": 0.60, "cup": 0.72, "giant": 0.68}[shape]
+        for (r0, a), (r1, b) in zip(out, out[1:]):
+            if a <= z < b:
+                r = (r0 + (r1 - r0) * (z - a) / (b - a)) * h + 0.004
+                sl = (r1 - r0) / (b - a) * 0.035 * h
+                o.append(_lathe(W, n + "_band", [(r - sl - 0.012, z * h - 0.035 * h), (r - sl, z * h - 0.033 * h), (r + sl, z * h + 0.033 * h), (r + sl - 0.012, z * h + 0.035 * h)], W.M(n + "_bandm", band), 48))
+    top = W.ball((0, 0, 0), 1.0, _oil(W), scale=(1, 1, 1), seg=40, name=n + "_oil")
+    top["h"], top["iz"], top["ir"] = h, [z for r, z in reversed(q[k:])], [r for r, z in reversed(q[k:])]
+    top.scale = (0, 0, 0)
+    return o + [top]
+
+
+def oil_level(o, u):
+    """The oil of a p_vessel stands at u: 0 empty, 1 full to just under the lip. Returns its height."""
+    if u <= 0.0:
+        o.scale = (0, 0, 0)
+        return 0.0
+    iz, ir, h = list(o["iz"]), list(o["ir"]), o["h"]
+    z = iz[0] + 0.02 + (0.955 - iz[0] - 0.02) * min(1.0, u)
+    r = ir[-1]
+    for i in range(len(iz) - 1):
+        if iz[i] <= z <= iz[i + 1]:
+            r = ir[i] + (ir[i + 1] - ir[i]) * (z - iz[i]) / (iz[i + 1] - iz[i])
+    o.location, o.scale = (0, 0, z * h), ((r + 0.012) * h, (r + 0.012) * h, 0.006)
+    return z * h
+
+
+def p_oiljar(m, rng, W, kit, n):
+    """The one little jar, with a blue glazed shoulder; held on the side of its neck (the origin). Its lip is at LIP."""
+    glaze = W.M("glaze", (0.10, 0.42, 0.52), rough=0.25, clay=0.2)
+    prof = [(0.05, -0.20), (0.075, -0.18), (0.098, -0.10), (0.09, -0.02), (0.056, 0.05), (0.046, 0.085), (0.060, 0.115), (0.050, 0.115), (0.036, 0.085), (0.045, 0.04), (0.075, -0.03), (0.07, -0.14)]
+    o = [_lathe(W, n + "_pot", prof, m["clayjar"], 40), W.ball((0, -0.062, 0.112), 0.026, m["clayjar"], scale=(0.9, 1.3, 0.55), seg=16, name=n + "_lip"),
+         _lathe(W, n + "_glaze", [(0.088, -0.045), (0.0985, -0.045), (0.0935, -0.018), (0.059, 0.048), (0.050, 0.048)], glaze, 40)]
+    pts = [(0, 0.05, 0.085), (0, 0.115, 0.075), (0, 0.135, 0.02), (0, 0.092, -0.045)]
+    o += [W.rod(a, b, 0.014, m["clayjar"], name=n + "_handle") for a, b in zip(pts, pts[1:])] + [W.ball(a, 0.014, m["clayjar"], seg=12, name=n + "_handle") for a in pts[1:3]]
+    o.append(W.ball((0, 0, 0.098), 1.0, _oil(W), scale=(0.043, 0.043, 0.004), seg=28, name=n + "_oil"))
+    for q in o:
+        q.location.y -= 0.075
+    return o
+
+
+LIP = (0.0, -0.170, 0.118)
+
+
+def p_oilthread(m, rng, W, kit, n):
+    """Oil on its way down: from z=0 to -1 (scale it with sz)."""
+    return [W.cone((0, 0, -0.5), 0.0085, 0.013, 1.0, _oil(W), name=n + "_thread", bevel=0.0), W.ball((0, 0, 0), 0.015, _oil(W), seg=14, name=n + "_top")]
+
+
+def p_oildrop(m, rng, W, kit, n):
+    return [W.ball((0, 0, 0), 1.0, _oil(W), scale=(0.013, 0.013, 0.018), seg=18, name=n + "_drop")]
+
+
+def p_bill(m, rng, W, kit, n, L=1.0):
+    """A very long bill. It hangs from the origin and faces -Y; sz pays it out."""
+    o = [kit.box(n + "_sheet", (0, 0, -L / 2), (0.21, 0.008, L), m["swaddle"], 0.0)]
+    return o + [kit.box(n + "_line", (-0.02 + 0.03 * (i % 2), -0.0055, -0.055 - (L - 0.09) * i / 15), (0.12 - 0.05 * (i % 3 == 2), 0.003, 0.010), m["tabline"], 0.0) for i in range(16)] + [
+        kit.box(n + "_sum", (0.078, -0.0055, -0.055 - (L - 0.09) * i / 15), (0.026, 0.003, 0.012), m["redcloth" if "redcloth" in m else "red"], 0.0) for i in range(16)]
+
+
+def p_billroll(m, rng, W, kit, n):
+    """What is still rolled up of it, and the stick on top."""
+    return [W.rod((-0.115, -0.012, 0), (0.115, -0.012, 0), 0.026, m["swaddle"], name=n + "_roll"), W.rod((-0.145, -0.012, 0), (0.145, -0.012, 0), 0.010, m["chestwood"], name=n + "_rod")]
+
+
+def p_purse(m, rng, W, kit, n):
+    """A fat purse standing on its own, full of coins. Origin under it."""
+    o = [W.ball((0, 0, 0.075), 0.085, m["chestwood"], scale=(1, 1, 0.92), name=n + "_bag"), W.cone((0, 0, 0.160), 0.034, 0.060, 0.045, m["chestwood"], name=n + "_neck", bevel=0.01), W.cone((0, 0, 0.142), 0.040, 0.040, 0.014, m["red"], name=n + "_tie", bevel=0.004)]
+    return o + [W.cone((0.022 * math.cos(2.1 * i), 0.022 * math.sin(2.1 * i), 0.182 + 0.004 * i), 0.026, 0.026, 0.008, m["gold"], rot=(0.5 * math.cos(3 * i), 0.5 * math.sin(3 * i), 0), name=n + "_coin", bevel=0.002) for i in range(4)]
+
+
+# ---------------------------------------------------------------- Peter's night: the cell, the chains, the iron gate
+def _stones(W, rng, name, x0, x1, z0, z1, y, mats, bw=0.42, bh=0.225, t=0.12, hole=None):
+    """A wall of big cut stones along X, a little uneven; hole = (x0, x1, z0, z1) stays open."""
+    import bmesh
+    rows = max(1, round((z1 - z0) / bh))
+    bh = (z1 - z0) / rows
+    bms = [bmesh.new() for _ in mats]
+    for r in range(rows):
+        x = x0 - (bw * 0.5 if r % 2 else 0.0)
+        while x < x1 - 0.02:
+            w = bw * rng.uniform(0.82, 1.18)
+            a, b = max(x, x0), min(x + w, x1)
+            c, d = z0 + r * bh, z0 + (r + 1) * bh
+            x += w
+            if b - a < 0.05:
+                continue
+            parts = [(a, b)]
+            if hole and c < hole[3] - 0.02 and d > hole[2] + 0.02:
+                parts = [q for q in ((a, min(b, hole[0])), (max(a, hole[1]), b)) if q[1] - q[0] > 0.03]
+            for a, b in parts:
+                q = bmesh.ops.create_cube(bms[rng.randrange(len(bms))], size=1.0)["verts"]
+                dy = rng.uniform(-0.012, 0.012)
+                for v in q:
+                    v.co = Vector(((a + b) / 2 + v.co.x * (b - a - 0.012), y + dy + v.co.y * t, (c + d) / 2 + v.co.z * (bh - 0.012)))
+    o = []
+    for i, (bm, mat) in enumerate(zip(bms, mats)):
+        me = bpy.data.meshes.new(f"{name}{i}")
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(mat)
+        ob = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(ob)
+        mod = ob.modifiers.new("soft", "BEVEL")
+        mod.width, mod.segments = 0.014, 2
+        W.smooth_obj(ob)
+        o.append(ob)
+    return o
+
+
+def _cut(W):
+    return [W.M("cut0", (0.46, 0.44, 0.46)), W.M("cut1", (0.40, 0.38, 0.41)), W.M("cut2", (0.52, 0.49, 0.49))]
+
+
+def p_cell(m, rng, W, kit, n, w=3.0, d=1.75, h=1.95):
+    """A prison cell, open at the front: cut stone, a barred window, iron rings in the wall. Origin: middle of the floor, back wall at d."""
+    st = _cut(W)
+    o = [kit.box(n + "_floor", (0, d / 2 - 0.30, 0.000), (w + 0.1, d + 0.70, 0.036), st[1], 0.01), kit.box(n + "_mortar", (0, d + 0.075, h / 2), (w, 0.06, h), W.M("mortar", (0.24, 0.23, 0.25)), 0.0)]
+    o += [kit.box(n + "_flag", (-w / 2 + 0.3 + 0.6 * i + (0.12 if j % 2 else 0), -0.35 + 0.5 * j, 0.016), (0.58, 0.48, 0.014), st[(i * 2 + j) % 3], 0.006) for i in range(int(w / 0.6)) for j in range(4)]
+    o += _stones(W, rng, n + "_backs", -w / 2, w / 2, 0.02, h, d, st, hole=(0.42, 0.88, 1.18, 1.62))
+    for sx in (-1, 1):
+        for q in _stones(W, rng, n + "_sides", -d + 0.12, 0.35, 0.02, h, 0.0, st):
+            q.rotation_euler.z, q.location = math.pi / 2 * sx, (sx * (w / 2 + 0.04), 0, 0)
+            if sx > 0:
+                q.scale.x = -1
+            o.append(q)
+    sky = W.M("nightpane", (0.05, 0.08, 0.22), emit=(0.10, 0.16, 0.42), strength=0.8, clay=0)
+    o.append(kit.box(n + "_pane", (0.65, d + 0.04, 1.40), (0.50, 0.02, 0.48), sky, 0.0))
+    o.append(_balls(W, n + "_star", [((0.65 + a, d + 0.022, 1.40 + b), (r, 0.004, r), None) for a, b, r in ((-0.12, 0.10, 0.013), (0.10, 0.13, 0.009), (0.13, -0.05, 0.011), (-0.05, -0.11, 0.008))], m["starm"]))
+    o += [W.rod((0.65 + x, d - 0.02, 1.16), (0.65 + x, d - 0.02, 1.64), 0.017, m["iron"], name=n + "_bar") for x in (-0.14, 0.0, 0.14)]
+    for x in (-0.44, 0.44):                                  # the rings the chains hang from
+        o += [W.ball((x, d - 0.065, 0.86), 0.040, m["iron"], scale=(1, 0.6, 1), seg=20, name=n + "_plate"), _ring(W, n + "_ring", (x, d - 0.105, 0.835), 0.036, 0.010, m["iron"], (math.pi / 2, 0, math.pi / 2))]
+    return o
+
+
+def _ring(W, name, at, R, r, mat, rot=(0, 0, 0), stretch=1.0, n=22, k=9):
+    vs = [((R + r * math.cos(2 * math.pi * j / k)) * math.cos(2 * math.pi * i / n), stretch * (R + r * math.cos(2 * math.pi * j / k)) * math.sin(2 * math.pi * i / n), r * math.sin(2 * math.pi * j / k)) for i in range(n) for j in range(k)]
+    fs = [(i * k + j, ((i + 1) % n) * k + j, ((i + 1) % n) * k + (j + 1) % k, i * k + (j + 1) % k) for i in range(n) for j in range(k)]
+    o = _mesh(W, name, vs, fs, mat)
+    o.location, o.rotation_euler = at, rot
+    return o
+
+
+def p_links(m, rng, W, kit, n, count=17):
+    """A chain of loose links and the cuff on its end; chain_pose() lays it out."""
+    c = W.M("chainm", (0.74, 0.74, 0.78), rough=0.35, clay=0.2)
+    o = [_ring(W, f"{n}_link{i:02d}", (0, 0, 0), 0.0180, 0.0070, c, stretch=1.55, n=16, k=7) for i in range(count)]
+    return o + [_lathe(W, n + "_cuff", [(0.066, -0.026), (0.079, -0.026), (0.082, 0.0), (0.079, 0.026), (0.066, 0.026)], c, 32)]
+
+
+def chain_pose(links, cuff, a, b, L, fall=0.0, side=1.0, floor=0.024, hand=None):
+    """Links from the ring a to the wrist b, length L, sagging; fall 0..1 lets the free end drop to the floor."""
+    a, b = Vector(a), Vector(b)
+    n = 60
+
+    def hang(p, q, L):
+        d = (q - p).length
+        s = math.sqrt(max(0.0, 0.375 * d * max(0.0, L - d))) if d < L else 0.0
+        return [p.lerp(q, i / n) - Vector((0, 0, 4 * s * (i / n) * (1 - i / n))) for i in range(n + 1)]
+    pts = hang(a, b, L)
+    if fall > 0:                                             # straight down the wall, and the rest in a loose heap on the floor
+        drop, end = a.z - floor, []
+        for i in range(n + 1):
+            u = L * i / n
+            if u < drop:
+                end.append(a + Vector((0, -0.10 * (u / drop) ** 2, -u)))
+            else:
+                v = u - drop
+                end.append(Vector((a.x + side * (0.62 * v + 0.05 * math.sin(16 * v)), a.y - 0.10 - 0.75 * v + 0.04 * math.sin(11 * v), floor)))
+        k = fall * fall
+        pts = [p.lerp(q, k) for p, q in zip(pts, end)]
+    pts = [Vector((p.x, p.y, max(p.z, floor))) for p in pts]
+    acc = [0.0]
+    for p, q in zip(pts, pts[1:]):
+        acc.append(acc[-1] + (q - p).length)
+
+    def at(u):
+        for i in range(n):
+            if acc[i + 1] >= u:
+                return pts[i].lerp(pts[i + 1], (u - acc[i]) / max(1e-6, acc[i + 1] - acc[i])), (pts[i + 1] - pts[i]).normalized()
+        return pts[-1], (pts[-1] - pts[-2]).normalized()
+    m = len(links)
+    for i, o in enumerate(links):
+        p, t = at(acc[-1] * (i + 0.5) / m)
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = t.to_track_quat("Y", "Z") @ Euler((0, math.pi / 2 * (i % 2) + 0.3, 0)).to_quaternion()
+        o.location = p
+        k = acc[-1] / m / 0.0445
+        o.scale = (1, max(1.0, k), 1)
+    cuff.rotation_mode = "QUATERNION"
+    if fall <= 0 and hand is not None:
+        cuff.location, cuff.rotation_quaternion = b, hand
+    else:
+        q = Euler((0.25, 0.1, 0)).to_quaternion()
+        cuff.location = Vector((pts[-1].x, pts[-1].y, max(pts[-1].z, floor + 0.012)))
+        cuff.rotation_quaternion = hand.slerp(q, min(1.0, fall)) if hand is not None else q
+
+
+def p_squad(m, rng, W, kit, n, count=4, gap=0.62):
+    """A row of guards with spears, as one model each."""
+    skin = [W.M(f"psk{i}", c) for i, c in enumerate([(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)])]
+    o = []
+    for i in range(count):
+        parts, h = W.figure(m, W.M("mailr", (0.50, 0.29, 0.22)), skin[rng.randrange(3)], cloth=m["armor"], beard=rng.random() < 0.6, arms="staff", sash=m["chestwood"])
+        x, y, _ = h["R"]
+        parts += [W.rod((x, y - 0.03, 0.02), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
+        bpy.context.view_layer.update()
+        f = _merge(W, f"{n}_fig{i}", parts)
+        f.location.x = (i - (count - 1) / 2) * gap
+        o.append(f)
+    return o
+
+
+def p_bars(m, rng, W, kit, n, w=2.3, h=1.9, count=9):
+    """The front of the cell: iron bars. Origin on the floor, in the middle."""
+    o = [W.rod((-w / 2 + w * i / (count - 1), 0, 0.03), (-w / 2 + w * i / (count - 1), 0, h), 0.024, m["iron"], name=n + "_bar") for i in range(count)]
+    return o + [kit.box(n + "_rail", (0, 0, z), (w + 0.08, 0.055, 0.075), m["iron"], 0.012) for z in (0.05, 0.62, h - 0.04)]
+
+
+def p_citygate(m, rng, W, kit, n, w=1.30, h=1.85, side=1.15, t=0.36):
+    """The prison's outer wall with its gateway. Origin on the ground in the middle of the gateway."""
+    st = _cut(W)
+    o = []
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * w / 2, sx * (w / 2 + side)))
+        o += [kit.box(n + "_mortar", ((x0 + x1) / 2, 0, (h + 0.5) / 2), (side - 0.04, t - 0.06, h + 0.46), W.M("mortar", (0.24, 0.23, 0.25)), 0.0)] + _stones(W, rng, n + "_pier", x0, x1, 0.02, h + 0.5, 0.0, st, t=t)
+    o += [kit.box(n + "_mortar2", (0, 0, h + 0.25), (w, t - 0.06, 0.46), W.M("mortar", (0.24, 0.23, 0.25)), 0.0)] + _stones(W, rng, n + "_lintel", -w / 2, w / 2, h, h + 0.5, 0.0, st, t=t, bw=0.36)
+    for i in range(6):                                       # battlements
+        o.append(kit.box(n + "_tooth", (-(w / 2 + side) + 0.17 + i * (w + 2 * side - 0.34) / 5, 0, h + 0.62), (0.30, t, 0.24), st[i % 3], 0.02))
+    return o
+
+
+def p_gateleaf(m, rng, W, kit, n, w=0.64, h=1.80, side=1):
+    """One wing of the iron gate, on its hinge (the origin); side=1 reaches to +X."""
+    o = [W.rod((side * (0.02 + (w - 0.04) * i / 4), 0, 0.05), (side * (0.02 + (w - 0.04) * i / 4), 0, h), 0.022, m["iron"], name=n + "_bar") for i in range(5)]
+    o += [kit.box(n + "_rail", (side * w / 2, 0, z), (w, 0.055, 0.085), m["iron"], 0.012) for z in (0.12, 0.92, h - 0.10)]
+    o += [W.ball((side * (0.02 + (w - 0.04) * i / 4), -0.030, z), 0.024, m["iron"], seg=14, name=n + "_rivet") for i in range(5) for z in (0.12, 0.92, h - 0.10)]
+    return o + [_ring(W, n + "_pull", (side * (w - 0.10), -0.045, 0.78), 0.055, 0.012, m["iron"], (math.pi / 2, 0, 0))]
+
+
+def p_walllamp(m, rng, W, kit, n, power=7.0):
+    """An oil lamp on an iron arm, on a wall that faces -Y. Origin on the wall."""
+    return [kit.box(n + "_plate", (0, -0.008, 0), (0.05, 0.016, 0.14), m["iron"], 0.004), W.rod((0, 0, 0.02), (0, -0.14, 0.02), 0.010, m["iron"], name=n + "_arm")] + [_at(q, (0, -0.15, 0.035)) for q in p_oillamp(m, rng, W, kit, n)] + [_at(q, (0, -0.255, 0.060)) for q in p_flame(m, rng, W, kit, n, power=power)]
+
+
+def _at(o, d):
+    o.location = o.location + Vector(d)
+    return o
+
+
+def p_zzz(m, rng, W, kit, n):
+    """Z z z, made of clay."""
+    c = W.M("zzzm", (0.92, 0.94, 1.0), emit=(0.7, 0.8, 1.0), strength=0.5, clay=0.2)
+    o = []
+    for k, (x, z, s) in enumerate(((0.0, 0.0, 0.055), (0.085, 0.11, 0.075), (0.20, 0.25, 0.10))):
+        p = [(x - s / 2, 0, z + s / 2), (x + s / 2, 0, z + s / 2), (x - s / 2, 0, z - s / 2), (x + s / 2, 0, z - s / 2)]
+        o += [W.rod(a, b, 0.17 * s, c, name=n + "_z") for a, b in zip(p, p[1:])] + [W.ball(a, 0.17 * s, c, seg=12, name=n + "_z") for a in p]
+    return o
+

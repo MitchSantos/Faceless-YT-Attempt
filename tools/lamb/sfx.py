@@ -20,6 +20,11 @@ SFX = {
     "clonk_big": ("One huge heavy clay pot is slammed down on a stone floor: a single very loud low CLONK, the lid bounces and spins to a stop, cups on a shelf rattle, no voices, no music", 2.2, 0.7),
     "stomp": ("One person in sandals marches angrily across a clay floor, about five firm quick stomping steps, dry close room, no voices, no music", 2.4, 0.7),
     "crowd_walk": ("A big friendly crowd walking past on a dirt road, many sandaled footsteps, excited murmuring voices with no clear words, outdoors, no music", 4.0, 0.6),
+    "pour_oil": ("Thick golden oil pours in a steady thin stream from a small clay jar into a big clay jar: soft smooth glugging, close and dry, no splashing water, no voices, no music", 5.0, 0.7),
+    "drip": ("One single drop falls into a full clay jar of oil: one small clear round plip, close and dry, no music", 0.8, 0.7),
+    "knock": ("A knuckle knocks three times on an old wooden door, close and dry, no voices, no music", 1.3, 0.7),
+    "chains_fall": ("Heavy iron chains and two shackles fall off and drop onto a stone floor: a short loud clattering jangle in a stone cell, no voices, no music", 1.8, 0.7),
+    "iron_gate": ("A huge old iron gate swings open slowly by itself: one long deep creak and groan of metal hinges, then a heavy soft boom, outdoors at night, no voices, no music", 3.4, 0.7),
 }
 
 for n, (text, dur, infl) in SFX.items():
