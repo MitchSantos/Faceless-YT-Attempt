@@ -25,7 +25,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.any == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340  # slow scenes (fog, tall grass) once ran past two hours and left holes in a video
     strategy:
       fail-fast: false
       max-parallel: 18
@@ -56,6 +56,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+      actions: read
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.plan.outputs.jobs) }}
@@ -76,9 +77,18 @@ jobs:
           pattern: frames-${{ matrix.slug }}-*
           path: frames
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: matrix.from_run != ''
+        with:
+          pattern: frames-${{ matrix.slug }}-*
+          path: frames
+          merge-multiple: true
+          run-id: ${{ matrix.from_run }}
+          github-token: ${{ github.token }}
       - name: captions, sound, encode
         run: |
-          ls frames | wc -l
+          have=$(ls frames/f_*.png | wc -l); echo "$have of ${{ matrix.n }} frames"
+          [ "$have" -ge "${{ matrix.n }}" ] || { echo "frames are missing"; exit 1; }
           python tools/explainer/${{ matrix.script }}.py frames --labels-only --res ${{ matrix.res }}
           MUSIC="${{ matrix.music }}"
           if [ -z "$MUSIC" ]; then MUSIC=music.wav; python -m tools.explainer.music music.wav --end ${{ matrix.end }}; fi
