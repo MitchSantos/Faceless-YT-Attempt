@@ -441,9 +441,9 @@ def tracks(x0, x1, y0, y1, wolf_line, tall_line):
             press(cx, cy, 0.007, 0.004, 0.010, a, u + 0.030, v * 1.12, 0.0)
     for cx, cy, hd, s in tall_line:                      # a bare foot, nearly half a metre long, with toes like fingers
         a = math.radians(hd)
-        press(cx, cy, 0.058, 0.046, 0.034, a, -0.165, 0)
-        press(cx, cy, 0.135, 0.030, 0.022, a, -0.02, s * 0.018, 0.25)
-        press(cx, cy, 0.062, 0.058, 0.032, a, 0.105, 0)
+        press(cx, cy, 0.066, 0.047, 0.026, a, -0.160, 0, 0.16)
+        press(cx, cy, 0.150, 0.038, 0.020, a, -0.03, s * 0.012, 0.10)
+        press(cx, cy, 0.066, 0.060, 0.026, a, 0.100, 0, 0.16)
         for k in range(5):
             v = s * (-0.052 + 0.026 * k)
             L = 0.050 - 0.004 * abs(k - 1)

@@ -40,7 +40,7 @@ def build(st):
     st.bg = sc.world.node_tree.nodes["Background"].inputs
     st.cam_o = sc.camera
     st.cam_o.data.dof.aperture_fstop = 3.2
-    st.jizo = [V.jizo(1.62, 45.2 + 0.62 * k, math.radians(-90 + 6 * (k - 1)), random.Random(50 + k), s=(1.0, 1.12, 0.92)[k]) for k in range(3)]
+    st.jizo = [V.jizo(-1.24, 45.2 + 0.62 * k, math.radians(62 + 9 * k), random.Random(50 + k), s=(1.0, 1.12, 0.92)[k]) for k in range(3)]
     st.glow, st.paper = V.farmhouse(HOUSE, random.Random(3))
     V.gate(GATE, random.Random(6))
     # the yard: packed dirt at night, wet and marked in the morning
@@ -57,13 +57,13 @@ def build(st):
     st.mud = V.tracks(-1.5, 2.1, GATE + 0.15, HOUSE - 1.42, wl, tl)
     st.sandal = V.sandal(0.06, HOUSE - 1.10, 0.302, 0.35)
     st.salt = V.salt(0.42, HOUSE - 1.12, 0.302, random.Random(2))
-    st.hand = handprint(0.66, HOUSE - 0.075, 1.86)
+    st.hand = handprint(0.44, HOUSE + 0.004, 1.72)
     st.tall = V.tall_one(sc)
     st.ch = V.Chochin(sc)
     st.wolf = WF.Wolf(sc)
     r = random.Random(21)
     V.road(-18, GATE + 1.2)
-    keepers = [(1.62, 45.2 + 0.62 * k, 0.75) for k in range(3)] + [(-2.0, 56.6, 0.55), (-2.15, 5.8, 0.55), (1.75, 66.2, 0.6)]
+    keepers = [(-1.24, 45.2 + 0.62 * k, 0.75) for k in range(3)] + [(-2.0, 56.6, 0.85), (-2.15, 5.8, 0.85), (1.75, 66.2, 0.95)]
     V.grove(r, -18, GATE - 0.8, keep=keepers, count=1050)
     D.forest(random.Random(9), bpy.data.materials["bark"], y0=-18, y1=100, xmin=5.5, count=80,
              keep=[(x, y) for x in range(-8, 9, 1) for y in range(int(GATE) - 1, 90, 1)])
@@ -81,7 +81,7 @@ def build(st):
     sn.color, sn.angle = (1.0, 0.72, 0.52), 0.12
     st.sun = bpy.data.objects.new("dawn", sn)
     sc.collection.objects.link(st.sun)
-    st.sun.rotation_euler = Vector((0.80, 0.35, -0.34)).to_track_quat("-Z", "Y").to_euler()
+    st.sun.rotation_euler = Vector((0.62, 0.30, -0.62)).to_track_quat("-Z", "Y").to_euler()
     sc.cycles.volume_step_rate, sc.cycles.volume_max_steps = 4.0, 64
     sc.view_settings.exposure = 1.0
     return sc
@@ -120,14 +120,14 @@ def animate(st, f):
     yaw = math.radians(f["yaw"])
     back = max(0.0, min(1.0, (0.35 - math.cos(yaw)) / 0.7))
     st.moon.data.energy, st.moon2.data.energy = (0, 0) if dawn else (1.5 * (1 - back), 1.7 * back)
-    st.sun.data.energy = 2.6 if dawn else 0
+    st.sun.data.energy = 4.2 if dawn else 0
     st.bg["Color"].default_value = (0.62, 0.60, 0.66, 1) if dawn else (0.010, 0.019, 0.024, 1)
-    st.bg["Strength"].default_value = 0.42 if dawn else 0.6
+    st.bg["Strength"].default_value = 1.5 if dawn else 0.6
     st.fog["Density"].default_value = 0.012 if dawn else 0.017
     st.fog["Color"].default_value = (0.86, 0.80, 0.76, 1) if dawn else (0.46, 0.63, 0.70, 1)
     r = random.Random(int(tau * 9))
     st.glow.data.energy = 0 if dawn else 26 * (0.93 + 0.1 * r.random())
-    st.paper.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.10 if dawn else 1.15 * (0.95 + 0.08 * r.random())
+    st.paper.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0 if dawn else 1.15 * (0.95 + 0.08 * r.random())
     st.mud.hide_render, st.yard.hide_render, st.hand.hide_render = not dawn, dawn, not dawn
     for o in st.sandal.children:
         o.hide_render = dawn
@@ -146,12 +146,17 @@ def animate(st, f):
         st.ch.set(a, swing, fl, Matrix.Translation(a) @ Matrix.Rotation(-yaw, 4, "Z"))
     if T("a2-0.18") <= t < T("q1-0.2"):                      # seen from outside: the traveller, and the light, are further on
         w = f["wolf"]
-        a = Vector((0.15, w[1] + 4.6, 1.25)) if t < T("a2+6.1") else Vector((0.75, w[1] + 2.9, 1.25))
-        st.ch.set(a, swing, fl * 1.5)
+        st.ch.l.data.color = (1.0, 0.52, 0.20)
+        if t < T("a2+6.1"):                                  # moonlight through the stems, from our side of the road
+            st.ch.set(Vector((-1.15, w[1] + 1.15, 2.35)), up, 2.1)
+            st.ch.l.data.color = (0.50, 0.74, 0.90)
+        else:
+            st.ch.set(Vector((0.75, w[1] + 2.9, 1.25)), swing, fl * 1.5)
         for o in st.ch.parts:
             o.hide_render = True
         st.tall.location, st.tall.rotation_euler = (-2.15, 5.8, 0.1), (0, 0, math.radians(180))
         return
+    st.ch.l.data.color = (1.0, 0.52, 0.20)
     for o in st.ch.parts:
         o.hide_render = dawn
     if dawn:
@@ -206,7 +211,7 @@ EP = dict(
         ("run+2.95", (0.20, 49.8, 0.46), 172, 3, 14, 24), ("rw1", (0.20, 49.85, 0.47), 180, 6, 10, 25),
         # right: you turn round and walk
         ("rw1_e+1.5", "@c1"), ("rw1_e+2.4", (0.12, 39.2, 1.74), 184, -10, 0, 28), ("rw1_e+4.0", (0.20, 40.5, 1.74), 352, -5, 0, 26),
-        ("b1_e", (0.18, 41.8, 1.74), 360, -5, 0, 26), ("b2+1.7", (0.14, 43.6, 1.74), 383, -11, 0, 27), ("b2_e+0.5", (0.14, 44.8, 1.74), 372, -9, 0, 27),
+        ("b1_e", (0.18, 41.8, 1.74), 360, -5, 0, 26), ("b2+1.5", (0.18, 43.5, 1.74), 331, -15, 0, 28), ("b2_e+0.3", (0.20, 44.7, 1.74), 316, -18, 0, 28),
         ("b3+1.2", (0.18, 45.9, 1.74), 360, -6, 0, 26), ("trip-0.05", (0.20, 46.7, 1.72), 358, -8, 0, 26),
         ("trip+0.36", (0.18, 47.35, 0.66), 364, -44, -20, 26), ("trip+0.62", (0.16, 47.6, 0.50), 392, -24, -22, 26),
         ("trip+1.4", (0.14, 47.75, 0.62), 535, 0, -7, 26), ("c2", (0.14, 47.85, 0.64), 541, 2, -5, 27),
@@ -219,13 +224,13 @@ EP = dict(
         # home
         ("d4-0.2", (0.10, 64.4, 1.74), 181, -8, 0, 26, "cut"), ("d4+1.6", (0.12, 65.9, 1.74), 179, -7, 0, 27),
         ("d4+1.6", (0.15, 67.2, 1.74), 0, 2, 0, 25, "cut"), ("d5-0.25", (0.18, 68.6, 1.74), 0, 3, 0, 26),
-        ("d5-0.25", (0.36, HOUSE - 0.62, 1.96), 178, -31, 0, 27, "cut"), ("d5+3.0", (0.32, HOUSE - 0.62, 1.94), 179, -31, 0, 28),
-        ("d6-0.12", (0.28, HOUSE - 0.62, 1.86), 181, -36, 0, 31),
+        ("d5-0.25", (0.36, HOUSE - 0.30, 1.10), 178, -19, 0, 26, "cut"), ("d5+3.0", (0.34, HOUSE - 0.32, 1.09), 179, -20, 0, 27),
+        ("d6-0.12", (0.32, HOUSE - 0.34, 1.08), 180, -21, 0, 28),
         # morning
-        ("d6-0.12", (0.26, HOUSE - 0.62, 1.60), 180, -62, 0, 28, "cut"), ("d6+2.2", (0.26, HOUSE - 0.66, 1.62), 180, -60, 0, 29), ("d7-0.15", (0.34, HOUSE - 0.72, 1.86), 180, -30, 0, 28),
+        ("d6-0.12", (0.32, HOUSE - 0.34, 1.08), 180, -24, 0, 28, "cut"), ("d6+2.0", (0.30, HOUSE - 0.42, 1.06), 180, -34, 0, 31), ("two-0.2", (0.30, HOUSE - 0.44, 1.08), 180, -33, 0, 31), ("d7-0.15", (0.34, HOUSE - 0.62, 1.40), 180, -26, 0, 28),
         ("d7-0.15", (0.80, GATE + 1.15, 1.06), 0, -52, 0, 30, "cut"), ("d8-0.35", (0.78, GATE + 1.75, 1.04), 0, -52, 0, 30),
         ("d8+0.75", (0.10, GATE + 1.95, 1.22), 0, -50, 0, 28), ("d8_e-0.35", (0.10, HOUSE - 2.75, 1.40), 2, -32, 0, 27),
-        ("d8_e+0.75", (0.34, HOUSE - 2.15, 1.62), 6, 5, 0, 30), ("end", (0.40, HOUSE - 1.95, 1.66), 7, 7, 0, 33)],
+        ("d8_e+0.75", (0.32, HOUSE - 2.15, 1.60), 3, 5, 0, 32), ("end", (0.38, HOUSE - 1.95, 1.66), 2, 6, 0, 37)],
     wolf=[
         (0, 0.15, 8.2, 180, "walk", dict(low=0.45)), ("a2-0.18", 0.20, 14.6, 180, "walk", dict(low=0.55)),
         ("a2-0.18", 0.42, 21.4, 180, "walk", dict(low=0.35), "cut"), ("a2+6.1", 0.44, 28.2, 180, "walk", dict(low=0.45, yaw=0)),
@@ -238,14 +243,14 @@ EP = dict(
         ("w2+0.4", 0.12, 45.4, 180, "walk", dict(low=0.85)), ("w2_e", 0.12, 45.42, 180, "stand", dict(low=0.9)),
         ("lunge+0.35", 0.12, 45.9, 180, "run", dict(low=0.5, jaw=0.25)), ("lunge+0.95", 0.12, 47.5, 180, "run", dict(low=0.0, jaw=0.6, z=0.50, pitch=0.42)),
         ("rw2", 0.12, 47.6, 180, "run", dict(low=0.0, jaw=0.6, z=0.50, pitch=0.42)),
-        ("rw2_e+1.5", "@c2"), ("d1_e+0.2", 0.12, 45.55, 180, "walk", dict(low=0.75)), ("sit+0.3", 0.12, 45.80, 180, "walk", dict(low=0.6)),
-        ("sigh", 0.12, 45.82, 180, "stand", dict(low=0.35)), ("dok+1.1", 0.12, 45.82, 180, "stand", dict(low=0.1, yaw=10)),
-        ("d3-0.6", 0.12, 45.82, 180, "stand", dict(low=0.05)), ("d3+0.75", 0.12, 45.82, 180, "stand", dict(sit=1.0)),
-        ("d3+2.2", 0.12, 45.82, 180, "stand", dict(sit=1.0, yaw=0, nod=-3)), ("d4-0.2", 0.12, 45.82, 180, "stand", dict(sit=1.0, yaw=13, nod=2)),
+        ("rw2_e+1.5", "@c2"), ("d1_e+0.2", 0.12, 45.55, 180, "walk", dict(low=0.75)), ("sit+0.3", 0.10, 45.80, 203, "walk", dict(low=0.6, yaw=-20)),
+        ("sigh", 0.10, 45.82, 204, "stand", dict(low=0.35, yaw=-22)), ("dok+1.1", 0.10, 45.82, 204, "stand", dict(low=0.12, yaw=-14)),
+        ("d3-0.6", 0.10, 45.82, 204, "stand", dict(low=0.10, yaw=-22)), ("d3+0.75", 0.10, 45.82, 204, "stand", dict(sit=1.0, nod=-13, yaw=-22)),
+        ("d3+2.2", 0.10, 45.82, 204, "stand", dict(sit=1.0, yaw=-24, nod=-16)), ("d4-0.2", 0.10, 45.82, 204, "stand", dict(sit=1.0, yaw=-14, nod=-10)),
         ("d4-0.2", 0.30, 61.1, 180, "walk", dict(low=0.12, eyes=0.6), "cut"), ("d4+1.6", 0.30, 62.9, 180, "walk", dict(low=0.10, eyes=0.6)),
         ("d4+1.6", 0.30, 64.0, 180, "walk", dict(low=0.10), "cut"), ("d5-0.25", 0.30, 65.4, 180, "walk", dict(low=0.10)),
-        ("d5-0.25", 0.76, GATE + 1.35, 180, "stand", dict(sit=1.0, eyes=0.6), "cut"), ("d5+2.2", 0.76, GATE + 1.35, 180, "stand", dict(sit=1.0, nod=-4, eyes=0.6)),
-        ("d6-0.12", 0.76, GATE + 1.35, 180, "stand", dict(sit=1.0, nod=3, yaw=-8, eyes=0.6)),
+        ("d5-0.25", 0.76, GATE + 1.75, 160, "stand", dict(sit=1.0, eyes=0.7, yaw=14, nod=-8), "cut"), ("d5+2.2", 0.76, GATE + 1.75, 160, "stand", dict(sit=1.0, nod=-14, yaw=18, eyes=0.7)),
+        ("d6-0.12", 0.76, GATE + 1.75, 160, "stand", dict(sit=1.0, nod=-9, yaw=6, eyes=0.7)),
         ("d6-0.12", 0, -200, 180, "stand", dict(s=0.0), "cut")],
     spoken={"dokkoisho": "doh-koi-sho"},
     say=[

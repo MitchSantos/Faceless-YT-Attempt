@@ -219,7 +219,7 @@ class Wolf:
         self.eye_m.use_nodes = True
         q = self.eye_m.node_tree.nodes["Principled BSDF"]
         q.inputs["Base Color"].default_value, q.inputs["Roughness"].default_value = (0.02, 0.012, 0.004, 1), 0.08
-        q.inputs["Emission Color"].default_value = (1.0, 0.46, 0.08, 1)
+        q.inputs["Emission Color"].default_value = (1.0, 0.36, 0.04, 1)
         self.eye_b = q
         nm = bpy.data.materials.new("wolf_nose")
         nm.use_nodes = True
@@ -227,7 +227,8 @@ class Wolf:
         q.inputs["Base Color"].default_value, q.inputs["Roughness"].default_value = (0.006, 0.006, 0.006, 1), 0.3
         self.bits = []
         for c, r, sq, mm in (((0.690, 0.046, 0.962), 0.0135, (1, 1, 0.8), self.eye_m), ((0.690, -0.046, 0.962), 0.0135, (1, 1, 0.8), self.eye_m),
-                             ((0.846, 0, 0.893), 0.020, (0.85, 1.2, 0.85), nm)):
+                             ((0.846, 0, 0.893), 0.020, (0.85, 1.2, 0.85), nm),
+                             ((0.6985, 0.0502, 0.9645), 0.0064, (1, 1, 1.15), nm), ((0.6985, -0.0502, 0.9645), 0.0064, (1, 1, 1.15), nm)):
             bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=r)
             o = bpy.context.object
             o.name = "wolf_bit"
@@ -329,7 +330,7 @@ class Wolf:
             q = hm[:3, :3] @ c + hm[:3, 3]
             o.location = (q[1], -q[0], q[2])
             o.scale = sq
-        self.eye_b.inputs["Emission Strength"].default_value = 2.2 * eyes
+        self.eye_b.inputs["Emission Strength"].default_value = 1.25 * eyes
         self.root.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(heading), 4, "Z") @ Matrix.Scale(max(s, 1e-4), 4)
         q = hm[:3, :3] @ np.array((0.75, 0, 0.92)) + hm[:3, 3]
         self.head = self.root.matrix_world @ Vector((q[1], -q[0], q[2]))

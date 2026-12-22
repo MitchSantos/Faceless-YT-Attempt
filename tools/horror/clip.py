@@ -1,0 +1,109 @@
+"""Clipping test for a decision story: does the wolf, the lantern, the tall one or the camera touch anything solid?
+    python tools/horror/clip.py wolf [step]
+Moving things are tested against the scenery (stems, statues, house, gate, rocks), each other, and the road."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import dstage  # noqa: E402
+
+s = importlib.util.spec_from_file_location("ep_" + sys.argv[1], HERE / "eps" / f"{sys.argv[1]}.py")
+m = importlib.util.module_from_spec(s)
+s.loader.exec_module(m)
+st = dstage.Stage(m.EP)
+step = float(sys.argv[2]) if len(sys.argv) > 2 else 0.25
+st.build()
+import bpy  # noqa: E402
+from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
+from mathutils import Vector  # noqa: E402
+from mathutils.bvhtree import BVHTree  # noqa: E402
+
+bpy.context.view_layer.update()
+dg = bpy.context.evaluated_depsgraph_get()
+fam = lambda o: [o] + [x for c in o.children for x in fam(c)]    # noqa: E731
+moving = {"wolf": [st.wolf.ob], "lantern": st.ch.parts, "tall": [o for o in fam(st.tall)[1:]]}
+mine = {o.name for v in moving.values() for o in v} | {b[0].name for b in st.wolf.bits} | {st.ch.stick.name}
+SKIP = ("fog", "ground", "Plane", "road", "yard", "mud", "litter", "tuft", "fern", "leaf", "handprint", "house_glow", "Cube")
+trees, solid = {}, []
+for o in bpy.data.objects:
+    if o.type not in ("MESH", "CURVE") or o.name in mine or o.name.startswith(SKIP) or (o.parent and o.parent.name.startswith("wolf")):
+        continue
+    key = o.data.name
+    if key not in trees:
+        me = o.evaluated_get(dg).to_mesh()
+        v = [x.co.copy() for x in me.vertices]
+        f = [tuple(p.vertices) for p in me.polygons if o.name[:6] != "bamboo" or p.material_index < 2]      # leaves may brush
+        if not f:
+            continue
+        trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v))
+    solid.append((o, o.matrix_world.inverted(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
+road = bpy.data.objects["road"]
+rm = road.evaluated_get(dg).to_mesh()
+rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
+print(len(solid), "solid things")
+bad = {}
+for i in range(0, st.n_frames, max(1, int(step * 24))):
+    f = st.F[i]
+    if f["still"]:
+        continue
+    st.pose(st.sc, {}, i)
+    bpy.context.view_layer.update()
+    pts = {}
+    for n, obs in moving.items():
+        P = []
+        for o in obs:
+            if o.hide_render:
+                continue
+            d = o.data
+            if o.type == "CURVE":
+                P += [tuple(o.matrix_world @ Vector(p.co[:3])) for sp in d.splines for p in sp.points]
+                continue
+            k = len(d.vertices)
+            v = np.empty(k * 3, np.float32)
+            d.vertices.foreach_get("co", v)
+            v = v.reshape(-1, 3)
+            v = v[:29264:9] if n == "wolf" else v[::5]               # the body, not the tips of the fur
+            mw = np.array(o.matrix_world)
+            P += list(map(tuple, v @ mw[:3, :3].T + mw[:3, 3]))
+        pts[n] = np.array(P) if P else np.zeros((0, 3))
+    pts["camera"] = np.array([tuple(st.cam_o.matrix_world.translation)])
+    for n, P in pts.items():
+        if not len(P) or P[:, 1].min() < -80:
+            continue
+        lo, hi = P.min(0), P.max(0)
+        c, r = (lo + hi) / 2, np.linalg.norm(hi - lo) / 2
+        for o, inv, loc, rad, key in solid:
+            if (np.array(loc) - c)[0:2] @ (np.array(loc) - c)[0:2] > (rad + r + 0.2) ** 2:
+                continue
+            w, sc = 0.0, max(o.matrix_world.to_scale())
+            for p in P:
+                q = inv @ Vector(p)
+                h = trees[key][0].find_nearest(q, 0.25 if n != "camera" else 0.12)
+                if h[0] is None:
+                    continue
+                dd = (q - h[0]).dot(h[1])
+                if n == "camera" or dd < 0:
+                    w = max(w, h[3] * sc if n != "camera" else 0.12 - h[3] * sc)
+            if w > 0.02:
+                e = world_to_camera_view(st.sc, st.cam_o, Vector(c))
+                k = (n, o.name.split(".")[0])
+                if w > bad.get(k, (0,))[0]:
+                    bad[k] = (w, i / 24, o.name, -0.3 < e.x < 1.3 and e.z > 0)
+        if n in ("wolf", "lantern") and P[:, 2].min() < 1:
+            low = P[P[:, 2] < lo[2] + 0.03]
+            g = np.array([rv[np.argmin((rv[:, 0] - a) ** 2 + (rv[:, 1] - b) ** 2), 2] for a, b in low[::7, :2]])
+            sink = float((g - low[::7, 2]).max()) if len(g) else 0
+            if sink > 0.025 and P[:, 1].max() < 73.5 and sink > bad.get((n, "road"), (0,))[0]:
+                bad[(n, "road")] = (sink, i / 24, "road", True)
+    A, B = pts["wolf"], pts["lantern"]
+    if len(A) and len(B) and st.F[i]["t"] > 0:
+        d = min(np.linalg.norm(A - b, axis=1).min() for b in B[::9])
+        if d < 0.02:
+            bad[("wolf", "lantern")] = (0.02, i / 24, "", True)
+for k, v in sorted(bad.items(), key=lambda x: -x[1][0]):
+    print(f"{v[0] * 100:5.1f} cm  {k[0]} x {k[1]}  at {v[1]:.2f}s  {'on screen' if v[3] else 'off screen'}  ({v[2]})")
+print("clip check done:", len(bad), "contact(s)")
