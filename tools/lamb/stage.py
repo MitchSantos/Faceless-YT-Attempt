@@ -134,7 +134,7 @@ def _m(mats, name, col):
 
 
 def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=None, hair=None, brows=False,
-           necklace=None, h=0.85, child=False, beard_col=None):
+           necklace=None, h=0.85, child=False, beard_col=None, locks=False):
     """Nativity-set person with pivots: root (feet) > robe (squashes from the floor) + torso > head, shoulders."""
     robe_m, skin_m = _m(mats, name + "_robe", robe), _m(mats, name + "_skin", skin)
     hair_m = _m(mats, name + "_hair", hair) if hair else mats["hair"]
@@ -167,6 +167,10 @@ def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=No
         hp.append(W.ball((0, 0.03, hz + 0.06), 0.172, hair_m, scale=(1.02, 1, 0.85), name=name + "_hair"))
         if hair and not child:
             hp.append(W.ball((0, 0.07, hz - 0.06), 0.16, hair_m, scale=(1.0, 0.75, 1.1), name=name + "_hairback"))
+    if locks:                       # long hair, over both shoulders and down the back
+        for sx in (-1, 1):
+            hp += [W.ball((sx * 0.150, 0.035, hz - 0.06), 0.085, hair_m, scale=(0.85, 1.0, 1.8), name=name + "_lock"), W.ball((sx * 0.150, -0.050, hz - 0.235), 0.075, hair_m, scale=(0.95, 0.85, 1.9), rot=(0.12, sx * 0.10, 0), name=name + "_lock")]
+        hp.append(W.ball((0, 0.115, hz - 0.20), 0.17, hair_m, scale=(1.05, 0.62, 1.6), name=name + "_lock"))
     fy = -0.165
     eyes, sparks = [], []
     for sx in (-1, 1):
@@ -246,6 +250,8 @@ MOODS = {  # light and sky by name; EP["mood"] = [(time, name, seconds to get th
     "story": dict(key=1.0, col=(1.0, 0.64, 0.38), sky0=(1.0, 0.58, 0.30), sky1=(0.40, 0.36, 0.62), glow=0.35, world=(0.40, 0.28, 0.30), amb=0.35, sun=4.0, suncol=(1.0, 0.8, 0.45)),
     "storm": dict(key=0.34, col=(0.80, 0.78, 0.86), sky0=(0.44, 0.42, 0.48), sky1=(0.15, 0.17, 0.25), glow=0.24, world=(0.30, 0.33, 0.42), amb=0.42, sun=0.12, suncol=(0.6, 0.6, 0.7)),
     "dusk": dict(key=0.50, col=(1.0, 0.56, 0.40), sky0=(0.80, 0.38, 0.32), sky1=(0.16, 0.16, 0.38), glow=0.30, world=(0.28, 0.22, 0.34), amb=0.34, sun=2.2, suncol=(1.0, 0.62, 0.36)),
+    "void": dict(key=0.11, col=(0.42, 0.56, 1.0), sky0=(0.075, 0.095, 0.19), sky1=(0.012, 0.014, 0.036), glow=0.34, world=(0.10, 0.15, 0.32), amb=0.50, sun=0.0, suncol=(0.5, 0.6, 1.0)),
+    "firstlight": dict(key=1.05, col=(1.0, 0.66, 0.34), sky0=(1.0, 0.64, 0.24), sky1=(0.98, 0.40, 0.17), glow=0.38, world=(0.46, 0.28, 0.18), amb=0.30, sun=4.0, suncol=(1.0, 0.8, 0.45)),
     "night": dict(key=0.17, col=(0.58, 0.68, 1.0), sky0=(0.20, 0.20, 0.42), sky1=(0.05, 0.06, 0.18), glow=0.42, world=(0.10, 0.13, 0.27), amb=0.50, sun=2.4, suncol=(0.86, 0.90, 1.0)),
 }
 
@@ -323,7 +329,7 @@ class Stage:
         for name, a in ep.get("props", {}).items():
             obj = P.build(a["kind"], mats, rng, dict(a.get("args", {})), W, kit, name=name)
             init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "sz", "hold", "vis") if k in a}
-            self.A[name] = dict(kind="prop", root=obj, loop=a.get("loop"))
+            self.A[name] = dict(kind="prop", root=obj, loop=a.get("loop"), flap=a.get("flap"), wings=[(o, -1 if "_wingL" in o.name else 1) for o in obj.children if "_wingL" in o.name or "_wingR" in o.name])
             self.tracks[name] = Track(init)
         for k in ep.get("keys", []):
             t0, name, vals = k[0], k[1], dict(k[2])
@@ -496,10 +502,19 @@ class Stage:
                 dx, dz, T = a["loop"]
                 q = (t % T) / T
                 r.location.x, r.location.z = r.location.x + dx * q, r.location.z + dz * q
+            for o, sx in a.get("wings", ()):              # wave=0: folded against the body; wave=1: flying
+                per, amp = a.get("flap") or (0.26, 0.85)
+                q = amp * math.sin(2 * math.pi * t / per + len(name))
+                back = Vector((-0.26 * sx, 0.90, -0.40)).normalized()          # folded: along the flank, the tips meeting over the tail
+                out = Vector((sx, 0, 0)) - back * back.x * sx
+                out.normalize()
+                fold = Matrix((sx * back, out.cross(sx * back), out)).transposed().to_quaternion()
+                o.rotation_mode = "QUATERNION"
+                o.rotation_quaternion = fold.slerp(Euler((0, -sx * q, 0)).to_quaternion(), min(1.0, max(0.0, c["wave"])))
             for o, e in self.lamps.get(name, ()):         # a hidden house is dark; lit=0 puts its lamps out
                 o.data.energy = e * min(1.0, s) * c["lit"]
         bpy.context.view_layer.update()
-        if self.ep.get("push", True):
+        if self.ep.get("hands", self.ep.get("push", True)):
             self.hands_off()
             bpy.context.view_layer.update()
         for name, c in self.state.items():   # carried things follow a hand, or sit across the shoulders
@@ -511,6 +526,8 @@ class Stage:
                 r.matrix_world = h["root"].matrix_world @ Matrix.Translation(
                     (c["x"], c["y"], c["z"])) @ Matrix.Rotation(c["face"], 4, "Z") @ Matrix.Scale(
                     max(r.scale.x, 1e-4), 4)
+            elif where == "over":            # hangs over somebody, and does not turn with them
+                r.location = h["root"].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             elif where in ("L", "R"):
                 r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             else:
@@ -698,9 +715,19 @@ class Stage:
             return fonts[(n, s)]
         caps = chunks(T.words)
         tags = [(T(a), T(b), who, label) for a, b, who, label in ep.get("tags", [])]
+        labels = [(T(a), T(b), text) for a, b, text in ep.get("labels", [])]          # big words where the title was
+        flash = [(T(a), up, down, k) for a, up, down, k in ep.get("flash", [])]        # one soft burst of light
         endt = T(ep.get("endcard_at", "b%d-0.2" % (len(T.beats) - 1)))
 
         def draw(d, t, row, L):
+            for a, up, down, k in flash:
+                q = hud.ease((t - a + up) / up) * (1 - hud.ease((t - a) / down))
+                if q > 0.004:
+                    d.rectangle((0, 0, Wd, Hd), fill=(255, 246, 224, int(255 * k * q)))
+            for a, b, text in labels:
+                if a <= t < b:
+                    q = hud.ease((t - a) / 0.25) * (1 - hud.ease((t - b + 0.25) / 0.25))
+                    d.text((Wd / 2, 190 - 14 * (1 - hud.ease((t - a) / 0.3))), text, font=F("Lora-Bold.ttf", 78), fill=CREAM + (int(255 * q),), anchor="mm", stroke_width=6, stroke_fill=INK + (int(215 * q),))
             if t < T.beats[1]:
                 a = int(255 * (1 - hud.ease((t - T.beats[1] + 0.6) / 0.6)))
                 size = 60
