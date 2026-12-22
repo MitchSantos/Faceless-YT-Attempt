@@ -308,6 +308,8 @@ class Stage:
         self.cam, self.mats = co, mats
         self.P = P                                        # the props module, for an episode's own machinery
         mats.update(P.materials(W))
+        if S.get("desert"):                               # sand instead of grass, dunes instead of hills
+            mats["grass"], mats["grass2"] = W.M("desert", (0.86, 0.66, 0.42)), W.M("desert2", (0.80, 0.58, 0.36))
         W.base(mats, r=S.get("r", 4.4))
         if S.get("road", True):
             y, wd = S["road"] if isinstance(S.get("road"), tuple) else (-0.05, 0.95)

@@ -89,13 +89,13 @@ EP = dict(
     cast=dict(
         jenny=dict(kind="jenny", s=0.95, circles=()),
         balaam=dict(preset="man1", robe=(0.20, 0.36, 0.38), skin=(0.60, 0.41, 0.27), cloth=(0.88, 0.74, 0.46), sash="gold", hair=(0.20, 0.14, 0.10), beard=True, brows=True, s=0.95),
-        angel=dict(preset="jesus", mantle=None, robe=(0.97, 0.95, 0.90), hair=(0.52, 0.34, 0.15), beard=False, sash="gold", skin=(0.66, 0.46, 0.31), s=0.0),
+        angel=dict(preset="woman3", robe=(0.93, 0.90, 0.84), cloth=(0.95, 0.92, 0.86), sash="gold", skin=(0.62, 0.42, 0.28), s=0.0),
         pip=dict(kind="pip", x=0.0, y=-1.1, face=-0.3, s=0.0),
     ),
     props=dict(
         legs=dict(kind="riderlegs", hold="jenny.robe"), pouch=dict(kind="pouch", hold="balaam.R", vis=0.0), coin=dict(kind="coin", hold="balaam.L", x=0.0, y=-0.05, z=0.05, s=0.0),
         wings=dict(kind="wings", hold="angel.robe", x=0.0, y=0.10, z=0.02), sword=dict(kind="sword", hold="angel.R", x=0.0, y=-0.03, z=0.0, s=1.25),
-        aura=dict(kind="glow", hold="angel.robe", x=0.0, y=0.40, z=0.95, s=0.02, lit=0.0, args=dict(power=26.0, r=0.55, count=30)),
+        aura=dict(kind="glow", hold="angel.robe", x=0.0, y=0.40, z=0.95, s=0.02, lit=0.0, args=dict(power=14.0, r=0.55, count=30)),
         gleam=dict(kind="glow", hold="jenny.robe", x=0.0, y=-1.05, z=1.02, s=0.02, lit=0.0, args=dict(power=9.0, r=0.22, count=24)),
         wl=dict(kind="lowwall", x=-1.0, y=0.1, vis=0.0, args=dict(L=5.6)), wr=dict(kind="lowwall", x=1.0, y=0.1, vis=0.0, args=dict(L=5.6)),
     ),

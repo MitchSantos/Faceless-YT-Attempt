@@ -2231,3 +2231,184 @@ def p_riderlegs(m, rng, W, kit, n, robe=(0.20, 0.36, 0.38), skin=(0.60, 0.41, 0.
         o += [W.rod((sx * 0.13, 0.04, 0.80), (sx * 0.292, -0.02, 0.44), 0.082, rb, name=n + "_leg"), W.ball((sx * 0.292, -0.02, 0.44), 0.082, rb, seg=24, name=n + "_hem"), W.rod((sx * 0.292, -0.02, 0.44), (sx * 0.305, -0.03, 0.33), 0.036, sk, name=n + "_shin"),
               W.ball((sx * 0.310, -0.065, 0.305), 0.046, sk, scale=(0.85, 1.7, 0.75), seg=20, name=n + "_foot"), W.ball((sx * 0.310, -0.065, 0.282), 0.050, m["chestwood"], scale=(0.90, 1.75, 0.34), seg=20, name=n + "_sole")]
     return o
+
+
+# ---------------------------------------------------------------- EP31: Elijah under the tree, and the cave
+def _lump(p, f=1.0, seed=0.0):
+    """Rounded boulders pressed together: 1 on top of a stone, 0 in the seams."""
+    from mathutils import noise
+    d = noise.voronoi(Vector((p[0] * f + seed, p[1] * f + 3.1, p[2] * f + 7.7)))[0]
+    return min(1.0, max(0.0, (d[1] - d[0]) * 1.7)) ** 0.55
+
+
+def p_broom(m, rng, W, kit, n, h=1.62, count=620):
+    """A broom tree of the desert: bent grey stems and a loose cloud of thin green twigs with small white flowers."""
+    o, tw, fl, st = [], [], [], []
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + rng.uniform(-0.3, 0.3)
+        p = Vector((0.05 * math.cos(a), 0.05 * math.sin(a), -0.02))
+        d = Vector((0.16 * math.cos(a), 0.16 * math.sin(a), 0.42))
+        for k in range(4):
+            q = p + d * (0.62 if k else 0.8)
+            st.append((tuple(p), tuple(q), 0.046 - 0.009 * k))
+            p, d = q, (d + Vector((0.14 * math.cos(a + 0.5 * k), 0.14 * math.sin(a + 0.5 * k), -0.05))) * 0.92
+    wood = [W.rod(a, b, r, m["sycamorewood"] if "sycamorewood" in m else m["thorn"], name=n + "_stem") for a, b, r in st] + [W.ball(b, r, m["thorn"], seg=12, name=n + "_joint") for a, b, r in st]
+    o.append(_merge(W, n + "_wood", wood))
+    for i in range(count):
+        a, u, v = rng.uniform(0, 2 * math.pi), rng.uniform(-0.75, 1.0), rng.random() ** 0.45
+        r = 0.80 * v * math.sqrt(max(0.0, 1 - u * u * 0.9))
+        c = (r * math.cos(a), 0.85 * r * math.sin(a), h - 0.36 + 0.42 * u * (0.7 + 0.3 * v) - 0.14 * v * v)
+        e = (rng.uniform(-0.7, 0.7) + 0.5 * math.sin(a), rng.uniform(-0.7, 0.7) + 0.6 * math.cos(a), rng.uniform(0, 3))
+        tw.append((c, (0.017, 0.017, rng.uniform(0.085, 0.150)), e))
+        if i % 5 == 0:
+            fl.append(((c[0] * 1.06, c[1] * 1.06, c[2] + 0.05), (0.020, 0.020, 0.020), None))
+    g = W.M("broomleaf", (0.42, 0.52, 0.30)), W.M("broomleaf2", (0.53, 0.60, 0.36))
+    return o + [_balls(W, n + "_twigs", tw[::2], g[0], 7, 6), _balls(W, n + "_twigs2", tw[1::2], g[1], 7, 6), _balls(W, n + "_flowers", fl, m["cloth2"], 9, 6)]
+
+
+def p_bakestone(m, rng, W, kit, n):
+    """A round flat bread baked on hot stones, still steaming."""
+    hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
+    o = [W.ball((0, 0, 0.045), 0.165, m["rock"], scale=(1.15, 0.95, 0.30), seg=32, name=n + "_slab")]
+    for i in range(11):
+        a = 2 * math.pi * i / 11
+        o.append(W.ball((0.205 * math.cos(a), 0.175 * math.sin(a), 0.022), rng.uniform(0.030, 0.046), hot if i % 3 == 0 else m["rock2"], scale=(1.1, 0.9, 0.75), seg=16, name=n + "_coal"))
+    o.append(W.ball((0, 0, 0.112), 0.118, m["bread"], scale=(1.10, 0.98, 0.42), seg=40, name=n + "_cake"))
+    for i in range(-1, 2):
+        o.append(W.ball((0.045 * i, -0.004, 0.158 - 0.006 * abs(i)), 0.034, m["basketm"], scale=(0.24, 1.35, 0.16), rot=(0, 0, 0.35), seg=14, name=n + "_cut"))
+    return o
+
+
+def p_steam(m, rng, W, kit, n, count=9):
+    """Soft wisps over something warm; the episode lets them rise."""
+    d = bpy.data.materials.new("steam")
+    d.use_nodes = True
+    nt = d.node_tree
+    b, lw, mr = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (1.0, 0.97, 0.92, 1), 1.0
+    lw.inputs["Blend"].default_value = 0.5
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.05, 1.00, 0.15, 0.0
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], b.inputs["Alpha"])
+    o = []
+    for k in range(count):
+        q = _balls(W, f"{n}_wisp{k:02d}", [((0, 0, 0), (0.058, 0.058, 0.080), None)], d, 32, 24)
+        q.visible_shadow = False
+        q["ph"], q["x"], q["y"] = k / count, rng.uniform(-0.07, 0.07), rng.uniform(-0.05, 0.05)
+        o.append(q)
+    return o
+
+
+def _arch(a, hw, hh):
+    """The outline of a cave mouth: a from 0 (right foot) to pi (left foot)."""
+    w = 1 + 0.07 * math.sin(3 * a + 0.6) + 0.05 * math.sin(7 * a + 2.0)
+    return hw * math.cos(a) * w, hh * max(0.0, math.sin(a)) ** 0.72 * w
+
+
+def p_cavemouth(m, rng, W, kit, n, hw=0.64, hh=1.62):
+    """A rock face (its front at y = 0) with a dark cave going into it."""
+    na = 150
+    prof = [(1.0 + 0.085 * k ** 1.32, 0.0) for k in range(46, 0, -1)] + [(1.0, 0.10), (0.985, 0.25), (0.97, 0.45), (0.94, 0.70), (0.86, 0.95), (0.70, 1.15), (0.45, 1.27), (0.12, 1.32), (0.0, 1.33)]
+    vs = []
+    for r, dy in prof:
+        for i in range(na + 1):
+            a = math.pi * i / na
+            x, z = _arch(a, hw, hh)
+            z = z * r - 0.02
+            x = x * r * (1 + 0.30 * max(0.0, r - 1))
+            q = min(1.0, max(0.0, (r - 1) / 0.35))
+            b = _lump((x, 0.6 * dy, z), 1.75)
+            b2 = _lump((x, dy, z), 4.2, 5.0)
+            y = dy - q * (0.34 * b + 0.07 * b2) - 0.10 * (1 - q) * b2 + 0.20 * q + 0.07 * max(0.0, r - 1.6) * abs(x) * 0.25
+            if r <= 1.0:
+                x, z = x * (1 - 0.05 * b2), z * (1 - 0.05 * b2)
+            vs.append((x, y, z))
+    row = na + 1
+    fs = [(j * row + i, j * row + i + 1, (j + 1) * row + i + 1, (j + 1) * row + i) for j in range(len(prof) - 1) for i in range(na)]
+    o = _mesh(W, n + "_face", vs, fs, W.M("cliff", (0.62, 0.45, 0.32), rough=0.85))
+    o.data.materials.append(W.M("caveblack", (0.075, 0.050, 0.045), rough=1.0, clay=0.2))
+    for k, p in enumerate(o.data.polygons):
+        p.material_index = 1 if k // na >= 46 else 0
+    return [o]
+
+
+def p_caveview(m, rng, W, kit, n, hw=0.98, hh=2.05):
+    """The same cave from the inside, looking out: a dark arch round the sky (its outer edge at y = 0.45)."""
+    na = 170
+    prof = [(1.0, 0.45), (1.0, 0.38), (1.01, 0.20), (1.03, -0.05), (1.07, -0.35), (1.13, -0.70), (1.22, -1.05), (1.34, -1.40), (1.50, -1.80), (1.75, -2.2), (2.3, -2.6), (3.4, -2.9), (5.0, -3.0)]
+    fine = []
+    for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+        fine += [(r0 + (r1 - r0) * k / 5, y0 + (y1 - y0) * k / 5) for k in range(5)]
+    vs = []
+    for r, y in fine + [prof[-1]]:
+        for i in range(na + 1):
+            x, z = _arch(math.pi * i / na, hw, hh)
+            b, c = _lump((x * r * 0.9, y, z * r * 0.9), 2.3, 2.0), _lump((x * r, y, z * r), 5.5, 9.0)
+            k = r * (1 - 0.13 * b - 0.03 * c + 0.10)
+            vs.append((x * k, y, z * k - 0.02))
+    row, nr = na + 1, len(fine) + 1
+    fs = [(j * row + i, (j + 1) * row + i, (j + 1) * row + i + 1, j * row + i + 1) for j in range(nr - 1) for i in range(na)]
+    o = _mesh(W, n + "_in", vs, fs, W.M("cavewall", (0.165, 0.105, 0.085), rough=0.95))
+    o.visible_shadow = False
+    return [o]
+
+
+def p_sinai(m, rng, W, kit, n, h=3.0, r=2.3):
+    """The mountain of God, far away: steep, bare, many-shouldered."""
+    from mathutils import noise
+    na, nr = 150, 60
+    vs = []
+    for j in range(nr + 1):
+        u = j / nr
+        for i in range(na):
+            a = 2 * math.pi * i / na
+            x, y = r * u * math.cos(a), r * 0.62 * u * math.sin(a)
+            rid = 0.5 + 0.5 * noise.noise(Vector((1.7 * math.cos(a), 1.7 * math.sin(a), 0.35 * u + 1.3)))
+            z = h * (1 - u) ** 1.25 * (0.80 + 0.42 * rid) + 0.60 * u * (1 - u) * math.sin(5 * a + 1.0) + 0.42 * _lump((x, y, 0.0), 1.5, 4.0) * (1 - u) ** 0.35 * min(1.0, 3.5 * u) + 0.10 * _lump((x, y, 0), 4.5, 1.0) * (1 - u)
+            vs.append((x, y, z - 0.10))
+    fs = [(j * na + i, (j + 1) * na + i, (j + 1) * na + (i + 1) % na, j * na + (i + 1) % na) for j in range(nr) for i in range(na)]
+    return [_mesh(W, n + "_mt", vs, fs, W.M("sinairock", (0.60, 0.38, 0.29), rough=0.9))]
+
+
+def p_windbits(m, rng, W, kit, n, count=70):
+    """Long streaks of dust, twigs and pebbles that a storm drives along (the episode moves them)."""
+    o, streak = [], W.M("streak", (0.90, 0.80, 0.66), rough=1.0, clay=0)
+    for k in range(count):
+        if k % 3:
+            L = rng.uniform(0.25, 0.75)
+            q = _balls(W, f"{n}_bit{k:02d}", [((0, 0, 0), (L, 0.008, rng.uniform(0.006, 0.013)), None)], streak, 12, 8)
+            q.visible_shadow = False
+        else:
+            e = rng.uniform(0.022, 0.060)
+            q = _balls(W, f"{n}_bit{k:02d}", [((0, 0, 0), (e * 1.2, e, e * 0.8), None)], m["rock"] if k % 2 else m["thorn"], 10, 7)
+        q["ph"], q["v"], q["y"], q["z"], q["s"] = rng.random(), rng.uniform(1.0, 1.9), rng.uniform(0.75, 2.6), rng.uniform(0.05, 2.5), float(k % 3 == 0)
+        o.append(q)
+    return o
+
+
+def p_tumble(m, rng, W, kit, n, count=12):
+    """Boulders, each its own piece (the episode stacks, breaks and drops them)."""
+    o = []
+    for k in range(count):
+        r = rng.uniform(0.15, 0.30)
+        q = W.ball((0, 0, 0), r, W.M("cliff", (0.62, 0.45, 0.32), rough=0.85) if k % 3 else m["rock2"], scale=(rng.uniform(1.0, 1.35), 1.0, rng.uniform(0.75, 0.95)), seg=28, name=f"{n}_rk{k:02d}")
+        from mathutils import noise
+        for v in q.data.vertices:
+            v.co *= 0.90 + 0.18 * _lump(v.co / r + Vector((k * 3.0, 0, 0)), 1.1)
+        q["r"] = r
+        o.append(q)
+    return o
+
+
+def p_lookup(m, rng, W, kit, n):
+    """Two marble pillars and a hanging, for a queen who does not like to hear no."""
+    o = [kit.box(n + "_floor", (0, 0.2, 0.006), (4.2, 3.0, 0.03), m["marble"], 0.01)]
+    for sx in (-1, 1):
+        o += [W.cone((sx * 1.15, 0.75, 1.35), 0.17, 0.15, 2.7, m["marble"], name=n + "_pillar", bevel=0.02), kit.box(n + "_foot", (sx * 1.15, 0.75, 0.09), (0.46, 0.46, 0.16), m["marble"], 0.03), W.ball((sx * 1.15, 0.75, 0.22), 0.20, m["gold"], scale=(1, 1, 0.28), name=n + "_ring")]
+    vs = []
+    for j in range(30):
+        for i in range(140):
+            x = -1.7 + 3.4 * i / 139
+            vs.append((x, 1.15 + 0.06 * math.sin(20 * x) + 0.02 * math.sin(47 * x), 3.1 * j / 29))
+    o.append(_mesh(W, n + "_drape", vs, [(j * 140 + i, j * 140 + i + 1, (j + 1) * 140 + i + 1, (j + 1) * 140 + i) for j in range(29) for i in range(139)], W.M("royal", (0.30, 0.07, 0.20), rough=0.9)))
+    return o

@@ -14,6 +14,8 @@ SFX = {
     "crowd_shout": ("A big crowd of men, women and children gives one long joyful victory shout outdoors, no words, no music", 2.4, 0.6),
     "wall_fall": ("A huge ancient stone wall collapses: deep rumble, big blocks tumbling and thudding on the ground, then dust settling, no screams, no music", 4.0, 0.6),
     "fire_roar": ("A huge brick furnace roaring up: a deep whoosh as the fire grows, then strong crackling flames, no music, no voices", 4.0, 0.6),
+    "wind_mighty": ("A mighty storm wind howling through rocky mountains, powerful roaring gusts from the very start, sand and pebbles hissing against stone, no voices, no music", 5.0, 0.6),
+    "quake": ("A strong earthquake: deep low rumbling and shaking from the very start, big rocks cracking, tumbling and thudding down, then the rumble dies away, no voices, no music", 4.4, 0.6),
     "crowd_walk": ("A big friendly crowd walking past on a dirt road, many sandaled footsteps, excited murmuring voices with no clear words, outdoors, no music", 4.0, 0.6),
 }
 
