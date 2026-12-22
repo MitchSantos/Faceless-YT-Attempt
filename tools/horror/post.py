@@ -55,6 +55,17 @@ def amber(a):
     return grain(vignette(a, 0.55), 0.032)
 
 
+def loch(a):
+    """Last light in northern fog: slate blue shadows, a little peat brown and amber kept alive. Muted, never black and white."""
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    a = lum + (a - lum) * 1.18
+    a = a * (np.array([0.86, 0.99, 1.10]) * (1 - m) + np.array([1.05, 1.0, 0.93]) * m)
+    a = np.clip(a, 0, None)
+    a = a * (1 + 0.16 * np.clip((lum - 0.25) * 2, -1, 1)) + 0.012
+    return grain(vignette(a, 0.42), 0.028, 7)
+
+
 def vhs(a):
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
     lum = np.clip((lum - 0.02) * 1.15, 0, 1) ** 1.1
