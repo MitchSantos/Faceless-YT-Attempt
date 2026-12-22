@@ -1614,3 +1614,142 @@ def p_king_lily(m, rng, W, kit, n):
 def p_loaves(m, rng, W, kit, n):
     """Two loaves, one on the other."""
     return [W.ball((0, 0, 0.035), 0.075, m["bread"], scale=(1.35, 0.85, 0.55), name=n + "_loaf"), W.ball((0.01, 0.0, 0.098), 0.068, m["bread"], scale=(1.30, 0.85, 0.55), rot=(0, 0, 0.5), name=n + "_loaf")]
+
+
+# ---------------------------------------------------------------- the house of God at Shiloh (Samuel)
+def _drape(W, n, x0, x1, y, z0, z1, mats, bands, folds=16, amp=0.030):
+    """A hanging curtain in vertical bands of colour, with real folds; one mesh for each colour."""
+    o, k = [], len(bands)
+    f = lambda x: amp * math.sin(2 * math.pi * folds * (x - x0) / (x1 - x0)) + 0.4 * amp * math.sin(2 * math.pi * 0.37 * folds * (x - x0) / (x1 - x0) + 1)  # noqa: E731
+    for c in sorted(set(bands)):
+        vs, fs = [], []
+        for i, b in enumerate(bands):
+            if b != c:
+                continue
+            q, nx, nz = len(vs), 36, 9
+            for j in range(nz + 1):
+                for u in range(nx + 1):
+                    x, v = x0 + (x1 - x0) * (i + u / nx) / k, j / nz
+                    vs.append((x, y + f(x) * (1.15 - 0.45 * v), z0 + (z1 - z0) * v))
+            fs += [(q + j * (nx + 1) + u, q + j * (nx + 1) + u + 1, q + (j + 1) * (nx + 1) + u + 1, q + (j + 1) * (nx + 1) + u) for j in range(nz) for u in range(nx)]
+        c_ = _mesh(W, f"{n}_veil{c}", vs, fs, mats[c])
+        c_.modifiers.new("t", "SOLIDIFY").thickness = 0.010
+        o.append(c_)
+    return o
+
+
+def p_shiloh(m, rng, W, kit, n):
+    """Two rooms, open at the front like a crib: on the left the holy place with its veil, on the right the old priest's little room."""
+    o = [kit.box(n + "_floor", (-0.05, 0.72, 0.000), (5.06, 2.60, 0.036), m["wall2"], 0.01)]
+    seg = []
+    for i in range(11):                                           # joints between the floor slabs
+        seg.append(((-2.55 + 0.5 * i, -0.56, 0.018), (-2.55 + 0.5 * i, 1.94, 0.018), 0.004))
+    for j in range(5):
+        seg.append(((-2.56, -0.55 + 0.5 * j, 0.018), (2.46, -0.55 + 0.5 * j, 0.018), 0.004))
+    o.append(_tubes(W, n + "_joints", seg, m["tabline"], 6))
+    H = 1.72
+    o += [kit.box(n + "_back", (-0.05, 1.96, H / 2), (5.06, 0.12, H), m["wall"], 0.03), kit.box(n + "_left", (-2.52, 1.16, H / 2), (0.12, 1.60, H), m["wall"], 0.03), kit.box(n + "_right", (2.42, 1.16, H / 2), (0.12, 1.60, H), m["wall"], 0.03),
+          kit.box(n + "_mid", (0.44, 1.43, H / 2), (0.11, 0.98, H), m["wall"], 0.03)]
+    for x in (-2.52, 0.44, 2.42):                                 # a wooden post closes every wall
+        y = 0.36 if abs(x) > 1 else 0.94
+        o.append(kit.box(n + "_post", (x, y, H / 2 + 0.02), (0.17, 0.15, H + 0.04), m["chestwood"], 0.02))
+    o.append(kit.box(n + "_plate", (-0.05, 1.96, H + 0.04), (5.24, 0.20, 0.10), m["chestwood"], 0.02))
+    for x in (-2.52, 0.44, 2.42):
+        o.append(kit.box(n + "_plate", (x, 1.14 if abs(x) > 1 else 1.42, H + 0.04), (0.17, 1.70 if abs(x) > 1 else 1.10, 0.10), m["chestwood"], 0.02))
+    # the veil, on a gold rod between two gold pillars
+    o += _drape(W, n, -1.98, -0.26, 1.48, 0.07, 1.42, {"blue": W.M("veilblue", (0.16, 0.24, 0.56)), "purple": W.M("veilpurple", (0.40, 0.17, 0.46)), "scarlet": m["red"]}, ["blue", "purple", "scarlet", "purple", "blue", "scarlet", "purple", "blue"])
+    o.append(W.rod((-2.14, 1.48, 1.45), (-0.10, 1.48, 1.45), 0.026, m["gold"], name=n + "_rail"))
+    for x in (-2.14, -0.10):
+        o += [W.cone((x, 1.48, 0.77), 0.062, 0.054, 1.46, m["gold"], name=n + "_pillar", bevel=0.008), kit.box(n + "_foot", (x, 1.48, 0.05), (0.20, 0.20, 0.07), m["marble"], 0.015), W.ball((x, 1.48, 1.55), 0.075, m["gold"], name=n + "_knob")]
+    # the old man's window: a deep blue night
+    sky = W.M("nightpane", (0.05, 0.08, 0.22), emit=(0.10, 0.16, 0.42), strength=0.8, clay=0)
+    o += [kit.box(n + "_pane", (1.02, 1.895, 1.20), (0.34, 0.02, 0.40), sky, 0.004)]
+    for x, z, w, h in ((1.02, 1.42, 0.46, 0.06), (1.02, 0.98, 0.50, 0.06), (0.82, 1.20, 0.06, 0.46), (1.22, 1.20, 0.06, 0.46), (1.02, 1.20, 0.022, 0.42)):
+        o.append(kit.box(n + "_frame", (x, 1.88, z), (w, 0.07, h), m["chestwood"], 0.012))
+    o.append(_balls(W, n + "_stars", [((1.02 + a, 1.882, 1.20 + b), (r, 0.004, r), None) for a, b, r in ((-0.10, 0.10, 0.012), (0.09, 0.13, 0.008), (0.12, -0.04, 0.010), (-0.06, -0.10, 0.007), (0.05, 0.03, 0.006))], m["starm"]))
+    # his shelf
+    o.append(kit.box(n + "_shelf", (1.82, 1.82, 1.18), (0.78, 0.18, 0.04), m["chestwood"], 0.01))
+    for x, r, h in ((1.56, 0.055, 0.15), (1.72, 0.070, 0.11)):
+        o.append(_lathe(W, n + "_pot", [(r * 0.6, 0), (r, h * 0.35), (r * 0.9, h * 0.65), (r * 0.5, h * 0.85), (r * 0.62, h), (r * 0.4, h)], m["clayjar"], 26))
+        o[-1].location = (x, 1.82, 1.20)
+    for k in range(4):
+        o.append(W.rod((1.90 + 0.058 * k, 1.75, 1.227), (1.90 + 0.058 * k, 1.89, 1.227), 0.027, m["swaddle"], name=n + "_scrollroll"))
+    return o
+
+
+def p_lampstand(m, rng, W, kit, n, power=9.0):
+    """The golden lampstand with its seven lamps (its light answers to lit)."""
+    seg, arc = [], lambda a, r: (r * math.cos(a), 0, 0.66 + r * math.sin(a))  # noqa: E731
+    for r in (0.13, 0.26, 0.39):
+        p = [arc(math.pi + math.pi * i / 18, r) for i in range(19)]
+        p = [(-r, 0, 0.80)] + p + [(r, 0, 0.80)]
+        seg += [(a, b, 0.017) for a, b in zip(p, p[1:])]
+    o = [_tubes(W, n + "_arms", seg, m["gold"], 12), W.rod((0, 0, 0.05), (0, 0, 0.80), 0.024, m["gold"], name=n + "_stem"), _lathe(W, n + "_base", [(0.150, 0.018), (0.150, 0.045), (0.095, 0.060), (0.060, 0.095), (0.030, 0.150), (0.020, 0.150)], m["gold"], 40)]
+    xs = [-0.39, -0.26, -0.13, 0.0, 0.13, 0.26, 0.39]
+    o.append(_balls(W, n + "_buds", [((x, 0, z), (0.032, 0.032, 0.022), None) for x, z in [(0, 0.27), (0, 0.40), (0, 0.53), (0, 0.17)] + [(s * r * 0.72, 0.66 - r * 0.70) for s in (-1, 1) for r in (0.13, 0.26, 0.39)]], m["gold"], 18, 10))
+    o.append(_balls(W, n + "_cups", [((x, 0, 0.812), (0.046, 0.046, 0.026), None) for x in xs], m["gold"], 20, 10))
+    for x in xs:
+        f = [_lathe(W, n + "_outer", [(0.004, 0.0), (0.020, 0.012), (0.027, 0.036), (0.021, 0.066), (0.010, 0.100), (0.001, 0.128)], m["flame"], 18), _lathe(W, n + "_core", [(0.004, -0.004), (0.018, 0.006), (0.0285, 0.026), (0.020, 0.044), (0.002, 0.062)], m["flame2"], 16)]
+        for q in f:
+            q.location = (x, 0, 0.834)
+        o += f
+    ld = bpy.data.lights.new(n + "_light", "POINT")
+    ld.energy, ld.color, ld.shadow_soft_size = power, (1.0, 0.62, 0.28), 0.22
+    lo = bpy.data.objects.new(n + "_light", ld)
+    bpy.context.collection.objects.link(lo)
+    lo.location = (0.10, -0.24, 1.06)
+    return o + [lo]
+
+
+def p_lowbed(m, rng, W, kit, n, L=1.50, w=0.66, h=0.20, col="cloth2"):
+    """A low wooden bed, long side along X; its top is at h + 0.05."""
+    o = [kit.box(n + "_frame", (0, 0, h - 0.03), (L, w, 0.07), m["chestwood"], 0.015), kit.box(n + "_mattress", (0, 0, h + 0.025), (L - 0.06, w - 0.06, 0.07), m[col], 0.03)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            o.append(kit.box(n + "_leg", (sx * (L / 2 - 0.06), sy * (w / 2 - 0.06), h / 2 - 0.02), (0.07, 0.07, h - 0.02), m["chestwood"], 0.012))
+    return o
+
+
+def p_pallet(m, rng, W, kit, n, L=1.12, w=0.56):
+    """The boy's bed on the floor: a thick straw mat with a small pillow at -X."""
+    o = [kit.box(n + "_weave", (0, 0, 0.040), (L, w, 0.045), m["straw"], 0.018)]
+    o += [kit.box(n + "_band", (x, 0, 0.041), (0.035, w + 0.008, 0.050), m["wood"], 0.006) for x in (-L / 2 + 0.10, L / 2 - 0.10)]
+    o.append(W.ball((-L / 2 + 0.20, 0, 0.085), 1.0, m["swaddle"], scale=(0.15, 0.23, 0.050), name=n + "_pillow"))
+    return o
+
+
+def p_blanket(m, rng, W, kit, n, L=0.66, w=0.34, h=0.42, col=(0.30, 0.42, 0.56), trim=(0.92, 0.80, 0.52), flat=False):
+    """A blanket over somebody asleep (long side along X, the turned-down edge at -X); flat=True: thrown aside."""
+    c, t = W.M(n + "_bl", col), W.M(n + "_bt", trim)
+    vs, band = [], []
+    nu, nv = 40, 44
+    for i in range(nu + 1):
+        u = i / nu
+        for j in range(nv + 1):
+            v = -1 + 2 * j / nv
+            if flat:
+                x, y = -L / 2 + L * u + 0.05 * math.sin(3 * v), w * 0.92 * v + 0.05 * math.sin(6 * u)
+                z = 0.020 + 0.055 * (0.5 + 0.5 * math.sin(9 * u + 4 * v)) * (0.5 + 0.5 * math.cos(7 * v - 3 * u)) * (1 - abs(v) ** 6) * (1 - abs(2 * u - 1) ** 8)
+            else:
+                e = (1 - max(0.0, (u - 0.72) / 0.28) ** 2.4)
+                q = (1 - abs(v) ** 2.7) ** 0.52
+                x, y, z = -L / 2 + L * u, w * v * (0.94 + 0.06 * e), 0.012 + (h * (0.90 + 0.10 * u)) * q * max(0.0, e) ** 0.45 + 0.008 * math.sin(17 * u + 5 * v) * q
+            vs.append((x, y, z))
+    fs = [(i * (nv + 1) + j, (i + 1) * (nv + 1) + j, (i + 1) * (nv + 1) + j + 1, i * (nv + 1) + j + 1) for i in range(nu) for j in range(nv)]
+    o = _mesh(W, n + "_cover", vs, fs, c)
+    o.data.materials.append(t)
+    for k, p in enumerate(o.data.polygons):
+        i = k // nv
+        p.material_index = 1 if i < 5 or i in (8, 9, 33, 34) else 0
+    s = o.modifiers.new("t", "SOLIDIFY")
+    s.thickness, s.offset = 0.020, 1.0
+    return [o]
+
+
+def p_pillow(m, rng, W, kit, n):
+    return [W.ball((0, 0, 0.035), 1.0, m["swaddle"], scale=(0.15, 0.25, 0.060), name=n + "_pillow")]
+
+
+def p_stool(m, rng, W, kit, n, h=0.27):
+    """A small round table with three legs."""
+    return [W.cone((0, 0, h), 0.17, 0.17, 0.035, m["chestwood"], name=n + "_top", bevel=0.01)] + [W.rod((0.09 * math.cos(a), 0.09 * math.sin(a), h), (0.14 * math.cos(a), 0.14 * math.sin(a), 0.015), 0.020, m["chestwood"], name=n + "_leg") for a in (0.5, 2.6, 4.7)]
