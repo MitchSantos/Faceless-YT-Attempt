@@ -234,6 +234,42 @@ def aegean(a):
     return grain(vignette(a, 0.40), 0.028, 9)
 
 
+def larch(a):
+    """The north woods in October: blue in the shade and the mist, gold wherever the sun or a needle is, and the light spills a little."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * np.clip(glow - 0.42, 0, 1) * np.array([1.08, 0.98, 0.80])
+    lum = a.mean(2, keepdims=True)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 5, 0, 1)
+    m = np.clip(lum * 1.5, 0, 1)
+    cool = np.array([0.84, 0.99, 1.13]) * (1 - m) + np.array([0.95, 1.01, 1.05]) * m
+    a = (lum + (a - lum) * (1.08 + 0.14 * warm)) * (cool * (1 - warm) + np.array([1.06, 0.98, 0.82]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.10 * (a - 0.38) * np.clip(1 - np.abs(a - 0.45) * 1.6, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.005, 0.012]), 0.34), 0.026, 9)
+
+
+def umi(a):
+    """A black sea in the fog: ink with a little green in it, one lantern the colour of persimmons, and fire that is cold."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.40 * np.clip(glow - 0.34, 0, 1)
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.80, 1.02, 1.09]) * (1 - m) + np.array([0.94, 1.03, 1.03]) * m
+    a = (lum + (a - lum) * (1.12 - 0.04 * warm)) * (cool * (1 - warm) + np.array([1.07, 0.97, 0.86]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.10 * (a - 0.30) * np.clip(1 - np.abs(a - 0.35) * 1.9, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.008, 0.012]), 0.40), 0.028, 9)
+
+
 def fluoro(a):
     """A gas station at three in the morning: tube light that turns white to mint, wet black outside, neon red that bleeds into the rain."""
     small = a[::8, ::8]

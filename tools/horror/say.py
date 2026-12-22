@@ -30,6 +30,7 @@ VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost
           "girl": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.25, "speed": 0.82}),       # one woman, three ages
           "girl2": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.48, "similarity_boost": 0.8, "style": 0.15, "speed": 0.80}),
           "girl3": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.32, "similarity_boost": 0.75, "style": 0.40, "speed": 0.74}),
+          "drowned": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.34, "similarity_boost": 0.7, "style": 0.35, "speed": 0.72}),       # many at once
           "kid": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.62, "similarity_boost": 0.75, "style": 0.08, "speed": 0.80}),        # flat and polite
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
@@ -41,6 +42,7 @@ FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
       "girl": "highpass=f=140,aecho=0.9:0.35:19|41:0.16|0.08,volume=1.20",
       "girl2": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=120,aecho=0.9:0.35:19|41:0.16|0.08,volume=1.20",
       "girl3": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=105,treble=g=2:f=4200,vibrato=f=5.2:d=0.05,volume=1.30",
+      "drowned": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=150,lowpass=f=5200,chorus=0.75:0.9:42|63|88|117:0.55|0.50|0.45|0.40:0.35|0.55|0.45|0.70:2.6|1.9|3.1|2.2,aecho=0.85:0.6:180|390|640:0.32|0.22|0.13,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "kid": "asetrate=44100*1.17,aresample=44100,atempo=0.854701,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.42:21|33:0.30|0.20,acompressor=threshold=0.1:ratio=3,volume=1.40",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "kalli": "asetrate=44100*1.22,aresample=44100,atempo=0.819672,highpass=f=170,treble=g=3:f=4200,aecho=0.9:0.4:13|27:0.22|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",

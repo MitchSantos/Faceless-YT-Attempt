@@ -141,6 +141,11 @@ SFX = {
     "snicker": ("A small old goblin creature snickering quietly through its teeth, raspy, mischievous, very close, no words, no music", 1.6, 0.6),
     "scamper": ("A small hooved creature scrambling away in panic down stone steps, quick clattering little hooves getting further away, no music, no voice", 2.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
+    "larch_day": ("Quiet autumn conifer forest in the afternoon: soft wind high in the branches, dry needles ticking down, one far raven, no insects, no music, no voices", 12.0, 0.5),
+    "trunk_creak": ("A thin dry tree trunk bending slowly and creaking, one long rising wooden groan that ends in a small crack, very close, no music", 4.0, 0.7),
+    "twig_drum": ("Long dry twigs dragging slowly over rough tree bark, then tapping it one after another like fingers, very close, no music", 3.0, 0.7),
+    "file_steps": ("Several men in heavy boots walking steadily in single file through dry needles and leaves, an axe clinking softly, no voices, no music", 8.0, 0.6),
+    "tall_steps": ("Something very tall and very light walking slowly over dry pine needles at night: one long careful step, a pause, another step, thin wooden joints creaking, close, no music, no voice", 8.0, 0.7),
 }
 
 

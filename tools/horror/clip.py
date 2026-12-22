@@ -34,6 +34,7 @@ else:
     mine = {o.name for v in moving.values() for o in v} | {b[0].name for b in st.wolf.bits} | {st.ch.stick.name}
 SKIP = ("fog", "ground", "Plane", "road", "yard", "mud", "litter", "tuft", "fern", "leaf", "handprint", "house_glow", "Cube")
 trees, solid = {}, []
+TRUNK = m.EP.get("trunks", ())                               # of these only the first material counts: needles and twigs are flat
 SHEETS, INSIDE = m.EP.get("sheets", ((), (0, 0, 0)))          # open panels (a car door) and a point on their free side
 LIVE = m.EP.get("live", False)                             # the scenery itself moves or is swapped between shots
 for o in bpy.data.objects:
@@ -44,6 +45,8 @@ for o in bpy.data.objects:
         me = o.evaluated_get(dg).to_mesh()
         v = [x.co.copy() for x in me.vertices]
         f = [tuple(p.vertices) for p in me.polygons if o.name[:6] != "bamboo" or (p.material_index < 2 and len(p.vertices) == 4)]   # stems only: twigs and leaves are flat
+        if TRUNK and o.name.startswith(TRUNK):
+            f = [tuple(p.vertices) for p in me.polygons if p.material_index == 0]
         if not f:
             continue
         if o.name.startswith(SHEETS):
