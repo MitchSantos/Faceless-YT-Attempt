@@ -149,6 +149,8 @@ SFX = {
     "cart_creak": ("An old two-wheeled wooden hand cart pulled slowly over cobblestones at night, the dry wooden axle creaking and groaning once with every turn, close, no horse, no music, no voice", 9.0, 0.7),
     "midnight_bells": ("The bells of a small village church ringing out at midnight across cold still air, a slow rolling peal of two bells, heard from the road, no music", 8.0, 0.7),
     "gran_laugh": ("A very old woman laughing softly to herself in bed, a weak breathy happy chuckle that slowly fades out, close, quiet room, no words, no music", 3.5, 0.75),
+    "phone_ring": ("An old rotary telephone with a real mechanical bell rings in a quiet hallway: one long double ring, then silence, close microphone, dry", 3.2, 0.75),
+    "horse_teeth": ("Big dry horse teeth clack together three times, hollow bone jaw snapping shut, wooden and sharp, close microphone, small stone porch at night", 2.2, 0.75),
     "bone_knock": ("Three slow hard knocks of bony knuckles on a heavy old wooden door, outdoors at night, close, no music, no voice", 2.5, 0.75),
     "shoe_bells": ("Three slow heavy steps of big floppy shoes with small round jingle bells on them, one soft jingle with each step on a wooden floor, close, quiet house, no music, no voice", 3.5, 0.7),
     "phone_dial": ("An old push-button landline telephone: the handset is lifted off its cradle, seven quick touch-tone beeps, then one ring in the earpiece, close, no voice, no music", 4.5, 0.7),

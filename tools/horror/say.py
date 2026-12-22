@@ -35,9 +35,19 @@ VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost
           "dad": ("cjVigY5qzO86Huf0OWal", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.30, "speed": 0.86}),        # on the telephone
           "mamm": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.40, "similarity_boost": 0.78, "style": 0.35, "speed": 0.80}),       # an old woman who is not done yet
           "mamm2": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.55, "similarity_boost": 0.78, "style": 0.15, "speed": 0.74}),
+          "chief": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.55, "similarity_boost": 0.7, "style": 0.20, "speed": 0.74}),         # he has walked this path for a very long time
+          "tutu": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.50, "similarity_boost": 0.78, "style": 0.22, "speed": 0.80}),          # a grandmother who will not argue
+          "mari": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.38, "similarity_boost": 0.7, "style": 0.45, "speed": 0.78}),          # a skull that sings at the door
+          "sis": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.32, "similarity_boost": 0.75, "style": 0.45, "speed": 0.95}),         # nine years old, always wins
+          "sis2": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.40, "similarity_boost": 0.75, "style": 0.25, "speed": 0.84}),
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
-FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
+FX = {"chief": "asetrate=44100*0.80,aresample=44100,atempo=1.25,highpass=f=70,lowpass=f=3800,aecho=0.9:0.5:60|130|240:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
+      "tutu": "highpass=f=110,aecho=0.9:0.35:70|150:0.18|0.10,volume=1.15",
+      "mari": "asetrate=44100*0.82,aresample=44100,atempo=1.219512,highpass=f=110,lowpass=f=4200,aecho=0.9:0.5:17|39|61:0.34|0.22|0.14,acompressor=threshold=0.1:ratio=3,volume=1.40",
+      "sis": "asetrate=44100*1.15,aresample=44100,atempo=0.869565,highpass=f=170,treble=g=2:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.30",
+      "sis2": "asetrate=44100*1.15,aresample=44100,atempo=0.869565,highpass=f=170,treble=g=2:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.30",
+      "lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
       "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "nishi": "highpass=f=260,lowpass=f=3400,aecho=0.8:0.6:140|290|470:0.34|0.22|0.12,volume=1.15",
       "nishi3": "highpass=f=170,vibrato=f=2.2:d=0.10,aecho=0.9:0.4:31|67:0.22|0.12,volume=1.30",

@@ -1,5 +1,5 @@
 """Sculpts made of smooth solids (signed distances), stored as plain meshes in assets/horror, so the render machines need nothing extra.
-    PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone] [yiayia] [goblin]
+    PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone] [yiayia] [goblin] [horse]
 Front is -Y, up is +Z, metres. crone.npz also holds how each point moves: jaw (j), smile (sm), upper lids (l) and a colour map (c)."""
 import sys
 from pathlib import Path
@@ -236,6 +236,74 @@ def goblin():
     sock = np.exp(-((ax - 0.037) / 0.026) ** 2 - ((z - 0.010) / 0.020) ** 2) * (y < -0.03)
     red = 0.9 * g(0.0, -0.118, -0.018, 0.018) + 0.9 * np.exp(-((z - lp) / 0.006) ** 2) * (ax < H) * (y < -0.055)
     save("goblin", v, f, dict(j=j, sm=sv, l=l, c=np.stack([np.clip(0.55 * sock + 1.0 * inner, 0, 1), np.clip(red, 0, 1), inner * 1.0], 1)))
+
+def horse():
+    """A horse's skull, about 0.60 m long, the muzzle towards -Y; the lower jaw is a mesh of its own (hinge at 0, 0.135, -0.045)."""
+    F = Field((-0.135, -0.350, -0.150), (0.135, 0.290, 0.150), 0.0026)
+    # brain case, forehead, the long nose
+    F.add(F.ell((0, 0.185, 0.030), (0.056, 0.090, 0.056)))
+    F.add(F.cap((0, 0.215, 0.050), (0, 0.262, 0.052), 0.026, 0.020), 0.020)                      # the crest at the back
+    F.add(F.ell((0, 0.075, 0.034), (0.084, 0.092, 0.050)), 0.030)
+    F.add(F.ell((0, 0.000, 0.022), (0.072, 0.100, 0.050)), 0.030)
+    F.add(F.cap((0, 0.020, 0.024), (0, -0.215, -0.014), 0.050, 0.028), 0.028)
+    F.add(F.cap((0, 0.040, -0.024), (0, -0.150, -0.046), 0.052, 0.036), 0.030)                   # the upper jaw, deep at the back
+    both(lambda s: F.add(F.cap((s * 0.034, 0.050, -0.050), (s * 0.030, -0.105, -0.062), 0.022, 0.018), 0.018))
+    both(lambda s: F.add(F.cap((s * 0.022, -0.150, -0.050), (s * 0.026, -0.300, -0.066), 0.0165, 0.0150), 0.020))      # the bones that carry the front teeth
+    F.add(F.ell((0, -0.298, -0.064), (0.038, 0.026, 0.021)), 0.014)
+    F.add(F.cap((0, -0.150, 0.004), (0, -0.248, -0.016), 0.0190, 0.0065), 0.014)                 # the tip of the nose bone, over nothing
+    # the ridge of the cheek and the ring round the eye
+    both(lambda s: F.add(F.cap((s * 0.050, -0.070, -0.026), (s * 0.090, 0.075, -0.020), 0.0085, 0.0115), 0.014))
+    both(lambda s: F.add(F.cap((s * 0.090, 0.075, -0.020), (s * 0.094, 0.165, -0.008), 0.0110, 0.0100), 0.012))
+    both(lambda s: F.add(F.cap((s * 0.094, 0.165, -0.008), (s * 0.062, 0.205, 0.002), 0.0100, 0.0120), 0.014))
+    ring = [(0.078, 0.020, 0.030), (0.092, 0.050, 0.060), (0.096, 0.088, 0.060), (0.098, 0.116, 0.034), (0.098, 0.112, -0.002), (0.092, 0.080, -0.020), (0.080, 0.040, -0.014), (0.076, 0.018, 0.008)]
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        both(lambda s: F.add(F.cap((s * a[0], a[1], a[2]), (s * b[0], b[1], b[2]), 0.0105, 0.0105), 0.010))
+    # hollows
+    both(lambda s: F.cut(F.ell((s * 0.092, 0.068, 0.021), (0.040, 0.036, 0.031)), 0.007))
+    both(lambda s: F.cut(F.ell((s * 0.088, 0.150, 0.030), (0.026, 0.038, 0.030)), 0.012))        # behind the eye
+    both(lambda s: F.cut(F.ell((s * 0.082, -0.060, 0.022), (0.034, 0.080, 0.026)), 0.020))       # the flat of the nose
+    both(lambda s: F.cut(F.ell((s * 0.021, -0.214, -0.026), (0.0165, 0.062, 0.0165)), 0.006))    # the nose
+    F.cut(F.ell((0, -0.238, -0.036), (0.030, 0.050, 0.014)), 0.008)
+    F.cut(F.ell((0, -0.080, -0.085), (0.017, 0.190, 0.022)), 0.010)                              # the roof of the mouth
+    both(lambda s: F.cut(F.ell((s * 0.052, -0.115, -0.012), (0.0040, 0.0060, 0.0040)), 0.003))
+    # sutures
+    y = F.P[..., 1]
+    F.d += 0.0016 * np.exp(-(F.P[..., 0] / 0.0016) ** 2) * (F.P[..., 2] > -0.005)
+    F.d += 0.0013 * np.exp(-((y - 0.020 + 0.05 * np.abs(F.P[..., 0]) + 0.003 * np.sin(F.P[..., 0] * 700)) / 0.0018) ** 2) * (F.P[..., 2] > 0.0)
+    rng = np.random.default_rng(8)
+    for i in range(6):                                          # the front teeth, long and yellow
+        a = (i - 2.5) / 2.5
+        x, yy = 0.030 * np.sin(a * 1.15), -0.318 + 0.030 * (1 - np.cos(a * 1.25))
+        F.add(F.cap((x, yy + 0.016, -0.074), (x * 1.04, yy - 0.004, -0.104 + rng.uniform(-0.0015, 0.0015)), 0.0062, 0.0056), 0.0014)
+    for i in range(6):                                          # the grinders
+        yy = 0.045 - 0.0285 * i
+        both(lambda s: F.add(F.ell((s * (0.038 - 0.0012 * i), yy, -0.080 + rng.uniform(-0.001, 0.001)), (0.0100, 0.0135, 0.0190)), 0.0016))
+    P = F.P
+    F.d += 0.0008 * np.sin(P[..., 0] * 90 + 3 * np.sin(P[..., 2] * 40)) * np.sin(P[..., 1] * 80 + 2 * np.sin(P[..., 0] * 60)) * np.sin(P[..., 2] * 85)
+    v, f, n = F.mesh()
+    save("horse", v, f, dict())
+    # the lower jaw
+    F = Field((-0.115, -0.340, -0.265), (0.115, 0.190, 0.015), 0.0026)
+    both(lambda s: F.add(F.cap((s * 0.020, -0.255, -0.128), (s * 0.034, -0.110, -0.138), 0.0175, 0.0200), 0.016))
+    both(lambda s: F.add(F.cap((s * 0.034, -0.110, -0.138), (s * 0.052, 0.040, -0.160), 0.0200, 0.0230), 0.016))
+    both(lambda s: F.add(F.ell((s * 0.062, 0.095, -0.155), (0.0125, 0.066, 0.076)), 0.022))
+    both(lambda s: F.add(F.cap((s * 0.066, 0.125, -0.110), (s * 0.078, 0.135, -0.040), 0.0150, 0.0105), 0.018))
+    both(lambda s: F.add(F.cap((s * 0.062, 0.085, -0.090), (s * 0.066, 0.092, -0.028), 0.0110, 0.0060), 0.014))
+    F.add(F.ell((0, -0.268, -0.128), (0.034, 0.036, 0.018)), 0.016)
+    F.add(F.cap((-0.016, -0.215, -0.132), (0.016, -0.215, -0.132), 0.0150, 0.0150), 0.012)
+    both(lambda s: F.cut(F.ell((s * 0.082, 0.100, -0.150), (0.012, 0.040, 0.048)), 0.010))
+    for i in range(6):
+        a = (i - 2.5) / 2.5
+        x, yy = 0.029 * np.sin(a * 1.15), -0.312 + 0.030 * (1 - np.cos(a * 1.25))
+        F.add(F.cap((x, yy + 0.018, -0.128), (x * 1.04, yy - 0.004, -0.108 + rng.uniform(-0.0015, 0.0015)), 0.0060, 0.0054), 0.0014)
+    for i in range(6):
+        yy = 0.045 - 0.0285 * i
+        both(lambda s: F.add(F.ell((s * (0.040 - 0.0014 * i), yy, -0.114 + rng.uniform(-0.001, 0.001)), (0.0090, 0.0135, 0.0160)), 0.0016))
+    P = F.P
+    F.d += 0.0007 * np.sin(P[..., 0] * 90 + 3 * np.sin(P[..., 2] * 40)) * np.sin(P[..., 1] * 80 + 2 * np.sin(P[..., 0] * 60)) * np.sin(P[..., 2] * 85)
+    v, f, n = F.mesh()
+    save("horsejaw", v, f, dict())
+
 
 
 def save(name, v, f, extra):

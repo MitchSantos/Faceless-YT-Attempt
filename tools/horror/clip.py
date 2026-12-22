@@ -52,14 +52,15 @@ for o in bpy.data.objects:
         if o.name.startswith(SHEETS):
             q = o.matrix_world.inverted() @ Vector(INSIDE)
             f = [p if (v[p[1]] - v[p[0]]).cross(v[p[2]] - v[p[0]]).dot(q - v[p[0]]) > 0 else p[::-1] for p in f]
-        trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v))
+        c_ = np.array([tuple(x) for x in v])
+        trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v), c_.min(0) - 0.26, c_.max(0) + 0.26)
     solid.append((o, o.matrix_world.inverted(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
 rv = None
 if "road" in bpy.data.objects:
     road = bpy.data.objects["road"]
     rm = road.evaluated_get(dg).to_mesh()
     rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
-print(len(solid), "solid things")
+print(len(solid), "solid things", flush=True)
 bad = {}
 for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st.n_frames, max(1, int(step * 24))):
     f = st.F[i]
@@ -103,8 +104,11 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
                 continue
             w, sc = 0.0, max(o.matrix_world.to_scale())
             near = P[((P - np.array(loc)) ** 2).sum(1) < (rad + 0.05 if n != "camera" else rad + 0.2) ** 2]
+            im = np.array(inv)                                   # only points near the thing's own box can be within reach of it
+            near = near @ im[:3, :3].T + im[:3, 3]
+            near = near[((near > trees[key][2]) & (near < trees[key][3])).all(1)]
             for p in near:
-                q = inv @ Vector(p)
+                q = Vector(p)
                 h = trees[key][0].find_nearest(q, 0.25 if n != "camera" else 0.12)
                 if h[0] is None:
                     continue
