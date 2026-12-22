@@ -147,3 +147,36 @@ Draft narration (about 95 seconds with both countdowns):
 > So I asked him. Why don't you just give it back?
 > And he looked at the cooking pot... for a long time.
 > It was a hungry winter, he said.
+
+## 10 The Crossroads on New Year's Eve (story card, decision video, goes out on New Year's Eve)
+- Who and where: you, sitting in the snow where two roads cross, somewhere in old Iceland, on the last night of the year.
+- Folklore, found in several sources (Guide to Iceland, Icelandic Roots, Reykjavik Grapevine, Wikipedia on the huldufolk): the hidden people move house
+  on New Year's Eve; someone who sits at a crossroads is in their way; they offer food, clothes, gold; you must not take it or answer; at first
+  light you say "Thank God, it's morning", they vanish, and what they left is yours. They are handsome people, not monsters.
+- Choice 1: ANSWER HIM (wrong) / SAY NOTHING. Choice 2: SAY THEM (wrong) / WAIT.
+- Fair play: your breath smokes in every shot and his never does; he leaves no footprints; the church is shown, and named, before the false light
+  comes up on the other side.
+- The turn (ours): the clue that saved you is the one you need again at your own front door.
+- Look: indigo snow and gold lanterns; a real pink morning at the end.
+
+> Tonight is New Year's Eve. And whatever they offer you... don't take it.
+> You're in Iceland, sitting in the snow, where two roads cross.
+> They say the hidden people, the elves, move house tonight. And you're blocking the road.
+> So they'll offer you anything to make you move. Don't say a word.
+> When the sun comes up behind the church, say: thank God, it's morning. And it's all yours.
+> Here they come.
+> Gold. Silk. And a little wooden horse... the one you lost when you were five.
+> Then your father comes down the road. Come home, he says. You'll freeze out here.
+> [A: ANSWER HIM / B: SAY NOTHING]
+> You answer him. And he smiles... just a little too wide. [rewind]
+> Look at your breath, in the cold. Now look at his. There isn't any.
+> So you say nothing. And he goes... without leaving a single footprint.
+> Hours go by. Then the sky starts to glow.
+> It has to be morning. Quick.
+> [A: SAY THE WORDS / B: WAIT]
+> Thank God, it's morning. And every lantern... goes out. [rewind]
+> The sun comes up behind the church. That light is on the other side. It's just more of them.
+> So you wait. And then... there it is.
+> Thank God. It's morning.
+> They're gone. It's all yours. But you just grab the little horse, and run home.
+> Your father opens the door. And you look... for his breath.

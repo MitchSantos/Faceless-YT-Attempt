@@ -487,6 +487,7 @@ def child(rng):
 
 class Father:
     """In a caribou parka with a pale fur ruff. body 'stand' (his back to you at the door) or 'kneel' (facing you, arms round you)."""
+    SH, EL = (0.215, -0.005, 1.345), (0.8, 0.45, -0.35)         # the shoulder; which way the elbow bends
 
     def __init__(self, sc):
         rng = random.Random(21)
@@ -567,13 +568,13 @@ class Father:
                 continue
             s = (-1, 1)[i]
             self.heads[body].rotation_euler = (nod, 0, turn)
-            sh = M @ (Vector((s * 0.215, -0.005, 1.345)) if body == "stand" else Vector((s * 0.215, -0.030, 0.845)))
+            sh = M @ (Vector((s * self.SH[0], self.SH[1], self.SH[2])) if body == "stand" else Vector((s * 0.215, -0.030, 0.845)))
             w = Vector(hands[i]) if hands and hands[i] is not None else sh + R @ Vector((s * 0.06, -0.10, -0.555))
             v = w - sh
             L = min(v.length, 2 * H.A - 0.004)
             v = v.normalized()
             w = sh + v * L
-            hint = R @ Vector((s * 0.8, 0.45, -0.35))
+            hint = R @ Vector((s * self.EL[0], self.EL[1], self.EL[2]))
             hp = hint - v * hint.dot(v)
             el = sh + v * L / 2 + hp.normalized() * math.sqrt(max(1e-6, H.A ** 2 - L * L / 4))
             u.matrix_world, f.matrix_world = H.Arm._frame(sh, el - sh, hp), H.Arm._frame(el, w - el, hp)

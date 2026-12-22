@@ -84,6 +84,12 @@ SFX = {
     "hounds_out": ("Three hound dogs barking and baying as they run away from a cabin over snow into a forest at night, getting further and further away, no voice, no music", 6.0, 0.6),
     "hollow_night": ("Cold winter night in a mountain forest: wind through bare trees, a branch creaking, one far owl, no insects, no music", 14.0, 0.5),
     "pot_simmer": ("A heavy iron pot of stew bubbling slowly over a wood fire, thick slow bubbles, close, no music", 6.0, 0.6),
+    "snow_night": ("Open snowy plain at night in winter: soft steady wind over snow, very wide and quiet, no birds, no music", 14.0, 0.5),
+    "many_steps": ("A long line of people walking quietly over deep snow in soft shoes, cloaks brushing, small lanterns creaking, no voices, no music", 10.0, 0.6),
+    "gold_down": ("A heavy gold cup and a handful of old coins set down softly in snow, soft metallic clink, close, no music", 2.0, 0.7),
+    "breath_cold": ("One person breathing out slowly through the mouth in freezing air, shaky, close, no voice, no music", 3.0, 0.7),
+    "lanterns_out": ("Many small candle lanterns blown out at once by a sudden soft gust, then complete silence, no music", 2.0, 0.7),
+    "latch_door": ("An old farmhouse door latch lifting and a heavy wooden door slowly creaking open, close, no music", 3.5, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
