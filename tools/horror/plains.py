@@ -433,6 +433,26 @@ def room(x, y, z, rng, sc):
         c = p.center.x - x
         if 0.045 < (abs(c) * 4.2) % 0.5 < 0.14:
             p.material_index = 1
+    # your legs under a wool blanket, feet at the far end
+    wool = D.mat("i_wool", (0.105, 0.120, 0.165), 1.0, (0.060, 0.070, 0.100), 60, 1.0)
+    cream = D.mat("i_cream", (0.34, 0.31, 0.25), 1.0, (0.24, 0.21, 0.165), 60, 1.0)
+
+    def blanket(u, v):
+        q = (u - 0.5) * 2
+        yy = y - 1.35 + 1.62 * v
+        w = 2 * ((yy - (y - 1.9)) / 2.55) - 1
+        xx = x + q * 0.30
+        z0 = z + 0.62 + 0.5225 * w ** 2 + 0.36 * (np.abs(q) * 0.30 / 0.50) ** 2.4
+        leg = np.exp(-((np.abs(q) - 0.36) / 0.27) ** 2) * (0.150 - 0.055 * v)
+        foot = np.exp(-((np.abs(q) - 0.40) / 0.19) ** 2) * 0.165 * np.exp(-((v - 0.90) / 0.055) ** 2) * (1 + 0.18 * np.sign(q))
+        knee = 0.030 * np.exp(-((v - 0.42) / 0.16) ** 2) * np.exp(-((np.abs(q) - 0.36) / 0.30) ** 2)
+        fold = 0.010 * np.sin(yy * 21 + q * 5) * np.exp(-(q / 0.5) ** 2) + 0.012 * V.nz(xx, yy, 7)
+        return xx, yy, z0 + 0.018 + leg + foot + knee + fold * (1 - np.abs(q) ** 4)
+    b = V.grid("i_blanket", 110, 200, blanket, wool)
+    b.data.materials.append(cream)
+    for p in b.data.polygons:
+        if 0.62 < (p.center.y - y + 1.35) / 1.62 < 0.66 or 0.70 < (p.center.y - y + 1.35) / 1.62 < 0.72:
+            p.material_index = 1
     for s in (-1, 1):
         D.tube("i_rope", [Vector((x + 0.0, y + 0.62, z + 1.17)), Vector((x + s * 0.02, y + 1.6, z + 1.9)), Vector((x, y + 2.42, z + 2.55))], 0.010, bpy.data.materials["rrope"], None)
     ld = bpy.data.lights.new("roomfill", "AREA")

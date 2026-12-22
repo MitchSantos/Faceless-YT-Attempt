@@ -1,5 +1,5 @@
 """Clipping test for a decision story: does the wolf, the lantern, the tall one or the camera touch anything solid?
-    python tools/horror/clip.py wolf [step]
+    python tools/horror/clip.py wolf [step] [t0 t1]      (parts can run side by side)
 Moving things are tested against the scenery (stems, statues, house, gate, rocks), each other, and the road."""
 import importlib.util
 import sys
@@ -16,6 +16,7 @@ m = importlib.util.module_from_spec(s)
 s.loader.exec_module(m)
 st = dstage.Stage(m.EP)
 step = float(sys.argv[2]) if len(sys.argv) > 2 else 0.25
+span = [int(float(x) * 24) for x in sys.argv[3:5]] if len(sys.argv) > 4 else None
 st.build()
 import bpy  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
@@ -52,7 +53,7 @@ if "road" in bpy.data.objects:
     rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
 print(len(solid), "solid things")
 bad = {}
-for i in range(0, st.n_frames, max(1, int(step * 24))):
+for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st.n_frames, max(1, int(step * 24))):
     f = st.F[i]
     if f["still"]:
         continue

@@ -37,6 +37,13 @@ SFX = {
     "bones_rattle": ("Dry sticks and hollow wooden pieces knocking softly together inside a burlap sack as it swings, slow, close, no music", 4.0, 0.7),
     "blade_wall": ("A long blade lifted off an iron nail on a wall, short metallic scrape, close, no music", 1.5, 0.7),
     "door_bar": ("A heavy wooden door closing and a wooden bar dropping into place, indoors, close, no music", 2.5, 0.7),
+    "noon_field": ("Hot summer noon in an open wheat field: loud dry cicadas and grasshoppers, faint hot breeze through dry ripe wheat, no birds, no music", 14.0, 0.5),
+    "wheat_brush": ("Dry ripe wheat stalks brushing and rustling as someone slowly walks through them, close, no music", 6.0, 0.6),
+    "church_bell": ("One single deep strike of an old village church bell heard from across the fields, long natural decay, no music", 7.0, 0.7),
+    "child_run": ("A barefoot child running fast on a dry dirt path, panting, dry grass brushing past, no music", 5.0, 0.6),
+    "kitchen_clock": ("An old wooden wall clock ticking slowly in a silent farmhouse kitchen, close, no music", 10.0, 0.6),
+    "cup_down": ("A ceramic cup set down slowly on a wooden table, single soft clink, close, no music", 1.5, 0.7),
+    "blade_drag": ("A small curved iron blade sliding slowly through dry straw, one long soft scrape, close, no music", 3.0, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

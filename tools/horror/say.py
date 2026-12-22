@@ -20,13 +20,23 @@ VOICE = "iP95p4xoKVk53GoZ742B"      # Chris (down-to-earth, American)
 SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
 
 
-def tts(text, before, after):
-    body = dict(text=text, model_id="eleven_multilingual_v2", voice_settings=SET, seed=11)
+VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
+          "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72})}     # say entries: voice="lily"
+# colour on the voices that are not the narrator: the same time, so the word times still hold
+FX = {"lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
+      "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35"}
+
+
+def tts(text, before, after, voice=None):
+    vid, vset = VOICES.get(voice, (VOICE, SET))
+    body = dict(text=text, model_id="eleven_multilingual_v2", voice_settings=vset, seed=11)
+    if voice:
+        before = after = None
     if before:
         body["previous_text"] = before[-300:]
     if after:
         body["next_text"] = after[:200]
-    r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
+    r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",
                                data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})
     return json.loads(urllib.request.urlopen(r, timeout=180).read())
 
@@ -49,10 +59,10 @@ def main(slug):
         txt = e["text"]
         for a, b in spoken.items():
             txt = txt.replace(a, b)
-        f, key = cache / f"{e['id']}.json", [txt, SET, VOICE]
+        f, key = cache / f"{e['id']}.json", [txt, *(reversed(VOICES[e["voice"]]) if e.get("voice") else (SET, VOICE))]
         d = json.loads(f.read_text()) if f.exists() else {}
         if d.get("key") != key:
-            r = tts(txt, " ".join(x for x in texts[:i] if x), " ".join(x for x in texts[i + 1:] if x))
+            r = tts(txt, " ".join(x for x in texts[:i] if x), " ".join(x for x in texts[i + 1:] if x), e.get("voice"))
             (cache / f"{e['id']}.mp3").write_bytes(base64.b64decode(r["audio_base64"]))
             d = dict(key=key, al=r["alignment"])
             f.write_text(json.dumps(d))
@@ -77,13 +87,13 @@ def main(slug):
         for k, phrase in e.get("marks", {}).items():
             j = next(q for q, w in enumerate(ws) if w["w"].strip('".,?!').lower() == phrase.lower())
             marks[k] = round(t + ws[j]["s"], 3)
-        parts.append((t, cache / f"{e['id']}.mp3"))
+        parts.append((t, cache / f"{e['id']}.mp3", e.get("voice")))
         t += ws[-1]["e"] + e.get("post", 0.25)
     end = round(t, 2)
     inp, flt = [], []
-    for k, (at, f) in enumerate(parts):
+    for k, (at, f, who) in enumerate(parts):
         inp += ["-i", str(f)]
-        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,adelay={int(at * 1000)}:all=1[a{k}]")
+        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,{FX[who] + "," if who in FX else ""}adelay={int(at * 1000)}:all=1[a{k}]")
     flt.append("".join(f"[a{k}]" for k in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0,apad=whole_dur={end}[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(flt), "-map", "[o]", "-b:a", "160k",
                     str(OUT / f"{slug}_vo.mp3")], check=True)

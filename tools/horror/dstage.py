@@ -300,7 +300,11 @@ def _graded(j):
     if f is None:
         return None
     g["i"] = j
-    a = getattr(post, g["ep"].get("look", "cine"))(post.load(f)).astype(np.float32)
+    a = post.load(f)
+    if "shimmer" in g["ep"]:                                  # (T, t) -> (top, bottom, pixels) or None: heat haze
+        q = g["ep"]["shimmer"](g["T"], j / FPS)
+        a = post.shimmer(a, j / FPS, *q) if q else a
+    a = getattr(post, g["ep"].get("look", "cine"))(a).astype(np.float32)
     for x, y in g["ep"].get("black", []):
         if g["T"](x) <= j / FPS < g["T"](y):
             a = a * 0

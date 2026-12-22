@@ -75,6 +75,34 @@ def storm(a):
     return grain(vignette(a, 0.50), 0.030, 9)
 
 
+def noon(a):
+    """White heat: bleached highlights that bloom, gold in the middle, shadows that stay warm."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.52, 0, 1)
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.25, 0, 1)
+    a = lum + (a - lum) * (1.10 - 0.30 * m)
+    a = a * (np.array([1.03, 0.98, 0.93]) * (1 - m) + np.array([1.03, 1.0, 0.94]) * m)
+    return grain(vignette(a, 0.22), 0.022, 9)
+
+
+def shimmer(a, t, y0, y1, amp):
+    """Air shaking over hot ground, strongest between the heights y0 and y1 (0 top, 1 bottom); amp in pixels."""
+    h, w = a.shape[:2]
+    y = np.arange(h) / h
+    k = np.clip(1 - np.abs((y - (y0 + y1) / 2) / ((y1 - y0) / 2)), 0, 1) ** 0.7 * amp
+    s = k * (np.sin(y * 210 + t * 7.1) + 0.7 * np.sin(y * 347 - t * 9.7 + 1) + 0.5 * np.sin(y * 95 + t * 4.3 + 2))
+    x = np.arange(w)[None, :] + s[:, None]
+    x0 = np.floor(x).astype(int)
+    f = (x - x0)[..., None]
+    r = np.arange(h)[:, None]
+    return a[r, np.clip(x0, 0, w - 1)] * (1 - f) + a[r, np.clip(x0 + 1, 0, w - 1)] * f
+
+
 def vhs(a):
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
     lum = np.clip((lum - 0.02) * 1.15, 0, 1) ** 1.1

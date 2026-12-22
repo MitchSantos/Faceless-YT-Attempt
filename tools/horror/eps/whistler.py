@@ -107,7 +107,7 @@ def whistler_at(T, t):
     if T("step+0.75") <= t < T("d4-0.3"):
         return 1.2, 41.0, 180, 0.0, (0.0, 0), 0.0, 0
     if T("d5_e+1.4") <= t < T("rule+1.6"):
-        return IX - 1.62, IY + 1.55, 27, 1.78, (-1.00, 0), 0.0, -1.3
+        return IX - 1.62, IY + 1.47, 27, 1.78, (-1.00, 0), 0.0, -1.3
     if t >= T("rule+1.6"):
         return IX - 1.30, IY + 0.75, 32, 1.86, (-1.12, 0), 0.0, -1.3
     return None
@@ -128,7 +128,7 @@ def animate(st, f):
     st.fog["Density"].default_value = 0.0075
     st.fog["Color"].default_value = (0.62, 0.58, 0.80, 1)
     st.moon.data.energy, st.moon.data.color = (0.0 if inside else 1.5), (0.62, 0.74, 1.0)
-    st.room["light"].energy = (110 + 620 * top) if inside else 0
+    st.room["light"].energy = (230 + 760 * top) if inside else 0
     r = random.Random(int(tau * 10))
     st.ranch["light"].energy = 270 * (0.93 + 0.12 * r.random())
     st.ranch["lamp"].rotation_euler = (0.035 * math.sin(tau * 1.1), 0.05 * math.sin(tau * 0.9 + 1), 0)
@@ -191,7 +191,7 @@ def movers(st):
     import bpy
     fam = lambda o: [o] + [x for c in o.children for x in fam(c)]    # noqa: E731
     return {"silbon": st.sil.parts(), "machete": [o for o in fam(st.grip) if o.type != "EMPTY"]}, \
-        ("s_", "fist", "sleeve", "m_", "wolf", "ground", "road", "puddles", "tallgrass", "fargrass", "cloud", "firefly", "fog", "r_fringe", "i_straw", "fwire", "palm_fan", "lamp_glass", "i_floor", "Plane", "Cube")
+        ("s_", "fist", "sleeve", "m_", "wolf", "ground", "road", "puddles", "tallgrass", "fargrass", "cloud", "firefly", "fog", "r_fringe", "i_straw", "fwire", "palm_fan", "lamp_glass", "i_floor", "i_blanket", "Plane", "Cube")
 
 
 EP = dict(
