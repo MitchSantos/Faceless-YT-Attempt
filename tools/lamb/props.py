@@ -2084,3 +2084,150 @@ def p_begbowl(m, rng, W, kit, n, coins=1):
         c.rotation_euler = (0.12, 0.1 * i, 0)
         o.append(c)
     return o
+
+
+# ---------------------------------------------------------------- EP30: the donkey who talked back
+def _pivot(name, at, objs, base=(0, 0, 0)):
+    """An empty at `at` (measured from the animal's root) that carries objs; `base` is where its own parent stands."""
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    e.location = Vector(at) - Vector(base)
+    for o in objs:
+        o.parent = e
+        if not o.get("piv"):
+            o.location = o.location - Vector(at)
+    e["piv"] = 1
+    return e
+
+
+def p_jenny(m, rng, W, kit, n):
+    """A donkey with a face: she nods, blinks, folds her ears, walks, lies down and talks (jenny_pose)."""
+    D, L, H = m["donkey"], m["donkey2"], m["mane2"]
+    b = lambda at, r, mt, q, **k: W.ball(at, r, mt, name=n + "_" + q, **k)    # noqa: E731
+    body = [b((0, 0.05, 0.62), 0.245, D, "body", scale=(0.95, 1.72, 0.96)), b((0, 0.02, 0.53), 0.20, L, "belly", scale=(0.90, 1.60, 0.80)),
+            b((0, 0.08, 0.655), 0.232, m["red"], "blanket", scale=(1.08, 0.92, 1.02)), b((0, 0.08, 0.860), 0.085, m["gold"], "saddle", scale=(1.25, 1.45, 0.32))]
+    for sx in (-1, 1):
+        for y in (-0.07, 0.08, 0.23):
+            body.append(b((sx * 0.246, y, 0.52), 0.020, m["gold"], "tassel", scale=(0.8, 0.8, 1.6), seg=12))
+    NK, JW = (0, -0.27, 0.74), (0, -0.585, 0.965)
+    eyes, ears = [], []
+    for sx in (-1, 1):
+        at = (sx * 0.088, -0.622, 1.115)
+        e = _pivot(n + f"_eye{'LR'[sx > 0]}", at, [b(at, 0.043, m["eyewhite"], "eyew", scale=(0.80, 0.80, 1.05)), b((at[0] + sx * 0.008, at[1] - 0.026, at[2]), 0.024, m["pupil"], "pupil", scale=(0.85, 0.6, 1.1), seg=20),
+                                                   b((at[0] + sx * 0.004, at[1] - 0.041, at[2] + 0.011), 0.0062, m["spark"], "spk", seg=10)], NK)
+        lid = _pivot(n + f"_lid{'LR'[sx > 0]}", at, [b((at[0] + sx * 0.002, at[1] - 0.001, at[2]), 0.0475, D, "lid", scale=(0.86, 0.90, 1.05))], NK)
+        ea = (sx * 0.062, -0.500, 1.175)
+        er = _pivot(n + f"_ear{'LR'[sx > 0]}", ea, [b((ea[0], ea[1], ea[2] + 0.135), 0.055, D, "ear", scale=(0.86, 0.50, 2.75)), b((ea[0], ea[1] - 0.016, ea[2] + 0.130), 0.040, m["pig"], "earin", scale=(0.80, 0.42, 2.75)), b((ea[0], ea[1] + 0.002, ea[2] + 0.262), 0.024, H, "eartip", scale=(0.9, 0.7, 1.3), seg=16)], NK)
+        eyes += [e, lid]
+        ears.append(er)
+    jaw = _pivot(n + "_jaw", JW, [b((0, -0.700, 0.918), 0.080, L, "chin", scale=(0.92, 1.25, 0.46)), b((0, -0.715, 0.944), 0.058, m["pig2"], "tongue", scale=(0.80, 1.15, 0.24))], NK)
+    head = [W.rod((0, -0.26, 0.72), (0, -0.47, 1.03), 0.112, D, name=n + "_neckr"), b((0, -0.545, 1.075), 0.140, D, "head", scale=(0.90, 1.18, 0.98)), b((0, -0.715, 0.995), 0.102, L, "muzzle", scale=(1.04, 1.15, 0.80)),
+            b((0, -0.690, 0.955), 0.076, m["mouth"], "mouthin", scale=(0.95, 1.22, 0.45)), kit.box(n + "_teeth", (0, -0.792, 0.944), (0.070, 0.022, 0.036), m["eyewhite"], 0.008),
+            b((0, -0.560, 1.215), 0.050, H, "forelock", scale=(0.9, 1.1, 0.9), seg=20), *[b((0, -0.27 - 0.050 * i, 0.880 + 0.062 * i), 0.046, H, "mane", scale=(0.75, 1.0, 1.1), seg=16) for i in range(5)]]
+    for sx in (-1, 1):
+        head.append(b((sx * 0.040, -0.826, 1.020), 0.013, H, "nostril", scale=(0.8, 0.5, 1.1), seg=12))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.106, minor_radius=0.012, location=(0, -0.660, 1.010), rotation=(PI_2 - 0.35, 0, 0))
+    hal = bpy.context.object
+    hal.name = n + "_halter"
+    W.smooth_obj(hal)
+    hal.data.materials.append(m["red"])
+    neck = _pivot(n + "_neckp", NK, head + [hal] + eyes + ears + [jaw])
+    legs = []
+    for i, (sx, y) in enumerate(((-1, -0.23), (1, -0.23), (-1, 0.33), (1, 0.33))):
+        legs.append(_pivot(n + f"_leg{i}", (sx * 0.130, y, 0.50), [W.rod((sx * 0.130, y, 0.03), (sx * 0.130, y, 0.52), 0.053, D, name=n + "_legr"), b((sx * 0.130, y, 0.245), 0.058, D, "knee", seg=16), b((sx * 0.130, y - 0.012, 0.034), 0.062, H, "hoof", scale=(1, 1.2, 0.56), seg=20)]))
+    tail = _pivot(n + "_tailp", (0, 0.44, 0.74), [W.rod((0, 0.44, 0.74), (0, 0.56, 0.46), 0.022, D, name=n + "_tail"), b((0, 0.572, 0.42), 0.042, H, "tailtip", scale=(0.9, 0.9, 1.5), seg=16)])
+    return body + [neck, tail] + legs
+
+
+PI_2 = math.pi / 2
+
+
+def jenny_pose(root, c, t, mouth=0.0, wide=0.0, lids=0.0):
+    """c: her channels. head = (nod, tilt, turn), kneel 0..1 lies down, joy lifts the ears, sad drops them. mouth, wide, lids 0..1."""
+    P = {}
+    todo = list(root.children)
+    while todo:
+        o = todo.pop()
+        todo += list(o.children)
+        if o.type == "EMPTY":
+            P[o.name.split(".")[0].rsplit("_", 1)[1]] = o
+    S = math.sin
+    nod, tilt, turn = c["head"]
+    P["neckp"].rotation_euler = (nod + 0.05 * S(t * 1.9) + 0.07 * S(t * 2 * math.pi * 2.8) * c["walk"], tilt, turn)
+    P["jaw"].rotation_euler = (0.42 * mouth, 0, 0.10 * S(t * 9) * min(1, mouth * 2))
+    bl = max(lids, 1.0 if (t + 1.3) % 3.1 < 0.10 else 0.0)
+    for k, sx in (("L", -1), ("R", 1)):
+        P["eye" + k].scale = (1 + 0.24 * wide,) * 3
+        up = 0.034 * (1 + 0.6 * wide)
+        P["lid" + k].location.z = (1.115 - 0.74) + up * (1 - bl) + 0.004
+        P["lid" + k].location.y = (-0.622 + 0.27) + 0.020 * (1 - bl) - 0.003 * bl
+        P["lid" + k].scale = (1.02,) * 3 if bl > 0.02 or wide < 0.3 else (0.8,) * 3
+        P["ear" + k].rotation_euler = (0.10 + 0.55 * c["sad"] - 0.20 * c["joy"] + 0.05 * S(t * 2.3 + sx), sx * (0.24 + 1.00 * c["sad"] - 0.14 * c["joy"]) + (0.10 * max(0, S(t * 1.7 + 2 * sx)) ** 8), 0)
+    w, k = c["walk"], c["kneel"]
+    ph = 2 * math.pi * 1.4 * t
+    for i, q in enumerate((0, math.pi, math.pi, 0)):
+        P[f"leg{i}"].rotation_euler = (0.50 * S(ph + q) * w * (1 - k) - 1.42 * k, 0, (-1, 1)[i % 2] * -0.18 * k)
+    P["tailp"].rotation_euler = (0.10 * S(t * 2.1), 0.35 * S(t * 3.2) * (0.35 + 0.65 * max(0, S(t * 0.9))), 0)
+
+
+def p_sword(m, rng, W, kit, n):
+    """The angel's sword of light, held upright by the grip."""
+    bl = W.M("blade", (1.0, 0.94, 0.78), emit=(1.0, 0.80, 0.42), strength=2.4, clay=0.05)
+    o = [kit.box(n + "_blade", (0, 0, 0.44), (0.066, 0.022, 0.62), bl, 0.010), W.cone((0, 0, 0.795), 0.034, 0.002, 0.10, bl, name=n + "_tip", bevel=0.0), W.rod((0, 0, -0.10), (0, 0, 0.10), 0.022, m["chestwood"], name=n + "_grip"),
+         W.rod((-0.115, 0, 0.115), (0.115, 0, 0.115), 0.022, m["gold"], name=n + "_guard"), W.ball((0, 0, -0.12), 0.034, m["gold"], seg=20, name=n + "_pommel")]
+    return o
+
+
+def p_lane(m, rng, W, kit, n, w=1.10, L=8.2, x=0.0):
+    """A dirt road that runs away from the camera, with wheel marks."""
+    return [kit.box(n + "_lane", (x, 0, -0.005), (w, L, 0.03), m["road"], 0.02), *[kit.box(n + "_rut", (x + s * w * 0.24, 0, 0.0045), (0.09, L, 0.012), m["soil2"], 0.004) for s in (-1, 1)]]
+
+
+def p_lowwall(m, rng, W, kit, n, L=3.2, h=0.62, vines=True):
+    """A dry-stone wall along Y, one stone thick, with vines hanging over it."""
+    o, a, b = [], [], []
+    rows = 5
+    for j in range(rows):
+        y = -L / 2 + (0.10 if j % 2 else 0.0)
+        while y < L / 2 - 0.05:
+            q = rng.uniform(0.19, 0.31)
+            q = min(q, L / 2 - y)
+            (a if rng.random() < 0.6 else b).append(((rng.uniform(-0.010, 0.010), y + q / 2, h * (j + 0.5) / rows), (rng.uniform(0.085, 0.105), q / 2 + 0.004, h / rows / 2 + 0.006)))
+            y += q
+    for items, mt, k in ((a, m["wall2"], "_st"), (b, m["sandstone"], "_st2")):
+        for at, sc in items:
+            o.append(W.ball(at, 1.0, mt, scale=sc, seg=14, name=n + k))
+    out = [_merge(W, n + "_stones", o)]
+    if vines:
+        lv, gr = [], []
+        for _ in range(int(L * 15)):
+            y, u = rng.uniform(-L / 2 + 0.06, L / 2 - 0.06), rng.random()
+            lv.append(W.ball((rng.uniform(-0.05, 0.05) + 0.075 * (1 if rng.random() < 0.5 else -1) * (u < 0.6), y, h + 0.03 - 0.26 * u * (u < 0.6)), rng.uniform(0.036, 0.062), m["leaf"], scale=(0.8, 1.1, 0.7), seg=12, name=n + "_vine"))
+        for _ in range(int(L * 1.6)):
+            y, s = rng.uniform(-L / 2 + 0.2, L / 2 - 0.2), rng.choice((-1, 1))
+            gr += [W.ball((s * (0.118 + rng.uniform(-0.012, 0.012)), y + rng.uniform(-0.026, 0.026) * (1 - k / 9), h - 0.08 - 0.017 * k), 0.018, m["grape"], seg=10, name=n + "_grape") for k in range(8)]
+        out += [_merge(W, n + "_vines", lv), _merge(W, n + "_grapes", gr)]
+    return out
+
+
+def p_field(m, rng, W, kit, n, w=2.2, d=2.4, count=210, h=0.34, gap=None):
+    """Ripe wheat, a soft block of clay stalks. gap = (x0, x1): a strip that stays trodden down."""
+    o = []
+    for i in range(count):
+        x, y = rng.uniform(-w / 2, w / 2), rng.uniform(-d / 2, d / 2)
+        if gap and gap[0] < x < gap[1]:
+            continue
+        q = h * rng.uniform(0.8, 1.15)
+        tx, ty = rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.05)
+        o += [W.rod((x, y, 0), (x + tx, y + ty, q), 0.009, m["straw"], name=n + "_stalk"), W.ball((x + tx * 1.1, y + ty * 1.1, q + 0.03), 0.022, m["gold2"] if "gold2" in m else m["straw"], scale=(0.8, 0.8, 2.0), seg=10, name=n + "_earw")]
+    return [_merge(W, n + "_wheat", o)]
+
+
+def p_riderlegs(m, rng, W, kit, n, robe=(0.20, 0.36, 0.38), skin=(0.60, 0.41, 0.27)):
+    """What hangs down on both sides of a donkey when somebody rides it: two legs in a robe and two sandals."""
+    rb, sk = W.M(n + "_robe", robe), W.M(n + "_skin", skin)
+    o = []
+    for sx in (-1, 1):
+        o += [W.rod((sx * 0.13, 0.04, 0.80), (sx * 0.292, -0.02, 0.44), 0.082, rb, name=n + "_leg"), W.ball((sx * 0.292, -0.02, 0.44), 0.082, rb, seg=24, name=n + "_hem"), W.rod((sx * 0.292, -0.02, 0.44), (sx * 0.305, -0.03, 0.33), 0.036, sk, name=n + "_shin"),
+              W.ball((sx * 0.310, -0.065, 0.305), 0.046, sk, scale=(0.85, 1.7, 0.75), seg=20, name=n + "_foot"), W.ball((sx * 0.310, -0.065, 0.282), 0.050, m["chestwood"], scale=(0.90, 1.75, 0.34), seg=20, name=n + "_sole")]
+    return o

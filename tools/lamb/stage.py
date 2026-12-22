@@ -298,6 +298,7 @@ class Stage:
         self.A = {}       # name -> built object(s)
         self.tracks = {}
         self.rng = random.Random(ep.get("seed", 7))
+        self.P = None
 
     # ------------------------------------------------ build
     def build(self):
@@ -305,6 +306,7 @@ class Stage:
         S = ep.get("set", {})
         sc, mats, co = W.setup(ep.get("look", "story"))
         self.cam, self.mats = co, mats
+        self.P = P                                        # the props module, for an episode's own machinery
         mats.update(P.materials(W))
         W.base(mats, r=S.get("r", 4.4))
         if S.get("road", True):
@@ -526,6 +528,8 @@ class Stage:
                 r.matrix_world = h["root"].matrix_world @ Matrix.Translation(
                     (c["x"], c["y"], c["z"])) @ Matrix.Rotation(c["face"], 4, "Z") @ Matrix.Scale(
                     max(r.scale.x, 1e-4), 4)
+                if self.A[name]["kind"] == "person":     # a rider: what is in their hands comes after them
+                    bpy.context.view_layer.update()
             elif where == "over":            # hangs over somebody, and does not turn with them
                 r.location = h["root"].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             elif where in ("L", "R"):
