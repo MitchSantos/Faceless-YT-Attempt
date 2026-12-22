@@ -9,7 +9,10 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 01 | The Fourth Lantern | told | original, Japanese style | cine | rendered, approved |
 | 02 | The Wolf That Walks You Home | decisions | okuri-okami, Japan | amber | rendering; look and rewind approved |
 | 03 | The Tracks Into the Loch | told | kelpie, Scotland | loch (new: slate blue, last warm light) | look approved; rendering |
-| 04 | The Whistler | decisions | El Silbon, plains of Venezuela and Colombia | heat lightning: violet sky, wet green, lamp gold (new) | story card, waiting for the owner |
+| 04 | The Whistler | decisions | El Silbon, plains of Venezuela and Colombia | heat lightning: violet sky, wet green, lamp gold (new) | story approved Dec 22; building |
+| 05 | The Woman at Noon | told | Psezpolnica / Lady Midday, Lusatia and Poland | blazing gold daylight, white heat (new) | story card shown Dec 22 |
+| 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (new) | idea shown Dec 22 |
+| 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (new) | idea shown Dec 22 |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -60,3 +63,30 @@ Draft narration (about 95 seconds with both countdowns):
 > And out in the dark, something very tall takes a step back.
 > You lock the door. You lie down. The dog goes quiet. And the whistling stops. You can't hear it at all.
 > It takes you a moment... to remember the rule.
+
+## 05 The Woman at Noon (story card, told)
+- The rule: no field work in the hour from noon to one. She asks; you must keep talking (about flax or millet) for the whole hour;
+  she always vanishes at one o'clock. Source: Wendish tales collected in the 19th century (Wikisource, "Wendische Sagen, Maerchen und
+  aberglaeubische Gebraeuche", ch. X), the Psezpolnica.
+- The turn (ours): the bell that "saved" the child does not exist, and the kitchen clock says 12:20. The hour is not over.
+- Daylight horror: no night, no fog. No gore: the sickle is only carried.
+
+> Never stay in the wheat past noon.
+> My grandmother said a woman walks the fields in the hottest hour. Tall, all in white, a sickle in her hand. She'll ask you a question.
+> And you have to keep talking for one whole hour.
+> I was nine. I'd fallen asleep in the shade. When I opened my eyes, there was no shade. And she was standing over me.
+> "Tell me," she said. "About the flax."
+> So I talked. How you plant it. How you pull it, and soak it, and spin it. I talked until my throat was dust.
+> And then, the church bell rang. One.
+> She smiled, and walked back into the wheat. I ran home, and told my grandmother the bell had saved me.
+> She put down her cup. "Child... that church hasn't had a bell since the war."
+
+## 06 Count the Straws (idea, decision video)
+- The rule: she gets in through any gap; a broom by the bed makes her stop and count every straw until the sun comes up (several sources,
+  among them PBS and Wikipedia). Check the "any crack" detail again before writing. Treat Gullah culture with respect; leave out the skin.
+- Choice 1: HIDE UNDER THE BED (wrong) / PUT OUT THE BROOM. Choice 2: she is still counting, dawn is close: RUN (wrong) / LIE STILL.
+- The turn (ours): in the morning every straw is laid out in a neat row. She finished counting. And you are so tired.
+
+## 07 Under the Ice (idea, told)
+- The rule: humming under the sea ice, and knocking, draw children to thin ice (several sources, among them the Canadian Encyclopedia and CBC).
+- The turn (ours): safe in the fishing cabin, the knocking starts again. The cabin stands on the ice.
