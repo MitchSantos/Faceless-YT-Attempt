@@ -36,7 +36,7 @@ for o in bpy.data.objects:
     if key not in trees:
         me = o.evaluated_get(dg).to_mesh()
         v = [x.co.copy() for x in me.vertices]
-        f = [tuple(p.vertices) for p in me.polygons if o.name[:6] != "bamboo" or p.material_index < 2]      # leaves may brush
+        f = [tuple(p.vertices) for p in me.polygons if o.name[:6] != "bamboo" or (p.material_index < 2 and len(p.vertices) == 4)]   # stems only: twigs and leaves are flat
         if not f:
             continue
         trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v))
