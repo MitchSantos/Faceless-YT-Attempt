@@ -16,6 +16,9 @@ SFX = {
     "fire_roar": ("A huge brick furnace roaring up: a deep whoosh as the fire grows, then strong crackling flames, no music, no voices", 4.0, 0.6),
     "wind_mighty": ("A mighty storm wind howling through rocky mountains, powerful roaring gusts from the very start, sand and pebbles hissing against stone, no voices, no music", 5.0, 0.6),
     "quake": ("A strong earthquake: deep low rumbling and shaking from the very start, big rocks cracking, tumbling and thudding down, then the rumble dies away, no voices, no music", 4.4, 0.6),
+    "clonk": ("One heavy clay cooking pot with a loose lid is put down hard on a wooden kitchen table: a single loud clonk and the lid rattles, dry close room, no voices, no music", 1.4, 0.7),
+    "clonk_big": ("One huge heavy clay pot is slammed down on a stone floor: a single very loud low CLONK, the lid bounces and spins to a stop, cups on a shelf rattle, no voices, no music", 2.2, 0.7),
+    "stomp": ("One person in sandals marches angrily across a clay floor, about five firm quick stomping steps, dry close room, no voices, no music", 2.4, 0.7),
     "crowd_walk": ("A big friendly crowd walking past on a dirt road, many sandaled footsteps, excited murmuring voices with no clear words, outdoors, no music", 4.0, 0.6),
 }
 

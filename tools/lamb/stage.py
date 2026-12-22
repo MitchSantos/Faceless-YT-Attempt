@@ -658,7 +658,7 @@ class Stage:
             k = r + 0.05 - d if -0.05 < z < h + 0.12 else 0.0
             return max(k, 0.255 - (p - head).length / s, 0.0) * s
         for n, a, c in people:
-            others = [m for m, _, _ in people if m != n and (body[m][0] - body[n][0]).length < 1.3]
+            others = [m for m, _, _ in people if m != n and (n, m) not in self.ep.get("touch", ()) and (body[m][0] - body[n][0]).length < 1.3]
             if not others or c["lie"]:
                 continue
             for side, sx in (("L", -1), ("R", 1)):

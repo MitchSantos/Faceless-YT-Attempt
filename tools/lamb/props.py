@@ -141,7 +141,7 @@ def p_house(m, rng, W, kit, n, w=1.3, d=1.0, h=0.95, wall="wall"):
     o = [kit.box(n + "_walls", (0, 0, h / 2), (w, d, h), m[wall], 0.06),
          kit.box(n + "_roof", (0, 0, h + 0.04), (w + 0.14, d + 0.14, 0.1), m["roof"], 0.04),
          kit.box(n + "_door", (0.2, -d / 2 - 0.005, 0.3), (0.3, 0.04, 0.58), m["door"], 0.03),
-         W.cone((0.2, -d / 2 - 0.005, 0.59), 0.15, 0.15, 0.04, m["door"], rot=(math.pi / 2, 0, 0), name=n + "_arch",
+         W.cone((0.2, -d / 2 - 0.002, 0.59), 0.15, 0.15, 0.04, m["door"], rot=(math.pi / 2, 0, 0), name=n + "_arch",
                 bevel=0.01),
          kit.box(n + "_win", (-0.32, -d / 2 - 0.005, 0.6), (0.2, 0.04, 0.18), m["door"], 0.02)]
     for i in range(5):  # the parapet's little clay bumps
@@ -2412,3 +2412,111 @@ def p_lookup(m, rng, W, kit, n):
             vs.append((x, 1.15 + 0.06 * math.sin(20 * x) + 0.02 * math.sin(47 * x), 3.1 * j / 29))
     o.append(_mesh(W, n + "_drape", vs, [(j * 140 + i, j * 140 + i + 1, (j + 1) * 140 + i + 1, (j + 1) * 140 + i) for j in range(29) for i in range(139)], W.M("royal", (0.30, 0.07, 0.20), rough=0.9)))
     return o
+
+
+# ---------------------------------------------------------------- EP32: the woman who touched his robe
+def p_tassels(m, rng, W, kit, n, r=0.302):
+    """A blue band and four corner tassels at the hem of a robe; hold it on "x.robe"."""
+    blue, white = W.M("tasselblue", (0.16, 0.30, 0.62)), W.M("tasselwhite", (0.95, 0.93, 0.88))
+    o = []
+    for z, w in ((0.075, 0.030), (0.120, 0.012)):
+        a = r - 0.153 * (z - w / 2) + 0.004
+        b = r - 0.153 * (z + w / 2) + 0.004
+        o.append(W.cone((0, 0, z), a, b, w, blue, name=n + "_band", bevel=0.003))
+    for k, q in enumerate((0.62, -0.62, math.pi - 0.50, math.pi + 0.50)):         # two in front, two behind (the front is -Y)
+        x, y = (r + 0.012) * math.sin(q), -(r + 0.012) * math.cos(q)
+        o.append(W.ball((x, y, 0.108), 0.021, blue, seg=16, name=n + "_knot"))
+        o.append(_tubes(W, n + "_thread", [((x, y, 0.100), (x + 0.017 * math.cos(2 * math.pi * i / 7) + 0.010 * math.sin(q), y + 0.017 * math.sin(2 * math.pi * i / 7) - 0.010 * math.cos(q), 0.016), 0.0072) for i in range(7)], white, 8))
+        o.append(W.ball((x, y, 0.084), 1.0, blue, scale=(0.020, 0.020, 0.008), seg=14, name=n + "_wrap"))
+    return o
+
+
+def p_fingertip(m, rng, W, kit, n, col=(0.58, 0.38, 0.25)):
+    """One finger held out from a hand, pointing to -Y."""
+    return [W.ball((0, -0.072, 0.004), 1.0, W.M(n + "_skin", col), scale=(0.018, 0.052, 0.018), seg=18, name=n + "_finger")]
+
+
+# ---------------------------------------------------------------- EP33: Martha's kitchen
+def p_cookpot(m, rng, W, kit, n):
+    """A round clay pot of stew on three stones over the coals."""
+    hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
+    o = [W.ball((0.19 * math.cos(a), 0.19 * math.sin(a), 0.055), 0.072, m["rock"], scale=(1.1, 1.0, 0.95), seg=20, name=n + "_stone") for a in (0.5, 2.6, 4.7)]
+    o += [W.ball((rng.uniform(-0.11, 0.11), rng.uniform(-0.11, 0.11), 0.025), rng.uniform(0.026, 0.040), hot if i % 3 else m["rock2"], scale=(1.1, 0.9, 0.7), seg=14, name=n + "_coal") for i in range(12)]
+    prof = [(0.06, 0.105), (0.150, 0.125), (0.205, 0.205), (0.212, 0.285), (0.180, 0.350), (0.168, 0.372), (0.188, 0.398), (0.176, 0.402), (0.154, 0.372), (0.166, 0.340)]
+    o.append(_lathe(W, n + "_pot", prof, m["clayjar"], 44))
+    o.append(W.cone((0, 0, 0.352), 0.163, 0.163, 0.012, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), name=n + "_stew", bevel=0.003))
+    veg = [W.M("carrot", (0.90, 0.46, 0.14)), m["leaf"], m["linen"]]
+    o += [W.ball((0.11 * math.cos(a), 0.11 * math.sin(a) * (0.6 + 0.4 * (i % 2)), 0.362), 0.026, veg[i % 3], scale=(1.2, 0.9, 0.55), seg=14, name=n + "_bit") for i, a in enumerate(0.7 + 0.9 * k for k in range(7))]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.212, 0, 0.312), 1.0, m["clayjar"], scale=(0.036, 0.050, 0.020), seg=16, name=n + "_ear"))
+    return o
+
+
+def p_worktable(m, rng, W, kit, n, L=0.92, w=0.46, h=0.44):
+    """A kitchen table: a round loaf, a bowl of olives, onions, a cucumber cut in slices."""
+    o = [kit.box(n + "_top", (0, 0, h - 0.025), (L, w, 0.05), m["plank"], 0.012)]
+    o += [kit.box(n + "_leg", (sx * (L / 2 - 0.07), sy * (w / 2 - 0.06), (h - 0.05) / 2), (0.055, 0.055, h - 0.05), m["chestwood"], 0.01) for sx in (-1, 1) for sy in (-1, 1)]
+    green, white, skin = W.M("cucumber", (0.34, 0.52, 0.24)), W.M("cucin", (0.86, 0.92, 0.70)), W.M("onion", (0.80, 0.56, 0.40))
+    o.append(kit.box(n + "_board", (0.05, -0.06, h + 0.009), (0.36, 0.20, 0.018), m["chestwood"], 0.006))
+    o.append(W.rod((-0.09, -0.06, h + 0.045), (0.05, -0.06, h + 0.045), 0.029, green, name=n + "_cuke"))
+    o.append(W.ball((-0.09, -0.06, h + 0.045), 0.029, green, seg=16, name=n + "_cuke"))
+    for i in range(4):
+        o.append(W.cone((0.095 + 0.034 * i, -0.06 + 0.012 * (-1) ** i, h + 0.026), 0.028, 0.028, 0.011, white, name=n + "_slice", bevel=0.002))
+    o += [W.ball((-0.34 + 0.09 * i, 0.10 + 0.03 * (i % 2), h + 0.042), 0.045, skin, scale=(1, 1, 0.92), seg=20, name=n + "_onion") for i in range(3)]
+    o.append(_lathe(W, n + "_bowl", [(0.045, h), (0.085, h + 0.022), (0.100, h + 0.052), (0.092, h + 0.054), (0.070, h + 0.030), (0.001, h + 0.020)], m["clayjar"], 32))
+    o[-1].location = (0.33, 0.10, 0)
+    o.append(_balls(W, n + "_olive", [((0.33 + 0.055 * math.cos(a) * q, 0.10 + 0.055 * math.sin(a) * q, h + 0.042 + 0.014 * (1 - q)), (0.017, 0.017, 0.020), None) for a, q in ((0.8 * i, (0.45, 1.0)[i % 2]) for i in range(13))], W.M("olivem", (0.30, 0.32, 0.14), rough=0.4), 12, 8))
+    return o
+
+
+def p_knife(m, rng, W, kit, n):
+    """A small kitchen knife held at its handle, the blade toward -Y."""
+    return [W.rod((0, 0.05, 0), (0, -0.05, 0), 0.014, m["chestwood"], name=n + "_grip"), kit.box(n + "_blade", (0, -0.125, -0.012), (0.006, 0.15, 0.040), m["iron"], 0.002)]
+
+
+def p_ladle(m, rng, W, kit, n):
+    """A long wooden spoon held in the middle, its bowl down."""
+    return [W.rod((0, 0, 0.13), (0, 0, -0.20), 0.013, m["chestwood"], name=n + "_stick"), W.ball((0, 0, 0.13), 0.017, m["chestwood"], seg=14, name=n + "_end"),
+            W.ball((0, -0.004, -0.235), 1.0, m["chestwood"], scale=(0.044, 0.022, 0.056), seg=24, name=n + "_bowl"), W.ball((0, -0.020, -0.235), 1.0, m["plank"], scale=(0.032, 0.012, 0.042), seg=20, name=n + "_hollow")]
+
+
+def p_besom(m, rng, W, kit, n):
+    """A besom of twigs, held near the top; it stands on the floor 0.42 below the hand."""
+    o = [W.rod((0, 0, 0.26), (0, 0, -0.20), 0.013, m["plank"], name=n + "_stick")]
+    o.append(_tubes(W, n + "_twigs", [((0.012 * math.cos(a), 0.012 * math.sin(a), -0.17), (r * math.cos(a), 0.6 * r * math.sin(a), -0.40 + 0.02 * (i % 3)), 0.0055) for i, (a, r) in enumerate((2.4 * k, 0.016 + 0.0024 * k) for k in range(34))], m["straw"], 6))
+    o.append(W.cone((0, 0, -0.215), 0.026, 0.026, 0.040, m["red"], name=n + "_tie", bevel=0.006))
+    return o
+
+
+def p_crock(m, rng, W, kit, n, r=0.15, lid=True):
+    """A heavy pot with two ears and a lid: made to be put down loudly. Origin under its foot."""
+    k = r / 0.15
+    prof = [(0.085, 0.0), (0.100, 0.008), (0.142, 0.075), (0.150, 0.135), (0.128, 0.195), (0.118, 0.212), (0.128, 0.226), (0.118, 0.228), (0.106, 0.205)]
+    o = [_lathe(W, n + "_pot", [(a * k, z * k) for a, z in prof], m["clayjar"], 44), W.cone((0, 0, 0.120 * k), 0.1525 * k, 0.1525 * k, 0.018 * k, m["sandstone"], name=n + "_ring", bevel=0.004)]
+    for sx in (-1, 1):
+        o.append(W.ball((sx * 0.152 * k, 0, 0.150 * k), 1.0, m["clayjar"], scale=(0.032 * k, 0.022 * k, 0.028 * k), seg=16, name=n + "_ear"))
+    if lid:
+        o += [W.ball((0, 0, 0.230 * k), 1.0, m["clayjar"], scale=(0.124 * k, 0.124 * k, 0.030 * k), seg=32, name=n + "_lid"), W.ball((0, 0, 0.270 * k), 0.022 * k, m["clayjar"], seg=16, name=n + "_knob")]
+    return o
+
+
+def p_traypile(m, rng, W, kit, n):
+    """A tray with far too much on it: bowls, loaves, a jug, grapes and one egg on top. Origin under the tray."""
+    o = [kit.box(n + "_tray", (0, 0, 0.012), (0.44, 0.28, 0.024), m["plank"], 0.008), kit.box(n + "_rim", (0, -0.136, 0.030), (0.44, 0.014, 0.024), m["chestwood"], 0.005)]
+    z = 0.024
+    for i, (r, h, c) in enumerate(((0.105, 0.050, "clayjar"), (0.098, 0.046, "sandstone"), (0.092, 0.044, "clayjar"), (0.086, 0.042, "sandstone"))):      # a stack of bowls
+        q = _lathe(W, n + "_bowl", [(0.5 * r, z), (0.85 * r, z + 0.4 * h), (r, z + h), (0.93 * r, z + h), (0.45 * r, z + 0.3 * h)], m[c], 32)
+        q.location = (-0.085 + 0.008 * i, 0.012 * (-1) ** i, 0)
+        o.append(q)
+        z += 0.030
+    o += [W.ball((-0.060, 0.0, z + 0.052), 0.062, m["bread"], scale=(1.2, 1.0, 0.72), name=n + "_loaf"), W.ball((-0.045, 0.004, z + 0.128), 0.052, m["bread"], scale=(1.15, 1.0, 0.72), name=n + "_loaf"),
+          W.ball((-0.036, 0.0, z + 0.192), 1.0, m["linen"], scale=(0.025, 0.025, 0.033), seg=20, name=n + "_egg")]
+    j = _lathe(W, n + "_jug", [(0.045, 0.024), (0.076, 0.055), (0.082, 0.110), (0.050, 0.180), (0.040, 0.215), (0.054, 0.245), (0.044, 0.245), (0.032, 0.215)], m["clayjar"], 32)
+    j.location = (0.125, 0.0, 0)
+    o += [j, _balls(W, n + "_grape", [((0.045 + 0.05 * math.cos(2.4 * i) * (1 - i / 16), -0.075 + 0.035 * math.sin(2.4 * i) * (1 - i / 16), 0.042 + 0.0036 * i), (0.020,) * 3, None) for i in range(14)], m["grape"], 14, 10)]
+    return o
+
+
+def p_dumpling(m, rng, W, kit, n):
+    """One soft dumpling with a little stew on it."""
+    return [W.ball((0, 0, 0.022), 1.0, m["linen"], scale=(0.050, 0.046, 0.030), seg=28, name=n + "_dough"), W.ball((0.006, -0.006, 0.040), 1.0, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), scale=(0.030, 0.028, 0.016), seg=20, name=n + "_sauce")]
