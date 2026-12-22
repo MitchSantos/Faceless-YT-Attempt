@@ -129,7 +129,8 @@ def _noise(p, f, seed):
 
 
 class Wolf:
-    def __init__(self, sc, fur=60000, seed=4):
+    def __init__(self, sc, fur=60000, seed=4, coat=None, hair=1.0):
+        """coat: (dark, middle, light) colours; hair: length of the fur, 1 for a winter wolf, about 0.35 for a village dog."""
         rng = np.random.default_rng(seed)
         v, f = _body()
         tri = np.array([(q[0], q[i], q[i + 1]) for q in f for i in range(1, len(q) - 1)])
@@ -168,7 +169,7 @@ class Wolf:
         clump = np.stack([_noise(p, 38, s) for s in (1, 2, 3)], 1) * 0.30
         d = t * 0.86 + n * 0.42 + clump + rng.normal(size=(fur, 3)) * 0.10
         d /= np.linalg.norm(d, axis=1)[:, None]
-        L = L * rng.uniform(0.65, 1.15, fur)
+        L = np.maximum(L * hair, np.minimum(L, 0.010)) * rng.uniform(0.65, 1.15, fur)
         side = np.cross(d, n)
         side /= np.linalg.norm(side, axis=1)[:, None] + 1e-9
         W = (0.0017 + 0.017 * L)[:, None] * side
@@ -189,7 +190,7 @@ class Wolf:
             legs = np.clip((0.50 - q[:, 2]) / 0.2, 0, 1)
             hd = q[:, 0] > 0.50
             pale = np.where(hd, np.clip((0.915 - q[:, 2]) / 0.05, 0, 1), np.maximum(1 - h, legs * 0.55))
-            dark, mid_, light = np.array((0.018, 0.016, 0.015)), np.array((0.085, 0.070, 0.056)), np.array((0.27, 0.225, 0.175))
+            dark, mid_, light = (np.array(q) for q in (coat or ((0.018, 0.016, 0.015), (0.085, 0.070, 0.056), (0.27, 0.225, 0.175))))
             s = np.clip(h * 1.5 - 0.6, 0, 1) * ~hd + hd * np.clip((q[:, 2] - 0.95) / 0.06, 0, 1) * 0.6
             return (mid_ + (light - mid_) * pale[:, None]) * (1 - s[:, None]) + dark * s[:, None]
         cb = tone(p) * (1 + 0.45 * _noise(p, 30, 9) + rng.normal(size=F) * 0.22)[:, None].clip(0.35, 1.9)
@@ -240,7 +241,7 @@ class Wolf:
 
     # ------------------------------------------------ posing
     def pose(self, x, y, heading, dist=0.0, gait="walk", sit=0.0, look=(0.0, 0.0), low=0.0, crouch=0.0, jaw=0.0, eyes=1.0, s=1.0, t=0.0,
-             z=0.0, pitch=0.0):
+             z=0.0, pitch=0.0, lie=0.0):
         """dist: metres covered so far (drives the legs). look: (yaw, pitch) of the head in degrees. low: head carried low
         (stalking) 0..1. sit 0..1. crouch: body lowered in metres."""
         M = {}
@@ -258,18 +259,19 @@ class Wolf:
         br = 0.003 * math.sin(t * 2.4)
         bob = mv * {"walk": 0.010, "trot": 0.022, "run": 0.05, "stand": 0}[gait] * math.sin(4 * math.pi * ph)
         k = sit * sit * (3 - 2 * sit)
+        lz = lie * lie * (3 - 2 * lie)                        # lying down, chin on the paws
         base = tf(ry(math.radians(41) * k + pitch + mv * 0.012 * math.sin(4 * math.pi * ph + 1)), (0.10, 0, 0.70),
-                  (-0.02 * k, 0, -0.105 * k - crouch + bob + br))
+                  (-0.02 * k, 0, -0.105 * k - 0.475 * lz - crouch + bob + br * (1 + 2 * lz)))
         M["pelvis"] = base
         sway = mv * 0.035 * math.sin(2 * math.pi * ph)
         M["spine"] = M["pelvis"] @ tf(rz(sway) @ ry(-0.10 * k), H["spine"])
         M["chest"] = M["spine"] @ tf(rz(-sway) @ ry(-0.12 * k), H["chest"])
         yaw, pit = (math.radians(a) for a in look)
-        M["neck"] = M["chest"] @ tf(rz(yaw * 0.5) @ ry(-0.95 * low + 0.02 * k + pit * 0.3 - bob * 1.5), H["neck"])
-        M["head"] = M["neck"] @ tf(rz(yaw * 0.5) @ ry(0.72 * low - 0.32 * k + pit * 0.7), H["head"])
+        M["neck"] = M["chest"] @ tf(rz(yaw * 0.5) @ ry(-0.95 * low + 0.02 * k - 1.02 * lz + pit * 0.3 - bob * 1.5), H["neck"])
+        M["head"] = M["neck"] @ tf(rz(yaw * 0.5) @ ry(0.72 * low - 0.32 * k + 0.72 * lz + pit * 0.7), H["head"])
         M["jaw"] = M["head"] @ tf(ry(-jaw), H["jaw"])
         wag = 0.10 * math.sin(2 * math.pi * ph * 1.0 + 0.6) * mv + 0.05 * math.sin(t * 1.3)
-        M["tail1"] = M["pelvis"] @ tf(rz(wag) @ ry(-0.55 * k), H["tail1"])
+        M["tail1"] = M["pelvis"] @ tf(rz(wag + 0.7 * lz) @ ry(-0.55 * k + 0.55 * lz), H["tail1"])
         M["tail2"] = M["tail1"] @ tf(rz(wag * 1.4) @ ry(0.95 * k), H["tail2"])
         off = {"walk": dict(HL=0.0, FL=0.25, HR=0.5, FR=0.75), "trot": dict(HL=0.0, FR=0.02, HR=0.5, FL=0.52),
                "run": dict(HL=0.0, HR=0.12, FL=0.5, FR=0.62)}.get(gait, dict(HL=0, FL=0.25, HR=0.5, FR=0.75))
@@ -293,10 +295,12 @@ class Wolf:
             fv = j[2] - j[3]                                  # paw to wrist / hock
             if L[0] == "F":
                 foot[0] += (-0.01) * k
-                a = -0.9 * curl
+                foot = foot * (1 - lz) + np.array((0.62, s_ * 1.15, 0.035)) * lz
+                a = -0.9 * curl - 1.30 * lz
             else:
                 foot = foot * (1 - k) + np.array((-0.06, s_ * 1.5, 0.03)) * k
-                a = 0.75 * curl + 1.18 * k                    # sitting: the hock lies back along the ground
+                foot = foot * (1 - lz) + np.array((-0.10, s_ * 1.9, 0.03)) * lz
+                a = 0.75 * curl + 1.18 * max(k, lz)           # sitting: the hock lies back along the ground
             hock = foot + ry(-a if L[0] == "F" else a) @ fv
             l1, l2 = np.linalg.norm(j[1] - j[0]), np.linalg.norm(j[2] - j[1])
             d = hock - hip

@@ -66,6 +66,15 @@ def loch(a):
     return grain(vignette(a, 0.42), 0.028, 7)
 
 
+def storm(a):
+    """Tropical storm night: violet darkness, wet green kept alive, gold where a lamp burns."""
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    a = lum + (a - lum) * 1.22
+    a = a * (np.array([0.93, 0.97, 1.12]) * (1 - m) + np.array([1.04, 1.0, 0.97]) * m)
+    return grain(vignette(a, 0.50), 0.030, 9)
+
+
 def vhs(a):
     lum = (a * [0.3, 0.59, 0.11]).sum(2)
     lum = np.clip((lum - 0.02) * 1.15, 0, 1) ** 1.1

@@ -27,6 +27,16 @@ SFX = {
     "hearth": ("A small peat fire crackling softly in a stone fireplace, indoors, quiet, no music", 10.0, 0.6),
     "iron_bolt": ("A heavy old iron door bolt sliding shut and hitting home, close, indoors, no music", 2.0, 0.7),
     "water_out": ("Something heavy wading slowly out of shallow water onto wet stones, water pouring off it, night, no music", 6.0, 0.6),
+    "night_plains": ("Warm tropical night on open grassland: crickets, a few frogs, soft wind through tall wet grass, no music", 14.0, 0.5),
+    "grass_walk": ("One person walking steadily along a muddy dirt track through tall wet grass at night, boots, no music", 8.0, 0.6),
+    "grass_run": ("One person hurrying along a muddy track through tall grass, heavy breathing, no music", 6.0, 0.6),
+    "thunder_far": ("Very distant low rolling thunder over open plains, soft, no rain, no music", 8.0, 0.6),
+    "porch_steps": ("Boots stepping up onto old wooden porch boards that creak, slow, close, no music", 4.0, 0.6),
+    "dog_bark": ("A medium-sized farm dog barking loudly and furiously at something in the dark, close, no music", 5.0, 0.7),
+    "dog_sleep": ("A sleeping dog breathing slowly on wooden boards, one soft sigh, quiet, no music", 5.0, 0.6),
+    "bones_rattle": ("Dry sticks and hollow wooden pieces knocking softly together inside a burlap sack as it swings, slow, close, no music", 4.0, 0.7),
+    "blade_wall": ("A long blade lifted off an iron nail on a wall, short metallic scrape, close, no music", 1.5, 0.7),
+    "door_bar": ("A heavy wooden door closing and a wooden bar dropping into place, indoors, close, no music", 2.5, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

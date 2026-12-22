@@ -97,7 +97,7 @@ class Track:
         return pchip(np.array(ts), np.stack(vs), t), st[i]
 
 
-WK = ("low", "sit", "yaw", "nod", "jaw", "eyes", "z", "pitch", "s")
+WK = ("low", "sit", "yaw", "nod", "jaw", "eyes", "z", "pitch", "s", "lie")
 
 
 class Stage:
@@ -113,7 +113,7 @@ class Stage:
             self.resume.append((T(c["again"]), t))
         self.cam = Track(T, ep["camera"], lambda k: ((*k[1], *k[2:6]), None))
         ws = ep.get("wolf")
-        dflt = dict(low=0, sit=0, yaw=0, nod=0, jaw=0, eyes=1, z=0, pitch=0, s=1)
+        dflt = dict(low=0, sit=0, yaw=0, nod=0, jaw=0, eyes=1, z=0, pitch=0, s=1, lie=0)
         self.wt = Track(T, ws, lambda k: ((k[1], k[2], k[3], *[{**dflt, **k[5]}[q] for q in WK]), k[4])) if ws else None
         self.records()
 
@@ -180,8 +180,10 @@ class Stage:
         if self.wt:
             w = f["wolf"]
             q = dict(zip(WK, w[3:]))
+            if "beast" in self.ep:
+                q = self.ep["beast"](self, f, q)
             self.wolf.pose(w[0], w[1], w[2], dist=f["dist"], gait=f["gait"], sit=q["sit"], look=(q["yaw"], q["nod"]), low=q["low"],
-                           jaw=q["jaw"], eyes=q["eyes"], z=self.ep.get("floor", 0.165) + q["z"], pitch=q["pitch"], s=q["s"], t=t)
+                           jaw=q["jaw"], eyes=q["eyes"], z=self.ep.get("floor", 0.165) + q["z"], pitch=q["pitch"], s=q["s"], t=t, lie=q["lie"])
             h = f["cam"].inverted() @ self.wolf.head
             if q["s"] > 0.1 and h.z < -0.3 and abs(h.x / h.z) < 0.6 and abs(h.y / h.z) < 0.9:
                 focus = -h.z
