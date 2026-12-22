@@ -1073,7 +1073,7 @@ def p_torch(m, rng, W, kit, n, power=5.0):
             _lathe(W, n + "_outer", [(0.010, 0.345), (0.042, 0.365), (0.056, 0.410), (0.044, 0.470), (0.022, 0.535), (0.002, 0.600)], m["flame"], 22), _lathe(W, n + "_core", [(0.008, 0.340), (0.036, 0.352), (0.0575, 0.390), (0.040, 0.425), (0.003, 0.462)], m["flame2"], 20), lo]
 
 
-def p_wedhouse(m, rng, W, kit, n, w=2.7, d=2.0, h=1.76, dw=0.68, dh=1.28):
+def p_wedhouse(m, rng, W, kit, n, w=2.7, d=2.0, h=1.76, dw=0.68, dh=1.28, garland=True):
     """The wedding house: you can see the warm room through its doorway (people can walk in). The origin is the threshold."""
     import bpy as _b
     side = (w - dw) / 2
@@ -1089,13 +1089,14 @@ def p_wedhouse(m, rng, W, kit, n, w=2.7, d=2.0, h=1.76, dw=0.68, dh=1.28):
         o.append(kit.box(n + "_bar", (x, -0.022, 1.02), (0.030, 0.03, 0.30), m["door"], 0.004))
     o.append(_balls(W, n + "_bump", [((-w / 2 + 0.12 + i * (w - 0.24) / 8, -0.05, h + 0.12), (0.055,) * 3, None) for i in range(9)], m["roof"], 16, 10))
     leaf, fl = [], {"petal": [], "petal2": [], "red": []}
-    for i in range(33):
+    for i in range(33 if garland else 0):
         u = i / 32 * 2 - 1
         x, z0 = u * (w / 2 - 0.12), h - 0.10 - 0.13 * abs(math.sin(u * math.pi * 1.5))
         leaf.append(((x, -0.035 + rng.uniform(-0.01, 0.01), z0), (0.056, 0.030, 0.034), None))
         if i % 2 == 0:
             fl[("petal", "petal2", "red")[i // 2 % 3]].append(((x, -0.070, z0 + rng.uniform(-0.012, 0.012)), (0.034, 0.024, 0.034), None))
-    o += [_balls(W, n + "_leaf", leaf, m["leaf"], 14, 9)] + [_balls(W, n + "_flower", q, m[k], 14, 9) for k, q in fl.items()]
+    if garland:
+        o += [_balls(W, n + "_leaf", leaf, m["leaf"], 14, 9)] + [_balls(W, n + "_flower", q, m[k], 14, 9) for k, q in fl.items()]
     ld = _b.data.lights.new(n + "_light", "POINT")
     ld.energy, ld.color, ld.shadow_soft_size = 26, (1.0, 0.62, 0.30), 0.16
     lo = _b.data.objects.new(n + "_light", ld)
@@ -2900,3 +2901,484 @@ def p_fishheap(m, rng, W, kit, n, count=17, w=0.62):
 def p_cork(m, rng, W, kit, n):
     """The float of a fishing line."""
     return [W.ball((0, 0, 0.02), 0.045, W.M("corkred", (0.86, 0.24, 0.16), rough=0.45), scale=(1, 1, 1.15), name=n + "_top"), W.cone((0, 0, 0.022), 0.0465, 0.0465, 0.018, m["cloth2"], name=n + "_ring", bevel=0.004)]
+
+
+# ---------------------------------------------------------------- horses and chariots (2 Kings 6)
+def _tongue(W, name, at, h, lean, mat, r=1.0, ph=0.0):
+    """One soft tongue of flame: it starts at `at` and points along `lean`."""
+    prof = ((0.03, 0.0), (0.125, 0.05), (0.165, 0.17), (0.150, 0.33), (0.105, 0.52), (0.060, 0.72), (0.026, 0.89), (0.002, 1.0))
+    f = _lathe(W, name, [(q * r * (0.75 + 0.25 * h), z * h) for q, z in prof], mat, 16)
+    for v in f.data.vertices:
+        u = v.co.z / h
+        v.co.x += 0.10 * h * math.sin(4.4 * u + ph) * u
+    f.location, f.rotation_euler = at, Vector(lean).to_track_quat("Z", "Y").to_euler()
+    return f
+
+
+def _sweep(W, name, pts, r, mat, n=12):
+    """One smooth round cord along a line of points."""
+    pts, vs = [Vector(p) for p in pts], []
+    k = len(pts)
+    for i, p in enumerate(pts):
+        d = (pts[min(i + 1, k - 1)] - pts[max(i - 1, 0)]).normalized()
+        u = d.cross(Vector((0.13, 0.21, 1.0))).normalized()
+        v = d.cross(u)
+        vs += [tuple(p + r * (math.cos(2 * math.pi * j / n) * u + math.sin(2 * math.pi * j / n) * v)) for j in range(n)]
+    fs = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]
+    return _mesh(W, name, vs, fs + [tuple(reversed(range(n))), tuple((k - 1) * n + j for j in range(n))], mat)
+
+
+def _fires(W):
+    return W.M("fireclay", (0.75, 0.10, 0.005), emit=(1.0, 0.155, 0.004), strength=0.62, clay=0.15), W.M("firegold", (0.80, 0.34, 0.02), emit=(1.0, 0.42, 0.02), strength=0.95, clay=0.05)
+
+
+def _horse(m, W, n, coat, mane, hoof, fire=False, legs=(0, 0, 0, 0), nod=0.0, plume=None, band=None):
+    """The pieces of a horse facing -Y, about 1.35 tall, by group: body, neck, leg0..3, tail (each group's own pivot in PIV)."""
+    b = lambda at, r, mt, q, **k: W.ball(at, r, mt, name=n + "_" + q, **k)    # noqa: E731
+    g = dict(body=[b((0, 0.02, 0.745), 0.215, coat, "body", scale=(0.90, 1.72, 0.95)), b((0, -0.255, 0.765), 0.195, coat, "chest", scale=(0.95, 1.0, 1.05)), b((0, 0.275, 0.775), 0.205, coat, "rump", scale=(0.95, 1.0, 1.0))])
+    if band:
+        g["body"] += [b((0, -0.265, 0.770), 0.200, band, "breast", scale=(0.965, 1.0, 0.30)), b((0, 0.02, 0.750), 0.2165, band, "girth", scale=(0.925, 0.22, 0.985))]
+    nk = [_lathe(W, n + "_neckr", [(0.001, -0.06), (0.150, -0.02), (0.158, 0.08), (0.140, 0.20), (0.122, 0.32), (0.112, 0.40), (0.001, 0.42)], coat, 28), b((0, -0.505, 1.150), 0.122, coat, "poll"), b((0, -0.565, 1.175), 0.120, coat, "head", scale=(0.90, 1.12, 1.0)), W.rod((0, -0.58, 1.165), (0, -0.735, 1.060), 0.088, coat, name=n + "_nosebone"),
+          b((0, -0.750, 1.050), 0.095, coat, "muzzle", scale=(0.98, 1.02, 0.88))]
+    nk[0].matrix_basis = Matrix.Translation((0, -0.285, 0.80)) @ Vector((0, -0.52, 0.85)).to_track_quat("Z", "Y").to_matrix().to_4x4()
+    for sx in (-1, 1):
+        nk += [b((sx * 0.090, -0.622, 1.200), 0.029, m["pupil"], "eye", scale=(0.60, 0.95, 1.1), seg=18), b((sx * 0.106, -0.634, 1.212), 0.0070, m["spark"], "spk", seg=10), b((sx * 0.034, -0.838, 1.066), 0.012, m["pupil"], "nostril", scale=(0.9, 0.5, 1.2), seg=12),
+               b((sx * 0.056, -0.500, 1.310), 0.036, coat, "ear", scale=(0.72, 0.55, 1.75), seg=18)]
+        if band:
+            nk.append(W.rod((sx * 0.090, -0.715, 1.085), (sx * 0.108, -0.560, 1.160), 0.011, band, name=n + "_rein"))
+    if fire:
+        nk += [_tongue(W, n + "_flm", (0, -0.290 - 0.042 * i, 0.95 + 0.066 * i), 0.36 + 0.02 * (i % 2), (0.10 * (-1) ** i, 0.75, 0.75), mane, 0.62, i) for i in range(6)]
+        tl = [_tongue(W, n + "_flm", (0.02 * k, 0.44, 0.84), 0.60 - 0.08 * abs(k), (0.12 * k, 1.0, 0.20 - 0.25 * abs(k)), mane, 0.80, k) for k in (-1, 0, 1)]
+    else:
+        nk += [b((0, -0.232 - 0.045 * i, 0.945 + 0.062 * i), 0.058, mane, "mane", scale=(0.62, 1.0, 1.15), seg=16) for i in range(6)] + [b((0, -0.565, 1.300), 0.046, mane, "forelock", scale=(0.8, 1.2, 0.8), seg=16)]
+        tl = [W.rod((0, 0.455, 0.86), (0, 0.560, 0.70), 0.034, mane, name=n + "_tail"), b((0, 0.580, 0.560), 0.060, mane, "tailtip", scale=(0.80, 0.80, 2.5), seg=18)]
+    if plume:
+        nk += [b((0, -0.510 + 0.018 * i, 1.330 + 0.050 * i), 0.034 + 0.005 * i, plume, "plume", scale=(0.7, 0.8, 1.2), seg=16) for i in range(4)]
+    g["neck"], g["tail"] = nk, tl
+    for i, (sx, y) in enumerate(((-1, -0.245), (1, -0.245), (-1, 0.285), (1, 0.285))):
+        x = sx * 0.112
+        g[f"leg{i}"] = [_lathe(W, n + "_thigh", [(0.001, -0.62), (0.052, -0.62), (0.050, -0.46), (0.054, -0.36), (0.058, -0.30), (0.068, -0.20), (0.086, -0.08), (0.098, 0.04), (0.090, 0.10), (0.001, 0.13)], coat, 24), W.cone((x, y - 0.008, 0.050), 0.074, 0.054, 0.10, hoof, name=n + "_hoof", bevel=0.012)]
+        g[f"leg{i}"][0].location = (x, y, 0.68)
+        if fire:
+            g[f"leg{i}"].append(_tongue(W, n + "_flm", (x, y + 0.03, 0.10), 0.26, (0, 0.8, 0.7), mane, 0.50, i))
+    return g
+
+
+HORSE = dict(neck=(0, -0.26, 0.82), tail=(0, 0.43, 0.84), leg0=(-0.112, -0.245, 0.68), leg1=(0.112, -0.245, 0.68), leg2=(-0.112, 0.285, 0.68), leg3=(0.112, 0.285, 0.68))
+COATS = dict(bay=((0.42, 0.22, 0.12), (0.12, 0.08, 0.06), (0.16, 0.12, 0.10)), grey=((0.62, 0.60, 0.58), (0.86, 0.84, 0.80), (0.24, 0.22, 0.22)), black=((0.17, 0.14, 0.14), (0.08, 0.07, 0.07), (0.30, 0.27, 0.25)))
+
+
+def _coat(W, coat):
+    return [W.M(f"horse_{coat}{i}", c, rough=0.6) for i, c in enumerate(COATS[coat])]
+
+
+def _turn(objs, at, R):
+    """Turn finished pieces round a point (for a pose that is baked in)."""
+    q = Matrix.Translation(at) @ R.to_4x4() @ Matrix.Translation(-Vector(at))
+    for o in objs:
+        o.matrix_basis = q @ o.matrix_basis
+
+
+def p_horse(m, rng, W, kit, n, coat="bay", fire=False, war=True):
+    """A horse that can run, nod and rear: horse_pose(). fire=True: all of it fire."""
+    if fire:
+        a, g = _fires(W)
+        G = _horse(m, W, n, a, g, g, fire=True)
+    else:
+        G = _horse(m, W, n, *_coat(W, coat), plume=m["red"] if war else None, band=m["red"] if war else None)
+    return G.pop("body") + [_pivot(f"{n}_{k}", HORSE[k], q) for k, q in G.items()]
+
+
+def horse_pose(root, t, run=0.0, nod=0.0, rear=0.0, ph=0.0):
+    """run 0..1: how hard it gallops on the spot; rear: how far the front legs fold up (the root itself is tipped by the episode)."""
+    S = math.sin
+    for o in root.children:
+        if o.type != "EMPTY":
+            continue
+        k = o.name.split(".")[0].rsplit("_", 1)[1]
+        w = 2 * math.pi * 2.4 * t + ph
+        if k == "neck":
+            o.rotation_euler = (nod + 0.05 * S(t * 1.7 + ph) + 0.10 * run * S(w), 0.04 * S(t * 1.1 + ph), 0.10 * S(t * 0.8 + ph))
+        elif k == "tail":
+            o.rotation_euler = (0.10 * S(t * 2.0 + ph) + 0.25 * run, 0, 0.25 * S(t * 2.7 + ph))
+        else:
+            i = int(k[-1])
+            o.rotation_euler = (0.75 * run * S(w + (0, 0.7, math.pi, math.pi + 0.7)[i]) + (rear * (-1.15 + 0.35 * S(t * 7 + i * 2.6)) if i < 2 else 0.0), 0, 0)
+
+
+def _chariot(m, W, kit, n, wood, trim, metal, fire=False):
+    """A two-wheeled chariot behind a horse at the origin: its floor at z = 0.44, y about 1.05."""
+    N, vs, r0 = 40, [], 0.335
+    o = [kit.box(n + "_floor", (0, 1.06, 0.425), (0.62, 0.52, 0.05), wood, 0.012), W.rod((0, 0.90, 0.44), (0, -0.10, 0.60), 0.026, wood, name=n + "_pole"), W.rod((-0.44, 1.10, 0.345), (0.44, 1.10, 0.345), 0.026, metal, name=n + "_axle"), W.rod((-0.24, -0.10, 0.62), (0.24, -0.10, 0.62), 0.024, metal, name=n + "_yoke")]
+    top = lambda a: 0.99 - 0.30 * (1 - max(0.0, math.cos(a))) ** 1.3    # noqa: E731
+    A = [-1.95 + 3.90 * i / N for i in range(N + 1)]
+    for rr in (r0, r0 - 0.028):
+        for z in (0.0, 1.0):
+            vs += [(rr * math.sin(a), 1.07 - 0.95 * rr * math.cos(a), 0.44 + (top(a) - 0.44) * z) for a in A]
+    k, fs = N + 1, []
+    for i in range(N):
+        a, b_, c, d = i, k + i, 2 * k + i, 3 * k + i
+        fs += [(a, a + 1, b_ + 1, b_), (c, d, d + 1, c + 1), (b_, b_ + 1, d + 1, d), (a, c, c + 1, a + 1)]
+    fs += [(0, k, 3 * k, 2 * k), (N, 2 * k + N, 3 * k + N, k + N)]
+    o.append(_mesh(W, n + "_tub", vs, fs, wood))
+    rim = [(r0 * math.sin(a), 1.07 - 0.95 * r0 * math.cos(a), top(a) + 0.004) for a in A]
+    o.append(_sweep(W, n + "_rim", rim, 0.021, trim))
+    band = [((r0 + 0.004) * math.sin(a), 1.07 - 0.95 * (r0 + 0.004) * math.cos(a), 0.62) for a in A]
+    o.append(_sweep(W, n + "_bnd", band, 0.017, trim))
+    for sx in (-1, 1):
+        x = sx * 0.415
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.305, minor_radius=0.034, major_segments=44, minor_segments=12)
+        t = bpy.context.object
+        t.data.transform(Matrix.Rotation(math.pi / 2, 4, "Y"))
+        t.name, t.location = n + "_wheel", (x, 1.10, 0.345)
+        t.data.materials.append(trim if fire else wood)
+        W.smooth_obj(t)
+        o += [t, W.ball((x, 1.10, 0.345), 0.062, metal, scale=(0.75, 1, 1), seg=20, name=n + "_hub"),
+              _tubes(W, n + "_spoke", [((x, 1.10, 0.345), (x, 1.10 + 0.30 * math.cos(math.pi * i / 4 + 0.2), 0.345 + 0.30 * math.sin(math.pi * i / 4 + 0.2)), 0.018) for i in range(8)], metal)]
+    return o
+
+
+def p_chariot(m, rng, W, kit, n, fire=False):
+    """Its two wheels turn (roll_wheels)."""
+    o = _chariot_parts(m, W, kit, n, fire)
+    wh = {sx: [q for q in o if any(k in q.name for k in ("_wheel", "_hub", "_spoke")) and (q.name.count("_wheel") + q.name.count("_hub")) and q.location.x * sx > 0] for sx in (-1, 1)}
+    sp = [q for q in o if "_spoke" in q.name]
+    wh[-1].append(sp[0]); wh[1].append(sp[1])     # noqa: E702
+    rest = [q for q in o if q not in wh[-1] and q not in wh[1]]
+    return rest + [_pivot(f"{n}_roll{'LR'[sx > 0]}", (sx * 0.415, 1.10, 0.345), q) for sx, q in wh.items()]
+
+
+def roll_wheels(root, dist):
+    for o in root.children:
+        if "_roll" in o.name:
+            o.rotation_euler.x = dist / 0.335
+
+
+def _chariot_parts(m, W, kit, n, fire=False):
+    if not fire:
+        return _chariot(m, W, kit, n, W.M("warwood", (0.46, 0.16, 0.13)), m["armor"], m["copper"])
+    a, g = _fires(W)
+    o = _chariot(m, W, kit, n, a, g, g, fire=True)
+    o += [_tongue(W, n + "_flm", (x, 1.10 + y, 0.46), h, (x * 0.4, 0.45, 1), g, 1.0, x * 9) for x, y, h in ((0, 0.05, 0.85), (-0.16, 0.12, 0.62), (0.17, 0.10, 0.66))]
+    return o + [_tongue(W, n + "_flm", (sx * 0.415, 1.10 + 0.31 * math.cos(q), 0.345 + 0.31 * math.sin(q)), 0.30, (0, 0.8 + math.cos(q), 0.3 + math.sin(q)), g, 0.50, q) for sx in (-1, 1) for q in (0.2, 1.1, 2.0)]
+
+
+def _team(m, rng, W, kit, n, fire, pose=0, coat="bay", skin=None):
+    """A horse in mid-stride, its chariot, and (for the king of Syria's men) a driver: one mesh."""
+    if fire:
+        a, g = _fires(W)
+        G = _horse(m, W, n, a, g, g, fire=True)
+    else:
+        G = _horse(m, W, n, *_coat(W, coat), plume=m["red"], band=m["red"])
+    for i, q in enumerate(((0.55, -0.50, -0.45, 0.60), (-0.95, -0.35, 0.35, 0.10), (0.0, 0.0, 0.0, 0.0))[pose]):
+        _turn(G[f"leg{i}"], HORSE[f"leg{i}"], Euler((q, 0, 0)).to_matrix())
+    _turn(G["neck"], HORSE["neck"], Euler(((-0.10, 0.14, 0.05)[pose], 0, 0.12 * (pose - 1))).to_matrix())
+    parts = [x for q in G.values() for x in q] + _chariot_parts(m, W, kit, n + "c", fire)
+    if not fire:
+        f, h = W.figure(m, W.M("mailr", (0.50, 0.29, 0.22)), skin, cloth=m["armor"], beard=True, arms="staff", sash=m["chestwood"])
+        x, y, _ = h["R"]
+        f += [W.rod((x, y - 0.03, 0.10), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
+        bpy.context.view_layer.update()
+        for z in f:
+            z.matrix_basis = Matrix.Translation((0, 1.10, 0.45)) @ Matrix.Scale(0.92, 4) @ z.matrix_basis
+    bpy.context.view_layer.update()
+    return _merge(W, n, parts + (f if not fire else []))
+
+
+def p_warteam(m, rng, W, kit, n, pose=2, coat="bay"):
+    return [_team(m, rng, W, kit, n + "_team", False, pose, coat, W.M("psk0", (0.60, 0.40, 0.26)))]
+
+
+def _ridge(x, y):
+    """The mountain behind the city: a broad green shoulder with terraces, highest a little left of the middle."""
+    k = min(1.0, max(0.0, (y - 1.95) / 1.75))
+    k = k * k * (3 - 2 * k)
+    return 3.05 * k * (0.86 + 0.16 * math.cos(1.05 * x + 0.35) - 0.018 * x * x) + 0.055 * math.sin(3.1 * x + 1.0) * k
+
+
+def p_ridge(m, rng, W, kit, n):
+    nx, ny = 150, 60
+    vs = [(-5.2 + 10.4 * i / nx, 1.80 + 2.45 * j / ny, _ridge(-5.2 + 10.4 * i / nx, 1.80 + 2.45 * j / ny) + 0.05 * _lump((-5.2 + 10.4 * i / nx, 2.4 * j / ny, 0), 2.2, 3.0) - 0.05) for j in range(ny + 1) for i in range(nx + 1)]
+    fs = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
+    o = [_mesh(W, n + "_mt", vs, fs, m["grass2"])]
+    for i in range(16):
+        x, y = rng.uniform(-3.4, 3.4), rng.uniform(2.35, 3.3)
+        o.append(W.ball((x, y, _ridge(x, y) + 0.02), rng.uniform(0.06, 0.15), m["stone"] if "stone" in m else m["wall2"], scale=(1.3, 1, 0.75), seg=20, name=n + "_rockt"))
+    return o
+
+
+def p_firehost(m, rng, W, kit, n, s=0.47):
+    """Horses and chariots of fire all over the mountain, row over row (one model each for two strides, used again and again)."""
+    base = [_team(m, rng, W, kit, f"{n}_base{i}", True, i) for i in (0, 1)]
+    out = []
+    for r, (y, k) in enumerate(((2.36, 4), (2.62, 4), (2.86, 5), (3.12, 5), (3.40, 5), (3.74, 6))):
+        sd = -1 if r % 2 else 1
+        for i in range(k):
+            x = (i - (k - 1) / 2) * 1.22 + 0.36 * (r % 3) - 0.30 + rng.uniform(-0.07, 0.07)
+            b = base[(i + r) % 2]
+            o = b if not b.get("used") else bpy.data.objects.new(f"{n}_t{r}{i}", b.data)
+            if o is not b:
+                bpy.context.collection.objects.link(o)
+            b["used"] = 1
+            rz = sd * (1.22 + rng.uniform(-0.12, 0.12))
+            d = Vector((math.sin(rz), -math.cos(rz)))
+            f, q = _ridge(x + 0.12 * d.x, y + 0.12 * d.y), _ridge(x - 0.50 * d.x, y - 0.50 * d.y)
+            o.location, o.rotation_euler, o.scale = (x, y, (0.8 * f + 0.2 * q) + 0.012), (-math.atan2(f - q, 0.62), 0, rz), (s,) * 3
+            o["ph"], o["z0"], o["row"], o["s0"] = rng.random(), o.location.z, r, s
+            out.append(o)
+    return out
+
+
+def host_pose(root, t, u):
+    """The mountain fills up from its foot to its top: u 0..1. After that everything breathes like flames."""
+    for o in root.children:
+        k = min(1.0, max(0.0, u * 1.9 - 0.12 * o["row"] - 0.30 * o["ph"]))
+        k = k * k * (3 - 2 * k)
+        q = o["s0"] * (k + 0.12 * math.sin(math.pi * k))
+        o.scale = (max(1e-4, q), max(1e-4, q), max(1e-4, q * (1 + 0.030 * math.sin(t * 9 + 40 * o["ph"]))))
+        o.location.z = o["z0"] + 0.014 * abs(math.sin(t * 5.5 + 20 * o["ph"])) * k
+        o.hide_render = k < 0.01
+
+
+def p_plan(m, rng, W, kit, n):
+    """The secret plan: a table with a map, little clay soldiers, and an arrow."""
+    h = 0.52
+    o = [kit.box(n + "_top", (0, 0, h - 0.025), (1.05, 0.62, 0.05), m["plank"], 0.012)] + [kit.box(n + "_leg", (sx * 0.45, sy * 0.24, (h - 0.05) / 2), (0.06, 0.06, h - 0.05), m["chestwood"], 0.01) for sx in (-1, 1) for sy in (-1, 1)]
+    o += [kit.box(n + "_map", (0, 0, h + 0.006), (0.86, 0.48, 0.012), W.M("parch", (0.90, 0.80, 0.58)), 0.004)]
+    ink, red = W.M("inkm", (0.28, 0.18, 0.12)), m["red"]
+    o.append(_tubes(W, n + "_road", [((-0.34 + 0.07 * i, -0.02 + 0.05 * math.sin(i * 0.9), h + 0.013), (-0.34 + 0.07 * (i + 1) - 0.022, -0.02 + 0.05 * math.sin((i + 0.7) * 0.9), h + 0.013), 0.0055) for i in range(9)], ink, 8))
+    for x, y in ((0.31, 0.06), (0.25, 0.10), (0.36, 0.12)):
+        o.append(kit.box(n + "_town", (x, y, h + 0.035), (0.05, 0.05, 0.05), m["wall"], 0.006))
+    for i, (x, y) in enumerate(((-0.34, 0.10), (-0.27, 0.13), (-0.30, 0.04), (-0.21, 0.06), (-0.37, 0.01))):
+        o += [W.cone((x, y, h + 0.042), 0.022, 0.012, 0.060, red, name=n + "_pawn", bevel=0.003), W.ball((x, y, h + 0.082), 0.017, m["armor"], seg=14, name=n + "_pawn")]
+    return o
+
+
+def p_warlord(m, rng, W, kit, n, w=2.9, d=2.0, h=1.95):
+    """Inside the king of Syria's tent: striped cloth walls, two poles, a carpet."""
+    c = [W.M("tentA", (0.44, 0.20, 0.17), rough=0.9), W.M("tentB", (0.72, 0.52, 0.32), rough=0.9)]
+    o = [kit.box(n + "_carpet", (0, 0, 0.006), (w - 0.4, d - 0.3, 0.022), W.M("carpet", (0.40, 0.16, 0.22)), 0.006), kit.box(n + "_lining", (0, d / 2 + 0.05, h * 0.38), (w, 0.02, h * 0.76), c[0], 0.0)]
+    N = 14
+    for i in range(N):
+        x0, x1 = -w / 2 + w * i / N, -w / 2 + w * (i + 1) / N
+        z = lambda x: h - 0.42 * abs(x) / (w / 2)     # noqa: E731
+        y = d / 2
+        o.append(_mesh(W, n + "_back", [(x0, y + 0.03 * (i % 2), 0), (x1, y + 0.03 * (i % 2), 0), (x1, y + 0.03 * (i % 2), z(x1)), (x0, y + 0.03 * (i % 2), z(x0))], [(0, 1, 2, 3)], c[i % 2]))
+        o.append(_mesh(W, n + "_top", [(x0, y + 0.04, z(x0)), (x1, y + 0.04, z(x1)), (x1, -d / 2, z(x1) + 0.14), (x0, -d / 2, z(x0) + 0.14)], [(0, 1, 2, 3)], c[i % 2]))
+    for sx in (-1, 1):
+        o += [W.rod((sx * (w / 2 - 0.22), 0.55, 0), (sx * (w / 2 - 0.22), 0.55, h - 0.30), 0.030, m["wood"], name=n + "_polet"), W.ball((sx * (w / 2 - 0.22), 0.55, h - 0.28), 0.045, m["gold"], seg=18, name=n + "_knob")]
+    return o
+
+
+def p_royalsword(m, rng, W, kit, n):
+    """A king's shiny sword, held upright by the grip. It never gets used."""
+    st = W.M("steelk", (0.78, 0.80, 0.84), rough=0.25)
+    return [kit.box(n + "_blade", (0, 0, 0.40), (0.062, 0.020, 0.56), st, 0.008), W.cone((0, 0, 0.725), 0.032, 0.002, 0.10, st, name=n + "_tip", bevel=0.0), W.rod((0, 0, -0.09), (0, 0, 0.10), 0.022, m["red"], name=n + "_grip"),
+            W.rod((-0.105, 0, 0.110), (0.105, 0, 0.110), 0.022, m["gold"], name=n + "_guard"), W.ball((0, 0, -0.11), 0.034, m["gold"], seg=20, name=n + "_pommel")]
+
+
+def p_loaf(m, rng, W, kit, n, r=0.095):
+    return [W.ball((0, 0, 0), r, m["bread"], scale=(1.30, 0.95, 0.72), name=n + "_loaf")] + [W.ball((dx, -0.012, 0.050), 0.030, W.M("crust", (0.90, 0.70, 0.42)), scale=(0.35, 1.7, 0.5), rot=(0, 0, 0.35), name=n + "_cut", seg=14) for dx in (-0.055, 0.0, 0.055)]
+
+
+def p_helmet(m, rng, W, kit, n):
+    """A soldier's round helmet with a red crest, for a head (its origin is the middle of the head)."""
+    o = [_lathe(W, n + "_dome", [(0.001, 0.222), (0.075, 0.214), (0.140, 0.175), (0.186, 0.105), (0.206, 0.020), (0.214, -0.010), (0.232, -0.022), (0.232, -0.040), (0.208, -0.038), (0.196, 0.010), (0.176, 0.095), (0.120, 0.170), (0.001, 0.205)], m["armor"], 40)]
+    o += [W.ball((0, -0.155 + 0.052 * i, 0.150 + 0.078 * math.sin(math.pi * (0.15 + 0.80 * i / 6))), 0.044, m["red"], scale=(0.45, 1.0, 1.15), seg=16, name=n + "_crest") for i in range(7)]
+    return o
+
+
+# ---------------------------------------------------------------- Gideon (Judges 7)
+FOLK = [(0.36, 0.42, 0.56), (0.66, 0.36, 0.30), (0.48, 0.52, 0.36), (0.72, 0.56, 0.34), (0.42, 0.32, 0.46), (0.34, 0.50, 0.52)]
+CLOTHS = [(0.90, 0.85, 0.74), (0.82, 0.66, 0.46), (0.88, 0.78, 0.62)]
+
+
+def _folk(m, W, n, i, spear=False, dark=False, arms="down"):
+    """One little person as one mesh (six kinds)."""
+    skin = [W.M(f"psk{k}", c) for k, c in enumerate([(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)])]
+    if dark:
+        robe, cloth = W.M(f"mid{i % 3}", ((0.30, 0.13, 0.15), (0.22, 0.19, 0.28), (0.36, 0.22, 0.12))[i % 3]), W.M(f"midc{i % 2}", ((0.72, 0.20, 0.14), (0.80, 0.58, 0.22))[i % 2])
+    else:
+        robe, cloth = W.M(f"prb{i % 6}", FOLK[i % 6]), W.M(f"pcl{i % 3}", CLOTHS[i % 3])
+    parts, h = W.figure(m, robe, skin[(i * 2) % 3], cloth=cloth, beard=i % 2 == 0, arms="staff" if spear else arms)
+    if spear:
+        x, y, _ = h["R"]
+        parts += [W.rod((x, y - 0.03, 0.02), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
+    bpy.context.view_layer.update()
+    return _merge(W, n, parts)
+
+
+def _again(b, name):
+    """The object itself the first time, after that another one with the same mesh."""
+    if not b.get("used"):
+        b["used"] = 1
+        return b
+    o = bpy.data.objects.new(name, b.data)
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+def _up(x, y):
+    return max(0.0, _ridge(x, y))
+
+
+def p_crowd(m, rng, W, kit, n, rows=((0.55, 7), (1.02, 8), (1.49, 8), (1.96, 9), (2.40, 9), (2.82, 9), (3.22, 9)), s=0.80, gap=0.50):
+    """Gideon's thirty-two thousand, row over row up the hillside. crowd_pose() cheers them and sends most of them home."""
+    base = [_folk(m, W, f"{n}_base{i}", i, spear=i in (1, 4)) for i in range(6)]
+    out, j = [], 0
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            x = (i - (k - 1) / 2) * gap + 0.22 * (r % 2) - 0.11 + rng.uniform(-0.04, 0.04)
+            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_t{r}{i}")
+            o.location, o.rotation_euler, o.scale = (x, y, _up(x, y)), (0, 0, rng.uniform(-0.15, 0.15)), (s,) * 3
+            o["x0"], o["y0"], o["rz0"], o["ph"], o["q"] = x, y, o.rotation_euler.z, rng.random(), ((j * 37) % 100) / 100
+            out.append(o)
+            j += 1
+    return out
+
+
+def crowd_pose(root, t, leave=0.0, cheer=0.0, share=0.69):
+    """leave 0..1: that share of them hurries off to both sides; cheer 0..1: hopping."""
+    for o in root.children:
+        x, y, ph = o["x0"], o["y0"], o["ph"]
+        z, rz = 0.10 * cheer * abs(math.sin(t * 8.0 + 6 * ph)), o["rz0"]
+        if leave > 0 and o["q"] < share:
+            u = max(0.0, leave * 1.35 - 0.35 * ph)
+            sd = 1 if x + 0.3 * (ph - 0.5) > 0 else -1
+            x += sd * 5.2 * u * u * (1.6 - 0.6 * min(1, u))
+            if u > 0.02:
+                rz, z = sd * PI_2 * min(1.0, u * 8), 0.07 * abs(math.sin(t * 14 + 6 * ph))
+        o.location, o.rotation_euler.z = (x, y, _up(x, y) + z), rz
+        o.hide_render = abs(x) > 4.6
+
+
+def p_herd(m, rng, W, kit, n):
+    """Camels, and behind them more camels."""
+    base = [_merge(W, f"{n}_base{i}", p_camel(m, rng, W, kit, f"{n}{i}", blanket=c)) for i, c in enumerate(((0.62, 0.16, 0.14), (0.20, 0.36, 0.40), (0.42, 0.24, 0.44)))]
+    out = []
+    for r, (y, k) in enumerate(((0.55, 3), (1.45, 4), (2.40, 5), (3.05, 6), (3.65, 6))):
+        for i in range(k):
+            x = (i - (k - 1) / 2) * 0.86 + 0.40 * (r % 2) - 0.18
+            o = _again(base[(i + r) % 3], f"{n}_t{r}{i}")
+            o.location, o.rotation_euler, o.scale = (x, y, _up(x, y)), (0, 0, rng.uniform(-0.40, 0.40)), (0.86,) * 3
+            o["rz0"], o["ph"], o["z0"], o["row"], o["s0"] = o.rotation_euler.z, rng.random(), o.location.z, r, 0.86
+            out.append(o)
+    return out
+
+
+def herd_pose(root, t, u=1.0):
+    """They look about; u 0..1 lets them step in, row after row."""
+    for o in root.children:
+        ph = o["ph"]
+        k = min(1.0, max(0.0, u * 2.0 - 0.20 * o["row"] - 0.2 * ph))
+        k = k * k * (3 - 2 * k)
+        o.rotation_euler = (0.045 * math.sin(t * 1.6 + 6 * ph), 0, o["rz0"] + 0.16 * math.sin(t * 0.9 + 9 * ph))
+        o.scale = (max(1e-4, o["s0"] * (k + 0.10 * math.sin(math.pi * k))),) * 3
+        o.hide_render = k < 0.01
+
+
+def p_camp(m, rng, W, kit, n, s=0.62):
+    """The camp of Midian: tents without end, camels, little men. camp_pose() makes them run."""
+    tents = [_merge(W, f"{n}_tent{i}", p_tent(m, rng, W, kit, f"{n}t{i}", cloth=c)) for i, c in enumerate(("cloth2", "red", "linen"))]
+    men = [_folk(m, W, f"{n}_man{i}", i, dark=True) for i in range(4)]
+    cam = _merge(W, n + "_camel", p_camel(m, rng, W, kit, n + "c"))
+    out = []
+    for r, (y, k) in enumerate(((0.25, 3), (0.80, 4), (1.35, 5), (1.90, 5), (2.35, 6), (2.80, 6))):
+        for i in range(k):
+            x = (i - (k - 1) / 2) * 0.98 + 0.42 * (r % 2) - 0.20 + rng.uniform(-0.08, 0.08)
+            o = _again(tents[(i * 2 + r) % 3], f"{n}_tt{r}{i}")
+            q = s * rng.uniform(0.92, 1.12)
+            o.location, o.rotation_euler, o.scale = (x, y + rng.uniform(-0.05, 0.05), _up(x, y) - 0.02), (0, 0, rng.uniform(-0.3, 0.3)), (q,) * 3
+            o["kind"], o["ph"], o["x0"], o["y0"], o["rz0"], o["s0"] = "tent", rng.random(), x, o.location.y, o.rotation_euler.z, q
+            out.append(o)
+            for d in (0.49,) if i < k - 1 else ():
+                cm = (i + r) % 3 == 1
+                b = _again(cam if cm else men[(i + 2 * r) % 4], f"{n}_x{r}{i}")
+                q = s * (0.52 if cm else 0.62)
+                b.location, b.rotation_euler, b.scale = (x + d, y - 0.12, _up(x + d, y - 0.12)), (0, 0, rng.uniform(-0.7, 0.7)), (q,) * 3
+                b["kind"], b["ph"], b["x0"], b["y0"], b["rz0"], b["s0"] = "one", rng.random(), x + d, y - 0.12, b.rotation_euler.z, q
+                out.append(b)
+    return out
+
+
+def camp_pose(root, t, run=0.0, shake=0.0):
+    """run 0..1: every man and every camel off to the sides; shake: the tents tremble."""
+    for o in root.children:
+        ph = o["ph"]
+        if o["kind"] == "tent":
+            o.rotation_euler = (0.05 * shake * math.sin(t * 31 + 9 * ph), 0.07 * shake * math.sin(t * 27 + 5 * ph), o["rz0"])
+            continue
+        x, y, rz, z = o["x0"], o["y0"], o["rz0"], 0.05 * shake * abs(math.sin(t * 16 + 6 * ph)) * (run <= 0)
+        if run > 0:
+            u = max(0.0, run * 1.3 - 0.3 * ph)
+            sd = 1 if x + 0.4 * (ph - 0.5) > 0 else -1
+            x += sd * 5.0 * u
+            y += 0.16 * math.sin(9 * u + 6 * ph)
+            if u > 0.01:
+                rz, z = sd * PI_2, 0.08 * abs(math.sin(t * 15 + 6 * ph))
+        o.location, o.rotation_euler.z = (x, y, _up(x, y) + z), rz
+        o.hide_render = abs(x) > 4.6
+
+
+def p_hilllights(m, rng, W, kit, n, s=0.40):
+    """Three hundred lights on the hills (as many as you can see): little men with their torches up. host_pose() lights them."""
+    base = []
+    for i in range(3):
+        f = _folk(m, W, f"{n}_m{i}", i * 2 + 1)
+        fl = [W.rod((0.27, -0.02, 0.80), (0.27, -0.02, 1.42), 0.022, m["plank"], name=n + "_stick"), _tongue(W, n + "_fl", (0.27, -0.02, 1.38), 0.42, (0, 0, 1), W.M("bigflame2", (1.0, 0.62, 0.06), emit=(1.0, 0.50, 0.03), strength=2.6, clay=0), 0.8, i)]
+        bpy.context.view_layer.update()
+        base.append(_merge(W, f"{n}_base{i}", [f] + fl))
+    out = []
+    for r, (y, k) in enumerate(((2.55, 8), (2.78, 9), (3.00, 9), (3.22, 10), (3.44, 10), (3.70, 11))):
+        for i in range(k):
+            x = (i - (k - 1) / 2) * 0.54 + 0.26 * (r % 2) + rng.uniform(-0.07, 0.07)
+            o = _again(base[(i + r) % 3], f"{n}_t{r}{i}")
+            o.location, o.rotation_euler, o.scale = (x, y, _up(x, y) - 0.01), (0, 0, rng.uniform(-0.3, 0.3)), (s,) * 3
+            o["ph"], o["z0"], o["row"], o["s0"] = rng.random(), o.location.z, r, s
+            out.append(o)
+    return out
+
+
+def p_shards(m, rng, W, kit, n, r=0.15, count=22, col=(0.74, 0.42, 0.26)):
+    """The pieces of a clay jar in the moment it breaks: shards_pose(root, u)."""
+    c, out = W.M(n + "_clay", col), []
+    for i in range(count):
+        a, b = 2.39996 * i, math.asin(1 - 2 * (i + 0.5) / count)
+        d = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)))
+        w = rng.uniform(0.045, 0.075)
+        k = rng.randrange(3, 6)
+        pts = [(w * rng.uniform(0.7, 1.15) * math.cos(2 * math.pi * j / k + 0.3), w * rng.uniform(0.7, 1.15) * math.sin(2 * math.pi * j / k + 0.3)) for j in range(k)]
+        vs = [(x, y, z - 1.6 * (x * x + y * y)) for z in (0.010, -0.010) for x, y in pts]
+        o = _mesh(W, n + "_sh", vs, [tuple(range(k)), tuple(k + j for j in reversed(range(k)))] + [(j, k + j, k + (j + 1) % k, (j + 1) % k) for j in range(k)], c)
+        for p in o.data.polygons:
+            p.use_smooth = False
+        o["d"], o["sp"], o["sn"] = tuple(d), rng.uniform(0.7, 1.5), rng.uniform(-9, 9)
+        out.append(o)
+    return out
+
+
+def shards_pose(root, u, r=0.13):
+    for o in root.children:
+        d = Vector(o["d"])
+        q = r + 0.75 * o["sp"] * u
+        o.location = (d.x * q, d.y * q, d.z * q * 0.9 + 0.35 * u - 1.35 * u * u)
+        o.rotation_euler = (d.to_track_quat("Z", "Y").to_euler().x + o["sn"] * u, d.to_track_quat("Z", "Y").to_euler().y, o["sn"] * 0.7 * u)
+
+
+def p_runtent(m, rng, W, kit, n):
+    """A tent that somebody is still inside of, running: two bare feet under the hem."""
+    sk = W.M("psk0", (0.60, 0.40, 0.26))
+    o = p_tent(m, rng, W, kit, n)
+    for q in o:
+        q.location.z += 0.36
+    for i, sx in enumerate((-1, 1)):
+        o.append(_pivot(f"{n}_leg{i}", (sx * 0.13, 0, 0.46), [W.rod((sx * 0.13, 0, 0.05), (sx * 0.13, 0, 0.48), 0.042, sk, name=n + "_shank"), W.ball((sx * 0.13, -0.045, 0.040), 0.058, sk, scale=(0.85, 1.5, 0.68), name=n + "_foot")]))
+    return o
+
+
+def runtent_pose(root, t, k=1.0):
+    for o in root.children:
+        if o.type == "EMPTY":
+            o.rotation_euler.x = 0.75 * k * math.sin(2 * math.pi * 3.2 * t + (math.pi if o.name.split(".")[0].endswith("1") else 0))
+        else:
+            o.rotation_euler.y = 0.07 * k * math.sin(2 * math.pi * 3.2 * t)
