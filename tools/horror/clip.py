@@ -25,8 +25,12 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
 fam = lambda o: [o] + [x for c in o.children for x in fam(c)]    # noqa: E731
-moving = {"wolf": [st.wolf.ob], "lantern": st.ch.parts, "tall": [o for o in fam(st.tall)[1:]]}
-mine = {o.name for v in moving.values() for o in v} | {b[0].name for b in st.wolf.bits} | {st.ch.stick.name}
+if "movers" in m.EP:                                       # an episode can name its own moving things and what they may touch
+    moving, free = m.EP["movers"](st)
+    mine = {o.name for v in moving.values() for o in v} | {o.name for o in bpy.data.objects if o.name.startswith(free)}
+else:
+    moving = {"wolf": [st.wolf.ob], "lantern": st.ch.parts, "tall": [o for o in fam(st.tall)[1:]]}
+    mine = {o.name for v in moving.values() for o in v} | {b[0].name for b in st.wolf.bits} | {st.ch.stick.name}
 SKIP = ("fog", "ground", "Plane", "road", "yard", "mud", "litter", "tuft", "fern", "leaf", "handprint", "house_glow", "Cube")
 trees, solid = {}, []
 for o in bpy.data.objects:
@@ -41,9 +45,11 @@ for o in bpy.data.objects:
             continue
         trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v))
     solid.append((o, o.matrix_world.inverted(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
-road = bpy.data.objects["road"]
-rm = road.evaluated_get(dg).to_mesh()
-rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
+rv = None
+if "road" in bpy.data.objects:
+    road = bpy.data.objects["road"]
+    rm = road.evaluated_get(dg).to_mesh()
+    rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
 print(len(solid), "solid things")
 bad = {}
 for i in range(0, st.n_frames, max(1, int(step * 24))):
@@ -66,7 +72,7 @@ for i in range(0, st.n_frames, max(1, int(step * 24))):
             v = np.empty(k * 3, np.float32)
             d.vertices.foreach_get("co", v)
             v = v.reshape(-1, 3)
-            v = v[:29264:9] if n == "wolf" else v[::5]               # the body, not the tips of the fur
+            v = v[:29264:9] if n == "wolf" else v[:st.horse.n_body:12] if n == "horse" else v[::5]               # the body, not the tips of the fur
             mw = np.array(o.matrix_world)
             P += list(map(tuple, v @ mw[:3, :3].T + mw[:3, 3]))
         pts[n] = np.array(P) if P else np.zeros((0, 3))
@@ -93,13 +99,13 @@ for i in range(0, st.n_frames, max(1, int(step * 24))):
                 k = (n, o.name.split(".")[0])
                 if w > bad.get(k, (0,))[0]:
                     bad[k] = (w, i / 24, o.name, -0.3 < e.x < 1.3 and e.z > 0)
-        if n in ("wolf", "lantern") and P[:, 2].min() < 1:
+        if rv is not None and n in ("wolf", "lantern") and P[:, 2].min() < 1:
             low = P[P[:, 2] < lo[2] + 0.03]
             g = np.array([rv[np.argmin((rv[:, 0] - a) ** 2 + (rv[:, 1] - b) ** 2), 2] for a, b in low[::7, :2]])
             sink = float((g - low[::7, 2]).max()) if len(g) else 0
             if sink > 0.025 and P[:, 1].max() < 73.5 and sink > bad.get((n, "road"), (0,))[0]:
                 bad[(n, "road")] = (sink, i / 24, "road", True)
-    A, B = pts["wolf"], pts["lantern"]
+    A, B = pts.get("wolf", []), pts.get("lantern", [])
     if len(A) and len(B) and st.F[i]["t"] > 0:
         d = min(np.linalg.norm(A - b, axis=1).min() for b in B[::9])
         if d < 0.02:

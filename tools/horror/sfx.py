@@ -20,6 +20,13 @@ SFX = {
     "body_fall": ("A person trips and falls hard onto a dirt path with leaves, a grunt, a paper lantern clatters, no music", 2.0, 0.6),
     "night_bamboo": ("Night ambience in a bamboo forest in the mountains: soft wind, creaking bamboo, distant owl, a few crickets, "
                      "no music", 14.0, 0.5),
+    "loch_shore": ("Small waves lapping very gently on a stony lake shore, soft wind, vast and quiet, no birds, no music", 14.0, 0.5),
+    "steps_shingle": ("One person walking slowly on wet sand and small stones by a lake, leather boots, no music", 8.0, 0.6),
+    "slow_drips": ("Slow heavy water drops falling one by one onto stone just outside a window at night, very quiet, close, no music", 10.0, 0.7),
+    "horse_breath": ("A large horse breathing out slowly and heavily through its nostrils, very close, wet, no music", 4.0, 0.7),
+    "hearth": ("A small peat fire crackling softly in a stone fireplace, indoors, quiet, no music", 10.0, 0.6),
+    "iron_bolt": ("A heavy old iron door bolt sliding shut and hitting home, close, indoors, no music", 2.0, 0.7),
+    "water_out": ("Something heavy wading slowly out of shallow water onto wet stones, water pouring off it, night, no music", 6.0, 0.6),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

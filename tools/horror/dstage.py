@@ -176,6 +176,7 @@ class Stage:
         self.cam_o.matrix_world = f["cam"]
         self.cam_o.data.lens = f["lens"]
         focus = self.ep.get("focus", 5.0)
+        focus = focus(self, f) if callable(focus) else focus
         if self.wt:
             w = f["wolf"]
             q = dict(zip(WK, w[3:]))

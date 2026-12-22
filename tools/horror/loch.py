@@ -260,7 +260,7 @@ def cottage(x, y, rot, rng, lit=True):
             o = D.put(rng.choice(rocks), a, s * W * 1.17, H - 0.38, (0.10, 0.085, 0.10), rng.uniform(0, 6))
             o.name, o.parent = "cweight", e
     ld = bpy.data.lights.new("cglow", "AREA")
-    ld.shape, ld.size, ld.size_y, ld.energy, ld.color = "RECTANGLE", 0.55, 0.45, 22 if lit else 0, (1.0, 0.56, 0.24)
+    ld.shape, ld.size, ld.size_y, ld.energy, ld.color = "RECTANGLE", 0.55, 0.45, 60 if lit else 0, (1.0, 0.56, 0.24)
     lo = bpy.data.objects.new("cglow", ld)
     lo.location, lo.rotation_euler, lo.parent = (1.75, -W - 0.02, 1.07), (math.radians(-80), 0, 0), e
     bpy.context.scene.collection.objects.link(lo)
@@ -378,3 +378,320 @@ def inside(x, y, z, rng):
     lo.location = (x - 0.235, y + 0.15, zs + 0.147)
     bpy.context.scene.collection.objects.link(lo)
     return lo
+
+
+# ---------------------------------------------------------------- the ripple, the breath, the fireside, the bolt
+def ripple(x, y, mat):
+    """Three rings spreading on still water. Scale x and y to spread them; z is their height."""
+    e = bpy.data.objects.new("ripple", None)
+    e.location = (x, y, 0.001)
+    bpy.context.scene.collection.objects.link(e)
+    for r0, w, h in ((1.0, 0.13, 1.0), (0.74, 0.11, 0.75), (0.52, 0.09, 0.45)):
+        rows = [[(math.cos(t) * (r0 + w * (k / 8 - 0.5)), math.sin(t) * (r0 + w * (k / 8 - 0.5)), h * math.sin(math.pi * k / 8) ** 2) for t in
+                 [2 * math.pi * i / 160 for i in range(160)]] for k in range(9)]
+        D.loft("ripple_ring", rows, mat, e, cap=False)
+    return e
+
+
+def breath(x, y, z, r=0.17):
+    """Fog on the window pane; returns the value that turns it up (0..1)."""
+    m = bpy.data.materials.new("breath")
+    m.use_nodes = True
+    nt = m.node_tree
+    b, out = nt.nodes["Principled BSDF"], nt.nodes["Material Output"]
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.62, 0.68, 0.72, 1), 1.0
+    tr, mx = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
+    tc, ln, nz = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeVectorMath"), nt.nodes.new("ShaderNodeTexNoise")
+    ln.operation = "LENGTH"
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 9.0, 5
+    mr, mu, ad = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = r, r * 0.15, 0, 1
+    ad.operation, ad.inputs[1].default_value = "MULTIPLY_ADD", 0.075
+    mu.operation, mu.inputs[1].default_value = "MULTIPLY", 0.0
+    nt.links.new(tc.outputs["Object"], ln.inputs[0]), nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], ad.inputs[0]), nt.links.new(ln.outputs["Value"], ad.inputs[2])
+    nt.links.new(ad.outputs[0], mr.inputs["Value"]), nt.links.new(mr.outputs["Result"], mu.inputs[0])
+    nt.links.new(mu.outputs[0], mx.inputs[0]), nt.links.new(tr.outputs[0], mx.inputs[1]), nt.links.new(b.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    o = V.grid("breath", 2, 2, lambda u, v: ((u - 0.5) * 2.4 * r, u * 0, (v - 0.5) * 2.4 * r), m)
+    o.location, o.visible_shadow = (x, y, z), False
+    return mu.inputs[1]
+
+
+def stonewall(x, y, z0, half, height, rng, rocks, hole=None, name="hstone"):
+    """A flat wall of laid stones facing -Y. hole: (half width, height) of an opening at the bottom."""
+    zz = z0 + 0.05
+    while zz < z0 + height:
+        hh, xx = rng.uniform(0.085, 0.15), x - half + rng.uniform(0, 0.1)
+        while xx < x + half:
+            wd = rng.choice((0.13, 0.17, 0.22, 0.30)) * rng.uniform(0.9, 1.15)
+            if not (hole and abs(xx + wd / 2 - x) < hole[0] + wd * 0.45 and zz < z0 + hole[1] + 0.06):
+                o = D.put(rng.choice(rocks), xx + wd / 2, y + 0.05 + rng.uniform(-0.025, 0.025), zz, (wd * 0.53, 0.13, hh * 0.90), rng.uniform(-0.05, 0.05), 0)
+                o.name = name
+            xx += wd
+        zz += hh * 1.55
+
+
+def fireside(x, y, z0, rng):
+    """The grandfather's chair before a peat fire. Fire wall at y, he sits 1.35 in front of it with his back to us."""
+    st = [D.mat(f"hst{k}", c, 0.95, tuple(q * 0.5 for q in c), 6, 0.9) for k, c in enumerate(((0.19, 0.175, 0.155), (0.13, 0.125, 0.115), (0.16, 0.14, 0.115)))]
+    tim = D.mat("htimber", (0.090, 0.062, 0.040), 0.75, (0.045, 0.031, 0.021), 9, 0.6)
+    iron = D.mat("hiron", (0.020, 0.019, 0.018), 0.55, (0.035, 0.028, 0.022), 16, 0.5)
+    rocks = [D.rock_mesh(random.Random(290 + k), st[k % 3], 0.85) for k in range(9)]
+    V.box("hwall", (x - 1.75, y + 0.35, z0 + 1.4), (2.4, 0.5, 2.8), D.mat("hmortar", (0.035, 0.031, 0.027), 1.0))
+    V.box("hwall", (x + 1.75, y + 0.35, z0 + 1.4), (2.4, 0.5, 2.8), bpy.data.materials["hmortar"])
+    V.box("hwall", (x, y + 0.35, z0 + 1.95), (1.2, 0.5, 1.8), bpy.data.materials["hmortar"])
+    V.box("hback", (x, y + 0.72, z0 + 0.6), (1.4, 0.08, 1.3), D.mat("soot", (0.010, 0.009, 0.008), 1.0))
+    stonewall(x, y, z0, 2.7, 2.75, rng, rocks, hole=(0.55, 0.95))
+    V.box("hlintel", (x, y - 0.03, z0 + 1.06), (1.46, 0.34, 0.20), st[1], 0.03)
+    V.box("hshelf", (x, y - 0.12, z0 + 1.42), (1.80, 0.30, 0.055), tim, 0.01)
+    for sx in (-0.72, 0.72):
+        V.box("hbracket", (x + sx, y - 0.07, z0 + 1.34), (0.07, 0.20, 0.12), tim, 0.01)
+    fl = [D.rock_mesh(random.Random(390 + k), st[1], 0.10) for k in range(5)]
+    for i in range(7):                                         # flagstones
+        for j in range(9):
+            D.put(rng.choice(fl), x - 2.1 + i * 0.70 + rng.uniform(-0.05, 0.05), y - 4.0 + j * 0.52, z0 - 0.015, (0.36, 0.27, 0.35), rng.uniform(-0.08, 0.08)).name = "hflag"
+    # things on the shelf: a clock, tin mugs, a lamp gone cold, a jug
+    ring = lambda cx, cy, p, n=36: [[(cx + math.cos(t) * r, cy + math.sin(t) * r, zz) for t in [2 * math.pi * i / n for i in range(n)]] for zz, r in p]    # noqa: E731
+    s = z0 + 1.4475
+    tin = D.mat("tin", (0.22, 0.215, 0.20), 0.38, (0.12, 0.115, 0.105), 12, 0.25)
+    tin.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.8
+    V.box("clock", (x + 0.02, y - 0.12, s + 0.125), (0.19, 0.11, 0.25), tim, 0.012)
+    V.box("clock", (x + 0.02, y - 0.12, s + 0.262), (0.23, 0.13, 0.03), tim, 0.008)
+    D.tube("clock_ring", [Vector((x + 0.02 + 0.066 * math.cos(t), y - 0.180, s + 0.155 + 0.066 * math.sin(t))) for t in [2 * math.pi * i / 16 for i in range(17)]], 0.006, tin, None)
+    fc = D.mat("clockface", (0.50, 0.45, 0.35), 0.6, (0.40, 0.35, 0.26), 9)
+    V.box("clock_face", (x + 0.02, y - 0.1765, s + 0.155), (0.112, 0.003, 0.112), fc, 0.001)
+    for a, L in ((2.3, 0.032), (0.9, 0.047)):
+        D.tube("clock_hand", [Vector((x + 0.02, y - 0.181, s + 0.155)), Vector((x + 0.02 + L * math.cos(a), y - 0.181, s + 0.155 + L * math.sin(a)))], 0.0022, iron, None)
+    for cx in (-0.62, -0.47):
+        D.loft("mug", ring(x + cx, y - 0.12, [(s, 0.036), (s + 0.004, 0.039), (s + 0.088, 0.040), (s + 0.090, 0.037), (s + 0.010, 0.036), (s + 0.009, 0.001)]), tin, None)
+        D.tube("mug_h", [Vector((x + cx + 0.039, y - 0.12, s + 0.070)), Vector((x + cx + 0.068, y - 0.12, s + 0.048)), Vector((x + cx + 0.039, y - 0.12, s + 0.022))], 0.0038, tin, None)
+    D.loft("jug", ring(x + 0.55, y - 0.12, [(s, 0.050), (s + 0.03, 0.066), (s + 0.09, 0.070), (s + 0.15, 0.048), (s + 0.19, 0.040), (s + 0.205, 0.046), (s + 0.200, 0.040), (s + 0.12, 0.040), (s + 0.05, 0.002)]),
+           D.mat("jugclay", (0.17, 0.105, 0.065), 0.35, (0.10, 0.06, 0.04), 8), None)
+    # a kettle on its chain over the fire
+    kx, ky = x - 0.10, y + 0.24
+    D.loft("kettle", ring(kx, ky, [(z0 + 0.50, 0.085), (z0 + 0.52, 0.115), (z0 + 0.58, 0.132), (z0 + 0.65, 0.115), (z0 + 0.69, 0.062), (z0 + 0.70, 0.060), (z0 + 0.71, 0.018), (z0 + 0.73, 0.014), (z0 + 0.735, 0.002)]), iron, None)
+    D.tube("kettle_h", [Vector((kx - 0.10, ky, z0 + 0.66)), Vector((kx - 0.07, ky, z0 + 0.81)), Vector((kx, ky, z0 + 0.86)), Vector((kx + 0.07, ky, z0 + 0.81)), Vector((kx + 0.10, ky, z0 + 0.66))], 0.0065, iron, None)
+    D.tube("kettle_s", [Vector((kx + 0.10, ky - 0.02, z0 + 0.57)), Vector((kx + 0.17, ky - 0.03, z0 + 0.61)), Vector((kx + 0.20, ky - 0.03, z0 + 0.68))], 0.014, iron, None)
+    for k in range(7):
+        a = Vector((kx, ky, z0 + 0.875 + 0.036 * k))
+        q = Vector((0.010, 0, 0)) if k % 2 else Vector((0, 0.010, 0))
+        D.tube("chain", [a - q, a + Vector((0, 0, 0.022)), a + q, a + Vector((0, 0, -0.022)), a - q], 0.0032, iron, None)
+    # peat bricks and flames
+    pe = D.mat("peat", (0.030, 0.020, 0.013), 1.0, (0.014, 0.010, 0.008), 14, 0.9)
+    em, _ = V.emit("ember", (1.0, 0.13, 0.015), 1.6)
+    for k in range(9):
+        V.box("peat", (x + rng.uniform(-0.24, 0.24), y + 0.26 + rng.uniform(-0.10, 0.10), z0 + 0.06 + 0.055 * (k // 4)), (0.22, 0.085, 0.07), pe, 0.018, (rng.uniform(-0.1, 0.1), rng.uniform(-0.15, 0.15), rng.uniform(-1.2, 1.2)))
+    for k in range(40):
+        D.put(rocks[k % 9], x + rng.gauss(0, 0.13), y + 0.25 + rng.gauss(0, 0.07), z0 + rng.uniform(0.03, 0.15), rng.uniform(0.007, 0.015), rng.uniform(0, 6)).data = _tint(rocks[k % 9], em)
+    fm, _ = V.emit("peatflame", (1.0, 0.30, 0.04), 3.0)
+    flames = []
+    for k in range(9):
+        cx, cy, h = rng.gauss(0, 0.13), 0.25 + rng.gauss(0, 0.04), rng.uniform(0.13, 0.30)
+        e = bpy.data.objects.new("flamet", None)
+        e.location = (x + cx, y + cy, z0 + 0.13)
+        bpy.context.scene.collection.objects.link(e)
+        ph = rng.uniform(0, 6)
+        rows = []
+        for i in range(12):
+            u = i / 11
+            r = 0.030 * math.sin(math.pi * min(1, u * 0.80 + 0.16)) ** 1.2 * (1 - u) ** 0.35 + 0.0004
+            ox = 0.022 * math.sin(ph + u * 5) * u
+            rows.append([(ox + math.cos(t) * r, 0.4 * ox + math.sin(t) * r * 0.55, h * u) for t in [2 * math.pi * j / 14 for j in range(14)]])
+        D.loft("flamet", rows, fm, e)
+        flames.append((e, ph))
+    ld = bpy.data.lights.new("fire", "POINT")
+    ld.color, ld.shadow_soft_size, ld.energy = (1.0, 0.43, 0.13), 0.10, 34
+    fire = bpy.data.objects.new("fire", ld)
+    fire.location = (x, y + 0.12, z0 + 0.34)
+    bpy.context.scene.collection.objects.link(fire)
+    ld = bpy.data.lights.new("fireroom", "POINT")              # the same fire as the room receives it
+    ld.color, ld.shadow_soft_size, ld.energy = (1.0, 0.46, 0.16), 0.22, 30
+    froom = bpy.data.objects.new("fireroom", ld)
+    froom.location = (x + 0.22, y - 0.42, z0 + 0.62)
+    bpy.context.scene.collection.objects.link(froom)
+    ld = bpy.data.lights.new("firecool", "AREA")               # a little evening from a window behind us
+    ld.color, ld.size, ld.energy = (0.45, 0.62, 0.85), 1.0, 9
+    cool = bpy.data.objects.new("firecool", ld)
+    cool.location, cool.rotation_euler = (x - 2.3, y - 3.4, z0 + 2.0), (Vector((1.6, 1.7, -0.8))).to_track_quat("-Z", "Y").to_euler()
+    bpy.context.scene.collection.objects.link(cool)
+    # chair
+    cx, cy = x - 0.16, y - 1.35
+    for sx in (-1, 1):
+        D.tube("chair_post", [Vector((cx + sx * 0.235, cy - 0.20, z0)), Vector((cx + sx * 0.235, cy - 0.215, z0 + 0.5)), Vector((cx + sx * 0.225, cy - 0.27, z0 + 0.98))], 0.019, tim, None)
+        D.tube("chair_leg", [Vector((cx + sx * 0.235, cy + 0.22, z0)), Vector((cx + sx * 0.235, cy + 0.22, z0 + 0.66))], 0.018, tim, None)
+        D.tube("chair_arm", [Vector((cx + sx * 0.235, cy - 0.22, z0 + 0.665)), Vector((cx + sx * 0.255, cy + 0.0, z0 + 0.675)), Vector((cx + sx * 0.245, cy + 0.25, z0 + 0.665))], 0.019, tim, None)
+    for zz in (0.62, 0.76, 0.90):
+        V.box("chair_slat", (cx, cy - 0.215 - 0.055 * (zz - 0.5) / 0.48, z0 + zz), (0.43, 0.016, 0.062), tim, 0.006, (-0.11, 0, 0))
+    V.box("chair_seat", (cx, cy, z0 + 0.43), (0.50, 0.46, 0.035), tim, 0.012)
+    # the old man: wool, a flat cap, white hair and beard; mostly an outline against the fire
+    wool = D.mat("wool", (0.070, 0.062, 0.055), 1.0, (0.034, 0.031, 0.029), 55, 1.0)
+    n = 90
+    rows = []
+    for i in range(46):
+        zz = 0.45 + 0.655 * i / 45
+        w, d, yc = D.interp([(0.45, 0.200, 0.150, 0.02), (0.62, 0.195, 0.150, 0.01), (0.82, 0.208, 0.140, 0.0), (0.94, 0.215, 0.125, 0.005), (1.01, 0.170, 0.105, 0.015),
+                             (1.06, 0.095, 0.080, 0.02), (1.11, 0.068, 0.070, 0.03)], zz)
+        rows.append([(cx + math.cos(t) * w * (1 + 0.018 * noise.noise((math.cos(t) * 3, zz * 9, 1))), cy - 0.04 + yc + math.sin(t) * d * (1 + 0.025 * noise.noise((math.sin(t) * 3, zz * 8, 2))),
+                      z0 + zz) for t in [2 * math.pi * k / n for k in range(n)]])
+    D.loft("gf_body", rows, wool, None)
+    for sx in (-1, 1):
+        D.tube("gf_arm", [Vector((cx + sx * 0.165, cy - 0.03, z0 + 0.985)), Vector((cx + sx * 0.235, cy - 0.01, z0 + 0.885)), Vector((cx + sx * 0.300, cy + 0.02, z0 + 0.755)), Vector((cx + sx * 0.250, cy + 0.22, z0 + 0.735))], 0.050, wool, None)
+    head = bpy.data.objects.new("gf_head", None)
+    head.location = (cx, cy - 0.01, z0 + 1.225)
+    bpy.context.scene.collection.objects.link(head)
+    skin = D.mat("gf_skin", (0.36, 0.235, 0.165), 0.65, (0.25, 0.155, 0.110), 22, 0.45)
+    f = D.face_mesh(Vector((0, 0, 0)), skin, head)
+    f.name, f.scale, f.rotation_euler = "gf_face", (0.082, 0.102, 0.120), (0.10, 0, 0)
+    D.tube("gf_neck", [Vector((0, 0.025, -0.16)), Vector((0, 0.012, -0.05))], 0.056, skin, head)
+    for sx in (-1, 1):
+        D.tube("gf_ear", [Vector((sx * 0.083, 0.012, 0.030)), Vector((sx * 0.098, 0.022, 0.020)), Vector((sx * 0.096, 0.018, -0.012)), Vector((sx * 0.082, 0.004, -0.030))], 0.0075, skin, head)
+    D.tube("gf_nose", [Vector((0, -0.100, 0.022)), Vector((0, -0.124, -0.012)), Vector((0, -0.112, -0.024))], 0.0125, skin, head)
+    tweed = D.mat("tweed", (0.085, 0.074, 0.056), 1.0, (0.038, 0.035, 0.030), 70, 1.0)
+    crown = []
+    for zz, a, b, oy in ((0.045, 0.098, 0.116, 0.008), (0.066, 0.108, 0.128, 0.004), (0.092, 0.110, 0.130, 0.0), (0.112, 0.094, 0.110, -0.006), (0.123, 0.055, 0.065, -0.012), (0.126, 0.004, 0.005, -0.014)):
+        crown.append([(math.cos(t) * a, oy + math.sin(t) * b, zz + 0.012 * (math.sin(t) > 0) * math.sin(t)) for t in [2 * math.pi * i / 60 for i in range(60)]])
+    D.loft("gf_cap", crown, tweed, head)
+    D.loft("gf_visor", [[(math.cos(t) * a, -0.070 + math.sin(t) * b, zz - 0.16 * max(0, -math.sin(t)) * b) for t in [2 * math.pi * i / 40 for i in range(40)]] for zz, a, b in
+                        ((0.052, 0.078, 0.092), (0.058, 0.079, 0.094), (0.063, 0.070, 0.082))], tweed, head)
+    white = D.mat("gf_hair", (0.46, 0.44, 0.41), 0.6, (0.30, 0.285, 0.265), 40)
+    cu = bpy.data.curves.new("gf_hair", "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 0.0011, 0
+    for _ in range(2100):
+        if rng.random() < 0.50:                                # the back and sides, under the cap
+            a = rng.uniform(-0.35, math.pi + 0.35)
+            p, d, L = Vector((math.cos(a) * 0.086, 0.012 + math.sin(a) * 0.104, rng.uniform(-0.035, 0.050))), Vector((math.cos(a) * 0.45, math.sin(a) * 0.45, -0.9)), rng.uniform(0.022, 0.050)
+        else:                                                  # beard
+            a = rng.uniform(math.pi, 2 * math.pi)
+            u = rng.random()
+            p, d, L = Vector((math.cos(a) * (0.074 - 0.022 * u), 0.004 + math.sin(a) * (0.100 - 0.010 * u), -0.035 - 0.072 * u)), Vector((math.cos(a) * 0.40, math.sin(a) * 0.55 - 0.1, -0.8)), rng.uniform(0.030, 0.075)
+            if abs(p.x) < 0.028 and p.z > -0.062:
+                continue
+        d = (d.normalized() + Vector((rng.gauss(0, 0.22), rng.gauss(0, 0.22), rng.gauss(0, 0.15)))).normalized()
+        sp = cu.splines.new("POLY")
+        sp.points.add(3)
+        for i in range(4):
+            q = p + d * L * i / 3 + Vector((0, 0, -0.012)) * (i / 3) ** 2
+            sp.points[i].co, sp.points[i].radius = (*q, 1), 1 - 0.7 * i / 3
+    cu.materials.append(white)
+    h = bpy.data.objects.new("gf_hair", cu)
+    bpy.context.scene.collection.objects.link(h)
+    h.parent = head
+    return dict(fire=fire, room=froom, cool=cool, flames=flames, head=head)
+
+
+_T = {}
+
+
+def _tint(me, mat):
+    if me.name not in _T:
+        c = me.copy()
+        c.materials.clear()
+        c.materials.append(mat)
+        _T[me.name] = c
+    return _T[me.name]
+
+
+def bolted_door(x, y, z0, rng):
+    """The inside of the cottage door, an iron bolt, and the old man's hand that shoves it home. Returns the sliding part."""
+    tim = D.mat("dtimber", (0.115, 0.080, 0.052), 0.8, (0.055, 0.038, 0.025), 7, 0.9)
+    iron = D.mat("diron", (0.045, 0.040, 0.036), 0.50, (0.090, 0.050, 0.028), 13, 0.7)
+    iron.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.55
+    st = [D.mat(f"dst{k}", c, 0.95, tuple(q * 0.5 for q in c), 6, 0.9) for k, c in enumerate(((0.19, 0.175, 0.155), (0.13, 0.125, 0.115), (0.16, 0.14, 0.115)))]
+    for k in range(6):                                         # planks with real gaps
+        V.box("dplank", (x - 0.905 + 0.182 * k, y + 0.03 + rng.uniform(-0.003, 0.003), z0 + 1.0), (0.174, 0.045, 2.0), tim, 0.006)
+    V.box("dback", (x - 0.45, y + 0.075, z0 + 1.0), (1.2, 0.02, 2.0), D.mat("dgap", (0.004, 0.004, 0.005), 1.0))
+    for zz in (0.62, 1.52):
+        V.box("dledge", (x - 0.45, y - 0.012, z0 + zz), (1.06, 0.035, 0.15), tim, 0.008)
+        for k in range(6):
+            for dz in (-0.045, 0.045):
+                D.put(_dome(iron), x - 0.905 + 0.182 * k, y - 0.031, z0 + zz + dz, (0.010, 0.006, 0.010), 0).name = "dnail"
+    V.box("djamb", (x + 0.165, y + 0.02, z0 + 1.0), (0.13, 0.12, 2.1), tim, 0.012)
+    rocks = [D.rock_mesh(random.Random(490 + k), st[k % 3], 0.85) for k in range(9)]
+    V.box("dwall", (x + 0.95, y + 0.15, z0 + 1.1), (1.42, 0.2, 2.4), D.mat("dmortar", (0.035, 0.031, 0.027), 1.0))
+    stonewall(x + 0.98, y + 0.02, z0, 0.74, 2.2, rng, rocks, name="dstone")
+    bz = z0 + 1.13
+    V.box("dplate", (x - 0.20, y - 0.004, bz), (0.40, 0.010, 0.105), iron, 0.004)
+    for cx in (-0.34, -0.06):                                  # straps the bolt runs through
+        D.tube("dstrap", [Vector((x + cx, y - 0.008, bz - 0.042)), Vector((x + cx, y - 0.034, bz - 0.030)), Vector((x + cx, y - 0.047, bz)), Vector((x + cx, y - 0.034, bz + 0.030)),
+                          Vector((x + cx, y - 0.008, bz + 0.042))], 0.0075, iron, None)
+        for dz in (-0.043, 0.043):
+            D.put(_dome(iron), x + cx, y - 0.010, bz + dz, (0.009, 0.006, 0.009), 0).name = "dnail"
+    D.tube("dkeeper", [Vector((x + 0.150, y - 0.040, bz - 0.044)), Vector((x + 0.150, y - 0.066, bz - 0.030)), Vector((x + 0.150, y - 0.076, bz)), Vector((x + 0.150, y - 0.066, bz + 0.030)),
+                       Vector((x + 0.150, y - 0.040, bz + 0.044))], 0.0085, iron, None)
+    V.box("dkplate", (x + 0.150, y - 0.042, bz), (0.075, 0.006, 0.115), iron, 0.003)
+    e = bpy.data.objects.new("bolt", None)
+    e.location = (x, y, bz)
+    bpy.context.scene.collection.objects.link(e)
+    D.tube("bolt_bar", [Vector((-0.42, -0.026, 0)), Vector((-0.10, -0.026, 0)), Vector((0.05, -0.028, 0))], 0.0125, iron, e)
+    D.tube("bolt_knob", [Vector((-0.20, -0.026, 0)), Vector((-0.20, -0.062, 0.004)), Vector((-0.20, -0.085, 0.006))], 0.0085, iron, e)
+    # the hand: closed round the knob, thumb along the bar; sleeve running down out of frame
+    bpy.ops.object.select_all(action="DESELECT")
+    obs = []
+
+    def cap(a, b, r0, r1, n=8, sq=(1, 1, 1)):
+        a, b = Vector(a), Vector(b)
+        for i in range(n):
+            u = i / (n - 1)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=a + (b - a) * u)
+            o = bpy.context.object
+            o.scale = [(r0 + (r1 - r0) * u) * q for q in sq]
+            obs.append(o)
+    k0 = Vector((-0.20, -0.105, 0.0))
+    cap(k0 + Vector((-0.052, 0.002, -0.050)), k0 + Vector((-0.024, -0.010, 0.012)), 0.031, 0.030, 7, (1.0, 0.72, 1.1))     # back of the hand
+    cap(k0 + Vector((-0.078, 0.004, -0.100)), k0 + Vector((-0.052, 0.002, -0.050)), 0.026, 0.030, 5)                    # wrist
+    for j in range(4):                                         # fingers folded over the knob
+        z = 0.030 - 0.0205 * j
+        a = k0 + Vector((-0.012 - 0.006 * j, -0.018, z + 0.004))
+        b = a + Vector((0.036, -0.004, 0.004))
+        c = b + Vector((0.010, 0.026, -0.003))
+        d = c + Vector((-0.020, 0.012, -0.002))
+        r = (0.0112, 0.0116, 0.0112, 0.0098)[j]
+        cap(a, b, r * 1.08, r, 5), cap(b, c, r, r * 0.94, 4), cap(c, d, r * 0.94, r * 0.80, 4)
+    cap(k0 + Vector((-0.040, 0.020, -0.012)), k0 + Vector((-0.012, 0.048, 0.022)), 0.0145, 0.0125, 5), cap(k0 + Vector((-0.012, 0.048, 0.022)), k0 + Vector((0.018, 0.060, 0.030)), 0.0125, 0.0095, 4)
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.object.join()
+    h = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    h.name, h.parent = "gf_hand", e
+    m = h.modifiers.new("r", "REMESH")
+    m.mode, m.voxel_size = "VOXEL", 0.0028
+    m = h.modifiers.new("s", "SMOOTH")
+    m.factor, m.iterations = 0.6, 5
+    h.data.materials.clear()
+    h.data.materials.append(D.mat("gf_handskin", (0.37, 0.235, 0.165), 0.60, (0.25, 0.150, 0.105), 60, 0.55))
+    bpy.context.view_layer.update()
+    me = h.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().copy()
+    h.modifiers.clear()
+    h.data = me
+    h.data.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
+    wool = bpy.data.materials.get("wool") or D.mat("wool", (0.070, 0.062, 0.055), 1.0, (0.034, 0.031, 0.029), 55, 1.0)
+    pts = [Vector((-0.272, -0.100, -0.088)), Vector((-0.330, -0.130, -0.200)), Vector((-0.420, -0.200, -0.420)), Vector((-0.520, -0.300, -0.700))]
+    rows, f = [], D.bez(pts, 40)
+    for i, p in enumerate(f):
+        t = (f[min(i + 1, 40)] - f[max(i - 1, 0)]).normalized()
+        a = t.cross(Vector((0, 1, 0.2))).normalized()
+        b = t.cross(a)
+        u = i / 40
+        r = 0.039 + 0.020 * min(1, u * 3) + 0.0035 * math.sin(i * 1.15) * (u < 0.75) + (0.004 if i < 3 else 0)
+        rows.append([p + a * math.cos(q) * r * (1 + 0.03 * math.sin(3 * q + i)) + b * math.sin(q) * r for q in [2 * math.pi * k / 40 for k in range(40)]])
+    D.loft("gf_sleeve", rows, wool, e)
+    ld = bpy.data.lights.new("doorfire", "POINT")
+    ld.color, ld.shadow_soft_size, ld.energy = (1.0, 0.50, 0.20), 0.16, 26
+    lo = bpy.data.objects.new("doorfire", ld)
+    lo.location = (x + 0.55, y - 1.30, z0 + 1.62)
+    bpy.context.scene.collection.objects.link(lo)
+    return dict(bolt=e, light=lo, x=x)
+
+
+def _dome(mat):
+    if "dome" not in _T:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=8, radius=1)
+        o = bpy.context.object
+        _T["dome"] = o.data
+        o.data.materials.append(mat)
+        bpy.data.objects.remove(o)
+    return _T["dome"]
