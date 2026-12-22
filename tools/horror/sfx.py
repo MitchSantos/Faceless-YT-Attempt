@@ -145,6 +145,10 @@ SFX = {
     "trunk_creak": ("A thin dry tree trunk bending slowly and creaking, one long rising wooden groan that ends in a small crack, very close, no music", 4.0, 0.7),
     "twig_drum": ("Long dry twigs dragging slowly over rough tree bark, then tapping it one after another like fingers, very close, no music", 3.0, 0.7),
     "file_steps": ("Several men in heavy boots walking steadily in single file through dry needles and leaves, an axe clinking softly, no voices, no music", 8.0, 0.6),
+    "boat_night": ("A small old wooden rowing boat drifting on a calm sea at night: water lapping and slapping softly under the hull, wet timber creaking slowly, wide and quiet, no birds, no wind gusts, no music, no voices", 12.0, 0.6),
+    "ladle_pour": ("A wooden ladle dips into the sea, lifts, and the water pours straight out of it back into the sea, then again, slow and steady, close, night, no music, no voices", 8.0, 0.7),
+    "rail_hands": ("Cold wet bare hands slapping down one after another onto the wooden edge of a small boat and gripping it, water dripping, wood creaking, close, night, no music, no voices", 5.0, 0.7),
+    "boat_fill": ("A small wooden boat filling with water and going under: water rushing in over the side, wood groaning, then deep bubbles, night, no music, no voices", 5.0, 0.7),
     "tall_steps": ("Something very tall and very light walking slowly over dry pine needles at night: one long careful step, a pause, another step, thin wooden joints creaking, close, no music, no voice", 8.0, 0.7),
 }
 
