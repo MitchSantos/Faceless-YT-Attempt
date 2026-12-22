@@ -50,20 +50,56 @@ def smooth_obj(o):
         p.use_smooth = True
 
 
+_SHAPES = {}
+
+
+def shape(key, make):
+    """A fresh object with its own copy of a basic mesh. Blender's add operators re-scan the whole scene each time, so each
+    basic shape is made once and copied after that."""
+    me = _SHAPES.get(key)
+    try:
+        me = me and (me.name and me)           # gone after the file is reset
+    except ReferenceError:
+        me = None
+    if not me:
+        make()
+        t = bpy.context.object
+        me = _SHAPES[key] = t.data
+        me.use_fake_user = True
+        bpy.data.objects.remove(t)
+    o = bpy.data.objects.new("shape", me.copy())
+    o.data.use_fake_user = False
+    bpy.context.collection.objects.link(o)
+    return o
+
+
 def ball(loc, r, m, scale=(1, 1, 1), rot=(0, 0, 0), seg=40, name="ball"):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=r, location=loc, rotation=rot)
-    o = bpy.context.object
-    o.name = name
-    o.scale = scale
+    o = shape(("ball", seg, r), lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=r))
+    o.name, o.location, o.rotation_euler, o.scale = name, loc, rot, scale
     smooth_obj(o)
     o.data.materials.append(m)
     return o
 
 
+def box(name, loc, size, m, bevel=None, rot=0.0):
+    """style_frames.box, from the same copied cube."""
+    o = shape(("cube",), lambda: bpy.ops.mesh.primitive_cube_add())
+    o.name, o.location, o.rotation_euler.z = name, loc, rot
+    for v in o.data.vertices:
+        v.co = (v.co.x * size[0] / 2, v.co.y * size[1] / 2, v.co.z * size[2] / 2)
+    bv = min(sf.S["bevel"] if bevel is None else bevel, min(size) * 0.45)
+    if bv > 0:
+        mod = o.modifiers.new("bevel", "BEVEL")
+        mod.width, mod.segments = bv, 4
+        smooth_obj(o)
+        o.modifiers.new("wn", "WEIGHTED_NORMAL").keep_sharp = True
+    o.data.materials.append(m)
+    return o
+
+
 def cone(loc, r1, r2, h, m, rot=(0, 0, 0), name="cone", bevel=0.04):
-    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r1, radius2=r2, depth=h, location=loc, rotation=rot)
-    o = bpy.context.object
-    o.name = name
+    o = shape(("cone", r1, r2, h), lambda: bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r1, radius2=r2, depth=h))
+    o.name, o.location, o.rotation_euler = name, loc, rot
     smooth_obj(o)
     if bevel:
         b = o.modifiers.new("bevel", "BEVEL")

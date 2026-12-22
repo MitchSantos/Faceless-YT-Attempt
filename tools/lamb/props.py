@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 
 def materials(W):
@@ -37,6 +37,9 @@ def materials(W):
         lake=M("lake", (0.30, 0.52, 0.66), rough=0.3, clay=0.05), foam=M("foam", (0.92, 0.95, 0.97), rough=0.5),
         stormc=M("stormc", (0.40, 0.42, 0.50), rough=0.9), sail=M("sail", (0.93, 0.89, 0.80), rough=0.8),
         fishbody=M("fishbody", (0.38, 0.52, 0.64)), fishbelly=M("fishbelly", (0.82, 0.86, 0.84)),
+        wine=M("wine", (0.36, 0.035, 0.09), rough=0.22, clay=0.05), stonejar=M("stonejar", (0.80, 0.74, 0.64)), leaf=M("leaf", (0.36, 0.50, 0.25)),
+        reed=M("reed", (0.45, 0.55, 0.26)), reedtop=M("reedtop", (0.42, 0.27, 0.16)), palmleaf=M("palmleaf", (0.34, 0.52, 0.26)), sandstone=M("sandstone", (0.86, 0.72, 0.50)), pitch=M("pitch", (0.13, 0.09, 0.07), rough=0.45),
+        petal=M("petal", (0.95, 0.62, 0.60)), petal2=M("petal2", (0.98, 0.88, 0.70)), linen=M("linen", (0.95, 0.92, 0.86)), grape=M("grape", (0.36, 0.16, 0.36), rough=0.5),
         mouth=M("mouth", (0.18, 0.08, 0.08), rough=0.9), eyewhite=M("eyewhite", (0.97, 0.96, 0.92)),
     )
 
@@ -710,3 +713,230 @@ def p_scroll(m, rng, W, kit, n):
     for i in range(5):
         o.append(kit.box(n + "_line", (0.0, 0.0065, 0.078 - 0.039 * i), (0.21 - 0.05 * (i == 4), 0.003, 0.008), m["tabline"], 0.0))
     return o
+
+def _mesh(W, name, vs, fs, mat):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    W.smooth_obj(o)
+    return o
+
+
+def _tubes(W, name, segs, mat, n=10):
+    """Many thin rods [(p0, p1, radius), ...] as one mesh: far quicker to build than one object each."""
+    vs, fs = [], []
+    for p0, p1, r in segs:
+        a, b = Vector(p0), Vector(p1)
+        q = (b - a).to_track_quat("Z", "Y")
+        k = len(vs)
+        for c, e in ((a, 1.0), (b, 1.0)):
+            vs += [tuple(c + q @ Vector((r * e * math.cos(2 * math.pi * i / n), r * e * math.sin(2 * math.pi * i / n), 0))) for i in range(n)]
+        fs += [(k + i, k + (i + 1) % n, k + n + (i + 1) % n, k + n + i) for i in range(n)]
+        fs += [tuple(k + i for i in reversed(range(n))), tuple(k + n + i for i in range(n))]
+    return _mesh(W, name, vs, fs, mat)
+
+
+def _balls(W, name, items, mat, n=12, m=8):
+    """Many small ellipsoids [(centre, radii, euler), ...] as one mesh."""
+    unit = [(0.0, 0.0, 1.0)] + [(math.sin(math.pi * j / m) * math.cos(2 * math.pi * i / n), math.sin(math.pi * j / m) * math.sin(2 * math.pi * i / n), math.cos(math.pi * j / m)) for j in range(1, m) for i in range(n)] + [(0.0, 0.0, -1.0)]
+    face = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+    face += [(1 + (j - 1) * n + i, 1 + j * n + i, 1 + j * n + (i + 1) % n, 1 + (j - 1) * n + (i + 1) % n) for j in range(1, m - 1) for i in range(n)]
+    last = len(unit) - 1
+    face += [(last, 1 + (m - 2) * n + (i + 1) % n, 1 + (m - 2) * n + i) for i in range(n)]
+    vs, fs = [], []
+    for c, r, e in items:
+        R, k = Euler(e or (0, 0, 0)).to_matrix(), len(vs)
+        vs += [tuple(Vector(c) + R @ Vector((x * r[0], y * r[1], z * r[2]))) for x, y, z in unit]
+        fs += [tuple(k + i for i in f) for f in face]
+    return _mesh(W, name, vs, fs, mat)
+
+
+def _lathe(W, name, pts, mat, n=40, thick=0.0):
+    """A turned pot: pts = [(radius, z), ...] from the foot, up the outside, over the lip and down the inside."""
+    vs = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for r, z in pts for i in range(n)]
+    fs = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(pts) - 1) for i in range(n)]
+    fs += [tuple(reversed(range(n))), tuple(range((len(pts) - 1) * n, len(pts) * n))]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    W.smooth_obj(o)
+    return o
+
+
+def p_jar(m, rng, W, kit, n):
+    """A big stone water jar, open at the top."""
+    prof = [(0.115, 0.0), (0.125, 0.02), (0.165, 0.12), (0.192, 0.26), (0.185, 0.38), (0.155, 0.47), (0.142, 0.51), (0.158, 0.545), (0.168, 0.565), (0.158, 0.582),
+            (0.138, 0.575), (0.124, 0.53), (0.132, 0.47), (0.162, 0.38), (0.168, 0.26), (0.14, 0.12), (0.10, 0.05)]
+    return [_lathe(W, n + "_pot", prof, m["stonejar"], 48)] + [W.cone((0, 0, z), 0.196, 0.196, 0.014, m["wall2"], name=n + "_ring", bevel=0.004) for z in (0.30,)]
+
+
+def p_fill(m, rng, W, kit, n, r=0.128, mat="water"):
+    """The surface of whatever is in a jar or a cup."""
+    return [W.cone((0, 0, 0), r, r, 0.012, m[mat], name=n + "_top", bevel=0.003)]
+
+
+def p_jug(m, rng, W, kit, n):
+    """A pouring jug; the origin is where the hand holds it, on the side of the neck."""
+    prof = [(0.05, -0.20), (0.075, -0.18), (0.098, -0.10), (0.09, -0.02), (0.056, 0.05), (0.046, 0.085), (0.060, 0.115), (0.050, 0.115), (0.036, 0.085), (0.045, 0.04), (0.075, -0.03), (0.07, -0.14)]
+    b = _lathe(W, n + "_pot", prof, m["clayjar"], 36)
+    o = [b, W.ball((0, -0.062, 0.112), 0.026, m["clayjar"], scale=(0.9, 1.3, 0.55), seg=16, name=n + "_lip")]
+    pts = [(0, 0.05, 0.085), (0, 0.115, 0.075), (0, 0.135, 0.02), (0, 0.092, -0.045)]
+    for p0, p1 in zip(pts, pts[1:]):
+        o.append(W.rod(p0, p1, 0.014, m["clayjar"], name=n + "_handle"))
+    for q in o:
+        q.location.y -= 0.075
+    return o
+
+
+def p_goblet(m, rng, W, kit, n):
+    """A wedding cup, held round the stem (origin at the stem)."""
+    prof = [(0.045, -0.075), (0.046, -0.066), (0.014, -0.052), (0.013, 0.0), (0.024, 0.014), (0.052, 0.045), (0.060, 0.09), (0.0625, 0.115), (0.056, 0.115), (0.052, 0.085), (0.042, 0.045), (0.01, 0.03)]
+    return [_lathe(W, n + "_cup", prof, m["gold"], 36)]
+
+
+def p_pour(m, rng, W, kit, n, mat="water"):
+    """A thread of water falling from z=0 down to -1 (scale it with sz)."""
+    return [W.rod((0, 0, -1.0), (0, 0, 0), 0.014, m[mat], name=n + "_thread")]
+
+
+def p_feast(m, rng, W, kit, n, L=2.3, w=0.46, h=0.34):
+    """A low table under a linen cloth, set for a feast."""
+    o = [kit.box(n + "_top", (0, 0, h - 0.02), (L, w, 0.04), m["linen"], 0.012), kit.box(n + "_cloth", (0, -w / 2 - 0.004, h - 0.12), (L + 0.01, 0.012, 0.20), m["linen"], 0.004),
+         kit.box(n + "_hem", (0, -w / 2 - 0.012, h - 0.205), (L + 0.012, 0.012, 0.022), m["red"], 0.003)]
+    for sx in (-1, 1):
+        o.append(kit.box(n + "_side", (sx * (L / 2), 0, h - 0.12), (0.012, w, 0.20), m["linen"], 0.004))
+        o.append(kit.box(n + "_leg", (sx * (L / 2 - 0.10), 0, (h - 0.04) / 2), (0.06, w - 0.10, h - 0.04), m["plank"], 0.01))
+    for i, x in enumerate((-0.92, -0.46, 0.0, 0.46, 0.92)):
+        x *= L / 2.3
+        if i % 2:
+            o.append(_lathe(W, n + "_dish", [(0.05, h), (0.10, h + 0.035), (0.115, h + 0.05), (0.10, h + 0.05), (0.05, h + 0.02)], m["clayjar"], 28))
+            o[-1].location = (x, 0.02, 0)
+            q = [(rng.uniform(0, 6.28), rng.uniform(0, 0.06)) for k in range(11)]
+            o.append(_balls(W, n + "_grape", [((x + r * math.cos(a), 0.02 + r * math.sin(a), h + 0.055 + 0.035 * (1 - r / 0.06)), (0.024,) * 3, None) for a, r in q], m["grape"]))
+        else:
+            for k in range(3):
+                o.append(W.ball((x + 0.075 * (k - 1), 0.03 - 0.035 * (k % 2), h + 0.035 + 0.028 * (k == 1)), 0.055, m["bread"], scale=(1.25, 0.9, 0.7), name=n + "_loaf"))
+    return o
+
+
+def p_canopy(m, rng, W, kit, n, w=1.9, d=1.0, h=1.72):
+    """The couple's wedding canopy: four posts, a linen top and a garland of flowers along the front."""
+    o = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            o.append(W.rod((sx * w / 2, sy * d / 2, 0), (sx * w / 2, sy * d / 2, h), 0.032, m["plank"], name=n + "_post"))
+            o.append(W.ball((sx * w / 2, sy * d / 2, h + 0.03), 0.055, m["gold"], seg=20, name=n + "_knob"))
+    k = 10
+    for i in range(k):                                          # the cloth sags a little between the posts
+        x0, x1 = -w / 2 + w * i / k, -w / 2 + w * (i + 1) / k
+        z = lambda x: h - 0.11 * (1 - (2 * x / w) ** 2)  # noqa: E731
+        b = kit.box(n + "_cloth", ((x0 + x1) / 2, 0, (z(x0) + z(x1)) / 2), (math.hypot(x1 - x0, z(x1) - z(x0)) + 0.012, d + 0.06, 0.022), m["linen"], 0.004)
+        b.rotation_euler.y = -math.atan2(z(x1) - z(x0), x1 - x0)
+        o.append(b)
+    leaf, fl = [], {"petal": [], "petal2": [], "red": []}
+    for i in range(23):
+        u = i / 22 * 2 - 1
+        x, z0 = u * w / 2, h - 0.05 - 0.10 * abs(math.sin(u * math.pi * 1.5)) - 0.09 * (1 - u * u)
+        leaf.append(((x, -d / 2 - 0.045 + rng.uniform(-0.01, 0.01), z0), (0.054, 0.028, 0.032), None))
+        if i % 2 == 0:
+            fl[("petal", "petal2", "red")[i // 2 % 3]].append(((x, -d / 2 - 0.082, z0 + rng.uniform(-0.012, 0.012)), (0.032, 0.022, 0.032), None))
+    o += [_balls(W, n + "_leaf", leaf, m["leaf"], 14, 9)] + [_balls(W, n + "_flower", q, m[k], 14, 9) for k, q in fl.items()]
+    return o
+
+
+def p_wreath(m, rng, W, kit, n, r=0.178):
+    """A ring of leaves and flowers, worn on the head."""
+    at = lambda i: (r * math.cos(2 * math.pi * i / 16), r * math.sin(2 * math.pi * i / 16), 0)  # noqa: E731
+    o = [_balls(W, n + "_" + k, [(at(i), (0.030, 0.030, 0.024), None) for i in q], m[k]) for k, q in (("leaf", range(1, 16, 2)), ("petal2", range(0, 16, 4)), ("petal", range(2, 16, 4)))]
+    return o
+
+
+def p_river(m, rng, W, kit, n, L=9.4, w=1.95):
+    """The Nile, lying along X between two sandy banks; origin in the middle of the water."""
+    o = [kit.box(n + "_bank", (0, 0, 0.000), (L, w + 0.34, 0.030), m["road"], 0.012), kit.box(n + "_water", (0, 0, 0.006), (L, w, 0.030), m["lake"], 0.012)]
+    t = []
+    for i in range(16):
+        x, y, l = rng.uniform(-L / 2 + 0.6, L / 2 - 0.6), rng.uniform(-w / 2 + 0.15, w / 2 - 0.15), rng.uniform(0.10, 0.24)
+        t.append(((x - l, y, 0.020), (x + l, y, 0.020), 0.007))
+    return o + [_tubes(W, n + "_ripple", t, m["foam"])]
+
+
+def p_reeds(m, rng, W, kit, n, count=9, r=0.16, h=0.80):
+    """A clump of river reeds with brown tops."""
+    stems, tops, blades = [], [], []
+    for i in range(count):
+        a, q, hh = i * 2.4, r * math.sqrt((i + 0.5) / count), h * rng.uniform(0.72, 1.08)
+        x, y = q * math.cos(a), q * math.sin(a) * 0.7
+        dx, dy = x * 0.35 + rng.uniform(-0.05, 0.05), y * 0.3
+        stems.append(((x, y, 0), (x + dx, y + dy, hh), 0.015))
+        tops.append(((x + dx, y + dy, hh + 0.02), (0.026, 0.026, 0.069), None))
+        if i % 2:
+            blades.append(((x + dx * 0.4 + 0.045, y + dy * 0.4, hh * 0.42), (0.016, 0.010, 0.21), (0, 0.35 * (1 if x > 0 else -1), 0)))
+    return [_tubes(W, n + "_stem", stems, m["reed"]), _balls(W, n + "_top", tops, m["reedtop"]), _balls(W, n + "_blade", blades, m["reed"])]
+
+
+def p_palm(m, rng, W, kit, n, h=1.75):
+    k, leaf = 9, []
+    pts = [(0.16 * (i / k) ** 2, 0, h * i / k) for i in range(k + 1)]
+    prof = []
+    for i in range(k):
+        prof += [(0.100 - 0.004 * i, h * i / k + 0.004), (0.085 - 0.004 * i, h * (i + 1) / k - 0.004)]
+    trunk = _lathe(W, n + "_trunk", prof, m["trunk"] if "trunk" in m else m["plank"], 24)
+    for v in trunk.data.vertices:
+        v.co.x += 0.16 * (v.co.z / h) ** 2
+    tx, tz = pts[-1][0], pts[-1][2]
+    for i in range(9):
+        a, q = i * 2 * math.pi / 9 + 0.2, [(0.0, 0.03), (0.22, 0.13), (0.44, 0.10), (0.62, -0.05), (0.72, -0.24)]
+        for (r0, z0), (r1, z1), wd in zip(q, q[1:], (0.075, 0.105, 0.09, 0.06)):
+            mx, mz, l = (r0 + r1) / 2, (z0 + z1) / 2, math.hypot(r1 - r0, z1 - z0)
+            leaf.append(((tx + mx * math.cos(a), mx * math.sin(a), tz + mz), (l * 0.62, wd, 0.022), (0, -math.atan2(z1 - z0, r1 - r0), a)))
+    return [trunk, _balls(W, n + "_leaves", leaf, m["palmleaf"], 16, 8),
+            _balls(W, n + "_date", [((tx + 0.075 * math.cos(i * 1.256), 0.075 * math.sin(i * 1.256), tz - 0.05), (0.042,) * 3, None) for i in range(5)], m["reedtop"], 16, 10)]
+
+
+def p_pyramid(m, rng, W, kit, n, w=1.9, h=1.25, steps=9):
+    o = []
+    for i in range(steps):
+        q = w * (1 - i / steps)
+        o.append(kit.box(n + "_step", (0, 0, h * (i + 0.5) / steps), (q, q, h / steps + 0.004), m["sandstone"], 0.02))
+    return o
+
+
+def p_cradle(m, rng, W, kit, n):
+    """The little papyrus basket; the origin is its floating line, open side up."""
+    o = [_bowl(W, n + "_hull", 0.27, 0.185, 0.17, 0.115, m["basketm"], thick=0.024, n=48, rows=10)]
+    for z, k in ((0.115, 1.03), (0.06, 1.045), (0.005, 1.0)):
+        q = [(0.27 * k * math.cos(2 * math.pi * i / 30), 0.185 * k * math.sin(2 * math.pi * i / 30), z) for i in range(31)]
+        o.append(_tubes(W, n + "_weave", [(a, b, 0.016 if z > 0.1 else 0.010) for a, b in zip(q, q[1:])], m["straw"] if z > 0.1 else m["basketm"]))
+    o.append(W.ball((0, 0, 0.0), 0.15, m["swaddle"], scale=(1.35, 0.9, 0.40), name=n + "_pad"))
+    return o
+
+
+def p_coat(m, rng, W, kit, n):
+    """The dark pitch that seals the basket (grow it with sz)."""
+    return [_bowl(W, n + "_pitch", 0.296, 0.210, 0.19, 0.06, m["pitch"], thick=0.016, n=48, rows=10)]
+
+
+def p_cradlelid(m, rng, W, kit, n):
+    o = [W.ball((0, 0, 0.0), 1.0, m["basketm"], scale=(0.285, 0.20, 0.085), name=n + "_dome")]
+    for k in (0.98, 0.66, 0.34):
+        z = 0.085 * math.sqrt(max(0.0, 1 - k * k))
+        q = [(0.285 * k * math.cos(2 * math.pi * i / 26), 0.20 * k * math.sin(2 * math.pi * i / 26), z + 0.004) for i in range(27)]
+        o.append(_tubes(W, n + "_weave", [(a, b, 0.010) for a, b in zip(q, q[1:])], m["straw"]))
+    return o
+
+
+def p_pitchpot(m, rng, W, kit, n):
+    o = [_lathe(W, n + "_pot", [(0.07, 0.0), (0.105, 0.04), (0.11, 0.11), (0.092, 0.15), (0.080, 0.15), (0.095, 0.10), (0.06, 0.03)], m["clayjar"], 30), W.cone((0, 0, 0.128), 0.086, 0.086, 0.012, m["pitch"], name=n + "_tar", bevel=0.003)]
+    o.append(W.rod((0.02, 0, 0.12), (0.10, -0.02, 0.33), 0.012, m["plank"], name=n + "_stick"))
+    return o
+
+
+def p_circlet(m, rng, W, kit, n, r=0.183):
+    """A thin gold crown with one stone in front (-Y)."""
+    q = [(r * math.cos(2 * math.pi * i / 28), r * math.sin(2 * math.pi * i / 28), 0) for i in range(29)]
+    return [_tubes(W, n + "_band", [(a, b, 0.013) for a, b in zip(q, q[1:])], m["gold"])] + [W.ball((0, -r - 0.006, 0.026), 0.026, m["lake"], scale=(1, 0.6, 1.3), seg=16, name=n + "_gem")]

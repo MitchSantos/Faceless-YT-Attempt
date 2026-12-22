@@ -115,6 +115,7 @@ def _blender():
     import lworld as W  # noqa: F401
     import props as P  # noqa: F401
     globals()["P"] = P
+    kit.box = W.box
 
 
 def empty(name, children=(), loc=(0, 0, 0)):
