@@ -106,6 +106,22 @@ def noon(a):
     return grain(vignette(a, 0.22), 0.022, 9)
 
 
+def aurora(a):
+    """Polar night: ink-blue shadows, the green light glows and spills, firelight stays amber."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.38 * np.clip(glow - 0.34, 0, 1)
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.80, 1.00, 1.16]) * (1 - m) + np.array([0.95, 1.03, 1.02]) * m
+    a = (lum + (a - lum) * (1.14 - 0.26 * warm)) * (cool * (1 - warm) + np.array([1.04, 0.99, 0.90]) * warm) + np.array([0.003, 0.008, 0.016])
+    return grain(vignette(a, 0.42), 0.028, 9)
+
+
 def shimmer(a, t, y0, y1, amp):
     """Air shaking over hot ground, strongest between the heights y0 and y1 (0 top, 1 bottom); amp in pixels."""
     h, w = a.shape[:2]

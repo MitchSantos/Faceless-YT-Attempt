@@ -525,14 +525,18 @@ def broom(name, rng, mats, full=True):
     for a, r in (((-0.045, 0.024), (-0.020, 0.029), (0.010, 0.034), (0.075, 0.037)) if full else ((-0.045, 0.0168), (-0.020, 0.0172), (0.010, 0.0176), (0.050, 0.0180))):
         D.loft("b_bind", [[(a + zz, math.cos(t) * q, math.sin(t) * q * 0.72) for t in [2 * math.pi * i / 30 for i in range(30)]] for zz, q in ((-0.007, r * 0.86), (-0.004, r), (0.0, r * 1.05), (0.004, r), (0.007, r * 0.86))], red, e, cap=False)
     if full:
-        ms = [straw_mesh(rng, mats[i % 3], rng.uniform(0.30, 0.42)) for i in range(40)]
+        ls = [rng.uniform(0.30, 0.42) for i in range(40)]
+        ms = [straw_mesh(rng, mats[i % 3], q) for i, q in enumerate(ls)]
         for i in range(330):
             a, k = rng.uniform(0, 6.283), math.sqrt(rng.random())
             sp = 0.034 * k
             o = bpy.data.objects.new("b_straw", ms[i % 40])
             o.parent = e
             o.location = (-0.05 + rng.uniform(-0.02, 0.02), math.cos(a) * sp, math.sin(a) * sp * 0.72)
-            o.rotation_euler = (rng.uniform(0, 6.28), -math.sin(a) * k * 0.10 + 0.02, math.cos(a) * k * 0.34 + rng.uniform(-0.02, 0.02))
+            z0 = o.location.z
+            sl = max(math.sin(a) * k * 0.10 - 0.02, (-0.0245 + 0.008 - z0) / ls[i % 40] if z0 < 0 else (-0.0245 - z0) / ls[i % 40])      # pressed flat underneath: it lies on a floor
+            sl, roll = max(sl, (-0.0165 - z0) / ls[i % 40]), rng.uniform(0, 6.28)
+            o.rotation_euler = (roll, -sl, math.cos(a) * k * 0.34 + rng.uniform(-0.02, 0.02))
             bpy.context.scene.collection.objects.link(o)
     else:                                                      # only the cut core is left
         for i in range(16):

@@ -239,6 +239,8 @@ def animate(st, f):
             u = min(1.0, (t - b) / 0.42)
             B_ = up.lerp(rest, u)
             B_.translation.z = 1.02 + (0.030 - 1.02) * u * u + (0.05 * abs(math.sin((t - b - 0.42) * 16)) * math.exp(-(t - b - 0.42) * 9) if u >= 1 else 0)
+            dz = B_.to_3x3().col[0].z                           # neither end goes through the boards
+            B_.translation.z = max(B_.translation.z, 0.030 - min(-1.12 * dz, 0.42 * dz))
             if t < b + 0.10:
                 st.grip.matrix_world = up @ Matrix.Translation((-0.52, 0, 0)) @ Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0))).to_4x4()
         else:

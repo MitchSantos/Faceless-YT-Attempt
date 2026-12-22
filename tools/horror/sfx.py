@@ -56,6 +56,18 @@ SFX = {
     "marsh_dawn": ("Early morning salt marsh: soft birdsong, a gentle breeze, water, peaceful, no music", 10.0, 0.5),
     "bed_creak": ("Old iron bed springs groaning slowly under a heavy weight settling on top, close, no music", 3.0, 0.7),
     "lamp_out": ("An oil lamp flame fluttering in a gust of wind and going out, soft puff, close, no music", 1.5, 0.7),
+    "arctic_wind": ("Arctic night on the frozen sea: low steady wind over hard snow, very open and empty, faint ice creaking far away, no music", 14.0, 0.5),
+    "snow_steps": ("A small child walking slowly on dry squeaky snow in soft boots, close, no music", 6.0, 0.7),
+    "snow_run": ("A small child running fast on dry squeaky snow, panting, no music", 4.0, 0.7),
+    "ice_hum": ("A low wordless lullaby hummed slowly by an old woman's voice, muffled as if from under water, eerie, distant, no instruments", 12.0, 0.5),
+    "ice_groan": ("Thick sea ice singing and groaning, one long deep cracking tone travelling away, no music", 5.0, 0.6),
+    "ice_knock": ("One single dull heavy knock from underneath thick ice, deep and muffled, short, no music", 1.0, 0.7),
+    "mitt_knock": ("One single soft knock of a gloved hand on solid ice, close, short, no music", 0.8, 0.7),
+    "hand_ice": ("A wet hand slapping flat against the underside of thick ice, muffled slap, then a slow wet squeak, close, no music", 3.0, 0.7),
+    "stove_fire": ("A small iron wood stove burning quietly in a tiny cabin at night, soft crackle, wind outside, no music", 12.0, 0.5),
+    "lid_knock": ("One single hollow knock on a thick wooden trapdoor from below, a little water sloshing, close, no music", 1.0, 0.7),
+    "lid_lift": ("A heavy wooden hatch in a floor being pushed up slowly from below, wood scraping, water dripping, close, no music", 4.0, 0.7),
+    "line_plop": ("A small ripple and a single drip in dark water at the bottom of an ice fishing hole, very quiet, close, no music", 3.0, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
