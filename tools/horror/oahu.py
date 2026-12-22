@@ -27,7 +27,7 @@ tr, rot = Matrix.Translation, Matrix.Rotation
 OUT = Path(__file__).resolve().parents[2] / "assets/horror"
 AIR = 0.020
 SEA = -0.34
-WX = -0.36                                                      # where they walk
+WX = -0.55                                                      # where they walk
 LX, LY = 0.78, 3.55                                             # where you lie: the middle of the head
 CK = 1.12                                                       # how big you are
 fam = W.fam
@@ -41,7 +41,7 @@ def ease(t, a, b):
 def height(x, y):
     """The beach: flat on the path, dunes beside it, down into the sea."""
     x, y = np.asarray(x, float), np.asarray(y, float)
-    z = -0.060 * np.maximum(0, -y - 5.2) + 0.030 * np.maximum(0, y - 14)
+    z = -0.060 * np.maximum(0, -y - 5.2) - 0.16 * np.maximum(0, -y - 11.0) + 0.030 * np.maximum(0, y - 14)
     k = np.clip((np.abs(x) - 1.8) / 4.0, 0, 1) * np.clip((y + 7) / 5, 0, 1)
     return z + k * (0.16 * np.sin(x * 0.55 + 0.4 * np.sin(y * 0.3)) * np.sin(y * 0.42 + 1.0) + 0.10 * np.clip(np.abs(x) - 3, 0, 9) * 0.35)
 
@@ -264,6 +264,14 @@ class Beach:
             x, y = 90 * sg(2 * u - 1, 2.4), 1.0 + np.where(v < 0.42, -46 * ((0.42 - v) / 0.42) ** 1.9, 96 * ((v - 0.42) / 0.58) ** 2.1)
             return x, y, height(x, y)
         self.sand = V.grid("o_sand", 330, 420, land, m["sand"])
+        self.sand.shape_key_add(name="Basis")                   # room for the finer sand
+        k = self.dip = self.sand.shape_key_add(name="dip")
+        co = np.empty(len(self.sand.data.vertices) * 3, np.float32)
+        self.sand.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        q = np.maximum(np.abs(co[:, 0] - LX + 0.075) / 0.875, np.abs(co[:, 1] - LY + 0.325) / 1.425)
+        co[:, 2] -= 0.075 * np.clip((0.985 - q) / 0.06, 0, 1)
+        k.data.foreach_set("co", co.ravel())
         self.sea = U.sea(m)
         self.water = bpy.data.objects["u_water"]
         self.water.location.z = SEA
@@ -360,7 +368,7 @@ class Beach:
                 u = (0.115 * t + 0.5 * k) % 1.0
                 y0, wd = -19.0 + 7.6 * u, 0.50 + 0.6 * u
                 z0 = 0.055 * S(PI * u)
-            wob = 0.30 * np.sin(x * 0.55 + 2.1 * k + 0.2 * t) + 0.16 * np.sin(x * 1.7 + 1.3 * k) + 0.08 * np.sin(x * 4.1 + 0.6 * t)
+            wob = 0.75 * np.sin(x * 0.33 + 2.1 * k + 0.12 * t) + 0.42 * np.sin(x * 0.83 + 1.3 * k + 1) + 0.16 * np.sin(x * 2.1 + 0.6 * t) + 0.07 * np.sin(x * 5.3 + k)
             v = np.linspace(0, 1, self.ny)[:, None]
             y = y0 + wob - wd * v * (1 + 0.35 * np.sin(x * 0.9 + k))
             X = np.repeat(x[None], self.ny, 0)
@@ -389,7 +397,8 @@ def _sole(px, py, L=0.232, side=1):
     return d
 
 
-PRINTS = ((0.275, 3.60, 0.10, -1), (0.405, 3.585, -0.06, 1))      # x, y, turn, which foot; the toes point at you
+SX, SY, SH = 0.12, 4.22, 0.72                                   # where she stands when she looks at you, and which way
+PRINTS = tuple((SX + s * 0.082 * C(SH), SY + s * 0.082 * S(SH), SH + 0.10 * s, -s) for s in (-1, 1))      # x, y, heading, which foot; the toes point at you
 
 
 def _press(d, depth, w=0.30):
@@ -420,18 +429,15 @@ def patches(m):
     out = []
     for q in range(2):
         def f(u, v, q=q):
-            x, y = LX - 0.95 + 1.75 * u, LY - 1.75 + 2.35 * v
-            e = np.minimum(np.minimum(u, 1 - u) * 1.75, np.minimum(v, 1 - v) * 2.35)
+            x, y = LX - 0.95 + 1.75 * u, LY - 1.75 + 2.85 * v
+            e = np.minimum(np.minimum(u, 1 - u) * 1.75, np.minimum(v, 1 - v) * 2.85)
             z = dent(x, y) + 0.0055 * V.nz(x, y, 7.0, 3) + 0.0022 * V.nz(x, y, 22.0, 5)
             if q:
                 for X, Y, a, sd in PRINTS:
                     dx, dy = x - X, y - Y
-                    # the toes point to +x: at you
-                    ang = -PI / 2 + a
-                    px, py = dx * C(ang) + dy * S(ang), -dx * S(ang) + dy * C(ang)
-                    z = z + _press(_sole(px, py, 0.226, sd), 0.0150, 0.34) * 1.0
+                    z = z + _press(_sole(-dx * C(a) - dy * S(a), dx * S(a) - dy * C(a), 0.226, sd), 0.0170, 0.52)
             return x, y, 0.006 + z - 0.022 * np.clip(1 - e / 0.14, 0, 1) ** 2
-        n = (330, 440) if q == 0 else (560, 750)
+        n = (330, 540) if q == 0 else (560, 910)
         out.append(V.grid(f"o_patch{q}", *n, f, m["sand"]))
     return out
 
@@ -765,6 +771,8 @@ class Tutu:
     def __init__(self, m, sc):
         y = self.y = A.yiayia(sc)
         sk = y.skinm
+        q_ = np.clip((y.v[:, 1] + 0.020) / 0.05, 0, 1) * np.clip((y.v[:, 2] + 0.075) / 0.03, 0, 1) + np.clip((y.v[:, 2] - 0.070) / 0.03, 0, 1)
+        y.v[:] = y.v + (np.array((0, 0.015, 0.02)) - y.v) * (0.085 * np.clip(q_, 0, 1))[:, None]      # room for the hair
         P = y.v                                                 # a rounder, broader face: another family
         x, yy, z = P[:, 0].copy(), P[:, 1].copy(), P[:, 2].copy()
         nose = np.exp(-(x / 0.026) ** 2 - ((z + 0.030) / 0.020) ** 2) * (yy < -0.085)
@@ -820,7 +828,12 @@ class Tutu:
             k.slider_min, k.slider_max = -2, 2
             self.sw.append(k)
         for o in g.short:                                       # wide sleeves to the elbow
-            o.scale = (1.22, 1.22, 1.55)
+            o.scale = (1.16, 1.16, 1.55)
+            A.ball("tu_shoulder", (0, 0, -0.006), (0.054, 0.052, 0.046), m["cotton"], o.parent, 24)
+        rows = []
+        for q, dz in ((0.0, -0.012), (0.004, 0.012), (0.006, 0.028), (0.016, 0.036), (0.022, 0.026)):      # a frill round the neck
+            rows.append([(C(a) * (0.060 + q) * (1 + 0.05 * S(13 * a) * q / 0.02), 0.004 + S(a) * (0.058 + q) * (1 + 0.05 * S(13 * a) * q / 0.02), 1.318 + dz) for a in [2 * PI * i / 130 for i in range(130)]])
+        D.loft("tu_frill", rows, m["cotton"], g.root, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
         self.feet = [H.empty("tu_ft") for _ in (0, 1)]
         for e, s_ in zip(self.feet, (-1, 1)):
             B.foot(e, s_, sk, m["brownn"])
@@ -956,17 +969,22 @@ class Far_:
     def __init__(self, beach):
         self.b = beach
         em, self.k = V.emit("o_farfire", (1.0, 0.42, 0.10), 26)
-        self.s = E.Specks("o_fars", self.N, em, 0.26, 6, 1.0)
-        self.s.o.visible_shadow = self.s.o.visible_diffuse = self.s.o.visible_glossy = False
         self.r = np.random.default_rng(8).random(self.N)
+        n = self.N
+        self.o = E.solid("o_fars", np.zeros((n * 6, 3)) + (0, 0, -400), [tuple(6 * i + k for k in range(6)) for i in range(n)], em, None, False)
+        self.o.visible_shadow = self.o.visible_diffuse = self.o.visible_glossy = False
+        a = np.arange(6) * PI / 3
+        self.hex = np.stack([np.cos(a), 0 * a, np.sin(a) * 1.5], -1) * 0.17
 
     def set(self, t, head=None, gap=0.0135):
         n = self.N
+        self.o.hide_render = self.o.hide_viewport = head is None
         if head is None:
-            self.s.set(np.zeros((n, 3)) + (0, 0, -400), 0.0)
             return
         u = head - gap * np.arange(n) - 0.004 * self.r
         P = self.b.trail(np.clip(u, 0, 1.0))
         P[:, 2] += 0.25 * np.sin(6 * t + 20 * self.r)
         P[(u <= 0) | (u > 1)] = (0, 0, -400)
-        self.s.set(P, t * 3)
+        v = P[:, None] + self.hex[None] * (1 + 0.35 * np.sin(9 * t + 30 * self.r))[:, None, None]
+        self.o.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
+        self.o.data.update()
