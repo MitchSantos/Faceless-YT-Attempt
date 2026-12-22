@@ -19,6 +19,7 @@ def materials(W):
         gold=M("gold", (0.95, 0.70, 0.22), rough=0.35, emit=(0.9, 0.6, 0.15), strength=0.15, clay=0.1),
         copper=M("copper", (0.62, 0.36, 0.20), rough=0.45, clay=0.1),
         clayjar=M("clayjar", (0.74, 0.42, 0.26)), road=M("road", (0.80, 0.64, 0.44)),
+        flame=M("flame", (1.0, 0.62, 0.22), emit=(1.0, 0.42, 0.08), strength=3.6, clay=0), flame2=M("flame2", (1.0, 0.86, 0.5), emit=(1.0, 0.72, 0.30), strength=6.5, clay=0), warmroom=M("warmroom", (1.0, 0.72, 0.42), emit=(1.0, 0.56, 0.24), strength=1.6, clay=0.2),
         wall=M("wall", (0.88, 0.78, 0.62)), wall2=M("wall2", (0.80, 0.68, 0.52)), roof=M("roof", (0.62, 0.48, 0.34)),
         door=M("door", (0.30, 0.18, 0.10)), marble=M("marble", (0.93, 0.90, 0.84)),
         donkey=M("donkey", (0.52, 0.47, 0.42)), donkey2=M("donkey2", (0.86, 0.82, 0.76)),
@@ -38,6 +39,7 @@ def materials(W):
         stormc=M("stormc", (0.40, 0.42, 0.50), rough=0.9), sail=M("sail", (0.93, 0.89, 0.80), rough=0.8),
         fishbody=M("fishbody", (0.38, 0.52, 0.64)), fishbelly=M("fishbelly", (0.82, 0.86, 0.84)),
         wine=M("wine", (0.36, 0.035, 0.09), rough=0.22, clay=0.05), stonejar=M("stonejar", (0.80, 0.74, 0.64)), leaf=M("leaf", (0.36, 0.50, 0.25)),
+        sand=M("sand", (0.90, 0.76, 0.50)), soil=M("soil", (0.36, 0.24, 0.16)), soil2=M("soil2", (0.46, 0.31, 0.20)), rainm=M("rainm", (0.80, 0.88, 0.96), rough=0.3, clay=0), iron=M("iron", (0.42, 0.42, 0.44), rough=0.45),
         reed=M("reed", (0.45, 0.55, 0.26)), reedtop=M("reedtop", (0.42, 0.27, 0.16)), palmleaf=M("palmleaf", (0.34, 0.52, 0.26)), sandstone=M("sandstone", (0.86, 0.72, 0.50)), pitch=M("pitch", (0.13, 0.09, 0.07), rough=0.45),
         petal=M("petal", (0.95, 0.62, 0.60)), petal2=M("petal2", (0.98, 0.88, 0.70)), linen=M("linen", (0.95, 0.92, 0.86)), grape=M("grape", (0.36, 0.16, 0.36), rough=0.5),
         mouth=M("mouth", (0.18, 0.08, 0.08), rough=0.9), eyewhite=M("eyewhite", (0.97, 0.96, 0.92)),
@@ -940,3 +942,168 @@ def p_circlet(m, rng, W, kit, n, r=0.183):
     """A thin gold crown with one stone in front (-Y)."""
     q = [(r * math.cos(2 * math.pi * i / 28), r * math.sin(2 * math.pi * i / 28), 0) for i in range(29)]
     return [_tubes(W, n + "_band", [(a, b, 0.013) for a, b in zip(q, q[1:])], m["gold"])] + [W.ball((0, -r - 0.006, 0.026), 0.026, m["lake"], scale=(1, 0.6, 1.3), seg=16, name=n + "_gem")]
+
+
+def p_crag(m, rng, W, kit, n, w=1.62, d=1.30, h=0.30):
+    """A mass of rock with a flat top at z = h, big enough to build a house on."""
+    o = [kit.box(n + "_rock", (0, 0, h / 2 - 0.10), (w, d, h + 0.20), m["rock"], 0.09)]
+    lumps = {"rock": [], "rock2": []}
+    for i in range(20):
+        a = 2 * math.pi * i / 20 + rng.uniform(-0.1, 0.1)
+        x, y = max(-1, min(1, 1.25 * math.cos(a))) * w / 2, max(-1, min(1, 1.25 * math.sin(a))) * d / 2
+        r = rng.uniform(0.13, 0.21)
+        lumps["rock" if i % 3 else "rock2"].append(((x, y, rng.uniform(0.00, 0.09)), (r * 1.15, r * 0.95, min(r, h - 0.10)), (0, 0, rng.uniform(0, 3))))
+    return o + [_balls(W, n + "_lump", q, m[k], 18, 11) for k, q in lumps.items()]
+
+
+def p_dune(m, rng, W, kit, n, w=1.30, d=0.98, h=0.15):
+    o = [W.ball((0, 0, 0), 1.0, m["sand"], scale=(w, d, h), seg=48, name=n + "_dune")]
+    o.append(W.ball((w * 0.72, -0.18, 0), 1.0, m["sand"], scale=(w * 0.46, d * 0.52, h * 0.75), seg=40, name=n + "_dune2"))
+    return o
+
+
+def p_pit(m, rng, W, kit, n, r=0.42, rock=False):
+    """A round hole being dug: a ring of thrown-up earth around dark soil (or, at last, bare rock)."""
+    o = [W.cone((0, 0, 0.010), r, r, 0.020, m["rock2" if rock else "soil"], name=n + "_floor", bevel=0.004)]
+    ring = {"soil": [], "soil2": []}
+    for i in range(26):
+        a, q = 2 * math.pi * i / 26, r + rng.uniform(-0.01, 0.05)
+        s = rng.uniform(0.07, 0.11)
+        ring["soil2" if i % 3 else "soil"].append(((q * math.cos(a), q * math.sin(a), 0.01), (s * 1.2, s, s * 0.95), (0, 0, a)))
+    o += [_balls(W, n + "_earth", q, m[k], 14, 9) for k, q in ring.items()]
+    if rock:
+        q = [((rng.uniform(-0.2, 0.2), rng.uniform(-0.16, 0.16), 0.01), (rng.uniform(0.10, 0.17), rng.uniform(0.09, 0.14), 0.045), (0, 0, rng.uniform(0, 3))) for _ in range(9)]
+        o.append(_balls(W, n + "_bed", q, m["rock"], 18, 11))
+    return o
+
+
+def p_dirtpile(m, rng, W, kit, n, r=0.26, h=0.24):
+    q = [((r * 0.8 * k * math.cos(a), r * 0.6 * k * math.sin(a), h * (1 - k) * 0.8), (0.10, 0.09, 0.08), (0, 0, a)) for k, a in ((math.sqrt((i + 0.5) / 26), i * 2.4) for i in range(26))]
+    return [W.ball((0, 0, 0), 1.0, m["soil2"], scale=(r, r * 0.8, h * 0.9), name=n + "_heap"), _balls(W, n + "_clod", q[::2], m["soil2"], 14, 9), _balls(W, n + "_clod2", q[1::2], m["soil"], 14, 9)]
+
+
+def p_clods(m, rng, W, kit, n):
+    """A little burst of earth in the air."""
+    return [_balls(W, n + "_clods", [((rng.uniform(-0.10, 0.10), rng.uniform(-0.05, 0.05), rng.uniform(-0.09, 0.09)), (rng.uniform(0.018, 0.036),) * 3, None) for _ in range(9)], m["soil2"], 12, 8)]
+
+
+def p_spade(m, rng, W, kit, n):
+    """The origin is where the upper hand holds it; the blade points down."""
+    return [W.rod((0, 0, 0.13), (0, 0, -0.34), 0.017, m["plank"], name=n + "_shaft"), W.rod((-0.055, 0, 0.13), (0.055, 0, 0.13), 0.015, m["plank"], name=n + "_grip"),
+            W.ball((0, 0, -0.42), 1.0, m["iron"], scale=(0.075, 0.016, 0.115), seg=24, name=n + "_blade")]
+
+
+def p_footing(m, rng, W, kit, n, w=1.20, d=0.92, rows=2):
+    """The first rows of a wall: clay blocks around an empty floor."""
+    o = []
+    for z in range(rows):
+        k = 6
+        for i in range(k):
+            x = -w / 2 + (i + 0.5) * w / k
+            for y in (-d / 2, d / 2):
+                if y < 0 and i == 4:
+                    continue                      # the doorway
+                o.append(kit.box(n + "_block", (x, y, 0.055 + 0.105 * z), (w / k - 0.012, 0.13, 0.098), m["wall"], 0.02))
+        for i in range(4):
+            for x in (-w / 2, w / 2):
+                o.append(kit.box(n + "_block", (x, -d / 2 + (i + 0.5) * d / 4, 0.055 + 0.105 * z), (0.13, d / 4 - 0.012, 0.098), m["wall"], 0.02))
+    return o
+
+
+def p_block(m, rng, W, kit, n):
+    return [kit.box(n + "_block", (0, 0, 0), (0.19, 0.13, 0.098), m["wall"], 0.02)]
+
+
+RAIN = (0.22, 1.0)       # slant per metre, pattern height
+
+
+def p_rain(m, rng, W, kit, n, w=5.4, d=2.6, h=4, count=95):
+    """Slanting rain, the same pattern every metre so that it can fall for ever: use loop=(-0.22, -1.0, 0.25)."""
+    k, P = RAIN
+    q = []
+    for _ in range(count):
+        x, y, z = rng.uniform(-w / 2, w / 2), rng.uniform(-d / 2, d / 2), rng.uniform(0, P)
+        l = rng.uniform(0.09, 0.17)
+        for i in range(-1, h):
+            zz = z + i * P
+            q.append(((x + k * zz, y, zz), (x + k * (zz + l), y, zz + l), 0.0055))
+    return [_tubes(W, n + "_rain", q, m["rainm"], 5)]
+
+
+def p_splash(m, rng, W, kit, n):
+    """A crown of clay water where something fell in."""
+    a = lambda i, k: 2 * math.pi * i / k  # noqa: E731
+    return [_balls(W, n + "_crown", [((0.42 * math.cos(a(i, 11)), 0.26 * math.sin(a(i, 11)), 0.10), (0.10, 0.08, 0.22), (0.5 * math.sin(a(i, 11)) * -1, 0.5 * math.cos(a(i, 11)), 0)) for i in range(11)], m["lake"], 16, 10),
+            _balls(W, n + "_foam", [((0.52 * math.cos(a(i, 16) + 0.2), 0.32 * math.sin(a(i, 16) + 0.2), 0.02), (0.13, 0.10, 0.07), None) for i in range(16)], m["foam"], 16, 10),
+            _balls(W, n + "_drops", [((0.62 * math.cos(a(i, 13)), 0.38 * math.sin(a(i, 13)), rng.uniform(0.30, 0.55)), (0.032, 0.032, 0.042), None) for i in range(13)], m["lake"], 12, 8)]
+
+
+def p_oillamp(m, rng, W, kit, n):
+    """A little clay oil lamp that sits in the palm; the spout points to -Y and the flame stands on it."""
+    return [_bowl(W, n + "_bowl", 0.078, 0.078, 0.060, 0.030, m["clayjar"], thick=0.012, n=30, rows=8), W.ball((0, -0.085, 0.008), 1.0, m["clayjar"], scale=(0.026, 0.045, 0.018), seg=18, name=n + "_spout"),
+            W.ball((0, 0.0, 0.004), 1.0, m["sandstone"], scale=(0.062, 0.062, 0.010), seg=20, name=n + "_oil")]
+
+
+def p_flame(m, rng, W, kit, n, power=2.6):
+    """The flame of an oil lamp with its own light; s shrinks it, lit=0 puts the light out."""
+    import bpy as _b
+    ld = _b.data.lights.new(n + "_light", "POINT")
+    ld.energy, ld.color, ld.shadow_soft_size = power, (1.0, 0.60, 0.26), 0.05
+    lo = _b.data.objects.new(n + "_light", ld)
+    _b.context.collection.objects.link(lo)
+    lo.location = (0, -0.03, 0.12)
+    return [_lathe(W, n + "_outer", [(0.004, 0.0), (0.020, 0.012), (0.027, 0.036), (0.021, 0.066), (0.010, 0.100), (0.001, 0.128)], m["flame"], 20), _lathe(W, n + "_core", [(0.004, -0.004), (0.018, 0.006), (0.0285, 0.026), (0.020, 0.044), (0.002, 0.062)], m["flame2"], 18), lo]
+
+
+def p_flask(m, rng, W, kit, n):
+    """A small jug of spare oil, held by its neck (the origin)."""
+    return [_lathe(W, n + "_body", [(0.028, -0.205), (0.062, -0.185), (0.075, -0.135), (0.058, -0.070), (0.026, -0.030), (0.024, 0.015), (0.034, 0.030), (0.020, 0.030), (0.014, 0.0)], m["jar" if "jar" in m else "clayjar"], 28)]
+
+
+def p_torch(m, rng, W, kit, n, power=5.0):
+    import bpy as _b
+    ld = _b.data.lights.new(n + "_light", "POINT")
+    ld.energy, ld.color, ld.shadow_soft_size = power, (1.0, 0.58, 0.24), 0.07
+    lo = _b.data.objects.new(n + "_light", ld)
+    _b.context.collection.objects.link(lo)
+    lo.location = (0, -0.06, 0.52)
+    return [W.rod((0, 0, -0.22), (0, 0, 0.30), 0.020, m["plank"], name=n + "_stick"), W.cone((0, 0, 0.32), 0.030, 0.050, 0.08, m["iron"], name=n + "_cup", bevel=0.008),
+            _lathe(W, n + "_outer", [(0.010, 0.345), (0.042, 0.365), (0.056, 0.410), (0.044, 0.470), (0.022, 0.535), (0.002, 0.600)], m["flame"], 22), _lathe(W, n + "_core", [(0.008, 0.340), (0.036, 0.352), (0.0575, 0.390), (0.040, 0.425), (0.003, 0.462)], m["flame2"], 20), lo]
+
+
+def p_wedhouse(m, rng, W, kit, n, w=2.7, d=2.0, h=1.76, dw=0.68, dh=1.28):
+    """The wedding house: you can see the warm room through its doorway (people can walk in). The origin is the threshold."""
+    import bpy as _b
+    side = (w - dw) / 2
+    o = [kit.box(n + "_wallsL", (-(dw + side) / 2, 0.07, h / 2), (side, 0.14, h), m["wall"], 0.03), kit.box(n + "_wallsR", ((dw + side) / 2, 0.07, h / 2), (side, 0.14, h), m["wall"], 0.03),
+         kit.box(n + "_over", (0, 0.07, (h + dh) / 2), (dw + 0.06, 0.14, h - dh), m["wall"], 0.0), kit.box(n + "_roof", (0, d / 2, h + 0.05), (w + 0.16, d + 0.16, 0.12), m["roof"], 0.04),
+         kit.box(n + "_back", (0, d, h / 2), (w, 0.10, h), m["warmroom"], 0.0), kit.box(n + "_sideL", (-w / 2 + 0.06, d / 2 + 0.06, h / 2), (0.10, d - 0.14, h - 0.02), m["wall"], 0.0), kit.box(n + "_sideR", (w / 2 - 0.06, d / 2 + 0.06, h / 2), (0.10, d - 0.14, h - 0.02), m["wall"], 0.0),
+         kit.box(n + "_floor", (0, d / 2 - 0.02, 0.006), (w - 0.1, d, 0.020), m["road"], 0.0), kit.box(n + "_step", (0, -0.10, 0.012), (dw + 0.28, 0.24, 0.030), m["marble"], 0.01)]
+    for x in (-dw / 2 - 0.035, dw / 2 + 0.035):
+        o.append(kit.box(n + "_jamb", (x, -0.012, dh / 2), (0.07, 0.05, dh), m["door"], 0.012))
+    o.append(kit.box(n + "_lintel", (0, -0.012, dh + 0.04), (dw + 0.22, 0.06, 0.08), m["door"], 0.012))
+    for x in (-w * 0.33, w * 0.33):
+        o.append(kit.box(n + "_win", (x, -0.004, 1.02), (0.27, 0.03, 0.30), m["warmroom"], 0.01))
+        o.append(kit.box(n + "_bar", (x, -0.022, 1.02), (0.030, 0.03, 0.30), m["door"], 0.004))
+    o.append(_balls(W, n + "_bump", [((-w / 2 + 0.12 + i * (w - 0.24) / 8, -0.05, h + 0.12), (0.055,) * 3, None) for i in range(9)], m["roof"], 16, 10))
+    leaf, fl = [], {"petal": [], "petal2": [], "red": []}
+    for i in range(33):
+        u = i / 32 * 2 - 1
+        x, z0 = u * (w / 2 - 0.12), h - 0.10 - 0.13 * abs(math.sin(u * math.pi * 1.5))
+        leaf.append(((x, -0.035 + rng.uniform(-0.01, 0.01), z0), (0.056, 0.030, 0.034), None))
+        if i % 2 == 0:
+            fl[("petal", "petal2", "red")[i // 2 % 3]].append(((x, -0.070, z0 + rng.uniform(-0.012, 0.012)), (0.034, 0.024, 0.034), None))
+    o += [_balls(W, n + "_leaf", leaf, m["leaf"], 14, 9)] + [_balls(W, n + "_flower", q, m[k], 14, 9) for k, q in fl.items()]
+    ld = _b.data.lights.new(n + "_light", "POINT")
+    ld.energy, ld.color, ld.shadow_soft_size = 26, (1.0, 0.62, 0.30), 0.16
+    lo = _b.data.objects.new(n + "_light", ld)
+    _b.context.collection.objects.link(lo)
+    lo.location = (0, 0.55, 1.35)
+    return o + [lo]
+
+
+def p_doorleaf(m, rng, W, kit, n, w=0.68, h=1.28):
+    """A door on its hinge (the origin, at the left jamb): rz=0 shut, rz=1.5 standing open into the room."""
+    o = [kit.box(n + "_panel", (w / 2, 0.04, h / 2), (w - 0.012, 0.055, h - 0.012), m["plank"], 0.012)]
+    o += [kit.box(n + "_brace", (w / 2, 0.006, z), (w - 0.08, 0.022, 0.075), m["door"], 0.008) for z in (0.24, 0.92)]
+    return o + [W.ball((w - 0.10, -0.018, 0.60), 0.030, m["iron"], seg=16, name=n + "_knob")]

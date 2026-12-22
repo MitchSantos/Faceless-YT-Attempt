@@ -242,6 +242,14 @@ DEFAULTS = dict(x=0.0, y=0.0, z=0.0, face=0.0, kneel=0.0, lean=0.0, sad=0.0, pro
                 rx=0.0, ry=0.0, sz=1.0, look=0.0, walk=None, hold=None, vis=1.0, lit=1.0)
 
 
+MOODS = {  # light and sky by name; EP["mood"] = [(time, name, seconds to get there)]
+    "story": dict(key=1.0, col=(1.0, 0.64, 0.38), sky0=(1.0, 0.58, 0.30), sky1=(0.40, 0.36, 0.62), glow=0.35, world=(0.40, 0.28, 0.30), amb=0.35, sun=4.0, suncol=(1.0, 0.8, 0.45)),
+    "storm": dict(key=0.34, col=(0.80, 0.78, 0.86), sky0=(0.44, 0.42, 0.48), sky1=(0.15, 0.17, 0.25), glow=0.24, world=(0.30, 0.33, 0.42), amb=0.42, sun=0.12, suncol=(0.6, 0.6, 0.7)),
+    "dusk": dict(key=0.50, col=(1.0, 0.56, 0.40), sky0=(0.80, 0.38, 0.32), sky1=(0.16, 0.16, 0.38), glow=0.30, world=(0.28, 0.22, 0.34), amb=0.34, sun=2.2, suncol=(1.0, 0.62, 0.36)),
+    "night": dict(key=0.17, col=(0.58, 0.68, 1.0), sky0=(0.20, 0.20, 0.42), sky1=(0.05, 0.06, 0.18), glow=0.42, world=(0.10, 0.13, 0.27), amb=0.50, sun=2.4, suncol=(0.86, 0.90, 1.0)),
+}
+
+
 class Track:
     """Channel values over time: each key eases from the value before it to its own over `dur` seconds."""
 
@@ -315,7 +323,7 @@ class Stage:
         for name, a in ep.get("props", {}).items():
             obj = P.build(a["kind"], mats, rng, dict(a.get("args", {})), W, kit, name=name)
             init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "sz", "hold", "vis") if k in a}
-            self.A[name] = dict(kind="prop", root=obj)
+            self.A[name] = dict(kind="prop", root=obj, loop=a.get("loop"))
             self.tracks[name] = Track(init)
         for k in ep.get("keys", []):
             t0, name, vals = k[0], k[1], dict(k[2])
@@ -356,6 +364,10 @@ class Stage:
                 if x0 - hx < o.location.x < x1 + hx and y0 - hy < o.location.y < y1 + hy:
                     bpy.data.objects.remove(o)
         self.lamps = {n: [(o, o.data.energy) for o in self.family(a["root"]) if o.type == "LIGHT"] for n, a in self.A.items()}
+        nt = bpy.data.materials["sky"].node_tree
+        self.sky = dict(key=bpy.data.objects["key"].data, e0=bpy.data.objects["key"].data.energy, bg=sc.world.node_tree.nodes["Background"],
+                        ramp=next(n for n in nt.nodes if n.type == "VALTORGB").color_ramp, b=nt.nodes["Principled BSDF"],
+                        sun=next((m.node_tree.nodes["Principled BSDF"] for m in bpy.data.materials if m.name == "sun" and m.use_nodes and "Principled BSDF" in m.node_tree.nodes), None))
         bpy.context.view_layer.update()
         # solid scenery people walk around: walls, rocks, trunks and low leaves, urns, columns, fences
         self.blocks = []
@@ -433,6 +445,8 @@ class Stage:
 
     def pose_frame(self, sc, O_, i):
         t = i / FPS
+        if self.ep.get("mood"):
+            self.mood(t)
         keep = lambda v, tt: v   # noqa: E731  (pass 1: '@name' faces are left as they were)
         first = {n: tr.at(t, keep) for n, tr in self.tracks.items()}
 
@@ -460,6 +474,8 @@ class Stage:
         for name, c in self.state.items():
             a = self.A[name]
             s = c["s"] if c["vis"] >= 0.5 else 0.0
+            if c.get("hold") and self.state[c["hold"].split(".")[0]]["s"] < 0.1:
+                s = 0.0                                   # nobody there to hold it
             if a["kind"] == "person":
                 pose_person(a, dict(c, s=s), t, (sum(map(ord, name)) % 37) / 10)
                 continue
@@ -476,6 +492,10 @@ class Stage:
                 r.rotation_euler = (c["rx"], c["ry"] + (1.4 * c["lie"] if a["kind"] == "animal" else 0),
                                     c["rz"] + c["face"])
             r.scale = (s, s, max(1e-4, s * c["sz"]))      # sz: ropes that pay out
+            if a.get("loop"):                             # rain: slides one pattern length, again and again
+                dx, dz, T = a["loop"]
+                q = (t % T) / T
+                r.location.x, r.location.z = r.location.x + dx * q, r.location.z + dz * q
             for o, e in self.lamps.get(name, ()):         # a hidden house is dark; lit=0 puts its lamps out
                 o.data.energy = e * min(1.0, s) * c["lit"]
         bpy.context.view_layer.update()
@@ -490,7 +510,7 @@ class Stage:
             if where == "robe":              # worn: (x, y, z) from the wearer's feet, turning with them
                 r.matrix_world = h["root"].matrix_world @ Matrix.Translation(
                     (c["x"], c["y"], c["z"])) @ Matrix.Rotation(c["face"], 4, "Z") @ Matrix.Scale(
-                    max(c["s"], 1e-4), 4)
+                    max(r.scale.x, 1e-4), 4)
             elif where in ("L", "R"):
                 r.location = h["hands"][where].matrix_world.to_translation() + Vector((c["x"], c["y"], c["z"]))
             else:
@@ -505,6 +525,23 @@ class Stage:
             else:
                 pts[name] = tuple(a["root"].matrix_world.to_translation() + Vector((0, 0, 0.45)))
         return {"pts": pts}
+
+    def mood(self, t):
+        """Ease the light and the sky from one named mood to the next."""
+        v = dict(MOODS["story"])
+        for a, name, dur in self.ep.get("mood", ()):
+            q = (t - self.T(a)) / dur if dur > 0.06 else float(t >= self.T(a))
+            k = smooth(min(1.0, max(0.0, q)))
+            for ch, x in MOODS[name].items():
+                v[ch] = tuple(lerp(p, q_, k) for p, q_ in zip(v[ch], x)) if isinstance(x, tuple) else lerp(v[ch], x, k)
+        z = self.sky
+        z["key"].energy, z["key"].color = z["e0"] * v["key"], v["col"]
+        z["ramp"].elements[0].color, z["ramp"].elements[1].color = (*v["sky0"], 1), (*v["sky1"], 1)
+        z["b"].inputs["Emission Strength"].default_value = v["glow"]
+        z["bg"].inputs["Color"].default_value, z["bg"].inputs["Strength"].default_value = (*v["world"], 1), v["amb"]
+        if z["sun"]:
+            z["sun"].inputs["Emission Strength"].default_value, z["sun"].inputs["Emission Color"].default_value = v["sun"], (*v["suncol"], 1)
+            z["sun"].inputs["Base Color"].default_value = (*(0.9 * x for x in v["suncol"]), 1)
 
     def personal_space(self):
         """Nudge characters apart so that no body stands inside another. A robe is 0.29 wide at the hem (a child's 0.24);
