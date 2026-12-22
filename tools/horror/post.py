@@ -270,6 +270,24 @@ def umi(a):
     return grain(vignette(a + np.array([0.002, 0.008, 0.012]), 0.40), 0.028, 9)
 
 
+def den(a):
+    """A living room in 1987 after midnight: carpet orange and walnut under one lamp, television blue on the other side, and the shadows go plum."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.40, 0, 1) * np.array([1.05, 0.97, 0.92])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.95, 0.92, 1.12]) * (1 - m) + np.array([0.97, 1.00, 1.05]) * m
+    a = (lum + (a - lum) * (1.10 + 0.06 * warm)) * (cool * (1 - warm) + np.array([1.06, 0.98, 0.87]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.10 * (a - 0.32) * np.clip(1 - np.abs(a - 0.36) * 1.9, 0, 1)
+    return grain(vignette(a + np.array([0.009, 0.004, 0.012]), 0.42), 0.030, 9)
+
+
 def fluoro(a):
     """A gas station at three in the morning: tube light that turns white to mint, wet black outside, neon red that bleeds into the rain."""
     small = a[::8, ::8]

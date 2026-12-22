@@ -28,7 +28,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 16 | Come In, We're Open | decision, 2 choices | Black-eyed children at the door, USA (modern legend) | gas station at 3 am: mint tube light, neon red, wet black (`fluoro`) | staged, tested, in the render queue (Dec 29, 7 pm ET) |
 | 17 | Seven Shadows | told | The Hide-Behind, North American lumber camps | golden larches in blue mist (`larch`) | staged, tested, in the render queue (Dec 29, 2 pm ET) |
 | 18 | The Ladle | told | Funayurei, Japan | black sea, ghost-blue fire, one paper lantern (`umi`) | staged, tested, in the render queue (Dec 30, 2 pm ET) |
-| 19 | The Clown in the Corner | decision | The babysitter and the clown statue, USA | 1980s house: carpet orange, night-light violet | planned (Dec 30, 7 pm ET) |
+| 19 | The Clown in the Corner | decision, 2 choices | The babysitter and the clown statue, USA (modern legend) | 1987 house: carpet orange, night-light violet (`den`) | staged, tested, in the render queue (Dec 30, 7 pm ET) |
 | 20 | The Last One This Year | told | The Ankou, Brittany | candle and slate, New Year's Eve | planned (Dec 31, 2 pm ET) |
 
 ## 03 The Tracks Into the Loch
