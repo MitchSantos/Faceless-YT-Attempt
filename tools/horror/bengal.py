@@ -444,7 +444,7 @@ class Woman:
         for g in self.gaze:
             g.rotation_euler = (math.radians(pitch), 0, math.radians(yaw))
         for e in self.lids:
-            e.rotation_euler.x = math.radians(-58) * (1 - lids) + math.radians(0.5 * pitch)
+            e.rotation_euler.x = math.radians(50) * (1 - lids) + math.radians(0.5 * pitch)     # 1 open, 0 shut
 
     def pose(self, at=None, heading=0.0, nod=0.0, turn=0.0, tilt=0.0, step=None, lean=0.0, s=1.0, hands=None):
         """heading 0 looks to -Y. hands: per side None (hangs) or a hand matrix in world space."""

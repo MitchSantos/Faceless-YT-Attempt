@@ -186,6 +186,22 @@ def lacquer(a):
     return grain(vignette(a, 0.42), 0.028, 9)
 
 
+def dashlight(a):
+    """Rain at night from inside a warm car: petrol-blue dark, amber dials, headlight cream that spreads a little."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.40, 0, 1) * np.array([1.05, 0.98, 0.86])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.76, 1.02, 1.12]) * (1 - m) + np.array([0.96, 1.01, 1.00]) * m
+    a = (lum + (a - lum) * (1.10 + 0.10 * warm)) * (cool * (1 - warm) + np.array([1.06, 0.98, 0.84]) * warm) + np.array([0.003, 0.009, 0.013])
+    return grain(vignette(a, 0.42), 0.028, 9)
+
+
 def shimmer(a, t, y0, y1, amp):
     """Air shaking over hot ground, strongest between the heights y0 and y1 (0 top, 1 bottom); amp in pixels."""
     h, w = a.shape[:2]

@@ -102,6 +102,16 @@ SFX = {
     "quern": ("Two old millstones grinding grain by hand, steady slow turning, stone on stone, inside a small wooden room, close, no music", 8.0, 0.6),
     "hooves_slow": ("One horse walking slowly on a soft dirt forest road, steady four beat hooves, light bridle jingle, passing close, no music, no voice", 6.0, 0.6),
     "hooves_run": ("One horse galloping past on a dirt forest road, fast heavy hooves, harness, no music, no voice", 6.0, 0.6),
+    "car_rain": ("Inside an old 1950s car driving slowly at night in heavy rain: steady engine hum, rain drumming on the metal roof, no music, no voice", 14.0, 0.6),
+    "car_idle": ("Inside an old 1950s car standing still at night, engine idling quietly, rain drumming on the metal roof, no music, no voice", 10.0, 0.6),
+    "wipers": ("Old car windshield wipers seen from inside, slow rubber swish, back and forth, steady rhythm, close, no music, no voice", 6.0, 0.7),
+    "car_door": ("An old heavy car door opening and then closing with a solid metal clunk, rain outside, close, no music, no voice", 3.0, 0.7),
+    "car_brake": ("An old car braking on a wet road, tires hiss softly on water and stop, from inside, no crash, no music, no voice", 2.5, 0.7),
+    "old_radio": ("A very old car radio between stations: soft static and a faint slow wordless hum far away, no clear words, no melody anyone could name", 10.0, 0.5),
+    "rain_yard": ("Steady rain on grass and gravel in an old cemetery at night, water dripping from bare trees, wide and lonely, no thunder, no music", 14.0, 0.5),
+    "gravel_walk": ("One old person walking slowly on a wet gravel path, small careful steps, close, no music, no voice", 8.0, 0.7),
+    "iron_gate": ("An old iron cemetery gate creaking slowly open, one long rusty creak, night, no music, no voice", 3.0, 0.7),
+    "wool_coat": ("A heavy wool coat being laid over something and smoothed down gently by hand, soft cloth, very close, no music, no voice", 3.0, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 

@@ -21,6 +21,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 10 | The New Year's Eve crossroads | decision | see its card below | blue frost (`frost`) | staged, tested, in the render queue (Dec 31, 7 pm ET) |
 | 11 | The Third Call | told | Nishi / Nishir Daak, Bengal | jade mist over a pond, one marigold sari (`jade`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
 | 12 | The House That Turned Its Back | decision | Baba Yaga, Slavic | black lacquer: black-green night, birch white, ember red and gold (`lacquer`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
+| 13 | The Girl at the Bend | told | Vanishing hitchhiker, USA | rain at night from a warm car: petrol blue, amber dials, headlight cream (`dashlight`) | staged, tested, in the render queue (Jan 3, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -239,3 +240,32 @@ Draft narration (about 95 seconds with both countdowns):
 > "Clever. You only asked about what's outside."
 > So she gives you your fire. It comes in a skull. You say thank you.
 > It lights your way, all the way home. And there's your house. Right where you left it.
+
+## 13 The Girl at the Bend (story card, told)
+- Who and where: a man at the wheel on a wet American back road, late 1950s car, the same night every year.
+- Folklore: the vanishing hitchhiker. Beardsley and Hankey collected 79 tellings in 1942: the girl at the roadside, the ride, the borrowed coat
+  found on a gravestone in the morning, the return on the anniversary of the crash.
+- The turn (ours): the girl gets older every year and he does not. She is his little sister, alive, and she comes back once a year to
+  ride with him and bring him home. The coat on the stone is hers to give: she hangs it there "like she's tucking somebody in".
+- Fair play: no hands are ever on the wheel, it turns by itself; the dashboard clock is stopped at 11:40; the radio plays the same bars; the
+  bridge has a broken rail; in the headlights only she throws a shadow; she says "slow down before the bridge" every time.
+- The last line runs into the first, so the video loops, which is also the point of the story.
+- Look: `dashlight`. No gore, no crash on screen; it ends sad and kind.
+
+> There's a girl on this road. Same bend. Same night. Every single year.
+> And you know how this story goes. You give her a ride. She's cold, so you lend her your coat. And in the morning... it's hanging on a gravestone.
+> So the first year, I almost drove right past. But it was pouring.
+> She got in. She barely said a word. Just one thing.
+> [her] Slow down... before the bridge.
+> At the old cemetery, she asked me to pull over. She took her flowers, said thank you... and walked in through the gate.
+> Next year, there she was again. Same bend. Same flowers.
+> [her] Slow down... before the bridge.
+> And the year after that. And the one after that.
+> But there's one thing I never understood.
+> Ghosts... don't get older.
+> Tonight, her hair is gray. Her hands are shaking. So I give her my coat. And this time... I walk in with her.
+> She stops at a small white stone. She lays down the flowers. And then she hangs my coat on it. Gently. Like she's tucking somebody in.
+> So I look at the name.
+> It's mine.
+> [her] Same time next year, Danny. Just... slow down.
+> And then it's raining. And I'm driving. And up ahead...

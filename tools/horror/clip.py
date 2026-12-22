@@ -34,6 +34,8 @@ else:
     mine = {o.name for v in moving.values() for o in v} | {b[0].name for b in st.wolf.bits} | {st.ch.stick.name}
 SKIP = ("fog", "ground", "Plane", "road", "yard", "mud", "litter", "tuft", "fern", "leaf", "handprint", "house_glow", "Cube")
 trees, solid = {}, []
+SHEETS, INSIDE = m.EP.get("sheets", ((), (0, 0, 0)))          # open panels (a car door) and a point on their free side
+LIVE = m.EP.get("live", False)                             # the scenery itself moves or is swapped between shots
 for o in bpy.data.objects:
     if o.type not in ("MESH", "CURVE") or o.name in mine or o.name.startswith(SKIP) or (o.parent and o.parent.name.startswith("wolf")):
         continue
@@ -44,6 +46,9 @@ for o in bpy.data.objects:
         f = [tuple(p.vertices) for p in me.polygons if o.name[:6] != "bamboo" or (p.material_index < 2 and len(p.vertices) == 4)]   # stems only: twigs and leaves are flat
         if not f:
             continue
+        if o.name.startswith(SHEETS):
+            q = o.matrix_world.inverted() @ Vector(INSIDE)
+            f = [p if (v[p[1]] - v[p[0]]).cross(v[p[2]] - v[p[0]]).dot(q - v[p[0]]) > 0 else p[::-1] for p in f]
         trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v))
     solid.append((o, o.matrix_world.inverted(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
 rv = None
@@ -87,6 +92,10 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
         lo, hi = P.min(0), P.max(0)
         c, r = (lo + hi) / 2, np.linalg.norm(hi - lo) / 2
         for o, inv, loc, rad, key in solid:
+            if LIVE:
+                if o.hide_render:
+                    continue
+                inv, loc = o.matrix_world.inverted(), o.matrix_world.translation
             if (np.array(loc) - c)[0:2] @ (np.array(loc) - c)[0:2] > (rad + r + 0.2) ** 2:
                 continue
             w, sc = 0.0, max(o.matrix_world.to_scale())
