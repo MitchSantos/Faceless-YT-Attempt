@@ -222,7 +222,7 @@ class Horse:
         eye.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.8
         self.eyes = []
         for s in (1, -1):
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.0225)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.0205)
             o = bpy.context.object
             o.name, o.parent = "horse_eye", self.root
             o.data.materials.append(eye)

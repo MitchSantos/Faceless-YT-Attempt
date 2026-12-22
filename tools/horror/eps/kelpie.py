@@ -192,7 +192,7 @@ def animate(st, f):
     # the fire, the old man's head, the bolt
     k = 0.86 + 0.24 * r.random() + 0.06 * math.sin(t * 7)
     st.gf["fire"].data.energy = 26 * k if place == "fire" else 0
-    st.gf["room"].data.energy = 34 * k if place == "fire" else 0
+    st.gf["room"].data.energy = 58 * k if place == "fire" else 0
     st.gf["cool"].data.energy = 9 if place == "fire" else 0
     for i, (e, ph) in enumerate(st.gf["flames"]):
         e.scale = (1 + 0.12 * math.sin(t * 9 + ph), 1, 0.85 + 0.30 * abs(math.sin(t * 5.3 + ph * 2)))
@@ -207,7 +207,7 @@ def animate(st, f):
     st.candle.data.energy = 5.0 * fl if place == "window" else 0
     st.flame.scale = (1, 1, 1) if fl else (0, 0, 0)
     b1, b2 = ease(t, T("e3+1.75"), T("e3+2.55")) * (1 - 0.45 * ease(t, T("e3+2.6"), T("e3+3.5"))), ease(t, T("e3+3.5"), T("e3+4.3"))
-    st.breath.default_value = 0.62 * max(b1, b2) if place == "window" else 0.0
+    st.breath.default_value = 0.88 * max(b1, b2) if place == "window" else 0.0
 
 
 def movers(st):
@@ -246,7 +246,7 @@ EP = dict(
         ("loch_shore", 0, "c1-0.2", 0.42, dict(fade=0.15)), ("steps_shingle", "b1-0.1", "stopped+0.6", 0.20, dict(fade=0.2)),
         ("slow_drips", "mane-0.1", "b1-0.2", 0.50, dict(fade=0.15)), ("water_out", "b2+0.45", "b2+2.2", 0.10, dict(fade=0.8, start=1.0)),
         ("hearth", "c1-0.2", "c2-0.2", 0.55, dict(fade=0.1)), ("loch_shore", "c2-0.2", "c4-0.3", 0.36, dict(fade=0.1, start=4.0)),
-        ("hearth", "c4-0.3", "d1-0.2", 0.40, dict(fade=0.1, start=5.0)), ("loch_shore", "d1-0.2", "e1-0.25", 0.40, dict(fade=0.2, start=2.0)),
+        ("hearth", "c4-0.3", "d1-0.2", 0.40, dict(fade=0.1, start=5.0)), ("iron_bolt", "locked-0.12", "locked+1.1", 1.0, dict(loop=False, fadein=0.01, fade=0.3, start=0.42)), ("loch_shore", "d1-0.2", "e1-0.25", 0.40, dict(fade=0.2, start=2.0)),
         ("horse_breath", "d1+0.5", "except-0.2", 0.22, dict(loop=False)), ("slow_drips", "except-0.12", "hooves-0.3", 0.55, dict(fade=0.1, start=3.0)),
         ("water_out", "d2+0.2", "e1-0.25", 0.42, dict(fade=0.4, fadein=1.2)), ("hearth", "e1-0.25", "e3+4.6", 0.16, dict(fade=0.3)),
         ("slow_drips", "e1-0.1", "end", 0.75, dict(fadein=0.6)), ("horse_breath", "e3+1.7", "e3+3.2", 0.60, dict(loop=False, fadein=0.15)),

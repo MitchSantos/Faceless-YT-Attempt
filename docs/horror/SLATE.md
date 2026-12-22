@@ -7,9 +7,9 @@ checked in more than one source. Before an episode in a new world is built: stor
 |---|---|---|---|---|---|
 | 01 | The Fourth Lantern | told | original, Japanese style | cine | rendered, approved |
 | 02 | The Wolf That Walks You Home | decisions | okuri-okami, Japan | amber | rendering; look and rewind approved |
-| 03 | The Tracks Into the Loch | told | kelpie, Scotland | dusk | story card, waiting for the owner |
+| 03 | The Tracks Into the Loch | told | kelpie, Scotland | loch (new: slate blue, last warm light) | look approved; rendering |
 
-## 03 The Tracks Into the Loch (story card)
+## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
 - The rule: a kelpie looks like a horse, but its mane never dries and its hooves are on backwards (the reversed hooves are a commonly
   listed sign of the kelpie; the dripping mane appears in popular retellings).

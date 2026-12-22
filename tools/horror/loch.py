@@ -393,28 +393,38 @@ def ripple(x, y, mat):
     return e
 
 
-def breath(x, y, z, r=0.17):
+def breath(x, y, z, r=0.150):
     """Fog on the window pane; returns the value that turns it up (0..1)."""
     m = bpy.data.materials.new("breath")
     m.use_nodes = True
     nt = m.node_tree
     b, out = nt.nodes["Principled BSDF"], nt.nodes["Material Output"]
-    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.62, 0.68, 0.72, 1), 1.0
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.30, 0.38, 0.46, 1), 1.0
     tr, mx = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (0.42, 0.58, 0.78, 1), 0.085   # evening light held in the fog
     tc, ln, nz = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeVectorMath"), nt.nodes.new("ShaderNodeTexNoise")
     ln.operation = "LENGTH"
-    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 9.0, 5
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 5.0, 2
     mr, mu, ad = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath")
     mr.interpolation_type = "SMOOTHSTEP"
     mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = r, r * 0.15, 0, 1
-    ad.operation, ad.inputs[1].default_value = "MULTIPLY_ADD", 0.075
+    ad.operation, ad.inputs[1].default_value = "MULTIPLY_ADD", 0.045
     mu.operation, mu.inputs[1].default_value = "MULTIPLY", 0.0
-    nt.links.new(tc.outputs["Object"], ln.inputs[0]), nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ab, sb = nt.nodes.new("ShaderNodeVectorMath"), nt.nodes.new("ShaderNodeVectorMath")        # one cloud for each nostril
+    ab.operation, sb.operation = "ABSOLUTE", "SUBTRACT"
+    sg, mz = nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(tc.outputs["Object"], ab.inputs[0]), nt.links.new(tc.outputs["Object"], sg.inputs[0])
+    sx = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(ab.outputs[0], sx.inputs[0])
+    nt.links.new(sx.outputs["X"], mz.inputs["X"]), nt.links.new(sg.outputs["Z"], mz.inputs["Z"])
+    nt.links.new(mz.outputs[0], sb.inputs[0])
+    sb.inputs[1].default_value = (0.074, 0, 0.012)
+    nt.links.new(sb.outputs[0], ln.inputs[0]), nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     nt.links.new(nz.outputs["Fac"], ad.inputs[0]), nt.links.new(ln.outputs["Value"], ad.inputs[2])
     nt.links.new(ad.outputs[0], mr.inputs["Value"]), nt.links.new(mr.outputs["Result"], mu.inputs[0])
     nt.links.new(mu.outputs[0], mx.inputs[0]), nt.links.new(tr.outputs[0], mx.inputs[1]), nt.links.new(b.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs["Surface"])
-    o = V.grid("breath", 2, 2, lambda u, v: ((u - 0.5) * 2.4 * r, u * 0, (v - 0.5) * 2.4 * r), m)
+    o = V.grid("breath", 2, 2, lambda u, v: ((u - 0.5) * 3.6 * r, u * 0, (v - 0.5) * 2.6 * r), m)
     o.location, o.visible_shadow = (x, y, z), False
     return mu.inputs[1]
 
@@ -658,11 +668,11 @@ def bolted_door(x, y, z0, rng):
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     h.name, h.parent = "gf_hand", e
     m = h.modifiers.new("r", "REMESH")
-    m.mode, m.voxel_size = "VOXEL", 0.0028
+    m.mode, m.voxel_size = "VOXEL", 0.0026
     m = h.modifiers.new("s", "SMOOTH")
-    m.factor, m.iterations = 0.6, 5
+    m.factor, m.iterations = 0.65, 9
     h.data.materials.clear()
-    h.data.materials.append(D.mat("gf_handskin", (0.37, 0.235, 0.165), 0.60, (0.25, 0.150, 0.105), 60, 0.55))
+    h.data.materials.append(D.mat("gf_handskin", (0.37, 0.235, 0.165), 0.55, (0.28, 0.170, 0.120), 45, 0.10))
     bpy.context.view_layer.update()
     me = h.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().copy()
     h.modifiers.clear()
