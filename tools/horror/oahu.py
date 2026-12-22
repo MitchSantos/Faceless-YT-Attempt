@@ -41,7 +41,7 @@ def ease(t, a, b):
 def height(x, y):
     """The beach: flat on the path, dunes beside it, down into the sea."""
     x, y = np.asarray(x, float), np.asarray(y, float)
-    z = -0.060 * np.maximum(0, -y - 5.2) - 0.16 * np.maximum(0, -y - 11.0) + 0.030 * np.maximum(0, y - 14)
+    z = -0.060 * np.maximum(0, -y - 5.2) - 0.22 * np.maximum(0, -y - 11.0) + 0.030 * np.maximum(0, y - 14)
     k = np.clip((np.abs(x) - 1.8) / 4.0, 0, 1) * np.clip((y + 7) / 5, 0, 1)
     return z + k * (0.16 * np.sin(x * 0.55 + 0.4 * np.sin(y * 0.3)) * np.sin(y * 0.42 + 1.0) + 0.10 * np.clip(np.abs(x) - 3, 0, 9) * 0.35)
 
@@ -211,9 +211,14 @@ def mats():
     m["koa"] = D.mat("o_koa", (0.120, 0.050, 0.024), 0.34, (0.060, 0.024, 0.012), 16, 0.3)
     m["wrap"] = D.mat("o_wrap", (0.090, 0.066, 0.044), 0.95, (0.030, 0.022, 0.016), 60, 0.9)
     m["tooth"] = D.mat("o_tooth", (0.62, 0.55, 0.42), 0.35, (0.50, 0.42, 0.30), 40)
-    m["silver"] = D.mat("o_silver", (0.520, 0.510, 0.490), 0.42, (0.360, 0.355, 0.345), 30)
+    m["silver"] = D.mat("o_silver", (0.700, 0.725, 0.750), 0.42, (0.520, 0.540, 0.565), 30)
     m["silver"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.5
     m["cotton"] = _print()
+    nt = m["cotton"].node_tree                                  # old cotton, washed often: next to it her face can be read
+    p = nt.nodes["Principled BSDF"].inputs["Base Color"]
+    hs = nt.nodes.new("ShaderNodeHueSaturation")
+    hs.inputs["Value"].default_value = 0.56
+    nt.links.new(p.links[0].from_socket, hs.inputs["Color"]), nt.links.new(hs.outputs["Color"], p)
     m["petal"] = _petal()
     m["hood"] = D.mat("o_hood", (0.060, 0.170, 0.185), 0.97, (0.038, 0.115, 0.130), 130, 0.8)
     m["jean"] = D.mat("o_jean", (0.060, 0.072, 0.105), 0.95, (0.036, 0.044, 0.070), 90, 0.5)
@@ -269,8 +274,8 @@ class Beach:
         co = np.empty(len(self.sand.data.vertices) * 3, np.float32)
         self.sand.data.vertices.foreach_get("co", co)
         co = co.reshape(-1, 3)
-        q = np.maximum(np.abs(co[:, 0] - LX + 0.075) / 0.875, np.abs(co[:, 1] - LY + 0.325) / 1.425)
-        co[:, 2] -= 0.075 * np.clip((0.985 - q) / 0.06, 0, 1)
+        q = np.maximum(np.abs(co[:, 0] - LX + 0.265) / 1.065, np.abs(co[:, 1] - LY + 0.15) / 1.60)
+        co[:, 2] -= 0.075 * np.clip((0.83 - q) / 0.10, 0, 1)
         k.data.foreach_set("co", co.ravel())
         self.sea = U.sea(m)
         self.water = bpy.data.objects["u_water"]
@@ -381,7 +386,7 @@ class Beach:
         """A point of the way down the mountain, 0 at the ridge, 1 where the trees begin."""
         u = np.asarray(u, float)
         y = 132 - 60 * u ** 0.92
-        x = 24 * np.cos(2.1 * u * PI + 0.35) * (1 - u) ** 0.65 * 0.95 + 4 * np.sin(u * 17) * (1 - u)
+        x = 3 + 17 * np.cos(3.0 * u * PI + 0.35) * (1 - 0.72 * u) + 2.5 * np.sin(u * 17) * (1 - u)
         return np.stack([x, y - 0.6, self.peak(x, y) + 2.2], -1)
 
 
@@ -429,15 +434,15 @@ def patches(m):
     out = []
     for q in range(2):
         def f(u, v, q=q):
-            x, y = LX - 0.95 + 1.75 * u, LY - 1.75 + 2.85 * v
-            e = np.minimum(np.minimum(u, 1 - u) * 1.75, np.minimum(v, 1 - v) * 2.85)
+            x, y = LX - 1.33 + 2.13 * u, LY - 1.75 + 3.20 * v
+            e = np.minimum(np.minimum(u, 1 - u) * 2.13, np.minimum(v, 1 - v) * 3.20) + 0.045 * V.nz(x, y, 3.0, 8)
             z = dent(x, y) + 0.0055 * V.nz(x, y, 7.0, 3) + 0.0022 * V.nz(x, y, 22.0, 5)
             if q:
                 for X, Y, a, sd in PRINTS:
                     dx, dy = x - X, y - Y
-                    z = z + _press(_sole(-dx * C(a) - dy * S(a), dx * S(a) - dy * C(a), 0.226, sd), 0.0170, 0.52)
-            return x, y, 0.006 + z - 0.022 * np.clip(1 - e / 0.14, 0, 1) ** 2
-        n = (330, 540) if q == 0 else (560, 910)
+                    z = z + _press(_sole(-dx * C(a) - dy * S(a), dx * S(a) - dy * C(a), 0.226, sd), 0.0165, 0.36)
+            return x, y, 0.0045 + z - 0.016 * np.clip(1 - e / 0.32, 0, 1) ** 2
+        n = (400, 600) if q == 0 else (680, 1020)
         out.append(V.grid(f"o_patch{q}", *n, f, m["sand"]))
     return out
 
@@ -706,11 +711,11 @@ class Marcher(W.Logger):
             q = d.to_track_quat("Z", "Y").to_matrix().to_4x4()
             self.spear.matrix_world = tr(Vector(at) if at is not None else g - d * 1.02) @ q
         if torch:
-            g = T @ Vector((0.300, -0.250, 1.205 - low))
+            g = T @ Vector((0.345, -0.235, 1.060 - low))
             d = (R3 @ Vector((0.10, -0.16 + 0.03 * S(t * 1.3 + ph), 1.0))).normalized()
             arms[1] = self.clasp(T, 1, g, d, (-0.25, 0.2, 0.0), hint=(0.8, 0.7, -0.5))
-            self.torch.matrix_world = tr(g - d * 0.42) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
-            self.tip = g + d * (TL - 0.42 - 0.035)
+            self.torch.matrix_world = tr(g - d * 0.34) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
+            self.tip = g + d * (TL - 0.34 - 0.035)
         for i in (0, 1):
             if arms[i] is None:
                 arms[i] = ("swing", 0.0)
@@ -764,6 +769,84 @@ class Torches(U.Fires):
 
 
 # ---------------------------------------------------------------- your grandmother
+def _silver(y, mat, seed=9):
+    """Silver hair combed back into a bun, grown on her own head: it follows the skull and stops at the hairline."""
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([tuple(q) for q in y.v], [tuple(f.vertices) for f in y.f.data.polygons])
+    c0 = Vector((0, 0.004, 0.012))
+    ax = Vector((0, 0.86, -0.50)).normalized()
+    e1 = Vector((1, 0, 0))
+    e2 = ax.cross(e1)
+    line = np.array(((-0.20, 0.082), (-0.066, 0.078), (-0.060, 0.050), (-0.050, 0.012), (-0.040, -0.016), (-0.018, -0.031), (0.010, -0.020), (0.030, -0.048), (0.044, -0.082), (0.20, -0.086)))
+    r = np.random.default_rng(seed)
+    tb = r.normal(size=64)
+
+    def field(yy, zz):                                          # metres inside the hair, seen from the side
+        best, sg = 9.0, 1.0
+        for a, b in zip(line, line[1:]):
+            d = b - a
+            u = min(1.0, max(0.0, ((yy - a[0]) * d[0] + (zz - a[1]) * d[1]) / (d @ d)))
+            q = math.hypot(yy - a[0] - u * d[0], zz - a[1] - u * d[1])
+            if q < best:
+                best, sg = q, 1.0 if d[0] * (zz - a[1]) - d[1] * (yy - a[0]) > 0 else -1.0
+        return best * sg
+
+    def wave(ph):                                               # combed locks, all running to the bun
+        i = ph / (2 * PI) * 64
+        k = int(i) % 64
+        f = i - int(i)
+        return (tb[k] * (1 - f) + tb[(k + 1) % 64] * f)
+
+    I, J = 92, 620
+    vs, sf = [], np.zeros((I, J))
+    R_ = np.zeros((I, J))
+    for i in range(I):
+        th = PI * (0.03 + 0.955 * i / (I - 1))
+        for j in range(J):
+            ph = 2 * PI * j / J + 0.10 * S(2 * th)
+            d = ax * C(th) + (e1 * C(ph) + e2 * S(ph)) * S(th)
+            hit, *_ = bvh.ray_cast(c0 + d * 0.5, -d)
+            hit = hit or c0 + d * 0.09
+            q = field(hit.y, hit.z)
+            sf[i, j] = q
+            on = min(1.0, max(0.0, q / 0.014)) * min(1.0, 3.0 * S(th))
+            h = float(np.interp(q, (-0.030, -0.006, 0.0, 0.007, 0.020, 0.045), (-0.012, -0.006, -0.0012, 0.0052, 0.0100, 0.0125))) + on * (0.0011 * S(ph * 62 + 3 * S(ph * 5)) + 0.0013 * wave(ph))
+            R_[i, j] = (hit - c0).length + h
+            vs.append(c0 + d * R_[i, j])
+    ok = sf > -0.016
+    fs = [(i * J + j, i * J + (j + 1) % J, (i + 1) * J + (j + 1) % J, (i + 1) * J + j) for i in range(I - 1) for j in range(J) if ok[i, j] or ok[i + 1, j] or ok[i, (j + 1) % J]]
+    out = [E.solid("tu_hair", [tuple(v) for v in vs], fs, mat, y.f)]
+    V_ = np.array([tuple(v) for v in vs]).reshape(I, J, 3)      # single hairs lying on it
+    P = []
+    for _ in range(1100):
+        j = int(r.integers(J))
+        i1 = int(np.argmax(sf[:, j] < 0.001)) or I - 1
+        ii = np.linspace(2, max(4, i1 - r.uniform(0, 3)), 22)
+        k = ii.astype(int).clip(0, I - 2)
+        f = (ii - k)[:, None]
+        q = V_[k, j] * (1 - f) + V_[k + 1, j] * f
+        n = q - np.array(c0)
+        P.append(q + n / np.linalg.norm(n, axis=1)[:, None] * (0.0006 + 0.0016 * r.random()) * np.sin(np.linspace(0, PI, 22))[:, None])
+    out.append(E.ribbons("tu_hairs", np.array(P), np.full(22, 0.00042), mat, y.f))
+    at = V_[0].mean(0) + np.array(ax) * 0.003                   # the bun, a coil
+    Q = ax.to_track_quat("Y", "Z").to_matrix()
+    rows, cc = [], []
+    N = 130
+    for j in range(N):
+        u = j / (N - 1)
+        a, q = 4.6 * PI * u, 0.0330 * (1 - u) + 0.0040
+        cc.append(Vector((q * C(a), 0.002 + 0.022 * u, q * S(a))))
+    for j in range(N):
+        u = j / (N - 1)
+        t_ = (cc[min(N - 1, j + 1)] - cc[max(0, j - 1)]).normalized()
+        yy = Vector((0, 1, 0))
+        xx = yy.cross(t_).normalized()
+        q = 0.0150 * min(1, 0.4 + 6 * u) * (1 - 0.30 * u)
+        rows.append([tuple(Vector(at) + Q @ (cc[j] + (xx * C(a) + yy * S(a)) * q * (1 + 0.055 * S(7 * a + 9 * u * PI)))) for a in [2 * PI * i / 44 for i in range(44)]])
+    out.append(D.loft("tu_hairbun", rows, mat, y.f))
+    return out
+
+
 class Tutu:
     """A small old woman in a long flowered dress, silver hair down her back, a flower behind her ear, no shoes."""
     K = 0.985
@@ -782,7 +865,7 @@ class Tutu:
         P[:, 1] = yy + 0.0065 * nose * np.clip((-yy - 0.095) / 0.02, 0, 1) - 0.0060 * cheek - 0.0022 * mouth
         nt = sk.node_tree
         rp = next(n for n in nt.nodes if n.type == "VALTORGB")
-        rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (0.380, 0.215, 0.130, 1), (0.470, 0.285, 0.180, 1)
+        rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (0.330, 0.182, 0.108, 1), (0.410, 0.238, 0.146, 1)
         for n in nt.nodes:
             if n.type == "MIX" and tuple(round(q, 3) for q in n.inputs["B"].default_value[:3]) == (0.330, 0.105, 0.070):
                 n.inputs["B"].default_value = (0.420, 0.140, 0.092, 1)
@@ -802,10 +885,10 @@ class Tutu:
         y.head.location = g.hc - Vector(y.hc) * s + Vector((0, 0.004, -0.004))
         for o in [o for o in bpy.data.objects if o.name.startswith(("y_", "g_", "yaga")) and o.name not in keep]:
             bpy.data.objects.remove(o)
-        self.hair = R.pinned("tu_hair", g.head, g.hc + Vector((0, 0.004, 0.0)), m["silver"], 9)
+        self.hair = _silver(y, m["silver"])
         rows = []
         n = 150
-        prof = [(0.105, 0.330, 0.290, 0.0), (0.30, 0.292, 0.250, 0.0), (0.60, 0.236, 0.196, 0.0), (0.86, 0.196, 0.158, -0.002), (1.05, 0.178, 0.140, -0.006), (1.16, 0.176, 0.132, -0.008), (1.24, 0.166, 0.104, 0.0), (1.292, 0.118, 0.080, 0.004), (1.322, 0.080, 0.068, 0.004)]
+        prof = [(0.105, 0.285, 0.205, 0.0), (0.30, 0.262, 0.196, 0.0), (0.60, 0.226, 0.176, 0.0), (0.86, 0.196, 0.158, -0.002), (1.05, 0.178, 0.140, -0.006), (1.16, 0.176, 0.132, -0.008), (1.24, 0.166, 0.104, 0.0), (1.292, 0.118, 0.080, 0.004), (1.322, 0.080, 0.068, 0.004)]
         for j in range(96):
             zz = 0.105 + (1.322 - 0.105) * j / 95
             w, d, yc = D.interp(prof, zz)
@@ -814,7 +897,7 @@ class Tutu:
             for i in range(n):
                 a = 2 * PI * i / n
                 f = 1 + fo * (S(a * 11 + 1.6 * noise.noise((C(a), S(a), zz * 1.2))) + 0.7 * noise.noise((C(a) * 2.6, S(a) * 2.6, zz * 1.8)))
-                row.append((C(a) * w * f, yc + S(a) * d * f, zz + (0.012 * S(a * 11 + 0.5) if j == 0 else 0)))
+                row.append((C(a) * w * f, yc + S(a) * d * f, zz + (0.012 * S(a * 11 + 0.5) if j == 0 else 0) - 0.030 * max(0.0, 1 - j / 14) * (0.4 + 0.6 * S(a))))
             rows.append(row)
         self.dress = D.loft("tu_dress", rows, m["cotton"], g.root, cap=False)
         self.dress.modifiers.new("t", "SOLIDIFY").thickness = 0.004
@@ -829,7 +912,7 @@ class Tutu:
             self.sw.append(k)
         for o in g.short:                                       # wide sleeves to the elbow
             o.scale = (1.16, 1.16, 1.55)
-            A.ball("tu_shoulder", (0, 0, -0.006), (0.054, 0.052, 0.046), m["cotton"], o.parent, 24)
+            A.ball("tu_shoulder", (0, 0, -0.002), (0.066, 0.060, 0.056), m["cotton"], o.parent, 24)
         rows = []
         for q, dz in ((0.0, -0.012), (0.004, 0.012), (0.006, 0.028), (0.016, 0.036), (0.022, 0.026)):      # a frill round the neck
             rows.append([(C(a) * (0.060 + q) * (1 + 0.05 * S(13 * a) * q / 0.02), 0.004 + S(a) * (0.058 + q) * (1 + 0.05 * S(13 * a) * q / 0.02), 1.318 + dz) for a in [2 * PI * i / 130 for i in range(130)]])
@@ -874,7 +957,7 @@ class Tutu:
         G = M @ Matrix.Scale(self.K, 4)
         self.g.pose(G, nod=nod, turn=turn, tilt=tilt, hands=[h @ Matrix.Scale(self.K, 4) if h is not None else None for h in hands], hint=hint)
         for e, (x, y, z) in zip(self.feet, feet):
-            e.matrix_world = G @ tr((x, y, z)) @ Matrix.Scale(0.90, 4)
+            e.matrix_world = G @ tr((x, y - 0.075, z)) @ Matrix.Scale(0.94, 4)
         self.y.face(jaw, smile, lids, look)
         self.sw[0].value, self.sw[1].value = sway
 
@@ -900,6 +983,7 @@ def you(m):
         u = j / 15
         rows.append([(C(a) * (0.070 + 0.050 * S(PI * u)) * (1 + 0.06 * noise.noise((C(a) * 2, S(a) * 2, u * 3))), 0.045 + S(a) * (0.060 + 0.045 * S(PI * u)) + 0.045 * u, g.zs + 0.055 - 0.14 * u) for a in [2 * PI * i / 48 for i in range(48)]])
     D.loft("yo_hood", rows, m["hood"], g.root, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.010
+    A.ball("yo_nape", (0, 0.040, g.zs + 0.020), (0.082, 0.062, 0.050), m["hood"], g.root, 28)
     g.look(0, 0, 0.0, 0.0)
     g.k = CK
     return g
@@ -974,7 +1058,7 @@ class Far_:
         self.o = E.solid("o_fars", np.zeros((n * 6, 3)) + (0, 0, -400), [tuple(6 * i + k for k in range(6)) for i in range(n)], em, None, False)
         self.o.visible_shadow = self.o.visible_diffuse = self.o.visible_glossy = False
         a = np.arange(6) * PI / 3
-        self.hex = np.stack([np.cos(a), 0 * a, np.sin(a) * 1.5], -1) * 0.17
+        self.hex = np.stack([np.cos(a), 0 * a, np.sin(a) * 1.5], -1) * 0.13
 
     def set(self, t, head=None, gap=0.0135):
         n = self.N

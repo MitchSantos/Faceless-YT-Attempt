@@ -45,7 +45,7 @@ SHOTS = (("0", "a2-0.30", "hook"), ("a2-0.30", "midnight-0.35", "camp"), ("midni
          ("hand-0.60", "d2-0.35", "hair"), ("d2-0.35", "d3-0.35", "sea"), ("d3-0.35", "except-0.20", "dawn"), ("except-0.20", "end+9", "prints"))
 #          sky low, sky high, strength, mist, moon power, moon colour, moon direction, exposure, mist cards
 NIGHT = ((0.012, 0.062, 0.076), (0.002, 0.009, 0.024), 1.0, (0.011, 0.046, 0.054), 0.55, (0.50, 0.80, 1.0), (-0.45, 0.50, -0.70), 0.75, 1.0)
-DAWN = ((1.00, 0.50, 0.32), (0.20, 0.30, 0.56), 0.85, (0.62, 0.40, 0.36), 2.6, (1.0, 0.70, 0.46), (0.42, 0.86, -0.30), 0.10, 0.6)
+DAWN = ((0.95, 0.42, 0.26), (0.13, 0.21, 0.42), 0.55, (0.36, 0.22, 0.21), 3.0, (1.0, 0.66, 0.42), (0.42, 0.86, -0.30), -0.05, 0.5)
 
 
 def shot(T, t):
@@ -155,7 +155,7 @@ def animate(st, f):
     st.sky(lo, hi, k), BI.mist(mi)
     st.sun.data.energy, st.sun.data.color, st.sun.data.angle = se, scol, 0.03
     st.sun.matrix_world = V3(sdir).to_track_quat("-Z", "Y").to_matrix().to_4x4()
-    st.sc.view_settings.exposure = ex
+    st.sc.view_settings.exposure = ex + (1.75 if w == "prints" else 0.0)
     st.stark.inputs["Emission Strength"].default_value = 0.0 if day else 2.2
     st.stars.hide_render = day
     st.beach.set(t, 0.02 if day else 0.10, (1.0, 0.75, 0.62) if day else (0.12, 0.72, 0.78))
@@ -220,17 +220,12 @@ def animate(st, f):
         fill(st, 0, (-3.0, -5.0, 4.0), (0, 1, 0.6), 2.5, 50, TEAL)
     elif w == "ask1":
         u = t if t < T("rw1") else T("c1") + max(0.0, t - T("b1-0.15"))
-        line(11.4 - SP * (u - T("a4_e+0.25")))
+        line(9.9 - SP * (u - T("a4_e+0.25")))
         near = (O.WX, 7.0, 2)
         fill(st, 0, (2.6, 3.0, 3.0), (-0.5, 8, 0.8), 1.6, 26, TEAL)
     elif w in ("run", "ahead", "ring"):
         near = (1.5, -9.0, 2)
         if w == "run":
-            for i, h in enumerate(st.mine):
-                sd = (-1, 1)[i]
-                q = S(2 * PI * f["step"] / 2 + PI * i)
-                h.set((0.75, 0.78, 0.8, 0.78), 0.6)
-                h.place(CM @ O.B.grip(V3((sd * 0.20, -0.19 + 0.07 * q, -0.52 - 0.10 * q)), V3((-sd * 0.22, 0.75, -0.55)), V3((-sd, 0, 0))))
             fill(st, 0, (0.5, 1.5, 4.0), (1.5, -7, 0), 3.0, 60, TEAL)
         else:
             up = w == "ring"
@@ -251,7 +246,7 @@ def animate(st, f):
         for i, h in enumerate(st.mine):
             sd = (-1, 1)[i]
             h.set((g, g + 0.04, g + 0.07, g + 0.03), 0.2)
-            q = V3((O.LX + sd * 0.215, 3.80, 0.035)) * d + (CM @ V3((sd * 0.24, -0.34, -0.42))) * (1 - d)
+            q = V3((O.LX + sd * 0.165, 3.84, 0.035)) * d + (CM @ V3((sd * 0.24, -0.34, -0.42))) * (1 - d)
             h.place(O.B.grip(q, V3((-sd * 0.16, 1, -0.10 - 0.3 * (1 - d))), V3((0, 0, -1))))
         fill(st, 0, (2.2, 2.4, 1.8), (0.7, 4, 0), 1.2, 9, TEAL)
         fill(st, 1, (-0.2, 5.6, 1.9), (0.7, 3.9, 0), 0.5, 6 + 10 * ease(t, T("lie"), T("shut")), FIRE)
@@ -327,6 +322,7 @@ def animate(st, f):
             if w == "step":
                 fill(st, 0, (2.3, 2.6, 1.2), (0.1, 4.2, 0.2), 0.8, 8, TEAL)
                 fill(st, 1, (0.9, 5.6, 1.6), (0.1, 4.2, 0.2), 0.4, 8, FIRE)
+                fill(st, 2, (1.05, 3.35, 0.32), (0.10, 4.25, 0.04), 0.30, 1.7, (1.0, 0.70, 0.46))
             elif w == "stand":
                 fill(st, 0, (2.0, 2.4, 1.8), (-0.2, 4.4, 1.1), 0.9, 15, TEAL)
                 fill(st, 1, (0.3, 6.0, 2.2), (0.1, 4.2, 1.2), 0.5, 22, FIRE)
@@ -334,8 +330,10 @@ def animate(st, f):
                 fill(st, 0, (1.9, 3.0, 2.0), (0.1, 4.2, 1.35), 0.8, 10, TEAL)
                 fill(st, 1, (0.0, 3.2, 2.1), (0.1, 4.2, 1.35), 0.4, 11, FIRE)
             else:
-                fill(st, 0, (2.2, 3.6, 1.9), (0.1, 4.2, 1.2), 0.9, 10, TEAL)
-                fill(st, 1, (-0.5, 2.9, 1.5), (0.12, 4.2, 1.25), 0.6, 15, FIRE)
+                fill(st, 0, (2.2, 3.6, 1.9), (0.1, 4.2, 1.2), 0.9, 7, TEAL)
+                fill(st, 1, (-0.5, 2.9, 1.5), (0.12, 4.2, 1.25), 0.6, 8, FIRE)
+                fill(st, 2, (0.95, 3.25, 0.30), (0.12, 4.2, 0.03), 0.30, 1.5, (1.0, 0.70, 0.46))
+                fill(st, 3, (0.62, 3.20, 1.22), (0.10, 4.2, 1.44), 0.42, 3.5, (1.0, 0.74, 0.50))
         if w == "her":                                          # you want to look; you keep them shut
             if t < T("look-0.20"):
                 k = 0.60 + 0.06 * S(1.9 * t) + 0.05 * S(4.7 * t)
@@ -383,10 +381,11 @@ def animate(st, f):
         if u > 0:
             v = min(1.0, u)
             st.fl.matrix_world = tr(fx + V3((0.10 * (1 - v), 0.06 * (1 - v), 0.62 * (1 - v * v)))) @ rot(3.0 * (1 - v), 4, "X") @ rot(2.2 * (1 - v), 4, "Y") @ rot(0.6, 4, "Z")
-        fill(st, 0, (2.2, 3.0, 1.6), (0.7, 3.6, 0.15), 0.8, 9, TEAL)
-        fill(st, 1, (-0.7, 4.9, 1.7), (0.7, 3.6, 0.2), 0.4, 14, FIRE)
+        fill(st, 0, (2.2, 3.0, 1.6), (0.7, 3.6, 0.15), 0.8, 13, TEAL)
+        fill(st, 1, (-0.5, 4.9, 1.5), (0.7, 3.6, 0.2), 0.4, 20, FIRE)
+        fill(st, 2, (1.5, 4.3, 1.1), (0.75, 3.55, 0.25), 0.5, 5, FIRE)
     elif w == "sea":
-        y0 = -14.6 - 1.05 * (t - t0)
+        y0 = -18.4 - 1.05 * (t - t0)
         near = (O.WX, -8.0, 2)
         power = 30
         lv = st.beach.water.location.z
@@ -399,7 +398,7 @@ def animate(st, f):
             if deep < 0.02:                                     # the fire goes on burning under the water
                 spots[k] = (0, 0, -400, 1, 0)
                 a_ = min(1.0, max(0.0, 1.0 + (deep + 0.10) * 0.55))
-                st.water[k]((x + 0.05 * S(3 * t + k), y + 0.05 * S(2.3 * t), lv + 0.012), (x, y, lv + 9), 0.75 + 0.35 * (1 - a_), 0.95 * a_ * (1 + 0.15 * S(7 * t + k)))
+                st.water[k]((x + 0.05 * S(3 * t + k), y + 0.05 * S(2.3 * t), lv + 0.012), (x, y, lv + 9), 1.15 + 0.55 * (1 - a_), 1.0 * a_ * (1 + 0.15 * S(7 * t + k)))
             elif k < 10:                                        # its light on the water
                 st.water[k]((x, y - 0.35, lv + 0.010), (x, y, lv + 9), 0.9, 0.10 if y < -11.4 else 0.0)
         # she is the last one, and she looks back
@@ -415,7 +414,7 @@ def animate(st, f):
         fill(st, 0, (0, -9, 6), (0, 0, 0), 5, 60, PINK)
     elif w == "prints":
         st.fl.matrix_world = tr((0.30, 3.93, 0.020)) @ rot(0.6, 4, "Z")
-        fill(st, 0, (-1.4, 3.0, 1.4), (0.2, 4.1, 0), 0.8, 5, PINK)
+        fill(st, 0, (-1.4, 3.0, 0.9), (0.2, 4.1, 0), 0.6, 5, PINK)
     st.fires.set(spots, t, cam, power, near)
     # sparks over the torches
     live = [q for q in spots if q[4] > 0.5]
@@ -462,26 +461,26 @@ def movers(st):
     return out, ("o_", "a_star", "u_water", "f_", "fl", "tu_hair", "h_short", "b_mist", "mdl", "c_", "m0", "m1")
 
 
-ASK1 = look((0.30, 1.75, 1.52), (-0.42, 8.0, 1.12), 31)
+ASK1 = look((0.30, 1.75, 1.52), (-0.38, 8.0, 1.28), 42)
 HER = look((0.80, 3.42, 0.135), (0.20, 4.20, 0.10), 27)
 CAMERA = [
-    (0, *look((0.82, 3.16, 0.20), (-0.62, 4.55, 0.26), 27)), ("late", *look((0.82, 3.18, 0.21), (-0.62, 4.45, 0.42), 27)), ("donot-0.12", *look((0.82, 3.20, 0.22), (-0.62, 4.35, 0.86), 27)),
+    (0, *look((1.02, 3.00, 0.24), (-0.62, 5.05, 1.02), 23)), ("late", *look((0.94, 3.10, 0.23), (-0.62, 4.75, 1.10), 24)), ("donot-0.12", *look((0.86, 3.18, 0.22), (-0.62, 4.45, 1.18), 26)),
     ("donot+0.20", *look((0.80, 3.24, 0.21), (0.50, 3.92, 0.00), 27)), ("a2-0.30", *look((0.80, 3.26, 0.20), (0.50, 3.92, 0.00), 28)),
-    ("a2-0.30", *look((5.6, -4.6, 1.55), (-0.5, 3.4, 1.75), 25, "cut")), ("midnight-0.35", *look((4.9, -3.9, 1.45), (-0.5, 3.4, 1.70), 26)),
+    ("a2-0.30", *look((3.2, -6.6, 1.55), (0.25, 3.4, 2.15), 25, "cut")), ("midnight-0.35", *look((2.7, -5.7, 1.45), (0.20, 3.4, 2.05), 26)),
     ("midnight-0.35", *look((0.16, -0.55, 0.66), (-0.12, 3.0, 1.05), 22, "cut")), ("horn+0.1", *look((0.13, -0.40, 0.68), (-0.10, 3.0, 1.12), 23)), ("a3-0.30", *look((0.06, -0.10, 0.76), (0.0, 3.0, 1.22), 25)),
-    ("a3-0.30", *look((1.5, -2.0, 1.6), (4.0, 100, 27), 38, "cut")), ("none-0.30", *look((1.5, -1.2, 1.6), (2.5, 100, 23), 43)),
-    ("none-0.30", *look((0.78, 6.10, 0.20), (-0.60, 6.62, 0.24), 31, "cut")), ("a4-0.25", *look((0.74, 6.05, 0.13), (-0.60, 6.62, 0.14), 34)),
+    ("a3-0.30", *look((0.4, 3.4, 1.7), (3.0, 100, 27), 40, "cut")), ("none-0.30", *look((0.4, 4.4, 1.7), (3.0, 100, 24), 45)),
+    ("none-0.30", *look((1.75, 5.35, 0.42), (-0.60, 6.62, 0.46), 38, "cut")), ("a4-0.25", *look((1.62, 5.42, 0.26), (-0.60, 6.62, 0.27), 44)),
     ("a4-0.25", *look((0.62, 3.6, 0.80), (-0.45, 9.0, 1.42), 38, "cut")), ("path-0.35", *look((0.55, 3.9, 0.74), (-0.45, 9.0, 1.46), 40)),
     ("path-0.35", *look((1.15, -4.3, 2.25), (-0.18, 6, 0.95), 29, "cut")), ("a4_e+0.25", *look((1.05, -3.9, 2.00), (-0.18, 6, 1.00), 31)),
-    ("a4_e+0.25", *ASK1, "cut"), ("c1", *ASK1), ("w1", *ASK1), ("run-0.25", *look((0.32, 1.72, 1.50), (-0.40, 8.0, 1.10), 31)),
+    ("a4_e+0.25", *ASK1, "cut"), ("c1", *ASK1), ("w1", *ASK1), ("run-0.25", *look((0.32, 1.72, 1.50), (-0.36, 8.0, 1.26), 42)),
     ("run-0.25", *look((1.50, 0.6, 1.50), (1.55, -10, 0.55), 24, "cut")), ("run", *look((1.50, 0.0, 1.48), (1.55, -10, 0.55), 24)), ("never-0.1", *look((1.52, -4.9, 1.46), (1.55, -11, 0.75), 24)), ("never+0.10", *look((1.52, -5.5, 1.46), (1.55, -11, 0.80), 24)),
     ("never+0.10", *look((1.52, -5.6, 1.46), (1.50, -9.5, 1.45), 25, "cut")), ("never+0.7", *look((1.52, -6.15, 1.42), (1.50, -9.5, 1.50), 25)), ("got1", *look((1.52, -5.95, 1.40), (1.50, -9.5, 1.50), 26)),
     ("got1", *look((1.50, -7.45, 0.42), (1.45, -9.45, 1.62), 22, "cut")), ("rw1", *look((1.50, -7.60, 0.38), (1.45, -9.45, 1.66), 22)),
-    ("rw1", "@c1", "cut"), ("b1", "@c1"), ("lie-0.30", *look((0.44, 1.95, 1.50), (-0.30, 8.0, 1.05), 32)),
+    ("rw1", "@c1", "cut"), ("b1", "@c1"), ("lie-0.30", *look((0.44, 1.95, 1.50), (-0.28, 8.0, 1.20), 42)),
     ("lie-0.30", *look((0.72, 2.30, 1.48), (0.30, 6.0, 0.70), 26, "cut")), ("lie+0.10", *look((0.76, 2.60, 1.10), (0.62, 4.6, 0.10), 26)), ("lie+0.62", *look((0.79, 3.24, 0.24), (0.74, 4.02, 0.00), 26)), ("lie+0.95", *look((0.79, 3.26, 0.205), (0.74, 4.02, 0.00), 26)), ("closer-1.40", *look((0.79, 3.27, 0.20), (0.74, 4.02, 0.01), 27)),
     ("closer-1.40", *look((1.95, 2.72, 0.42), (0.15, 4.35, 0.26), 29, "cut")), ("stop-0.15", *look((1.82, 2.84, 0.34), (0.15, 4.35, 0.24), 31)),
-    ("stop-0.15", *look((1.40, 3.18, 0.17), (-0.25, 4.30, 0.17), 36, "cut")), ("v1-0.25", *look((1.32, 3.24, 0.15), (-0.25, 4.30, 0.17), 38)),
-    ("v1-0.25", *look((-1.52, 5.05, 2.36), (0.55, 3.45, 0.42), 27, "cut")), ("b3-0.25", *look((-1.40, 4.98, 2.30), (0.55, 3.45, 0.44), 29)),
+    ("stop-0.15", *look((1.78, 3.50, 0.40), (0.02, 4.12, 0.30), 29, "cut")), ("v1-0.25", *look((1.66, 3.55, 0.36), (0.02, 4.12, 0.28), 31)),
+    ("v1-0.25", *look((-1.72, 4.88, 2.30), (0.48, 3.32, 0.40), 26, "cut")), ("b3-0.25", *look((-1.60, 4.80, 2.24), (0.50, 3.32, 0.40), 28)),
     ("b3-0.25", *look((1.62, 3.42, 0.20), (0.02, 4.35, 0.24), 34, "cut")), ("v2-0.25", *look((1.50, 3.48, 0.17), (0.02, 4.30, 0.22), 36)),
     ("v2-0.25", *look((0.95, 2.05, 0.92), (-0.24, 4.38, 1.22), 29, "cut")), ("b4-0.25", *look((0.88, 2.20, 0.94), (-0.24, 4.38, 1.24), 30)),
     ("b4-0.25", *look((0.86, 3.42, 1.50), (0.08, 4.24, 1.36), 40, "cut")), ("b4_e+0.20", *look((0.72, 3.50, 1.46), (0.08, 4.24, 1.38), 44)),
@@ -489,9 +488,9 @@ CAMERA = [
     ("because-0.20", *look((0.98, 3.02, 0.74), (0.08, 4.22, 1.20), 29, "cut")), ("got2", *look((0.94, 3.08, 0.74), (0.06, 4.22, 1.22), 31)),
     ("got2", *look((1.05, -0.10, 1.45), (-0.25, -6.0, 0.72), 34, "cut")), ("rw2", *look((1.00, -0.45, 1.42), (-0.25, -6.4, 0.72), 35)),
     ("rw2", "@c2", "cut"), ("d1-0.15", "@c2"), ("hand-0.60", *HER),
-    ("hand-0.60", *look((1.62, 4.12, 0.60), (0.62, 3.62, 0.24), 38, "cut")), ("d2-0.35", *look((1.54, 4.10, 0.56), (0.60, 3.64, 0.23), 40)),
+    ("hand-0.60", *look((1.80, 4.30, 0.66), (0.70, 3.50, 0.27), 38, "cut")), ("d2-0.35", *look((1.70, 4.26, 0.60), (0.69, 3.53, 0.25), 40)),
     ("d2-0.35", *look((1.75, -0.6, 2.25), (-0.55, -14, -0.10), 30, "cut")), ("d3-0.35", *look((1.45, -1.9, 2.05), (-0.55, -15, -0.05), 32)),
-    ("d3-0.35", *look((-1.9, 2.6, 1.95), (0.6, -10, 0.30), 26, "cut")), ("except-0.20", *look((-1.5, 1.5, 1.80), (0.6, -10, 0.25), 27)),
+    ("d3-0.35", *look((-3.2, 5.2, 2.05), (0.2, -10, 0.55), 26, "cut")), ("except-0.20", *look((-2.7, 4.2, 1.90), (0.2, -10, 0.50), 27)),
     ("except-0.20", *look((1.55, 2.55, 1.50), (0.70, 3.30, 0.0), 30, "cut")), ("two+0.35", *look((1.02, 3.10, 1.02), (0.22, 4.05, 0.0), 32)), ("right+0.4", *look((0.84, 3.38, 0.80), (0.18, 4.14, 0.0), 35)), ("end", *look((0.72, 3.52, 0.66), (0.18, 4.14, 0.0), 37)),
 ]
 
@@ -501,8 +500,30 @@ EP = dict(
     choices=[dict(id="c1", title="WHAT DO YOU DO?", a="RUN", b="LIE FACE DOWN", wrong="a", rewind="rw1", again="b1-0.15"),
              dict(id="c2", title="WHAT DO YOU DO?", a="LOOK AT HER", b="KEEP YOUR EYES SHUT", wrong="a", rewind="rw2", again="d1-0.15")],
     pairs=[("tu", "m0"), ("tu", "torch0"), ("tu", "spear0"), ("tu", "you"), ("m0", "you"), ("spear0", "you"), ("torch0", "m0"), ("spear0", "m0"), ("spear0", "cape0"), ("torch0", "cape0"), ("spear1", "cape0"), ("m0", "m1"), ("m1", "m0"), ("spear0", "m1"), ("torch1", "cape0"), ("m0", "cape0"), ("old", "you"), ("spear0", "m2"), ("spear1", "m3"), ("spear2", "m4")],
-    mix=[],
-    sound=dict(drone=[(0, 0.8), ("end", 0.8)], booms=[], heart=[]),
+    mix=[
+        # the sea is always there
+        ("loch_shore", 0, "a2-0.30", 0.42, dict(fade=0.05, fadein=0.02)), ("loch_shore", "a2-0.30", "midnight-0.35", 0.62, dict(fade=0.05, fadein=0.05, start=3.0)), ("loch_shore", "midnight-0.35", "a3-0.30", 0.34, dict(fade=0.05, start=7.0, lp=900)),
+        ("loch_shore", "a3-0.30", "run-0.25", 0.36, dict(fade=0.05, start=1.0)), ("loch_shore", "run-0.25", "rw1", 0.85, dict(fade=0.05, fadein=0.05, start=5.0)), ("loch_shore", "b1-0.15", "got2", 0.36, dict(fade=0.05, start=2.0)),
+        ("loch_shore", "got2", "rw2", 0.70, dict(fade=0.05, start=8.0)), ("loch_shore", "d1-0.15", "d2-0.35", 0.34, dict(fade=0.05, start=4.0)), ("loch_shore", "d2-0.35", "d3-0.35", 0.72, dict(fade=0.05, start=6.0)), ("loch_shore", "d3-0.35", "end", 0.52, dict(fade=0.9, start=1.0)),
+        # the drums: far, closer, on top of you; and then not at all
+        ("pahu_near", 0, "donot+0.05", 0.30, dict(fade=0.35, fadein=0.01)), ("pahu_far", "donot-0.10", "a2-0.10", 0.20, dict(fade=0.25, fadein=0.15)),
+        ("pahu_far", "horn+1.4", "a4-0.25", 0.26, dict(fade=0.10, fadein=1.2)), ("pahu_near", "a4-0.25", "path-0.35", 0.27, dict(fade=0.05, fadein=0.03)), ("pahu_far", "path-0.35", "c1", 0.36, dict(fade=0.05, fadein=0.03)), ("pahu_near", "c1", "c1_e", 0.17, dict(fade=0.05, fadein=0.05)),
+        ("pahu_near", "c1_e", "never+0.05", 0.30, dict(fade=0.08, fadein=0.03)), ("pahu_near", "got1", "got1+1.60", 0.34, dict(fade=0.02, fadein=0.01)),
+        ("pahu_near", "b1-0.15", "lie-0.30", 0.20, dict(fade=0.05)), ("pahu_near", "lie-0.30", "stop+0.12", 0.33, dict(fade=0.02, fadein=0.05)),
+        ("pahu_near", "got2", "got2+1.70", 0.36, dict(fade=0.02, fadein=0.01)), ("pahu_near", "start-0.10", "walk+0.6", 0.28, dict(fade=1.2, fadein=0.02)), ("pahu_far", "walk-0.2", "d3-0.35", 0.30, dict(fade=1.6, fadein=1.0)),
+        # the shell horn
+        ("conch", "horn+0.05", "a3+0.9", 0.36, dict(loop=False, fade=0.6)), ("conch", "never+0.16", "got1+1.55", 0.40, dict(loop=False, fade=0.05, fadein=0.02, start=0.30, rate=0.92)), ("conch", "d2-0.30", "d2+4.6", 0.30, dict(loop=False, fade=1.0)),
+        # feet and fire
+        ("bare_steps", 0, "a2-0.30", 0.62, dict(fade=0.05)), ("hearth", 0, "a2-0.30", 0.85, dict(fade=0.05, fadein=0.02)), ("bare_steps", "none-0.30", "a4-0.25", 0.85, dict(fade=0.05)), ("many_steps", "a4-0.25", "path-0.35", 0.50, dict(fade=0.05)), ("hearth", "a4-0.25", "path-0.35", 1.0, dict(fade=0.05)),
+        ("snow_run", "run-0.20", "never+0.25", 0.62, dict(fade=0.15, fadein=0.03)), *[("candle_flare", f"never+{0.10 + 0.13 * k:.2f}", f"never+{1.5 + 0.13 * k:.2f}", 0.34, dict(loop=False, fadein=0.004)) for k in range(5)], ("hearth", "never+0.3", "got1+1.60", 1.0, dict(fade=0.03, fadein=0.2)),
+        ("body_fall", "lie+0.28", "lie+2.0", 0.42, dict(loop=False, fadein=0.01, rate=1.1)), ("many_steps", "lie+0.6", "stop+0.14", 0.60, dict(fade=0.06, fadein=0.6, start=2.0)), ("hearth", "closer-1.40", "d2-0.35", 1.15, dict(fade=0.10, fadein=0.4)),
+        ("bare_steps", "b3-0.20", "know-0.50", 0.80, dict(fade=0.12, fadein=0.03, start=0.4)), ("breath_in", "crying-0.15", "crying+1.0", 0.30, dict(loop=False, fade=0.2)), ("bare_steps", "got2", "got2+1.70", 0.55, dict(fade=0.03)),
+        ("comb_hair", "hand-0.02", "once+0.40", 0.62, dict(loop=False, fade=0.2, fadein=0.05, rate=0.82, lp=2600)), ("many_steps", "start+0.1", "sea+0.8", 0.45, dict(fade=1.0, fadein=0.3)),
+        ("dawn", "d3-0.35", "end", 0.55, dict(fade=0.9, fadein=0.5)),
+    ],
+    sound=dict(drone=[(0, 0.7), ("a2", 0.25), ("horn", 0.5), ("a3", 0.6), ("none", 0.7), ("a4", 0.8), ("path", 0.9), ("c1", 0.9), ("w1", 1.0), ("never", 1.1), ("got1", 1.2), ("rw1", 0.1), ("b1", 0.6), ("lie", 0.8), ("closer", 1.1), ("stop+0.10", 1.2), ("stop+0.20", 0.35),
+                      ("v1", 0.8), ("b3", 0.5), ("v2", 0.35), ("b4", 0.25), ("c2", 0.8), ("w2", 0.5), ("come", 0.8), ("got2", 0.9), ("rw2", 0.1), ("d1", 0.5), ("hand-0.4", 0.15), ("d2", 0.5), ("sea", 0.35), ("d3", 0.12), ("except", 0.10), ("two", 0.45), ("end", 0.2)],
+               booms=[("donot+0.16", 0.42), ("never+0.12", 0.32), ("got1", 0.34), ("stop+0.15", 0.32), ("v1-0.25", 0.34), ("died+0.10", 0.24), ("got2", 0.30), ("two+0.02", 0.40)], heart=[("c1", "c1_e"), ("shut", "stop"), ("c2", "c2_e")], sting=[]),
     say=[
         dict(id="a1", text="If you ever hear drums on a beach in Hawaii, late at night... do not look up.", pre=0.35, post=0.6, marks={"drums": "drums", "beach": "beach", "late": "late", "donot": "do"}),
         dict(id="a2", text="You're camping by yourself, on the beach where your grandma grew up. And around midnight, you hear a shell horn.", post=0.8, marks={"camping": "camping", "grandma": "grandma", "midnight": "midnight", "horn": "horn"}),
