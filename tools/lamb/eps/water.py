@@ -143,7 +143,7 @@ EP = dict(
         ("b7-0.3", "jesus", dict(x=1.12, y=0.32, face="@peter", armR="down", armL="reach", joy=0.3), 0.6),
         ("m:caught-0.2", "peter", dict(z=SEA, lean=0.0, sad=0.5), 0.8),
         ("m:doubt-0.5", "jesus", dict(armL="down", joy=0.6), 0.4),
-        ("m:doubt", "peter", dict(sad=0.4, armR="down", head=(-0.2, 0, 0)), 0.4),
+        ("m:doubt", "peter", dict(sad=0.4, armR=(-0.35, 0.45), head=(-0.2, 0, 0)), 0.4),
         # back in the boat: the wind stops; they worship
         seat("peter", "b8", face=PI2 - 0.4, sad=0.0, head=(0, 0, 0), joy=0.5),
         ("b8", "jesus", dict(x=BOAT[0] + 1.2, y=BOAT[1], z=SEAT_Z, kneel=0.8, face=-PI2 + 0.3, joy=0.7), 0.05),

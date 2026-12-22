@@ -79,10 +79,10 @@ EP = dict(
         # the three everybody knows... and then more of them
         ("m:never-0.15", "d", dict(s=1.0), 0.05), ("m:never-0.15", "e", dict(s=1.0), 0.05),
         ("m:never-0.1", "d", dict(x=ROW["d"][0]), 0.9), ("m:never-0.1", "e", dict(x=ROW["e"][0]), 0.9),
-        ("m:never+0.8", "d", dict(face=0.15, joy=0.9, armR="up"), 0.4), ("m:never+0.8", "e", dict(face=-0.15, joy=0.9, armL="up"), 0.4),
+        ("m:never+0.8", "d", dict(face=0.15, joy=0.9, armL="up"), 0.4), ("m:never+0.8", "e", dict(face=-0.15, joy=0.9, armR="up"), 0.4),
         ("m:never+0.3", "b", dict(face="@d", head=(0, 0, 0)), 0.35), ("m:never+0.35", "c", dict(face="@e"), 0.35), ("m:never+0.6", "a", dict(head=(0, 0, 0.5)), 0.3), ("m:never+1.1", "a", dict(head=(0, 0, -0.5)), 0.4),
         # (cut) the caravan, following the star
-        ("b1", "a", dict(head=(0, 0, 0)), 0.04), ("b1", "d", dict(armR="down", s=1.0), 0.04), ("b1", "e", dict(armL="down", s=1.0), 0.04),
+        ("b1", "a", dict(head=(0, 0, 0)), 0.04), ("b1", "d", dict(armL="down", s=1.0), 0.04), ("b1", "e", dict(armR="down", s=1.0), 0.04),
         *caravan("b1", 0.2, 0.04), ("b1", "star", dict(x=1.5, y=2.6, z=2.75), 0.04), *caravan("b1+0.05", 2.4, "b2-0.02"),
         ("m:seen-0.2", "a", dict(armR=(-2.2, 0.15), head=(-0.35, 0, 0), joy=0.8), 0.5), ("m:seen", "c", dict(head=(-0.35, 0, 0), joy=0.6), 0.5), ("m:seen", "b", dict(head=(-0.35, 0, 0), joy=0.6), 0.5),
         # (cut) Herod's hall

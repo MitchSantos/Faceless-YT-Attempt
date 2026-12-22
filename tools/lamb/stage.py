@@ -75,7 +75,7 @@ def pop(t, t0, d=0.35):
 
 
 ARMS = {  # (forward, out) shoulder angles, radians
-    "down": (0.1, 0.12), "pray": (-1.1, 0.25), "open": (-0.45, 0.65), "point": (-1.25, 0.25),
+    "down": (0.1, 0.16), "pray": (-1.1, -0.36), "open": (-0.45, 0.65), "point": (-1.25, 0.25),
     "up": (-2.7, 0.3), "reach": (-1.0, 0.12), "hug": (-1.15, -0.32), "carry": (-0.8, -0.05),
     "shoulder": (-2.2, 0.5), "sling": (-2.9, 0.2), "hold": (-0.7, 0.1), "back": (0.5, 0.15), "hips": (0.35, 0.5),
 }
@@ -193,6 +193,7 @@ def person(mats, name, robe, skin, cloth=None, beard=False, sash=None, mantle=No
         hand = W.ball((0, 0, -0.39), 0.06, skin_m, seg=20, name=name + "_hand")
         hands[k] = hand
         sh[k] = empty(name + "_sh" + k, [arm, hand], (sx * 0.2, 0, -0.02))
+        sh[k].rotation_mode = "YXZ"
     torso = empty(name + "_torso", parts + [head, sh["L"], sh["R"]], (0, 0, h))
     tilt = empty(name + "_tilt", [robe_o, torso])     # lying down rotates here, about the feet
     root = empty(name, [tilt])
@@ -219,7 +220,7 @@ def pose_person(p, c, t, seed):
     sw = 0.35 * math.sin(t * math.pi * 2 * 1.6) * walk
     wave = c["wave"] * 0.35 * math.sin(t * 9.0)
     aL, aR = c["armL"], c["armR"]
-    p["sh"]["L"].rotation_euler = (aL[0] + sw, -aL[1], 0)
+    p["sh"]["L"].rotation_euler = (aL[0] + sw, aL[1], 0)          # first outwards, then forwards; the two sides mirror each other
     p["sh"]["R"].rotation_euler = (aR[0] - sw, -aR[1] - wave, 0)
     ph = (t + seed) % 3.7
     bl = 0.15 if ph < 0.09 else 1.0
@@ -256,7 +257,7 @@ class Track:
         for t0, dur, vals in self.keys:
             if t < t0:
                 break
-            k = smooth((t - t0) / dur) if dur > 0 else 1.0
+            k = smooth((t - t0) / dur) if dur > 0.06 else 1.0     # up to a frame long = a cut: no halfway frame
             for ch, v in vals.items():
                 v = resolve(v, t)
                 if isinstance(v, str) and ch != "hold":
@@ -447,6 +448,10 @@ class Stage:
             if c["walk"] is None:   # walking is automatic while moving across the ground
                 c2 = tr.at(max(0.0, t - 0.1), facing(name))
                 sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
+                if sp > 3.0 or c2["s"] < 0.1 <= c["s"]:      # put in place on a cut: go by where they walk next
+                    c2 = tr.at(t + 0.1, facing(name))
+                    sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
+                    sp = 0.0 if sp > 3.0 else sp
                 c["walk"] = min(1.0, sp / 0.6) if sp > 0.05 else 0.0
             self.state[name] = c
         if self.ep.get("push", True):
@@ -592,20 +597,22 @@ class Stage:
                 continue
             for side, sx in (("L", -1), ("R", 1)):
                 e, M = a["sh"][side], a["torso"].matrix_world
-                full, rest = Vector(e.rotation_euler), Vector((0.1, -0.12, 0))
+                full, rest = Vector(e.rotation_euler), Vector((0.1, -0.16 * sx, 0))
 
                 def worst(k):
                     r = rest.lerp(full, k)
-                    R = Euler(r).to_matrix()
+                    R = Euler(r, "YXZ").to_matrix()
                     pts = [M @ (e.location + R @ Vector((0, 0, -u))) for u in (0.41, 0.30, 0.18)]
                     return max(deep(p, m) - 0.05 * j for j, p in enumerate(pts) for m in others)
-                if worst(1.0) <= 0.004:
+                d1 = worst(1.0)
+                if d1 <= 0.004:
                     continue
                 lo, hi = 0.0, 1.0
                 for _ in range(8):
                     mid = (lo + hi) / 2
                     lo, hi = (mid, hi) if worst(mid) <= 0.004 else (lo, mid)
-                e.rotation_euler = Euler(rest.lerp(full, lo))
+                w = smooth(max(0.0, 1.0 - (d1 - 0.004) / 0.09))        # blocked eases into free: the arm never snaps
+                e.rotation_euler = Euler(rest.lerp(full, lo).lerp(full, w), "YXZ")
 
     def target(self, tgt, t, t0, t1):
         if isinstance(tgt, str):

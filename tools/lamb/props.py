@@ -644,3 +644,69 @@ def p_hall(m, rng, W, kit, n, w=3.4, d=2.7, h=2.35):
             o.append(kit.box(n + "_foot", (x, y, 0.05), (0.34, 0.34, 0.10), m["marble"], 0.02))
             o.append(kit.box(n + "_cap", (x, y, h - 0.03), (0.34, 0.34, 0.10), m["marble"], 0.02))
     return o
+
+
+def p_gate(m, rng, W, kit, n, w=5.0, h=1.75, op=1.04, spring=1.02, d=0.46):
+    """The city wall of Jerusalem with an arched gate you can walk through, two towers, and roofs behind it."""
+    o, r = [], op / 2
+    for sx in (-1, 1):
+        L = w / 2 - r
+        o.append(kit.box(n + "_wall", (sx * (r + L / 2), 0, h / 2), (L, d, h), m["wall"], 0.03))
+        x = sx * (r + 0.46)
+        o.append(kit.box(n + "_tower", (x, -0.06, 1.12), (0.62, d + 0.26, 2.24), m["wall2"], 0.04))
+        o.append(kit.box(n + "_towertop", (x, -0.06, 2.27), (0.74, d + 0.38, 0.10), m["wall"], 0.02))
+        for i in range(3):
+            o.append(kit.box(n + "_merlon", (x - 0.25 + 0.25 * i, -0.06 - (d + 0.30) / 2, 2.39), (0.15, 0.12, 0.16), m["wall"], 0.02))
+        o.append(kit.box(n + "_slit", (x, -0.06 - (d + 0.26) / 2, 1.55), (0.09, 0.03, 0.30), m["door"], 0.01))
+        q = r + 0.95
+        while q < w / 2 - 0.05:
+            o.append(kit.box(n + "_merlon", (sx * q, -d / 2 + 0.08, h + 0.08), (0.18, 0.14, 0.18), m["wall"], 0.02))
+            q += 0.33
+    o.append(kit.box(n + "_over", (0, 0, (spring + r + 2.02) / 2), (op + 0.04, d, 2.02 - spring - r), m["wall"], 0.0))
+    k = 26
+    for i in range(k):                                         # what the arch leaves standing in the corners
+        x = -r + op * (i + 0.5) / k
+        z = spring + math.sqrt(max(0.0, r * r - x * x))
+        o.append(kit.box(n + "_spandrel", (x, 0, (z + spring + r + 0.02) / 2), (op / k + 0.002, d, spring + r + 0.02 - z), m["wall"], 0.0))
+    for i in range(11):                                        # the stones of the arch
+        a = math.pi * (i + 0.5) / 11
+        b = kit.box(n + "_arch", (math.cos(a) * (r + 0.075), -d / 2 - 0.02, spring + math.sin(a) * (r + 0.075)), (0.15, 0.09, 0.155), m["marble"], 0.015)
+        b.rotation_euler.y = -a
+        o.append(b)
+    for i in range(3):
+        o.append(kit.box(n + "_merlon", (-0.30 + 0.30 * i, -d / 2 + 0.08, 2.10), (0.17, 0.14, 0.18), m["wall"], 0.02))
+    for x, y, a, b, z, q in ((-1.85, 0.95, 0.9, 0.7, 2.25, "wall2"), (-0.85, 1.25, 0.8, 0.7, 2.75, "wall"), (1.15, 1.15, 0.9, 0.7, 2.60, "wall2"), (2.0, 0.90, 0.8, 0.6, 2.15, "wall")):
+        o.append(kit.box(n + "_city", (x, y, z / 2), (a, b, z), m[q], 0.05))
+        o.append(kit.box(n + "_cityroof", (x, y, z + 0.03), (a + 0.12, b + 0.12, 0.09), m["roof"], 0.03))
+        o.append(kit.box(n + "_citywin", (x + 0.12, y - b / 2 - 0.005, z - 0.30), (0.16, 0.03, 0.18), m["door"], 0.015))
+    return o
+
+
+def p_court(m, rng, W, kit, n, w=5.0, d=3.4):
+    """The temple court: pale paving, the steps and the columns of the temple behind it. Its front edge is at y = -d/2."""
+    o = [kit.box(n + "_floor", (0, 0, 0.0), (w, d, 0.030), m["marble"], 0.01)]
+    k = 6
+    for i in range(1, k):
+        o.append(kit.box(n + "_joint", (-w / 2 + w * i / k, 0, 0.0150), (0.012, d - 0.02, 0.002), m["wall2"], 0.0))
+    for j in range(1, 5):
+        o.append(kit.box(n + "_joint", (0, -d / 2 + d * j / 5, 0.0150), (w - 0.02, 0.012, 0.002), m["wall2"], 0.0))
+    for q in p_temple(m, rng, W, kit, n + "_t", cols=5, span=4.3, depth=1.0, h=2.15):
+        q.location.y += d / 2 + 0.72
+        o.append(q)
+    for sx in (-1, 1):                                         # a curtain between the outer columns
+        o.append(kit.box(n + "_hanging", (sx * 1.08, d / 2 + 1.15, 1.35), (0.62, 0.03, 1.85), m["red"], 0.012))
+        o.append(kit.box(n + "_hem", (sx * 1.08, d / 2 + 1.146, 0.46), (0.63, 0.036, 0.07), m["gold"], 0.008))
+    return o
+
+
+def p_scroll(m, rng, W, kit, n):
+    """An open scroll held in front of the body, its text turned to the reader (+Y)."""
+    o = [kit.box(n + "_sheet", (0, 0, 0), (0.30, 0.010, 0.23), m["swaddle"], 0.004)]
+    for sx in (-1, 1):
+        o.append(W.rod((sx * 0.16, 0, -0.17), (sx * 0.16, 0, 0.17), 0.016, m["chestwood"], name=n + "_rod"))
+        o.append(W.rod((sx * 0.16, 0, -0.112), (sx * 0.16, 0, 0.112), 0.030, m["swaddle"], name=n + "_roll"))
+        for z in (-0.175, 0.175):
+            o.append(W.ball((sx * 0.16, 0, z), 0.023, m["gold"], name=n + "_knob"))
+    for i in range(5):
+        o.append(kit.box(n + "_line", (0.0, 0.0065, 0.078 - 0.039 * i), (0.21 - 0.05 * (i == 4), 0.003, 0.008), m["tabline"], 0.0))
+    return o

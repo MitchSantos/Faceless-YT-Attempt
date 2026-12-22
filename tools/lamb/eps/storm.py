@@ -111,16 +111,16 @@ EP = dict(
         ("m:storm", "d1", dict(joy=0.0, sad=0.6, face=-0.2), 0.4), ("m:storm+0.2", "d2", dict(joy=0.0, sad=0.6), 0.4),
         ("m:storm+0.3", "d3", dict(sad=0.6), 0.4),
         ("m:crashed", "d1", dict(sad=1.0, lean=-0.2, arms="up"), 0.3),
-        ("m:crashed+0.1", "d2", dict(sad=1.0, armL="hug", armR="hug"), 0.3),
+        ("m:crashed+0.1", "d2", dict(sad=1.0, armL=(-1.55, -0.25), armR=(-1.55, -0.25)), 0.3),
         ("m:terrified", "d3", dict(sad=1.0, lean=-0.15, arms="up"), 0.3),
         # they wake him
-        ("m:woke-0.3", "d3", dict(face="@jesus", arms="down", armR="reach", lean=0.25), 0.4),
+        ("m:woke-0.3", "d3", dict(face="@jesus", arms="down", armR=(-0.75, 0.30), lean=0.12), 0.4),
         ("m:woke+0.4", "jesus", dict(eyes=0.0, head=(0, 0, 0)), 0.4),
         ("m:sinking-0.6", "d1", dict(arms="open"), 0.3),
         # "Quiet! Be still!"
         ("m:stood-0.2", "jesus", dict(kneel=0.0, face=-0.25), 0.5),
         ("m:stood-0.2", "d3", dict(lean=-0.2, armR="down"), 0.4),
-        ("m:quiet-0.2", "jesus", dict(arms="open", head=(-0.15, 0, 0), proud=0.4), 0.4),
+        ("m:quiet-0.2", "jesus", dict(armR="open", armL=(-0.95, -0.10), head=(-0.15, 0, 0), proud=0.4), 0.4),
         ("m:still-0.1", "jesus", dict(armR="up"), 0.3),
         # and everything went calm
         *weather("m:calm-0.6", up=False, dur=1.4),
@@ -128,7 +128,7 @@ EP = dict(
         ("m:calm", "d1", dict(sad=0.2, lean=0.0, arms="down"), 0.6), ("m:calm", "d2", dict(sad=0.2, arms="down"), 0.6),
         ("m:calm+0.2", "d3", dict(sad=0.2, lean=0.0, arms="down"), 0.6),
         # "why are you so afraid?"
-        ("b6", "jesus", dict(face="@d3", armL="open"), 0.4), ("b6+0.2", "d3", dict(face="@jesus"), 0.4),
+        ("b6", "jesus", dict(face="@d3", armL="hold"), 0.4), ("b6+0.2", "d3", dict(face="@jesus"), 0.4),
         ("m:trust", "jesus", dict(armL="down", joy=0.5), 0.5),
         # "who is this?"
         ("b7-0.2", "d1", dict(face="@d2", sad=0.0, lean=0.15), 0.4), ("b7", "d2", dict(face="@d1", sad=0.0, lean=0.15), 0.4),
