@@ -1,1 +1,1 @@
-{"script": "../horror/eps/ice", "overlay": "../horror/eps/ice", "frames": 1756, "end": 73.18, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_07_ice.mp4", "music": "assets/horror/ice_bed.mp3", "rev": 2}
+{"script": "../horror/eps/ice", "overlay": "../horror/eps/ice", "frames": 1756, "end": 73.18, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_07_ice_v2.mp4", "music": "assets/horror/ice_bed.mp3", "rev": 3, "only": ["786-817", "818-849", "850-881", "882-911"], "from_run": "51129687945"}

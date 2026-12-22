@@ -58,15 +58,21 @@ def aurora():
     n.links.new(mr.outputs["Result"], mu.inputs[0]), n.links.new(vp.outputs[0], mu.inputs[1])
     n.links.new(mu.outputs[0], mu2.inputs[0])
     mu2.inputs[1].default_value = 1.0
+    ue, us, ab, sm, mu3 = (N(k) for k in ("ShaderNodeUVMap", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMapRange", "ShaderNodeMath"))      # every curtain thins out toward its two ends
+    ue.uv_map, ab.operation, ab.inputs[1].default_value, sm.interpolation_type, mu3.operation = "end", "PINGPONG", 0.5, "SMOOTHSTEP", "MULTIPLY"
+    sm.inputs["From Min"].default_value, sm.inputs["From Max"].default_value = 0.01, 0.17
+    n.links.new(ue.outputs[0], us.inputs[0]), n.links.new(us.outputs["X"], ab.inputs[0]), n.links.new(ab.outputs[0], sm.inputs["Value"])
+    n.links.new(mu.outputs[0], mu3.inputs[0]), n.links.new(sm.outputs["Result"], mu3.inputs[1]), n.links.new(mu3.outputs[0], mu2.inputs[0])
     ad = N("ShaderNodeAddShader")
     n.links.new(rp.outputs[0], em.inputs["Color"]), n.links.new(mu2.outputs[0], em.inputs["Strength"])
     n.links.new(tr.outputs[0], ad.inputs[0]), n.links.new(em.outputs[0], ad.inputs[1]), n.links.new(ad.outputs[0], ou.inputs["Surface"])
     n.nodes.remove(mx)
-    paths = [lambda u: (-300 + 600 * u, 230 + 70 * math.sin(u * 7 + 0.5) + 22 * math.sin(u * 23), 40, 135), lambda u: (260 - 560 * u, 150 + 55 * math.sin(u * 6 + 2) + 18 * math.sin(u * 27 + 1), 62, 120),
+    paths = [lambda u: (-300 + 600 * u, 230 + 30 * math.sin(u * 7 + 0.5) + 5 * math.sin(u * 23), 40, 135), lambda u: (260 - 560 * u, 150 + 55 * math.sin(u * 6 + 2) + 5 * math.sin(u * 27 + 1), 62, 120),
              lambda u: (-170 + 330 * u, 20 + 60 * math.sin(u * 5.5 + 1) + 14 * math.sin(u * 21), 95, 130), lambda u: (-320 + 640 * u, -210 - 50 * math.sin(u * 6), 50, 120)]
     for k, f in enumerate(paths):
         bm = bmesh.new()
-        L = bm.loops.layers.uv.new("uv")
+        bm.loops.layers.uv.new("uv"), bm.loops.layers.uv.new("end")
+        L, L2 = bm.loops.layers.uv["uv"], bm.loops.layers.uv["end"]
         prev = None
         for i in range(181):
             x, y, z, h = f(i / 180)
@@ -75,7 +81,7 @@ def aurora():
                 for j in range(8):
                     q = bm.faces.new((prev[j], row[j], row[j + 1], prev[j + 1]))
                     for lp, (a, b) in zip(q.loops, ((i - 1, j), (i, j), (i, j + 1), (i - 1, j + 1))):
-                        lp[L].uv = (a / 180 + k * 3.7, b / 8)
+                        lp[L].uv, lp[L2].uv = (a / 180 + k * 3.7, b / 8), (a / 180, 0)
             prev = row
         o = D.obj("aurora", bm, m)
         o.visible_shadow = o.visible_diffuse = False
@@ -104,7 +110,7 @@ def snow(rng):
         r, a = np.hypot(x - IX, y - IY), np.arctan2(y - IY, x - IX)
         k = np.clip((r - edge(a)) / 1.5, -0.4, 1)
         k = np.where(k > 0, k * k * (3 - 2 * k), k)
-        z = np.where(k > 0, (z + 0.10) * k + 0.004 * (1 - k), -0.06)
+        z = np.where(k > 0, (z + 0.10) * k + 0.004 * (1 - k), np.maximum(-0.06, 0.004 + 0.42 * k))
         p = np.exp(-((x - 0.15 - 0.25 * np.sin(y * 0.3)) / 0.55) ** 2) * (y > 1) * (y < 22)      # a trodden way out
         z = z * (1 - 0.75 * p) + 0.02 * p
         b = np.clip((np.maximum(np.abs(x) - 1.75, np.maximum(-y - 3.8, y - 0.1))) / 1.0, 0, 1)     # flat under the cabin, a drift round it
@@ -112,7 +118,16 @@ def snow(rng):
     o = V.grid("snow", 330, 330, lambda u, v: (-24 + 48 * u, -14 + 58 * v, h(-24 + 48 * u, -14 + 58 * v)), m)
     bm = bmesh.new()                                            # nothing but water below the clear ice
     bm.from_mesh(o.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if math.hypot(v.co.x - IX, v.co.y - IY) < float(edge(math.atan2(v.co.y - IY, v.co.x - IX))) - 0.25], context="VERTS")
+    gone = []
+    for v in bm.verts:                                          # the last row before the hole is pulled onto its edge, or the edge would be a staircase
+        d, a = Vector((v.co.x - IX, v.co.y - IY, 0)), math.atan2(v.co.y - IY, v.co.x - IX)
+        lim = float(edge(a)) - 0.25
+        if d.length < lim - 0.26:
+            gone.append(v)
+        elif d.length < lim:
+            d = d.normalized() * lim
+            v.co.x, v.co.y = IX + d.x, IY + d.y
+    bmesh.ops.delete(bm, geom=gone, context="VERTS")
     bm.to_mesh(o.data)
     bm.free()
     def far(u, v):
