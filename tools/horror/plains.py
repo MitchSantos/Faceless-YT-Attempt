@@ -28,7 +28,7 @@ class Storm:
         for k in range(5):
             r = np.random.default_rng(40 + k)
             p = base.copy()
-            d = sum(a * np.abs(np.sin((p * f) @ r.normal(size=3) * 1.0 + r.uniform(0, 6))) for f, a in ((2.0, 0.16), (3.1, 0.12), (4.7, 0.09), (7.5, 0.060), (12, 0.035), (19, 0.02)) for _ in range(2))
+            d = sum(a * np.abs(np.sin((p * f) @ r.normal(size=3) * 1.0 + r.uniform(0, 6))) for f, a in ((2.0, 0.13), (3.1, 0.11), (4.7, 0.10), (7.5, 0.080), (12, 0.055), (19, 0.035)) for _ in range(2))
             puffs.append(p * (0.72 + d)[:, None])
         for b, (az, dist, w, h) in enumerate(((8, 175, 95, 62), (-38, 190, 80, 48), (52, 185, 85, 55), (180, 190, 110, 58), (128, 180, 70, 45), (-120, 185, 75, 50))):
             r = np.random.default_rng(70 + b)
@@ -36,10 +36,10 @@ class Storm:
             c = np.array((math.sin(a) * dist, 40 + math.cos(a) * dist, 0.0))
             sd = np.array((math.cos(a), -math.sin(a), 0.0))
             vs, fs = [], []
-            for k in range(46):
+            for k in range(95):
                 u = r.uniform(-1, 1)
                 top = h * (1 - abs(u) ** 1.7) * r.uniform(0.35, 1.0)
-                s = r.uniform(7, 17) * (1.15 - 0.5 * top / h)
+                s = r.uniform(4.0, 13) * (1.2 - 0.55 * top / h)
                 q = puffs[k % 5] * np.array((s * 1.2, s * 1.2, s * 0.85)) + c + sd * u * w + np.array((0, 0, 8 + top)) + np.array((math.sin(a), math.cos(a), 0)) * r.uniform(-14, 14)
                 q[:, 2] = np.maximum(q[:, 2], 6 + 1.5 * np.sin(q[:, 0] * 0.09))                       # flat bases
                 fs += [tuple(i + len(vs) * len(base) for i in f) for f in faces]
@@ -60,7 +60,7 @@ class Storm:
             sub.inputs[1].default_value = tuple(heart)
             nt.links.new(sub.outputs[0], ln.inputs[0]), nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
             mr.interpolation_type = "SMOOTHERSTEP"
-            mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = w * 0.85, 4, 0.02, 1.0
+            mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = w * 0.70, 3, 0.012, 1.0
             nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 0.045, 6
             nt.links.new(geo.outputs["Position"], nz.inputs["Vector"])
             nt.links.new(geo.outputs["Normal"], dt.inputs[0])
@@ -73,7 +73,12 @@ class Storm:
             nt.links.new(m2.outputs[0], mv.inputs[0])
             mv.inputs[1].default_value = 0.0
             nt.links.new(mv.outputs[0], bs.inputs["Emission Strength"])
-            bs.inputs["Emission Color"].default_value = ((0.74, 0.60, 1.0, 1), (0.62, 0.66, 1.0, 1), (0.92, 0.62, 0.86, 1))[b % 3]
+            bs.inputs["Emission Color"].default_value = ((0.56, 0.38, 1.0, 1), (0.42, 0.46, 1.0, 1), (0.85, 0.42, 0.80, 1))[b % 3]
+            lw, am = N("ShaderNodeLayerWeight"), N("ShaderNodeMapRange")                       # edges thin out into the sky
+            lw.inputs["Blend"].default_value = 0.35
+            am.interpolation_type = "SMOOTHSTEP"
+            am.inputs["From Min"].default_value, am.inputs["From Max"].default_value, am.inputs["To Min"].default_value, am.inputs["To Max"].default_value = 0.25, 0.90, 1.0, 0.0
+            nt.links.new(lw.outputs["Facing"], am.inputs["Value"]), nt.links.new(am.outputs["Result"], bs.inputs["Alpha"])
             me.materials.append(m)
             o = bpy.data.objects.new("cloud", me)
             sc.collection.objects.link(o)
@@ -96,8 +101,8 @@ class Storm:
         """levels: {bank: 0..1}"""
         for b in range(len(self.v)):
             v = levels.get(b, 0.0)
-            self.v[b].default_value = 0.10 + 13.0 * v
-            self.l[b].energy = 5.2 * v
+            self.v[b].default_value = 0.10 + 4.4 * v
+            self.l[b].energy = 4.6 * v
 
 
 def pulses(t, strikes):

@@ -135,7 +135,7 @@ class Silbon:
             bm.faces.new([bm.verts.new(v) for v in (p - w, p + w, p + d)])
         D.obj("s_frayed", bm, straw, self.hat, shade=False)
         # the sack: hangs down his back from the right hand; the things in it push the cloth out
-        self.sack = E("s_sack", (-0.17, 0.20, 1.20), self.torso)
+        self.sack = E("s_sack", (-0.17, 0.25, 1.20), self.torso)
         bones = [(rng.uniform(-0.16, 0.16), rng.uniform(-0.12, 0.12), rng.uniform(-0.95, -0.35), rng.uniform(0, 3.14), rng.uniform(-0.6, 0.6), rng.uniform(0.16, 0.34)) for _ in range(15)]
         rows = []
         for i in range(70):
@@ -185,9 +185,9 @@ class Silbon:
             if sg < 0:                                     # this hand holds the neck of the sack, up at the shoulder
                 a.rotation_euler, el.rotation_euler, hd.rotation_euler = (-0.27, 0.10, 0.0), (-2.98, 0.0, 0.0), (-1.30, 0, 0)
             else:
-                a.rotation_euler = (-bend * 0.92 - 1.25 * reach, -0.06 - 0.10 * reach, 0)
-                el.rotation_euler = (-0.12 - 0.42 * reach, 0, 0)
-                hd.rotation_euler = (0.10 - 0.9 * reach, 0, 0)
-        self.sack.rotation_euler = (-bend * 0.75 + 0.05, 0, 0.0)
+                a.rotation_euler = (-bend * 0.92 - 0.72 * reach, -0.06 - 0.10 * reach, 0)
+                el.rotation_euler = (-0.12 - 0.12 * reach, 0, 0)
+                hd.rotation_euler = (0.10 - 0.55 * reach, 0, 0)
+        self.sack.rotation_euler = (0.05 - 0.10 * bend, 0, 0.0)              # it lies along his back when he folds
         bpy.context.view_layer.update()
         self.eye = self.neck.matrix_world @ Vector((0, -0.12, 0.22))

@@ -50,7 +50,7 @@ def build(st):
     st.held = P.machete(e)
     st.storm = P.Storm(sc, random.Random(2))
     r = random.Random(14)
-    spots = [(5.4, 25.5, 4.3), (-7.5, 19, 7.5), (9.6, 37.5, 4.1), (11.8, 43.5, 4.6), (6.9, 45.5, 3.9), (-11, 34, 8.2), (15, 24, 7.0), (-16, 50, 7.8), (18, 58, 8.5), (-9, 60, 6.4), (2.75, 19.2, 6.8),
+    spots = [(5.4, 25.5, 4.3), (-7.5, 19, 7.5), (11.4, 41.6, 3.7), (12.3, 44.5, 4.0), (6.9, 45.5, 3.9), (-11, 34, 8.2), (15, 24, 7.0), (-16, 50, 7.8), (18, 58, 8.5), (-9, 60, 6.4), (2.75, 19.2, 6.8),
              (-6.2, 3.0, 7.2), (8.5, 6.0, 6.0), (-12, -14, 7.7), (7.0, -12, 6.6), (22, 40, 8.0), (-22, 22, 8.4), (13.5, 71, 7.4), (-13, 72, 7.9), (12.6, 33.5, 5.0)]
     P.palmset(random.Random(9), spots)
     P.track(-26, HY - 3.3)
@@ -75,7 +75,7 @@ def ease(t, a, b):
 STRIKES = [
     ("0.12", 1.0, 0), ("1.75", 0.40, 2), ("3.3", 0.95, 0), ("5.0", 0.35, 1), ("7.4", 0.5, 2), ("9.6", 0.35, 0), ("turn+0.95", 1.0, 3), ("turn+1.75", 0.5, 5),
     ("a3+0.25", 0.9, 0), ("a3+1.7", 1.0, 2), ("taller+0.15", 1.0, 0), ("taller+1.3", 0.8, 2), ("hat+0.25", 1.0, 0), ("sack+0.7", 0.9, 1), ("a4+0.9", 0.35, 1), ("wh2+1.2", 0.22, 2),
-    ("w1+0.7", 0.30, 1), ("got1+0.95", 1.0, 0), ("got1+1.75", 0.9, 2), ("got1+2.45", 1.0, 0),
+    ("w1+0.7", 0.30, 1), ("got1+0.95", 1.0, 0), ("got1+1.75", 0.9, 2), ("got1+2.45", 1.0, 3),
     ("b1+2.6", 0.45, 1), ("b1+4.6", 0.30, 2), ("next+0.20", 1.0, 0), ("b2+0.3", 0.5, 1), ("b2+2.2", 0.55, 0), ("wh3+0.5", 0.3, 1),
     ("got2+1.15", 0.25, 3), ("got2+1.75", 1.0, 3), ("got2+2.35", 1.0, 4),
     ("bark+0.75", 1.0, 3), ("d3+0.9", 1.0, 3), ("step+0.10", 1.0, 3), ("step+1.15", 0.55, 5),
@@ -95,11 +95,11 @@ def whistler_at(T, t):
     if T("got1+0.55") <= t < T("got1+1.55"):
         return 0.95, 17.0, -14, 0.95, (0.55, 0), 0.15, 0.25
     if T("got1+1.55") <= t < T("rw1"):
-        return 0.60, 16.35, -8, 1.12, (0.70, 0), 0.1, 0.9
+        return 0.60, 16.35, -8, 1.12, (0.02, 0), 0.1, 0.9
     if T("got2+0.6") <= t < T("got2+2.15"):
-        return 0.05, 58.75, 180, 1.18, (0.10, 0), 0.10, 0.2
+        return 0.05, 58.6, 180, 1.25, (-0.45, 0), 0.10, 0.2
     if T("got2+2.15") <= t < T("rw2"):
-        return -0.10, 59.35, 180, 1.30, (0.05, 0), 0.10, 1.0
+        return -0.10, 59.2, 180, 1.45, (-0.85, 0), 0.10, 1.0
     if T("bark-0.3") <= t < T("d3+2.2"):
         return 0.55, 52.4, 180, 0.12, (0.18, 0), 0.0, 0
     if T("d3+2.2") <= t < T("step+0.75"):
@@ -107,9 +107,9 @@ def whistler_at(T, t):
     if T("step+0.75") <= t < T("d4-0.3"):
         return 1.2, 41.0, 180, 0.0, (0.0, 0), 0.0, 0
     if T("d5_e+1.4") <= t < T("rule+1.6"):
-        return IX - 1.62, IY + 1.55, 27, 1.78, (-0.55, 0), 0.0, 0.0
+        return IX - 1.62, IY + 1.55, 27, 1.78, (-1.00, 0), 0.0, -1.3
     if t >= T("rule+1.6"):
-        return IX - 1.30, IY + 0.75, 32, 1.86, (-0.35, 0), 0.0, 0.0
+        return IX - 1.30, IY + 0.75, 32, 1.86, (-1.12, 0), 0.0, -1.3
     return None
 
 
@@ -123,14 +123,14 @@ def animate(st, f):
     fl = P.pulses(t, st.strikes)
     st.storm.flash(fl)
     top = max(fl.values(), default=0.0)
-    st.bg["Color"].default_value = (0.034 + 0.05 * top, 0.030 + 0.045 * top, 0.072 + 0.09 * top, 1)
+    st.bg["Color"].default_value = (0.036 + 0.022 * top, 0.030 + 0.016 * top, 0.078 + 0.050 * top, 1)
     st.bg["Strength"].default_value = 1.0
     st.fog["Density"].default_value = 0.0075
     st.fog["Color"].default_value = (0.62, 0.58, 0.80, 1)
-    st.moon.data.energy, st.moon.data.color = 0.30, (0.60, 0.62, 1.0)
-    st.room["light"].energy = (3 + 95 * top) if inside else 0
+    st.moon.data.energy, st.moon.data.color = (0.0 if inside else 1.5), (0.62, 0.74, 1.0)
+    st.room["light"].energy = (110 + 620 * top) if inside else 0
     r = random.Random(int(tau * 10))
-    st.ranch["light"].energy = 30 * (0.93 + 0.12 * r.random())
+    st.ranch["light"].energy = 270 * (0.93 + 0.12 * r.random())
     st.ranch["lamp"].rotation_euler = (0.035 * math.sin(tau * 1.1), 0.05 * math.sin(tau * 0.9 + 1), 0)
     w = whistler_at(T, t)
     if w is None:
@@ -146,8 +146,11 @@ def animate(st, f):
     if held:
         u = ease(t, T("w2+0.75"), T("got2+0.55"))
         a = Vector(st.ranch["wall"])
-        M = C @ Matrix.Translation((0.17, -0.26, -0.62)) @ Euler((math.radians(18), math.radians(-78 + 6 * math.sin(tau * 2.1)), math.radians(12)), "XYZ").to_matrix().to_4x4()
-        p, q = a.lerp(M.to_translation(), u), Euler((0.0, 0.0, 0.0)).to_quaternion().slerp(M.to_quaternion(), u)
+        ax = Vector((-0.20 + 0.05 * math.sin(tau * 2.1), 0.95, -0.22)).normalized()          # in the camera's own axes: blade up, forearm back toward you
+        az = -(Vector((0.30, -0.15, 1.0)) - ax * ax.dot(Vector((0.30, -0.15, 1.0)))).normalized()
+        ay = az.cross(ax)
+        M = C @ Matrix.Translation((0.17, -0.24, -0.62)) @ Matrix((ax, ay, az)).transposed().to_4x4()
+        p, q = a.lerp(M.to_translation(), u) + Vector((0, -0.22 * math.sin(math.pi * min(1, u * 1.6)) if u < 0.625 else 0, 0)), Euler((0.0, 0.0, 0.0)).to_quaternion().slerp(M.to_quaternion(), ease(t, T("w2+1.15"), T("got2+0.6")))
         st.grip.matrix_world = Matrix.Translation(p) @ q.to_matrix().to_4x4()
     else:
         st.grip.matrix_world = Matrix.Translation((0, -300, 0))
@@ -196,6 +199,24 @@ EP = dict(
     choices=[dict(id="c1", title="WHAT DO YOU DO?", a="STOP AND REST", b="KEEP MOVING", wrong="a", rewind="rw1", again="rw1_e+1.5"),
              dict(id="c2", title="QUICK!", a="GRAB THE MACHETE", b="WAKE THE DOG", wrong="a", rewind="rw2", again="rw2_e+1.5")],
     black=[("got1+2.95", "rw1"), ("got2+2.75", "rw2")], mute=[("got1+3.0", "rw1"), ("got2+2.8", "rw2")],
+    mix=[
+        ("night_plains", 0, "d4-0.3", 0.50, dict(fade=0.2, fadein=0.05)), ("night_plains", "d4-0.3", "stops+0.25", 0.20, dict(fade=0.5, lp=1400)),
+        ("thunder_far", 0.05, 7.5, 0.55, dict(loop=False)), ("thunder_far", "a3", "a4", 0.55, dict(loop=False)), ("thunder_far", "b2", "b3", 0.35, dict(loop=False)), ("thunder_far", "got1+0.9", "rw1", 0.75, dict(loop=False)),
+        ("grass_walk", 0, "turn-0.1", 0.42, dict(fade=0.1)), ("grass_walk", "a4-0.2", "c1", 0.36, dict(fade=0.1)), ("grass_walk", "w1", "w1+0.9", 0.36, dict(fade=0.3)),
+        # loud and close: he is far.   faint: he is next to you
+        ("whistle_near", "some+0.75", "a2+1.2", 0.95, dict(loop=False, fadein=0.01)), ("whistle_near", "a2_e+0.05", "a3+3.0", 0.55, dict(loop=False, fadein=0.01, pan=0.7)),
+        ("whistle_far", "wh2+0.05", "c1", 0.34, dict(loop=False, fadein=0.05)), ("whistle_far", "c1+0.7", "c1_e", 0.20, dict(loop=False, fadein=0.05, pan=0.7)),
+        ("bones_rattle", "sack-0.1", "a4", 0.45, dict(fade=0.3)), ("bones_rattle", "got1+0.45", "got1+3.0", 1.0, dict(fade=0.02)),
+        ("whistle_near", "b1+2.2", "far1+0.6", 0.30, dict(loop=False, fadein=0.05)), ("whistle_far", "far1+1.4", "next+1.8", 0.30, dict(loop=False, fadein=0.05, pan=0.75)), ("bones_rattle", "next+0.10", "next+1.4", 0.55, dict(fade=0.3, pan=0.8)),
+        ("grass_walk", "rw1_e+1.5", "next-0.4", 0.30, dict(fade=0.3)), ("grass_run", "b2-0.2", "wh3+0.35", 0.40, dict(fade=0.15)),
+        ("whistle_far", "wh3-0.35", "b3+2.6", 0.15, dict(loop=False, fadein=0.05)), ("porch_steps", "wh3+0.35", "machete", 0.55, dict(loop=False, fadein=0.05)), ("dog_sleep", "dog-0.5", "w2", 0.55, dict(fade=0.2)),
+        ("blade_wall", "w2+0.72", "w2+2.3", 0.85, dict(loop=False, fadein=0.01)), ("bones_rattle", "got2+0.55", "got2+2.8", 0.9, dict(fade=0.02)), ("whistle_far", "got2-0.1", "got2+2.8", 0.10, dict(loop=False, fadein=0.3)),
+        ("porch_steps", "rw2_e+1.6", "d1+2.4", 0.28, dict(loop=False)), ("dog_bark", "bark-0.05", "d2+0.1", 1.0, dict(fade=0.25, fadein=0.01)), ("dog_bark", "d2+0.1", "d3+2.6", 0.36, dict(fade=0.6, start=1.6)),
+        ("bones_rattle", "step", "step+1.8", 0.26, dict(fade=0.6)),
+        ("door_bar", "d4-0.25", "d4+2.2", 0.9, dict(loop=False, fadein=0.02)), ("whistle_far", "d4+1.3", "stops", 0.10, dict(loop=False, fadein=0.3)), ("dog_sleep", "lie+0.7", "stops+0.1", 0.45, dict(fade=0.3))],
+    sound=dict(drone=[(0, 0.6), ("a2", 0.45), ("a3", 0.7), ("a4", 0.8), ("c1_e", 1.0), ("rw1_e+1.5", 0.5), ("next", 0.9), ("b2", 0.6), ("q2", 0.9), ("c2_e", 1.0), ("rw2_e+1.5", 0.5), ("bark", 0.25), ("d3", 0.55), ("d4", 0.35),
+                      ("stops", 0.12), ("d6", 0.12), ("rule+0.6", 0.35), ("end", 1.3)],
+               booms=[("0", 0.30), ("taller+0.1", 0.25), ("got1+1.55", 0.55), ("next+0.18", 0.45), ("got2+2.15", 0.55), ("rule+2.0", 0.60)], heart=[("got1", "got1+2.9"), ("d6", "end-0.9")], sting=[("rule+2.05", 0.16)]),
     camera=[
         (0, (0.20, 0.0, 1.78), 4, 1, 0, 27), ("wh1", (0.22, 4.4, 1.78), 1, 0, 0, 27), ("turn-0.05", (0.20, 8.3, 1.78), 0, -1, 0, 27),
         ("turn+0.75", (0.20, 8.7, 1.76), 176, -2, 0, 26), ("a3-0.3", (0.22, 8.6, 1.76), 183, -1, 0, 27),
@@ -222,7 +243,7 @@ EP = dict(
         ("rw2_e+1.5", "@c2"), ("d1+3.0", (-0.30, 62.05, F + 1.10), 7, -34, 0, 26), ("bark-0.3", (-0.30, 62.0, F + 1.05), 8, -26, 0, 27),
         ("bark-0.3", (0.42, 63.30, F + 0.98), 189, -3, 0, 25, "cut"), ("d3", (0.40, 63.20, F + 1.10), 185, 0, 0, 27), ("d4-0.3", (0.36, 62.95, F + 1.25), 181, 3, 0, 33),
         # inside
-        ("d4-0.3", (IX + 0.02, IY + 0.95, IZ + 1.52), 1, -10, 0, 27, "cut"), ("lie-0.15", (IX + 0.0, IY + 0.80, IZ + 1.50), 0, -11, 0, 27),
+        ("d4-0.3", (IX + 0.34, IY + 0.95, IZ + 1.52), 7, -10, 0, 27, "cut"), ("lie-0.15", (IX + 0.36, IY + 0.80, IZ + 1.50), 7, -11, 0, 27),
         ("lie-0.15", (IX + 0.0, IY - 1.55, IZ + 1.36), 0, -5, 0, 25, "cut"), ("d5_e+0.5", (IX + 0.0, IY - 1.52, IZ + 1.35), 0, -3, 0, 25),
         ("d6+0.6", (IX + 0.0, IY - 1.52, IZ + 1.35), 2, 0, 0, 25), ("rule+0.8", (IX + 0.0, IY - 1.52, IZ + 1.34), -8, 13, 0, 24), ("rule+2.0", (IX + 0.0, IY - 1.53, IZ + 1.33), -13, 24, 0, 23),
         ("end", (IX + 0.0, IY - 1.55, IZ + 1.31), -15, 31, 0, 23)],
