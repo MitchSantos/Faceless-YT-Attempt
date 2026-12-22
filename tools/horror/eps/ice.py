@@ -156,7 +156,7 @@ def animate(st, f):
         for i, (x, d, tr) in enumerate(((HX - 0.135, 0.0, 0.10), (HX + 0.085, 0.42, -0.08))):
             k = ease(t, T("d1_e+1.30") + d, T("d1_e+1.95") + d)
             q = ease(t, T("d1_e+1.62") + d, T("d1_e+2.15") + d)
-            B.grip(i, (x, 0.085 - 0.052 * q, -0.34 + 0.40 * k - 0.026 * q), 1.45 * (1 - q), tr)
+            B.grip(i, (x, 0.235 - 0.202 * q, -0.40 + 0.46 * k - 0.026 * q), 0.55 * (1 - q), tr)
     # you
     for i, b in enumerate(st.boots):
         b.matrix_world = Matrix.Translation((IX + (-0.105, 0.105)[i], IY + (0.0, 0.035)[i], 0.0)) @ Matrix.Rotation((0.10, -0.12)[i], 4, "Z") if T("right-0.15") <= t < T("b4-0.1") else far
@@ -205,7 +205,9 @@ def movers(st):
     import bpy
     fam = lambda o: [o] + [x for c in o.children for x in fam(c)]    # noqa: E731
     me = [o for r in (*st.boots, st.hand) for o in fam(r) if o.type != "EMPTY"]
-    return {"father": st.father.parts(), "below": st.below.parts(), "you": me, "lid": [o for o in fam(st.room["lid"]) if o.type != "EMPTY"]}, \
+    hair = ("f_nap", "f_ruffo", "f_hem", "m_cuff", "m_bfur", "q_hairo")
+    body = lambda obs: [o for o in obs if not o.name.startswith(hair)]    # noqa: E731
+    return {"father": body(st.father.parts()), "below": body(st.below.parts()), "you": body(me), "lid": [o for o in fam(st.room["lid"]) if o.type != "EMPTY"]}, \
         ("f_", "q_", "m_", "snow", "footprint", "stars", "aurora", "bubble", "fracture", "hairline", "deepsea", "clearice", "k_waters", "k_line", "k_lid", "s_hide", "k_blank", "Plane", "Cube")
 
 

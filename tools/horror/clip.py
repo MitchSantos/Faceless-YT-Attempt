@@ -79,7 +79,8 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
         pts[n] = np.array(P) if P else np.zeros((0, 3))
     pts["camera"] = np.array([tuple(st.cam_o.matrix_world.translation)])
     for n, P in pts.items():
-        if not len(P) or P[:, 1].min() < -80:
+        P = P[P[:, 1] > -80] if len(P) else P                   # spare bodies wait far away: leave those out, test the rest
+        if not len(P):
             continue
         lo, hi = P.min(0), P.max(0)
         c, r = (lo + hi) / 2, np.linalg.norm(hi - lo) / 2
@@ -87,7 +88,8 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
             if (np.array(loc) - c)[0:2] @ (np.array(loc) - c)[0:2] > (rad + r + 0.2) ** 2:
                 continue
             w, sc = 0.0, max(o.matrix_world.to_scale())
-            for p in P:
+            near = P[((P - np.array(loc)) ** 2).sum(1) < (rad + 0.05 if n != "camera" else rad + 0.2) ** 2]
+            for p in near:
                 q = inv @ Vector(p)
                 h = trees[key][0].find_nearest(q, 0.25 if n != "camera" else 0.12)
                 if h[0] is None:
