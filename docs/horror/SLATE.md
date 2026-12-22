@@ -16,7 +16,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 05 | The Woman at Noon | told | Psezpolnica / Lady Midday, Lusatia and Poland | blazing gold daylight, white heat (`noon`) | staged, tested, in the render queue |
 | 06 | Count the Straws | decisions | Boo Hag, Gullah Lowcountry, South Carolina | haint blue, moonlit marsh (`haint`) | staged, tested, in the render queue |
 | 07 | Under the Ice | told | Qalupalik, Inuit, eastern Arctic | aurora green over blue ice (`aurora`) | staged, tested, in the render queue |
-| 08 | The Bell on the Mountain | decisions | jiangshi and corpse walkers, Hunan, China | red lantern mist, then a green candle (new: `cinnabar`) | script read cold and fixed Dec 22; building |
+| 08 | The Bell on the Mountain | decision | Corpse walkers of Hunan, stiff ones who hunt by breath, China | lacquer red mist, then a green candle (`cinnabar`) | staged, tested, in the render queue (Dec 29, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.

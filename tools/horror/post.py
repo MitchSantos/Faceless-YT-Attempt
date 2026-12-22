@@ -91,6 +91,22 @@ def haint(a):
     return grain(vignette(a, 0.42), 0.030, 9)
 
 
+def cinnabar(a):
+    """Lantern night: lacquer red in the shadows, bone in the highlights, anything green stays green."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.42, 0, 1)
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.8, 0, 1)
+    green = np.clip((a[..., 1:2] - np.maximum(a[..., :1], a[..., 2:])) * 9, 0, 1)
+    tone = np.array([1.12, 0.93, 0.90]) * (1 - m) + np.array([1.05, 0.99, 0.92]) * m
+    a = (lum + (a - lum) * 1.06) * (tone * (1 - green) + np.array([0.86, 1.06, 0.92]) * green) + np.array([0.014, 0.004, 0.005])
+    return grain(vignette(a, 0.44), 0.030, 9)
+
+
 def noon(a):
     """White heat: bleached highlights that bloom, gold in the middle, shadows that stay warm."""
     small = a[::8, ::8]

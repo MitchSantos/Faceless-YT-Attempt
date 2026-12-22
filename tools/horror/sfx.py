@@ -68,6 +68,16 @@ SFX = {
     "lid_knock": ("One single hollow knock on a thick wooden trapdoor from below, a little water sloshing, close, no music", 1.0, 0.7),
     "lid_lift": ("A heavy wooden hatch in a floor being pushed up slowly from below, wood scraping, water dripping, close, no music", 4.0, 0.7),
     "line_plop": ("A small ripple and a single drip in dark water at the bottom of an ice fishing hole, very quiet, close, no music", 3.0, 0.7),
+    "hand_bell": ("One single slow ring of a small old bronze hand bell in open mountain air at night, clear, long lonely decay, no music", 4.0, 0.7),
+    "hop_line": ("One single heavy thud: several stiff bodies landing at the same moment on a packed dirt road, cloth shoes, dull, close, no voice, no music", 1.0, 0.7),
+    "hop_wood": ("One single heavy thud of two stiff feet landing together on old wooden floorboards, the boards creak once, close, no voice, no music", 1.2, 0.7),
+    "mountain_night": ("High mountain gorge at night: slow wind, dripping mist, one far owl, very open and lonely, no crickets, no music", 14.0, 0.5),
+    "paper_flutter": ("A strip of dry paper fluttering lightly in a small breeze, then hanging still, very close, quiet, no music", 3.0, 0.7),
+    "inn_night": ("Old wooden inn at night: a candle flame, a beam creaking now and then, soft wind outside paper windows, no music", 12.0, 0.5),
+    "candle_flare": ("A candle flame suddenly flaring up with a soft low whoosh, then burning with an uneasy flutter, close, no music", 2.0, 0.7),
+    "board_drop": ("A thick old wooden board sliding down into two wooden slots in a door frame and hitting the floor, one solid knock, close, no music", 1.6, 0.7),
+    "breath_in": ("One slow long dry sniff of air through the nose, very close to the microphone, cold and quiet, no voice, no music", 3.0, 0.7),
+    "cloth_tilt": ("Stiff old heavy cloth creaking and rustling as something leans over slowly, very close, no music", 3.0, 0.7),
     "dawn": ("Quiet mountain dawn: a few birds, light breeze, very calm, no music", 8.0, 0.5),
 }
 
