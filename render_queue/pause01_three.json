@@ -1,12 +1,1 @@
-{
- "script": "../pause/eps/three",
- "overlay": "../pause/eps/three",
- "frames": 885,
- "end": 29.5,
- "res": "720x1280",
- "samples": 24,
- "chunks": 15,
- "out": "pause_test_01.mp4",
- "music": "assets/pause/three.mp3",
- "rev": 1
-}
+{"script": "../pause/eps/three", "overlay": "../pause/eps/three", "frames": 885, "end": 29.5, "res": "720x1280", "samples": 24, "chunks": 15, "out": "pause_test_01.mp4", "music": "assets/pause/three.mp3", "rev": 2}
