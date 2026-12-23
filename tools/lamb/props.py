@@ -4950,7 +4950,7 @@ def p_flaxpile(m, rng, W, kit, n, w=1.35, h=0.42):
     return o
 
 
-def _stones(kit, n, a, b):
+def _wallrows(kit, n, a, b):
     """Rows of wall stones: stones(x0, x1, z0, z1, y, tag) gives the blocks."""
     def stones(x0, x1, z0, z1, y, tag):
         o, it, r = [], [[], []], 0
@@ -4974,7 +4974,7 @@ def p_wallside(m, rng, W, kit, n, side=1, h=1.95, x0=0.62, half=2.3):
     """The city wall on one side of Rahab's house (it can fall over: rx)."""
     a, b = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38))
     p, q = (x0, half) if side > 0 else (-half, -x0)
-    o = _stones(kit, n, a, b)(p, q, 0.0, h - 0.55, 0.05, "side") + [kit.box(n + "_sidecore", ((p + q) / 2, 0.34, (h - 0.6) / 2), (half - x0 - 0.02, 0.50, h - 0.62), b, 0.0)]
+    o = _wallrows(kit, n, a, b)(p, q, 0.0, h - 0.55, 0.05, "side") + [kit.box(n + "_sidecore", ((p + q) / 2, 0.34, (h - 0.6) / 2), (half - x0 - 0.02, 0.50, h - 0.62), b, 0.0)]
     return o + [kit.box(n + "_tooth", (side * (x0 + 0.20 + 0.36 * k), 0.10, h - 0.46), (0.20, 0.20, 0.18), a if k % 2 else b, 0.02) for k in range(int((half - x0) / 0.36))]
 
 
@@ -4982,7 +4982,7 @@ def p_wallhouse(m, rng, W, kit, n, h=1.95):
     """Rahab's house, built into the city wall. Its window (sill at z = h - 0.72) looks out at us; somebody can stand behind it, at y = 0.30."""
     a, b, c = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38)), m["wall"]
     hw = 0.62
-    o = _stones(kit, n, a, b)(-hw, hw, 0.0, h - 1.05, 0.0, "stone")
+    o = _wallrows(kit, n, a, b)(-hw, hw, 0.0, h - 1.05, 0.0, "stone")
     o.append(kit.box(n + "_core", (0, 0.32, (h - 0.80) / 2), (2 * hw - 0.05, 0.55, h - 0.80), a, 0.0))
     o += [kit.box(n + "_flank", (sx * (hw - 0.04), 0.34, h - 0.42), (0.07, 0.58, 0.86), c, 0.0) for sx in (-1, 1)]
     wz, ww, wh = h - 0.46, 0.44, 0.52                                         # the window
@@ -5332,3 +5332,344 @@ def p_flakes(m, rng, W, kit, n):
     """What fell from his eyes "as it had been scales" (Acts 9:18): two thin flakes. The episode drops them."""
     c = W.M("scalem", (0.86, 0.84, 0.76), rough=0.4)
     return [W.ball((0, 0, 0), 0.030, c, scale=(1.0, 0.25, 1.15), seg=20, name=f"{n}_flake{k}") for k in "LR"]
+
+
+# ---------------------------------------------------------------- Abigail, the washing of the feet, Nehemiah, Malta, Cherith, Thomas, Jairus, Joash
+def _bronze(m, W, kit, n, at=(0, 0, 0)):
+    """A short bronze sword, held upright by the grip."""
+    b, g, (x, y, z) = W.M("bronzeb", (0.74, 0.60, 0.36), rough=0.35, clay=0.2), W.M("bronzeg", (0.36, 0.22, 0.12)), at
+    return [kit.box(n + "_blade", (x, y, z + 0.30), (0.060, 0.020, 0.42), b, 0.008), W.cone((x, y, z + 0.545), 0.030, 0.002, 0.075, b, name=n + "_tip", bevel=0.0), W.rod((x, y, z - 0.055), (x, y, z + 0.075), 0.018, g, name=n + "_grip"),
+            W.rod((x - 0.070, y, z + 0.090), (x + 0.070, y, z + 0.090), 0.017, b, name=n + "_guard"), W.ball((x, y, z - 0.070), 0.024, b, seg=16, name=n + "_pommel")]
+
+
+def p_bronzesword(m, rng, W, kit, n):
+    return _bronze(m, W, kit, n)
+
+
+def p_posse(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52, slope=0.0):
+    """David's angry men, row over row, each with a sword up. posse_pose() makes them march, stop and turn round."""
+    base = []
+    for i in range(6):
+        skin = W.M(f"psk{i % 3}", [(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)][i % 3])
+        robe = W.M(f"pss{i}", [(0.50, 0.30, 0.22), (0.34, 0.36, 0.30), (0.44, 0.38, 0.28), (0.40, 0.24, 0.26), (0.30, 0.34, 0.42), (0.52, 0.42, 0.26)][i])
+        parts, h = W.figure(m, robe, skin, cloth=W.M(f"pcl{i % 3}", CLOTHS[i % 3]) if i % 2 else None, beard=i % 3 != 1, arms="staff")
+        x, y, z = h["R"]
+        parts += _bronze(m, W, kit, f"{n}_sw{i}", (x, y - 0.035, z))
+        bpy.context.view_layer.update()
+        base.append(_merge(W, f"{n}_base{i}", parts))
+    out = []
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_g{r}{i}")
+            o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap + rng.uniform(-0.05, 0.05), y, slope * y), (0, 0, rng.uniform(-0.15, 0.15)), (s,) * 3
+            o["ph"], o["z0"], o["r0"] = rng.random(), slope * y, o.rotation_euler.z
+            out.append(o)
+    return out
+
+
+def posse_pose(root, t, march=0.0, turn=0.0):
+    """march 0..1: they stamp along; turn 0..1: one after the other they turn round."""
+    for o in root.children:
+        if "ph" in o:
+            o.location.z = o["z0"] + 0.055 * march * abs(math.sin(t * 7.0 + 6 * o["ph"]))
+            u = min(1.0, max(0.0, turn * 1.8 - 0.8 * o["ph"]))
+            o.rotation_euler = (0, 0.05 * march * math.sin(t * 7.0 + 6 * o["ph"]), o["r0"] + math.pi * u * u * (3 - 2 * u))
+
+
+def p_packass(m, rng, W, kit, n):
+    """A donkey under far too much lunch: a basket of loaves on each side, fig cakes and a sack on top."""
+    b, l, f = W.M("wicker", (0.62, 0.42, 0.22)), W.M("crustb", (0.80, 0.54, 0.28)), W.M("figcake", (0.40, 0.20, 0.17))
+    o = p_donkey(m, rng, W, kit, n)
+    for sx in (-1, 1):
+        o.append(W.cone((sx * 0.335, 0.06, 0.60), 0.125, 0.165, 0.27, b, name=n + "_pannier", bevel=0.02))
+        o.append(_ring(W, n + "_rim", (sx * 0.335, 0.06, 0.735), 0.160, 0.018, W.M("wicker2", (0.48, 0.31, 0.15)), n=30))
+        o.append(_balls(W, n + "_bread", [((sx * 0.335 + 0.085 * math.cos(a), 0.06 + 0.085 * math.sin(a), 0.775 + 0.03 * (i % 2)), (0.075, 0.060, 0.048), (0.2 * (i % 3 - 1), 0.2, a)) for i, a in enumerate([k * 1.257 for k in range(5)])] + [((sx * 0.335, 0.06, 0.850), (0.080, 0.062, 0.050), (0, 0, 0.6))], l, 22, 14))
+    o.append(kit.box(n + "_tray", (0, 0.08, 0.875), (0.34, 0.34, 0.035), m["wood"], 0.01))
+    o += [W.cone((dx, 0.08 + dy, 0.915 + 0.045 * k), 0.072, 0.072, 0.040, f, name=n + "_fig", bevel=0.012) for dx, dy, h in ((-0.09, -0.08, 4), (0.085, -0.07, 5), (0.0, 0.085, 6)) for k in range(h)]
+    return o
+
+
+def p_figheap(m, rng, W, kit, n, stacks=((-0.20, 0.0, 6), (0.0, 0.04, 9), (0.19, -0.02, 7), (-0.10, -0.16, 5), (0.11, -0.17, 4))):
+    """Fig cakes in wobbly stacks."""
+    f, d, o = W.M("figcake", (0.40, 0.20, 0.17)), W.M("figseed", (0.78, 0.60, 0.36)), []
+    for x, y, h in stacks:
+        for k in range(h):
+            a, b = x + rng.uniform(-0.012, 0.012), y + rng.uniform(-0.012, 0.012)
+            o.append(W.cone((a, b, 0.024 + 0.047 * k), 0.082, 0.082, 0.042, f, name=n + "_cake", bevel=0.012))
+        o.append(_balls(W, n + "_seed", [((a + 0.05 * math.cos(q), b + 0.05 * math.sin(q), 0.047 * h + 0.0), (0.009, 0.009, 0.006), None) for q in (0, 1.3, 2.5, 3.8, 5.0)], d, 8, 6))
+    return o
+
+
+def p_washbowl(m, rng, W, kit, n, r=0.25):
+    """A wide clay basin with water in it; origin under its foot."""
+    c = W.M("basin", (0.70, 0.40, 0.25))
+    return [_lathe(W, n + "_basin", [(0.50 * r, 0.0), (0.56 * r, 0.016), (0.90 * r, 0.085), (1.0 * r, 0.145), (1.04 * r, 0.150), (0.99 * r, 0.157), (0.93 * r, 0.140), (0.80 * r, 0.075), (0.45 * r, 0.032)], c, 56), W.cone((0, 0, 0.102), 0.84 * r, 0.86 * r, 0.012, m["water"], name=n + "_wet", bevel=0.0)]
+
+
+def p_footpair(m, rng, W, kit, n, skin=(0.62, 0.42, 0.28), gap=0.115):
+    """Two bare feet, toes to -Y; origin on the ground between the heels. foot_pose() washes the dust off."""
+    c, d, o = W.M(n + "_skin", skin), W.M("roaddust", (0.36, 0.25, 0.17)), []
+    for sx, k in ((-1, "L"), (1, "R")):
+        x = sx * gap / 2 * 1.35
+        o.append(_balls(W, f"{n}_foot{k}", [((x, -0.070, 0.036), (0.050, 0.092, 0.036), None), ((x, 0.0, 0.050), (0.043, 0.056, 0.050), None)] + [((x + sx * (-0.034 + 0.0175 * i), -0.158 + 0.007 * i * i * 0.45, 0.026), (0.0125 if i else 0.017, 0.018, 0.0155), None) for i in range(5)], c, 24, 16))
+        o.append(W.rod((x, 0.012, 0.050), (x, 0.030, 0.200), 0.036, c, name=f"{n}_ankle{k}"))
+        q = _balls(W, f"{n}_dust{k}", [((x + dx, dy, dz), (r, r * 1.1, r * 0.45), None) for dx, dy, dz, r in ((-0.016, -0.100, 0.063, 0.026), (0.018, -0.062, 0.066, 0.024), (0.0, -0.020, 0.084, 0.022), (-0.030, -0.045, 0.054, 0.022), (0.030, -0.110, 0.054, 0.020), (0.0, -0.135, 0.050, 0.020))], d, 14, 10)
+        q["side"] = sx
+        o.append(q)
+    return o
+
+
+def foot_pose(root, left=0.0, right=0.0):
+    """How clean: 0 dusty, 1 washed."""
+    for o in root.children:
+        if "side" in o:
+            u = left if o["side"] < 0 else right
+            o.scale = (max(1e-3, 1 - u),) * 3
+            o.hide_render = u > 0.98
+
+
+def p_citymend(m, rng, W, kit, n, w=3.3, h=1.20, bw=0.36, bh=0.20, y=0.0):
+    """Jerusalem's wall, stone by stone: mend_pose(root, 0) is the ruin, 1 is finished with its battlements."""
+    c, out, rows = [m["wall"], m["wall2"], m["sandstone"]], [], round(h / bh)
+    base = [kit.box(f"{n}_s{k}", (0, 0, 0), (bw - 0.016, 0.26, bh - 0.014), c[k % 3], 0.022) for k in range(3)]
+    st = []
+    for r in range(rows):
+        k = round(w / bw) + (r % 2)
+        for i in range(k):
+            x = -w / 2 + bw * (i + (0.5 if r % 2 == 0 else 0.0))
+            st.append((x, r * bh + bh / 2, 1.0 if r % 2 == 0 or 0 < i < k - 1 else 0.5))
+    st += [(-w / 2 + 0.30 + 0.55 * i, h + 0.085, 0.55) for i in range(round((w - 0.3) / 0.55))]
+    keep = lambda x, z: z < 0.16 + 0.42 * max(0.0, math.sin(2.2 * x + 0.9)) + 0.16 * abs(x)     # what the fire left  # noqa: E731
+    left = [q for q in st if not keep(q[0], q[1])]
+    left.sort(key=lambda q: (int(q[1] / bh), abs(q[0]) + 0.5 * rng.random()))
+    for i, (x, z, sx) in enumerate(st):
+        o = _again(base[i % 3], f"{n}_st{i}")
+        o.location, o.scale = (x + (0.0 if sx == 1.0 or z > h else 0.09 * (1 if x < 0 else -1)), y, z), (sx, 1.0, 1.0 if z < h else 0.85)
+        o["u"], o["z0"], o["sx"], o["sz"] = (left.index((x, z, sx)) + 1) / len(left) if (x, z, sx) in left else 0.0, z, sx, 1.0 if z < h else 0.85
+        out.append(o)
+    for i in range(9):
+        a = _again(base[i % 3], f"{n}_loose{i}")
+        a.location, a.rotation_euler, a.scale = (rng.uniform(-w / 2, w / 2), y - rng.uniform(0.28, 0.62), 0.085), (rng.uniform(-0.3, 0.3), rng.uniform(-0.35, 0.35), rng.uniform(0, 3)), (rng.uniform(0.5, 0.85),) * 3
+        a["loose"], a["s0"] = 0.10 + 0.08 * i, a.scale.x
+        out.append(a)
+    return out
+
+
+def mend_pose(root, u):
+    """The stones settle into place one after the other, and the loose ones go."""
+    for o in root.children:
+        if "u" in o:
+            k = 1.0 if o["u"] == 0.0 else min(1.0, max(0.0, (u * 1.06 - o["u"]) / 0.05))
+            o.hide_render = k <= 0.0
+            o.location.z = o["z0"] + 0.22 * (1 - k) ** 2
+            o.scale = (o["sx"] * (0.6 + 0.4 * k), 0.6 + 0.4 * k, o["sz"] * (0.6 + 0.4 * k))
+        elif "loose" in o:
+            k = min(1.0, max(0.0, (o["loose"] + 0.05 - u) / 0.05))
+            o.hide_render, o.scale = k <= 0.0, (max(1e-3, o["s0"] * k),) * 3
+
+
+def p_burntgate(m, rng, W, kit, n):
+    """A city gate after the fire: two black posts and a leaning, broken door."""
+    c, d, e = W.M("char", (0.085, 0.070, 0.062)), W.M("char2", (0.15, 0.11, 0.09)), W.M("emberr", (0.60, 0.16, 0.05), emit=(1.0, 0.28, 0.06), strength=1.6)
+    o = [kit.box(n + "_post", (sx * 0.52, 0, h / 2), (0.13, 0.15, h), c, 0.02) for sx, h in ((-1, 1.36), (1, 1.02))]
+    door = [kit.box(n + "_plank", (-0.27 + 0.135 * i, 0, q / 2), (0.120, 0.050, q), d if i % 2 else c, 0.012) for i, q in enumerate((1.05, 1.12, 0.80, 0.95, 0.58))] + [kit.box(n + "_batten", (0, -0.035, 0.30), (0.64, 0.030, 0.075), c, 0.01)]
+    door.append(_balls(W, n + "_ember", [((-0.30 + 0.12 * i, -0.030, 0.06 + 0.05 * (i % 3)), (0.018, 0.010, 0.014), None) for i in range(6)], e, 10, 7))
+    g = _grp(n + "_door", door, (-0.03, -0.06, 0.01), 0.10)
+    g.rotation_euler = (-0.16, 0.13, 0.10)
+    return o + [g]
+
+
+def p_fox(m, rng, W, kit, n):
+    """A small fox with a white bib and a big tail, facing -Y; paws at z = 0."""
+    A, B, C, o = W.M("foxred", (0.80, 0.38, 0.14)), W.M("foxwhite", (0.95, 0.90, 0.82)), W.M("foxsock", (0.20, 0.12, 0.09)), []
+    b = lambda at, r, mt, q, **k: W.ball(at, r, mt, name=n + "_" + q, **k)    # noqa: E731
+    o += [b((0, 0.04, 0.200), 0.095, A, "body", scale=(0.92, 1.65, 0.92)), b((0, -0.085, 0.205), 0.075, B, "bib", scale=(0.80, 0.90, 1.05)), b((0, -0.155, 0.335), 0.090, A, "head", scale=(1.10, 0.95, 0.90)),
+          W.cone((0, -0.262, 0.312), 0.050, 0.013, 0.105, B, rot=(math.pi / 2, 0, 0), name=n + "_snout", bevel=0.0), b((0, -0.315, 0.314), 0.017, m["pupil"], "nose", seg=14)]
+    for sx in (-1, 1):
+        o += [W.cone((sx * 0.060, -0.140, 0.440), 0.040, 0.004, 0.095, A, name=n + "_ear", bevel=0.0), W.cone((sx * 0.060, -0.153, 0.432), 0.024, 0.003, 0.062, C, name=n + "_earin", bevel=0.0), b((sx * 0.062, -0.210, 0.312), 0.040, B, "cheek", scale=(0.9, 0.7, 0.7), seg=18),
+              b((sx * 0.042, -0.232, 0.355), 0.0145, m["pupil"], "eye", seg=14), b((sx * 0.042 - 0.004, -0.244, 0.361), 0.004, m["spark"], "spk", seg=8)]
+        for y in (-0.080, 0.150):
+            o += [W.rod((sx * 0.050, y, 0.055), (sx * 0.050, y, 0.180), 0.021, A, name=n + "_leg"), W.rod((sx * 0.050, y, 0.012), (sx * 0.050, y, 0.070), 0.022, C, name=n + "_sock")]
+    o += [b((0, 0.250, 0.255), 0.070, A, "tail", scale=(0.85, 1.75, 0.85), rot=(0.55, 0, 0)), b((0, 0.365, 0.330), 0.052, B, "tailtip", scale=(0.85, 1.30, 0.85), rot=(0.55, 0, 0))]
+    return o
+
+
+def p_trowel(m, rng, W, kit, n):
+    """A mason's trowel, held by the grip, blade up."""
+    i = W.M("trowelm", (0.62, 0.62, 0.64), rough=0.35, clay=0.2)
+    o = _mesh(W, n + "_blade", [(-0.075, -0.008, 0.12), (0.075, -0.008, 0.12), (0.0, -0.008, 0.34), (-0.075, 0.008, 0.12), (0.075, 0.008, 0.12), (0.0, 0.008, 0.34)], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], i)
+    return [o, W.rod((0, 0, 0.05), (0, 0, 0.14), 0.011, i, name=n + "_neck"), W.rod((0, 0, -0.07), (0, 0, 0.06), 0.021, m["wood"], name=n + "_grip")]
+
+
+SNK, SNR = 44, 12
+
+
+def p_viper(m, rng, W, kit, n, r=0.026):
+    """A surprised little snake with a tongue. viper_pose() lays it along any path."""
+    c, y = W.M("viper1", (0.42, 0.46, 0.22)), W.M("viper2", (0.86, 0.74, 0.36))
+    vs, fs = [(0, 0, 0)] * (SNK * SNR), [(k * SNR + i, k * SNR + (i + 1) % SNR, (k + 1) * SNR + (i + 1) % SNR, (k + 1) * SNR + i) for k in range(SNK - 1) for i in range(SNR)] + [tuple(reversed(range(SNR))), tuple(range((SNK - 1) * SNR, SNK * SNR))]
+    b = _mesh(W, n + "_coil", vs, fs, c)
+    b.data.materials.append(y)
+    for p in b.data.polygons:
+        p.material_index = 1 if (p.vertices[0] // SNR) % 6 < 2 and len(p.vertices) == 4 else 0
+    b["rr"] = r
+    h = _grp(n + "_vhead", [W.ball((0, -0.030, 0.004), 0.050, c, scale=(0.92, 1.25, 0.68), name=n + "_skull"), W.ball((0, -0.050, -0.012), 0.040, y, scale=(0.90, 1.15, 0.50), name=n + "_jaw")] +
+             [q for sx in (-1, 1) for q in (W.ball((sx * 0.030, -0.052, 0.034), 0.0190, m["white"] if "white" in m else y, seg=16, name=n + "_eyew"), W.ball((sx * 0.032, -0.067, 0.037), 0.0100, m["pupil"], seg=12, name=n + "_eye"))] +
+             [_tubes(W, n + "_tongue", [((0, -0.088, -0.010), (0, -0.122, -0.012), 0.0040), ((0, -0.122, -0.012), (0.012, -0.142, -0.008), 0.0032), ((0, -0.122, -0.012), (-0.012, -0.142, -0.008), 0.0032)], m["red"], 8)])
+    return [b, h]
+
+
+def viper_pose(root, pts, face=(0, -1, 0)):
+    """pts: the path from tail to neck in the snake's own coordinates; face: where the head looks."""
+    p = [Vector(q) for q in pts]
+    d = [0.0]
+    for a, b in zip(p, p[1:]):
+        d.append(d[-1] + (b - a).length)
+    ring, k, N = [], 0, []
+    for i in range(SNK):
+        s = d[-1] * i / (SNK - 1)
+        while k < len(p) - 2 and d[k + 1] < s:
+            k += 1
+        N.append(p[k].lerp(p[k + 1], (s - d[k]) / max(1e-6, d[k + 1] - d[k])))
+    N = [N[0]] + [(N[i - 1] + 2 * N[i] + N[i + 1]) / 4 for i in range(1, SNK - 1)] + [N[-1]]
+    o = next(c for c in root.children if "_coil" in c.name)
+    for i, c in enumerate(N):
+        t = (N[min(SNK - 1, i + 1)] - N[max(0, i - 1)])
+        q = t.to_track_quat("Z", "Y") if t.length > 1e-6 else Euler((0, 0, 0)).to_quaternion()
+        r = o["rr"] * min(1.0, 0.15 + 3.2 * i / SNK) * (1.0 if i < SNK * 0.86 else 0.88)
+        ring += [c + q @ Vector((r * math.cos(2 * math.pi * j / SNR), r * math.sin(2 * math.pi * j / SNR), 0)) for j in range(SNR)]
+    o.data.vertices.foreach_set("co", [v for c in ring for v in c])
+    o.data.update()
+    h = next(c for c in root.children if "_vhead" in c.name)
+    h.location, h.rotation_euler = N[-1], Vector(face).to_track_quat("-Y", "Z").to_euler()
+
+
+def p_cargoship(m, rng, W, kit, n, L=1.15, w=0.44, h=0.50):
+    """A big grain ship along X, bow at +X, waterline at z = 0. ship_pose() breaks her in two."""
+    pl, dk, rail, dark = m["plank"], m["chestwood"], m["wood"], W.M("shiphold", (0.13, 0.085, 0.06))
+    def half(sx):
+        nu, nv, vs, fs = 26, 17, [], []
+        def sec(x, v):
+            u = abs(x) / L
+            b, top, bot = w * math.sqrt(max(0.0, 1 - u ** 2.6)) + 0.012, h + 0.24 * u ** 2.4, -0.26 + 0.30 * u ** 3
+            a = math.pi * v / (nv - 1)
+            return (sx * abs(x), -b * math.cos(a) * (1 - 0.10 * math.sin(a)), top - (top - bot) * math.sin(a) ** 0.72)
+        for i in range(nu):
+            for j in range(nv):
+                x = L * (1 - (1 - i / (nu - 1)) ** 1.35)
+                p = sec(x, j)
+                vs.append((p[0] + (sx * (0.045 * math.sin(j * 2.7) + 0.02) if i == 0 else 0.0), p[1], p[2]))
+        fs = [(i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv - 1)]
+        hull = _mesh(W, f"{n}_hull{sx}", vs, fs, pl)
+        k = len(vs[:nv])
+        cap = _mesh(W, f"{n}_hold{sx}", [(v[0] + sx * 0.05, v[1] * 0.96, v[2]) for v in vs[:nv]], [tuple(range(k))], dark)
+        deck = _mesh(W, f"{n}_deck{sx}", [(sx * L * i / 20, s * (w * math.sqrt(max(0.0, 1 - (i / 20) ** 2.6))) * 0.97, h - 0.075 + 0.20 * (i / 20) ** 2.4) for i in range(21) for s in (-1, 1)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(20)], dk)
+        edge = [_tubes(W, f"{n}_rail{sx}{s}", [(a, b, 0.024) for a, b in zip(q, q[1:])], rail, 10) for s in (0, nv - 1) for q in [[vs[i * nv + s] for i in range(nu)]]]
+        return [hull, cap, deck] + edge
+    bow, stern = half(1), half(-1)
+    sail = _mesh(W, n + "_sailm", [(0.18 + 0.10 * math.sin(math.pi * j / 10) * math.sin(math.pi * (0.15 + 0.7 * i / 12)), -0.40 + 0.80 * i / 12, 0.78 + 0.86 * j / 10) for j in range(11) for i in range(13)], [(j * 13 + i, j * 13 + i + 1, (j + 1) * 13 + i + 1, (j + 1) * 13 + i) for j in range(10) for i in range(12)], m["sail"])
+    sail.rotation_euler.z = 0.9
+    bow += [W.rod((0.16, 0, 0.10), (0.16, 0, 1.78), 0.036, rail, name=n + "_mast"), sail, W.ball((0.16, 0, 1.80), 0.045, m["gold"], seg=18, name=n + "_knob")]
+    stern += [kit.box(n + "_cabin", (-0.62, 0, h + 0.16), (0.46, 0.46, 0.30), pl, 0.02), kit.box(n + "_roof", (-0.62, 0, h + 0.33), (0.54, 0.54, 0.045), dk, 0.015), kit.box(n + "_cabdoor", (-0.62, -0.235, h + 0.12), (0.15, 0.02, 0.20), dark, 0.01),
+              W.rod((-1.02, -0.30, 0.52), (-1.16, -0.36, -0.12), 0.026, rail, name=n + "_oar")]
+    return [_grp(n + "_bowhalf", bow), _grp(n + "_sternhalf", stern)]
+
+
+def ship_pose(root, u, roll=0.0):
+    """u 0 whole .. 1 broken in two."""
+    for o in root.children:
+        k = 1 if "_bowhalf" in o.name else -1
+        o.location, o.rotation_euler = (k * 0.26 * u, 0.03 * k * u, -0.10 * u), (roll + 0.10 * k * u, k * 0.30 * u, -k * 0.10 * u)
+
+
+def p_driftplank(m, rng, W, kit, n, L=0.72):
+    """A broken board from the ship, floating; origin at the waterline."""
+    return [kit.box(n + "_board", (0, 0, 0.016), (L, 0.17, 0.045), m["plank"], 0.012), kit.box(n + "_bit", (L / 2 - 0.10, 0, 0.044), (0.05, 0.19, 0.022), m["chestwood"], 0.006)]
+
+
+def p_brook(m, rng, W, kit, n, L=5.2, w=0.52):
+    """A little stream along X. brook_pose(root, 1) is full, 0 is a cracked dry bed."""
+    bed, ck, wt = W.M("brookbed", (0.44, 0.31, 0.20)), W.M("brookcrack", (0.25, 0.165, 0.105)), m["water"]
+    mid = lambda x: 0.10 * math.sin(1.7 * x) + 0.05 * math.sin(3.9 * x + 1.0)     # noqa: E731
+    N = 72
+    def strip(name, half, z, mat):
+        vs = [(-L / 2 + L * i / N, mid(-L / 2 + L * i / N) + s * half * (1 + 0.14 * math.sin(5 * i / 7 + s)), z) for i in range(N + 1) for s in (-1, 1)]
+        return _mesh(W, name, vs, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(N)], mat)
+    o = [strip(n + "_bed", w / 2 + 0.045, 0.012, bed)]
+    sg = []
+    for i in range(34):
+        x = -L / 2 + 0.1 + (L - 0.2) * i / 33
+        y0 = mid(x) + (w / 2) * rng.uniform(-0.75, 0.75)
+        sg += [((x, y0, 0.013), (x + rng.uniform(0.05, 0.13), y0 + rng.uniform(-0.09, 0.09), 0.013), 0.0065), ((x, y0, 0.013), (x - rng.uniform(0.04, 0.11), y0 + rng.uniform(-0.10, 0.10), 0.013), 0.0055)]
+    o.append(_tubes(W, n + "_cracks", sg, ck, 6))
+    q = strip(n + "_flow", 1.0, 0.0, wt)
+    q["mid"] = [mid(-L / 2 + L * i / N) for i in range(N + 1)]
+    q["w"], q["L"] = w, L
+    o.append(q)
+    o.append(_balls(W, n + "_bank", [((x, mid(x) + s * (w / 2 + rng.uniform(0.05, 0.11)), 0.018), (rng.uniform(0.045, 0.09), rng.uniform(0.04, 0.07), rng.uniform(0.03, 0.05)), (0, 0, rng.uniform(0, 3))) for x in [-L / 2 + 0.12 + (L - 0.24) * i / 26 for i in range(27)] for s in (-1, 1)], m["stone"], 16, 11))
+    return o
+
+
+def brook_pose(root, u, t=0.0):
+    q = next(c for c in root.children if "_flow" in c.name)
+    q.hide_render = u < 0.015
+    M, w, L, N, co = q["mid"], q["w"], q["L"], len(q["mid"]) - 1, []
+    for i in range(N + 1):
+        x = -L / 2 + L * i / N
+        for s in (-1, 1):
+            co += [x, M[i] + s * (w / 2) * max(0.02, u ** 0.8) * (1 + 0.14 * math.sin(5 * i / 7 + s) * u + 0.10 * math.sin(0.9 * i - 3.0 * t)), 0.016 + 0.014 * u + 0.006 * u * math.sin(0.7 * i - 5.0 * t)]
+    q.data.vertices.foreach_set("co", co)
+    q.data.update()
+
+
+def p_meatbit(m, rng, W, kit, n):
+    """A roasted drumstick."""
+    return [W.ball((0, 0, 0.055), 0.058, W.M("roast", (0.52, 0.26, 0.13)), scale=(1.0, 0.95, 1.20), name=n + "_meat"), W.rod((0, 0, -0.075), (0, 0, 0.02), 0.013, W.M("bonew", (0.93, 0.88, 0.76)), name=n + "_bone"), W.ball((0.010, 0, -0.082), 0.018, W.M("bonew", (0.93, 0.88, 0.76)), seg=14, name=n + "_knob"), W.ball((-0.012, 0, -0.082), 0.018, W.M("bonew", (0.93, 0.88, 0.76)), seg=14, name=n + "_knob")]
+
+
+def p_nailmark(m, rng, W, kit, n, r=0.021):
+    """A healed mark, seen on both sides of the hand; origin in the middle of the hand."""
+    return [W.ball((0, 0, 0), 1.0, W.M("healed", (0.40, 0.17, 0.12)), scale=(r, 0.0665, r * 1.25), seg=24, name=n + "_scar")]
+
+
+def p_boltdoor(m, rng, W, kit, n, w=0.86, h=1.50):
+    """A shut door in its frame with a heavy bar across; facing -Y, origin on the ground."""
+    d, f, i = m["chestwood"], m["wood"], W.M("boltiron", (0.30, 0.29, 0.30), rough=0.4, clay=0.2)
+    o = [kit.box(n + "_leaf", (-w / 2 + w * (k + 0.5) / 5, 0, h / 2), (w / 5 - 0.008, 0.055, h), d, 0.012) for k in range(5)]
+    o += [kit.box(n + "_jamb", (sx * (w / 2 + 0.055), 0, h / 2 + 0.02), (0.11, 0.11, h + 0.04), f, 0.015) for sx in (-1, 1)] + [kit.box(n + "_lintel", (0, 0, h + 0.075), (w + 0.26, 0.12, 0.13), f, 0.015)]
+    o += [kit.box(n + "_hook", (sx * (w / 2 - 0.13), -0.055, 0.74), (0.055, 0.09, 0.17), i, 0.01) for sx in (-1, 1)] + [_grp(n + "_bolt", [kit.box(n + "_barwood", (0, -0.075, 0.76), (w + 0.12, 0.060, 0.115), f, 0.018)])]
+    return o
+
+
+def p_snack(m, rng, W, kit, n):
+    """A board with bread, cheese, grapes and a cup of milk."""
+    o = [kit.box(n + "_board", (0, 0, 0.014), (0.40, 0.25, 0.028), m["wood"], 0.012), W.ball((-0.095, 0.01, 0.062), 0.075, W.M("crustb", (0.80, 0.54, 0.28)), scale=(1.05, 0.85, 0.62), name=n + "_bun")]
+    o.append(_mesh(W, n + "_cheese", [(0.02, -0.07, 0.028), (0.13, -0.09, 0.028), (0.10, 0.02, 0.028), (0.02, -0.07, 0.095), (0.13, -0.09, 0.095), (0.10, 0.02, 0.095)], [(2, 1, 0), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], W.M("cheese", (0.94, 0.78, 0.36))))
+    o.append(_balls(W, n + "_grapes", [((0.02 + 0.026 * (i % 3) + 0.012 * (i // 3 % 2), 0.075 + 0.022 * (i // 3 % 3), 0.045 + 0.022 * (i // 9)), (0.0175,) * 3, None) for i in range(14)], W.M("grapev", (0.42, 0.18, 0.40)), 14, 10))
+    return o + _milkcup(W, n)
+
+
+def _milkcup(W, n):
+    c = _lathe(W, n + "_mug", [(0.034, 0.0), (0.038, 0.004), (0.046, 0.095), (0.049, 0.099), (0.043, 0.097), (0.034, 0.020)], W.M("cupclay", (0.68, 0.40, 0.25)), 30)
+    k = W.cone((0, 0, 0.078), 0.040, 0.041, 0.006, W.M("milkw", (0.98, 0.96, 0.90)), name=n + "_milktop", bevel=0.0)
+    return [_grp(n + "_milkgrp", [c, k], (0.155, 0.065, 0.028))]
+
+
+def p_moneybox(m, rng, W, kit, n):
+    """The chest with a hole bored in its lid (2 Kings 12:9); the lid's top is at z = 0.40."""
+    d, g = W.M("boxhole", (0.045, 0.030, 0.022)), W.M("chestbrass", (0.66, 0.46, 0.20), rough=0.35)
+    o = [kit.box(n + "_box", (0, 0, 0.165), (0.62, 0.40, 0.33), m["chestwood"], 0.025), kit.box(n + "_lid", (0, 0, 0.365), (0.66, 0.44, 0.070), m["wood"], 0.022)]
+    o += [kit.box(n + "_strap", (sx * 0.22, 0, 0.202), (0.050, 0.452, 0.405), g, 0.010) for sx in (-1, 1)] + [_ring(W, n + "_rimh", (0, 0, 0.401), 0.075, 0.016, g, stretch=0.72, n=32), W.ball((0, 0, 0.399), 1.0, d, scale=(0.070, 0.050, 0.006), seg=32, name=n + "_hole")]
+    return o + [kit.box(n + "_lock", (0, -0.212, 0.29), (0.085, 0.024, 0.10), g, 0.010)]
+
+
+def p_brokencolumn(m, rng, W, kit, n):
+    """A temple column that gave up: a cracked stump, and its drums on the floor."""
+    c, d = m["marble"], W.M("crackd", (0.34, 0.28, 0.24))
+    o = [kit.box(n + "_foot", (0, 0, 0.05), (0.34, 0.34, 0.10), c, 0.02), W.cone((0, 0, 0.34), 0.125, 0.120, 0.50, c, name=n + "_stump", bevel=0.01), W.ball((0.03, 0.0, 0.585), 0.110, c, scale=(1.0, 0.95, 0.45), rot=(0.25, 0.3, 0), name=n + "_ragged")]
+    o.append(_tubes(W, n + "_crack", [(a, b, 0.0065) for a, b in zip([(-0.02, -0.1245, 0.56), (0.012, -0.1250, 0.47), (-0.018, -0.1250, 0.38), (0.010, -0.1255, 0.28), (-0.006, -0.1265, 0.20)], [(0.012, -0.1250, 0.47), (-0.018, -0.1250, 0.38), (0.010, -0.1255, 0.28), (-0.006, -0.1265, 0.20), (0.012, -0.1265, 0.13)])], d, 6))
+    for x, y, a, q in ((0.42, -0.10, 0.5, 0.40), (0.78, 0.14, -0.4, 0.30)):
+        k = W.cone((0, 0, 0), 0.118, 0.112, q, c, name=n + "_drum", bevel=0.012)
+        k.location, k.rotation_euler = (x, y, 0.118), (math.pi / 2, 0, a)
+        o.append(k)
+    return o
