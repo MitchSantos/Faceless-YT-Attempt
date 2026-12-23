@@ -4426,3 +4426,65 @@ def p_plaintable(m, rng, W, kit, n, L=1.5, w=0.50, h=0.44):
 def p_floorslab(m, rng, W, kit, n, w=4.4, d=2.6):
     """A trodden clay floor that runs on towards us from the open front of a house."""
     return [kit.box(n + "_floor", (0, 0, 0.004), (w, d, 0.03), m["wall2"], 0.01)]
+
+
+# ---------------------------------------------------------------- the widow's last handful (1 Kings 17)
+def p_flourjar(m, rng, W, kit, n, r=0.17, h=0.36):
+    """A wide clay jar, open at the top, with flour at the bottom: flour_level() moves it."""
+    prof = [(0.001, 0.0), (r * 0.70, 0.0), (r * 0.82, 0.02), (r * 1.10, h * 0.34), (r * 1.12, h * 0.52), (r * 0.98, h * 0.80), (r * 0.88, h * 0.90), (r * 0.98, h * 0.98), (r * 0.96, h), (r * 0.86, h * 0.99), (r * 0.78, h * 0.90), (r * 0.88, h * 0.78), (r * 1.00, h * 0.50), (r * 0.98, h * 0.34), (r * 0.70, 0.05), (0.001, 0.035)]
+    fl = W.M("flour", (0.99, 0.97, 0.92), rough=1.0, emit=(1.0, 0.95, 0.86), strength=0.42)
+    top = _lathe(W, n + "_flour", [(r * 0.86, -0.012), (r * 0.80, 0.0), (r * 0.52, 0.010), (r * 0.26, 0.030), (0.001, 0.040)], fl, 40)
+    top.location = (0, 0, 0.06)
+    return [_lathe(W, n + "_pot", prof, m["clayjar"], 56), top, _tubes(W, n + "_cord", [((r * 0.905 * math.cos(2 * math.pi * i / 28), r * 0.905 * math.sin(2 * math.pi * i / 28), h * 0.885), (r * 0.905 * math.cos(2 * math.pi * (i + 1) / 28), r * 0.905 * math.sin(2 * math.pi * (i + 1) / 28), h * 0.885), 0.010) for i in range(28)], m["straw"])]
+
+
+def flour_level(root, u, h=0.36):
+    """u = 0 nothing left, 0.12 one handful, 1 up to the neck."""
+    for o in root.children:
+        if "_flour" in o.name:
+            o.location.z = 0.045 + (h * 0.78 - 0.045) * u
+            k = 0.50 + 0.62 * min(1.0, u / 0.35) if u < 0.62 else 1.12 - 0.34 * (u - 0.62) / 0.38
+            o.scale = (k, k, 1.0 + 1.1 * (1 - min(1.0, u / 0.5))) if u > 0.004 else (1e-4,) * 3
+
+
+def p_handful(m, rng, W, kit, n, r=0.055):
+    """A little heap of flour in the palm."""
+    fl = W.M("flour", (0.99, 0.97, 0.92), rough=1.0, emit=(1.0, 0.95, 0.86), strength=0.42)
+    return [W.ball((0, 0, 0), 1.0, fl, scale=(r, r, r * 0.62), seg=24, name=n + "_heap"), _balls(W, n + "_bits", [((r * 0.8 * math.cos(a), r * 0.8 * math.sin(a), -0.004), (0.014, 0.014, 0.009), None) for a in (0.4, 1.7, 2.9, 4.1, 5.3)], fl, 10, 7)]
+
+
+def p_sticks(m, rng, W, kit, n, count=5, L=0.42):
+    """An armful of dry sticks, lying along X; count=1 is a single stick on the ground."""
+    segs, d = [], W.M("drystick", (0.42, 0.30, 0.20), rough=1.0)
+    for i in range(count):
+        a, q = 2.4 * i, 0.017 * math.sqrt(i)
+        y, z, l = q * math.cos(a) * 1.15, q * math.sin(a) * 1.15 + 0.016 + (0.018 if count > 1 else 0), L * rng.uniform(0.82, 1.06)
+        p0, p1, p2 = (-l / 2, y, z), (rng.uniform(-0.04, 0.04), y + rng.uniform(-0.012, 0.012), z + rng.uniform(0.0, 0.012)), (l / 2, y + rng.uniform(-0.02, 0.02), z)
+        segs += [(p0, p1, 0.0145), (p1, p2, 0.0125), (p1, (p1[0] + 0.07, p1[1] - 0.012, p1[2] + 0.055), 0.0075)]
+    return [_tubes(W, n + "_wood", segs, d)]
+
+
+def p_hearthfire(m, rng, W, kit, n, power=9.0):
+    """A small cooking fire between stones with a flat stone over it; lit answers for its light."""
+    hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
+    fa, fb = W.M("bigflame", (1.0, 0.34, 0.05), emit=(1.0, 0.20, 0.010), strength=0.75, clay=0.1), W.M("bigflame2", (1.0, 0.62, 0.06), emit=(1.0, 0.50, 0.03), strength=1.0, clay=0)
+    o = [W.ball((0.21 * math.cos(a), 0.17 * math.sin(a) + 0.02, 0.055), 0.068, m["rock"], scale=(1.15, 1.0, 0.95), seg=20, name=n + "_stone") for a in (0.15, 1.0, 1.85, 2.9)]
+    o.append(_balls(W, n + "_coals", [((rng.uniform(-0.12, 0.12), rng.uniform(-0.08, 0.10), 0.025), (0.034, 0.030, 0.026), None) for _ in range(16)], hot, 10, 7))
+    o.append(_tubes(W, n + "_logs", [((-0.17, -0.06, 0.03), (0.10, 0.05, 0.055), 0.017), ((0.17, -0.07, 0.03), (-0.08, 0.05, 0.060), 0.016), ((0.0, -0.13, 0.03), (0.01, 0.08, 0.060), 0.015)], W.M("drystick", (0.42, 0.30, 0.20), rough=1.0)))
+    for x, y, h in ((-0.075, -0.045, 0.13), (0.02, -0.060, 0.16), (0.095, -0.035, 0.12)):
+        for q, mt, dy in ((1.0, fa, 0.0), (0.58, fb, -0.020)):
+            prof = [(max(0.001, 0.036 * q * math.sin(math.pi * (i / 18) ** 0.62) * (1 - 0.35 * i / 18)), h * (0.45 + 0.55 * q) * i / 18) for i in range(19)]
+            o.append(_lathe(W, n + "_flame", prof, mt, 24))
+            o[-1].location = (x, y + dy, 0.03)
+    o.append(W.ball((0, 0.03, 0.150), 1.0, m["rock2"], scale=(0.25, 0.17, 0.030), seg=36, name=n + "_slab"))
+    d = bpy.data.lights.new(n + "_light", "POINT")
+    d.energy, d.color, d.shadow_soft_size = power, (1.0, 0.52, 0.20), 0.10
+    L = bpy.data.objects.new(n + "_light", d)
+    bpy.context.collection.objects.link(L)
+    L.location = (0.0, -0.22, 0.20)
+    return o + [L]
+
+
+def p_flatcake(m, rng, W, kit, n, r=0.10):
+    """A small round flat bread with toasted spots."""
+    return [W.ball((0, 0, 0.018), 1.0, m["bread"], scale=(r, r, 0.024), seg=32, name=n + "_cake"), _balls(W, n + "_spots", [((r * q * math.cos(a), r * q * math.sin(a), 0.036 - 0.010 * q), (0.015, 0.012, 0.004), None) for q, a in ((0.2, 0.3), (0.55, 1.6), (0.6, 3.0), (0.5, 4.4), (0.62, 5.5))], W.M("crust2", (0.62, 0.36, 0.16)), 12, 8)]
