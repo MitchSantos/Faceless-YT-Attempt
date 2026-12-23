@@ -5690,3 +5690,372 @@ def p_linen(m, rng, W, kit, n):
     """A long towel hanging over a hand; origin where it is held."""
     c, r = W.M("towel", (0.94, 0.90, 0.80)), m["red"]
     return [kit.box(n + "_front", (0, -0.030, -0.170), (0.200, 0.022, 0.350), c, 0.010), kit.box(n + "_back", (0, 0.030, -0.120), (0.196, 0.022, 0.250), c, 0.010), W.rod((-0.098, 0, 0.004), (0.098, 0, 0.004), 0.040, c, name=n + "_fold2"), kit.box(n + "_stripe1", (0, -0.0305, -0.285), (0.203, 0.0235, 0.028), r, 0.005), kit.box(n + "_stripe2", (0, -0.0305, -0.235), (0.203, 0.0235, 0.012), r, 0.004)]
+
+
+# ---------------------------------------------------------------- EP80 to EP100
+def p_bow(m, rng, W, kit, n, H=0.86):
+    """A bow held upright by its grip, shooting towards +X. bow_pose(root, u) draws the string (and the arrow on it)."""
+    w, c = W.M("bowwood", (0.46, 0.27, 0.13), rough=0.5), W.M("bowstring", (0.93, 0.88, 0.74))
+    pts = [(-0.16 * (abs(k) / 12) ** 1.7 + 0.03 * (abs(k) / 12) ** 6, 0, H / 2 * k / 12) for k in range(-12, 13)]
+    o = [_tubes(W, n + "_limb", [(a, b, 0.021 - 0.009 * abs(i - 11.5) / 12) for i, (a, b) in enumerate(zip(pts, pts[1:]))], w, 14), W.rod((0.0, 0, -0.06), (0.0, 0, 0.06), 0.027, m["red"], name=n + "_grip")]
+    o[0].data.materials[0] = w
+    for sz in (-1, 1):
+        q = _tubes(W, n + "_str", [((0, 0, 0), (0, 0, 1), 0.0045)], c, 8)
+        q.location = pts[0 if sz < 0 else -1]
+        q["up"] = sz
+        o.append(q)
+    a = _grp(n + "_nocked", p_arrow(m, rng, W, kit, n + "_ar"))
+    a["home"] = 0.26
+    return o + [a]
+
+
+def bow_pose(root, u, arrow=1.0):
+    """u 0 at rest .. 1 fully drawn."""
+    nk = Vector((-0.14 - 0.24 * u, 0, 0))
+    for o in root.children:
+        b = o.name.split(".")[0]
+        if b.endswith("_str"):
+            d = nk - o.location
+            o.rotation_mode = "QUATERNION"
+            o.rotation_quaternion = d.to_track_quat("Z", "Y")
+            o.scale = (1, 1, d.length)
+        elif b.endswith("_nocked"):
+            o.location = (nk.x + 0.26, 0, 0.012)
+            for q in o.children:
+                q.hide_render = q.hide_viewport = arrow < 0.5 or root.hide_render
+
+
+def p_arrow(m, rng, W, kit, n, L=0.52):
+    """An arrow along +X, its middle at the origin."""
+    f = W.M("arrowfeather", (0.92, 0.88, 0.80))
+    o = [W.rod((-L / 2, 0, 0), (L / 2 - 0.04, 0, 0), 0.0085, m["wood"], name=n + "_shaft"), W.ball((L / 2 - 0.022, 0, 0), 0.020, m["iron"], scale=(2.0, 0.55, 0.95), seg=16, name=n + "_tip")]
+    for a in (0.0, 2.094, 4.189):
+        q = kit.box(n + "_fea", (-L / 2 + 0.055, -0.024 * math.sin(a), 0.024 * math.cos(a)), (0.090, 0.006, 0.034), f, 0.003)
+        q.rotation_euler = (a, 0, 0)
+        o.append(q)
+    return o
+
+
+def p_soupbowl(m, rng, W, kit, n, r=0.115):
+    """A clay bowl of red lentil soup; its foot is at z = 0. The soup itself is the child "_soup" (scale it away when it is eaten)."""
+    c, s, l = W.M("bowlclay", (0.60, 0.36, 0.22)), W.M("redsoup", (0.72, 0.20, 0.08), rough=0.35), W.M("lentil", (0.86, 0.38, 0.14))
+    o = [_lathe(W, n + "_bowl", [(0.045, 0.0), (0.050, 0.006), (0.075, 0.020), (r, 0.075), (r + 0.006, 0.098), (r - 0.006, 0.100), (r - 0.016, 0.075), (0.060, 0.024)], c, 40)]
+    top = [W.cone((0, 0, 0.0), r - 0.012, r - 0.011, 0.006, s, name=n + "_liq", bevel=0.0)]
+    top.append(_balls(W, n + "_len", [((0.83 * r * math.sqrt((i + 0.4) / 26) * math.cos(2.4 * i), 0.83 * r * math.sqrt((i + 0.4) / 26) * math.sin(2.4 * i), 0.004), (0.0105, 0.0105, 0.005), None) for i in range(26)], l, 12, 8))
+    return o + [_grp(n + "_soup", top, (0, 0, 0.084))]
+
+
+def p_mustardplant(m, rng, W, kit, n, H=1.75):
+    """A mustard bush as big as a tree: a bundle of stems, broad leaves and clouds of small yellow flowers. Grow it with s."""
+    st, lf, l2, y = W.M("muststem", (0.42, 0.50, 0.22)), W.M("mustleaf", (0.36, 0.52, 0.22)), W.M("mustleaf2", (0.48, 0.60, 0.26)), W.M("mustflower", (0.98, 0.80, 0.16))
+    seg, l, k, fl = [], [], [], []
+    ends = []
+    for i in range(11):
+        a, q = i * 2 * math.pi / 11 + 0.3, 0.45 + 0.40 * ((i * 5) % 11) / 11
+        p0, p1 = Vector((0.025 * math.cos(a), 0.025 * math.sin(a), 0.0)), Vector((0.10 * math.cos(a), 0.08 * math.sin(a), 0.42 * H))
+        p2 = Vector((0.62 * q * math.cos(a), 0.48 * q * math.sin(a), H * (0.62 + 0.30 * ((i * 3) % 11) / 11)))
+        pm = (p1 + p2) / 2 + Vector((0, 0, 0.07))
+        seg += [(p0, p1, 0.034), (p1, pm, 0.026), (pm, p2, 0.019)]
+        ends += [p2, pm]
+    for i, p in enumerate(ends):
+        for j in range(7):
+            a = 2.4 * j + i
+            c = p + Vector((0.16 * math.cos(a), 0.13 * math.sin(a), rng.uniform(-0.10, 0.10)))
+            (l if (i + j) % 3 else k).append((c, (0.115, 0.085, 0.055), (rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), a)))
+        for j in range(6 if i % 2 == 0 else 2):
+            a = 2.4 * j + 1.7 * i
+            fl.append((p + Vector((0.13 * math.cos(a), 0.11 * math.sin(a) - 0.05, 0.10 + rng.uniform(-0.03, 0.06))), (0.030, 0.030, 0.026), None))
+    for i in range(9):                                        # big leaves low down
+        a = 2.4 * i
+        l.append((Vector((0.17 * math.cos(a), 0.14 * math.sin(a), 0.16 + 0.055 * i)), (0.13, 0.055, 0.022), (0, -0.45, a)))
+    return [_tubes(W, n + "_stem", seg, st, 12), _balls(W, n + "_leaves", l, lf, 18, 11), _balls(W, n + "_leaves2", k, l2, 18, 11), _balls(W, n + "_flowers", fl, y, 14, 9)]
+
+
+def _idolstone(W):
+    return W.M("idolst", (0.50, 0.55, 0.50), rough=0.6), W.M("idolband", (0.80, 0.56, 0.20), rough=0.35)
+
+
+def p_idol(m, rng, W, kit, n, whole=True, block=True):
+    """Dagon: a stone king 1.6 tall with crossed arms on a low block. whole=False leaves out the head and the hands. Origin on the floor."""
+    a, g = _idolstone(W)
+    z = 0.22 if block else 0.0
+    o = [kit.box(n + "_block", (0, 0, 0.11), (0.86, 0.66, 0.22), m["sandstone"], 0.02)] if block else []
+    o += [_lathe(W, n + "_skirt", [(0.235, z), (0.245, z + 0.02), (0.215, z + 0.35), (0.195, z + 0.62), (0.235, z + 0.92), (0.225, z + 1.00), (0.10, z + 1.06)], a, 40), _lathe(W, n + "_belt", [(0.196, z + 0.60), (0.212, z + 0.605), (0.214, z + 0.68), (0.198, z + 0.685)], g, 40), _lathe(W, n + "_hem", [(0.240, z + 0.03), (0.254, z + 0.035), (0.250, z + 0.085), (0.234, z + 0.09)], g, 40)]
+    o.append(W.ball((0, 0, z + 0.93), 0.20, a, scale=(1.45, 0.90, 0.60), name=n + "_chest"))
+    for sx in (-1, 1):
+        o += [W.rod((sx * 0.275, 0, z + 0.93), (sx * 0.285, -0.06, z + 0.66), 0.058, a, name=n + "_uparm"), W.rod((sx * 0.285, -0.06, z + 0.66), (sx * 0.135, -0.245, z + 0.70), 0.050, a, name=n + "_fore")]
+    if not whole:
+        return o + [W.cone((0, 0, z + 1.075), 0.075, 0.060, 0.03, m["stone"], name=n + "_neckcut", bevel=0.004)]
+    h = _grp(n + "_headg", p_idolhead(m, rng, W, kit, n + "_h"), (0, 0, z + 1.22))
+    return o + [h] + [_grp(n + "_handg", p_idolhand(m, rng, W, kit, n + "_hd"), (sx * 0.115, -0.265, z + 0.705)) for sx in (-1, 1)]
+
+
+def p_idolhead(m, rng, W, kit, n):
+    """The head of the statue, facing -Y; origin in its middle (radius 0.17)."""
+    a, g = _idolstone(W)
+    d = W.M("idoldark", (0.24, 0.27, 0.25))
+    o = [W.ball((0, 0, 0), 0.165, a, scale=(0.95, 0.95, 1.08), name=n + "_face"), kit.box(n + "_beard", (0, -0.110, -0.165), (0.185, 0.110, 0.20), a, 0.03), W.ball((0, -0.168, -0.010), 0.028, a, scale=(0.9, 1.0, 1.5), seg=18, name=n + "_nose"),
+         _lathe(W, n + "_crown", [(0.160, 0.055), (0.176, 0.060), (0.176, 0.110), (0.165, 0.115), (0.172, 0.235), (0.190, 0.262), (0.05, 0.285)], g, 40), kit.box(n + "_mouth", (0, -0.169, -0.078), (0.070, 0.012, 0.012), d, 0.003)]
+    o += [kit.box(n + "_curl", (0, -0.166, -0.125 - 0.040 * i), (0.165, 0.014, 0.020), d, 0.005) for i in range(4)]
+    for sx in (-1, 1):
+        o += [W.ball((sx * 0.060, -0.142, 0.022), 0.026, d, scale=(1.25, 0.55, 0.75), seg=18, name=n + "_eye"), W.ball((sx * 0.142, 0.03, -0.09), 0.075, a, scale=(0.7, 0.9, 1.6), name=n + "_hairside"), kit.box(n + "_brow", (sx * 0.060, -0.156, 0.058), (0.075, 0.018, 0.016), d, 0.005)]
+    return o
+
+
+def p_idolhand(m, rng, W, kit, n):
+    """One stone fist."""
+    a, _ = _idolstone(W)
+    return [W.ball((0, 0, 0), 0.062, a, scale=(1.15, 0.95, 1.0), name=n + "_fist"), _balls(W, n + "_fingers", [((-0.036 + 0.024 * i, -0.050, 0.002), (0.0135, 0.018, 0.034), None) for i in range(4)], a, 12, 8)]
+
+
+def p_cloudwall(m, rng, W, kit, n, w=5.6, h=2.6, dark=False):
+    """The cloud that came between them: a high soft wall along X, glowing on its near side."""
+    c = W.M("cloudnight", (0.17, 0.17, 0.24)) if dark else W.M("cloudlit", (1.0, 0.86, 0.62), emit=(1.0, 0.70, 0.36), strength=0.22, clay=0.5)
+    c2 = W.M("cloudnight2", (0.12, 0.12, 0.18)) if dark else W.M("cloudlit2", (1.0, 0.92, 0.76), emit=(1.0, 0.76, 0.42), strength=0.38, clay=0.5)
+    a, b = [], []
+    for i in range(84):
+        x, z = -w / 2 + w * (i % 14 + 0.5 * ((i // 14) % 2)) / 13.5, 0.05 + h * (i // 14) / 5
+        r = rng.uniform(0.27, 0.40)
+        (a if i % 3 else b).append(((x + rng.uniform(-0.08, 0.08), rng.uniform(-0.10, 0.10), z + rng.uniform(-0.08, 0.08)), (r * 1.15, r * 0.72, r), None))
+    return [_balls(W, n + "_puffs", a, c, 24, 16), _balls(W, n + "_puffs2", b, c2, 24, 16)]
+
+
+def p_waterskin(m, rng, W, kit, n):
+    """A leather water bottle hanging from its neck (the origin); sz = how full it looks."""
+    c, d = W.M("skinbag", (0.50, 0.30, 0.17), rough=0.55), W.M("skincork", (0.80, 0.62, 0.38))
+    return [_lathe(W, n + "_bag", [(0.004, -0.300), (0.060, -0.290), (0.108, -0.235), (0.112, -0.165), (0.070, -0.090), (0.030, -0.050), (0.028, -0.012), (0.036, 0.0), (0.004, 0.002)], c, 32), W.rod((0, 0, -0.005), (0, 0, 0.030), 0.018, d, name=n + "_cork"), _ring(W, n + "_tie", (0, 0, -0.045), 0.032, 0.008, m["red"], n=20)]
+
+
+def p_nameboard(m, rng, W, kit, n, words=("HIS NAME", "IS JOHN"), w=0.56, h=0.34, size=0.072):
+    """A wax writing board held upright, its text turned to us (-Y); the origin is its middle. board_pose() writes it letter by letter."""
+    wax, ink = W.M("waxb", (0.95, 0.86, 0.64), rough=0.45), W.M("waxink", (0.22, 0.12, 0.07))
+    o = [kit.box(n + "_wood", (0, 0.004, 0), (w, 0.034, h), m["chestwood"], 0.012), kit.box(n + "_wax", (0, -0.014, 0), (w - 0.055, 0.014, h - 0.055), wax, 0.003)]
+    k = 0
+    for r, t in enumerate(words):
+        z, step = size * 1.55 * ((len(words) - 1) / 2 - r), size * 0.80
+        for i, ch in enumerate(t):
+            if ch != " ":
+                q = _words(W, n + f"_let{k:02d}", ch, size, ink, (step * (i - (len(t) - 1) / 2), -0.024, z))
+                q["k"] = k
+                o.append(q)
+                k += 1
+    return o
+
+
+def board_pose(root, u):
+    """u 0 empty .. 1 all written."""
+    q = [o for o in root.children if "_let" in o.name]
+    for o in q:
+        o.hide_render = o.hide_viewport = root.hide_render or o["k"] >= u * len(q) - 1e-6
+
+
+def p_singrock(m, rng, W, kit, n, r=0.26, col=(0.62, 0.55, 0.47)):
+    """A stone with a face. rock_pose(root, open) moves its mouth."""
+    c, d = W.M(n.split("_x")[0] + "_rk", col), W.M("rockmouth", (0.16, 0.08, 0.07), rough=0.9)
+    o = [W.ball((0, 0, r * 0.80), r, c, scale=(1.18, 0.95, 0.88), name=n + "_body"), W.ball((-r * 0.55, 0.05, r * 0.45), r * 0.62, c, name=n + "_lump"), W.ball((r * 0.60, 0.03, r * 0.40), r * 0.55, c, name=n + "_lump")]
+    for sx in (-1, 1):
+        o += [W.ball((sx * r * 0.36, -r * 0.83, r * 1.12), r * 0.150, m["eyewhite"], seg=22, name=n + "_ew"), W.ball((sx * r * 0.35, -r * 0.945, r * 1.12), r * 0.088, m["pupil"], seg=18, name=n + "_ep"), W.ball((sx * r * 0.33, -r * 1.025, r * 1.155), r * 0.026, m["spark"], seg=10, name=n + "_es")]
+    return o + [W.ball((0, -r * 0.90, r * 0.66), 1.0, d, scale=(r * 0.26, r * 0.07, r * 0.20), seg=24, name=n + "_sing")]
+
+
+def rock_pose(root, k, r=0.26):
+    for o in root.children:
+        if "_sing" in o.name:
+            o.scale = (r * (0.30 - 0.08 * k), r * 0.07, r * (0.035 + 0.215 * k))
+
+
+def p_palmfrond(m, rng, W, kit, n, L=0.62):
+    """A palm branch for waving: held at the foot of its stem (the origin), leaning up along +Z."""
+    st = [(0.10 * (i / 8) ** 2, 0, L * i / 8) for i in range(9)]
+    lv = []
+    for i in range(1, 9):
+        x, _, z = st[i]
+        q = 0.20 * math.sin(math.pi * (0.18 + 0.74 * i / 8))
+        for sx in (-1, 1):
+            lv.append(((x + sx * q * 0.62, 0, z + 0.07), (q * 0.78, 0.010, 0.021), (0, -sx * 0.72, 0)))
+    return [_tubes(W, n + "_rib", [(a, b, 0.012 - 0.0008 * i) for i, (a, b) in enumerate(zip(st, st[1:]))], W.M("frondrib", (0.55, 0.58, 0.28)), 10), _balls(W, n + "_leaf", lv, m["palmleaf"], 16, 9)]
+
+
+def p_incense(m, rng, W, kit, n):
+    """The little golden altar of incense, with glowing coals on top (its top is at z = 0.60)."""
+    hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
+    o = [kit.box(n + "_foot", (0, 0, 0.03), (0.42, 0.42, 0.06), m["gold"], 0.012), kit.box(n + "_body", (0, 0, 0.30), (0.34, 0.34, 0.50), m["gold"], 0.014), kit.box(n + "_top", (0, 0, 0.565), (0.44, 0.44, 0.07), m["gold"], 0.014)]
+    o += [W.cone((sx * 0.18, sy * 0.18, 0.635), 0.036, 0.010, 0.09, m["gold"], name=n + "_horn", bevel=0.0) for sx in (-1, 1) for sy in (-1, 1)]
+    return o + [_balls(W, n + "_coals", [((0.11 * math.sqrt(i / 12) * math.cos(2.4 * i), 0.11 * math.sqrt(i / 12) * math.sin(2.4 * i), 0.612), (0.030, 0.027, 0.022), None) for i in range(12)], hot, 14, 9)]
+
+
+def p_goat(m, rng, W, kit, n, col=(0.42, 0.28, 0.18)):
+    """A goat with a beard and short horns, facing -Y, about 0.75 tall."""
+    D, L, h = W.M(n.split("_x")[0] + "_gt", col), W.M("oxcream", (0.93, 0.87, 0.76)), W.M("oxhorn", (0.86, 0.79, 0.62), rough=0.5)
+    o = [W.ball((0, 0.06, 0.40), 0.165, D, scale=(0.92, 1.62, 0.98), name=n + "_body"), W.rod((0, -0.16, 0.45), (0, -0.27, 0.60), 0.075, D, name=n + "_neck"), W.ball((0, -0.32, 0.655), 0.098, D, scale=(0.88, 1.12, 1.0), name=n + "_head"),
+         W.ball((0, -0.415, 0.615), 0.062, L, scale=(0.95, 1.05, 0.80), name=n + "_muz"), W.cone((0, -0.420, 0.520), 0.010, 0.032, 0.11, L, name=n + "_beard", bevel=0.0), W.ball((0, 0.345, 0.500), 0.036, D, scale=(0.8, 0.9, 1.4), rot=(-0.5, 0, 0), name=n + "_tail")]
+    for sx in (-1, 1):
+        hp = [(sx * 0.036, -0.295, 0.735), (sx * 0.050, -0.270, 0.800), (sx * 0.066, -0.225, 0.840), (sx * 0.080, -0.170, 0.850)]
+        o += [_tubes(W, n + "_horn", [(a, b, 0.018 - 0.004 * i) for i, (a, b) in enumerate(zip(hp, hp[1:]))], h), W.ball((sx * 0.115, -0.285, 0.665), 1.0, D, scale=(0.060, 0.020, 0.030), rot=(0, sx * 0.45, 0), seg=18, name=n + "_ear"),
+              W.ball((sx * 0.066, -0.385, 0.672), 0.019, m["pupil"], seg=14, name=n + "_eye"), W.ball((sx * 0.062, -0.402, 0.680), 0.0055, m["spark"], seg=8, name=n + "_spk"), W.ball((sx * 0.024, -0.478, 0.628), 0.009, m["mouth"], seg=10, name=n + "_nos")]
+        for y in (-0.13, 0.25):
+            o += [W.rod((sx * 0.080, y, 0.0), (sx * 0.080, y, 0.34), 0.032, D, name=n + "_leg"), W.ball((sx * 0.080, y - 0.006, 0.018), 0.036, m["mane2"], scale=(1, 1.1, 0.6), seg=14, name=n + "_hoof")]
+    return o
+
+
+def p_lips(m, rng, W, kit, n):
+    """A small mouth, for the one woman whose lips move without a sound. Scale it with sz."""
+    return [W.ball((0, 0, 0), 1.0, W.M("lipred", (0.56, 0.20, 0.18)), scale=(0.040, 0.012, 0.022), seg=24, name=n + "_lip"), W.ball((0, -0.006, 0), 1.0, m["mouth"], scale=(0.026, 0.010, 0.012), seg=20, name=n + "_in")]
+
+
+def p_grainheap(m, rng, W, kit, n, r=0.70, h=0.62, count=900):
+    """A golden heap of grain; its foot is at z = 0."""
+    a, b = W.M("grainm", (0.90, 0.66, 0.26)), W.M("grainm2", (0.97, 0.80, 0.42))
+    prof = [(r, 0.0), (r * 0.93, h * 0.09), (r * 0.70, h * 0.36), (r * 0.42, h * 0.68), (r * 0.16, h * 0.93), (0.001, h)]
+    it = []
+    for i in range(count):
+        q = math.sqrt((i + 0.5) / count)
+        a0 = 2.399963 * i
+        z = next(z0 + (z1 - z0) * (r0 / r - q) / max(1e-6, (r0 - r1) / r) for (r0, z0), (r1, z1) in zip(prof, prof[1:]) if r1 / r <= q)
+        it.append(((r * q * math.cos(a0), r * q * math.sin(a0), z + 0.012), (0.021, 0.012, 0.011), (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), rng.uniform(0, 3))))
+    return [_lathe(W, n + "_core", prof, a, 48), _balls(W, n + "_g", it[::2], a, 8, 6), _balls(W, n + "_g2", it[1::2], b, 8, 6)]
+
+
+def p_drinkcamel(m, rng, W, kit, n, blanket=(0.62, 0.16, 0.14), trim="gold"):
+    """The clay camel with a neck that can go down to the water: camelneck_pose()."""
+    o = p_camel(m, rng, W, kit, n, blanket=blanket, trim=trim)
+    piv, up, seen = Vector((0, -0.60, 0.80)), [], 0
+    for q in o:
+        b = q.name.split(".")[0].rsplit("_", 1)[-1]
+        if b == "neck":
+            seen += 1
+        if b in ("head", "muzzle", "tuft", "ear", "eye", "spk", "nostril") or (b == "neck" and seen == 2):
+            q.location = q.location - piv
+            up.append(q)
+    return [q for q in o if q not in up] + [W.ball(piv, 0.100, W.M("camel", (0.74, 0.55, 0.36)), name=n + "_bend"), _grp(n + "_neckg", up, piv)]
+
+
+def camelneck_pose(root, a, nod=0.0):
+    """a 0 head up .. 1 muzzle in the water."""
+    for o in root.children:
+        if o.name.split(".")[0].endswith("_neckg"):
+            o.rotation_euler = (1.72 * a + nod, 0, 0)
+
+
+def p_camelrow(m, rng, W, kit, n, rows=((0.0, 3), (0.95, 4)), s=0.72, gap=0.80):
+    """More camels behind the first ones, all looking at us. camelrow_pose() lets them sway."""
+    base = [_merge(W, f"{n}_base{i}", p_camel(m, rng, W, kit, f"{n}{i}", blanket=c)) for i, c in enumerate(((0.20, 0.36, 0.40), (0.62, 0.16, 0.14), (0.42, 0.24, 0.44)))]
+    out = []
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            o = _again(base[(i + r) % 3], f"{n}_t{r}{i}")
+            o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap + 0.12 * (r % 2), y, 0), (0, 0, rng.uniform(-0.30, 0.30)), (s,) * 3
+            o["rz0"], o["ph"] = o.rotation_euler.z, rng.random()
+            out.append(o)
+    return out
+
+
+def camelrow_pose(root, t):
+    for o in root.children:
+        o.rotation_euler = (0.035 * math.sin(t * 1.6 + 6 * o["ph"]), 0, o["rz0"] + 0.14 * math.sin(t * 0.9 + 9 * o["ph"]))
+
+
+def p_trough(m, rng, W, kit, n, L=1.5, w=0.42, h=0.34, water=0.27):
+    """A long stone drinking trough along X, with water in it."""
+    a, t = m["sandstone"], 0.075
+    o = [kit.box(n + "_side", (0, sy * (w / 2 - t / 2), h / 2), (L, t, h), a, 0.018) for sy in (-1, 1)] + [kit.box(n + "_end", (sx * (L / 2 - t / 2), 0, h / 2), (t, w - 2 * t + 0.02, h), a, 0.012) for sx in (-1, 1)]
+    return o + [kit.box(n + "_floor", (0, 0, 0.03), (L - t, w - t, 0.05), a, 0.0), kit.box(n + "_water", (0, 0, water), (L - 2 * t + 0.02, w - 2 * t + 0.02, 0.012), m["water"], 0.0)]
+
+
+def p_openpalm(m, rng, W, kit, n, col=(0.60, 0.40, 0.26)):
+    """One big open hand, palm up, the fingers towards +X. Its middle is the origin; tilt it to the camera with rx."""
+    a = W.M("bigpalm", col)
+    o = [W.ball((0, 0, 0), 1.0, a, scale=(0.33, 0.27, 0.085), seg=48, name=n + "_palm"), W.rod((-0.24, 0, -0.012), (-0.95, 0, -0.05), 0.135, a, name=n + "_wrist"), W.ball((-0.13, -0.17, 0.035), 1.0, a, scale=(0.17, 0.095, 0.075), seg=32, name=n + "_heel"), W.ball((-0.10, 0.17, 0.028), 1.0, a, scale=(0.17, 0.085, 0.070), seg=32, name=n + "_heel2")]
+    for i, (y, L) in enumerate(((-0.185, 0.30), (-0.065, 0.36), (0.060, 0.35), (0.180, 0.27))):
+        p = [(0.20, y * 0.92, 0.0), (0.20 + 0.55 * L, y * 1.05, 0.035), (0.20 + L, y * 1.10, 0.100)]
+        r = 0.064 if i < 3 else 0.055
+        o += [_tubes(W, n + "_finger", [(p[0], p[1], r), (p[1], p[2], r * 0.95)], a, 24), W.ball(p[1], r * 1.005, a, name=n + "_joint"), W.ball(p[2], r * 0.95, a, name=n + "_tip")]
+    t = [(-0.06, -0.20, 0.02), (0.10, -0.345, 0.075), (0.25, -0.385, 0.130)]
+    return o + [_tubes(W, n + "_thumb", [(t[0], t[1], 0.072), (t[1], t[2], 0.066)], a, 24), W.ball(t[1], 0.072, a, name=n + "_joint"), W.ball(t[2], 0.066, a, name=n + "_tip")]
+
+
+def p_soilslice(m, rng, W, kit, n, w=3.4, h=1.45):
+    """A slice through a field: grass on top (z = 0 is the ground people stand on), brown earth with stones, roots and a worm. Its cut face is at y = -0.26."""
+    e1, e2, st = W.M("earth1", (0.44, 0.29, 0.18)), W.M("earth2", (0.34, 0.215, 0.13)), m["rock"]
+    o = [kit.box(n + "_turf", (0, 0.45, -0.045), (w, 1.5, 0.11), W.M("turf", (0.42, 0.50, 0.20)), 0.030), kit.box(n + "_top", (0, 0.47, -0.30), (w - 0.03, 1.45, 0.44), e1, 0.020), kit.box(n + "_low", (0, 0.47, -0.52 - (h - 0.52) / 2), (w - 0.03, 1.45, h - 0.52), e2, 0.020)]
+    o.append(_balls(W, n + "_seam", [((-w / 2 + 0.05 + i * w / 44, -0.262, -0.525 + 0.018 * math.sin(i * 1.3)), (0.055, 0.020, 0.034), None) for i in range(44)], e1, 14, 9))
+    o.append(_balls(W, n + "_blade", [((-w / 2 + 0.03 + i * w / 120, -0.295 + 0.03 * math.sin(i * 2.1), 0.022), (0.009, 0.007, 0.050), (0.2 * math.sin(i), 0.25 * math.sin(i * 1.7), 0)) for i in range(120)], W.M("turf2", (0.36, 0.46, 0.17)), 8, 6))
+    o.append(_balls(W, n + "_stone", [((x, -0.262, z), (r * 1.25, 0.040, r), (0, rng.uniform(-0.4, 0.4), 0)) for x, z, r in ((-1.05, -0.36, 0.070), (-0.72, -0.98, 0.095), (0.78, -0.42, 0.060), (1.10, -0.88, 0.085), (0.36, -1.10, 0.070), (-1.28, -0.80, 0.055), (-0.30, -1.30, 0.060), (1.32, -0.30, 0.050), (-0.42, -0.62, 0.045))], st, 20, 14))
+    wm = [(0.52 + 0.030 * k, -0.272, -0.72 + 0.022 * math.sin(k * 1.1)) for k in range(9)]
+    return o + [_tubes(W, n + "_worm", [(a, b, 0.016) for a, b in zip(wm, wm[1:])], W.M("wormc", (0.86, 0.52, 0.46)))]
+
+
+def p_twins(m, rng, W, kit, n):
+    """Two newborn brothers on a blanket: the first one (red hair) lies at +X, and the second one holds him by the foot."""
+    k, s1, s2 = m["babyskin"], m["swaddle"], W.M("swaddle2", (0.62, 0.74, 0.70))
+    r, b = W.M("babyred", (0.55, 0.19, 0.08)), W.M("babybrown", (0.26, 0.15, 0.09))
+    o = [W.ball((0, 0.02, 0.035), 1.0, W.M("babyrug", (0.52, 0.30, 0.34)), scale=(0.98, 0.36, 0.040), seg=48, name=n + "_rug")]
+    for x, sw, hair, q in ((0.38, s1, r, 1), (-0.52, s2, b, 1)):
+        o += [W.ball((x - 0.02, 0, 0.165), 0.150, sw, scale=(1.75, 0.95, 0.92), name=n + "_wrap"), W.ball((x + 0.33, -0.01, 0.215), 0.150, k, name=n + "_face"), W.ball((x + 0.355, 0.022, 0.250), 0.143, hair, scale=(1.0, 1.0, 0.95), name=n + "_hair")]
+        for sx in (-1, 1):
+            o += [W.ball((x + 0.318 + sx * 0.055, -0.143, 0.215), 0.021, m["pupil"], seg=16, name=n + "_eye"), W.ball((x + 0.312 + sx * 0.055, -0.162, 0.223), 0.0062, m["spark"], seg=8, name=n + "_spk"), W.ball((x + 0.318 + sx * 0.092, -0.118, 0.178), 0.026, m["pig"], scale=(1, 0.4, 0.8), seg=14, name=n + "_cheek")]
+        o.append(W.ball((x + 0.318, -0.160, 0.190), 0.015, k, seg=12, name=n + "_nose"))
+        o += [_tubes(W, n + "_band", [((x - 0.17 + 0.12 * i, -0.139 * (1 - 0.10 * abs(i - 1)), 0.10), (x - 0.10 + 0.12 * i, -0.139 * (1 - 0.10 * abs(i - 1)), 0.235), 0.010) for i in range(3)], W.M("swband", (0.80, 0.66, 0.44)))]
+    o += [W.rod((0.16, -0.055, 0.155), (0.04, -0.075, 0.185), 0.040, k, name=n + "_leg"), W.ball((0.015, -0.080, 0.215), 1.0, k, scale=(0.036, 0.040, 0.066), rot=(0, 0.15, 0), seg=22, name=n + "_foot"), _balls(W, n + "_toes", [((-0.004 + 0.004 * i, -0.110 + 0.016 * i, 0.280 - 0.003 * abs(i - 1)), (0.0115, 0.0105, 0.012), None) for i in range(5)], k, 12, 8)]
+    return o + [W.rod((-0.30, -0.100, 0.200), (-0.050, -0.112, 0.200), 0.036, s2, name=n + "_sleeve"), W.ball((-0.018, -0.114, 0.190), 0.046, k, name=n + "_hand"), _balls(W, n + "_fing", [((0.020, -0.128 + 0.004 * i, 0.212 - 0.019 * i), (0.026, 0.013, 0.0105), None) for i in range(4)], k, 12, 8)]
+
+
+def p_mustardseed(m, rng, W, kit, n, r=0.013):
+    """One tiny round golden-brown seed."""
+    return [W.ball((0, 0, 0), r, W.M("mustseed", (0.72, 0.46, 0.14), rough=0.45), scale=(1.0, 0.94, 0.90), seg=24, name=n + "_seed")]
+
+
+def p_seedling(m, rng, W, kit, n, h=0.16):
+    """One little green shoot with two round leaves (grow it with s)."""
+    a, b = W.M("sprout", (0.36, 0.62, 0.20)), W.M("sprout2", (0.50, 0.74, 0.28))
+    p = [Vector((0.012 * math.sin(2.2 * i / 5), 0, h * i / 5)) for i in range(6)]
+    o = [_tubes(W, n + "_stem", [(u, v, 0.0085) for u, v in zip(p, p[1:])], a, 14)]
+    for sx in (-1, 1):
+        o.append(W.ball(p[-1] + Vector((sx * 0.050, -0.006, 0.020)), 1.0, b, scale=(0.055, 0.034, 0.012), rot=(0.25, -sx * 0.42, 0), seg=28, name=n + "_leaf"))
+    return o + [W.ball(p[-1], 0.013, a, seg=16, name=n + "_tip")]
+
+
+def p_legion(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52):
+    """Soldiers with round helmets and spears, row over row. legion_pose() makes them march."""
+    base, sk, robe = [], [(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)], [(0.46, 0.26, 0.20), (0.50, 0.29, 0.22), (0.42, 0.25, 0.22)]
+    for i in range(3):
+        parts, h = W.figure(m, W.M(f"lgr{i}", robe[i]), W.M(f"psk{i}", sk[i]), cloth=None, beard=i == 1, arms="staff")
+        x, y, _ = h["R"]
+        parts += [W.rod((x, y - 0.03, 0.02), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
+        hm = p_helmet(m, rng, W, kit, f"{n}_hm{i}")
+        for q in hm:
+            q.location = q.location + Vector((0, 0, 1.205))
+        parts += hm
+        bpy.context.view_layer.update()
+        base.append(_merge(W, f"{n}_base{i}", parts))
+    out = []
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            o = _again(base[(i * 2 + r) % 3], f"{n}_g{r}{i}")
+            o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap, y, 0), (0, 0, rng.uniform(-0.06, 0.06)), (s,) * 3
+            o["row"], o["r0"] = r, o.rotation_euler.z
+            out.append(o)
+    return out
+
+
+def legion_pose(root, t, march=0.0, turn=0.0):
+    """march 0..1: they march on the spot in step; turn: which way they all look."""
+    for o in root.children:
+        if "r0" in o:
+            o.location.z = 0.05 * march * abs(math.sin(t * 6.5))
+            o.rotation_euler = (0, 0.05 * march * math.sin(t * 6.5), o["r0"] + turn)
+
+
+def p_clothesline(m, rng, W, kit, n, cols=((0.62, 0.26, 0.22), (0.26, 0.44, 0.52), (0.84, 0.62, 0.26), (0.44, 0.52, 0.30)), w=1.9, h=1.02):
+    """Finished coats and robes on a line between two poles."""
+    o = [W.rod((sx * w / 2, 0, 0), (sx * w / 2, 0, h + 0.06), 0.026, m["wood"], name=n + "_pole") for sx in (-1, 1)]
+    seg = [(Vector((-w / 2 + w * i / 16, 0, h - 0.045 * math.sin(math.pi * i / 16))), Vector((-w / 2 + w * (i + 1) / 16, 0, h - 0.045 * math.sin(math.pi * (i + 1) / 16))), 0.008) for i in range(16)]
+    o.append(_tubes(W, n + "_line", seg, W.M("ropec", (0.72, 0.58, 0.38)), 10))
+    k = len(cols)
+    for i, c in enumerate(cols):
+        x, a, b = (i - (k - 1) / 2) * w / (k + 0.35), W.M(f"{n}_w{i}", c, rough=0.9), W.M(f"{n}_t{i}", tuple(0.45 + 0.5 * q for q in c), rough=0.9)
+        z = h - 0.050
+        o += [W.cone((x, 0, z - 0.25), 0.165, 0.105, 0.46, a, name=n + "_robe", bevel=0.02), W.cone((x, 0, z - 0.455), 0.170, 0.167, 0.030, b, name=n + "_hem", bevel=0.008), W.cone((x, 0, z - 0.020), 0.050, 0.048, 0.020, b, name=n + "_neck", bevel=0.006)]
+        for sx in (-1, 1):
+            o += [W.rod((x + sx * 0.075, 0, z - 0.060), (x + sx * 0.190, 0, z - 0.235), 0.045, a, name=n + "_sleeve"), W.ball((x + sx * 0.190, 0, z - 0.235), 0.047, b, scale=(1, 1, 0.6), rot=(0, -sx * 0.55, 0), name=n + "_cuff"), W.ball((x + sx * 0.055, -0.012, z + 0.012), 0.016, m["wood"], scale=(0.7, 0.9, 1.8), seg=12, name=n + "_peg")]
+    return o
