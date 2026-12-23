@@ -742,6 +742,7 @@ class Stage:
         labels = [(T(a), T(b), text) for a, b, text in ep.get("labels", [])]          # big words where the title was
         flash = [(T(a), up, down, k) for a, up, down, k in ep.get("flash", [])]        # one soft burst of light
         endt = T(ep.get("endcard_at", "b%d-0.2" % (len(T.beats) - 1)))
+        endt = next((u for u in sorted(T(s[0]) for s in ep["shots"] if s[0] is not None) if endt < u < endt + 0.6), endt)     # the verse never opens over the picture that is about to be cut away
 
         def draw(d, t, row, L):
             for a, up, down, k in flash:
