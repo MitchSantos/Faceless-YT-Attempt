@@ -140,9 +140,11 @@ EP = dict(
         ("m:sink-0.6", "peter", dict(z=-0.3, arms="up"), 1.2),
         ("m:save-0.3", "peter", dict(face="@jesus", arms="down", armR="up"), 0.3),
         # Jesus catches him
-        ("b7-0.3", "jesus", dict(x=1.12, y=0.32, face="@peter", armR="down", armL="reach", joy=0.3), 0.6),
-        ("m:caught-0.2", "peter", dict(z=SEA, lean=0.0, sad=0.5), 0.8),
-        ("m:doubt-0.5", "jesus", dict(armL="down", joy=0.6), 0.4),
+        ("b7-0.3", "jesus", dict(x=1.39, y=0.32, face="@peter", armL="down", armR=(-1.15, 0.0), joy=0.3), 0.6),
+        ("b7+0.15", "peter", dict(armL=(-1.90, 0.16)), 0.4),
+        ("m:caught-0.2", "peter", dict(z=SEA, lean=0.0, sad=0.5, armL=(-1.20, 0.30)), 0.8),
+        ("m:doubt-0.5", "peter", dict(armL="down"), 0.4),
+        ("m:doubt-0.5", "jesus", dict(armR="down", joy=0.6), 0.4),
         ("m:doubt", "peter", dict(sad=0.4, armR=(-0.35, 0.45), head=(-0.2, 0, 0)), 0.4),
         # back in the boat: the wind stops; they worship
         seat("peter", "b8", face=PI2 - 0.4, sad=0.0, head=(0, 0, 0), joy=0.5),
