@@ -20,7 +20,7 @@ def street(t, y=2.0):
 
 
 def room(t, k=0.6, bed=True):
-    return thing(t, "loft", 0.0, 0.62) + thing(t, "lamp", 1.24, 1.10, 0.0, 1.0, 0.95) + [(t, "roomL", dict(vis=1.0, lit=k), 0.04)] + (thing(t, "bed", 0.0, -0.05, 0.0, 1.0) + thing(t, "pill", -0.56, -0.05, 0.0, 0.9, 0.29) if bed else [(t, "bed", dict(vis=0.0), 0.04), (t, "pill", dict(vis=0.0), 0.04)])
+    return thing(t, "loft", 0.0, 0.62) + thing(t, "lamp", 1.24, 1.10, 0.0, 1.0, 0.95) + [(t, "roomL", dict(vis=1.0, lit=k), 0.04)] + (thing(t, "bed", 0.0, -0.05, 0.0, 1.0) + thing(t, "pill", -0.49, -0.05, 0.0, 1.0, 0.27) if bed else [(t, "bed", dict(vis=0.0), 0.04), (t, "pill", dict(vis=0.0), 0.04)])
 
 
 def asleep(t, **ch):

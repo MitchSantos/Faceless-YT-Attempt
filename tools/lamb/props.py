@@ -5455,11 +5455,12 @@ def p_citymend(m, rng, W, kit, n, w=3.3, h=1.20, bw=0.36, bh=0.20, y=0.0):
     return out
 
 
-def mend_pose(root, u):
-    """The stones settle into place one after the other, and the loose ones go."""
+def mend_pose(root, u, done=0.0):
+    """The stones settle into place one after the other, and the loose ones go. done=1: nothing hangs in the air."""
     for o in root.children:
         if "u" in o:
             k = 1.0 if o["u"] == 0.0 else min(1.0, max(0.0, (u * 1.06 - o["u"]) / 0.05))
+            k = k + (1.0 - k) * done if k > 0.0 else k
             o.hide_render = k <= 0.0
             o.location.z = o["z0"] + 0.22 * (1 - k) ** 2
             o.scale = (o["sx"] * (0.6 + 0.4 * k), 0.6 + 0.4 * k, o["sz"] * (0.6 + 0.4 * k))
