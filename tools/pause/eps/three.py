@@ -513,8 +513,7 @@ def pose(sc, G, i):
             else:
                 d_.open(1.0)               # below the floor they already stand open
         for up, c, e in G["eyes"]:
-            shut = (t * 0.9 + c * 0.7) % 1.9 < 0.09
-            e.scale = (1, 1, 0.12 if shut else 1)
+            e.scale = (1 + 0.04 * S(t * 5 + c),) * 3                # they breathe; they never blink, or a pause at that moment would lie
         # he only exists in the floor: upside down, on the underside, near the right wall
         u = ease(lin(t, 22.3, 22.6)) * (1 - ease(lin(t, 24.0, 24.2)))
         q = tr(V3((ox + 1.75 + 1.9 * (1 - u), 9.7, 0))) @ Matrix.Diagonal((1, 1, -1, 1)) @ rot(0.25, 4, "Z")
