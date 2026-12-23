@@ -42,7 +42,7 @@ def lerp(t, *keys):
     return keys[-1][1]
 
 
-SHOTS = (("0", "a2-0.25", "hook"), ("a2-0.25", "last-0.30", "gold"), ("last-0.30", "a3-0.25", "crust"), ("a3-0.25", "big-0.20", "small"), ("big-0.20", "little-0.20", "hands"), ("little-0.20", "hardly-0.25", "face"), ("hardly-0.25", "tapping-0.60", "gone"),
+SHOTS = (("0", "get-0.20", "hook"), ("get-0.20", "a2-0.25", "flash"), ("a2-0.25", "last-0.30", "gold"), ("last-0.30", "a3-0.25", "crust"), ("a3-0.25", "big-0.20", "small"), ("big-0.20", "little-0.20", "hands"), ("little-0.20", "hardly-0.25", "face"), ("hardly-0.25", "tapping-0.60", "gone"),
          ("tapping-0.60", "a4-0.30", "ear"), ("a4-0.30", "said2-0.25", "bad"), ("said2-0.25", "b1-0.30", "friend"), ("b1-0.30", "laughed-0.15", "found"), ("laughed-0.15", "b2-0.25", "ate"), ("b2-0.25", "b3-0.30", "silent"),
          ("b3-0.30", "fourth-0.35", "days"), ("fourth-0.35", "waited-0.40", "whole"), ("waited-0.40", "b5-0.30", "wait"), ("b5-0.30", "ran-0.25", "grab"), ("ran-0.25", "behind-0.15", "run"), ("behind-0.15", "c1-0.35", "fall"),
          ("c1-0.35", "leave-0.30", "ask"), ("leave-0.30", "so-0.35", "open"), ("so-0.35", "c2-0.30", "out"), ("c2-0.30", "every-0.35", "where"), ("every-0.35", "leave2-0.35", "tap"), ("leave2-0.35", "c3-0.30", "leave"), ("c3-0.30", "end+9", "last"))
@@ -51,6 +51,11 @@ KITCHEN, HILL = ("hook", "tap", "leave", "last"), ("ask", "open", "out", "where"
 
 def shot(T, t):
     return next(((n, T(a), T(b)) for a, b, n in SHOTS if T(a) <= t < T(b)))
+
+
+def flash(T, t, w, t0, t1):
+    """The hook shows the end of the roof fall for a moment: the same scene, by the clock of the real one."""
+    return ("fall", T("down-2.25") + t - t0, T("behind-0.15"), T("c1-0.35")) if w == "flash" else (w, t, t0, t1)
 
 
 def build(st):
@@ -122,7 +127,7 @@ def animate(st, f):
     from mathutils import Matrix, Vector as V3
     T, t = st.T, f["t"]
     tr, rot, S, C, PI = Matrix.Translation, Matrix.Rotation, math.sin, math.cos, math.pi
-    w, t0, t1 = shot(T, t)
+    w, t, t0, t1 = flash(T, t, shot(T, t)[0], *shot(T, t)[1:])
     cam = f["cam"].translation
     on = lambda *a: w in a    # noqa: E731
     at = lambda x, y, h=0.0, z=0.0: tr((x, y, z)) @ rot(h, 4, "Z")    # noqa: E731
@@ -430,7 +435,7 @@ def animate(st, f):
 def focus(st, f):
     from mathutils import Vector
     T, t = st.T, f["t"]
-    w, t0, _ = shot(T, t)
+    w, t, t0, _ = flash(T, t, shot(T, t)[0], *shot(T, t)[1:])
     c = f["cam"].translation
     s = RUN * (t - T("ran-0.25"))
     P = dict(hook=(KX, 0, 1.4), tap=(KX + 0.2, -0.1, 1.7), leave=(KX, -0.08, 1.1), last=(KX, 0, 1.4), gold=(0.55, 3.9, 1.2), crust=(0.86, LY - 0.05, LZ), small=(0, 6.1, 0.4), gone=(0, 6.1, 0.4), hands=(0, 5.87, 0.45), face=(0, 5.93, 0.62),
@@ -448,7 +453,8 @@ def movers(st):
     return out, ("k_", "g_", "q_", "l_beard", "stars", "h_hair")
 
 
-H0, H1 = look((KX - 0.02, -1.62, 1.46), (KX - 0.02, 0.0, 1.415), 30), look((KX - 0.02, -1.36, 1.45), (KX + 0.02, 0.0, 1.415), 30)
+H0 = look((KX - 0.02, -1.62, 1.46), (KX - 0.02, 0.0, 1.415), 30)
+HK = lambda d: look((KX - 0.02 - 0.11 * (1.62 - d), -d, 1.46 + 0.17 * (1.62 - d)), (KX - 0.02 - 0.14 * (1.62 - d), 0.0, 1.415 + 0.24 * (1.62 - d)), 30)    # each knock throws us closer  # noqa: E731
 R0 = 3.05                                                       # how far ahead of them the camera runs
 
 
@@ -464,7 +470,8 @@ def runner(a, b, d0, x, z, ln, zq=1.25):
 
 
 CAMERA = [
-    (0, *H0), ("a1_e-0.20", *look((KX - 0.02, -1.40, 1.45), (KX + 0.0, 0.0, 1.415), 30)), ("a2-0.25", *H1),
+    (0, *H0), ("k0+0.35", *H0), ("k0+0.42", *HK(1.40)), ("k0+0.90", *HK(1.38)), ("k0+0.97", *HK(1.18)), ("k0+1.45", *HK(1.16)), ("k0+1.52", *HK(0.98)), ("get-0.20", *HK(0.95)),
+    ("get-0.20", *look((0.16, -5.5, 0.62), (0.0, 2.0, 1.22), 23, "cut")), ("a2-0.25", *look((0.14, -6.0, 0.60), (0.0, 2.0, 1.22), 23)),
     ("a2-0.25", *look((-0.48, 0.85, 1.34), (0.26, 4.0, 1.02), 24, "cut")), ("last-0.30", *look((-0.40, 1.65, 1.32), (0.34, 4.0, 1.04), 26)),
     ("last-0.30", *look((0.26, LY - 0.78, 1.52), (0.85, LY + 0.02, 1.215), 36, "cut")), ("a3-0.25", *look((0.31, LY - 0.70, 1.49), (0.86, LY + 0.02, 1.215), 38)),
     ("a3-0.25", *look((-0.05, 4.15, 0.56), (0.0, 6.3, 0.46), 31, "cut")), ("big-0.20", *look((-0.05, 4.40, 0.55), (0.0, 6.3, 0.46), 33)),
@@ -493,10 +500,10 @@ CAMERA = [
 ]
 
 EP = dict(
-    slug="knocks", look="brass", choices=[], build=build, animate=animate, focus=focus, movers=movers, black=[("down+0.50", "c1-0.35")], black_from=None, live=True, camera=CAMERA,
+    slug="knocks", look="brass", choices=[], build=build, animate=animate, focus=focus, movers=movers, black=[("a2-0.37", "a2-0.25"), ("down+0.50", "c1-0.35")], black_from=None, live=True, camera=CAMERA,
     pairs=[("gp", "posts"), ("gp", "nw"), ("nw", "ma"), ("nw", "posts"), ("gp", "slab"), ("ma", "slab"), ("nw", "slab"), ("gp", "box"), ("gp", "pail"), ("t0", "t1"), ("t1", "t2"), ("gp", "ma"), ("ma", "mb")],
     mix=[
-        ("wall_three", "k0+0.35", "k0+2.8", 1.25, dict(loop=False, fadein=0.001)), ("lamp_on", "k0+1.47", "k0+2.3", 0.30, dict(loop=False, fadein=0.001)), ("kitchen_clock", 0, "a2-0.25", 0.30, dict(fade=0.05, fadein=0.02)),
+        ("wall_three", "k0+0.35", "k0+2.8", 1.25, dict(loop=False, fadein=0.001)), ("lamp_on", "k0+1.47", "k0+2.3", 0.30, dict(loop=False, fadein=0.001)), ("kitchen_clock", 0, "get-0.20", 0.30, dict(fade=0.02, fadein=0.02)), ("cave_in", "get-0.20", "a2-0.10", 0.95, dict(loop=False, fadein=0.03, fade=0.15, start=0.95)), ("drift_run", "get-0.20", "get+1.3", 0.60, dict(loop=False, fadein=0.03, fade=0.3)),
         ("mine_air", "a2-0.25", "kk-0.02", 0.60, dict(fade=0.05, fadein=0.05)), ("wool_coat", "under", "under+0.8", 0.30, dict(loop=False)), ("wool_coat", "last-0.30", "last+0.6", 0.32, dict(loop=False, rate=1.1)),
         ("candle_flare", "a3+0.12", "a3+0.9", 0.28, dict(loop=False, fadein=0.005)), ("candle_flare", "two-0.08", "two+0.7", 0.24, dict(loop=False, fadein=0.005)), ("candle_flare", "two+0.27", "two+1.0", 0.22, dict(loop=False, fadein=0.005)),
         ("lamp_out", "ever2-0.12", "ever2+0.4", 0.26, dict(loop=False, fadein=0.005)), ("lamp_out", "see-0.17", "see+0.4", 0.26, dict(loop=False, fadein=0.005)),
@@ -511,7 +518,7 @@ EP = dict(
     ],
     sound=dict(drone=[(0, 0.9), ("a2", 0.35), ("half", 0.6), ("a3", 0.5), ("little", 0.8), ("hardly", 0.5), ("tapping", 0.15), ("a4", 0.35), ("bad", 0.8), ("said2", 0.3), ("b1", 0.4), ("ate", 0.8), ("b2", 1.1), ("stopped", 0.05), ("b3", 0.5), ("fourth", 0.6), ("waited", 0.9),
                       ("kk", 0.04), ("b4", 1.0), ("b5", 1.3), ("ran", 1.8), ("behind", 2.0), ("down", 1.6), ("c1-0.5", 0.10), ("c1", 0.25), ("so", 0.45), ("c2", 0.4), ("every", 0.6), ("leave2", 0.4), ("c3", 0.5), ("stopped2", 1.3), ("end", 0.9)],
-               booms=[("a2-0.25", 0.30), ("little-0.20", 0.30), ("ate+0.0", 0.34), ("stopped+0.05", 0.50), ("stopped2-0.02", 0.60)], heart=[("waited-0.4", "kk"), ("b4", "ran-0.3")]),
+               booms=[("get-0.20", 0.55), ("a2-0.25", 0.30), ("little-0.20", 0.30), ("ate+0.0", 0.34), ("stopped+0.05", 0.50), ("stopped2-0.02", 0.60)], heart=[("waited-0.4", "kk"), ("b4", "ran-0.3")]),
     say=[
         dict(id="k0", hold=1.95),
         dict(id="a1", text="If you ever hear three knocks inside your wall... get out of the house.", post=0.8, marks={"three": "three", "get": "get"}),
