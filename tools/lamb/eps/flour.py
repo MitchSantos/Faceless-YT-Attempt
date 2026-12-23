@@ -62,7 +62,7 @@ EP = dict(
     endcard_at="b9-0.1",
     push=False, hands=False,
     mood=[("0", "dusk", 0.04), ("m:stranger-0.25", "story", 0.04), ("m:nothing-0.45", "dusk", 0.04), ("b4-0.10", "story", 0.04), ("b5-0.10", "firstlight", 0.8), ("b6-0.10", "dusk", 0.04), ("m:day1-0.35", "firstlight", 0.04), ("m:day2-0.12", "story", 0.04), ("m:day3-0.05", "morning", 0.04), ("m:day4-0.05", "firstlight", 0.04), ("b8-0.10", "story", 0.04)],
-    tags=[("m:day1+0.05", "m:day2-0.14", "fj", "DAY 2", 46), ("m:day2-0.10", "m:day3-0.07", "fj", "DAY 3", 46), ("m:day3-0.03", "m:day4-0.07", "fj", "DAY 4", 46), ("m:day4-0.03", "m:day4+0.45", "fj", "DAY 5", 46), ("m:day4+0.47", "m:day4+0.75", "fj", "DAY 50", 46), ("m:day4+0.77", "b8-0.12", "fj", "DAY 500", 46)],
+    tags=[("m:day1+0.05", "m:day2-0.14", "fj", "DAY 2", 60, 330), ("m:day2-0.10", "m:day3-0.07", "fj", "DAY 3", 60, 330), ("m:day3-0.03", "m:day4-0.07", "fj", "DAY 4", 60, 330), ("m:day4-0.03", "m:day4+0.45", "fj", "DAY 5", 60, 330), ("m:day4+0.47", "b8-0.12", "fj", "MANY DAYS LATER", 54, 330)],
     clip_ok=[(n, "*") for n in THINGS + ("wall", "house", "floor", "stool", "oilj", "bushA", "bushB")],
     set=dict(road=False, desert=True, hills=6, stones=10, trees=[], sun=None, clouds=[], clear=[(-2.6, 2.6, -3.0, 2.4)]),
     cast=dict(
