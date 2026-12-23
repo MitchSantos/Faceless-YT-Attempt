@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/jail",
+ "overlay": "../lamb/eps/jail",
+ "frames": 1698,
+ "end": 70.75,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_53_jail.mp4",
+ "music": "assets/lamb/jail_music.mp3",
+ "rev": 1
+}

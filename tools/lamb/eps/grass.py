@@ -95,7 +95,7 @@ EP = dict(
     keys=[
         # he bragged; he ate grass
         *place("0", "city", "king", things=("crown",)), *city("0"), *king("0", False, 0.0, 0.0, 0.0, proud=1.0, arms=(-1.2, 1.0), head=(-0.15, 0, 0)), ("0.55", "king", dict(armR=(-2.5, 0.75), armL="hips"), 0.35), ("1.35", "king", dict(face=0.35, armR=(-1.3, 0.95)), 0.35),
-        *place("m:same-0.15", "field", "king", things=("crown",)), *field("m:same-0.15"), *king("m:same-0.15", False, -0.42, -0.10, 0.62, **CRAWL), ("m:same+0.75", "king", dict(head=(0.35, 0, 0), lean=-1.10), 0.4), *[(f"m:eating+{-0.15 + 0.22 * i:.2f}", "king", dict(head=(0.35 if i % 2 else 0.10, 0.06 if i % 2 else -0.06, 0)), 0.2) for i in range(8)],
+        *place("m:same-0.15", "field", "king", things=("crown",)), *field("m:same-0.15"), *king("m:same-0.15", False, -0.46, -0.10, PI2 - 0.16, **CRAWL), ("m:same+0.75", "king", dict(head=(0.10, 0, -0.25), lean=-0.85), 0.4), *[(f"m:eating+{-0.15 + 0.22 * i:.2f}", "king", dict(head=(0.22 if i % 2 else -0.05, 0.06 if i % 2 else -0.06, -0.25)), 0.2) for i in range(8)],
         # his name; Babylon
         *place("b1-0.10", "city", "king", things=("crown",)), *city("b1-0.10"), *king("b1-0.10", False, 0.0, -0.35, 0.0, proud=1.0, arms="hips"), ("m:name+0.1", "king", dict(head=(-0.10, 0.08, 0)), 0.4),
         *place("m:out-0.20", "city", "king", things=("crown",)), *city("m:out-0.20"), *king("m:out-0.20", False, -0.10, -0.55, PI - 0.25, proud=0.8, armR=(-0.2, 0.2), armL=(-0.2, 0.2)), ("m:out+0.35", "king", dict(armR=(-1.35, 0.75)), 0.5), ("m:out+1.1", "king", dict(head=(0, 0, 0.35)), 0.4),

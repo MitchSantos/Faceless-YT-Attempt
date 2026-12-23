@@ -754,7 +754,7 @@ class Stage:
             for a, b, text in labels:
                 if a <= t < b:
                     q = hud.ease((t - a) / 0.25) * (1 - hud.ease((t - b + 0.25) / 0.25))
-                    d.text((Wd / 2, 190 - 14 * (1 - hud.ease((t - a) / 0.3))), text, font=F("Lora-Bold.ttf", 78), fill=CREAM + (int(255 * q),), anchor="mm", stroke_width=6, stroke_fill=INK + (int(215 * q),))
+                    d.text((Wd / 2, (330 if a < T.beats[1] else 190) - 14 * (1 - hud.ease((t - a) / 0.3))), text, font=F("Lora-Bold.ttf", 78), fill=CREAM + (int(255 * q),), anchor="mm", stroke_width=6, stroke_fill=INK + (int(215 * q),))
             if t < T.beats[1]:
                 a = int(255 * (1 - hud.ease((t - T.beats[1] + 0.6) / 0.6)))
                 size = 60

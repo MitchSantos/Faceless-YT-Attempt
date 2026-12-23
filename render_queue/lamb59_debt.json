@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/debt",
+ "overlay": "../lamb/eps/debt",
+ "frames": 1574,
+ "end": 65.6,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_59_debt.mp4",
+ "music": "assets/lamb/debt_music.mp3",
+ "rev": 1
+}

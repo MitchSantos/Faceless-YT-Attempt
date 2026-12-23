@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/window",
+ "overlay": "../lamb/eps/window",
+ "frames": 1514,
+ "end": 63.09,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_61_window.mp4",
+ "music": "assets/lamb/window_music.mp3",
+ "rev": 1
+}
