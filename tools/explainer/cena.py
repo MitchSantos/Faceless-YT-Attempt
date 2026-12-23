@@ -262,7 +262,8 @@ class Boneco:
             "smile": [tube("msmile", arc(0.042, 0.070), 0.0105, e)], "sad": [tube("msad", [(x, 0, -z - 0.035) for x, _, z in arc(0.036, 0.060)], 0.0105, e)],
             "flat": [box("mflat", (0, 0, 0), (0.11, 0.02, 0.020), e, 0.008)], "o": [blob("mo", (0, 0, 0), (0.036, 0.012, 0.044), e, 20)],
             "laugh": [prism("mlaugh", [(0.082 * math.cos(q), 0.082 * math.sin(q)) for q in [PI + PI * k / 14 for k in range(15)]], 0.018, e, bevel=0.004),
-                      box("mteeth", (0, -0.011, -0.013), (0.135, 0.010, 0.026), M["white"], 0.004)], "none": []}
+                      box("mteeth", (0, -0.011, -0.013), (0.135, 0.010, 0.026), M["white"], 0.004)],
+            "yawn": [join("myawn", [blob("my", (0, 0, 0), (0.088, 0.014, 0.096), e, 28), blob("mtongue", (0, -0.008, -0.050), (0.052, 0.012, 0.034), mat("tongue", (0.80, 0.30, 0.28)), 20)])], "none": []}
         for k, os_ in self.mouths.items():
             for o in os_:
                 o.parent = self.head
@@ -276,7 +277,7 @@ class Boneco:
         self.last = None
 
     def set(self, loc, face=0.0, s=1.0, armL=(0.0, 0.05), armR=(0.0, 0.05), legs=(0.0, 0.0), walk=None, look=(0.0, 0.0), tilt=0.0, lean=0.0, side=0.0,
-            eyes=1.0, gaze=(0.0, 0.0), mouth="smile", brow=0.0, squash=1.0, t=None, arrow=True, hop=0.0, roll=0.0, pitch=0.0, sit=0.0):
+            eyes=1.0, gaze=(0.0, 0.0), mouth="smile", brow=0.0, squash=1.0, t=None, arrow=True, hop=0.0, roll=0.0, pitch=0.0, sit=0.0, yawn=0.0):
         """Angles in radians. arm (forward, out); legs forward; look (yaw, pitch up); walk = distance walked in the person's own size.
         t: blinks and breathes by itself."""
         k = self.k * s
@@ -293,6 +294,12 @@ class Boneco:
             a0[0] -= 0.55 * math.sin(q)
             a1[0] += 0.55 * math.sin(q)
             z += 0.035 * abs(math.cos(q))
+        if yawn > 0.02:                                         # a big yawn: mouth open, eyes shut, head back
+            mouth, brow = "yawn", max(brow, yawn)
+            eyes *= 1 - 0.95 * min(1.0, 1.5 * yawn)
+            look = (look[0], look[1] + 0.16 * yawn)
+            squash *= 1 + 0.05 * yawn
+            self.mouths["yawn"][0].scale = (lerp(0.45, 1, yawn), 1, lerp(0.20, 1, yawn))
         if sit:
             l0 = l1 = 1.45 * sit
         if t is not None:
@@ -339,6 +346,12 @@ class Boneco:
 
     def top(self, dz=0.62):
         return tuple(self.M @ self.B @ self.H @ V((0, 0, dz)))
+
+
+def yawning(t, t0, d=2.6):
+    """How open the mouth is, 0 to 1, for a yawn that starts at t0."""
+    u = (t - t0) / d
+    return smooth(u / 0.34) * smooth((1 - u) / 0.22) if 0 < u < 1 else 0.0
 
 
 def crowd(M, n, seed=1, **kw):

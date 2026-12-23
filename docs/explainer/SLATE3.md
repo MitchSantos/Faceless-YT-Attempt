@@ -8,7 +8,7 @@ ends with "PRÓXIMO: <title of the next one>". Use ONLY the facts listed for an 
 |---|---|---|
 | 61 | piscada | QUANTO DA SUA VIDA / VOCÊ PASSA PISCANDO? |
 | 62 | pipoca | POR QUE A PIPOCA / ESTOURA? |
-| 63 | pular | E SE TODO MUNDO / PULASSE JUNTO? |
+| 63 | bocejo | VOCÊ CONSEGUE / NÃO BOCEJAR? |
 | 64 | cocegas | POR QUE VOCÊ NÃO SE / FAZ CÓCEGAS? |
 | 65 | enruga | POR QUE O DEDO / ENRUGA NA ÁGUA? |
 | 66 | arvores | TEM MAIS ÁRVORES / OU ESTRELAS? |
@@ -50,14 +50,16 @@ Beats: hook: one kernel in a pan, thermometer climbing, it shakes. Cut it open: 
 "170 °C: 34% ESTOURAM", "180 °C: 96%". Slow motion pop with the leg. End: a full pan and one kernel left (cracked
 hull = no pressure is NOT in the sources: say only "SOBROU UM").
 
-### 63 pular
-Facts: ≈ 8,2 bilhões of people. All of them jumping 30 cm at once in one place would push the Earth away by less than
-the width of an atom, and when they land it comes back. Mass of all people ≈ 0,5 trilhão de kg; the Earth ≈ 6 septilhões
-de kg, more than 10 trilhões de vezes mais. Spread over the globe, the pushes cancel out.
-Sources: https://what-if.xkcd.com/8/, https://www.livescience.com/33383-everyone-on-earth-jumping-at-once.html
-Beats: hook: a crowd of cube people on a clay globe crouches, "3... 2... 1...". They jump; the globe moves... the
-camera dives: ruler → hair → cell → atom: "MENOS QUE UM ÁTOMO". Scale: all of us on one pan, the Earth on the other.
-They land: it comes back. End: "MAS O BARULHO..." (a dust ring).
+### 63 bocejo
+(Replaces "E SE TODO MUNDO PULASSE JUNTO?": episode "8 bilhões pulando ao mesmo tempo" already told that.)
+Facts: in tests about half of the adults (45 to 60%) yawn when they see someone yawn. Children under 4 rarely catch it
+(fewer than 10%); from about 4 years on it jumps. It is not a lack of air: breathing extra oxygen did not change how
+often people yawned (Provine, 1987). Strongest idea today: a yawn cools the brain; scientists still argue about it.
+Dogs: 21 of 29 yawned in one test, other tests did not find it (leave out, or say the tests disagree).
+Sources: https://today.uconn.edu/2010/09/when-yawning-isnt-contagious, https://www.scientificamerican.com/article/immune-to-the-contagious-yawn/, https://pmc.ncbi.nlm.nih.gov/articles/PMC3534187/, https://pmc.ncbi.nlm.nih.gov/articles/PMC1810104
+Beats: hook: VOCÊ yawns right into the camera. It spreads through a small stand of people: about half. Two glass domes,
+normal air and extra oxygen: the same pile of yawns. The brain on top of the open head goes from red to pink while cool
+air comes in. Four children on blocks 1, 2, 3, 4: only the last one yawns. End: VOCÊ fights it... and loses. "E VOCÊ, AGUENTOU?"
 
 ### 64 cocegas
 Facts (Blakemore, Wolpert & Frith): the cerebellum predicts what your own movement will feel like, and the brain turns
