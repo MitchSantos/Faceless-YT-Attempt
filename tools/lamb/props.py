@@ -6059,3 +6059,81 @@ def p_clothesline(m, rng, W, kit, n, cols=((0.62, 0.26, 0.22), (0.26, 0.44, 0.52
         for sx in (-1, 1):
             o += [W.rod((x + sx * 0.075, 0, z - 0.060), (x + sx * 0.190, 0, z - 0.235), 0.045, a, name=n + "_sleeve"), W.ball((x + sx * 0.190, 0, z - 0.235), 0.047, b, scale=(1, 1, 0.6), rot=(0, -sx * 0.55, 0), name=n + "_cuff"), W.ball((x + sx * 0.055, -0.012, z + 0.012), 0.016, m["wood"], scale=(0.7, 0.9, 1.8), seg=12, name=n + "_peg")]
     return o
+
+
+def seapath_pose(root, u):
+    """The sea of p_seapath: u 0 = closed and flat, 1 = two walls with the dry path between them."""
+    k = max(0.0, min(1.0, u))
+    k = k * k * (3 - 2 * k)
+    for o in root.children:
+        b = o.name.split(".")[0].rsplit("_", 1)[-1]
+        if b.startswith("folk"):
+            o.hide_render = u < 0.98
+        elif b in ("inner", "front", "foam", "streak", "fishes"):
+            if "sx" not in o:
+                o["sx"] = 1.0 if sum(c[0] for c in o.bound_box) > 0 else -1.0
+            o.location.x = -o["sx"] * 0.60 * (1 - k)
+            o.scale = (1.0, 1.0, max(0.022, k))
+
+
+def p_eldergroup(m, rng, W, kit, n, n_back=7):
+    """Families on the move, seen from the front: grown-ups, children and bundles. eldergroup_pose() lets them walk."""
+    out = []
+    base = [_folk(m, W, f"{n}_base{i}", i, spear=i == 3) for i in range(6)]
+    spots = [(-0.95, 0.10, 0.78), (0.0, 0.0, 0.80), (0.92, 0.12, 0.78), (-0.48, 0.42, 0.58), (0.48, 0.40, 0.55), (-1.30, 0.75, 0.80), (-0.10, 0.80, 0.78), (0.72, 0.85, 0.80), (1.40, 0.78, 0.60), (-0.72, 1.20, 0.78), (0.28, 1.25, 0.58), (1.12, 1.28, 0.80), (-1.55, 1.55, 0.78), (-0.25, 1.65, 0.80), (0.70, 1.70, 0.78), (1.60, 1.60, 0.80)]
+    for i, (x, y, s) in enumerate(spots):
+        o = _again(base[(i * 5 + 1) % 6], f"{n}_g{i:02d}")
+        o.location, o.rotation_euler, o.scale = (x, y, 0), (0, 0, rng.uniform(-0.15, 0.15)), (s,) * 3
+        o["ph"], o["r0"] = rng.random(), o.rotation_euler.z
+        out.append(o)
+    return out
+
+
+def eldergroup_pose(root, t, walk=0.0, turn=0.0):
+    for o in root.children:
+        if "ph" in o:
+            o.location.z = 0.045 * walk * abs(math.sin(t * 6.0 + 6 * o["ph"]))
+            o.rotation_euler = (0, 0.05 * walk * math.sin(t * 6.0 + 6 * o["ph"]), o["r0"] + turn)
+
+
+def p_ragheap(m, rng, W, kit, n, r=0.22, count=16):
+    """A heap of old rags: crumpled, faded cloth in many colours."""
+    from mathutils import noise
+    cols = [W.M("ragc%d" % i, c, rough=1.0) for i, c in enumerate(((0.50, 0.42, 0.34), (0.38, 0.44, 0.48), (0.56, 0.34, 0.26), (0.62, 0.56, 0.42), (0.40, 0.42, 0.30)))]
+    o = []
+    for i in range(count):
+        a, k = 2.4 * i, (1 - i / count) ** 0.7
+        b = W.ball((r * k * math.cos(a), 0.75 * r * k * math.sin(a), 0.030 + 0.115 * (1 - k)), 1.0, cols[i % 5], scale=(rng.uniform(0.075, 0.105), rng.uniform(0.055, 0.080), rng.uniform(0.030, 0.045)), rot=(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3)), seg=26, name=n + "_ragball")
+        for v in b.data.vertices:
+            v.co *= 1.0 + 0.55 * noise.noise(v.co * 3.1 + Vector((i, 2.0 * i, 0.0)))
+        o.append(b)
+    return o
+
+
+def p_armsling(m, rng, W, kit, n, rags=True):
+    """Worn on the robe, z = 0 under the arms: a loop of rope round the chest and, under each arm, old rags so that it does not hurt."""
+    from mathutils import noise
+    o = [_ring(W, n + "_loop", (0, 0, 0.0), 0.205, 0.014, m["straw"], n=36, k=10)]
+    if rags:
+        cols = [W.M("ragc%d" % i, c, rough=1.0) for i, c in enumerate(((0.50, 0.42, 0.34), (0.38, 0.44, 0.48), (0.56, 0.34, 0.26), (0.62, 0.56, 0.42), (0.40, 0.42, 0.30)))]
+        for sx in (-1, 1):
+            for i in range(5):
+                a = math.radians(-60 + 30 * i)
+                b = W.ball((sx * 0.215 * math.cos(a), 0.215 * math.sin(a), 0.004 + 0.010 * (i % 2)), 1.0, cols[(i + (2 if sx > 0 else 0)) % 5], scale=(0.040, 0.062, 0.034), rot=(0, 0, a if sx > 0 else math.pi - a), seg=24, name=n + "_pad")
+                for v in b.data.vertices:
+                    v.co *= 1.0 + 0.45 * noise.noise(v.co * 3.0 + Vector((i * sx, i, 1.0)))
+                o.append(b)
+    return o
+
+
+def p_pullrope(m, rng, W, kit, n, r=0.013):
+    """A straight rope along +X, one unit long: stretch with sx through its child."""
+    return [W.rod((0, 0, 0), (1.0, 0, 0), r, m["straw"], name=n + "_pull")]
+
+
+def pullrope_pose(root, a, b):
+    """Stretch the rope from point a to point b (in the root's own space)."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    for o in root.children:
+        o.matrix_local = Matrix.Translation(a) @ d.to_track_quat("X", "Z").to_matrix().to_4x4() @ Matrix.Diagonal((max(1e-3, d.length), 1.0, 1.0, 1.0))

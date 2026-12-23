@@ -20,6 +20,8 @@ def machinery(st, t):
         st.K = dict(wisp=[o for o in st.family(st.A["steam"]["root"]) if "_wisp" in o.name], soup=[o for o in st.family(st.A["bowl"]["root"]) if o.name.split(".")[0].endswith("_soup")][0])
         for i, o in enumerate(st.K["wisp"]):
             o["i"], o["x0"], o["y0"], o["s0"] = i, o.location.x, o.location.y, o.scale.x
+    if st.state["bow"]["vis"] > 0.5:
+        st.P.bow_pose(st.A["bow"]["root"], st.state["bow"]["look"], 1.0 if st.state["bow"]["look"] > 0.01 else 0.0)
     if st.state["steam"]["vis"] > 0.5:
         for o in st.K["wisp"]:
             u = (t * 0.42 + o["i"] * 0.131) % 1.0
@@ -66,7 +68,7 @@ EP = dict(
     set=dict(desert=True, road=False, hills=0, stones=6, trees=[], sun=None, clouds=[(-1.6, 4.0, 4.3, 0.8), (1.7, 4.1, 4.9, 0.7)], clear=[(-2.9, 2.9, -3.0, 3.2)],
              decor=[("mound", dict(at=(-2.0, 3.75), w=2.4, d=0.85, h=0.55)), ("mound", dict(at=(0.1, 3.95), w=2.1, d=0.8, h=0.40)), ("mound", dict(at=(2.1, 3.7), w=2.3, d=0.85, h=0.60))]),
     cast=dict(
-        jac=dict(preset="man4", robe=(0.22, 0.44, 0.44), hair=(0.20, 0.12, 0.07), skin=(0.64, 0.44, 0.30), beard=False, brows=True, sash=(0.84, 0.62, 0.30), s=0.0), esau=dict(preset="man3", robe=(0.60, 0.34, 0.18), hair=(0.55, 0.19, 0.08), beard=True, brows=True, s=0.0), isaac=dict(preset="elder", robe=(0.50, 0.38, 0.46), cloth=(0.92, 0.86, 0.72), brows=True, s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
+        jac=dict(preset="man4", robe=(0.22, 0.44, 0.44), hair=(0.20, 0.12, 0.07), skin=(0.64, 0.44, 0.30), beard=False, brows=True, sash=(0.84, 0.62, 0.30), s=0.0), esau=dict(preset="man4", robe=(0.60, 0.34, 0.18), hair=(0.55, 0.19, 0.08), beard_col=(0.55, 0.19, 0.08), beard=True, brows=True, s=0.0), isaac=dict(preset="elder", robe=(0.50, 0.38, 0.46), cloth=(0.92, 0.86, 0.72), brows=True, s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
     ),
     props=dict(
         tent=dict(kind="camptent", vis=0.0), tentB=dict(kind="camptent", vis=0.0), pot=dict(kind="cookpot", vis=0.0), steam=dict(kind="steam", vis=0.0, args=dict(count=8)), stl=dict(kind="stool", vis=0.0), bs1=dict(kind="bush", vis=0.0), bs2=dict(kind="bush", vis=0.0),
@@ -85,7 +87,7 @@ EP = dict(
         *place("b2-0.10", "rich", "isaac", "esau", "jac"), *thing("b2-0.10", "tentB", 0.0, 1.75, 0.0, 1.45), *who("b2-0.10", "isaac", 0.0, 0.15, -0.35), *who("b2-0.10", "esau", -0.68, -0.15, 0.60), *who("b2-0.10", "jac", 0.70, -0.10, -0.50, s=0.88), ("b2+0.4", "isaac", dict(armR=(-1.5, 0.45)), 0.35), ("b2+0.8", "esau", dict(joy=1.0, head=(-0.1, 0, 0)), 0.3), ("b2+1.1", "jac", dict(sad=0.7, head=(0.2, 0, 0.3)), 0.4),
         *place("m:day-0.12", "out", "esau", "jac", things=("sh1", "sh2", "sh3", "ox1", "cam", "chest")), *flock("m:day-0.12", -0.30, 0.35), *who("m:day-0.12", "esau", -0.92, -0.25, 0.45, armR="hips", armL="hips", joy=1.0), *who("m:day-0.12", "jac", 0.92, -0.25, -PI2 + 0.45, s=0.88, sad=0.6), ("m:had-0.2", "esau", dict(armL=(-1.4, 0.85), armR=(-0.4, 0.4)), 0.4),
         # the hunter comes home
-        *place("b3-0.10", "hunt", "esau", things=("bow",)), *thing("b3-0.10", "bs1", 0.95, 0.75, 0.0, 1.0), *thing("b3-0.10", "bs2", -0.95, 1.10, 0.0, 1.2), *who("b3-0.10", "esau", -0.20, 0.0, PI2 - 0.55, kneel=0.35, armL=(-1.55, 0.02), armR=(-1.25, -0.25)), *held("b3-0.10", "bow", "esau.L", 0.0, -0.02, 0.0, 1.0, rz=-PI2), ("b3+0.5", "esau", dict(head=(0, 0, 0.35)), 0.4), ("b3+1.1", "esau", dict(head=(0, 0, 0)), 0.3),
+        *place("b3-0.10", "hunt", "esau", things=("bow",)), *thing("b3-0.10", "bs1", 0.95, 0.75, 0.0, 1.0), *thing("b3-0.10", "bs2", -0.95, 1.10, 0.0, 1.2), *who("b3-0.10", "esau", -0.20, 0.0, PI2 - 0.55, kneel=0.35, armL=(-1.55, 0.02), armR=(-1.25, -0.25)), *held("b3-0.10", "bow", "esau.L", 0.0, -0.02, 0.0, 1.0, rz=-0.55), ("b3+0.3", "bow", dict(look=0.55), 0.6), ("b3+0.5", "esau", dict(head=(0, 0, 0.35)), 0.4), ("b3+1.1", "esau", dict(head=(0, 0, 0)), 0.3),
         *place("m:home-0.15", "camp", "esau", things=("bow",)), *pot("m:home-0.15", 2.4, 1.2), *who("m:home-0.15", "esau", -0.78, 0.0, PI2 - 0.55, lean=-0.10, sad=1.0, arms=(-0.9, -0.42), head=(0.30, 0, 0)), *held("m:home-0.15", "bow", "esau.robe", 0.0, 0.26, 0.72, 0.9, rz=0.0, ry=0.45), *run("m:home-0.05", "esau", -0.78, 0.0, 0.10, -0.05, 1.7, 0.03, 0.42), *[(f"m:hungry+{0.0 + 0.3 * i:.2f}", "esau", dict(rz=0.06 if i % 2 else -0.06), 0.28) for i in range(4)],
         *place("m:soup-0.12", "camp", "jac", things=("ldl",)), *pot("m:soup-0.12", 0.22, -0.05), *who("m:soup-0.12", "jac", -0.42, 0.10, PI2 - 0.55, s=0.88, armL=(-1.15, -0.05), head=(0.25, 0, 0)), *held("m:soup-0.12", "ldl", "jac.L", 0.0, -0.05, -0.02, 1.0), *[(f"m:soup+{0.1 + 0.36 * i:.2f}", "jac", dict(armL=(-1.25 if i % 2 else -1.05, -0.22 if i % 2 else 0.12)), 0.34) for i in range(9)], ("m:red-0.1", "jac", dict(head=(0.10, 0, 0), joy=0.8), 0.3),
         # give me some of that!
@@ -102,7 +104,7 @@ EP = dict(
         *place("b8-0.10", "camp", "pip", things=("bowl",)), *pot("b8-0.10", 0.98, 0.55), *thing("b8-0.10", "bowl", 0.36, -0.42, 0.0, 1.5), *pip("b8-0.10", -0.30, -0.42, PI2 - 0.30, s=0.72), ("b8+0.5", "pip", dict(head=(0.25, 0, 0)), 0.4), ("b8+2.0", "pip", dict(face=0.10, look=0.2, head=(0, 0, 0)), 0.45), *[(f"m:matter+{0.0 + 0.26 * i:.2f}", "pip", dict(face=0.10 + (0.25 if i % 2 else -0.25)), 0.24) for i in range(4)],
     ],
     shots=[
-        ("b1-0.10", (0.0, 0.0, 0.78), -90, 8, 3.7, 45, 0.16),
+        ("b1-0.10", (0.0, 0.0, 0.78), -90, 8, 4.1, 45, 0.10),
         ("m:foot-0.12", (0.10, 0.0, 0.42), -90, 10, 4.3, 45, 0.10),
         ("b2-0.10", (0.0, 0.0, 0.26), -90, 12, 1.9, 45, 0.08),
         ("m:day-0.12", (0.0, 0.1, 0.92), -90, 4, 4.6, 45, 0.06),
