@@ -831,12 +831,12 @@ class Road:
             lay("g_moor", *q, -190, -34, 24, 160, peat), lay("g_moor", *q, 34, 190, 24, 160, peat)
         lay("g_moor", -60, 60, -420, -190, 40, 40, peat, dz=-0.05), lay("g_moor", -60, 60, 190, 420, 40, 40, peat, dz=-0.05)
         # water in the ruts and in the bog
-        for k in range(30):
+        for k in range(0):
             y, s = rng.uniform(-60, 40), rng.choice((-1, 1))
             L = rng.uniform(0.35, 1.5)
-            wd, L = rng.uniform(0.09, 0.155), rng.uniform(0.22, 0.85)
-            sq = lambda c: math.copysign(abs(c) ** 0.62, c)    # noqa: E731
-            pts = [(s * 0.70 + wd * sq(C(t)) * (1.0 + 0.14 * S(3 * t + k) + 0.08 * S(5 * t)), y + L * sq(S(t)) * (1 + 0.10 * S(2 * t + k) + 0.06 * S(7 * t)), float(height(0.70, y)) + 0.016) for t in [2 * PI * i / 40 for i in range(40)]]
+            wd, L = rng.uniform(0.09, 0.155) * 0.8, rng.uniform(0.22, 0.85) * 0.7
+            sq = lambda c: math.copysign(abs(c) ** 0.95, c)    # noqa: E731
+            pts = [(s * 0.70 + wd * sq(C(t)) * (1.0 + 0.30 * S(3 * t + k) + 0.18 * S(5 * t + 2 * k) + 0.10 * S(9 * t)), y + L * sq(S(t)) * (1 + 0.22 * S(2 * t + k) + 0.14 * S(7 * t + k)), float(height(0.70, y)) + 0.016) for t in [2 * PI * i / 40 for i in range(40)]]
             D.loft("g_puddle", [pts, [(s * 0.70 + (x - s * 0.70) * 0.02, y + (q - y) * 0.02, z) for x, q, z in pts]], wet, None, cap=False)
         self.pool = pools()
         for x, y, r, sq, an in self.pool:
@@ -1249,6 +1249,7 @@ class Ward:
             q = np.abs(v - 0.5) * 2
             legs = 0.090 * np.exp(-((v - 0.36) / 0.10) ** 2) + 0.085 * np.exp(-((v - 0.63) / 0.10) ** 2)
             z = Tz + 0.012 + (0.10 * np.exp(-(u / 0.22) ** 2) * np.exp(-((v - 0.5) / 0.26) ** 2) + legs * (0.55 + 0.45 * np.cos(u * 1.4)) * (1 - 0.3 * sm((u - 0.8) / 0.2))) + 0.008 * np.sin(u * 23 + 5 * v) * np.sin(v * 17 + 3 * u)
+            z = z + 0.13 * np.exp(-(u / 0.13) ** 2) * np.exp(-((v - 0.5) / 0.14) ** 2)     # pulled up over his lap
             z = z - 0.30 * sm((q - 0.80) / 0.20)
             return x, y, z
         K.sheet("w_blanket", blanket, 110, 90, blank, r, 0.010)
@@ -1299,6 +1300,8 @@ class Ward:
                 X = (i - 3.5) / 3.5 * 0.0195
                 bx("gp_tooth", (X, -0.0800 + 9.0 * X * X, -0.0705 + up_ * 0.0052 + (0.020 if up_ < 0 else 0)), (0.0052, 0.0046, 0.0100), m["ivory"], g if up_ > 0 else self.head.jaw, 0.0012, (0, 0, math.atan(18 * X)))
         self.sh = [a0.lerp(a1, 0.86) + V3((0, s * 0.158, 0)) for s in (-1, 1)]       # -1: by the window (his left), +1: toward the door
+        for q in self.sh:                                       # round shoulders, or one sees where the sleeve is cut off
+            A.ball("gp_shoulder", q, (0.062, 0.062, 0.062), m["gown"], r, 32)
         prof = ((0, 0.058), (0.12, 0.058), (0.5, 0.048), (0.9, 0.040), (1.0, 0.040))
         self.sl = [Sleeve(f"gp_sleeve{k}", m["gown"], prof) for k in range(2)]
         self.hands = [B.Hand(f"gp_hand{k}", m["oldh"], m["oldn"], s=s, size=1.08, arm=0.16, knob=0.42) for k, s in enumerate((-1, 1))]
