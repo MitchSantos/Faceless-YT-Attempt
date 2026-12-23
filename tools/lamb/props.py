@@ -4950,12 +4950,10 @@ def p_flaxpile(m, rng, W, kit, n, w=1.35, h=0.42):
     return o
 
 
-def p_wallhouse(m, rng, W, kit, n, h=1.95, sides=True, half=2.3):
-    """Rahab's house, built into the city wall. Its window (sill at z = h - 0.72) looks out at us; the wall runs on to both sides."""
-    a, b, c = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38)), m["wall"]
-    o, hw = [], 0.62
-    def stones(x0, x1, z0, z1, y, tag):                                       # noqa: E306
-        it, r = [[], []], 0
+def _stones(kit, n, a, b):
+    """Rows of wall stones: stones(x0, x1, z0, z1, y, tag) gives the blocks."""
+    def stones(x0, x1, z0, z1, y, tag):
+        o, it, r = [], [[], []], 0
         z = z0
         while z < z1 - 0.02:
             dz, x, k = min(0.20, z1 - z), x0 - 0.17 * (r % 2), 0
@@ -4968,21 +4966,31 @@ def p_wallhouse(m, rng, W, kit, n, h=1.95, sides=True, half=2.3):
         for its, mt in zip(it, (a, b)):
             for x, yy, zz, dx, dy, dz in its:
                 o.append(kit.box(f"{n}_{tag}", (x, yy, zz), (dx, dy, dz), mt, 0.016))
-    stones(-hw, hw, 0.0, h - 1.05, 0.0, "stone")
-    o.append(kit.box(n + "_core", (0, 0.32, h / 2 - 0.02), (2 * hw - 0.05, 0.55, h - 0.10), a, 0.0))
+        return o
+    return stones
+
+
+def p_wallside(m, rng, W, kit, n, side=1, h=1.95, x0=0.62, half=2.3):
+    """The city wall on one side of Rahab's house (it can fall over: rx)."""
+    a, b = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38))
+    p, q = (x0, half) if side > 0 else (-half, -x0)
+    o = _stones(kit, n, a, b)(p, q, 0.0, h - 0.55, 0.05, "side") + [kit.box(n + "_sidecore", ((p + q) / 2, 0.34, (h - 0.6) / 2), (half - x0 - 0.02, 0.50, h - 0.62), b, 0.0)]
+    return o + [kit.box(n + "_tooth", (side * (x0 + 0.20 + 0.36 * k), 0.10, h - 0.46), (0.20, 0.20, 0.18), a if k % 2 else b, 0.02) for k in range(int((half - x0) / 0.36))]
+
+
+def p_wallhouse(m, rng, W, kit, n, h=1.95):
+    """Rahab's house, built into the city wall. Its window (sill at z = h - 0.72) looks out at us; somebody can stand behind it, at y = 0.30."""
+    a, b, c = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38)), m["wall"]
+    hw = 0.62
+    o = _stones(kit, n, a, b)(-hw, hw, 0.0, h - 1.05, 0.0, "stone")
+    o.append(kit.box(n + "_core", (0, 0.32, (h - 0.80) / 2), (2 * hw - 0.05, 0.55, h - 0.80), a, 0.0))
+    o += [kit.box(n + "_flank", (sx * (hw - 0.04), 0.34, h - 0.42), (0.07, 0.58, 0.86), c, 0.0) for sx in (-1, 1)]
     wz, ww, wh = h - 0.46, 0.44, 0.52                                         # the window
     for x, z, dx, dz in ((-(hw + ww / 2) / 2, h - 0.50, hw - ww / 2, 1.10), ((hw + ww / 2) / 2, h - 0.50, hw - ww / 2, 1.10), (0, h - 0.89, ww + 0.02, 0.34), (0, h - 0.075, ww + 0.02, 0.25)):
         o.append(kit.box(n + "_house", (x, 0.0, z), (dx, 0.12, dz), c, 0.004))
-    o += [kit.box(n + "_room", (0, 0.055, wz), (ww + 0.06, 0.02, wh + 0.06), m["warmroom"], 0.0), kit.box(n + "_sill", (0, -0.075, wz - wh / 2 - 0.01), (ww + 0.16, 0.13, 0.055), m["door"], 0.012), kit.box(n + "_head", (0, -0.065, wz + wh / 2 + 0.02), (ww + 0.14, 0.05, 0.06), m["door"], 0.010)]
+    o += [kit.box(n + "_room", (0, 0.62, h - 0.42), (2 * hw - 0.06, 0.03, 0.88), W.M("winroom", (0.80, 0.56, 0.36), emit=(1.0, 0.70, 0.42), strength=0.45, clay=0.2), 0.0), kit.box(n + "_sill", (0, -0.075, wz - wh / 2 - 0.01), (ww + 0.16, 0.13, 0.055), m["door"], 0.012), kit.box(n + "_head", (0, -0.065, wz + wh / 2 + 0.02), (ww + 0.14, 0.05, 0.06), m["door"], 0.010)]
     o += [kit.box(n + "_jamb", (sx * (ww / 2 + 0.02), -0.064, wz), (0.045, 0.04, wh), m["door"], 0.008) for sx in (-1, 1)]
-    o.append(kit.box(n + "_roof", (0, 0.24, h + 0.07), (2 * hw + 0.12, 0.80, 0.09), m["roof"], 0.03))
-    if sides:
-        for sx in (-1, 1):
-            x0, x1 = (hw, half) if sx > 0 else (-half, -hw)
-            stones(x0, x1, 0.0, h - 0.55, 0.05, "side")
-            o.append(kit.box(n + "_sidecore", ((x0 + x1) / 2, 0.34, (h - 0.6) / 2), (half - hw - 0.02, 0.50, h - 0.62), b, 0.0))
-            o += [kit.box(n + "_tooth", (sx * (hw + 0.20 + 0.36 * k), 0.10, h - 0.46), (0.20, 0.20, 0.18), a if k % 2 else b, 0.02) for k in range(int((half - hw) / 0.36))]
-    return o
+    return o + [kit.box(n + "_roof", (0, 0.24, h + 0.07), (2 * hw + 0.12, 0.80, 0.09), m["roof"], 0.03)]
 
 
 def p_redrope(m, rng, W, kit, n, L=1.25, r=0.020, tail=True):
@@ -5165,3 +5173,162 @@ def pool_pose(root, t, k, at=(0.0, 0.0)):
                 b[i + 2] += k * 0.030 * math.sin(11 * r - 7.5 * t) / (1 + 1.3 * r) + (0.004 + 0.006 * k) * math.sin(5.1 * b[i] + 1.7 * t) * math.cos(6.3 * b[i + 1] - 1.3 * t)
             o.data.vertices.foreach_set("co", b)
             o.data.update()
+
+
+def _soft(name, col, most=0.46):
+    """A cloudy material, soft at the edges."""
+    d = bpy.data.materials.get(name)
+    if d:
+        return d
+    d = bpy.data.materials.new(name)
+    d.use_nodes = True
+    nt = d.node_tree
+    b, lw, mr = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*col, 1), 1.0
+    lw.inputs["Blend"].default_value = 0.5
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.10, 0.85, most, 0.0
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], b.inputs["Alpha"])
+    bpy.context.scene.cycles.transparent_max_bounces = 32
+    return d
+
+
+def p_puffs(m, rng, W, kit, n, x0=0.55, x1=2.4, count=26, r=0.30):
+    """Dust that rises along the foot of a falling wall, left and right of the middle. puffs_pose(root, u): u from 0 (nothing) over 0.4 (thick) to 1 (gone)."""
+    d, o = _soft("dustpuff2", (0.93, 0.83, 0.67)), []
+    for k in range(count):
+        q = _balls(W, f"{n}_puff{k:02d}", [((0, 0, 0), (1, 1, 0.80), None)], d, 32, 20)
+        q.visible_shadow = False
+        q["x"], q["y"], q["r"], q["d"], q["z"] = (1 if k % 2 else -1) * (x0 + (x1 - x0) * (k + rng.random()) / count), -0.15 - 0.45 * rng.random(), r * (0.7 + 0.6 * rng.random()), 0.25 * rng.random(), 0.12 + 0.35 * rng.random()
+        o.append(q)
+    return o
+
+
+def puffs_pose(root, u):
+    for o in root.children:
+        v = min(1.0, max(0.0, (u - o["d"]) / 0.75))
+        s = o["r"] * math.sin(math.pi * v) ** 0.7 if 0 < v < 1 else 0.0
+        o.location, o.scale = (o["x"] * (1 + 0.12 * v), o["y"] - 0.25 * v, o["z"] + 0.35 * v), (max(1e-4, s),) * 3
+
+
+def p_tear(m, rng, W, kit, n, r=0.017):
+    """One tear."""
+    t = W.M("tearm", (0.62, 0.82, 0.96), rough=0.08, clay=0.0)
+    return [W.ball((0, 0, 0), r, t, scale=(0.85, 0.62, 1.15), seg=20, name=n + "_drop"), W.ball((0, 0, r * 1.1), r * 0.55, t, scale=(0.7, 0.6, 1.3), seg=16, name=n + "_tip")]
+
+
+def tear_pose(st, t, name, who, side, t0, dur=1.3):
+    """A tear runs down the cheek of `who` from t0 on, again and again while the prop is there."""
+    c, M = st.state[name], stage_matrix()
+    if c["vis"] < 0.5:
+        return
+    u = (t - t0) / dur
+    s = 0.0 if u < 0 or st.state[who]["s"] < 0.1 else min(1.0, (u % 1.0) * 6) * min(1.0, (1.0 - u % 1.0) * 6)
+    z = 0.118 - 0.115 * (u % 1.0) ** 1.4
+    a = 0.44 * side
+    q = 0.176 * math.sqrt(max(0.05, 1 - ((z - 0.13) / 0.17) ** 2))
+    st.A[name]["root"].matrix_world = st.A[who]["head"].matrix_world @ M.Translation((q * math.sin(a), -q * math.cos(a), z)) @ M.Scale(max(1e-4, s), 4)
+
+
+def stage_matrix():
+    from mathutils import Matrix
+    return Matrix
+
+
+def p_hopper(m, rng, W, kit, n, col=(0.42, 0.62, 0.22)):
+    """A grasshopper with a worried face, facing -Y."""
+    g, d, lt = W.M(n[:3] + "hopA", col), W.M(n[:3] + "hopB", tuple(0.72 * c for c in col)), W.M("hopC", (0.80, 0.86, 0.52))
+    o = [W.ball((0, 0.06, 0.120), 0.075, g, scale=(0.80, 2.10, 0.85), rot=(-0.22, 0, 0), name=n + "_body"), W.ball((0, 0.04, 0.100), 0.066, lt, scale=(0.78, 1.8, 0.75), rot=(-0.22, 0, 0), name=n + "_belly"),
+         W.ball((0, -0.115, 0.185), 0.070, g, scale=(0.95, 0.90, 1.08), name=n + "_head")]
+    for sx in (-1, 1):
+        o += [W.ball((sx * 0.034, -0.168, 0.205), 0.0185, m["pupil"], scale=(0.9, 0.6, 1.15), seg=16, name=n + "_eye"), W.ball((sx * 0.034 - 0.005, -0.181, 0.213), 0.0050, m["spark"], seg=8, name=n + "_spk"),
+              _tubes(W, n + "_feeler", [((sx * 0.025, -0.13, 0.245), (sx * 0.055, -0.19, 0.33), 0.0055), ((sx * 0.055, -0.19, 0.33), (sx * 0.095, -0.27, 0.345), 0.0045)], d, 8),
+              _tubes(W, n + "_hindleg", [((sx * 0.060, 0.08, 0.13), (sx * 0.115, 0.19, 0.285), 0.018), ((sx * 0.115, 0.19, 0.285), (sx * 0.120, 0.27, 0.012), 0.0095), ((sx * 0.120, 0.27, 0.010), (sx * 0.125, 0.20, 0.008), 0.010)], g, 10),
+              _tubes(W, n + "_leg", [((sx * 0.045, -0.06, 0.12), (sx * 0.105, -0.10, 0.065), 0.0085), ((sx * 0.105, -0.10, 0.065), (sx * 0.110, -0.14, 0.006), 0.0075), ((sx * 0.050, 0.02, 0.10), (sx * 0.115, 0.03, 0.060), 0.0085), ((sx * 0.115, 0.03, 0.060), (sx * 0.125, 0.00, 0.006), 0.0075)], d, 8),
+              W.ball((sx * 0.044, 0.10, 0.150), 0.060, d, scale=(0.28, 2.1, 0.62), rot=(-0.20, 0, 0), name=n + "_wingc"), W.ball((sx * 0.115, 0.19, 0.285), 0.019, g, seg=14, name=n + "_knee")]
+    return o
+
+
+def p_grapepole(m, rng, W, kit, n, L=1.55):
+    """One bunch of grapes, so big that two men carry it between them on a pole (Numbers 13:23). The origin is the middle of the pole."""
+    a, b, q = W.M("grapeA", (0.34, 0.13, 0.36), rough=0.35, clay=0.15), W.M("grapeB", (0.46, 0.18, 0.42), rough=0.35, clay=0.15), [[], []]
+    k = 0
+    for j in range(9):
+        z = -0.15 - 0.062 * j
+        R = 0.205 * math.sin(math.pi * min(1.0, 0.30 + 0.080 * j)) + 0.012
+        num = max(1, int(2 * math.pi * R / 0.082))
+        for i in range(num):
+            t = 2 * math.pi * i / num + 0.4 * j
+            q[k % 2 if rng.random() < 0.8 else 0].append(((R * math.cos(t), R * math.sin(t), z + rng.uniform(-0.012, 0.012)), (0.048,) * 3, None))
+            k += 1
+    o = [_balls(W, n + "_grapeA", q[0], a, 18, 11), _balls(W, n + "_grapeB", q[1], b, 18, 11), W.rod((-L / 2, 0, 0), (L / 2, 0, 0), 0.026, m["wood"], name=n + "_pole"), W.rod((0, 0, 0.01), (0, 0, -0.16), 0.016, W.M("grapestem", (0.42, 0.44, 0.20)), name=n + "_stem")]
+    leaf = W.M("grapeleaf", (0.34, 0.50, 0.20))
+    o += [W.ball((sx * 0.13, -0.06, -0.085), 0.11, leaf, scale=(1.15, 0.85, 0.20), rot=(0.55, sx * 0.55, 0), seg=20, name=n + "_leafy") for sx in (-1, 1)]
+    return o
+
+
+def p_beam(m, rng, W, kit, n, h=4.2, r0=0.85, r1=0.45, power=70.0, a=0.13):
+    """A shaft of light from above, brightest in its middle: God speaking. Never a figure."""
+    d = bpy.data.materials.new(n + "_beamlight")
+    d.use_nodes = True
+    nt = d.node_tree
+    b, lw, mr = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
+    b.inputs["Base Color"].default_value, b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (0, 0, 0, 1), (1.0, 0.80, 0.46, 1), 1.9
+    lw.inputs["Blend"].default_value = 0.5
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.05, 0.95, a, 0.0
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], b.inputs["Alpha"])
+    nu, vs = 64, []
+    for z, r in ((0.02, r0), (h, r1)):
+        vs += [(r * math.cos(2 * math.pi * i / nu), r * math.sin(2 * math.pi * i / nu), z) for i in range(nu)]
+    o = _mesh(W, n + "_shaft", vs, [(i, (i + 1) % nu, nu + (i + 1) % nu, nu + i) for i in range(nu)], d)
+    o.visible_shadow = False
+    ld = bpy.data.lights.new(n + "_light", "SPOT")
+    ld.energy, ld.color, ld.shadow_soft_size, ld.spot_size, ld.spot_blend = power * 14, (1.0, 0.86, 0.58), 0.35, 0.62, 0.7
+    lo = bpy.data.objects.new(n + "_light", ld)
+    bpy.context.collection.objects.link(lo)
+    lo.location = (0, 0, h)
+    return [o, lo]
+
+
+def p_ironchain(m, rng, W, kit, n, L=0.62, cuffs=True):
+    """A chain with a cuff on each end, hanging in a bow from the origin (a hand)."""
+    c = W.M("chainm", (0.74, 0.74, 0.78), rough=0.35, clay=0.2)
+    o, k = [], 27
+    for i in range(k):
+        u = (i + 0.5) / k * 2 - 1
+        q = _ring(W, f"{n}_lk{i:02d}", (0, 0, 0), 0.0235, 0.0085, c, stretch=1.5, n=16, k=7)
+        q.location = (0.11 * u, -0.03, -L * abs(u) ** 1.25)
+        q.rotation_euler = (math.pi / 2 * (i % 2), (1.30 if u > 0 else -1.30) if abs(u) > 0.10 else 0.0, 0)
+        o.append(q)
+    if cuffs:
+        for sx in (-1, 1):
+            q = _ring(W, n + "_cuff", (0, 0, 0), 0.062, 0.015, c, n=36, k=12)
+            q.location, q.rotation_euler = (sx * 0.118, -0.03, -L - 0.075), (math.pi / 2, 0, 0.3 * sx)
+            o.append(q)
+    return o
+
+
+def p_guests(m, rng, W, kit, n, rows=((0.0, 5), (0.44, 6), (0.88, 5), (1.32, 6)), s=0.78, gap=0.50):
+    """A room full of people on a level floor. guests_pose() makes them cheer."""
+    base = [_folk(m, W, f"{n}_base{i}", i) for i in range(6)]
+    out, j = [], 0
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_g{r}{i}")
+            o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap + rng.uniform(-0.04, 0.04), y, 0), (0, 0, rng.uniform(-0.2, 0.2)), (s,) * 3
+            o["ph"] = rng.random()
+            out.append(o)
+    return out
+
+
+def guests_pose(root, t, cheer=0.0):
+    for o in root.children:
+        if "ph" in o:
+            o.location.z = 0.09 * cheer * abs(math.sin(t * 8.0 + 6 * o["ph"]))
+
+
+def p_flakes(m, rng, W, kit, n):
+    """What fell from his eyes "as it had been scales" (Acts 9:18): two thin flakes. The episode drops them."""
+    c = W.M("scalem", (0.86, 0.84, 0.76), rough=0.4)
+    return [W.ball((0, 0, 0), 0.030, c, scale=(1.0, 0.25, 1.15), seg=20, name=f"{n}_flake{k}") for k in "LR"]
