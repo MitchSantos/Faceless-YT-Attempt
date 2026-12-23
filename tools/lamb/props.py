@@ -3994,3 +3994,111 @@ def stink_pose(root, t):
             q.location = (q["x"] * (0.7 + 0.8 * u), 0.03 * math.sin(6 * q["ph"]), 0.02 + 0.42 * u)
             q.scale = (k, k, k * (0.6 + 0.5 * u))
             q.rotation_euler = (0, 0.25 * math.sin(2.2 * t + 5 * q["ph"]), 0)
+
+
+# ---------------------------------------------------------------- the stairway to heaven (Genesis 28)
+STEPS, TREAD, RISE = 24, 0.150, 0.200
+
+
+def step_at(k):
+    """Middle of the top of step k (k may lie between two steps), and how wide it is there."""
+    return 0.10 + TREAD * k, 0.10 + RISE * k, 1.24 - 0.026 * k
+
+
+def p_stairway(m, rng, W, kit, n, folk=11):
+    """Slabs of light climbing away from us, with small angels on them. Pose with stair_pose()."""
+    slab = W.M("stairlight", (1.0, 0.88, 0.66), emit=(1.0, 0.70, 0.34), strength=0.55, clay=0.25)
+    edge = W.M("stairedge", (1.0, 0.86, 0.52), emit=(1.0, 0.72, 0.32), strength=3.4, clay=0)
+    white, sash = W.M("angelrobe", (0.95, 0.92, 0.85), emit=(1.0, 0.86, 0.62), strength=0.16), m["gold"]
+    skin = [W.M(f"angelskin{i}", c) for i, c in enumerate([(0.62, 0.42, 0.28), (0.50, 0.33, 0.21), (0.70, 0.50, 0.35)])]
+    hair = [W.M(f"angelhair{i}", c) for i, c in enumerate([(0.24, 0.15, 0.09), (0.12, 0.08, 0.05), (0.46, 0.28, 0.13)])]
+    o = []
+    for k in range(STEPS):
+        y, z, w = step_at(k)
+        a = [kit.box(n + "_slab", (0, 0, -0.032), (w, TREAD + 0.045, 0.064), slab, 0.022), kit.box(n + "_edge", (0, -(TREAD + 0.045) / 2 - 0.004, -0.018), (w - 0.05, 0.012, 0.014), edge, 0.005)]
+        bpy.context.view_layer.update()
+        q = _merge(W, f"{n}_step{k:02d}", a)
+        q.location = (0, y, z)
+        o.append(q)
+    for i in range(folk):
+        parts = [W.cone((0, 0, 0.425), 0.29, 0.165, 0.85, white, name="robe"), W.ball((0, 0, 0.88), 0.17, white, scale=(1.15, 1.0, 0.6)), W.cone((0, 0, 0.53), 0.222, 0.212, 0.06, sash, name="sash", bevel=0.02),
+                 W.ball((0, 0, 1.10), 0.17, skin[i % 3], name="head"), W.ball((0, 0.035, 1.165), 0.174, hair[(i * 2 + 1) % 3], scale=(1.02, 1, 0.85)), W.ball((0, 0.075, 1.03), 0.162, hair[(i * 2 + 1) % 3], scale=(1.0, 0.75, 1.1)),
+                 W.ball((0, -0.177, 1.075), 0.028, skin[i % 3], scale=(1, 1.1, 1.2), seg=16)]
+        parts += [W.ball((sx * 0.06, -0.171, 1.125), 0.032, m["pupil"], scale=(0.9, 0.6, 1.15), seg=14) for sx in (-1, 1)]
+        for sx in (-1, 1):                                # folded wings, and hands together in front
+            parts += [W.ball((sx * 0.21, 0.185, 0.86), 0.2, m["wing"], scale=(0.80, 0.24, 1.55), rot=(0.08, sx * 0.42, 0)), W.ball((sx * 0.27, 0.205, 0.60), 0.15, m["wing"], scale=(0.80, 0.22, 1.50), rot=(0.08, sx * 0.30, 0))]
+            parts += [W.rod((sx * 0.205, -0.01, 0.82), (sx * 0.055, -0.275, 0.70), 0.055, white), W.ball((sx * 0.040, -0.300, 0.70), 0.052, skin[i % 3], seg=18)]
+        bpy.context.view_layer.update()
+        f = _merge(W, f"{n}_angel{i:02d}", parts)
+        o.append(f)
+    return o
+
+
+def stair_pose(root, t, u=1.0, speed=0.62, s=0.36, folk=1.0, t0=0.0):
+    """u: how much of the stairway is there (0 to 1, from the ground up). The angels on the left climb, on the right they come down."""
+    st = [o for o in root.children if "_step" in o.name]
+    an = [o for o in root.children if "_angel" in o.name]
+    up = u * (STEPS + 3)
+    for k, o in enumerate(st):
+        q = min(1.0, max(0.0, (up - k) / 2.6))
+        e = 0.0 if q <= 0 else 1 + 0.22 * math.sin(math.pi * q) * (1 - q) - (1 - q) ** 3
+        y, z, w = step_at(k)
+        o.scale = (max(1e-4, e),) * 3
+        o.location = (0, y, z - 0.10 * (1 - min(1.0, q)))
+    for i, o in enumerate(an):
+        climb, half = i % 2 == 0, (len(an) + 1) // 2
+        run = ((t - t0) * speed / STEPS * 1.7 + (i // 2 + (0.0 if climb else 0.45)) / half) % 1.0
+        g = run * (STEPS - 1)
+        k, f = int(g), g - int(g)
+        rise, go = min(1.0, max(0.0, f / 0.62)), min(1.0, max(0.0, (f - 0.40) / 0.60))
+        rise, go = rise * rise * (3 - 2 * rise), go * go * (3 - 2 * go)
+        if not climb:                                     # the same step, walked backwards in time
+            k, f = STEPS - 1 - k - 1, f
+            back = 1 - f
+            rise, go = min(1.0, max(0.0, back / 0.62)), min(1.0, max(0.0, (back - 0.40) / 0.60))
+            rise, go = rise * rise * (3 - 2 * rise), go * go * (3 - 2 * go)
+        y0, z0, w0 = step_at(k)
+        ends = min(1.0, run / 0.05, (1 - run) / 0.05) * min(1.0, max(0.0, (up - k - 3) / 2.0)) * folk
+        o.location = ((-1 if climb else 1) * 0.275 * w0, y0 + TREAD * go - 0.028, z0 + RISE * rise)
+        o.rotation_euler = (0, 0, math.pi if climb else 0.0)
+        o.scale = (max(1e-4, s * ends),) * 3
+
+
+def p_heavengate(m, rng, W, kit, n, r=0.62, power=60.0):
+    """The bright place at the head of the stairs: a ring of cloud round a light. Nobody is shown in it."""
+    c, lt = W.M("cloudlit", (1.0, 0.95, 0.86), rough=0.9, emit=(1.0, 0.74, 0.42), strength=0.42), W.M("heavenlight", (1.0, 0.95, 0.80), emit=(1.0, 0.80, 0.46), strength=4.6, clay=0)
+    ring = []
+    for i in range(26):
+        a = 2 * math.pi * i / 26 + rng.uniform(-0.08, 0.08)
+        q, e = r * rng.uniform(1.02, 1.32), rng.uniform(0.17, 0.30)
+        ring.append(((q * 1.12 * math.cos(a), rng.uniform(-0.10, 0.06), q * math.sin(a)), (e * 1.15, e * 0.6, e), None))
+    d = bpy.data.lights.new(n + "_light", "POINT")
+    d.energy, d.color, d.shadow_soft_size = power, (1.0, 0.80, 0.50), 0.5
+    L = bpy.data.objects.new(n + "_light", d)
+    bpy.context.collection.objects.link(L)
+    L.location = (0, -0.9, -0.1)
+    rays = []
+    for i in range(9):
+        a = math.pi * i / 8
+        q0, q1, wd = r * 1.62, r * (2.10 if i % 2 else 2.45), 0.030
+        ca, sa = math.cos(a), math.sin(a)
+        k = len(rays) * 4
+        rays.append([(q0 * ca * 1.1 - sa * wd * 0.35, 0.05, q0 * sa + ca * wd * 0.35), (q0 * ca * 1.1 + sa * wd * 0.35, 0.05, q0 * sa - ca * wd * 0.35), (q1 * ca * 1.1 + sa * wd, 0.05, q1 * sa - ca * wd), (q1 * ca * 1.1 - sa * wd, 0.05, q1 * sa + ca * wd)])
+    ry = _mesh(W, n + "_rays", [v for q in rays for v in q], [tuple(4 * i + j for j in range(4)) for i in range(len(rays))], W.M("heavenray", (1.0, 0.88, 0.58), emit=(1.0, 0.78, 0.42), strength=0.9, clay=0))
+    return [_balls(W, n + "_ring", ring, c, 26, 16), W.ball((0, 0.05, 0), r * 1.05, lt, scale=(1.1, 0.05, 1.0), name=n + "_disc"), ry, L]
+
+
+def p_pillowrock(m, rng, W, kit, n, lx=0.46, ly=0.34, h=0.13):
+    """A flat field stone: a hard pillow lying down, a marker when it stands (turn it with ry)."""
+    from mathutils import noise
+    st, vs, fs, nu, nv = W.M("pillowrock", (0.60, 0.57, 0.53), rough=0.95), [], [], 40, 22
+    sg = lambda c, e: math.copysign(abs(c) ** e, c)  # noqa: E731
+    for j in range(nv + 1):
+        a = -math.pi / 2 + math.pi * j / nv
+        for i in range(nu):
+            b = 2 * math.pi * i / nu
+            p = Vector((lx / 2 * sg(math.cos(a), 0.55) * sg(math.cos(b), 0.62), ly / 2 * sg(math.cos(a), 0.55) * sg(math.sin(b), 0.62), h / 2 * sg(math.sin(a), 0.60)))
+            q = 1 + 0.075 * noise.noise(p * 7.0 + Vector((3.1, 0.4, 7.7))) + 0.025 * noise.noise(p * 24.0)
+            vs.append((p.x * q, p.y * q, p.z * q + h / 2))
+    fs = [(j * nu + i, j * nu + (i + 1) % nu, (j + 1) * nu + (i + 1) % nu, (j + 1) * nu + i) for j in range(nv) for i in range(nu)]
+    return [_mesh(W, n + "_stone", vs, fs, st)]

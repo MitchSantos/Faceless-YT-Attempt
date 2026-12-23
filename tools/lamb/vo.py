@@ -69,6 +69,25 @@ def remark(ep):
     print(ep, "end", v["end"], "beats", beats, "marks", marks)
 
 
+def guess(ep):
+    """Timings without a recording, from the narrator's measured pace: `vo.py <slug> --guess`. The scenes can be built and
+    checked with them; the real recording later replaces the file (same words, same beats and marks)."""
+    import re
+    f = OUT / f"{ep}_vo.json"
+    if f.exists() and not json.loads(f.read_text()).get("guess"):
+        sys.exit(f"{f} is a real recording, nothing written")
+    pace = [0, 0.05, 0.105, 0.162, 0.267, 0.348, 0.406, 0.46, 0.555, 0.60, 0.72]
+    words, t = [], 0.1
+    for w in spec(ep)["text"].split():
+        n = len(re.sub(r"\W", "", w))
+        d = 1.12 * (pace[min(n, 10)] + 0.07 * max(0, n - 10))
+        words.append({"w": w, "s": round(t, 3), "e": round(t + d, 3)})
+        m = re.search(r"(\.\.\.|[.,!?:;])[\"']*$", w)
+        t += d + 1.12 * ({",": 0.25, ":": 0.45, ";": 0.4}.get(m.group(1), 0.58) if m else 0.062)
+    f.write_text(json.dumps({"voice": "guess", "guess": True, "words": words}))
+    remark(ep)
+
+
 def main(ep):
     E = spec(ep)
     body = {"text": E["text"], "model_id": NARRATOR["model_id"], "voice_settings": NARRATOR["voice_settings"]}
@@ -114,4 +133,4 @@ def main(ep):
 
 
 if __name__ == "__main__":
-    (remark if "--marks" in sys.argv else main)(sys.argv[1])
+    (guess if "--guess" in sys.argv else remark if "--marks" in sys.argv else main)(sys.argv[1])
