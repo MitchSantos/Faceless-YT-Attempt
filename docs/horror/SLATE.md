@@ -423,3 +423,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: her breath turns the picture white; the first picture comes out of the white, and the man on the floor is old.
 - **Colour rule**: no colour in the snow. Red only on her as a wife (umbrella, sash, thread, hairpin); when she is gone the sash lies on the floor.
 - **Gentle**: nobody is hurt on screen; the old man looks asleep under the snow.
+
+## 31 If She Gets On at the Fifth Floor, Don't Look at Her (story card, decision)
+
+- **Internet legend**: the elevator game, best known from Korean forums. Alone in a building with ten floors you press 4, 2, 6, 2, 10 and 5. Most versions say a woman may get on at the fifth; you do not look at her or speak to her. Then you press 1: if the elevator goes up to 10 instead, you have reached the other place, which looks like your own building, except that it is empty and the only light is a red one far away. First written references are from the early 2010s; some place it in Japan a little earlier. Sources: https://theghostinmymachine.com/2014/06/25/the-most-dangerous-games-elevator-to-another-world/, https://theghostinmymachine.com/2021/02/03/the-most-dangerous-games-the-elevator-game-revisited-rules/, https://www.scarymommy.com/elevator-game/, https://www.magellantv.com/articles/what-is-the-elevator-game-and-how-do-you-play
+- **Ours**: the neighbour with a net of oranges, her polite question, the boy, the ending. No real case is mentioned.
+- **Hook**: the doors slide open on five and she stands there. "Don't look at her", and the camera obeys: it drops to her shoes and the oranges.
+- **Choice 1**: ANSWER HER / SAY NOTHING. Answer: "Finally. Somebody answers." The light goes; when it is back she is gone, and the bag is in your hand.
+- **Choice 2**: STEP OUT / PRESS ONE, on the tenth floor. Step out: no button on this side, the tubes go off, and the red light is right outside the window.
+- **Fair clues**: she sounds tired of asking; the bag that changes hands; after that night nobody says hello to you, only the dog looks; the sleeve that calls the elevator is pale.
+- **End**: a boy stares at the floor. You want to be nice, so you ask him, and it is her voice, and she is what the mirror shows. "He doesn't answer."
+- **The loop**: the last doors close from the landing; the first ones open from inside. The film starts again as the boy sees it.
+- **Colour rule**: steel and old green paint, nearly no colour. Only the oranges are orange; the red light belongs to the tenth floor.
+- **Comment question**: Was she ever a ghost?

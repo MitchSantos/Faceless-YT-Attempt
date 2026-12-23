@@ -337,6 +337,26 @@ def snowblind(a):
     return grain(vignette(a + np.array([0.010, 0.014, 0.024]), 0.24), 0.026, 9)
 
 
+def stainless(a):
+    """An elevator after midnight: brushed steel and old green paint under a cold tube, almost without colour. One thing is orange."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.45, 0, 1) * np.array([0.96, 1.05, 1.00])
+    a = np.clip(a, 0, None)
+    lum = a.mean(2, keepdims=True)
+    hot = np.clip((a[..., :1] - 2.7 * a[..., 2:] - 0.02) * 7, 0, 1) * np.clip((a[..., :1] - 2.0 * a[..., 1:2]) * 12, 0, 1)      # orange, and the red light
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 3.0, 0, 1) * (1 - hot)
+    m = np.clip(lum * 1.5, 0, 1)
+    cool = np.array([0.86, 1.02, 1.05]) * (1 - m) + np.array([0.98, 1.02, 0.99]) * m
+    a = (lum + (a - lum) * (0.70 + 0.06 * warm + 0.62 * hot)) * (cool * (1 - hot) + np.array([1.12, 0.97, 0.86]) * hot)
+    a = np.clip(a, 0, None)
+    a = a + 0.20 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.009, 0.010]), 0.40), 0.030, 9)
+
+
 def brass(a):
     """Half a mile under the ground: soot black, stone the colour of cold ash, and a brass flame that lets everything near it glow."""
     small = a[::8, ::8]

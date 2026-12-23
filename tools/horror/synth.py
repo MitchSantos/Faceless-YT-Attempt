@@ -881,6 +881,53 @@ METROSET = dict(news_down=(news_down, 0.70), metro_hall=(metro_hall, 0.42), door
 MINESET = dict(wall_three=(wall_three, 0.88), rock_three=(rock_three, 0.92), rock_taps=(rock_taps, 0.60), wall_taps=(wall_taps, 0.60), mine_air=(mine_air, 0.50), cave_in=(cave_in, 0.95), drift_run=(drift_run, 0.75), chalk_three=(chalk_three, 0.50), crust_bite=(crust_bite, 0.70))
 
 
+def lift_ride(secs=8.0):
+    """Inside an old elevator that moves: the motor far above, the guide shoes on the rails, a light tube."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    low = wide(lambda q: band(q.normal(size=n), 38, 170) * (1 + 0.25 * np.sin(2 * np.pi * t / 1.6)) + 0.18 * band(q.normal(size=n), 400, 1500))
+    sing = 0.16 * np.sin(2 * np.pi * 62.5 * t) + 0.10 * np.sin(2 * np.pi * 125 * t + 0.8 * np.sin(2 * np.pi * t / 4.0)) + 0.035 * np.sin(2 * np.pi * 375 * t + 1.2 * np.sin(2 * np.pi * t / 2.0))
+    d = np.zeros(n)
+    for k, a in enumerate(np.arange(0.5, secs + 0.9, 1.6)):
+        put(d, modes([(92, 1.0, 26), (187, 0.5, 40), (530, 0.12, 80)], 0.4, 0.34, 0.10, 40 + k), a)
+    return loop(0.50 * low / np.abs(low).max() + (sing + 0.03 * tube_hum(t))[:, None] + inside(d, 0.3, 2200, 0.3, 4)[:n])
+
+
+def lift_ding(secs=2.4):
+    """The floor is reached: one small bell, a little flat."""
+    x = modes([(1318, 1.0, 3.2), (2643, 0.42, 5.0), (3990, 0.16, 8.0), (659, 0.20, 4.0)], secs, 0.9, 0.05, 3)
+    return inside(x, 0.45, 5200, 0.36, 6)
+
+
+def lift_btn(secs=0.5, k=1.0):
+    """A worn steel button: down, and up again."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(420, 0.7, 70), (1240, 0.6, 95), (2900, 0.35, 130)], 0.2, 1.0 * k, 0.5, 5), 0.015)
+    put(x, modes([(510, 0.5, 80), (1580, 0.5, 110), (3300, 0.25, 140)], 0.2, 0.55 * k, 0.4, 6), 0.125)
+    return inside(x, 0.35, 5200, 0.30, 6)
+
+
+def btn_many(secs=2.4):
+    """Again and again, faster than it helps."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(9)
+    for a in np.arange(0.02, secs - 0.25, 0.24):
+        put(x, modes([(420, 0.7, 70), (1240, 0.6, 95), (2900, 0.35, 130)], 0.2, r.uniform(0.75, 1.0), 0.5, 5), a), put(x, modes([(510, 0.5, 80), (1580, 0.5, 110)], 0.2, 0.45, 0.4, 6), a + 0.10)
+    return inside(x, 0.35, 5200, 0.30, 6)
+
+
+def orange_roll(secs=2.6, fall=0.18, stop=1.70):
+    """An orange drops on terrazzo, hops once, rolls and comes to rest against a shoe."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for a, g in ((fall, 1.0), (fall + 0.21, 0.42), (fall + 0.32, 0.18), (stop, 0.30)):
+        put(x, modes([(96, 1.0, 34), (205, 0.55, 48), (460, 0.18, 80)], 0.35, g, 0.30, int(a * 100)), a)
+    v = np.clip((t - fall - 0.34) / 0.10, 0, 1) * np.clip((stop - t) / 1.1, 0, 1) ** 0.7
+    x += 0.30 * band(np.random.default_rng(4).normal(size=n), 160, 900) * v * (0.65 + 0.35 * np.sin(2 * np.pi * np.cumsum(1.5 + 4.5 * v) / SR))
+    return inside(x, 0.40, 3600, 0.34, 6)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -898,11 +945,13 @@ SEASET = dict(ship_bell=(ship_bell, 0.60), oar_row=(oar_row, 0.62), flag_gale=(f
 ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70), beam_flash=(beam_flash, 0.80), belt_chime=(belt_chime, 0.55), latch_open=(lambda: car_latch(False), 0.75), latch_shut=(lambda: car_latch(True), 0.85), corn_night=(corn_night, 0.55),
                floor_it=(floor_it, 0.75), gravel_stop=(gravel_stop, 0.75))
 
+LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**LIFTSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
