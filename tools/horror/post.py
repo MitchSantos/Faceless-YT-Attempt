@@ -202,6 +202,22 @@ def dashlight(a):
     return grain(vignette(a, 0.42), 0.028, 9)
 
 
+def beams(a):
+    """Headlights on an empty farm road: ink violet in the dark, warm straw and white where a lamp reaches, one small red that stays red."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.44 * np.clip(glow - 0.36, 0, 1) * np.array([1.06, 0.97, 0.84])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.7, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.96, 0.90, 1.20]) * (1 - m) + np.array([1.00, 1.00, 1.01]) * m
+    a = (lum + (a - lum) * (1.06 + 0.12 * warm)) * (cool * (1 - warm) + np.array([1.05, 0.98, 0.86]) * warm) + np.array([0.008, 0.005, 0.016])
+    return grain(vignette(a, 0.40), 0.030, 9)
+
+
 def peat(a):
     """An Irish night: moss-green and silver out of doors, peat-fire orange inside, and a soft bloom on whatever burns or shines."""
     small = a[::8, ::8]

@@ -308,7 +308,7 @@ def horse():
 
 def passenger():
     """The one in the back seat: a head that is too long, no hair, no ears to speak of, deep eyes and a thin shut mouth. c = (hollow, damp, line)."""
-    F = Field((-0.098, -0.128, -0.330), (0.098, 0.128, 0.176), 0.00150)
+    F = Field((-0.098, -0.128, -0.326), (0.098, 0.128, 0.176), 0.00150)
     x, y, z = (F.P[..., i] for i in range(3))
     ax = np.abs(x)
     F.add(F.ell((0, 0.022, 0.066), (0.071, 0.092, 0.096)))
@@ -335,8 +335,8 @@ def passenger():
     both(lambda s: F.add(F.cap((s * 0.0085, -0.006, -0.110), (s * 0.0075, 0.006, -0.420), 0.0080, 0.0080), 0.010))
     both(lambda s: F.cut(F.ell((s * 0.0725, 0.012, 0.004), (0.0080, 0.0085, 0.0130)), 0.0060))    # a hollow where an ear would be
     near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
-    F.d += (0.00070 * np.sin((z - 4.0 * x * x) * 560) * near((0, -0.075, 0.070), (0.050, 0.05, 0.022)) + 0.00060 * np.sin((ax * 0.8 - z * 0.7) * 600) * near((0, -0.07, -0.055), (0.060, 0.04, 0.040))
-            + 0.00080 * np.sin(z * 300 + 40 * ax) * near((0, 0.0, -0.200), (0.08, 0.09, 0.10)) + 0.00040 * np.sin(x * 330 + 2 * np.sin(z * 90)) * np.sin(z * 300 + 2 * np.sin(y * 80)) * np.sin(y * 310))
+    F.d += (0.00045 * np.sin((z - 4.0 * x * x) * 560) * near((0, -0.075, 0.070), (0.050, 0.05, 0.022)) + 0.00025 * np.sin((ax * 0.8 - z * 0.7) * 600) * near((0, -0.07, -0.055), (0.060, 0.04, 0.040))
+            + 0.00025 * np.sin(z * 420 + 40 * ax) * near((0, 0.0, -0.200), (0.08, 0.09, 0.10)) + 0.00040 * np.sin(x * 330 + 2 * np.sin(z * 90)) * np.sin(z * 300 + 2 * np.sin(y * 80)) * np.sin(y * 310))
     v, f, n = F.mesh()
     x, y, z = v.T
     ax = np.abs(x)

@@ -33,6 +33,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 21 | Nothing Rhymes With It | told | The Mari Lwyd, South Wales | snow blue as ink, fir green, oxblood door, fairy lights (`holly`) | staged, tested, in the render queue (Jan 1, 2 pm ET) |
 | 22 | This One Is Mine | decision, 2 choices | The Night Marchers (huakaʻi pō), Hawaii | teal night, torch orange, black sand (`lava`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
 | 23 | One Child Too Many | told | The zashiki-warashi, Iwate, Japan | hearth amber on straw, indigo snow (`hearth`) | staged, tested, in the render queue (Jan 2, 2 pm ET) |
+| 24 | The Truck That Keeps Flashing Its Lights | decision, 2 choices | High Beams / the killer in the backseat, USA (modern legend) | ink violet night, straw and white headlights, one red light (`beams`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -340,3 +341,11 @@ Draft narration (about 95 seconds with both countdowns):
 **Legend.** The Hide-Behind, one of the "fearsome critters" of the American lumber camps (Tryon, 1939): it was blamed when a logger did not come back, and nobody could describe it, because it is always behind something.
 **Ours:** the mirror, the big pine with nothing behind it, and the walk home.
 **The loop:** the last picture is seven shadows for six men, and the first line is "There's something behind you."
+
+## 24 The Truck That Keeps Flashing Its Lights (story card, decision)
+**Legend.** "High Beams", also called "The Killer in the Backseat": an American road legend told since the 1960s. A driver is followed by somebody who keeps flashing his lights, and he turns out to be the one who is helping: every flash makes the thing on the back seat duck.
+**Ours:** the little red light on the dashboard (a rear seat belt, on since the gas station), what sits back there, and the ending.
+**Choice 1:** pull over (wrong) or keep driving. **Choice 2:** lose the truck (wrong: his lights were the only thing holding it down) or let him catch up.
+**Clues that are fair:** the red light is on from the first picture; the rear door is seen closing at the gas station.
+**The turn:** the back seat is empty. It has moved into his truck.
+**The loop:** the last picture is you flashing him, and the first is him flashing you.
