@@ -4102,3 +4102,153 @@ def p_pillowrock(m, rng, W, kit, n, lx=0.46, ly=0.34, h=0.13):
             vs.append((p.x * q, p.y * q, p.z * q + h / 2))
     fs = [(j * nu + i, j * nu + (i + 1) % nu, (j + 1) * nu + (i + 1) % nu, (j + 1) * nu + i) for j in range(nv) for i in range(nu)]
     return [_mesh(W, n + "_stone", vs, fs, st)]
+
+
+# ---------------------------------------------------------------- the four grounds (Matthew 13)
+GROUNDS = {"road": (0.80, 0.63, 0.43), "rock": (0.68, 0.55, 0.40), "thorn": (0.47, 0.33, 0.22), "good": (0.29, 0.18, 0.11)}
+
+
+def p_plot(m, rng, W, kit, n, kind="good", w=1.7, d=0.95, top=0.07):
+    """One patch of ground, soft at the edges: a hard road, thin soil over stones, soil full of thorns, or ploughed earth."""
+    from mathutils import noise
+    seed = Vector((sum(map(ord, kind)) % 17, 3.3, 1.7))
+    step = 0.022
+    N, K = int(w / step), int(d / step)
+
+    def z(x, y):
+        e = min(1.0, (w / 2 - abs(x)) / 0.09, (d / 2 - abs(y)) / 0.09)
+        e = max(0.0, e) ** 0.6
+        h = 0.010 * noise.noise(Vector((x, y, 0)) * 5 + seed)
+        if kind == "good":
+            h += 0.034 * (0.5 + 0.5 * math.cos(2 * math.pi * y / 0.19 + 0.3 * math.sin(4 * x))) + 0.010 * noise.noise(Vector((x, y, 0)) * 22 + seed)
+        elif kind == "road":
+            h += 0.003 * noise.noise(Vector((x, y, 0)) * 16 + seed)
+            for y0 in (-0.24 * d, 0.24 * d):              # wheel marks
+                h -= 0.016 * math.exp(-((y - y0) / 0.045) ** 2)
+        else:
+            h += 0.012 * noise.noise(Vector((x, y, 0)) * 13 + seed)
+        return -0.015 + e * (top * (0.55 if kind == "road" else 1.0) + 0.015 + h)
+    vs = [(-w / 2 + i * w / N, -d / 2 + j * d / K, z(-w / 2 + i * w / N, -d / 2 + j * d / K)) for j in range(K + 1) for i in range(N + 1)]
+    fs = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(K) for i in range(N)]
+    o = [_mesh(W, n + "_earth", vs, fs, W.M("ground_" + kind, GROUNDS[kind], rough=0.95))]
+    if kind == "rock":
+        q = []
+        for _ in range(int(26 * w * d)):
+            r = rng.uniform(0.045, 0.125)
+            q.append(((rng.uniform(-w / 2 + 0.1, w / 2 - 0.1), rng.uniform(-d / 2 + 0.1, d / 2 - 0.1), top * 0.75), (r, r * rng.uniform(0.7, 1.0), r * rng.uniform(0.55, 0.85)), (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 3))))
+        o.append(_balls(W, n + "_stones", q, W.M("fieldstone", (0.58, 0.55, 0.51), rough=0.95), 18, 12))
+    return o
+
+
+def p_sprouts(m, rng, W, kit, n, count=16, w=1.4, d=0.65, h=0.20, dry=False):
+    """Young plants, two leaves and a crown each. They stand green (scale sz to let them grow), or hang dry."""
+    a = W.M("sproutdry", (0.66, 0.50, 0.26), rough=0.95) if dry else W.M("sprout", (0.36, 0.62, 0.20))
+    b = W.M("sproutdry2", (0.56, 0.40, 0.20), rough=0.95) if dry else W.M("sprout2", (0.50, 0.74, 0.28))
+    tubes, leaf, spots = [], [], []
+    while len(spots) < count:
+        p = (rng.uniform(-w / 2, w / 2), rng.uniform(-d / 2, d / 2))
+        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > (0.55 * math.sqrt(w * d / count)) ** 2 for q in spots) or rng.random() < 0.02:
+            spots.append(p)
+    for x, y in spots:
+        q, a0 = h * rng.uniform(0.8, 1.2), rng.uniform(0, 6.28)
+        bend = Vector((math.cos(a0), math.sin(a0) * 0.6, 0))
+        pts = [Vector((x, y, 0)) + (bend * (0.75 * q * u ** 2) + Vector((0, 0, q * (1.25 * u - 0.95 * u * u))) if dry else bend * (0.10 * q * u * u) + Vector((0, 0, q * u))) for u in (0, 0.25, 0.5, 0.75, 1.0)]
+        tubes += [(p0, p1, 0.0085 * (1.15 - 0.12 * i)) for i, (p0, p1) in enumerate(zip(pts, pts[1:]))]
+        for k in range(4):
+            c, s = pts[2 if k < 2 else 4], (0.9 if k < 2 else 1.0) * q * 0.30
+            t = a0 + math.pi * k + (0.9 if k >= 2 else 0)
+            v = Vector((math.cos(t), math.sin(t), 0))
+            leaf.append((tuple(c + v * s * 0.85 + Vector((0, 0, -0.35 * s if dry else 0.45 * s))), (s, s * 0.42, s * 0.12), (0, 0.45 if dry else -0.5, t)))
+    return [_tubes(W, n + "_stems", tubes, a, 8), _balls(W, n + "_leaves", leaf, b, 12, 8)]
+
+
+def p_brambles(m, rng, W, kit, n, count=13, w=1.5, d=0.65, h=0.42):
+    """Thorny stems that arch over whatever grows between them (scale sz to let them grow)."""
+    st, th = W.M("bramble", (0.30, 0.20, 0.15), rough=0.9), W.M("bramblethorn", (0.52, 0.32, 0.20), rough=0.8)
+    tubes, cones = [], []
+    for i in range(count):
+        x = -w / 2 + w * (i + rng.random()) / count
+        y, r, a = rng.uniform(-d / 2, d / 2), rng.uniform(0.18, 0.34), rng.choice((0, math.pi)) + rng.uniform(-0.7, 0.7)
+        q = h * rng.uniform(0.65, 1.15)
+        f = lambda u: Vector((x + 2 * r * (u - 0.35) * math.cos(a), y + 2 * r * (u - 0.35) * math.sin(a) * 0.6, q * math.sin(math.pi * u ** 0.85) + 0.012 * math.sin(19 * u + i)))  # noqa: E731
+        ps = [f(u / 14) for u in range(15)]
+        tubes += [(p0, p1, 0.0165 - 0.0007 * k) for k, (p0, p1) in enumerate(zip(ps, ps[1:]))]
+        for k in range(1, 14):
+            t = rng.uniform(0, 6.28)
+            v = Vector((math.cos(t) * 0.8, math.sin(t) * 0.6, rng.uniform(-0.1, 1.0))).normalized()
+            cones.append((tuple(ps[k] + v * 0.026), (0.0065, 0.0065, 0.030), tuple(v.to_track_quat("Z", "Y").to_euler())))
+    return [_tubes(W, n + "_stems", tubes, st, 9), _balls(W, n + "_thorns", cones, th, 8, 6)]
+
+
+def p_seeds(m, rng, W, kit, n, count=22):
+    """A handful of seed. seeds_pose() throws it."""
+    a = W.M("seedm", (0.93, 0.74, 0.36), emit=(1.0, 0.70, 0.30), strength=0.12)
+    return [W.ball((0, 0, 0), 0.017, a, scale=(0.75, 0.75, 1.25), rot=(rng.uniform(-1, 1), rng.uniform(-1, 1), 0), seg=12, name=f"{n}_seed{i:02d}") for i in range(count)]
+
+
+def seeds_pose(root, t, throws, fly=0.50):
+    """throws = [(time, until, (x, y, z) of the hand, (x, y, z) where they land, (half width, half depth), bounce)]."""
+    import random
+    e = next((q for q in reversed(throws) if q[0] <= t < q[1]), None)
+    for i, o in enumerate(sorted(root.children, key=lambda q: q.name)):
+        if not e:
+            o.scale = (1e-4,) * 3
+            continue
+        r = random.Random(1000 * throws.index(e) + i)
+        a, b, half, hop = Vector(e[2]), Vector(e[3]), e[4], e[5]
+        b = b + Vector((r.uniform(-1, 1) * half[0], r.uniform(-1, 1) * half[1], 0))
+        u = (t - e[0] - r.uniform(0, 0.10)) / (fly * r.uniform(0.85, 1.15))
+        if u < 0:
+            o.scale = (1e-4,) * 3
+            continue
+        o.scale = (0.75, 0.75, 1.25)
+        p = a.lerp(b, min(1.0, u)) + Vector((0, 0, 0.42 * 4 * u * (1 - u))) if u < 1 else b.copy()
+        if u >= 1 and hop:                                # a hard road: they jump
+            v = (u - 1) / 0.7
+            p += Vector((r.uniform(-0.10, 0.10), r.uniform(-0.06, 0.06), 0)) * min(1.0, v) + Vector((0, 0, hop * r.uniform(0.6, 1.2) * max(0.0, 4 * v * (1 - v)))) if v < 1 else Vector((r.uniform(-0.10, 0.10), r.uniform(-0.06, 0.06), 0))
+        o.location = p + Vector((0, 0, 0.012))
+        o.rotation_euler = (r.uniform(-1.5, 1.5) + 9 * min(1.0, u), r.uniform(-1.5, 1.5), 0)
+
+
+# ---------------------------------------------------------------- Jacob's well (John 4)
+def p_well(m, rng, W, kit, n, r=0.44, h=0.44, frame=True, water=0.16, pail=True):
+    """A round stone well, open at the top, with two posts, a beam and a rope with a bucket. Origin on the ground."""
+    a, b, st = m["wall2"], m["sandstone"], [[], []]
+    rows = 4
+    for j in range(rows):
+        k = 15
+        for i in range(k):
+            t = 2 * math.pi * (i + (0.5 if j % 2 else 0) + rng.uniform(-0.06, 0.06)) / k
+            q = 2 * math.pi * r / k / 2
+            st[rng.random() < 0.45].append(((r * math.cos(t), r * math.sin(t), h * (j + 0.5) / rows * 0.94), (q * 1.02, 0.085, h / rows / 2 + 0.008), (rng.uniform(-0.05, 0.05), 0, t + math.pi / 2)))
+    cap = []
+    for i in range(13):
+        t = 2 * math.pi * (i + rng.uniform(-0.05, 0.05)) / 13
+        cap.append(((r * math.cos(t), r * math.sin(t), h - 0.012), (2 * math.pi * r / 13 / 2 * 1.03, 0.120, 0.045), (0, 0, t + math.pi / 2)))
+    o = [_balls(W, n + "_st", st[0], a, 16, 10), _balls(W, n + "_st2", st[1], b, 16, 10), _balls(W, n + "_cap", cap, b, 18, 10),
+         _lathe(W, n + "_shaft", [(r - 0.052, 0.0), (r - 0.052, h - 0.02), (r - 0.036, h - 0.02), (r - 0.036, 0.0)], W.M("wellshade", (0.30, 0.24, 0.20), rough=1.0), 48), W.cone((0, 0, water), r - 0.05, r - 0.05, 0.02, m["water"], name=n + "_water", bevel=0.0)]
+    if frame:
+        o += [W.rod((sx * (r + 0.02), 0, 0), (sx * (r + 0.02), 0, 1.36), 0.034, m["wood"], name=n + "_post") for sx in (-1, 1)]
+        o += [W.rod((-r - 0.14, 0, 1.36), (r + 0.14, 0, 1.36), 0.036, m["wood"], name=n + "_beam"), W.cone((0, 0, 1.36), 0.062, 0.062, 0.09, m["plank"], rot=(0, math.pi / 2, 0), name=n + "_drum", bevel=0.01)]
+    if frame and pail:
+        o += [W.rod((0, -0.062, 1.36), (0, -0.062, 0.80), 0.011, m["straw"], name=n + "_rope"), _lathe(W, n + "_pail", [(0.060, 0.60), (0.078, 0.74), (0.084, 0.74), (0.078, 0.735), (0.058, 0.615), (0.002, 0.612)], m["plank"], 26), *[W.rod((sx * 0.078, -0.0, 0.73), (0, -0.062, 0.83), 0.007, m["iron"], name=n + "_bail") for sx in (-1, 1)]]
+    return o
+
+
+def p_spring(m, rng, W, kit, n, count=46, h=0.75, r=0.34):
+    """Bright water leaping up out of nowhere. Pose with spring_pose()."""
+    w = W.M("livingwater", (0.62, 0.86, 1.0), rough=0.12, emit=(0.50, 0.82, 1.0), strength=0.55, clay=0)
+    return [W.ball((0, 0, 0), 0.020, w, scale=(1, 1, 1), seg=12, name=f"{n}_drop{i:02d}") for i in range(count)]
+
+
+def spring_pose(root, t, u=1.0, h=0.75, r=0.36):
+    q = sorted(root.children, key=lambda o: o.name)
+    for i, o in enumerate(q):
+        a = 2.399963 * i
+        T = 0.95 + 0.25 * ((i * 7) % 5) / 5
+        k = (t / T + (i * 0.618034) % 1.0) % 1.0
+        d = r * (0.25 + 0.75 * ((i * 13) % 11) / 11)
+        z = h * (0.6 + 0.4 * ((i * 5) % 7) / 7) * 4 * k * (1 - k)
+        o.location = (d * k * math.cos(a), d * k * math.sin(a), z)
+        e = (0.55 + 0.75 * ((i * 3) % 5) / 5) * u * min(1.0, k / 0.08, (1 - k) / 0.08)
+        o.scale = (max(1e-4, e * 0.85), max(1e-4, e * 0.85), max(1e-4, e * 1.25))
