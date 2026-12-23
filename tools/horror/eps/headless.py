@@ -409,7 +409,7 @@ def rooms(st, T, t, w, t0, t1, cam):
             h0.set(c, 0.25)
             h0.place(grip(A(0.655 + 0.008 * S(t * 1.7), -0.150, 0.992 + 0.006 * S(t * 2.1)), V3((-0.86, -0.46, -0.16)), V3((-0.16, -0.12, -1))))
             h1.set((0.42, 0.45, 0.48, 0.52), 0.55)
-            h1.place(grip(A(0.395 + 0.020 * rub, -0.145, 0.945 + 0.006 * rub), V3((0.66, -0.72, 0.05)), V3((0.10, 0.10, 1))))
+            h1.place(grip(A(0.395 + 0.020 * rub, -0.145, 0.978 + 0.006 * rub), V3((0.64, -0.70, -0.26)), V3((0.26, -0.08, 1))))
             G, r = Z.on_finger(h0, 2, c, 0.27)
             st.ring.place(G, r)
             K.stream.set(A(0.5, -0.372, 1.095), A(0.5, -0.362, 1.05), A(0.5, -0.35, 0.83))
@@ -608,7 +608,45 @@ EP = dict(
         ("v3-0.35", *look(_w(0.80, 2.46, 1.44), _w(1.25, 1.42, 1.36), 42, "cut")), ("wants-0.1", *look(_w(0.80, 2.40, 1.44), _w(1.22, 1.42, 1.37), 43)), ("never-0.2", *look(_w(0.82, 2.36, 1.45), _w(1.22, 1.42, 1.38), 44)), ("d4-0.45", *look(_w(0.84, 2.28, 1.45), _w(1.25, 1.42, 1.385), 48)),
         ("d4-0.45", *look(_w(0.05, 1.90, 1.50), _w(-0.02, 0.0, 1.53), 40, "cut")), ("end", *look(_w(0.05, 1.82, 1.50), _w(-0.03, 0.0, 1.55), 43)),
     ],
-    mix=[], sound=dict(drone=[(0, 0.6)], booms=[], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[]),
+    mix=[
+        # the road at sunset: wind in the grass, and his horse
+        ("curtain_wind", 0, "a2-0.35", 0.30, dict(fade=0.05, fadein=0.02, lp=1500)), ("hooves_slow", 0, "a2-0.35", 0.62, dict(fade=0.05, fadein=0.01)), ("horse_breath", "nohead-0.55", "holding+0.6", 0.30, dict(loop=False, fade=0.4, fadein=0.03)), ("wool_coat", "holding-0.1", "holding+1.1", 0.30, dict(loop=False, fade=0.3)),
+        # his forty years with it
+        ("kitchen_tap", "a2-0.35", "sleep-0.30", 0.24, dict(fade=0.05, fadein=0.05)), ("kitchen_clock", "a2-0.35", "sleep-0.30", 0.26, dict(fade=0.05, fadein=0.05)), ("old_sleep", "sleep-0.30", "a3-0.35", 0.62, dict(loop=False, fade=0.05, fadein=0.05)),
+        ("ward_quiet", "a3-0.35", "walked-0.45", 0.40, dict(fade=0.05, fadein=0.05)), ("wool_coat", "nurse-0.3", "nurse+0.7", 0.16, dict(loop=False, fade=0.3)), ("gravel_walk", "walked-0.45", "a4-0.35", 0.55, dict(fade=0.05, fadein=0.03)), ("dawn", "walked-0.45", "a4-0.35", 0.34, dict(fade=0.05, fadein=0.05)),
+        # the call
+        ("kitchen_clock", "a4-0.35", "a5-0.35", 0.30, dict(fade=0.05, fadein=0.05)), *[("phone_buzz", f"phone+{0.05 + 1.55 * k:.2f}", f"phone+{1.10 + 1.55 * k:.2f}", 0.46, dict(loop=False, fade=0.05, fadein=0.003)) for k in range(1)],
+        ("curtain_wind", "a4-0.35", "a5-0.35", 0.18, dict(fade=0.05, fadein=0.2, lp=700)), ("ring_stone", "gold-0.32", "gold+0.6", 0.16, dict(loop=False, fade=0.2, fadein=0.002)),
+        # you run, and the gates open one after the other, each one nearer
+        ("gravel_walk", "a5-0.35", "sun-0.20", 0.90, dict(fade=0.05, fadein=0.03, rate=1.62)), ("breath_in", "a5-0.30", "sun-0.20", 0.30, dict(fade=0.05, fadein=0.03, rate=1.3)), ("curtain_wind", "a5-0.35", "a6-0.35", 0.34, dict(fade=0.05, fadein=0.05, lp=1500)),
+        *[("iron_gate", f"every+{-1.00 + 1.02 * k:.2f}", f"every+{1.6 + 1.02 * k:.2f}", 0.20 + 0.10 * k, dict(loop=False, fade=0.5, fadein=0.02, rate=(0.92, 1.06, 0.98, 0.86)[k], lp=(1100, 1700, 2800, 6000)[k])) for k in range(4)],
+        ("hooves_run", "behind-0.6", "a6-0.35", 0.46, dict(fade=0.05, fadein=3.2, lp=1800)),
+        # right next to you, at a walk
+        ("hooves_slow", "a6-0.35", "w1+0.05", 0.60, dict(fade=0.05, fadein=0.05)), ("curtain_wind", "a6-0.35", "rw1", 0.32, dict(fade=0.05, fadein=0.05, lp=1500)), ("horse_breath", "even-0.2", "at-0.3", 0.34, dict(loop=False, fade=0.2, fadein=0.05)), ("breath_cold", "at-0.2", "at+2.4", 0.24, dict(loop=False, fade=0.4, rate=0.8)),
+        # over the wall
+        ("run_leaves", "w1+0.05", "jump+0.60", 0.62, dict(fade=0.1, fadein=0.03)), ("wool_coat", "jump+0.05", "jump+0.9", 0.40, dict(loop=False, fade=0.3)), ("body_fall", "jump+0.48", "jump+2.0", 0.34, dict(loop=False, fade=0.4, fadein=0.01, rate=1.15)),
+        ("hooves_run", "jump+0.10", "past+0.5", 0.92, dict(fade=0.5, fadein=0.35)), ("hooves_run", "past+0.10", "dark+0.6", 0.40, dict(fade=1.4, fadein=0.4, lp=1000, start=2.0)), ("lamp_out", "dark-0.03", "dark+1.4", 0.40, dict(loop=False, fade=0.5, fadein=0.002)),
+        # the ring on the stone
+        ("curtain_wind", "b1-0.15", "c2", 0.26, dict(fade=0.05, fadein=0.05, lp=1300)), ("hooves_run", "b1-0.15", "b2-0.30", 0.52, dict(fade=0.05, fadein=2.6, lp=1500)), ("wool_coat", "put-0.2", "put+0.6", 0.30, dict(loop=False, fade=0.3)), ("ring_stone", "down+0.12", "down+1.4", 0.52, dict(loop=False, fade=0.3, fadein=0.001)),
+        ("hooves_run", "b2-0.30", "stops+0.25", 1.05, dict(fade=0.30, fadein=0.02, start=1.0)), ("gravel_stop", "stops-0.05", "stops+2.0", 0.72, dict(loop=False, fade=0.5, fadein=0.01)), ("horse_breath", "stops+0.55", "left+0.3", 0.50, dict(loop=False, fade=0.3, fadein=0.03)),
+        ("hooves_slow", "left-0.35", "left+0.55", 0.72, dict(loop=False, fade=0.12, fadein=0.03)), ("hooves_slow", "right-0.32", "right+0.62", 0.72, dict(loop=False, fade=0.12, fadein=0.03, start=1.0)), ("horse_breath", "cant-0.10", "b3-0.35", 0.66, dict(loop=False, fade=0.3, fadein=0.02, rate=1.22)), ("hooves_slow", "cant+1.0", "b3-0.2", 0.80, dict(loop=False, fade=0.1, fadein=0.02, start=0.5)),
+        # he bends down to you
+        ("wool_coat", "b3-0.10", "head+1.0", 0.46, dict(loop=False, fade=0.4, fadein=0.05, rate=0.8)), ("horse_breath", "talk-0.2", "v2-0.2", 0.22, dict(loop=False, fade=0.4, rate=0.85)), ("breath_cold", "v2-0.55", "v2+0.3", 0.34, dict(loop=False, fade=0.2, rate=0.75)),
+        ("curtain_wind", "c2", "rw2", 0.26, dict(fade=0.05, fadein=0.05, lp=1300)), ("ring_stone", "pick+0.34", "pick+1.0", 0.24, dict(loop=False, fade=0.2, fadein=0.001, rate=1.1)), ("wool_coat", "pick+0.5", "pick+1.4", 0.40, dict(loop=False, fade=0.3)),
+        ("hooves_slow", "nothing", "got2-0.55", 0.66, dict(loop=False, fade=0.1, fadein=0.02)), ("horse_breath", "got2-0.62", "got2+1.0", 0.90, dict(loop=False, fade=0.3, fadein=0.02, rate=1.35)), ("hooves_run", "got2+0.45", "rw2", 1.15, dict(fade=0.03, fadein=0.03, start=0.5)),
+        # all night
+        ("marsh_night", "d1-0.15", "d2-0.35", 0.46, dict(fade=0.4, fadein=0.3)), ("curtain_wind", "d1-0.15", "d2-0.35", 0.22, dict(fade=0.3, fadein=0.05, lp=900)), ("horse_breath", "neither-0.1", "all+0.8", 0.26, dict(loop=False, fade=0.8, rate=0.85)),
+        # and at sunrise he goes
+        ("marsh_dawn", "d2-0.35", "d3-0.35", 0.50, dict(fade=0.05, fadein=0.5)), ("hooves_slow", "turns-0.25", "turns+1.4", 0.66, dict(loop=False, fade=0.15, fadein=0.03)), ("wool_coat", "looks-0.45", "looks+0.4", 0.34, dict(loop=False, fade=0.3)),
+        ("breath_cold", "says-0.1", "d3-0.38", 0.42, dict(loop=False, fade=0.4, fadein=0.05, rate=0.72)),
+        # the room on the top floor
+        ("ward_quiet", "d3-0.35", "d4-0.45", 0.36, dict(fade=0.05, fadein=0.05)), ("wool_coat", "puts-0.2", "puts+0.8", 0.18, dict(loop=False, fade=0.3)), ("ring_stone", "finger+0.30", "finger+0.9", 0.07, dict(loop=False, fade=0.2, fadein=0.002, rate=0.9)),
+        ("ward_quiet", "d4-0.45", "end", 0.26, dict(fade=0.8, fadein=0.05)), ("curtain_wind", "d4-0.45", "end", 0.24, dict(fade=0.8, fadein=0.2, lp=900)), ("hooves_slow", "why+0.1", "end", 0.30, dict(fade=0.5, fadein=0.5, lp=900)),
+    ],
+    sound=dict(drone=[(0, 0.9), ("holding", 0.7), ("look", 1.0), ("a2-0.35", 0.25), ("sleep", 0.2), ("a3", 0.2), ("walked", 0.3), ("a4", 0.5), ("v1", 0.7), ("gold", 0.9), ("a5", 0.7), ("behind", 0.9), ("falls", 1.2), ("a6-0.35", 0.8), ("at", 1.0), ("c1", 0.9), ("w1", 0.8), ("past", 0.6), ("window1", 0.6),
+                      ("dark", 1.1), ("got1", 1.0), ("rw1", 0.1), ("b1", 0.6), ("b2", 0.9), ("stops+0.6", 0.4), ("cant", 0.8), ("b3", 0.7), ("in", 0.9), ("v2", 0.6), ("c2", 0.9), ("w2", 0.6), ("nothing", 1.0), ("got2", 1.3), ("rw2", 0.1), ("d1", 0.6), ("all", 0.5), ("d2", 0.25), ("first", 0.5), ("says", 0.8),
+                      ("d3-0.35", 0.12), ("v3", 0.18), ("wants", 0.6), ("d4", 0.7), ("end", 0.3)],
+               booms=[("nohead", 0.34), ("falls+0.35", 0.24), ("a6-0.35", 0.20), ("dark", 0.36), ("stops+0.50", 0.28), ("v2-0.10", 0.26), ("got2+0.05", 0.40), ("name", 0.26), ("wants", 0.22), ("why+0.35", 0.26)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[]),
     say=[
         dict(id="a1", text="That rider has no head. He's holding it up... so it can look for your grandpa.", pre=0.35, post=0.7, marks={"rider": "rider", "nohead": "no", "holding": "holding", "look": "look", "grandpa": "grandpa"}),
         dict(id="a2", text="For forty years, your grandpa never took off his gold ring. Not to wash. Not to sleep.", post=0.6, marks={"forty": "forty", "ring": "ring", "wash": "wash", "sleep": "sleep"}),

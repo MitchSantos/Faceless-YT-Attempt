@@ -425,6 +425,61 @@ def ship_under(secs=6.0):
     return room(x, 1.5, 900, 0.45, 9)[:n]
 
 
+def phone_buzz(secs=1.05):
+    """A phone that buzzes on a wooden counter: the motor, and the wood that rattles with it."""
+    r = np.random.default_rng(5)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    env = np.clip(t / 0.03, 0, 1) * np.clip((0.95 - t) / 0.05, 0, 1)
+    ph = 2 * np.pi * np.cumsum(172 + 3 * np.sin(2 * np.pi * 5.3 * t)) / SR
+    x = sum(np.sin(k * ph + k) / k ** 1.1 for k in range(1, 9))
+    tick = np.maximum(0, np.sin(ph / 2)) ** 14 * (0.6 + 0.4 * r.random(n))
+    return inside(env * (0.8 * x + 1.6 * band(tick, 700, 3600) + 0.5 * band(x, 80, 300)), 0.22, 2600, 0.25, 6)[:n]
+
+
+def kitchen_tap(secs=8.0):
+    """A thin stream into a full sink, and foam."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.30 * band(r.normal(size=n), 900, 5200) + 0.35 * band(r.normal(size=n), 240, 900)
+        for a in np.sort(r.random(int(26 * secs))) * (secs + 0.9):     # single drops and bubbles
+            i, d = int(a * SR), int(0.05 * SR)
+            q = np.arange(min(d, n - i)) / SR
+            f = 420 + 1300 * r.random()
+            x[i:i + len(q)] += 0.20 * r.random() * np.sin(2 * np.pi * f * q * (1 + 5 * q)) * np.exp(-q * 70)
+        return x * (1 + 0.12 * np.sin(2 * np.pi * 0.53 * t))
+    return loop(wide(one))
+
+
+def ward_quiet(secs=11.0):
+    """A hospital room at the end of a corridor: air, and one patient beep."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+    y = wide(lambda r: 0.55 * band(r.normal(size=n), 60, 260) + 0.10 * band(r.normal(size=n), 300, 1500))
+    y += (0.05 * np.sin(2 * np.pi * 120 * t))[:, None]
+    b = np.zeros(n)
+    for a in np.arange(0.4, secs + 1, 1.1):                     # 55 a minute, and the loop fits ten of them
+        q = t - a
+        b += np.where((q > 0) & (q < 0.11), np.clip(q / 0.006, 0, 1) * np.clip((0.11 - q) / 0.02, 0, 1), 0) * (np.sin(2 * np.pi * 880 * t) + 0.25 * np.sin(2 * np.pi * 1760 * t))
+    return loop(y + 0.16 * inside(b, 0.5, 1800, 0.5, 8)[:n])
+
+
+def ring_stone(secs=1.3):
+    """A gold ring set down on a stone: it ticks, and it sings for a moment."""
+    r = np.random.default_rng(8)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for a, g in ((0.02, 1.0), (0.105, 0.45), (0.160, 0.28), (0.196, 0.18), (0.218, 0.12)):
+        q = np.clip(t - a, 0, None)
+        on = t > a
+        for f, k, d in ((3420, 0.7, 13), (5160, 1.0, 10), (8230, 0.5, 18), (11900, 0.25, 30)):
+            x += on * g * k * np.exp(-q * d) * np.sin(2 * np.pi * f * (1 + 0.002 * r.normal()) * q)
+        x += on * g * 1.2 * np.exp(-q * 260) * band(r.normal(size=n), 900, 4200)
+    return room(x, 0.7, 3800, 0.22, 11)[:n]
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -435,6 +490,7 @@ def save(name, y, peak):
     print(name, round(len(y) / SR, 2), "s", "rms", round(20 * np.log10(np.sqrt((y ** 2).mean())), 1))
 
 
+RINGSET = dict(phone_buzz=(phone_buzz, 0.70), kitchen_tap=(kitchen_tap, 0.55), ward_quiet=(ward_quiet, 0.45), ring_stone=(ring_stone, 0.70))
 SEASET = dict(ship_bell=(ship_bell, 0.60), oar_row=(oar_row, 0.62), flag_gale=(flag_gale, 0.72), fog_horn=(fog_horn, 0.62), pencil=(pencil, 0.55), cape_sea=(cape_sea, 0.70), ship_under=(ship_under, 0.70))
 ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70), beam_flash=(beam_flash, 0.80), belt_chime=(belt_chime, 0.55), latch_open=(lambda: car_latch(False), 0.75), latch_shut=(lambda: car_latch(True), 0.85), corn_night=(corn_night, 0.55),
                floor_it=(floor_it, 0.75), gravel_stop=(gravel_stop, 0.75))
@@ -443,7 +499,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            save(q, {**ROADSET, **SEASET}[q][0](), {**ROADSET, **SEASET}[q][1])
+            save(q, {**ROADSET, **SEASET, **RINGSET}[q][0](), {**ROADSET, **SEASET, **RINGSET}[q][1])
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
         save(q, fn(), pk)

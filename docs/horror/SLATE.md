@@ -35,6 +35,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 23 | One Child Too Many | told | The zashiki-warashi, Iwate, Japan | hearth amber on straw, indigo snow (`hearth`) | staged, tested, in the render queue (Jan 2, 2 pm ET) |
 | 24 | The Truck That Keeps Flashing Its Lights | decision, 2 choices | High Beams / the killer in the backseat, USA (modern legend) | ink violet night, straw and white headlights, one red light (`beams`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 | 25 | If a Ship Asks You to Carry Her Mail | told | The Flying Dutchman, Cape of Good Hope | bottle green and umber fog, cream sails, one ember red that means "lost" (`varnish`) | staged, tested, in the render queue (Jan 3, 2 pm ET) |
+| 26 | Never Take Off Your Grandpa's Gold Ring | decision, 2 choices | The Dullahan, Ireland | red and violet sunset that turns to ink, one green-yellow lamp that is a face, gold (`gloaming`) | staged, in the render queue (Jan 3, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -360,3 +361,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **End**: his ship has the red glow now. Another ship's lights are in the fog. He says the captain's words.
 - **Planted early**: the line "0400 Fog. No wind." that he writes in the log (same handwriting), the flag that hangs still, the name on the top letter (then on the stone).
 - **Colour rule**: the red belongs to those who are lost. It is on her sails, then on his back, then on his whole ship.
+
+## 26 Never Take Off Your Grandpa's Gold Ring (story card, decision)
+
+- **Folklore**: the Dullahan is the headless rider of Ireland. He carries his own head, rides a black horse, and when he stops and calls a name, that person dies; gates fly open before him. That he cannot bear gold is told mostly in modern retellings (a man on the road in Galway gets away by dropping a gold-headed pin), and the description says so. Sources: https://en.wikipedia.org/wiki/Dullahan, https://ghostcitytours.com/ghost-stories/irish-ghost-stories/the-dullahan/, https://www.irishtimes.com/life-and-style/abroad/how-tales-of-the-headless-horseman-came-from-celtic-mythology-1.4060086
+- **Ours**: the grandfather who wore a gold ring for forty years, the nurse who takes it off for a scan, the window that goes dark, the borrowed voice.
+- **Hook**: a rider holds up his own head like a lamp, "so it can look for your grandpa".
+- **Choice 1:** get off the road (wrong: he rides past you, and the bright window goes dark) or drop the ring. **Choice 2:** pick it up (wrong: now nothing is in his way) or don't move.
+- **Clues that are fair:** Grandpa says on the phone "Bring MY ring back. He can't cross gold". The voice from the head says "bring me my ring", and Grandpa never calls you "kid".
+- **Turn**: at sunrise he goes. First he looks at you, and says your name.
+- **End**: Grandpa puts the ring on your finger: "I did the same for your grandma. He wants you now." That is why he never took it off.
+- **The loop**: the last picture is the road at sunset with one small light on it; the first is that light close by.
+- **Colour rule**: gold is the only warm thing after sunset. His light is green.
