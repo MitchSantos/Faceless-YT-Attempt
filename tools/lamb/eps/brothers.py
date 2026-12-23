@@ -57,7 +57,7 @@ EP = dict(
     endcard_at="b10-0.1",
     push=False, hands=False, each=machinery,
     mood=[("0", "dusk", 0.04), ("m:years-0.12", "story", 0.04), ("m:home-0.12", "morning", 0.04), ("b3-0.10", "night", 0.04), ("b4-0.10", "morning", 0.04), ("m:run-0.10", "story", 0.04)],
-    labels=[("m:men-0.05", "m:years-0.15", "400 MEN"), ("m:years-0.05", "m:angry-0.10", "20 YEARS BEFORE"), ("m:one-0.05", "m:one+0.70", "1"), ("m:two-0.05", "m:two+0.70", "2"), ("m:seven-0.05", "b6-0.15", "7")],
+    labels=[("m:years-0.05", "m:angry-0.10", "20 YEARS BEFORE"), ("m:one-0.05", "m:one+0.70", "1"), ("m:two-0.05", "m:two+0.70", "2"), ("m:seven-0.05", "b6-0.15", "7")],
     clip_ok=[(n, "*") for n in THINGS + ("posse", "tent", "moonP", "starsP", "cam", "ox1", "ox2", "g1", "g2", "g3")] + [("jacob", "esau")],
     touch=[("jacob", "esau")],
     set=dict(road=False, hills=0, stones=5, trees=[(-3.7, 3.4, 1.0), (3.8, 3.5, 1.0)], sun=None, clouds=[(-1.6, 4.4, 4.3, 0.8), (1.7, 4.5, 4.9, 0.7)], clear=[(-2.9, 2.9, -3.0, 3.4)],
