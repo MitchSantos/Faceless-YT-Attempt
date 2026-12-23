@@ -218,6 +218,22 @@ def beams(a):
     return grain(vignette(a, 0.40), 0.030, 9)
 
 
+def varnish(a):
+    """An old sea painting under yellowed varnish: umber and bottle green in the dark, cream where a lamp falls, and an ember red that glows."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.30, 0, 1) * np.array([1.12, 0.94, 0.78])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.7, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.92, 1.03, 0.94]) * (1 - m) + np.array([1.03, 1.01, 0.94]) * m
+    a = (lum + (a - lum) * (1.05 + 0.16 * warm)) * (cool * (1 - warm) + np.array([1.07, 0.97, 0.86]) * warm) + np.array([0.014, 0.013, 0.008])
+    return grain(vignette(a, 0.42), 0.030, 9)
+
+
 def peat(a):
     """An Irish night: moss-green and silver out of doors, peat-fire orange inside, and a soft bloom on whatever burns or shines."""
     small = a[::8, ::8]
