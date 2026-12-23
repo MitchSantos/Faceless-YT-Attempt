@@ -218,6 +218,23 @@ def beams(a):
     return grain(vignette(a, 0.40), 0.030, 9)
 
 
+def gloaming(a):
+    """The last light on a bog road: plum in the shadows, apricot that glows round the sun, gold that stays gold, and one sick green light."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.42, 0, 1) * np.array([1.12, 0.92, 0.78])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.7, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([1.04, 0.95, 1.12]) * (1 - m) + np.array([1.00, 1.00, 1.00]) * m
+    a = (lum + (a - lum) * (1.08 + 0.10 * warm)) * (cool * (1 - warm) + np.array([1.05, 0.975, 0.90]) * warm) + np.array([0.010, 0.006, 0.014])
+    a = np.where(a > 0.80, 0.80 + (a - 0.80) * 0.60, a)
+    return grain(vignette(a, 0.42), 0.026, 31)
+
+
 def varnish(a):
     """An old sea painting under yellowed varnish: umber and bottle green in the dark, cream where a lamp falls, and an ember red that glows."""
     small = a[::8, ::8]
