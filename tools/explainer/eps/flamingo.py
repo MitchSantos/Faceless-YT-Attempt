@@ -218,7 +218,7 @@ def pose(st, O, t):
     if w == "zoo":
         a = t - T_SEM
         k = smooth((a - 1.4) / 3.0)
-        O["f4"].set((-0.10, 0.0, 0.08), 0.08, 1.30, dip=0.30 * smooth((a - 0.5) / 0.6) * (1 - smooth((a - 1.9) / 0.6)), nod=0.10 * S(a * 7) * (a < 2) + 0.12 * k, bob=-0.02 * k, t=t).paint(list(reversed([mix(PINK, WHITE, k * 2.2 - 0.30 * i) for i in range(5)])))
+        O["f4"].set((-0.10, 0.0, 0.08), 0.08, 1.30, dip=0.13 * smooth((a - 0.5) / 0.6) * (1 - smooth((a - 1.9) / 0.6)), nod=0.10 * S(a * 7) * (a < 2) + 0.12 * k, bob=-0.02 * k, t=t).paint(list(reversed([mix(PINK, WHITE, k * 2.2 - 0.30 * i) for i in range(5)])))
         put(O["bowl"], (-1.15, -0.45, 0.10), s=1.25)
         O["f4b"].set((9, 9, -9), s=0.0)
         return {"pts": {"b": (-1.15, -0.8, 0.92)}, "k": k, "a": a}
@@ -226,7 +226,7 @@ def pose(st, O, t):
         a = t - T_FIM
         bite = 2.0
         k = smooth((a - bite - 0.3) / 1.8)
-        O["f5"].set((0.62, 0.05, 0.08), 0.0, 1.18, dip=0.10 + 0.12 * smooth((a - 1.2) / 0.5) * (1 - smooth((a - 2.6) / 0.5)), nod=0.12 * S(a * 10) * (bite < a < bite + 1.2), lift=smooth((a - 4.0) / 0.4), t=t).paint([mix(WHITE, PINK, k * 2.2 - 0.30 * i) for i in (4, 3, 2, 1, 0)])
+        O["f5"].set((0.62, 0.05, 0.08), 0.0, 1.18, dip=0.06 + 0.09 * smooth((a - 1.2) / 0.5) * (1 - smooth((a - 2.6) / 0.5)), nod=0.12 * S(a * 10) * (bite < a < bite + 1.2), lift=smooth((a - 4.0) / 0.4), t=t).paint([mix(WHITE, PINK, k * 2.2 - 0.30 * i) for i in (4, 3, 2, 1, 0)])
         O["you5"].set((-1.02, -0.45, 0.06), 0.55 - 0.45 * smooth((a - 3.4) / 0.4), armL=(0.2, 0.15), armR=(lerp(0.3, 2.35, smooth((a - 0.5) / 0.5)) - 1.9 * smooth((a - 3.2) / 0.4), 0.12), look=(0.10, 0.25), mouth="smile" if a < bite + 0.4 else "laugh", brow=0.7 * (a > bite), t=t, arrow=a > 3.2)
         h = V(O["you5"].hand(1).translation)
         m = O["f5"].root.matrix_basis @ O["f5"].head.matrix_basis
@@ -249,7 +249,7 @@ def counter(t, row):
         return (f"{y:.1f} ANOS".replace(".", ","), "LEVA DE 2 A 3 ANOS PRA FICAR ROSA", CREAM if y < 2.95 else RED, INK if y < 2.95 else CREAM, 76)
     if w == "zoo":
         return ("SEM ESSA COMIDA…", None) if row["k"] < 0.75 else ("QUASE BRANCO", None, CREAM, INK)
-    return ("VOLTOU A COMER…", None) if row["k"] < 0.3 else ("ROSA DE NOVO!", None, RED, CREAM)
+    return ("VOLTOU A COMER…", None) if row["k"] < 0.7 else ("ROSA DE NOVO!", None, RED, CREAM)
 
 
 EP = dict(
