@@ -30,7 +30,7 @@ def pic(j):
     from PIL import Image, ImageFilter
     if j in G["cache"]:
         return G["cache"][j]
-    f = next((x for x in (G["fd"] / f"f_{j + 1:04d}.png", G["fd"] / f"still_{j + 1:04d}.png") if x.exists()), None)
+    f = next((x for q in (0, 1, -1) for x in (G["fd"] / f"f_{j + q + 1:04d}.png", G["fd"] / f"still_{j + q + 1:04d}.png") if x.exists()), None)
     if f is None:
         return None
     a = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2))

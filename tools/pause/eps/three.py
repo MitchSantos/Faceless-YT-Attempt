@@ -78,7 +78,26 @@ def tile_xy(r, c):
     return (c - 1) * 1.78, 6.35 + 1.78 * r
 
 
+def glance(r, t, ask, side=1.0, zoom=3.2):
+    """While the clock runs you look from door to door and lean closer; near the end the floor starts to shake."""
+    a, b = ask
+    if not a - 0.1 < t < b + 0.35:
+        return r
+    u = lin(t, a, b)
+    q = ease(lin(t, a - 0.1, a + 0.3)) * (1 - ease(lin(t, b, b + 0.35)))
+    r["yaw"] += 6.5 * side * S(2 * PI * u) * q
+    r["pitch"] += 1.2 * S(4 * PI * u) * q
+    r["lens"] += zoom * ease(u) * q
+    r["shake"] = lin(u, 0.45, 1.0) * (t < b)
+    return r
+
+
 def runner(t):
+    r = runner_(t)
+    return glance(r, t, A["ask"], -1.0) if t < A["out"] else glance(r, t, B["ask"], 0.7) if t < B["out"] else glance(r, t, C["ask"], -0.8, 1.2) if t < C["out"] else r
+
+
+def runner_(t):
     """Where you are: room, position of the feet, yaw, pitch, roll, lens, how fast (for the bob), in the air 0..1, falling."""
     if t < A["out"]:
         y, x, yaw, pitch = path_y(t), 0.0, 0.0, -3.0
@@ -140,14 +159,14 @@ def runner(t):
     if t < D["t0"]:
         k = ease(lin(t, C["t0"], 20.75))
         y, x, yaw, v = 0.2 + 4.6 * k, 0.0, 0.0, 0.7 * S(PI * k)
-        pitch = -3 - 14 * ease(lin(t, 20.3, 22.3))
+        pitch = -3 - 12 * ease(lin(t, 20.3, 22.3))
         u = t - C["ask"][1] - 0.18
         if u > 0:
             y += max(0.0, 0.5 * 20 * u * u if u < 0.33 else 6.6 * u - 1.09)
             x = -DX * ease(lin(y, 4.8, YD3 - 1.4))
             yaw = -19 * S(PI * lin(y, 4.8, YD3 - 1.4))
             v = lin(u, 0, 0.25)
-            pitch = -16 + 13 * lin(u, 0, 0.5)
+            pitch = -15 + 12 * lin(u, 0, 0.5)
         return dict(room="3", x=x, y=y, z=0.0, yaw=yaw, pitch=pitch, v=v, air=0.0, lens=20)
     y = -4.0 - V0 * (END - t)                                   # and on into the first picture
     return dict(room="1", x=0.0, y=y, z=0.0, yaw=0.0, pitch=-3.0, v=1.0, air=0.0, lens=19.5, tail=True)
@@ -319,7 +338,7 @@ def room3(G, K, W, m, rng):
         K.add(W.slab(8.6, 0.022, 0.012, 0.004, 1), m["nightcap"], o, (0, -1.0 + 1.75 * k, 0.012))
     for x in (-2.55, -0.85, 0.85, 2.55):
         K.add(W.slab(0.022, 17, 0.012, 0.004, 1), m["nightcap"], o, (x, 6.4, 0.012))
-    K.add(W.slab(8.6, 0.34, 0.11, 0.03), m["cap2"], o, (0, YD3 - 0.42, 0.11))      # the edge of the floor
+    K.add(W.slab(8.6, 0.05, 0.02, 0.006, 1), m["neon2"], o, (0, YD3 - 0.36, 0.022))      # where the floor ends
     G["doors3"] = {}
     G["eyes"] = []
     for up in (1, -1):                                          # the room, and the room under the floor
@@ -386,7 +405,8 @@ def pose(sc, G, i):
     bob = 0.055 * v * grd * abs(S(ph)) - 0.03 * v
     side = 0.030 * v * grd * S(ph)
     breath = 0.006 * S(t * 2.1)
-    eye = V3((ox + r["x"] + side, r["y"], r["z"] + 1.58 + bob + breath))
+    sh = r.get("shake", 0.0)
+    eye = V3((ox + r["x"] + side + 0.006 * sh * S(t * 71), r["y"], r["z"] + 1.58 + bob + breath + 0.007 * sh * S(t * 83 + 1)))
     M = tr(eye) @ (Euler((math.radians(90 + r["pitch"] + 0.7 * v * S(2 * ph) + 0.3 * S(t * 1.3)), 0, math.radians(-r["yaw"] + 0.5 * S(t * 0.9))), "XYZ").to_matrix() @ rot(math.radians(1.3 * v * S(ph) - 0.10 * r["yaw"]), 3, "Z")).to_4x4()
     cam = G["cam"]
     cam.matrix_world, cam.data.lens = M, r["lens"]
@@ -407,7 +427,8 @@ def pose(sc, G, i):
         x, y, z = s * (0.200 - 0.035 * v * max(0, q)), -0.360 + v * (0.050 + 0.120 * q) + 0.15 * up, 0.50 + 0.10 * v * q
         F = V3((-s * 0.30, 0.80 + 0.20 * v * q + 0.4 * up, -0.55 + 0.2 * up))
         N_ = V3((-s * 0.45, -0.45, -0.80))
-        curl = 0.18 + 0.72 * v
+        curl = 0.18 + 0.72 * v + (0.16 * S(t * 9 + 1.7 * k) * (1 - v) if r.get("shake") is not None else 0.0)     # the fingers cannot keep still
+        z, y = z + 0.012 * S(t * 2.3 + k) * (1 - v), y + 0.010 * S(t * 3.1 + 2 * k) * (1 - v)
         if r.get("fall"):
             f = r["fall"]
             x, y, z = s * (0.21 + 0.03 * S(t * 23 + k)), -0.13 + 0.05 * S(t * 19 + 2 * k), 0.50
@@ -447,7 +468,7 @@ def pose(sc, G, i):
         G["say"][say].scale = [1 + 0.25 * (1 - out(lin(t, *{"watch": (3.05, 3.3), "safe": (4.25, 4.33), "ask": (4.70, 4.9)}[say])))] * 3
         for c, o in enumerate(G["lanes"]):                      # time is up: the floor before the wrong doors lets go
             f = max(0.0, t - A["go"] - 0.10 * abs(c - 1)) if c != SAFE1 and t < 20 else 0.0
-            o.location.z = -0.5 * 20 * f * f
+            o.location.z = -0.5 * 20 * f * f + 0.016 * sh * S(t * 64 + 2.1 * c)
             o.rotation_euler = (0.9 * f, (0.8 if c else -0.8) * f, 0)
         for c, d_ in enumerate(G["doors1"]):
             d_.open(ease(lin(YD1 - r["y"], 1.75, 0.35)) if c == SAFE1 and t < 20 else 0.0)
@@ -468,7 +489,7 @@ def pose(sc, G, i):
             here = abs(r["x"] - x) < 0.5 and abs(r["y"] - y) < 0.6 and r["z"] < 0.02 and not r.get("fall")
             o.color = (0.02, 0.85, 0.26, 1.1) if on else (0.05, 0.80, 0.30, 0.6) if here and PATH[r_] == c else (0.95, 0.05, 0.07, 0.8) if here else (0.30, 0.62, 0.95, 0.05)
             broken = (r_, c) == (WRONG_ROW, WRONG) and not r["again"] and tt > B["fall"]
-            sink = -0.05 if here else 0.0
+            sink = (-0.05 if here else 0.0) + 0.014 * sh * S(t * 58 + 1.3 * r_ + 2.2 * c)
             o.location = (x, y, sink) if not broken else (0, 0, -90)
         f = tt - B["fall"] if not r["again"] else -1
         for o, x, y, vx, vy, dt, sp in G["bits"]:
@@ -565,11 +586,11 @@ def finish_frame(h, i, t):
         w(im, "WHICH TILES?", 268, 98, h.WHT, t, B["ask"][0])
         h.timer(im, 1 - lin(t, *B["ask"]))
     elif B["fall"] - 0.12 <= t < a0:
-        w(im, "WRONG TILE!", 330, 116, h.RED, t, B["fall"] - 0.12, 4)
+        w(im, "WRONG TILE!", 330, 116, h.WHT, t, B["fall"] - 0.12, 4)
     elif rw:
         w(im, "REWIND", 330, 116, h.WHT)
-    elif a1 <= t < B["out"] - 0.2:
-        w(im, "AGAIN!", 290, 110, h.GRN, t, a1)
+    elif a1 <= t < 18.55:
+        w(im, "GO LEFT!", 290, 116, h.GRN, t, a1)
     elif C["t0"] + 0.25 <= t < C["ask"][0]:
         w(im, "NO FLASH THIS TIME", 290, 84, h.YEL, t, C["t0"] + 0.25)
     elif C["ask"][0] <= t < C["ask"][1]:
