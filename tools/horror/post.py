@@ -306,6 +306,24 @@ def ardoise(a):
     return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.42), 0.028, 9)
 
 
+def hearth(a):
+    """A snowed-in farmhouse in the thirties: straw gold and soot inside, pale indigo snow outside; the colours of an old hand-tinted postcard, blacks a little lifted."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.40 * np.clip(glow - 0.36, 0, 1) * np.array([1.04, 0.98, 0.88])
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.92, 0.98, 1.10]) * (1 - m) + np.array([1.00, 1.00, 1.01]) * m
+    a = (lum + (a - lum) * (1.02 + 0.06 * warm)) * (cool * (1 - warm) + np.array([1.04, 0.99, 0.88]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.12 * (a - 0.32) * np.clip(1 - np.abs(a - 0.36) * 1.9, 0, 1)
+    return grain(vignette(a + np.array([0.014, 0.011, 0.012]), 0.44), 0.034, 9)
+
+
 def lava(a):
     """A black sand beach in Hawaii at midnight: green-blue dark, and everything the torches touch goes orange, with a bloom round each flame."""
     small = a[::8, ::8]

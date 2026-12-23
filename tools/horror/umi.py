@@ -549,7 +549,7 @@ class Fisher(W.Logger):
         def front(x, z, out):
             w, d = (float(np.interp(z, [q[0] for q in body], [q[j] for q in body])) for j in (1, 2))
             return Vector((x, -d * (1 - 0.42 * min(1, abs(x / w)) ** 2.6) - out, z))
-        for s, out in ((1, 0.007), (-1, 0.013)):                # the two edges of the coat cross on the chest
+        for s, out in ((-1, 0.007), (1, 0.013)):                # the two edges of the coat cross on the chest
             mid = [Vector((0.0, 0.062, 1.352)), Vector((s * 0.052, 0.040, 1.352)), Vector((s * 0.074, -0.010, 1.338)), front(s * 0.064, 1.292, out), front(s * 0.034, 1.215, out), front(-s * 0.012, 1.110, out), front(-s * 0.050, 1.000, out), front(-s * 0.074, 0.905, out), front(-s * 0.082, 0.845, out)]
             P = D.bez(mid, 48)
             rows = []

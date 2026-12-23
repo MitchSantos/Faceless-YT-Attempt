@@ -32,6 +32,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 20 | The Last One This Year | told | The Ankou, Brittany | candle gold and blue slate, frost fog (`ardoise`) | staged, tested, in the render queue (Dec 31, 2 pm ET) |
 | 21 | Nothing Rhymes With It | told | The Mari Lwyd, South Wales | snow blue as ink, fir green, oxblood door, fairy lights (`holly`) | staged, tested, in the render queue (Jan 1, 2 pm ET) |
 | 22 | This One Is Mine | decision, 2 choices | The Night Marchers (huakaʻi pō), Hawaii | teal night, torch orange, black sand (`lava`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
+| 23 | One Child Too Many | told | The zashiki-warashi, Iwate, Japan | hearth amber on straw, indigo snow (`hearth`) | staged, tested, in the render queue (Jan 2, 2 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.

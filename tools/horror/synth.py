@@ -1,4 +1,4 @@
-"""Sounds made from numbers, not bought: a deep skin drum on a slow walk and a shell horn far up a mountain.   python3 tools/horror/synth.py"""
+"""Sounds made from numbers, not bought: a skin drum, a shell horn, a sliding paper door, a thread ball with a bell in it, a plucked silk string.   python3 tools/horror/synth.py"""
 import subprocess
 import tempfile
 from pathlib import Path
@@ -81,6 +81,85 @@ def conch(secs=4.2, f0=233.0):
     return room(np.concatenate([x, np.zeros(int(SR * 2.6))]), 3.0, 900, 0.70, 5)[: int(SR * (secs + 2.4))]
 
 
+def band(x, a, b, k=2):
+    return sosfilt(butter(k, (a, b), "band", fs=SR, output="sos"), x)
+
+
+def inside(x, secs, bright, wet, seed=1):
+    """A room with paper walls: many small reflections, soon gone."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    out = []
+    for k in range(2):
+        r = np.random.default_rng(seed + 50 * k)
+        h = lfilter([1 - np.exp(-2 * np.pi * bright / SR)], [1, -np.exp(-2 * np.pi * bright / SR)], r.normal(size=n) * np.exp(-t * 6.2 / secs) * np.clip((t - 0.006) / 0.004, 0, 1))
+        out.append(fftconvolve(x, h / np.sqrt((h ** 2).sum()))[: len(x)] * wet + x * (1 - 0.5 * wet))
+    return np.stack(out, 1)
+
+
+def slide_door(secs=0.95, seed=4):
+    """A paper door on a worn wooden groove: a dry hiss that rattles a little, then wood on wood."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    v = np.clip(t / 0.08, 0, 1) * np.clip((0.66 - t) / 0.10, 0, 1) * (0.55 + 0.45 * np.sin(np.pi * np.clip(t / 0.66, 0, 1)))
+    x = band(r.normal(size=n), 380, 2300) * v * (0.75 + 0.25 * np.sin(2 * np.pi * 23 * t + 3 * np.sin(9 * t))) * 0.5
+    x += band(r.normal(size=n), 90, 260) * v * 1.1
+    for i in range(16):                                         # the frame ticks over the grain
+        a = 0.06 + 0.036 * i + r.uniform(-0.008, 0.008)
+        q = np.clip(t - a, 0, None)
+        x += (t > a) * 0.13 * r.uniform(0.4, 1) * np.exp(-q * 190) * np.sin(2 * np.pi * r.uniform(620, 1150) * q)
+    q = np.clip(t - 0.655, 0, None)
+    x += (t > 0.655) * (0.95 * np.exp(-q * 34) * np.sin(2 * np.pi * 168 * q) + 0.45 * np.exp(-q * 60) * np.sin(2 * np.pi * 415 * q) + 0.30 * np.exp(-q * 120) * r.normal(size=n))
+    return inside(np.concatenate([x, np.zeros(int(SR * 0.35))]), 0.35, 2600, 0.30, 7)[: int(SR * (secs + 0.35))]
+
+
+def thread_ball(secs=2.5, seed=9):
+    """A child's thread ball on straw mats, a tiny bell somewhere in the middle of it."""
+    r = np.random.default_rng(seed)
+    n = int(SR * (secs + 0.6))
+    t = np.arange(n) / SR
+    v = np.clip(1 - t / secs, 0, 1) ** 0.75
+    x = band(r.normal(size=n), 120, 700) * v * (0.7 + 0.3 * np.sin(2 * np.pi * 5.5 * t)) * 0.30
+    a, ph = 0.03, 0
+    while a < secs:                                             # one ring for every half turn
+        g = (0.35 + 0.65 * (1 - a / secs)) * r.uniform(0.55, 1.0)
+        q = np.clip(t - a, 0, None)
+        f = 3350 * (1 + 0.012 * r.normal())
+        x += (t > a) * 0.16 * g * (np.exp(-q * 17) * np.sin(2 * np.pi * f * q) + 0.5 * np.exp(-q * 24) * np.sin(2 * np.pi * f * 1.47 * q) + 0.3 * np.exp(-q * 40) * np.sin(2 * np.pi * f * 2.09 * q))
+        a += (0.105 + 0.16 * (a / secs) ** 2) * r.uniform(0.85, 1.2)
+    return inside(x, 0.5, 4200, 0.35, 11)[:n]
+
+
+def string(f0, secs, bright=0.55, force=1.0, seed=1, bend=0.0):
+    """One silk string over a hollow board, plucked hard; bend: how much it is pressed down after the pluck (half steps)."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = f0 * 2 ** ((bend * np.clip((t - 0.16) / 0.16, 0, 1) + 0.10 * np.exp(-t * 18)) / 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.zeros(n)
+    for k in range(1, 22):
+        if f0 * k > 9000:
+            break
+        g = np.abs(np.sin(np.pi * k * 0.14)) / k ** (1.25 - 0.45 * bright)
+        x += g * np.sin(k * (1 + 0.00012 * k * k) * ph + 0.3 * k) * np.exp(-t * (0.9 + 0.42 * k ** 1.15))
+    nail = band(r.normal(size=n), 900, 5200) * np.exp(-t * 210) * 0.5
+    wood = np.sin(2 * np.pi * 126 * t) * np.exp(-t * 30) * 0.35
+    return force * np.minimum(1, t / 0.0012) * (x + nail + wood)
+
+
+def koto(notes, secs, seed=1):
+    """notes: (second, half steps above the low D, force, bend)."""
+    x = np.zeros(int(SR * (secs + 0.1)))
+    for k, (a, st, g, b) in enumerate(notes):
+        h = string(146.83 * 2 ** (st / 12), min(4.5, secs - a), 0.35 + 0.4 * g, g, seed + k, b)
+        i = int(a * SR)
+        e = min(len(x), i + len(h))
+        x[i:e] += h[: e - i]
+    return inside(x, 1.5, 3000, 0.34, 21)[: int(SR * secs)]
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -95,3 +174,8 @@ if __name__ == "__main__":
     save("pahu_far", drums(13.2, 1.10, False), 0.80)
     save("pahu_near", drums(13.2, 1.10, True), 0.90)
     save("conch", conch(), 0.80)
+    save("slide_door", slide_door(), 0.80)
+    save("thread_ball", thread_ball(), 0.70)
+    save("koto_one", koto([(0.02, 0, 1.0, 0.0), (0.05, 12, 0.35, 0.0)], 4.5, 3), 0.85)                                   # one low string
+    save("koto_six", koto([(0.02, 1, 0.9, 0.0), (0.06, 7, 0.8, 0.0), (0.10, 13, 0.7, 1.0)], 4.5, 40), 0.85)              # a wrong chord that bends
+    save("koto_song", koto([(0.0, 12, 0.6, 0), (0.7, 13, 0.5, 0), (1.4, 12, 0.6, 0), (2.1, 8, 0.5, 0), (2.8, 7, 0.7, 0), (4.2, 5, 0.5, 0), (4.9, 7, 0.5, 0), (5.6, 8, 0.6, 0), (6.3, 7, 0.5, 0), (7.0, 1, 0.6, 0), (7.7, 0, 0.8, 0)], 11.0, 60), 0.80)
