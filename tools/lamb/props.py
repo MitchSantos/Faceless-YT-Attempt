@@ -5384,8 +5384,8 @@ def p_packass(m, rng, W, kit, n):
         o.append(W.cone((sx * 0.335, 0.06, 0.60), 0.125, 0.165, 0.27, b, name=n + "_pannier", bevel=0.02))
         o.append(_ring(W, n + "_rim", (sx * 0.335, 0.06, 0.735), 0.160, 0.018, W.M("wicker2", (0.48, 0.31, 0.15)), n=30))
         o.append(_balls(W, n + "_bread", [((sx * 0.335 + 0.085 * math.cos(a), 0.06 + 0.085 * math.sin(a), 0.775 + 0.03 * (i % 2)), (0.075, 0.060, 0.048), (0.2 * (i % 3 - 1), 0.2, a)) for i, a in enumerate([k * 1.257 for k in range(5)])] + [((sx * 0.335, 0.06, 0.850), (0.080, 0.062, 0.050), (0, 0, 0.6))], l, 22, 14))
-    o.append(kit.box(n + "_tray", (0, 0.08, 0.875), (0.34, 0.34, 0.035), m["wood"], 0.01))
-    o += [W.cone((dx, 0.08 + dy, 0.915 + 0.045 * k), 0.072, 0.072, 0.040, f, name=n + "_fig", bevel=0.012) for dx, dy, h in ((-0.09, -0.08, 4), (0.085, -0.07, 5), (0.0, 0.085, 6)) for k in range(h)]
+    o.append(kit.box(n + "_tray", (0, 0.08, 0.852), (0.34, 0.34, 0.035), m["wood"], 0.01))
+    o += [W.cone((dx, 0.08 + dy, 0.892 + 0.045 * k), 0.072, 0.072, 0.040, f, name=n + "_fig", bevel=0.012) for dx, dy, h in ((-0.09, -0.08, 4), (0.085, -0.07, 5), (0.0, 0.085, 6)) for k in range(h)]
     return o
 
 
@@ -5558,7 +5558,7 @@ def p_cargoship(m, rng, W, kit, n, L=1.15, w=0.44, h=0.50):
             for j in range(nv):
                 x = L * (1 - (1 - i / (nu - 1)) ** 1.35)
                 p = sec(x, j)
-                vs.append((p[0] + (sx * (0.045 * math.sin(j * 2.7) + 0.02) if i == 0 else 0.0), p[1], p[2]))
+                vs.append((p[0] + (0.045 * math.sin(j * 2.7) if i == 0 else 0.0), p[1], p[2]))
         fs = [(i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv - 1)]
         hull = _mesh(W, f"{n}_hull{sx}", vs, fs, pl)
         k = len(vs[:nv])
@@ -5673,3 +5673,19 @@ def p_brokencolumn(m, rng, W, kit, n):
         k.location, k.rotation_euler = (x, y, 0.118), (math.pi / 2, 0, a)
         o.append(k)
     return o
+
+
+def p_bunheap(m, rng, W, kit, n, rows=(6, 5, 4, 3, 2, 1), deep=3):
+    """A mountain of round loaves, six wide at the bottom."""
+    a, b = [], []
+    for r, k in enumerate(rows):
+        for j in range(max(1, deep - r // 2)):
+            for i in range(k):
+                (a if (i + j + r) % 3 else b).append((((i - (k - 1) / 2) * 0.150 + rng.uniform(-0.008, 0.008), (j - (max(1, deep - r // 2) - 1) / 2) * 0.140 + rng.uniform(-0.01, 0.01), 0.048 + 0.076 * r), (0.080, 0.072, 0.050), (rng.uniform(-0.12, 0.12), rng.uniform(-0.12, 0.12), rng.uniform(0, 3))))
+    return [_balls(W, n + "_buns", a, W.M("crustb", (0.80, 0.54, 0.28)), 24, 15), _balls(W, n + "_buns2", b, W.M("crustc", (0.70, 0.43, 0.20)), 24, 15)]
+
+
+def p_linen(m, rng, W, kit, n):
+    """A long towel hanging over a hand; origin where it is held."""
+    c, r = W.M("towel", (0.94, 0.90, 0.80)), m["red"]
+    return [kit.box(n + "_front", (0, -0.030, -0.170), (0.200, 0.022, 0.350), c, 0.010), kit.box(n + "_back", (0, 0.030, -0.120), (0.196, 0.022, 0.250), c, 0.010), W.rod((-0.098, 0, 0.004), (0.098, 0, 0.004), 0.040, c, name=n + "_fold2"), kit.box(n + "_stripe1", (0, -0.0305, -0.285), (0.203, 0.0235, 0.028), r, 0.005), kit.box(n + "_stripe2", (0, -0.0305, -0.235), (0.203, 0.0235, 0.012), r, 0.004)]
