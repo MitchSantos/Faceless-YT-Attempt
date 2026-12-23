@@ -448,7 +448,7 @@ CAMERA = [
 ]
 
 EP = dict(
-    slug="silver", look="tunnel", build=build, animate=animate, focus=focus, movers=movers, black=[], black_from=None, live=True, camera=CAMERA,
+    slug="silver", spoken={"Kymlinge": "Shimlingeh"}, look="tunnel", build=build, animate=animate, focus=focus, movers=movers, black=[], black_from=None, live=True, camera=CAMERA,
     choices=[dict(id="c1", title="THE DOORS ARE OPEN", a="GET ON", b="WAIT", wrong="a", rewind="rw1", again="b1-0.15"), dict(id="c2", title="THIS STATION NEVER OPENED", a="GET OFF", b="STAY ON", wrong="a", rewind="rw2", again="d1-0.15")],
     pairs=[("red", "sil"), ("old", "sil"), ("paper", "sil"), ("cap", "sil"), ("man", "sil"), ("tall", "sil"), ("young", "sil"), ("red", "grn"), ("old", "grn"), ("paper", "grn"), ("cap", "grn"), ("man", "grn"), ("tall", "grn"), ("young", "grn"), ("red2", "grn"), ("old2", "grn"), ("paper", "red2"), ("paper", "tall"),
            ("tall", "young"), ("red2", "tall"), ("red2", "cap"), ("cap", "young"), ("old", "me")],

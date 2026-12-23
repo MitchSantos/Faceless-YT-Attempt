@@ -928,6 +928,144 @@ def orange_roll(secs=2.6, fall=0.18, stop=1.70):
     return inside(x, 0.40, 3600, 0.34, 6)
 
 
+def xing_bell(secs=8.32):
+    """The old bell at a railroad crossing: one flat iron gong, a little faster than you would like, on and on."""
+    x = np.zeros(int(SR * (secs + 1.04)))
+    for k, a in enumerate(np.arange(0.0, secs + 0.9, 0.26)):
+        put(x, modes([(742, 1.0, 9), (1186, 0.75, 12), (1893, 0.55, 16), (2710, 0.35, 24), (3920, 0.18, 34), (371, 0.25, 8)], 0.9, 1.0 if k % 2 else 0.86, 0.30, 7), a)
+    return loop(inside(x, 0.9, 2600, 0.30, 5), 1.04)
+
+
+def train_horn(secs=3.4):
+    """Five horns at once, far too close: the chord every town by the tracks knows."""
+    t = np.arange(int(SR * secs)) / SR
+    e = np.clip(t / 0.09, 0, 1) * np.clip((2.45 - t) / 0.22, 0, 1)
+    bend = 1 - 0.035 * np.exp(-t * 16) - 0.03 * np.clip((t - 2.25) / 0.25, 0, 1)
+    r = np.random.default_rng(4)
+    x = np.zeros(len(t))
+    for f in (311.1, 370.0, 415.3, 493.9, 622.3):
+        ph = 2 * np.pi * np.cumsum(f * bend * (1 + r.uniform(-0.004, 0.004) + 0.0015 * np.sin(2 * np.pi * r.uniform(4, 6) * t))) / SR
+        x += sum(np.sin(k * ph + k) * k ** -0.85 for k in range(1, 9))
+    x = np.tanh(0.32 * x) * e + 0.10 * band(r.normal(size=len(t)), 700, 4200) * e
+    return room(x, 1.6, 1900, 0.34, 6)[: len(t)]
+
+
+def freight_pass(secs=11.0, near=1.0):
+    """Eighty tons at a time over one joint in the rail, right in front of the bumper."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    swell = np.clip(t / 1.1, 0.06, 1) ** 1.3 * np.clip((secs - t) / 1.6, 0, 1) ** 0.8
+    roll = wide(lambda q: 1.0 * band(q.normal(size=n), 28, 120) + 0.55 * band(q.normal(size=n), 120, 560) * (1 + 0.35 * np.sin(2 * np.pi * t / 1.07)) + 0.10 * band(q.normal(size=n), 900, 4200))
+    x = np.zeros(n)
+    for a in np.arange(0.55, secs - 0.6, 1.07):                  # two trucks of wheels, then the next car
+        for d in (0.0, 0.30):
+            x[: n] += rail_pairs(n, [a + d], 0.95, int(a * 10))
+    sq = np.sin(2 * np.pi * np.cumsum(2350 + 130 * np.sin(2 * np.pi * 0.9 * t) + 60 * np.sin(2 * np.pi * 5.3 * t)) / SR) * np.clip(np.sin(2 * np.pi * t / 3.21 - 0.8) - 0.45, 0, 1)
+    y = 0.60 * roll / np.abs(roll).max() + inside(x + 0.035 * sq * near, 0.5, 2200, 0.30, 8)
+    return y * swell[:, None]
+
+
+def belt_click(secs=0.7, seed=3):
+    """The strap runs out, and the tongue goes home."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    x = 0.16 * band(r.normal(size=n), 1400, 6200) * np.clip(t / 0.05, 0, 1) * np.clip((0.40 - t) / 0.06, 0, 1) * (0.6 + 0.4 * np.sin(2 * np.pi * 62 * t))
+    put(x, modes([(1650, 0.9, 85), (2740, 0.8, 110), (4300, 0.5, 150), (520, 0.8, 70), (240, 0.6, 60)], 0.25, 1.0, 1.0, seed), 0.435)
+    put(x, modes([(2100, 0.6, 120), (3600, 0.5, 150), (640, 0.4, 90)], 0.2, 0.55, 0.7, seed + 1), 0.462)
+    return inside(x, 0.12, 4200, 0.30, 5)
+
+
+def spring_sink(secs=1.7, up=False, seed=5):
+    """Weight comes down on an old car: the springs complain, then it rocks and is still."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for a, d, f0, f1, g in ((0.03, 0.42, 310, 215, 1.0), (0.50, 0.24, 240, 275, 0.45), (0.80, 0.20, 262, 225, 0.24)):
+        if up:
+            f0, f1 = f1, f0 * 1.05
+        q = np.clip((t - a) / d, 0, 1)
+        on = (t > a) & (t < a + d)
+        f = f0 + (f1 - f0) * q
+        ph = np.cumsum(f * (1 + 0.02 * np.interp(t, np.arange(0, secs + 0.02, 0.02), r.normal(size=int(secs / 0.02) + 2)[: len(np.arange(0, secs + 0.02, 0.02))]))) / SR
+        saw = 2 * (ph % 1) - 1
+        x += g * on * np.sin(np.pi * q) ** 0.6 * (0.5 * band(saw, 200, 2600) + 0.35 * np.sin(2 * np.pi * ph) * (np.sin(2 * np.pi * 31 * t) > -0.3))
+    put(x, modes([(48, 1.0, 11), (91, 0.6, 18), (178, 0.25, 30)], 0.7, 0.9, 0.10, seed), 0.06)
+    return inside(x, 0.30, 2400, 0.25, 5)
+
+
+def powder_shake(secs=1.5, seed=6):
+    """A plastic bottle of baby powder, shaken over a trunk."""
+    n = int(SR * secs)
+    r = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for a in np.arange(0.05, secs - 0.3, 0.30):
+        m = int(0.17 * SR)
+        q = np.arange(m) / m
+        put(x, band(r.normal(size=m), 1800, 7000) * np.sin(np.pi * q) ** 1.5 * 0.45, a), put(x, band(r.normal(size=m), 1100, 4800) * np.sin(np.pi * q) ** 2 * 0.28, a + 0.14)
+        put(x, modes([(330, 0.8, 60), (760, 0.4, 80)], 0.15, 0.30, 0.3, seed), a + 0.09)
+    return inside(x, 0.12, 5200, 0.20, 4)
+
+
+def hand_pats(secs=2.6, at=(0.02, 0.44, 0.98, 1.11, 1.24, 1.37, 1.50, 1.63, 1.76, 1.89), seed=7):
+    """Small hands on sheet metal: one, and one more, and then all of them."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    for k, a in enumerate(at):
+        f = r.uniform(0.92, 1.12)
+        put(x, modes([(118 * f, 1.0, 26), (236 * f, 0.5, 34), (410 * f, 0.30, 45), (905 * f, 0.12, 80)], 0.4, 1.0 if k < 2 else r.uniform(0.55, 0.85), 0.42, seed + k), a)
+    return inside(x, 0.35, 2600, 0.30, 5)
+
+
+def tyre_creep(secs=6.0):
+    """A car that rolls with nobody driving: rubber on gravelly asphalt, one little stone at a time."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    r = np.random.default_rng(8)
+    x = np.zeros(n)
+    for a in np.sort(r.uniform(0, secs + 0.9, 260)):
+        put(x, modes([(r.uniform(900, 3400), 1.0, 220), (r.uniform(300, 700), 0.6, 160)], 0.05, r.uniform(0.05, 0.40) ** 1.3, 0.8, 3), a)
+    y = wide(lambda q: 0.34 * band(q.normal(size=n), 60, 260) + 0.10 * band(q.normal(size=n), 400, 1800)) * (1 + 0.25 * np.sin(2 * np.pi * t / 2.1))[:, None]
+    return loop(y + inside(x, 0.15, 5200, 0.25, 6)[: n])
+
+
+def brake_ratchet(secs=0.9):
+    """The parking brake: teeth, teeth, teeth, and the last one."""
+    x = np.zeros(int(SR * secs))
+    for k, a in enumerate((0.03, 0.085, 0.135, 0.18, 0.225, 0.27, 0.33)):
+        put(x, modes([(1320, 0.8, 100), (2260, 0.6, 130), (410, 0.8, 80), (3600, 0.3, 160)], 0.15, 0.55 + 0.07 * k, 0.8, 9 + k), a)
+    put(x, modes([(74, 1.0, 20), (166, 0.6, 30), (320, 0.3, 50)], 0.4, 0.9, 0.2, 3), 0.345)
+    return inside(x, 0.12, 4200, 0.25, 5)
+
+
+def gear_shift(secs=0.6):
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(210, 0.9, 50), (540, 0.6, 70), (1480, 0.35, 110)], 0.25, 0.7, 0.5, 2), 0.02), put(x, modes([(96, 1.0, 34), (260, 0.7, 50), (880, 0.35, 90)], 0.35, 1.0, 0.5, 4), 0.13)
+    return inside(x, 0.12, 3600, 0.25, 5)
+
+
+def school_bell(secs=6.5, n=8):
+    """A bell in a little tower on a roof, that nobody has rung for thirty years. It swings by itself."""
+    x = np.zeros(int(SR * secs))
+    for k in range(n):
+        put(x, modes([(262, 0.45, 1.5), (523, 1.0, 2.2), (628, 0.62, 2.8), (784, 0.50, 3.4), (1046, 0.62, 4.2), (1568, 0.30, 6.5), (2130, 0.18, 9), (2790, 0.10, 13)], 3.0, (0.75 + 0.25 * min(1, k / 3)) * (1 if k % 2 else 0.86), 0.10, 11), 0.05 + 0.525 * k)
+    return room(x, 1.9, 2300, 0.30, 9)[: len(x)]
+
+
+def palm_glass(secs=1.0, seed=5):
+    """A small wet hand is laid on a window from the inside."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    x = np.zeros(n)
+    put(x, modes([(142, 1.0, 26), (388, 0.45, 42), (1010, 0.16, 80)], 0.4, 1.0, 0.45, seed), 0.03)
+    q = np.clip((t - 0.16) / 0.40, 0, 1)
+    ph = np.cumsum(720 + 260 * q + 24 * np.sin(2 * np.pi * 38 * t)) / SR
+    x += 0.11 * np.sin(np.pi * q) ** 1.2 * band(2 * (ph % 1) - 1, 600, 4200) * (0.55 + 0.45 * np.sin(2 * np.pi * 47 * t)) + 0.05 * np.sin(np.pi * q) * band(r.normal(size=n), 900, 3600)
+    return inside(x, 0.18, 3200, 0.30, 5)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -945,13 +1083,16 @@ SEASET = dict(ship_bell=(ship_bell, 0.60), oar_row=(oar_row, 0.62), flag_gale=(f
 ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70), beam_flash=(beam_flash, 0.80), belt_chime=(belt_chime, 0.55), latch_open=(lambda: car_latch(False), 0.75), latch_shut=(lambda: car_latch(True), 0.85), corn_night=(corn_night, 0.55),
                floor_it=(floor_it, 0.75), gravel_stop=(gravel_stop, 0.75))
 
+RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freight_pass=(freight_pass, 0.78), belt_click=(belt_click, 0.72), spring_sink=(spring_sink, 0.70), spring_up=(lambda: spring_sink(up=True, seed=8), 0.68),
+               powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
+               gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**LIFTSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

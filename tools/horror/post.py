@@ -357,6 +357,25 @@ def stainless(a):
     return grain(vignette(a + np.array([0.004, 0.009, 0.010]), 0.40), 0.030, 9)
 
 
+def sunup(a):
+    """The hour before the sun in a small Texas town: plum shadows, fog the colour of a peach, and red lamps that mean stop."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.42, 0, 1) * np.array([1.06, 0.92, 0.82])
+    a = np.clip(a, 0, None) ** 1.05
+    lum = a.mean(2, keepdims=True)
+    red = np.clip((a[..., :1] - 2.2 * a[..., 1:2]) * 5, 0, 1)
+    m = np.clip(lum * 1.45, 0, 1)
+    tone = np.array([0.90, 0.92, 1.16]) * (1 - m) + np.array([1.07, 0.985, 0.90]) * m
+    a = (lum + (a - lum) * (1.06 + 0.30 * red)) * (tone * (1 - red) + np.array([1.10, 0.92, 0.86]) * red)
+    a = np.clip(a, 0, None)
+    a = a + 0.34 * (a - 0.40) * np.clip(1 - np.abs(a - 0.42) * 1.7, 0, 1)
+    return grain(vignette(a + np.array([0.007, 0.005, 0.012]), 0.38), 0.030, 9)
+
+
 def brass(a):
     """Half a mile under the ground: soot black, stone the colour of cold ash, and a brass flame that lets everything near it glow."""
     small = a[::8, ::8]

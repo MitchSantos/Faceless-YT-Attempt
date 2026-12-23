@@ -48,10 +48,12 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "grampst": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.45, "speed": 0.95}),    # the same man, on the telephone, afraid
           "grampsh": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.58, "similarity_boost": 0.8, "style": 0.12, "speed": 0.78}),    # his voice, out of the wrong head
           "yuki": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.50, "similarity_boost": 0.8, "style": 0.20, "speed": 0.74}),       # quiet, close, without any warmth
+          "whisper": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.55, "similarity_boost": 0.75, "style": 0.10, "speed": 0.78}),    # a child on the back seat, very quiet
           "lift": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.52, "similarity_boost": 0.8, "style": 0.12, "speed": 0.82}),       # a polite young neighbour who has asked this many times
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
-FX = {"lift": "highpass=f=170,treble=g=2:f=4800,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.40:13|27|44:0.24|0.17|0.10,volume=1.35",
+FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f=520,treble=g=7:f=5200,aecho=0.9:0.30:9|17:0.16|0.10,acompressor=threshold=0.08:ratio=3,volume=1.05",
+      "lift": "highpass=f=170,treble=g=2:f=4800,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.40:13|27|44:0.24|0.17|0.10,volume=1.35",
       "mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
       "gramps": "highpass=f=95,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:23|47:0.12|0.07,volume=1.35",
