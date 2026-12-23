@@ -344,7 +344,7 @@ def animate(st, f):
             if w == "mirror" and i == 1 and t < T("drove-0.10"):
                 continue
             G, tan = X.rim(st.cab, a)
-            X.hold(st.me[i], G + V3((0, -0.6 * off, 0.35 * off)), tan, (-1, 1)[i], off=off)
+            X.hold(st.me[i], G + V3((0, -0.6 * off, 0.35 * off)), tan, (-1, 1)[i], off=off, **(dict(fd=(-0.66, 0.62, 0.42)) if w != "off" else {}))
         if w == "mirror" and t < T("drove-0.10"):               # it turns the mirror away
             k = ease(t, T("mirror_-0.35"), T("mirror_+0.05")) * (1 - ease(t, T("mirror_+0.55"), T("drove-0.15")))
             v = ease(t, T("mirror_+0.02"), T("mirror_+0.45"))

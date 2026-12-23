@@ -720,6 +720,8 @@ class Stage:
             if t < u or j == len(shots) - 1:
                 k = (t - t0) / max(0.1, u - t0)
                 v = self.target(tgt, t, t0, u)
+                if isinstance(dist, list):                    # keyed like a target: the camera pulls back or comes in
+                    dist = self.target([(a, (d, 0.0, 0.0)) for a, d in dist], t, t0, u)[0]
                 W.aim(self.cam, v, az + 4 * k, el, dist * (1 - drift * k), lens)
                 return
             t0 = u
