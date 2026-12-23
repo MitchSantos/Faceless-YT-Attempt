@@ -338,7 +338,7 @@ def _card(img, c, t, T, mode, k=1.0):
         y0, x0, x1 = 1262 + i * 142, 70, W - 190
         slide = 1 - (1 - min(1, max(0, (t - T(c["id"]) - 0.08 * i) / 0.22))) ** 3 if mode == "ask" else 1
         x0, x1 = x0 - (1 - slide) * 500, x1 - (1 - slide) * 500
-        bad, good = mode == "answer" and c["wrong"] == key, mode == "answer" and c["wrong"] != key
+        bad, good = mode == "answer" and key in c["wrong"], mode == "answer" and key not in c["wrong"]
         since = t - T(c["rewind"] + "_e")
         gk = min(1, max(0, (since - 0.55) / 0.2)) if good else 0
         fill = (44, 10, 9, A(215)) if bad else (12 + int(24 * gk), 13 + int(62 * gk), 15 + int(22 * gk), A(218))

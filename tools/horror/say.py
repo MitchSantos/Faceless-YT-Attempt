@@ -20,7 +20,9 @@ VOICE = "iP95p4xoKVk53GoZ742B"      # Chris (down-to-earth, American)
 SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
 
 
-VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
+VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.76}),         # soft, close, very polite
+          "mom": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.88}),          # the same voice, in a warm kitchen
+          "lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
           "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72}),
           "tailypo": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.55, "speed": 0.74}),
           "kalli": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.28, "similarity_boost": 0.7, "style": 0.60, "speed": 0.76}),
@@ -47,7 +49,9 @@ VOICES = {"lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost
           "grampsh": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.58, "similarity_boost": 0.8, "style": 0.12, "speed": 0.78}),    # his voice, out of the wrong head
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
-FX = {"gramps": "highpass=f=95,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:23|47:0.12|0.07,volume=1.35",
+FX = {"mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
+      "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
+      "gramps": "highpass=f=95,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:23|47:0.12|0.07,volume=1.35",
       "grampst": "highpass=f=420,lowpass=f=3100,acompressor=threshold=0.05:ratio=6,acrusher=bits=11:mode=log:mix=0.25,volume=1.7",
       "grampsh": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=80,aecho=0.9:0.55:37|74|148:0.34|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=1.40",
       "dutch": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.42:47|110|205:0.22|0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=1.40",

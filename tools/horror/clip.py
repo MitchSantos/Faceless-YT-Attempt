@@ -72,7 +72,7 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
     for n, obs in moving.items():
         P = []
         for o in obs:
-            if o.hide_render:
+            if o.hide_render or o.data is None or o.type not in ("MESH", "CURVE"):
                 continue
             d = o.data
             if o.type == "CURVE":

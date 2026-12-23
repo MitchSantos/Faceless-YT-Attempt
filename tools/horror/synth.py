@@ -480,6 +480,123 @@ def ring_stone(secs=1.3):
     return room(x, 0.7, 3800, 0.22, 11)[:n]
 
 
+def higurashi(secs=14.0):
+    """A Japanese lane at dusk: evening cicadas that rise and fall, far away, and the air over the roofs."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+    y = wide(lambda r: 0.30 * band(r.normal(size=n), 90, 420) + 0.05 * band(r.normal(size=n), 700, 2600))
+    r = np.random.default_rng(21)
+    for k in range(9):
+        a, d, f = r.uniform(-0.5, secs), r.uniform(2.6, 3.8), r.uniform(3650, 4350)
+        for w in (0.0, secs):                                   # the loop closes
+            q = (t - a - w) / d
+            on = (q > 0) & (q < 1)
+            e = np.where(on, np.sin(np.pi * np.clip(q, 0, 1)) ** 1.4 * (1 - 0.35 * q), 0)
+            trill = 0.5 + 0.5 * np.sin(2 * np.pi * (17 - 6 * np.clip(q, 0, 1)) * t + k)
+            v = e * trill ** 1.6 * (np.sin(2 * np.pi * f * (1 - 0.035 * np.clip(q, 0, 1)) * t) + 0.35 * np.sin(2 * np.pi * f * 1.51 * t)) * r.uniform(0.10, 0.26)
+            p = r.uniform(0.25, 0.75)
+            y += np.stack([v * (1 - p), v * p], 1)
+    return loop(room(y.mean(1), 1.4, 2600, 0.5, 4)[:n] * 0.8 + y * 0.6)
+
+
+def lamp_buzz(secs=6.0):
+    """An old street lamp right overhead: mains hum with a rattle in it."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+    r = np.random.default_rng(3)
+    x = sum(g * np.sin(2 * np.pi * f * t + p) for f, g, p in ((100, 0.5, 0), (200, 0.6, 1), (300, 0.35, 2), (500, 0.22, 0.5), (700, 0.14, 1.4), (1100, 0.08, 2.2)))
+    gate = np.clip(np.sin(2 * np.pi * 100 * t), 0, 1) ** 6
+    x = np.tanh(1.4 * x) + 0.8 * gate * band(r.normal(size=n), 1800, 6500)
+    x *= 1 + 0.18 * band(r.normal(size=n), 0.5, 5) / 0.02 * 0.02
+    return loop(np.stack([x, np.roll(x, 190)], 1))
+
+
+def lamp_tick(on=True, secs=0.9):
+    """The lamp catches: tick, a ring in the glass, hum. Or it goes: tick, and nothing."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(5 if on else 6)
+    x = np.zeros(n)
+    for a, g in (((0.02, 0.6), (0.10, 0.45), (0.22, 1.0)) if on else ((0.02, 1.0),)):
+        q, o = np.clip(t - a, 0, None), t > a
+        x += o * g * (1.5 * np.exp(-q * 420) * band(r.normal(size=n), 1500, 9000) * 3 + 0.35 * np.exp(-q * 30) * np.sin(2 * np.pi * 4870 * q) + 0.2 * np.exp(-q * 45) * np.sin(2 * np.pi * 7310 * q) + 0.5 * np.exp(-q * 80) * np.sin(2 * np.pi * 320 * q))
+        x += o * g * 0.25 * np.exp(-q * (3.5 if on else 22)) * np.sign(np.sin(2 * np.pi * 100 * q)) * (0.4 + 0.6 * np.sin(2 * np.pi * 200 * q))
+    return room(x, 0.8, 3000, 0.25, 12)[:n]
+
+
+def shears_snip(secs=1.1, slow=True):
+    """Big tailor's shears: the blades slide along each other, then they meet."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(14)
+    a = 0.46 if slow else 0.16
+    u = np.clip(t / a, 0, 1)
+    e = np.where(t < a, np.sin(np.pi * np.clip(u, 0, 1) ** 1.6) * (0.35 + 0.65 * u), 0)
+    s = band(r.normal(size=n), 3200, 11000) * 5 * (0.6 + 0.4 * np.sin(2 * np.pi * (70 + 90 * u) * t) ** 2)
+    ph = 2 * np.pi * np.cumsum(5200 + 2600 * u) / SR
+    x = e * (s + 0.12 * np.sin(ph) + 0.08 * np.sin(1.47 * ph))
+    q, o = np.clip(t - a, 0, None), t > a
+    for f, g, d in ((2310, 0.7, 26), (3890, 1.0, 16), (6120, 0.7, 20), (9050, 0.4, 30)):
+        x += o * g * 0.55 * np.exp(-q * d) * np.sin(2 * np.pi * f * q)
+    x += o * 1.2 * np.exp(-q * 300) * band(r.normal(size=n), 900, 6000) * 3
+    return room(x, 0.7, 4200, 0.18, 13)[:n]
+
+
+def mask_cloth(secs=1.0):
+    """Thick cotton pulled over skin, very close."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(15)
+    e = np.sin(np.pi * np.clip(t / (secs * 0.86), 0, 1)) ** 0.8 * (0.55 + 0.45 * np.clip(band(r.normal(size=n), 3, 22) * 12, -1, 1))
+    x = e * (1.2 * band(r.normal(size=n), 500, 3400) + 0.5 * band(r.normal(size=n), 3400, 8500))
+    return inside(x, 0.3, 3000, 0.2, 14)
+
+
+def hat_drop(secs=0.9):
+    """A light school hat lands on the road and rocks."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(16)
+    x = np.zeros(n)
+    for a, g in ((0.02, 1.0), (0.17, 0.42), (0.29, 0.26), (0.38, 0.16)):
+        q, o = np.clip(t - a, 0, None), t > a
+        x += o * g * (np.exp(-q * 60) * np.sin(2 * np.pi * 210 * q) + 2.4 * np.exp(-q * 90) * band(r.normal(size=n), 300, 2600) * 2)
+    return room(x, 0.8, 2200, 0.25, 16)[:n]
+
+
+def screw_lock(secs=1.5):
+    """A small brass screw lock in a sliding door: a turn, a new grip, a turn, and it sits."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(17)
+    x = np.zeros(n)
+    for a, b in ((0.02, 0.34), (0.56, 0.88)):
+        e = np.where((t > a) & (t < b), np.sin(np.pi * np.clip((t - a) / (b - a), 0, 1)) ** 0.6, 0)
+        x += e * (0.8 * band(r.normal(size=n), 1400, 5200) * 3 * (0.35 + 0.65 * (np.sin(2 * np.pi * 34 * t) > 0.3)) + 0.10 * np.sin(2 * np.pi * (1900 + 500 * (t - a)) * t))
+    for a, g in ((0.35, 0.35), (0.55, 0.30), (0.89, 1.0)):
+        q, o = np.clip(t - a, 0, None), t > a
+        x += o * g * (np.exp(-q * 70) * np.sin(2 * np.pi * 2650 * q) + 0.7 * np.exp(-q * 50) * np.sin(2 * np.pi * 410 * q) + 2 * np.exp(-q * 240) * band(r.normal(size=n), 800, 5000))
+    return inside(x, 0.5, 2600, 0.25, 17)
+
+
+def school_steps(secs=9.6, step=0.40):
+    """Indoor shoes of a child on asphalt, an easy walk, and a satchel that clicks along."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(18)
+    x = np.zeros(n)
+    k, a = 0, 0.05
+    while a < secs - 0.3:
+        g = 1.0 if k % 2 else 0.82
+        for d, h, lo, hi in ((0.0, 1.0, 180, 1500), (0.055, 0.5, 600, 4200)):
+            q, o = np.clip(t - a - d, 0, None), t > a + d
+            x += o * g * h * np.exp(-q * 62) * band(r.normal(size=n), lo, hi) * 3
+        q, o = np.clip(t - a - 0.10, 0, None), t > a + 0.10
+        x += o * 0.10 * np.exp(-q * 90) * np.sin(2 * np.pi * (3300 + 200 * (k % 3)) * q)
+        k, a = k + 1, a + step
+    return room(x, 0.9, 2400, 0.25, 18)[:n]
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -491,6 +608,8 @@ def save(name, y, peak):
 
 
 RINGSET = dict(phone_buzz=(phone_buzz, 0.70), kitchen_tap=(kitchen_tap, 0.55), ward_quiet=(ward_quiet, 0.45), ring_stone=(ring_stone, 0.70))
+MASKSET = dict(higurashi=(higurashi, 0.55), lamp_buzz=(lamp_buzz, 0.45), lamp_on=(lamp_tick, 0.75), lamp_off=(lambda: lamp_tick(False), 0.75), shears_slow=(shears_snip, 0.75), shears_fast=(lambda: shears_snip(0.8, False), 0.80),
+               mask_cloth=(mask_cloth, 0.60), hat_drop=(hat_drop, 0.65), screw_lock=(screw_lock, 0.70), school_steps=(school_steps, 0.65))
 SEASET = dict(ship_bell=(ship_bell, 0.60), oar_row=(oar_row, 0.62), flag_gale=(flag_gale, 0.72), fog_horn=(fog_horn, 0.62), pencil=(pencil, 0.55), cape_sea=(cape_sea, 0.70), ship_under=(ship_under, 0.70))
 ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70), beam_flash=(beam_flash, 0.80), belt_chime=(belt_chime, 0.55), latch_open=(lambda: car_latch(False), 0.75), latch_shut=(lambda: car_latch(True), 0.85), corn_night=(corn_night, 0.55),
                floor_it=(floor_it, 0.75), gravel_stop=(gravel_stop, 0.75))
@@ -499,7 +618,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            save(q, {**ROADSET, **SEASET, **RINGSET}[q][0](), {**ROADSET, **SEASET, **RINGSET}[q][1])
+            save(q, {**ROADSET, **SEASET, **RINGSET, **MASKSET}[q][0](), {**ROADSET, **SEASET, **RINGSET, **MASKSET}[q][1])
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
         save(q, fn(), pk)

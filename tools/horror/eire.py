@@ -399,7 +399,7 @@ BACK = [(-0.105, 0.072, 0.072), (-0.129, 0.120, 0.092), (-0.167, 0.190, 0.124), 
 CHEST = [(-0.105, 0.070, 0.060), (-0.150, 0.150, 0.082), (-0.190, 0.190, 0.098), (-0.255, 0.200, 0.114), (-0.335, 0.200, 0.122), (-0.435, 0.190, 0.124), (-0.53, 0.200, 0.142), (-0.65, 0.240, 0.184), (-0.85, 0.290, 0.240)]
 
 
-def tresses(name, parent, hc, m, n, seed, length=0.74, width=0.0010):
+def tresses(name, parent, hc, m, n, seed, length=0.74, width=0.0010, smooth=0):
     """Very long silver hair in locks: over the cloak behind, down her chest in front. Shape keys: wind, wind2, and nod, turn, tilt,
     which keep the long part hanging still while the head moves."""
     r = np.random.default_rng(seed)
@@ -440,6 +440,8 @@ def tresses(name, parent, hc, m, n, seed, length=0.74, width=0.0010):
             p = x
             Pc.append(x.copy())
         Pc = np.array(Pc)
+        for _ in range(smooth):
+            Pc[1:-1] = (Pc[:-2] + 2 * Pc[1:-1] + Pc[2:]) / 4
         low = np.clip((-0.02 - Pc[:, 2]) / 0.12, 0, 1)[:, None]
         Pc[:, 0] += low[:, 0] * (0.010 * np.sin(u * 9 + ph * 4 + 3 * s_) + 0.005 * np.sin(u * 21 + ph * 9))
         out = -1.0 if front else 1.0

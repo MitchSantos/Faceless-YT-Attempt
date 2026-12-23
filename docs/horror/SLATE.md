@@ -36,6 +36,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 24 | The Truck That Keeps Flashing Its Lights | decision, 2 choices | High Beams / the killer in the backseat, USA (modern legend) | ink violet night, straw and white headlights, one red light (`beams`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
 | 25 | If a Ship Asks You to Carry Her Mail | told | The Flying Dutchman, Cape of Good Hope | bottle green and umber fog, cream sails, one ember red that means "lost" (`varnish`) | staged, tested, in the render queue (Jan 3, 2 pm ET) |
 | 26 | Never Take Off Your Grandpa's Gold Ring | decision, 2 choices | The Dullahan, Ireland | red and violet sunset that turns to ink, one green-yellow lamp that is a face, gold (`gloaming`) | staged, in the render queue (Jan 3, 7 pm ET) |
+| 27 | She Asks If She's Pretty. Both Answers Are Wrong | decision, 2 choices | Kuchisake-onna, Japan (1979) | pink and violet dusk, one red coat, yellow school hats (`tasogare`) | staged, in the render queue (Jan 4, 7 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -373,3 +374,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **End**: Grandpa puts the ring on your finger: "I did the same for your grandma. He wants you now." That is why he never took it off.
 - **The loop**: the last picture is the road at sunset with one small light on it; the first is that light close by.
 - **Colour rule**: gold is the only warm thing after sunset. His light is green.
+
+## 27 She Asks If She's Pretty. Both Answers Are Wrong (story card, decision)
+
+- **Folklore**: Kuchisake-onna, the Slit-Mouthed Woman. The rumour began around the end of 1978 in Gifu and was all over Japan by mid-1979; teachers and parents organised patrols and group walks home, and it died down over the summer holidays. Ways out that children told each other: call her "average", say "pomade", give her candy. Sources: https://www.nippon.com/en/japan-topics/g00789/, https://yokai.jp/en/yokai/kuchisake-onna/kuchisake-onna-1979, https://folklore.usc.edu/?p=17434, https://en.wikipedia.org/wiki/Kuchisake-onna
+- **No gore**: her mouth is a line that opens far too wide, with too many teeth. No wound and no blood.
+- **Ours**: the lamp that decides where she stands, the round mirror on the corner, the coat on the hook, the ending.
+- **Hook**: a woman in a red coat under a street lamp leans down to the lens: "Am I... pretty?"
+- **Choice 1:** yes (wrong) or no (wrong too: the narrator said so). **Choice 2:** run (wrong: she is already round the corner, and the mirror shows it) or say "so-so".
+- **Turn**: nobody has ever told her that. She has to think about it, and you walk.
+- **End**: your mother at the stove has a cold and wears a mask. "How do I look?" Your mother doesn't own a red coat.
+- **Planted early**: the shears behind her back in the first ten seconds; the tilt of the head on "pretty", which the woman at the stove repeats.
+- **The loop**: the last picture is a mask being drawn down by a finger; the first is that mask, on.
+- **Colour rule**: red is hers alone in the street, apart from the satchels, the post box and the coat on the hook.
