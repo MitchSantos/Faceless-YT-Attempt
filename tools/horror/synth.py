@@ -597,6 +597,162 @@ def school_steps(secs=9.6, step=0.40):
     return room(x, 0.9, 2400, 0.25, 18)[:n]
 
 
+def modes(tab, secs, force=1.0, click=0.0, seed=1):
+    """Something solid is struck: every row is (tone, strength, how fast it dies)."""
+    r = np.random.default_rng(seed)
+    t = np.arange(int(SR * secs)) / SR
+    x = sum(g * np.sin(2 * np.pi * f * (1 + 0.012 * r.normal()) * t * (1 + 0.05 * np.exp(-t * 60))) * np.exp(-t * d) for f, g, d in tab)
+    x = x + click * band(r.normal(size=len(t)), 500, 5200) * np.exp(-t * 190)
+    return force * x * np.minimum(1, t / 0.0012)
+
+
+def put(x, y, at, g=1.0):
+    i = int(at * SR)
+    k = min(len(y), len(x) - i)
+    if k > 0:
+        x[i:i + k] += g * y[:k]
+
+
+def shaft(x, wet, secs=2.6, bright=1700, seed=1):
+    """A long low tunnel: the sound runs away, and comes back dull."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    out = []
+    for k in range(2):
+        r = np.random.default_rng(seed + 50 * k)
+        c = np.exp(-2 * np.pi * bright / SR)
+        h = lfilter([1 - c], [1, -c], r.normal(size=n) * (np.exp(-t * 7 / secs) + 0.5 * np.exp(-((t - 0.34 - 0.02 * k) / 0.05) ** 2)) * np.clip((t - 0.012) / 0.006, 0, 1))
+        out.append(fftconvolve(x, h / np.sqrt((h ** 2).sum()))[: len(x)] * wet + x * (1 - 0.6 * wet))
+    return np.stack(out, 1)
+
+
+WALL = [(88, 1.0, 21), (141, 0.70, 26), (233, 0.40, 34), (377, 0.22, 48), (610, 0.12, 70)]
+ROCK = [(61, 1.0, 13), (97, 0.75, 17), (166, 0.42, 24), (290, 0.24, 40), (820, 0.10, 55)]
+PICK = [(1240, 0.55, 42), (2110, 0.42, 60), (3380, 0.22, 85), (410, 0.40, 60), (150, 0.60, 45)]
+
+
+def wall_three():
+    """Three knocks inside a kitchen wall, 0.55 s apart: lath, plaster, a hollow behind it, and cups that answer."""
+    x = np.zeros(int(SR * 2.6))
+    r = np.random.default_rng(5)
+    for k, g in enumerate((0.88, 0.94, 1.0)):
+        put(x, modes(WALL, 0.7, g, 0.30, 3 + k), 0.004 + 0.55 * k)
+        for q in range(7):                                      # china on hooks
+            f = 2300 + 1900 * r.random()
+            put(x, modes([(f, 1, 26), (f * 1.52, 0.5, 38)], 0.3, 0.018 * r.random() * g, 0, 20 + q), 0.03 + 0.55 * k + 0.17 * r.random())
+    return inside(x, 0.42, 2400, 0.30, 7)
+
+
+def rock_three():
+    """The same three knocks, half a mile down: a fist on the mountain from the inside."""
+    x = np.zeros(int(SR * 4.2))
+    for k, g in enumerate((0.86, 0.93, 1.0)):
+        put(x, modes(ROCK, 1.0, g, 0.34, 13 + k), 0.004 + 0.55 * k)
+    return shaft(np.tanh(1.5 * x) / 1.5, 0.42)
+
+
+def rock_taps(secs=9.0, seed=8):
+    """Small hammers somewhere in the rock: two or three at once, never quite in time."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    for who, (step, g, tone) in enumerate(((0.46, 1.0, 1.0), (0.61, 0.55, 1.17), (0.83, 0.38, 0.86))):
+        t = 0.02 + 0.33 * who
+        while t < secs - 0.5:
+            if r.random() < 0.84:
+                put(x, modes([(f * tone, a, d) for f, a, d in PICK], 0.4, g * (0.7 + 0.3 * r.random()), 0.14, int(1e4 * r.random())), t)
+            t += step * (1 + 0.10 * r.normal())
+    return shaft(x, 0.62, 2.8, 1500, 3)
+
+
+def wall_taps(secs=5.6):
+    """Quick light taps in the kitchen wall: 0.31 s apart, a little uneven, as in the picture."""
+    x = np.zeros(int(SR * secs))
+    for k in range(16):
+        put(x, modes([(f * 1.7, a, d * 1.6) for f, a, d in WALL], 0.4, 0.65 + 0.35 * np.sin(k * 1.9) ** 2, 0.35, 60 + k), 0.2 + 0.31 * k + 0.05 * np.sin(k * 2.7))
+    return inside(x, 0.38, 2600, 0.30, 9)
+
+
+def mine_air(secs=14.0):
+    """Half a mile of rock: air that hardly moves, water that finds a way, timber that carries."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    r = np.random.default_rng(31)
+    d = np.zeros(n)
+    for a in np.sort(r.random(9)) * secs:
+        f, q = 700 + 900 * r.random(), np.arange(int(0.09 * SR)) / SR
+        put(d, np.sin(2 * np.pi * f * q * (1 + 3.2 * q)) * np.exp(-q * 42), a, 0.10 + 0.16 * r.random())
+    wet = shaft(d, 0.75, 2.8, 2600, 5)
+    air = wide(lambda q: band(q.normal(size=n), 38, 170) * (1 + 0.25 * np.sin(2 * np.pi * 0.11 * t)) + 0.10 * band(q.normal(size=n), 300, 900) * (1 + 0.4 * np.sin(2 * np.pi * 0.17 * t + 1)))
+    return loop(0.55 * air / np.abs(air).max() + wet)
+
+
+def cave_in(secs=6.4, full=3.25, seed=12):
+    """The roof lets go far behind and runs after us: posts crack one by one, closer and closer, stone over stone; full force after 3.25 s, then it dies down."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    up = np.clip(t / full, 0, 1) ** 1.7 * np.where(t > full, np.exp(-(t - full) / 0.85), 1)
+    x = np.zeros(n)
+    for k in range(9):                                          # the sets go: a sharp crack, and the cap lands
+        a = full * (1 - (1 - (k + 0.3) / 9) ** 1.25)
+        g = 0.25 + 0.75 * (a / full) ** 1.5
+        for q in range(4):
+            put(x, modes([(430 + 260 * r.random(), 0.7, 60), (1150 + 700 * r.random(), 0.5, 95)], 0.25, g * 0.55, 1.1, int(1e4 * r.random())), a + 0.03 * q * r.random())
+        put(x, modes(ROCK, 1.0, g, 0.3, 90 + k), a + 0.12)
+    for a in r.random(330):                                     # stones
+        s = secs * a ** 0.8
+        i = min(n - 1, int(s * SR))
+        f = 90 + 520 * r.random() ** 2
+        put(x, modes([(f, 1.0, 26), (f * 1.83, 0.5, 40), (f * 3.1, 0.25, 60)], 0.35, up[i] * (0.15 + 0.5 * r.random() ** 2), 0.45, int(1e5 * r.random())), s)
+
+    def body(q):
+        w = q.normal(size=n)
+        return up * (1.7 * band(w, 28, 110) + 1.0 * band(w, 110, 520) + 0.35 * band(w, 700, 4200) * (0.5 + 0.5 * np.clip((t - full * 0.6) / 1.0, 0, 1)))
+    b = wide(body, (3, 4))
+    y = shaft(x, 0.45, 2.6, 2400, 6) + 0.85 * b / np.abs(b).max() * 1.3
+    return np.tanh(1.6 * y / np.abs(y).max()) / np.tanh(1.6)
+
+
+def drift_run(secs=5.0, step=0.331, seed=21):
+    """Two men in nailed boots run for their lives: gravel, now and then a sleeper."""
+    n = int(SR * secs)
+    r = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for who, (off, g) in enumerate(((0.05, 1.0), (0.20, 0.72))):
+        a = off
+        while a < secs - 0.25:
+            q = np.arange(int(0.16 * SR)) / SR
+            put(x, band(r.normal(size=len(q)), 900, 6000) * np.exp(-q * 34) * np.minimum(1, q / 0.004) * (0.6 + 0.8 * r.random(len(q)) ** 3), a, 0.75 * g)
+            put(x, modes([(82, 1.0, 40), (150, 0.6, 50)] + ([(330, 0.7, 45), (560, 0.4, 60)] if r.random() < 0.3 else []), 0.3, 0.8 * g, 0.2, int(1e4 * r.random())), a)
+            a += step * (1 + 0.03 * r.normal())
+    return shaft(x, 0.40, 2.0, 2200, 8)
+
+
+def chalk_three():
+    """Three strokes of chalk on a post, 0.42 s apart."""
+    x = np.zeros(int(SR * 1.7))
+    r = np.random.default_rng(2)
+    for k in range(3):
+        q = np.arange(int(0.24 * SR)) / SR
+        put(x, band(r.normal(size=len(q)), 1900, 7600) * np.sin(np.pi * q / 0.24) ** 0.6 * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 96 * q * (1 - 0.8 * q)))), 0.01 + 0.42 * k)
+        put(x, modes([(420, 0.8, 70), (900, 0.4, 90)], 0.2, 1.4, 0.5, k), 0.01 + 0.42 * k)
+    return shaft(x, 0.25, 1.4, 2600, 4)
+
+
+def crust_bite(secs=1.9):
+    """Hard old pastry between the teeth: one break, then chewing, mouth closed."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(14)
+    for a, d, g, m in ((0.02, 0.13, 1.0, 60), (0.55, 0.10, 0.36, 26), (0.95, 0.10, 0.30, 22), (1.36, 0.10, 0.24, 18)):
+        for q in r.random(m):
+            f = 700 + 3200 * r.random() if g > 0.5 else 380 + 1200 * r.random()
+            put(x, modes([(f, 1, 170), (f * 1.6, 0.5, 240)], 0.05, g * (0.2 + 0.8 * r.random() ** 2), 0.8 if g > 0.5 else 0.25, int(1e5 * r.random())), a + d * q)
+    return inside(x, 0.25, 2800, 0.16, 5)
+
+
+MINESET = dict(wall_three=(wall_three, 0.88), rock_three=(rock_three, 0.92), rock_taps=(rock_taps, 0.60), wall_taps=(wall_taps, 0.60), mine_air=(mine_air, 0.50), cave_in=(cave_in, 0.95), drift_run=(drift_run, 0.75), chalk_three=(chalk_three, 0.50), crust_bite=(crust_bite, 0.70))
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -618,7 +774,8 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            save(q, {**ROADSET, **SEASET, **RINGSET, **MASKSET}[q][0](), {**ROADSET, **SEASET, **RINGSET, **MASKSET}[q][1])
+            fn, pk = {**ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET}[q]
+            save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
         save(q, fn(), pk)
