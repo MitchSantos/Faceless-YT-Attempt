@@ -387,3 +387,14 @@ Draft narration (about 95 seconds with both countdowns):
 - **Planted early**: the shears behind her back in the first ten seconds; the tilt of the head on "pretty", which the woman at the stove repeats.
 - **The loop**: the last picture is a mask being drawn down by a finger; the first is that mask, on.
 - **Colour rule**: red is hers alone in the street, apart from the satchels, the post box and the coat on the hook.
+
+## 28 If You Hear Three Knocks in the Wall (story card, told)
+
+- **Folklore**: tommyknockers, the "knockers" of the Cornish tin mines, came to the American mines with the Cornish miners in the 1800s: about two feet tall, big hands, dressed like miners, heard more than seen. Some said their knocking brought down the roof, others that it was a warning. Miners left them the last bite of the pasty. In 1956 a large California mine closed, and the men are said to have asked the owners to leave it open long enough for the tommyknockers to get out (one trade magazine). Sources: https://en.wikipedia.org/wiki/Knocker_(folklore), https://www.legendsofamerica.com/gh-tommyknockers/, https://magazine.cim.org/en/in-search/knock-knock-whos-there/, https://hoover.blogs.archives.gov/2016/09/07/herbert-hoover-and-the-tommyknockers-mythic-gnomes-of-the-mine-shafts
+- **Ours**: the grandfather, the new man who eats the crust, the kitchen wall.
+- **Hook**: three knocks in a kitchen wall at night; the cups on their hooks shake. "If you ever hear three knocks inside your wall... get out of the house."
+- **Turn**: they moved in with the narrator. He leaves them a crust on the ledge. Every night they tap.
+- **End**: tonight the tapping stopped, and the crust is still there. Cut on the silence.
+- **The loop**: the last picture is the first one. The three knocks he is waiting for are the first sound of the film.
+- **Planted early**: the crust on the ledge and the old helmet on its hook are in the first picture.
+- **Colour rule**: brass flame against black rock; the kitchen has a cold window and one warm bulb.

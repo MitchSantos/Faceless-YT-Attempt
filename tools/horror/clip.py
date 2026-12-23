@@ -72,7 +72,7 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
     for n, obs in moving.items():
         P = []
         for o in obs:
-            if o.hide_render or o.data is None or o.type not in ("MESH", "CURVE"):
+            if o.hide_render or o.matrix_world.translation.length > 290 or o.data is None or o.type not in ("MESH", "CURVE"):
                 continue
             d = o.data
             if o.type == "CURVE":
@@ -97,7 +97,7 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
         c, r = (lo + hi) / 2, np.linalg.norm(hi - lo) / 2
         for o, inv, loc, rad, key in solid:
             if LIVE:
-                if o.hide_render:
+                if o.hide_render or o.matrix_world.translation.length > 290:
                     continue
                 inv, loc = o.matrix_world.inverted(), o.matrix_world.translation
             if (np.array(loc) - c)[0:2] @ (np.array(loc) - c)[0:2] > (rad + r + 0.2) ** 2:
@@ -133,7 +133,7 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
             continue
         lo, hi = P.min(0) - 0.02, P.max(0) + 0.02
         for o in moving[b]:
-            if o.hide_render or o.type != "MESH" or len(o.data.polygons) < 4 or len(o.data.polygons) > 60000:
+            if o.hide_render or o.matrix_world.translation.length > 290 or o.type != "MESH" or len(o.data.polygons) < 4 or len(o.data.polygons) > 60000:
                 continue
             k = len(o.data.vertices)
             v = np.empty(k * 3, np.float32)

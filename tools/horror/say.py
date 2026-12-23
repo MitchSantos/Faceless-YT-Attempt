@@ -93,6 +93,45 @@ def tts(text, before, after, voice=None):
     return json.loads(urllib.request.urlopen(r, timeout=180).read())
 
 
+def guess(slug):
+    """Timings without a recording, from the narrators' measured pace: `say.py <slug> --guess`. The scenes can be built and checked with
+    them; the real recording later replaces the file (same words, same marks)."""
+    import re
+    f = OUT / f"{slug}_vo.json"
+    if f.exists() and not json.loads(f.read_text()).get("guess"):
+        sys.exit(f"{f} is a real recording, nothing written")
+    s = importlib.util.spec_from_file_location("ep", HERE / "eps" / f"{slug}.py")
+    m = importlib.util.module_from_spec(s)
+    if not f.exists():                                        # an episode reads its own marks when it loads
+        f.write_text(json.dumps(dict(voice="guess", guess=True, beats=[0.0], marks={}, end=1.0, words=[])))
+    s.loader.exec_module(m)
+    pace = [0, 0.06, 0.13, 0.19, 0.27, 0.35, 0.41, 0.47, 0.56, 0.62, 0.72]
+    t, marks, words = 0.0, {}, []
+    for e in m.EP["say"]:
+        if "hold" in e:
+            marks[e["id"]], marks[e["id"] + "_e"] = round(t, 3), round(t + e["hold"], 3)
+            t += e["hold"]
+            continue
+        t += e.get("pre", 0.0)
+        k = 0.95 / VOICES[e["voice"]][1]["speed"] if e.get("voice") else 1.0
+        t0, ws = t, []
+        for w in e["text"].split():
+            n = len(re.sub(r"\W", "", w))
+            d = 1.10 * k * (pace[min(n, 10)] + 0.07 * max(0, n - 10))
+            ws.append(dict(w=w, s=round(t, 3), e=round(t + d, 3), id=e["id"]))
+            q = re.search(r"(\.\.\.|[.,!?:;])[\"']*$", w)
+            t += d + 1.10 * k * ({",": 0.25, ":": 0.45, ";": 0.4}.get(q.group(1), 0.58) if q else 0.062)
+        marks[e["id"]], marks[e["id"] + "_e"] = round(t0, 3), ws[-1]["e"]
+        for key, phrase in e.get("marks", {}).items():
+            phrase, _, nth = phrase.partition("@")
+            j = [q for q, w in enumerate(ws) if w["w"].strip('".,?!').lower() == phrase.lower()][int(nth or 1) - 1]
+            marks[key] = ws[j]["s"]
+        words += ws
+        t = ws[-1]["e"] + e.get("post", 0.25)
+    f.write_text(json.dumps(dict(voice="guess", guess=True, beats=[0.0], marks=marks, end=round(t, 2), words=words), indent=1))
+    print(slug, "end", round(t, 2), {k: v for k, v in marks.items() if not k.endswith("_e")})
+
+
 def main(slug):
     s = importlib.util.spec_from_file_location("ep", HERE / "eps" / f"{slug}.py")
     m = importlib.util.module_from_spec(s)
@@ -158,4 +197,4 @@ def main(slug):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    (guess if "--guess" in sys.argv else main)(sys.argv[1])
