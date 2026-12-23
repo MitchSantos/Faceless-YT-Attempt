@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/choir",
+ "overlay": "../lamb/eps/choir",
+ "frames": 1707,
+ "end": 71.12,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_94_choir.mp4",
+ "music": "assets/lamb/choir_music.mp3",
+ "rev": 1
+}

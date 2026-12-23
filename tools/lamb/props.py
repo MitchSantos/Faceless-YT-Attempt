@@ -5725,12 +5725,13 @@ def bow_pose(root, u, arrow=1.0):
                 q.hide_render = q.hide_viewport = arrow < 0.5 or root.hide_render
 
 
-def p_arrow(m, rng, W, kit, n, L=0.52):
-    """An arrow along +X, its middle at the origin."""
-    f = W.M("arrowfeather", (0.92, 0.88, 0.80))
-    o = [W.rod((-L / 2, 0, 0), (L / 2 - 0.04, 0, 0), 0.0085, m["wood"], name=n + "_shaft"), W.ball((L / 2 - 0.022, 0, 0), 0.020, m["iron"], scale=(2.0, 0.55, 0.95), seg=16, name=n + "_tip")]
+def p_arrow(m, rng, W, kit, n, L=0.52, big=False):
+    """An arrow along +X, its middle at the origin. big=True: thick, with red feathers, to be seen from afar."""
+    f = W.M("arrowred", (0.80, 0.14, 0.10)) if big else W.M("arrowfeather", (0.92, 0.88, 0.80))
+    k = 2.0 if big else 1.0
+    o = [W.rod((-L / 2, 0, 0), (L / 2 - 0.04, 0, 0), 0.0085 * k, W.M("arrowpale", (0.80, 0.60, 0.34)) if big else m["wood"], name=n + "_shaft"), W.ball((L / 2 - 0.022, 0, 0), 0.020 * k ** 0.6, m["iron"], scale=(2.0, 0.55, 0.95), seg=16, name=n + "_tip")]
     for a in (0.0, 2.094, 4.189):
-        q = kit.box(n + "_fea", (-L / 2 + 0.055, -0.024 * math.sin(a), 0.024 * math.cos(a)), (0.090, 0.006, 0.034), f, 0.003)
+        q = kit.box(n + "_fea", (-L / 2 + 0.055, -0.024 * k * math.sin(a), 0.024 * k * math.cos(a)), (0.090 * k ** 0.6, 0.006 * k, 0.034 * k), f, 0.003)
         q.rotation_euler = (a, 0, 0)
         o.append(q)
     return o
@@ -6015,11 +6016,11 @@ def p_seedling(m, rng, W, kit, n, h=0.16):
     return o + [W.ball(p[-1], 0.013, a, seg=16, name=n + "_tip")]
 
 
-def p_legion(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52):
+def p_legion(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52, cols=None, tag=""):
     """Soldiers with round helmets and spears, row over row. legion_pose() makes them march."""
-    base, sk, robe = [], [(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)], [(0.46, 0.26, 0.20), (0.50, 0.29, 0.22), (0.42, 0.25, 0.22)]
+    base, sk, robe = [], [(0.60, 0.40, 0.26), (0.52, 0.34, 0.22), (0.66, 0.46, 0.31)], list(cols or [(0.46, 0.26, 0.20), (0.50, 0.29, 0.22), (0.42, 0.25, 0.22)])
     for i in range(3):
-        parts, h = W.figure(m, W.M(f"lgr{i}", robe[i]), W.M(f"psk{i}", sk[i]), cloth=None, beard=i == 1, arms="staff")
+        parts, h = W.figure(m, W.M(f"lgr{tag}{i}", robe[i]), W.M(f"psk{i}", sk[i]), cloth=None, beard=i == 1, arms="staff")
         x, y, _ = h["R"]
         parts += [W.rod((x, y - 0.03, 0.02), (x, y - 0.03, 1.50), 0.018, m["wood"], name="pole"), W.cone((x, y - 0.03, 1.57), 0.036, 0.002, 0.16, m["iron"], name="tip", bevel=0)]
         hm = p_helmet(m, rng, W, kit, f"{n}_hm{i}")
@@ -6128,7 +6129,7 @@ def p_armsling(m, rng, W, kit, n, rags=True):
 
 def p_pullrope(m, rng, W, kit, n, r=0.013):
     """A straight rope along +X, one unit long: stretch with sx through its child."""
-    return [W.rod((0, 0, 0), (1.0, 0, 0), r, m["straw"], name=n + "_pull")]
+    return [_tubes(W, n + "_pull", [((0, 0, 0), (1.0, 0, 0), r)], m["straw"], 12)]
 
 
 def pullrope_pose(root, a, b):
@@ -6137,3 +6138,160 @@ def pullrope_pose(root, a, b):
     d = b - a
     for o in root.children:
         o.matrix_local = Matrix.Translation(a) @ d.to_track_quat("X", "Z").to_matrix().to_4x4() @ Matrix.Diagonal((max(1e-3, d.length), 1.0, 1.0, 1.0))
+
+
+def p_scuffle(m, rng, W, kit, n, r=0.62, count=22):
+    """A comic fight: a rolling ball of dust with helmets, spears and hands sticking out of it. scuffle_pose() turns it."""
+    o = []
+    d = W.M("scuffdust", (0.95, 0.90, 0.80), rough=1.0)
+    for k in range(count):
+        z = 1 - 2 * (k + 0.5) / count
+        a, q = 2.39996 * k, math.sqrt(max(0.0, 1 - z * z))
+        b = W.ball((0, 0, 0), 1.0, d, scale=(0.26 * r / 0.62,) * 3, seg=26, name=f"{n}_sc{k:02d}")
+        b["a"], b["q"], b["zz"], b["ph"] = a, q * 0.62 * r / 0.62, z * 0.52 * r / 0.62, rng.random() * 6.28
+        o.append(b)
+    hand, tip = W.M("scuffhand", (0.60, 0.40, 0.26)), m["iron"]
+    for k in range(6):
+        a = 2 * math.pi * k / 6 + 0.3
+        up = 0.15 + 0.75 * rng.random()
+        v = Vector((math.cos(a) * math.cos(up), 0.55 * math.sin(a) * math.cos(up) - 0.25, math.sin(up))).normalized()
+        if k % 2:
+            g = [W.rod(v * 0.35 * r / 0.62, v * 1.10 * r / 0.62, 0.017, m["wood"], name=n + "_scpole"), W.cone(tuple(v * 1.16 * r / 0.62), 0.036, 0.002, 0.15, tip, name=n + "_sctip", bevel=0)]
+            g[1].rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+        else:
+            g = [W.rod(v * 0.40 * r / 0.62, v * 0.92 * r / 0.62, 0.050, W.M("lgrA0" if k == 0 else "lgrC0", (0.30, 0.40, 0.52) if k == 0 else (0.62, 0.48, 0.20)), name=n + "_scarm"), W.ball(tuple(v * 0.97 * r / 0.62), 0.062, hand, name=n + "_schand")]
+        bpy.context.view_layer.update()
+        e = _merge(W, f"{n}_st{k}", g)
+        e["ph"] = rng.random() * 6.28
+        o.append(e)
+    for k, (x, z) in enumerate(((-0.42, 0.55), (0.46, 0.48))):
+        hm = p_helmet(m, rng, W, kit, f"{n}_sh{k}")
+        bpy.context.view_layer.update()
+        e = _merge(W, f"{n}_hl{k}", hm)
+        e["x"], e["z"], e["ph"] = x * r / 0.62, z * r / 0.62, 3.0 * k
+        o.append(e)
+    return o
+
+
+def scuffle_pose(root, t):
+    for o in root.children:
+        b = o.name.split(".")[0].rsplit("_", 1)[-1]
+        if b.startswith("sc") and "q" in o:
+            a = o["a"] + 2.6 * t
+            k = 1.0 + 0.10 * math.sin(9.0 * t + o["ph"])
+            o.location = (o["q"] * math.cos(a) * k, 0.62 * o["q"] * math.sin(a) * k, o["zz"] * k + 0.60)
+        elif b.startswith("st"):
+            o.matrix_local = Matrix.Translation((0, 0, 0.60 + 0.05 * math.sin(11 * t + o["ph"]))) @ Matrix.Rotation(0.28 * math.sin(7.0 * t + o["ph"]), 4, "Y") @ Matrix.Diagonal((1, 1, 1, 1)) @ Matrix.Scale(1.05 + 0.38 * abs(math.sin(5.0 * t + o["ph"])), 4)
+        elif b.startswith("hl"):
+            o.matrix_local = Matrix.Translation((o["x"], -0.30, 0.55 + o["z"] + 0.12 * abs(math.sin(8.0 * t + o["ph"])))) @ Matrix.Rotation(0.5 * math.sin(6.0 * t + o["ph"]), 4, "Y")
+
+
+def p_royalcart(m, rng, W, kit, n, L=1.62):
+    """A travelling carriage behind a horse at the origin (that faces -Y): floor at z = 0.44 from y 0.78 to 0.78 + L, a bench along +X so that two people sit side by side
+    and look out over the low side (-X). Its four wheels turn with roll_wheels()."""
+    wd, gd, gr = W.M("cartwood", (0.42, 0.12, 0.14)), m["gold"], W.M("cartgreen", (0.16, 0.36, 0.26))
+    y0, y1, ym = 0.78, 0.78 + L, 0.78 + L / 2
+    o = [kit.box(n + "_floor", (0, ym, 0.420), (0.80, L, 0.05), wd, 0.012), kit.box(n + "_back", (0.385, ym, 0.70), (0.045, L, 0.54), wd, 0.015), kit.box(n + "_low", (-0.385, ym, 0.495), (0.040, L, 0.13), wd, 0.012),
+         kit.box(n + "_seat", (0.215, ym, 0.555), (0.30, L - 0.10, 0.20), gr, 0.030), kit.box(n + "_front", (0, y0 + 0.02, 0.60), (0.78, 0.045, 0.34), wd, 0.014), kit.box(n + "_rear", (0, y1 - 0.02, 0.60), (0.78, 0.045, 0.34), wd, 0.014)]
+    o += [W.rod((-0.41, y0, z), (-0.41, y1, z), 0.018, gd, name=n + "_trim") for z in (0.435, 0.565)]
+    o += [W.rod((0, y0 + 0.05, 0.44), (0, -0.10, 0.60), 0.026, wd, name=n + "_pole")]
+    for x in (-0.37, 0.37):
+        for y in (y0 + 0.04, y1 - 0.04):
+            o.append(W.rod((x, y, 0.45), (x, y, 1.80), 0.018, gd, name=n + "_post"))
+            o.append(W.ball((x, y, 1.90), 0.036, gd, name=n + "_knob"))
+    o.append(kit.box(n + "_roof", (0, ym, 1.82), (0.92, L + 0.14, 0.05), m["red"], 0.022))
+    tr = []
+    for k in range(int(L / 0.09)):
+        for x in (-0.455, 0.455):
+            tr.append(((x, y0 - 0.03 + 0.09 * (k + 0.5) * (L + 0.06) / (int(L / 0.09) * 0.09), 1.765), (0.012, 0.030, 0.045), None))
+    o.append(_balls(W, n + "_fringe", tr, gd, 12, 8))
+    for i, (x, y) in enumerate(((-0.47, y0 + 0.30), (0.47, y0 + 0.30), (-0.47, y1 - 0.30), (0.47, y1 - 0.30))):
+        parts = [_ring(W, f"{n}_rm{i}", (0, 0, 0), 0.290, 0.030, wd, rot=(0, math.pi / 2, 0), n=44, k=12), W.ball((0, 0, 0), 0.062, gd, scale=(0.8, 1, 1), name=f"{n}_hb{i}")]
+        parts += [W.rod((0, 0, 0), (0, 0.285 * math.cos(a), 0.285 * math.sin(a)), 0.016, gd, name=f"{n}_sp{i}") for a in (2 * math.pi * q / 8 for q in range(8))]
+        bpy.context.view_layer.update()
+        w = _merge(W, f"{n}_roll{i}", parts)
+        w.location = (x, y, 0.320)
+        o.append(w)
+    o += [W.rod((-0.47, y, 0.32), (0.47, y, 0.32), 0.022, wd, name=n + "_axle") for y in (y0 + 0.30, y1 - 0.30)]
+    return o
+
+
+def p_arkrest(m, rng, W, kit, n):
+    """The ark of the covenant set down on two low stone blocks; origin on the ground, its long side along Y."""
+    o = p_covenant(m, rng, W, kit, n)
+    for q in o:
+        q.location.z -= 0.55
+    return o + [kit.box(n + "_stand", (0, y, 0.09), (0.46, 0.14, 0.20), m["sandstone"], 0.02) for y in (-0.17, 0.17)]
+
+
+def p_oxcart(m, rng, W, kit, n):
+    """A new flat cart behind an ox at the origin (that faces -Y): its bed at z = 0.44 from y 0.95 to 2.0. Wheels turn with roll_wheels()."""
+    wd = W.M("newwood", (0.72, 0.50, 0.28))
+    o = [kit.box(n + "_plank", (-0.27 + 0.18 * i, 1.48, 0.42), (0.165, 1.10, 0.045), wd, 0.010) for i in range(4)] + [kit.box(n + "_beam", (0, y, 0.375), (0.74, 0.07, 0.05), wd, 0.010) for y in (1.05, 1.90)]
+    o += [W.rod((x, 0.98, 0.40), (x, -0.20, 0.55), 0.024, wd, name=n + "_shaft") for x in (-0.30, 0.30)] + [W.rod((-0.36, -0.20, 0.56), (0.36, -0.20, 0.56), 0.028, wd, name=n + "_yoke"), W.rod((-0.44, 1.48, 0.33), (0.44, 1.48, 0.33), 0.022, wd, name=n + "_axle")]
+    for i, x in enumerate((-0.44, 0.44)):
+        parts = [_ring(W, f"{n}_rm{i}", (0, 0, 0), 0.295, 0.034, wd, rot=(0, math.pi / 2, 0), n=44, k=12), W.ball((0, 0, 0), 0.066, wd, scale=(0.8, 1, 1), name=f"{n}_hb{i}")]
+        parts += [W.rod((0, 0, 0), (0, 0.29 * math.cos(a), 0.29 * math.sin(a)), 0.020, wd, name=f"{n}_sp{i}") for a in (2 * math.pi * q / 6 for q in range(6))]
+        bpy.context.view_layer.update()
+        w = _merge(W, f"{n}_roll{i}", parts)
+        w.location = (x, 1.48, 0.330)
+        o.append(w)
+    return o
+
+
+def p_palmcrowd(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7)), s=0.80, gap=0.54):
+    """A happy crowd, every one of them with a palm branch. palmcrowd_pose() makes them hop and wave."""
+    base = [_folk(m, W, f"{n}_base{i}", i) for i in range(6)]
+    fr = p_palmfrond(m, rng, W, kit, n + "_fr")
+    bpy.context.view_layer.update()
+    fb, out = _merge(W, f"{n}_frb", fr), []
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            x, ph = (i - (k - 1) / 2) * gap + rng.uniform(-0.04, 0.04), rng.random()
+            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_g{r}{i}")
+            o.location, o.rotation_euler, o.scale = (x, y, 0), (0, 0, rng.uniform(-0.2, 0.2)), (s,) * 3
+            f = _again(fb, f"{n}_f{r}{i}")
+            f.location, f.scale = (x + 0.24 * s, y - 0.10, 0.80 * s), (s * 1.05,) * 3
+            f["fz"] = 0.80 * s
+            for q in (o, f):
+                q["ph"] = ph
+                out.append(q)
+    return out
+
+
+def palmcrowd_pose(root, t, cheer=1.0):
+    for o in root.children:
+        if "ph" in o:
+            z = 0.09 * cheer * abs(math.sin(t * 7.0 + 6 * o["ph"]))
+            if "fz" in o:
+                o.location.z = o["fz"] + z
+                o.rotation_euler = (0, 0.15 + 0.45 * cheer * math.sin(t * 5.0 + 6 * o["ph"]), 0)
+            else:
+                o.location.z = z
+
+
+def p_coatroad(m, rng, W, kit, n, count=9, L=2.6):
+    """Coats spread out on the road along X, flat, in many colours."""
+    cols = ((0.66, 0.24, 0.20), (0.24, 0.42, 0.58), (0.84, 0.62, 0.26), (0.36, 0.50, 0.32), (0.56, 0.32, 0.50), (0.88, 0.80, 0.66))
+    o = []
+    for i in range(count):
+        x, y, a = -L / 2 + L * (i + 0.5) / count, 0.16 * math.sin(2.7 * i), 0.5 * math.sin(1.9 * i)
+        c, z = W.M(f"rcoat{i % 6}", cols[i % 6], rough=1.0), 0.012 + 0.006 * (i % 3)
+        g = [kit.box(f"{n}_ct{i}", (0, 0, 0), (0.40, 0.52, 0.022), c, 0.010)] + [kit.box(f"{n}_cs{i}", (sx * 0.27, 0.14, 0), (0.24, 0.17, 0.022), c, 0.010) for sx in (-1, 1)]
+        for q, dx in zip(g[1:], (-1, 1)):
+            q.rotation_euler = (0, 0, -0.35 * dx)
+        bpy.context.view_layer.update()
+        e = _merge(W, f"{n}_coat{i}", g)
+        e.location, e.rotation_euler = (x, y, z), (0, 0, a)
+        o.append(e)
+    return o
+
+
+def p_hitchpost(m, rng, W, kit, n):
+    """A post with a ring, and a short rope going from it to -X."""
+    return [W.rod((0, 0, 0), (0, 0, 0.82), 0.045, m["wood"], name=n + "_post"), _ring(W, n + "_ring", (0, -0.05, 0.66), 0.045, 0.010, m["iron"], rot=(math.pi / 2, 0, 0)), _tubes(W, n + "_rope", [((-0.62 * i / 8, -0.05, 0.66 - 0.16 * math.sin(math.pi * i / 8)), (-0.62 * (i + 1) / 8, -0.05, 0.66 - 0.16 * math.sin(math.pi * (i + 1) / 8)), 0.011) for i in range(8)], m["straw"], 10)]
+
+
+def p_plinth(m, rng, W, kit, n, w=0.86, d=0.66, h=0.22):
+    """The low stone block a statue stands on."""
+    return [kit.box(n + "_plinth", (0, 0, h / 2), (w, d, h), m["sandstone"], 0.02)]

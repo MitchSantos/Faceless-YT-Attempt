@@ -41,7 +41,7 @@ def woman(t, n, x, y, face, **ch):
 
 def women(t, **ch):
     """All of them in the room, each in something she made."""
-    return woman(t, "w1", -0.78, 0.72, 0.35, **ch) + woman(t, "w2", 0.0, 1.02, 0.0, **ch) + woman(t, "w3", 0.80, 0.70, -0.35, **ch) + woman(t, "kid", 0.42, 0.62, -0.20, **ch)
+    return woman(t, "w1", -0.78, 0.72, 0.35, **ch) + woman(t, "w2", 0.0, 1.02, 0.0, **ch) + woman(t, "w3", 0.90, 0.72, -0.35, **ch) + woman(t, "kid", 0.40, 0.55, -0.15, **ch)
 
 
 EP = dict(

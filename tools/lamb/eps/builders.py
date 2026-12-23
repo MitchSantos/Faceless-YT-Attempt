@@ -44,7 +44,7 @@ def dig(a, n, z0=-0.02, dz=-0.028, grow=True):
 
 EP = dict(
     slug="builders", title="TWO HOUSES, ONE STORM", ref="Matthew 7",
-    verse=["\u201cAnd the rain descended,", "and the floods came, and the winds blew,", "and it fell not.\u201d"],
+    verse=["\u201cAnd the rain descended,", "and the floods came, and the winds blew,", "\u2026and it fell not.\u201d"],
     verse_ref="MATTHEW 7:25 (KJV)",
     vo=dict(
         text=("Two men built two houses. Only one is still standing.\n"

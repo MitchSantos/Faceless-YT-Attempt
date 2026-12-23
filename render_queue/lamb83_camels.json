@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/camels",
+ "overlay": "../lamb/eps/camels",
+ "frames": 2042,
+ "end": 85.1,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_83_camels.mp4",
+ "music": "assets/lamb/camels_music.mp3",
+ "rev": 1
+}

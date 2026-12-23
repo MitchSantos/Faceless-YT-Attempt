@@ -36,7 +36,7 @@ def men(t):
 
 
 def pit(t):
-    return thing(t, "cis", 0.0, 0.0, 0.0, 1.0, TOP) + thing(t, "mudP", 0.0, 0.10, 0.0, 1.0, 0.055)
+    return thing(t, "cis", 0.0, 0.0, 0.0, 1.0, TOP) + thing(t, "mudP", 0.0, 0.12, 0.0, 1.0, 0.075)
 
 
 def jer(t, x, y, face, **ch):
