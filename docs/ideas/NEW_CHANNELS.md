@@ -5,7 +5,7 @@ Noted Dec 23, 2026. Nothing here starts before the three running channels (CuboL
 | Idea | Status |
 |---|---|
 | Pause game (obstacle course, pause to survive) | test video being made, no channel |
-| Pocket Finance revival | planned, see task list |
+| Pocket Finance revival | concept below, after the three channels are stocked |
 | Battles | feasible, pinned |
 | History (places and odd facts) | feasible, pinned |
 
@@ -26,7 +26,7 @@ What wins is **one clever trick** ("what a perfect ambush looks like"), not the 
 
 **Can we make it?** Tested:
 - Real terrain of Cannae loaded from the open elevation tiles on Amazon. Coastlines and rivers from Natural Earth (public domain).
-- 5,700 single figures on that ground: about 30 seconds a picture at 540x960 while four other renders were running on the same four cores.
+- 5,700 single figures on that ground: about 30 seconds a picture at 540x960 while four other renders were running on the same four cores (docs/ideas/battle_test.jpg, simple stand-in figures).
 - Labels and arrows: our own overlay is enough. Remotion would work too (free for individuals and companies of up to three people, https://www.remotion.dev/docs/license), but it does flat graphics, not the armies.
 
 **Interactive version:** "You are Hannibal. 5 seconds. Where do you put your weakest men?" Our decision-and-rewind format from Nightmare Minutes fits as it is.
@@ -51,6 +51,15 @@ Others: Stonehenge, the last guillotine, Ponce de Leon, Pompeii, the Colosseum's
 **Look:** the place as a cutaway model that opens, fills with people and water, and turns back into the ruin of today.
 
 **Risk:** the most copied kind of AI channel. YouTube does not pay for mass-produced, templated videos ("inauthentic content"). Our protection is models built for each video, real sources named in the description and a voice with an opinion.
+
+## 3. Pocket Finance revival (@pocketfinances)
+
+44 old Shorts, 4,663 views together, middle one 31. Best: a 527-view one, US debt ceiling 458, emergency fund 448, dividends 442, money mistakes 420, election and economy 413. All 12 crypto videos: 5 to 76 views. So basics and "what does this news do to my money" work there, coin talk does not.
+
+- **Look:** everything comes out of a pocket. Two hands pull a coin, a receipt or a key from a pair of jeans, and the idea unfolds on the table: a loaf that shrinks every year for inflation, coins that stack themselves for compound interest. No stock footage.
+- **Weekly news Short:** three headlines, one object each, and what it means for savings, stocks or crypto. Numbers only from the original source (Fed, SEC, Congress), checked the same day. No advice, no price predictions.
+- Old videos stay up.
+- Needs: its own YouTube login and the bigger voice plan.
 
 ## Advice
 
