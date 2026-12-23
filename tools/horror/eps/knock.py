@@ -181,7 +181,7 @@ def animate(st, f):
         st.shop.flip(*sign(T, t))
         turn = ease(t, T("lock+0.02"), T("lock+0.30")) - ease(t, T("w2_e-0.16"), T("w2_e-0.02")) if w in ("lock", "stare", "unlock") else 0.0
         st.shop.turn.rotation_euler.y = PI / 2 * turn
-        st.m["mirror"].default_value = 0.62 if w == "in2" and t < T("got2+1.12") else 0.04 if w in ("sign", "flip") else 0.075
+        st.m["mirror"].default_value = 0.62 if w == "in2" and t < T("got2+1.12") else 0.04 if w in ("sign", "flip") else 0.012 if w in ("stops", "sunrise") else 0.075    # half open, the door would mirror a shelf into the forest
     for k in range(3):
         st.area[k].data.energy = 0
     # ---- where they are
