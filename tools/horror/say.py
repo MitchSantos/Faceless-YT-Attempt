@@ -47,6 +47,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "gramps": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.36, "similarity_boost": 0.8, "style": 0.40, "speed": 0.88}),     # an old man who means it
           "grampst": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.45, "speed": 0.95}),    # the same man, on the telephone, afraid
           "grampsh": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.58, "similarity_boost": 0.8, "style": 0.12, "speed": 0.78}),    # his voice, out of the wrong head
+          "yuki": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.50, "similarity_boost": 0.8, "style": 0.20, "speed": 0.74}),       # quiet, close, without any warmth
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
 FX = {"mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
@@ -74,6 +75,7 @@ FX = {"mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,a
       "dad": "highpass=f=420,lowpass=f=3100,acompressor=threshold=0.05:ratio=6,acrusher=bits=11:mode=log:mix=0.25,volume=1.7",
       "mamm": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=120,treble=g=2:f=4200,vibrato=f=5.6:d=0.045,aecho=0.9:0.35:17|33:0.14|0.07,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "mamm2": "asetrate=44100*0.87,aresample=44100,atempo=1.149425,highpass=f=100,treble=g=2:f=4200,vibrato=f=4.8:d=0.05,aecho=0.9:0.5:41|97|180:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
+      "yuki": "highpass=f=170,treble=g=5:f=6000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.38:41|83|167:0.20|0.14|0.09,volume=1.30",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "kalli": "asetrate=44100*1.22,aresample=44100,atempo=0.819672,highpass=f=170,treble=g=3:f=4200,aecho=0.9:0.4:13|27:0.22|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}

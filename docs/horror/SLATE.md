@@ -411,3 +411,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is the first one; the doors you were told about are the first sound of the film.
 - **Colour rule**: cold blue-green tube light everywhere, warm light only in the green train, red only on the hat.
 - **Wording**: "years ago" for the end of the real train (sources differ between 1995 and 1996); the saying about Kymlinge as a saying.
+
+## 30 I Promised Her I'd Never Tell Anyone (story card, told)
+
+- **Folklore**: Yuki-onna, the woman in the snow, from Lafcadio Hearn's "Kwaidan" (1904), a story he says a farmer of Musashi province told him. Two woodcutters, Mosaku (old) and Minokichi (eighteen), sleep in a ferryman's hut in a snowstorm. A woman in white breathes on the old man, spares the young one, and forbids him to tell. He marries O-Yuki, they have ten children, she does not age, he tells her one night while she sews by a paper lamp: "It was I!" She spares him for the sake of the children and turns into white mist. Sources: https://gutenberg.org/cache/epub/1210/pg1210-images.html, https://sacred-texts.com/shi/kwaidan/kwai12.htm, https://www.loa.org/news-and-views/1564-lafcadio-hearn-yuki-onna/
+- **Ours**: the red umbrella, the cold tea that freezes over, her sleeve before her mouth so that her breath does not touch the children, "Thank them. Not me.", the thirty years after, and the last line.
+- **Hook**: a woman in white bends over a sleeping man and breathes on him. "I promised I would never tell anyone this." Then she looks at us.
+- **Turn**: "Her name was Yuki. It means snow."
+- **Fair clues**: the name, the snowflakes on her kimono, she sits as far from the fire as the room allows, the tea, the same face in four seasons.
+- **End**: the children kept him alive, and the children have moved away. "And I just told you." The door slides open by itself.
+- **The loop**: her breath turns the picture white; the first picture comes out of the white, and the man on the floor is old.
+- **Colour rule**: no colour in the snow. Red only on her as a wife (umbrella, sash, thread, hairpin); when she is gone the sash lies on the floor.
+- **Gentle**: nobody is hurt on screen; the old man looks asleep under the snow.

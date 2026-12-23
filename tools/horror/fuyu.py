@@ -16,6 +16,7 @@ import eire as E
 import hag as H
 import iwate as J
 import rider as R
+import station as Q
 import timber as W
 import umi as U
 import village as V
@@ -204,8 +205,14 @@ class Yuki(R.Girl):
         for e in self.head.children_recursive:                  # larger eyes, a little narrower
             if e.type == "EMPTY" and e.name.startswith(("w_eye", "h_eye")):
                 e.scale = (1.10, 1.02, 1.04)
+        self.jaw, self.msm, self.mop = Q.speech(self.head, self.hc)
         self.who = "wife"
         self.dressed("wife"), self.gone()
+
+    def look(self, yaw=0.0, pitch=0.0, lids=1.0, mouth=0.0, jaw=0.0):
+        super().look(yaw, pitch, lids, mouth)
+        self.jaw.value = self.mop.value = jaw
+        self.msm.value = mouth
 
     def dressed(self, who, hair=None):
         self.who = who
@@ -553,9 +560,9 @@ class Row:
             self.quilts.append(A.ball("w_pillow", (x, -1.90, 0.040), (0.150, 0.095, 0.040), m["cream"], None, 28))
         self.folded = []
         for j in range(10):
-            x, z = -1.95 + 0.62 * (j // 3), 0.07 + 0.125 * (j % 3)
+            x, z = -0.75 + 0.62 * (j // 3), 0.07 + 0.125 * (j % 3)
             if j == 9:
-                x, z = -1.95 + 0.62 * 3, 0.07
+                x, z = -0.75 + 0.62 * 3, 0.07
             self.folded.append(V.box("w_fold", (x, -1.92, z), (0.52, 0.40, 0.118), m[cols[j]], 0.045))
         self.set(0)
 

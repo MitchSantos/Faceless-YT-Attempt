@@ -318,6 +318,25 @@ def larch(a):
     return grain(vignette(a + np.array([0.002, 0.005, 0.012]), 0.34), 0.026, 9)
 
 
+def snowblind(a):
+    """A white fear: everything pale burns out and spills over, the dark is blue and thin, and nothing has a colour but what is red."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.55 * np.clip(glow - 0.40, 0, 1) * np.array([0.90, 1.00, 1.12])
+    lum = a.mean(2, keepdims=True)
+    red = np.clip((a[..., :1] - 2.1 * np.maximum(a[..., 1:2], a[..., 2:])) * 6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 3.0, 0, 1) * (1 - red)
+    m = np.clip(lum * 1.6, 0, 1)
+    cool = np.array([0.84, 0.97, 1.20]) * (1 - m) + np.array([0.95, 1.00, 1.05]) * m
+    a = (lum + (a - lum) * (0.62 + 0.14 * warm + 0.62 * red)) * (cool * (1 - warm) * (1 - red) + np.array([1.03, 0.98, 0.90]) * warm + np.array([1.12, 0.92, 0.90]) * red)
+    a = np.clip(a, 0, None)
+    a = a + 0.12 * (a - 0.40) * np.clip(1 - np.abs(a - 0.45) * 1.7, 0, 1)
+    return grain(vignette(a + np.array([0.010, 0.014, 0.024]), 0.24), 0.026, 9)
+
+
 def brass(a):
     """Half a mile under the ground: soot black, stone the colour of cold ash, and a brass flame that lets everything near it glow."""
     small = a[::8, ::8]
