@@ -170,7 +170,7 @@ Story 1: arms jam. Story 2: telegraph. "NINGUÉM TEM CERTEZA". Counter "ANOS". E
 Facts: tardigrades, ≈ half a millimetre. In 2007 they spent 10 days in open space, dry and curled up; most survived the
 vacuum (most of those without shade from the sun's UV did not). Others were thawed after 30 years frozen and laid eggs.
 Sources: https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space, https://en.wikipedia.org/wiki/Tardigrades_in_space, https://www.scientificamerican.com/blog/artful-amoeba/water-bears-frozen-during-the-reagan-administration-wake-up-and-lay-eggs/
-(size: check in an encyclopedia entry before use.)
+Size: most are 0.3 to 0.5 mm long (checked: https://www.wikipedia.org/wiki/Water_bear, https://www.biokids.umich.edu/critters/Hypsibius_dujardini).
 Beats: hook: a chubby thing with 8 legs waves from outside a space station, no suit. It dries into a little barrel. Counter
 "DIAS NO ESPAÇO". Back home: one drop of water, it walks. Then ice: 30 years. End: it lives in the moss near you.
 
