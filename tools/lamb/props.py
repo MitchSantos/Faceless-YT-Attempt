@@ -4413,3 +4413,16 @@ def p_decree(m, rng, W, kit, n):
     o += [W.rod((-0.195, 0, z), (0.195, 0, z), 0.020, m["chestwood"], name=n + "_rod") for z in (-0.23, 0.23)]
     o += [kit.box(n + "_line", (0.0 if i else 0.0, -0.009, 0.15 - 0.045 * i), (0.24 if i % 3 != 2 else 0.17, 0.006, 0.013), m["tabline"], 0.0) for i in range(6)]
     return o + [W.ball((0.09, -0.012, -0.155), 0.036, m["red"], scale=(1, 0.35, 1), seg=20, name=n + "_seal")]
+
+
+# ---------------------------------------------------------------- the lost coin
+def p_plaintable(m, rng, W, kit, n, L=1.5, w=0.50, h=0.44):
+    """A bare wooden table: two planks, four legs, a strip of cloth across the middle."""
+    o = [kit.box(n + "_plank", (0, sy * w / 4, h - 0.025), (L, w / 2 - 0.006, 0.05), m["plank"], 0.012) for sy in (-1, 1)]
+    o += [kit.box(n + "_leg", (sx * (L / 2 - 0.09), sy * (w / 2 - 0.07), (h - 0.05) / 2), (0.07, 0.07, h - 0.05), m["chestwood"], 0.012) for sx in (-1, 1) for sy in (-1, 1)]
+    return o + [kit.box(n + "_apron", (0, -w / 2 + 0.07, h - 0.085), (L - 0.24, 0.03, 0.07), m["chestwood"], 0.006)]
+
+
+def p_floorslab(m, rng, W, kit, n, w=4.4, d=2.6):
+    """A trodden clay floor that runs on towards us from the open front of a house."""
+    return [kit.box(n + "_floor", (0, 0, 0.004), (w, d, 0.03), m["wall2"], 0.01)]
