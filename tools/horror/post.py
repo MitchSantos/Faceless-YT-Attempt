@@ -337,6 +337,25 @@ def brass(a):
     return grain(vignette(a + np.array([0.006, 0.008, 0.013]), 0.36), 0.030, 9)
 
 
+def tunnel(a):
+    """The last metro: steel that is almost blue, tiles under tube light, black where the rails go. Only what is painted green has a warm light inside."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.40 * np.clip(glow - 0.40, 0, 1) * np.array([0.98, 1.04, 1.04])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 3.4, 0, 1)
+    cool = np.array([0.84, 1.00, 1.16]) * (1 - m) + np.array([0.95, 1.02, 1.05]) * m
+    a = (lum + (a - lum) * (0.86 + 0.24 * warm)) * (cool * (1 - warm) + np.array([1.05, 0.98, 0.88]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.16 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.008, 0.013]), 0.40), 0.028, 9)
+
+
 def umi(a):
     """A black sea in the fog: ink with a little green in it, one lantern the colour of persimmons, and fire that is cold."""
     small = a[::8, ::8]
