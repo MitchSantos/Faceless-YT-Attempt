@@ -15,9 +15,9 @@ ends with "PRÓXIMO: <title of the next one>". Use ONLY the facts listed for an 
 | 67 | qrcode | E SE RASGAR / O QR CODE? |
 | 68 | gato | POR QUE O GATO / CAI DE PÉ? |
 | 69 | pimenta | POR QUE A PIMENTA / ARDE? |
-| 70 | atomo | QUANTO VAZIO TEM / DENTRO DE VOCÊ? |
+| 70 | atomo | QUANTO DE VOCÊ / É VAZIO? |
 | 71 | besouro | E SE VOCÊ TIVESSE / FORÇA DE BESOURO? |
-| 72 | toque | COMO A TELA SENTE / O SEU DEDO? |
+| 72 | toque | COMO O CELULAR / SENTE SEU DEDO? |
 | 73 | cebola | POR QUE A CEBOLA / FAZ CHORAR? |
 | 74 | nascer | 16 AMANHECERES / NO MESMO DIA? |
 | 75 | soluco | O SOLUÇO QUE / DUROU 68 ANOS |
