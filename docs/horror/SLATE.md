@@ -398,3 +398,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is the first one. The three knocks he is waiting for are the first sound of the film.
 - **Planted early**: the crust on the ledge and the old helmet on its hook are in the first picture.
 - **Colour rule**: brass flame against black rock; the kitchen has a cold window and one warm bulb.
+
+## 29 Never Get On the Silver Train (story card, decision)
+
+- **Folklore**: Silverpilen, "the silver arrow", Stockholm. A real test train of the metro, eight aluminium cars from 1965 that were never painted, while every other train was green. It ran now and then until the nineties. People said it came after midnight, and that whoever got on never got off, or got off years later. Kymlinge is a real station shell on the blue line, built and never opened; the saying goes that only the dead get off there. Sources: https://en.wikipedia.org/wiki/The_Silver_Train_of_Stockholm, https://www.atlasobscura.com/articles/4245, https://atlasobscura.com/places/kymlinge-metro-station, https://www.mentalfloss.com/culture/folklore-mythology/legend-silverpilen-stockholm-ghost-train, https://worldatlas.com/articles/the-ghost-train-of-the-stockholm-metro.html
+- **Ours**: the passengers, the newspaper, the old lady, both choices and the ending.
+- **Hook**: silver doors slide open, seven people sit there without moving. "Never get on the silver one." At "silver" every head turns to us.
+- **Choice 1**: GET ON / WAIT. Get on: it does not stop, and the man across from you reads today's paper, March 9, 1968.
+- **Choice 2**: GET OFF / STAY ON, at Kymlinge. Get off: there are no stairs, the way up is a brick wall, and then a white light comes down the tunnel.
+- **Fair clue**: the green train that saves you is full of the same people (red hat, yellow coat, plaid shirt with the newspaper, the old lady).
+- **End**: you stay, they all walk out "as if they were home". The old lady lets go of your sleeve: "Not yet, dear." Then the silver train that was scrapped years ago stands behind you, doors shut.
+- **The loop**: the last picture is the first one; the doors you were told about are the first sound of the film.
+- **Colour rule**: cold blue-green tube light everywhere, warm light only in the green train, red only on the hat.
+- **Wording**: "years ago" for the end of the real train (sources differ between 1995 and 1996); the saying about Kymlinge as a saying.

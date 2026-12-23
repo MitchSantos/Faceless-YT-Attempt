@@ -750,6 +750,134 @@ def crust_bite(secs=1.9):
     return inside(x, 0.25, 2800, 0.16, 5)
 
 
+HALL = [(196, 0.30, 14), (311, 0.26, 17), (523, 0.20, 22), (880, 0.12, 30)]
+
+
+def tube_hum(t, base=100.0, k=1.0):
+    """Old light tubes: the mains and its family, a little out of step."""
+    return sum(a * np.sin(2 * np.pi * base * h * t + p + 0.25 * np.sin(2 * np.pi * (0.13 + 0.05 * h) * t)) for h, a, p in ((1, 1.0, 0), (2, 0.55, 1), (3, 0.22, 2), (6, 0.13, 0.4), (12, 0.05, 1.1), (25, 0.018 * k, 0.7)))
+
+
+def metro_hall(secs=14.0):
+    """A tiled station after midnight: tubes that hum, air from the tunnel, one drip."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    d = np.zeros(n)
+    for a in (2.7, 8.9):
+        q = np.arange(int(0.08 * SR)) / SR
+        put(d, np.sin(2 * np.pi * 980 * q * (1 + 3 * q)) * np.exp(-q * 45), a, 0.10)
+    air = wide(lambda q: band(q.normal(size=n), 45, 210) * (1 + 0.35 * np.sin(2 * np.pi * t / 7.0)) + 0.16 * band(q.normal(size=n), 350, 1300) * (1 + 0.5 * np.sin(2 * np.pi * t / 14.0 + 1)))
+    return loop(0.60 * air / np.abs(air).max() + 0.12 * tube_hum(t)[:, None] + shaft(d, 0.8, 2.8, 3200, 5))
+
+
+def leaf_doors(shut=False, secs=1.5, seed=14):
+    """Two door leaves moved by air: the valve, the rollers, the rubber edges (shut) or the stops (open)."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    go = np.clip(t / 0.05, 0, 1) * np.clip((0.78 - t) / 0.12, 0, 1)
+    x = 0.50 * band(r.normal(size=n), 2200, 9000) * np.exp(-np.abs(t - 0.06) * 7) + 0.34 * band(r.normal(size=n), 180, 900) * go * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * t)) + 0.10 * band(r.normal(size=n), 1200, 3000) * go
+    for k, a in enumerate((0.655, 0.690) if shut else (0.690, 0.735)):
+        put(x, modes([(74, 1.0, 26), (131, 0.7, 34), (242, 0.35, 50), (610, 0.12, 80)] if shut else [(118, 0.8, 38), (330, 0.5, 60), (740, 0.3, 80), (1650, 0.12, 110)], 0.5, 1.15 if shut else 0.75, 0.18, seed + k), a)
+    if shut:
+        x += 0.42 * band(r.normal(size=n), 1500, 7000) * np.clip((t - 0.80) / 0.02, 0, 1) * np.exp(-np.clip(t - 0.80, 0, 9) * 9)
+    return inside(x, 0.55, 3800, 0.34, 6)
+
+
+def rail_pairs(n, times, g, seed=3):
+    """The wheels of a bogie over a joint: da-dunk."""
+    x = np.zeros(n)
+    for k, a in enumerate(times):
+        for d, q in ((0.0, 0.85), (0.115, 1.0)):
+            put(x, modes([(57, 1.0, 20), (104, 0.6, 30), (212, 0.25, 45), (930, 0.05, 70)], 0.4, g * q * (0.9 + 0.1 * np.sin(k * 2.1)), 0.22, seed + k), a + d)
+    return x
+
+
+def metro_ride(secs=9.6):
+    """Inside, at speed: iron rolling under the floor, joints every 1.2 s, a motor that sings, a pane that rattles."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    roll = wide(lambda q: band(q.normal(size=n), 34, 150) + 0.42 * band(q.normal(size=n), 150, 620) * (1 + 0.2 * np.sin(2 * np.pi * t / 2.4)) + 0.05 * band(q.normal(size=n), 2000, 6000))
+    sing = 0.050 * np.sin(2 * np.pi * 415 * t + 1.6 * np.sin(2 * np.pi * t / 4.8)) + 0.032 * np.sin(2 * np.pi * 622 * t + 1.3 * np.sin(2 * np.pi * t / 3.2))
+    pane = 0.05 * band(np.random.default_rng(8).normal(size=n), 1500, 3400) * (np.sin(2 * np.pi * 17 * t) > 0.6) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 4.8))
+    j = rail_pairs(n, np.arange(0.35, secs + 0.9, 1.2), 0.62)
+    return loop(0.62 * roll / np.abs(roll).max() + (sing + pane)[:, None] + inside(j, 0.25, 1500, 0.25, 4)[:n])
+
+
+def metro_in(secs=6.2, stop=4.6):
+    """A train comes out of the tunnel and stops at the platform: first the air, then the iron, the brakes at the end, and a sigh."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    v = np.clip((stop - t) / 2.6, 0, 1) ** 0.75                 # speed
+    near = np.clip(t / 2.6, 0, 1) ** 2.2
+    k = near * np.clip(v * 1.5, 0, 1)
+    body = wide(lambda q: k * (1.0 * band(q.normal(size=n), 32, 140) + 0.7 * band(q.normal(size=n), 140, 800) + 0.16 * band(q.normal(size=n), 1500, 6000)) + 0.35 * np.clip(t / 1.5, 0, 1) * v * band(q.normal(size=n), 90, 420))
+    ph = 2 * np.pi * np.cumsum(170 + 520 * v) / SR
+    x = 0.12 * k * (np.sin(ph) + 0.5 * np.sin(1.5 * ph))
+    sq = np.clip((t - stop + 1.25) / 0.5, 0, 1) * np.clip((stop - t) / 0.10, 0, 1)
+    ph = 2 * np.pi * np.cumsum(2350 - 420 * np.clip((t - stop + 1.25) / 1.25, 0, 1) + 14 * np.sin(2 * np.pi * 31 * t)) / SR
+    x += 0.055 * sq * (np.sin(ph) + 0.6 * np.sin(1.337 * ph) + 0.4 * np.sin(1.92 * ph)) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t))
+    a, js = 0.8, []
+    while a < stop - 0.4:
+        js.append(a)
+        a += 0.30 / max(0.25, v[int(a * SR)])
+    x += rail_pairs(n, js, 0.5, 40) * np.clip(near * 1.2, 0, 1)
+    put(x, modes([(66, 1.0, 14), (120, 0.6, 20), (260, 0.2, 40)], 0.7, 0.5, 0.1, 9), stop - 0.02)
+    r = np.random.default_rng(77)
+    x += 0.16 * band(r.normal(size=n), 1800, 8000) * np.clip((t - stop - 0.18) / 0.03, 0, 1) * np.exp(-np.clip(t - stop - 0.18, 0, 9) * 3.4)
+    return shaft(x, 0.45, 2.6, 2600, 11) + 0.85 * body / np.abs(body).max()
+
+
+def metro_out(secs=7.0):
+    """And one that leaves: the motors climb, the joints come faster, the tunnel swallows it."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    v = np.clip(t / 4.2, 0, 1) ** 0.9
+    far = np.exp(-np.clip(t - 2.4, 0, 99) / 1.25)
+    k = np.clip(t / 0.25, 0, 1) * (0.25 + 0.75 * np.clip(t / 1.8, 0, 1)) * far
+    body = wide(lambda q: k * (1.0 * band(q.normal(size=n), 32, 140) + 0.6 * band(q.normal(size=n), 140, 700) + 0.10 * band(q.normal(size=n), 1500, 5000)))
+    ph = 2 * np.pi * np.cumsum(120 + 640 * v) / SR
+    x = 0.17 * k * (np.sin(ph) + 0.5 * np.sin(1.5 * ph) + 0.25 * np.sin(2 * ph))
+    a, js = 0.9, []
+    while a < secs - 0.6:
+        js.append(a)
+        a += 0.32 / max(0.2, v[int(a * SR)])
+    x += rail_pairs(n, js, 0.55, 60) * far
+    return shaft(x, 0.5, 2.8, 2200, 12) + 0.85 * body / np.abs(body).max()
+
+
+def metro_idle(secs=8.0):
+    """A train that stands with its lights on: the converter, warm air, a relay now and then."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    x = 0.20 * tube_hum(t, 50.0, 0.2) + 0.05 * np.sin(2 * np.pi * 400 * t + 0.6 * np.sin(2 * np.pi * t / 4)) + 0.03 * np.sin(2 * np.pi * 801 * t)
+    air = wide(lambda q: band(q.normal(size=n), 120, 900) + 0.3 * band(q.normal(size=n), 900, 3500))
+    put(x, modes([(1300, 0.3, 90), (420, 0.3, 60)], 0.2, 0.22, 0.3, 4), 5.3)
+    return loop(x[:, None] + 0.34 * air / np.abs(air).max())
+
+
+def tube_out(secs=1.6):
+    """A light tube dies: tink, a flutter, tink."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.10 * tube_hum(t, 100, 3) * (np.sin(2 * np.pi * 21 * t) > 0.2) * np.clip((0.34 - t) / 0.02, 0, 1)
+    for a, g in ((0.0, 0.8), (0.17, 0.35), (0.35, 1.0)):
+        put(x, modes([(2650, 0.5, 34), (4120, 0.35, 48), (6700, 0.2, 70), (180, 0.5, 60)], 0.4, g, 0.35, int(100 * a) + 3), a + 0.002)
+    return shaft(x, 0.4, 2.2, 5000, 8)
+
+
+def news_down(secs=1.5, seed=17):
+    """A big newspaper is lowered: dry creases, one after the other."""
+    n = int(SR * secs)
+    r = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for a in np.concatenate([0.05 + 0.75 * r.random(70) ** 0.8, 0.95 + 0.25 * r.random(14)]):
+        q = np.arange(int(0.03 * SR)) / SR
+        put(x, band(r.normal(size=len(q)), 1100 + 1500 * r.random(), 7500) * np.exp(-q * (110 + 160 * r.random())) * np.minimum(1, q / 0.0008), a, (0.2 + 0.8 * r.random() ** 2) * np.sin(np.pi * min(1, (a + 0.15) / 1.4)))
+    return inside(x, 0.35, 4500, 0.22, 6)
+
+
+METROSET = dict(news_down=(news_down, 0.70), metro_hall=(metro_hall, 0.42), doors_open=(leaf_doors, 0.80), doors_shut=(lambda: leaf_doors(True), 0.88), metro_ride=(metro_ride, 0.70), metro_in=(metro_in, 0.90), metro_out=(metro_out, 0.85), metro_idle=(metro_idle, 0.42), tube_out=(tube_out, 0.70))
 MINESET = dict(wall_three=(wall_three, 0.88), rock_three=(rock_three, 0.92), rock_taps=(rock_taps, 0.60), wall_taps=(wall_taps, 0.60), mine_air=(mine_air, 0.50), cave_in=(cave_in, 0.95), drift_run=(drift_run, 0.75), chalk_three=(chalk_three, 0.50), crust_bite=(crust_bite, 0.70))
 
 
@@ -774,7 +902,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET}[q]
+            fn, pk = {**ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

@@ -83,6 +83,7 @@ def mats():
         lino=D.mat("t_lino", (0.115, 0.105, 0.090), 0.40, (0.075, 0.069, 0.060), 60, 0.1), linog=D.mat("t_linog", (0.090, 0.105, 0.112), 0.40, (0.058, 0.070, 0.076), 60, 0.1), plush=D.mat("t_plush", (0.300, 0.085, 0.035), 0.95, (0.190, 0.050, 0.022), 90, 0.35), plushg=D.mat("t_plushg", (0.080, 0.110, 0.140), 0.95, (0.050, 0.072, 0.095), 90, 0.35),
         strap=D.mat("t_strap", (0.12, 0.065, 0.034), 0.6, (0.075, 0.040, 0.022), 20, 0.2), ring=D.mat("t_ringm", (0.70, 0.66, 0.54), 0.35),
         tile=a(tile("t_tile", (0.50, 0.58, 0.51), (0.43, 0.52, 0.455), (0.20, 0.21, 0.19), 0.15, 0.15, 0.22)), tiled=a(tile("t_tiled", (0.052, 0.125, 0.100), (0.040, 0.100, 0.080), (0.10, 0.11, 0.10), 0.15, 0.15, 0.22)), pave=a(D.mat("t_pave", (0.300, 0.298, 0.282), 0.30, (0.225, 0.223, 0.210), 4, 0.06)),
+        brick=a(D.mat("t_brick", (0.300, 0.130, 0.085), 0.92, (0.170, 0.075, 0.052), 9, 0.45)),
         edge=a(D.mat("t_edge", (0.70, 0.68, 0.60), 0.6, (0.56, 0.54, 0.47), 12, 0.1)), slab=a(D.mat("t_slab", (0.42, 0.42, 0.40), 0.85, (0.32, 0.32, 0.30), 3, 0.2)), raw=a(D.mat("t_raw", (0.200, 0.196, 0.188), 0.95, (0.098, 0.096, 0.093), 2.2, 0.7), 0.045), rawd=a(D.mat("t_rawd", (0.115, 0.112, 0.108), 0.95, (0.062, 0.060, 0.058), 3.1, 0.8), 0.045),
         dark=a(D.mat("t_dark", (0.040, 0.039, 0.037), 0.95, (0.022, 0.021, 0.020), 3, 0.6), 0.045), rail=met(D.mat("t_rail", (0.50, 0.49, 0.47), 0.30, (0.34, 0.33, 0.31), 30, 0.1), 0.9), bed=a(D.mat("t_bed", (0.070, 0.062, 0.055), 0.98, (0.034, 0.030, 0.027), 22, 1.0), 0.045), bench=a(D.mat("t_bench", (0.24, 0.125, 0.058), 0.5, (0.17, 0.085, 0.040), 14, 0.2)),
         navyb=a(D.mat("t_navyb", (0.022, 0.045, 0.135), 0.4)), white=a(D.mat("t_white", (0.80, 0.80, 0.76), 0.5)), ink=D.mat("t_ink", (0.012, 0.012, 0.013), 0.8), news=D.mat("t_news", (0.66, 0.62, 0.52), 0.95, (0.58, 0.54, 0.44), 6, 0.05), photo=D.mat("t_photo", (0.16, 0.155, 0.145), 0.9, (0.42, 0.41, 0.38), 28),
@@ -334,7 +335,16 @@ class Stop:
             bx("p_jamb", (BACK - 0.01, y, z / 2), (0.16, 0.14, z), m["rawd"] if raw else m["edge"], r, 0.006)
         bx("p_jamb", (BACK - 0.01, (a + b) / 2, z), (0.16, b - a + 0.14, 0.14), m["rawd"] if raw else m["edge"], r, 0.006)
         if raw:
-            bx("p_blind", (BACK + 0.05, (a + b) / 2, z / 2), (0.10, b - a, z), m["raw"], r, 0.004)       # a doorway with a wall in it
+            bx("p_blind", (BACK + 0.09, (a + b) / 2, z / 2), (0.10, b - a, z), m["rawd"], r, 0.004)      # a doorway with a wall in it
+            q = V.box("p_brick", (0, 0, 0), (0.10, 0.245, 0.088), m["brick"], 0.008)
+            q.parent, q.location = r, (0, 0, -3)
+            for j in range(23):
+                for i in range(11):
+                    y = a + 0.03 + 0.26 * i + (0.13 if j % 2 else 0)
+                    if a + 0.10 < y < b - 0.10:
+                        o = q.copy()
+                        sc.collection.objects.link(o)
+                        o.parent, o.location, o.rotation_euler = r, (BACK + 0.030 + 0.010 * rng.random(), y, 0.055 + 0.101 * j), (0, 0, rng.uniform(-0.012, 0.012))
         else:
             for i in range(14):
                 bx("p_stair", (BACK + 0.35 + 0.30 * i, (a + b) / 2, 0.08 + 0.165 * i), (0.32, b - a, 0.17), m["edge"], r, 0.006)
@@ -343,7 +353,7 @@ class Stop:
             bx("p_wellt", (BACK + 2.6, (a + b) / 2, 4.3), (5.0, b - a, 0.06), m["slab"], r, 0.004)
             q = bx("p_welll", (BACK + 1.9, (a + b) / 2, 4.2), (0.14, 1.6, 0.05), m["stair"], r, 0.01)
             q.visible_shadow = q.visible_diffuse = False
-        for y in range(-18, 19, 6):                             # pillars
+        for y in range(-22, 21, 6) if raw else range(-18, 19, 6):   # pillars (the raw ones leave the view out of the door free)
             bx("p_col", (4.6, y, SOFFIT / 2), (0.46, 0.46, SOFFIT), m["raw"] if raw else m["tile"], r, 0.02)
             if not raw:
                 bx("p_collow", (4.6, y, 0.375), (0.475, 0.475, 0.75), low, r, 0.02)

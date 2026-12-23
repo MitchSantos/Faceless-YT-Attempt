@@ -95,7 +95,7 @@ def fill(st, k, p, q, size, e, col):
 
 # who sits and stands where, in the car: (kind of place, x or side, y, turned by)
 SEATS = dict(red=(-1, -0.546), old=(-1, 0.546), paper=(1, -1.145), cap=(1, 1.145), man=(-1, 1.66))
-STANDS = dict(tall=(0.30, -1.02), young=(0.22, 1.00))
+STANDS = dict(tall=(-0.35, -1.20), young=(0.22, 1.00))
 
 
 def animate(st, f):
@@ -266,14 +266,20 @@ def animate(st, f):
     if w in ("warm", "slows", "dark", "stand"):
         fill(st, 0, (X - 0.9, -0.3, 1.9), (X + 1.0, 0.3, 1.0), 0.5, 12 * lk, WARM)
     if w in RAW and w != "blind":
-        fill(st, 1, (KY + 5.5, -5.0, 2.7), (KY + 2.0, 2.5, 0.2), 1.6, 16 if w != "leaves" else 26, (0.42, 0.60, 1.0))
-        if w in ("dark", "stand", "yet", "step", "file"):       # what falls out of the door onto the wall across
-            fill(st, 2, (KY + 1.6, 0.0, 1.95), (KY + 6.8, -0.1, 1.35), 0.7, 55 * lk, WARM)
+        fill(st, 1, *(((KY + 3.4, -8.5, 2.4), (KY + 2.4, 0.0, 1.0)) if w in ("built", "file") else ((KY + 6.2, -6.5, 2.7), (KY + 1.6, 1.5, 0.9))), 2.0, dict(built=520, file=300, leaves=230, step=130).get(w, 70), (0.42, 0.60, 1.0))
+        if w in ("built", "leaves", "file"):                    # what the windows throw on the platform
+            fill(st, 2, (KY + 1.62, -1.0 if w != "leaves" else yy_(gr) - 0.5, 1.7), (KY + 5.0, -1.2 if w != "leaves" else yy_(gr) - 0.7, 0.0), 1.6, 130 * lk, WARM)
+        if w == "yet":
+            fill(st, 2, (KY + 3.2, 0.0, 2.9), (KY + 6.8, 0.0, 1.3), 0.8, 120 * lk, WARM), fill(st, 0, (KY - 0.6, -0.55, 1.75), (KY + 1.6, 0.1, 1.3), 0.4, 20 * lk, WARM)
+        if w in ("dark", "stand", "step"):       # what falls out of the door onto the wall across
+            fill(st, 2, (KY + 1.6, 0.0, 1.95), (KY + 6.8, -0.1, 1.35), 0.7, 150 * lk, WARM)
     if w == "blind":                                            # the last light goes, then another one comes
         q, r = 1 - ease(t, t0 + 0.2, T("stairs+0.9")), ease(t, T("got2+0.05"), T("got2+1.5"))
         fill(st, 0, (KY + 0.2, -14 + 6 * (1 - q), 1.3), (KY + 6.8, 4.5, 1.2), 0.8, 420 * q, WARM)
         fill(st, 1, (KY + 0.4, 23 - 8 * r, 0.9), (KY + 6.8, 4.5, 1.2), 0.5, 1500 * r ** 1.5, (0.80, 0.95, 1.0))
-        fill(st, 2, (KY + 3.0, 0.5, 2.8), (KY + 6.5, 4.5, 0.4), 1.4, 7, (0.42, 0.60, 1.0))
+        fill(st, 2, (KY + 3.0, 1.5, 2.8), (KY + 6.8, 4.5, 1.0), 1.4, 240, (0.42, 0.60, 1.0))
+    if w in ("hook", "door", "last", "faces", "shut"):          # a little on their faces
+        fill(st, 1, (1.2, -0.1, 1.15), (-1.0, 0.0, 1.20), 0.5, 7, COLD)
     if w == "home":
         fill(st, 0, (5.6, 2.0, 2.5), (6.4, 4.5, 0.6), 0.8, 20, WARM)
     # ---- your own arm
@@ -287,6 +293,10 @@ def ease_int(u):
     """How far a train that slows down evenly has come: 0..1."""
     u = min(1.0, max(0.0, u))
     return 1 - (1 - u) ** 2
+
+
+def yy_(car):
+    return car.root.location.y
 
 
 def lap(M_, B, V3, k=1.0):
@@ -360,7 +370,7 @@ def leave(st, T, t, w, t0, X, M, B, V3, tr, rot):
         P["old"].sit(at("old"))
     if w == "file":
         s = 0.62 * (t - t0)
-        way = [(-0.6, -0.9), (0.75, 0.0), (2.6, 0.05), (4.0, -2.4), (4.2, -9.0)]
+        way = [(-0.6, -0.9), (0.75, 0.0), (2.5, 0.05), (3.6, -2.2), (3.7, -9.0)]
         for n, off in (("tall", 4.35), ("paper", 3.30), ("red2", 2.30), ("cap", 1.25), ("young", 0.25)):
             go(P[n], way, max(0.02, off + s), n in ("red2", "young"), nod=0.08)
         P["man"].pose(tr((X + 0.1, 1.5, 0)) @ rot(PI / 2 + 0.8, 4, "Z"))
@@ -375,7 +385,7 @@ def leave(st, T, t, w, t0, X, M, B, V3, tr, rot):
     if w == "yet":
         k = ease(t, T("yet-0.55"), T("yet+0.10"))
         b = ease(t, T("d4_e-0.10"), T("d4_e+0.40"))
-        P["old2"].pose(tr((X + 1.62 + 0.30 * b, 0.10, 0)) @ rot(PI / 2 + 0.20, 4, "Z"), nod=0.02, turn=(-1.15 * k) * (1 - b), step=0.30 * b)
+        P["old2"].pose(tr((X + 1.62 + 0.30 * b, 0.10, 0)) @ rot(PI / 2 + 0.20 - 1.72 * k * (1 - b), 4, "Z"), nod=0.04, turn=-1.05 * k * (1 - b), step=0.30 * b)
 
 
 def focus(st, f):
@@ -407,27 +417,27 @@ CAMERA = [
     ("a2-0.25", *look((4.0, -6.0, 1.55), (0.7, 4.0, 1.30), 26, "cut")), ("except-0.25", *look((3.9, -5.6, 1.55), (0.7, 4.0, 1.30), 26)),
     ("except-0.25", *look((2.62, -2.9, 1.30), (1.30, 3.4, 1.22), 27, "cut")), ("a3-0.25", *look((2.50, -1.1, 1.28), (1.30, 5.2, 1.22), 27)),
     ("a3-0.25", *look((3.9, -3.2, 1.52), (3.1, 3.0, 2.10), 30, "cut")), ("whoever-0.25", *look((3.85, -2.6, 1.52), (3.1, 3.0, 2.10), 31)),
-    ("whoever-0.25", *look((2.50, -1.75, 1.42), (-1.0, -0.55, 1.18), 36, "cut")), ("a4-0.25", *look((2.42, -1.55, 1.42), (-1.0, -0.40, 1.18), 38)),
+    ("whoever-0.25", *look((2.42, -0.14, 1.36), (-1.0, -0.50, 1.20), 36, "cut")), ("a4-0.25", *look((2.12, -0.17, 1.35), (-1.0, -0.51, 1.21), 40)),
     ("a4-0.25", *look((3.4, 3.0, 1.55), (0.7, -16.0, 1.2), 28, "cut")), ("then-0.30", *look((3.3, 2.0, 1.55), (0.7, -16.0, 1.2), 28)),
     ("then-0.30", *look((3.5, -6.0, 1.52), (0.9, 10.0, 1.15), 28, "cut")), ("this+0.20", *look((3.5, -5.7, 1.52), (0.8, 8.0, 1.20), 28)),
     ("this+0.20", *look((3.42, 0.0, 1.46), (-1.0, 0.0, 1.16), 25, "cut")), ("c1", *look((3.05, 0.0, 1.46), (-1.0, 0.0, 1.16), 25)), ("w1-0.12", *look((2.85, 0.0, 1.46), (-1.0, 0.0, 1.16), 25)),
     ("w1-0.12", *look((-1.02, 0.0, 1.26), (2.0, 0.03, 1.17), 18, "cut")), ("stop-0.25", *look((-1.02, 0.0, 1.25), (2.0, 0.03, 1.17), 19)),
-    ("stop-0.25", *look((-1.02, 0.05, 1.25), (1.6, 0.90, 1.22), 20, "cut")), ("w1b-0.25", *look((-1.02, 0.05, 1.25), (1.6, 0.55, 1.22), 20)),
+    ("stop-0.25", *look((-0.80, 0.0, 1.30), (1.6, 0.06, 1.32), 27, "cut")), ("w1b-0.25", *look((-0.55, 0.0, 1.31), (1.6, 0.06, 1.33), 29)),
     ("w1b-0.25", *look((TX - 0.80, -0.35, 1.28), (TX + 1.05, -1.14, 1.10), 30, "cut")), ("march-0.30", *look((TX - 0.58, -0.45, 1.28), (TX + 1.05, -1.14, 1.12), 32)),
-    ("march-0.30", *look((TX + 0.06, -0.86, 1.30), (TX + 0.70, -1.145, 1.24), 36, "cut")), ("w1b_e+0.15", *look((TX + 0.14, -0.88, 1.31), (TX + 0.70, -1.145, 1.25), 38)),
+    ("march-0.30", *look((TX + 0.10, -1.16, 1.31), (TX + 0.72, -1.275, 1.245), 33, "cut")), ("w1b_e+0.15", *look((TX + 0.17, -1.18, 1.31), (TX + 0.72, -1.285, 1.25), 34)),
     ("w1b_e+0.15", *look((TX - 0.62, -0.30, 1.30), (TX + 1.05, -1.05, 1.18), 27, "cut")), ("rw1", *look((TX - 0.42, -0.42, 1.30), (TX + 1.05, -1.08, 1.20), 29)),
     ("rw1", "@c1", "cut"), ("b1-0.15", "@c1"),
     ("b1-0.15", *look((3.30, 0.0, 1.50), (-0.8, 0.0, 1.30), 27, "cut")), ("b2-0.25", *look((3.15, 0.0, 1.50), (-0.8, 0.0, 1.32), 27)),
     ("b2-0.25", *look((3.9, -2.9, 1.52), (0.9, 1.4, 1.22), 25, "cut")), ("full-0.20", *look((3.5, -2.2, 1.50), (0.9, 0.9, 1.22), 25)),
     ("full-0.20", *look((TX + 0.55, -0.95, 1.50), (TX - 1.05, 0.62, 1.10), 26, "cut")), ("b3-0.25", *look((TX + 0.12, -0.50, 1.40), (TX - 1.05, 0.52, 1.14), 27)),
     ("b3-0.25", *look((KY - 1.02, 0.0, 1.26), (KY + 1.6, -0.62, 1.22), 20, "cut")), ("b4-0.25", *look((KY - 1.02, 0.0, 1.26), (KY + 1.6, -0.20, 1.22), 20)),
-    ("b4-0.25", *look((KY + 5.9, -6.6, 1.35), (KY + 0.9, 1.6, 1.35), 23, "cut")), ("instock-0.25", *look((KY + 5.7, -5.9, 1.38), (KY + 0.9, 1.6, 1.35), 23)),
+    ("b4-0.25", *look((KY + 3.3, -7.4, 1.42), (KY + 1.7, 2.5, 1.30), 23, "cut")), ("instock-0.25", *look((KY + 3.2, -6.5, 1.44), (KY + 1.6, 2.5, 1.32), 23)),
     ("instock-0.25", *look((KY - 1.05, 0.0, 1.30), (KY + 6.8, 0.0, 1.40), 21, "cut")), ("c2", *look((KY - 0.75, 0.0, 1.32), (KY + 6.8, 0.0, 1.42), 23)), ("w2-0.12", *look((KY - 0.6, 0.0, 1.33), (KY + 6.8, 0.0, 1.42), 23)),
     ("w2-0.12", *look((KY + 1.2, 0.0, 1.50), (KY + 6.8, -0.3, 1.45), 23, "cut")), ("doors2-0.20", *look((KY + 3.3, 0.0, 1.52), (KY + 6.8, -1.6, 1.42), 23)),
-    ("doors2-0.20", *look((KY + 4.1, -0.9, 1.50), (KY + 0.9, 0.35, 1.25), 24, "cut")), ("stairs-0.45", *look((KY + 4.3, -0.9, 1.50), (KY + 0.6, -3.4, 1.25), 24)),
-    ("stairs-0.45", *look((KY + 3.2, 3.2, 1.50), (KY + 6.8, 4.5, 1.25), 22, "cut")), ("rw2", *look((KY + 4.0, 3.7, 1.50), (KY + 6.8, 4.5, 1.25), 22)),
+    ("doors2-0.20", *look((KY + 4.1, -0.9, 1.50), (KY + 0.9, 0.35, 1.25), 24, "cut")), ("stairs-0.45", *look((KY + 4.3, -0.9, 1.50), (KY + 0.9, -0.80, 1.25), 24)),
+    ("stairs-0.45", *look((KY + 2.9, 3.6, 1.50), (KY + 6.8, 4.5, 1.28), 24, "cut")), ("rw2", *look((KY + 3.6, 3.75, 1.50), (KY + 6.8, 4.5, 1.28), 24)),
     ("rw2", "@c2", "cut"), ("d1-0.15", "@c2"),
-    ("d1-0.15", *look((KY - 1.10, 0.0, 1.24), (KY + 1.6, 0.0, 1.30), 18, "cut")), ("d2-0.25", *look((KY - 1.10, 0.0, 1.24), (KY + 1.6, 0.0, 1.34), 18.5)),
+    ("d1-0.15", *look((KY - 0.98, 0.06, 1.20), (KY + 1.0, -1.20, 1.22), 18, "cut")), ("d2-0.25", *look((KY - 0.98, 0.06, 1.20), (KY + 1.0, -1.05, 1.30), 18.5)),
     ("d2-0.25", *look((KY + 0.02, 1.02, 1.42), (KY + 0.12, -1.4, 1.36), 27, "cut")), ("walk-0.25", *look((KY + 0.0, 1.12, 1.42), (KY + 0.16, -1.4, 1.38), 27)),
     ("walk-0.25", *look((KY + 5.4, -3.5, 1.18), (KY + 1.5, 0.0, 1.20), 27, "cut")), ("d3-0.25", *look((KY + 5.6, -3.8, 1.16), (KY + 1.6, -0.1, 1.20), 27)),
     ("d3-0.25", *look((KY - 0.98, -0.08, 1.24), (KY - 0.76, 0.20, 0.72), 27, "cut")), ("d4-0.30", *look((KY - 0.98, -0.08, 1.24), (KY - 0.77, 0.21, 0.73), 29)),
@@ -442,7 +452,34 @@ EP = dict(
     choices=[dict(id="c1", title="THE DOORS ARE OPEN", a="GET ON", b="WAIT", wrong="a", rewind="rw1", again="b1-0.15"), dict(id="c2", title="THIS STATION NEVER OPENED", a="GET OFF", b="STAY ON", wrong="a", rewind="rw2", again="d1-0.15")],
     pairs=[("red", "sil"), ("old", "sil"), ("paper", "sil"), ("cap", "sil"), ("man", "sil"), ("tall", "sil"), ("young", "sil"), ("red", "grn"), ("old", "grn"), ("paper", "grn"), ("cap", "grn"), ("man", "grn"), ("tall", "grn"), ("young", "grn"), ("red2", "grn"), ("old2", "grn"), ("paper", "red2"), ("paper", "tall"),
            ("tall", "young"), ("red2", "tall"), ("red2", "cap"), ("cap", "young"), ("old", "me")],
-    mix=[], sound=dict(drone=[(0, 0.5), ("end", 0.5)], booms=[], heart=[]),
+    mix=[
+        # the platform, the silver train that stands there
+        ("metro_hall", 0, "a2-0.25", 0.30, dict(fade=0.05, fadein=0.01, start=2.0)), ("metro_idle", 0, "a2-0.25", 0.26, dict(fade=0.05, fadein=0.01)), ("doors_open", "0+0.10", "0+1.6", 0.95, dict(loop=False)), ("mask_cloth", "silver-0.15", "silver+0.8", 0.42, dict(loop=False)),
+        ("metro_in", "a2-0.25", "except-0.25", 0.40, dict(loop=False, fade=0.04, fadein=0.04, start=1.35)), ("metro_hall", "a2-0.25", "a4-0.25", 0.34, dict(fade=0.05, fadein=0.05, start=5.0)), ("metro_idle", "except-0.25", "a3-0.25", 0.22, dict(fade=0.05, fadein=0.05)),
+        *[("tube_out", f"midnight+{0.10 + 0.22 * i:.2f}", f"midnight+{0.10 + 0.22 * i + (0.21 if i < 3 else 1.5):.2f}", 0.42 + 0.08 * i, dict(loop=False, fade=0.02)) for i in range(4)], ("metro_idle", "whoever-0.25", "a4-0.25", 0.34, dict(fade=0.05, fadein=0.05, start=3.0)),
+        ("metro_out", "a4-0.25", "then-0.30", 0.55, dict(loop=False, fade=0.05, fadein=0.05, start=2.2)), ("metro_hall", "a4-0.25", "w1-0.12", 0.36, dict(fade=0.05, fadein=0.05)), ("metro_in", "this-2.4", "this+1.7", 0.72, dict(loop=False, fade=0.3, fadein=0.3, start=2.0)),
+        ("doors_open", "this+0.30", "this+1.8", 0.95, dict(loop=False)), ("metro_idle", "this+0.20", "stop-0.25", 0.30, dict(fade=0.05, fadein=0.1)),
+        # get on
+        ("doors_shut", "warm+0.53", "warm+2.0", 0.90, dict(loop=False)), ("metro_out", "stop-0.55", "w1b-0.25", 0.40, dict(loop=False, fade=0.4, fadein=0.3, start=1.0)), ("metro_ride", "stop-0.25", "rw1", 0.44, dict(fade=0.03, fadein=0.8)),
+        ("news_down", "got1+0.06", "got1+1.5", 0.85, dict(loop=False)), ("tube_out", "got1+1.05", "got1+1.6", 0.40, dict(loop=False, fade=0.05)),
+        # wait
+        ("metro_hall", "b1-0.15", "full-0.20", 0.34, dict(fade=0.05, fadein=0.05, start=4.0)), ("metro_idle", "b1-0.15", "every+1.2", 0.26, dict(fade=0.3, fadein=0.05)), ("doors_shut", "doors-0.07", "doors+1.4", 0.95, dict(loop=False)), ("mask_cloth", "every-0.10", "every+0.8", 0.50, dict(loop=False)),
+        ("metro_out", "every+0.95", "b2+0.10", 0.62, dict(loop=False, fade=0.35, fadein=0.1)), ("metro_in", "b2-0.25", "full-0.20", 0.60, dict(loop=False, fade=0.05, fadein=0.05, start=3.1)), ("doors_open", "green2_+0.78", "green2_+2.2", 0.80, dict(loop=False)),
+        ("metro_ride", "full-0.20", "where+0.4", 0.34, dict(fade=1.1, fadein=0.05, start=2.0)), ("metro_in", "slows+0.0", "b4-0.25", 0.42, dict(loop=False, fade=0.3, fadein=0.5, start=2.35, lp=1400)), ("tube_out", "slows+0.32", "slows+0.9", 0.30, dict(loop=False, fade=0.05)),
+        # the station nobody opened
+        ("mine_air", "b4-0.25", "rw2", 0.27, dict(fade=0.04, fadein=0.05)), ("metro_idle", "b4-0.25", "doors2+0.8", 0.20, dict(fade=0.4, fadein=0.05)), ("doors_open", "instock+0.08", "instock+1.6", 0.85, dict(loop=False)), ("bare_steps", "off-0.10", "doors2-0.15", 0.30, dict(fade=0.05, fadein=0.03)),
+        ("doors_shut", "doors2-0.07", "doors2+1.4", 0.95, dict(loop=False)), ("metro_out", "doors2+0.65", "got2+0.8", 0.42, dict(loop=False, fade=0.6, fadein=0.1)), ("metro_in", "got2+0.0", "rw2", 0.80, dict(loop=False, fade=0.02, fadein=0.5, start=1.0)),
+        # stay
+        ("mine_air", "d1-0.15", "d5-0.30", 0.24, dict(fade=0.05, fadein=0.05, start=6.0)), ("metro_idle", "d1-0.15", "d5-0.30", 0.26, dict(fade=0.05, fadein=0.05)), ("wool_coat", "stands-0.20", "stands+1.1", 0.62, dict(loop=False)), ("sari_move", "stands+0.10", "stands+1.4", 0.45, dict(loop=False)),
+        ("many_steps", "d2-0.25", "walk-0.25", 0.62, dict(fade=0.05, fadein=0.05)), ("many_steps", "walk-0.25", "d3-0.25", 0.95, dict(fade=0.05, fadein=0.05, start=3.0)), ("many_steps", "d3-0.25", "d4+0.4", 0.36, dict(fade=0.8, fadein=0.05, start=6.0, lp=1500)),
+        ("wool_coat", "lets-0.20", "lets+0.8", 0.55, dict(loop=False)), ("doors_shut", "d4_e+0.13", "d5-0.02", 0.95, dict(loop=False, fade=0.1)),
+        ("metro_hall", "d5-0.30", "end", 0.36, dict(fade=0.02, fadein=0.05, start=1.0)), ("metro_out", "d5-0.30", "took+0.6", 0.46, dict(loop=False, fade=0.8, fadein=0.05, start=0.6)), ("bare_steps", "took-0.25", "look-0.45", 0.34, dict(fade=0.05, fadein=0.05)),
+        ("metro_in", "hear-2.2", "look-0.40", 0.34, dict(loop=False, fade=0.05, fadein=1.2, start=1.2, lp=900)), ("metro_idle", "look-0.40", "end", 0.30, dict(fade=0.01, fadein=0.03, start=4.0)),
+    ],
+    sound=dict(drone=[(0, 0.9), ("silver", 1.3), ("a2", 0.4), ("except", 0.7), ("a3", 0.6), ("midnight", 0.9), ("whoever", 1.1), ("a4", 0.4), ("then", 1.0), ("c1", 0.9), ("w1", 0.6), ("stop", 0.9), ("w1b", 1.1), ("got1", 1.6), ("rw1", 0.1), ("b1", 0.6), ("every", 1.3), ("b2", 0.3), ("full", 0.15), ("b3", 0.4),
+                      ("where", 1.1), ("b4", 1.0), ("instock", 1.2), ("c2", 0.9), ("w2", 0.8), ("stairs", 1.4), ("got2", 1.8), ("rw2", 0.1), ("d1", 0.5), ("stands", 1.4), ("d2", 1.0), ("walk", 1.2), ("d3", 0.8), ("yet", 1.1), ("d5", 0.3), ("hear", 0.8), ("look", 1.5), ("end", 1.0)],
+               booms=[("silver+0.02", 0.42), ("this+0.18", 0.40), ("march-0.28", 0.34), ("got1+0.45", 0.62), ("every+0.05", 0.55), ("stairs-0.42", 0.52), ("stands-0.10", 0.62), ("yet-0.02", 0.30), ("look-0.38", 0.70)],
+               heart=[("c1", "c1_e"), ("c2", "c2_e"), ("stairs", "got2+1.9")], sting=[]),
     say=[
         dict(id="a1", text="Never get on the silver one.", pre=0.75, post=0.95, marks={"silver": "silver"}),
         dict(id="a2", text="Back then, every train in Stockholm was green. Except one. That one was never painted.", post=0.6, marks={"green": "green", "except": "except", "painted": "painted"}),
