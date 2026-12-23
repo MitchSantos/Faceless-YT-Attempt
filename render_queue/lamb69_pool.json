@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/pool",
+ "overlay": "../lamb/eps/pool",
+ "frames": 1566,
+ "end": 65.23,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_69_pool.mp4",
+ "music": "assets/lamb/pool_music.mp3",
+ "rev": 1
+}

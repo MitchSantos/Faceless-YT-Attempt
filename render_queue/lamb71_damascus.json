@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/damascus",
+ "overlay": "../lamb/eps/damascus",
+ "frames": 1876,
+ "end": 78.18,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_71_damascus.mp4",
+ "music": "assets/lamb/damascus_music.mp3",
+ "rev": 1
+}

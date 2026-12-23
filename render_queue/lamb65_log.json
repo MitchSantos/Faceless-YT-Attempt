@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/log",
+ "overlay": "../lamb/eps/log",
+ "frames": 1541,
+ "end": 64.2,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_65_log.mp4",
+ "music": "assets/lamb/log_music.mp3",
+ "rev": 1
+}
