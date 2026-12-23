@@ -4924,25 +4924,6 @@ def p_speck(m, rng, W, kit, n, r=0.010):
     return [W.ball((0, 0, 0), r, W.M("logend", (0.86, 0.68, 0.44)), scale=(1.5, 0.8, 0.7), rot=(0.3, 0.5, 0.2), seg=14, name=n + "_bit")]
 
 
-def p_shards(m, rng, W, kit, n, r=0.26):
-    """What is left of a jar."""
-    vs, fs = [], []
-    for i in range(11):
-        a, d = i * 2.4, r * math.sqrt((i + 0.6) / 11)
-        c, s0, h = (d * math.cos(a), 0.7 * d * math.sin(a), 0.022), 0.075 - 0.003 * i, 0.4 * math.sin(i * 1.7)
-        k = len(vs)
-        for z in (0.0, 0.020):
-            for q in range(5):
-                b = a + 2 * math.pi * q / 5
-                rr = s0 * (0.75 + 0.35 * math.sin(q * 2.1 + i))
-                vs.append((c[0] + rr * math.cos(b), c[1] + 0.8 * rr * math.sin(b), c[2] + z + h * 0.10 * math.cos(b)))
-        fs += [tuple(k + q for q in reversed(range(5))), tuple(k + 5 + q for q in range(5))] + [(k + q, k + (q + 1) % 5, k + 5 + (q + 1) % 5, k + 5 + q) for q in range(5)]
-    o = _mesh(W, n + "_bits", vs, fs, m["clayjar"])
-    for p in o.data.polygons:
-        p.use_smooth = False
-    return [o]
-
-
 def p_flaxpile(m, rng, W, kit, n, w=1.35, h=0.42):
     """Bundles of flax, drying on a roof; they lie along X, higher in the middle."""
     a, b, t = W.M("flaxA", (0.82, 0.68, 0.36)), W.M("flaxB", (0.70, 0.60, 0.32)), W.M("flaxtie", (0.52, 0.34, 0.18))
