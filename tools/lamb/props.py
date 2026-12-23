@@ -4373,3 +4373,43 @@ def p_brickpile(m, rng, W, kit, n, rows=5, w=0.92, step=0.23):
 
 def p_brick(m, rng, W, kit, n, s=1.0):
     return [_bricks(W, n + "_b", [((0, 0, 0), (0.24 * s, 0.13 * s, 0.10 * s), 0.0)], W.M("babel1", (0.80, 0.53, 0.33)))]
+
+
+# ---------------------------------------------------------------- Queen Esther
+def p_palacedoor(m, rng, W, kit, n, w=1.30, h=1.95, W0=3.8, H0=2.75):
+    """A palace wall with a pair of tall doors, seen from outside (-Y). Open them with palacedoor_pose()."""
+    r, wd, dk = w / 2, W.M("palaceblue", (0.16, 0.26, 0.42)), W.M("palacegold", (0.80, 0.58, 0.24), rough=0.35)
+    side = (W0 - w) / 2
+    o = [kit.box(n + "_wall", (sx * (r + side / 2), 0, H0 / 2), (side, 0.16, H0), m["wall2"], 0.02) for sx in (-1, 1)]
+    o += [kit.box(n + "_over", (0, 0, (h + H0) / 2), (w + 0.02, 0.16, H0 - h), m["wall2"], 0.0), kit.box(n + "_cornice", (0, -0.02, H0 + 0.04), (W0 + 0.12, 0.24, 0.10), m["marble"], 0.02),
+          kit.box(n + "_lintel", (0, -0.10, h + 0.06), (w + 0.34, 0.09, 0.13), dk, 0.02), kit.box(n + "_sill", (0, -0.16, 0.022), (w + 0.40, 0.36, 0.044), m["marble"], 0.012)]
+    o += [kit.box(n + "_jamb", (sx * (r + 0.075), -0.10, h / 2), (0.13, 0.09, h), dk, 0.02) for sx in (-1, 1)]
+    for sx in (-1, 1):
+        q = [kit.box(n + "_panel", (-sx * r / 2, 0, h / 2), (r - 0.012, 0.07, h - 0.02), wd, 0.012)]
+        q += [kit.box(n + "_band", (-sx * r / 2, -0.042, z), (r - 0.05, 0.022, 0.085), dk, 0.008) for z in (0.22, h / 2, h - 0.22)]
+        q += [_balls(W, n + "_studs", [((-sx * r * (0.18 + 0.215 * i), -0.045, z), (0.024, 0.018, 0.024), None) for i in range(4) for z in (0.40, 0.60, 0.78, 1.17, 1.36, 1.55)], dk)]
+        q += [W.cone((-sx * (r - 0.085), -0.055, h / 2 - 0.14), 0.052, 0.052, 0.018, dk, rot=(math.pi / 2, 0, 0), name=n + "_ring", bevel=0.004)]
+        o.append(_grp(f"{n}_leaf{'L' if sx < 0 else 'R'}", q, (sx * r, 0.0, 0.0)))
+    return o
+
+
+def palacedoor_pose(root, u):
+    """u = 0 shut, 1 wide open (into the hall, away from us)."""
+    for o in root.children:
+        if "_leaf" in o.name:
+            o.rotation_euler.z = (1 if o.name.split("_leaf")[1][0] == "L" else -1) * 1.45 * u
+
+
+def p_scepter(m, rng, W, kit, n):
+    """A king's golden scepter; the origin is the grip, the head points up."""
+    o = [W.rod((0, 0, -0.16), (0, 0, 0.44), 0.017, m["gold"], name=n + "_rod"), W.ball((0, 0, -0.17), 0.026, m["gold"], seg=20, name=n + "_foot"), W.ball((0, 0, 0.50), 0.058, m["gold"], seg=28, name=n + "_orb"),
+         W.ball((0, -0.050, 0.50), 0.024, m["lake"], seg=18, name=n + "_gem"), W.cone((0, 0, 0.575), 0.020, 0.002, 0.06, m["gold"], name=n + "_tip", bevel=0.0)]
+    return o + [W.cone((0, 0, z), 0.030, 0.030, 0.016, m["gold"], name=n + "_collar", bevel=0.004) for z in (0.06, 0.435)]
+
+
+def p_decree(m, rng, W, kit, n):
+    """A royal order: a tall sheet with a red seal, its text turned to us (-Y)."""
+    o = [kit.box(n + "_sheet", (0, 0, 0), (0.34, 0.012, 0.44), m["swaddle"], 0.004)]
+    o += [W.rod((-0.195, 0, z), (0.195, 0, z), 0.020, m["chestwood"], name=n + "_rod") for z in (-0.23, 0.23)]
+    o += [kit.box(n + "_line", (0.0 if i else 0.0, -0.009, 0.15 - 0.045 * i), (0.24 if i % 3 != 2 else 0.17, 0.006, 0.013), m["tabline"], 0.0) for i in range(6)]
+    return o + [W.ball((0.09, -0.012, -0.155), 0.036, m["red"], scale=(1, 0.35, 1), seg=20, name=n + "_seal")]

@@ -301,6 +301,15 @@ class Stage:
         self.rng = random.Random(ep.get("seed", 7))
         self.P = None
 
+    def snap(self, t):
+        """An instant change next to a camera cut happens on the cut itself, never a frame before or after it (that would flash)."""
+        if not hasattr(self, "cuts"):
+            self.cuts = [self.T(s[0]) for s in self.ep["shots"] if s[0] is not None]
+        for u in self.cuts:
+            if abs(t - u) < 1.5 / FPS:
+                return u - 1e-6 + 1e-6 * (t - u) * FPS / 1.5     # still in the order they were written
+        return t
+
     # ------------------------------------------------ build
     def build(self):
         ep, rng = self.ep, self.rng
@@ -350,7 +359,7 @@ class Stage:
             if "arms" in vals:
                 a = vals.pop("arms")
                 vals["armL"] = vals["armR"] = ARMS[a] if isinstance(a, str) else a
-            self.tracks[name].add(self.T(t0), dur, vals)
+            self.tracks[name].add(self.snap(self.T(t0)) if dur <= 0.06 else self.T(t0), dur, vals)
         if ep.get("push", True):
             feet = set()
             for n, tr in self.tracks.items():
@@ -562,7 +571,7 @@ class Stage:
         """Ease the light and the sky from one named mood to the next."""
         v = dict(MOODS["story"])
         for a, name, dur in self.ep.get("mood", ()):
-            q = (t - self.T(a)) / dur if dur > 0.06 else float(t >= self.T(a))
+            q = (t - self.T(a)) / dur if dur > 0.06 else float(t >= self.snap(self.T(a)))
             k = smooth(min(1.0, max(0.0, q)))
             for ch, x in MOODS[name].items():
                 v[ch] = tuple(lerp(p, q_, k) for p, q_ in zip(v[ch], x)) if isinstance(x, tuple) else lerp(v[ch], x, k)
