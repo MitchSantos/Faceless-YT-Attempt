@@ -4877,3 +4877,310 @@ def p_cross(m, rng, W, kit, n):
     for x, z, k in ((0.0, 0.80, 1.0), (-0.70, 0.70, 0.74), (0.72, 0.68, 0.74)):
         o += [kit.box(n + "_post", (x, 0, z + 0.44 * k), (0.075 * k, 0.065 * k, 0.95 * k), w, 0.010), kit.box(n + "_beam", (x, -0.004, z + 0.62 * k), (0.52 * k, 0.060 * k, 0.075 * k), w, 0.010)]
     return o + [_balls(W, n + "_stone", [((1.4 * math.cos(i * 2.4) * 0.8, -0.70 + 0.05 * math.sin(i * 1.7), 0.18 + 0.10 * math.sin(i * 2.9)), (0.07, 0.05, 0.05), (0, 0, i)) for i in range(9)], m["rock2"], 16, 10)]
+
+
+# ---------------------------------------------------------------- EP65 to EP69: the log, the red rope, Lazarus, the writing on the wall, the pool
+def _words(W, n, body, size, mat, at=(0, 0, 0), font="Lora-Bold.ttf", deep=0.004):
+    """Words as a mesh, upright, facing -Y."""
+    cu = bpy.data.curves.new(n, "FONT")
+    cu.body, cu.size, cu.extrude, cu.align_x, cu.align_y = body, size, deep, "CENTER", "CENTER"
+    cu.font = bpy.data.fonts.load(str(Path(__file__).resolve().parents[2] / "assets/fonts" / font), check_existing=True)
+    tmp = bpy.data.objects.new(n + "_tmp", cu)
+    bpy.context.scene.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    me.materials.clear()
+    me.materials.append(mat)
+    o = bpy.data.objects.new(n, me)
+    o.location, o.rotation_euler = at, (math.pi / 2, 0, 0)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def p_eyelog(m, rng, W, kit, n, L=0.95, r=0.078):
+    """A log sticking out of an eye: it starts at the origin and runs along -Y."""
+    bark, end, ring = W.M("logbark", (0.40, 0.26, 0.16), rough=0.95), W.M("logend", (0.86, 0.68, 0.44)), W.M("logring", (0.62, 0.42, 0.24))
+    nu, nv, vs = 40, 26, []
+    for j in range(nv + 1):
+        for i in range(nu):
+            a = 2 * math.pi * i / nu
+            q = r * (1 + 0.055 * math.sin(7 * a + 1.3 * math.sin(3 * j / nv * math.pi)) + 0.03 * math.sin(13 * a + j * 0.5)) * (1 + 0.05 * math.sin(j * 0.9))
+            vs.append((q * math.cos(a), 0.02 - (L + 0.02) * j / nv, q * math.sin(a)))
+    fs = [(j * nu + i, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu, j * nu + (i + 1) % nu) for j in range(nv) for i in range(nu)]
+    o = [_mesh(W, n + "_bark", vs, fs, bark), W.cone((0, -L, 0), r * 0.96, r * 0.96, 0.024, end, rot=(math.pi / 2, 0, 0), name=n + "_end", bevel=0.004)]
+    for k in (0.74, 0.48, 0.22):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * k, minor_radius=0.0032, location=(0, -L - 0.012, 0), rotation=(math.pi / 2, 0, 0))
+        t = bpy.context.object
+        t.name = n + "_ring"
+        t.data.materials.append(ring)
+        o.append(t)
+    o += [W.rod((0.02, -L * 0.60, r * 0.8), (0.055, -L * 0.70, r + 0.10), 0.017, bark, name=n + "_twig"), W.ball((0.075, -L * 0.72, r + 0.125), 0.040, m["leaf"], scale=(1.2, 0.8, 0.35), rot=(0.4, 0.5, 0), seg=18, name=n + "_leafy")]
+    return o
+
+
+def p_speck(m, rng, W, kit, n, r=0.010):
+    """One bit of sawdust."""
+    return [W.ball((0, 0, 0), r, W.M("logend", (0.86, 0.68, 0.44)), scale=(1.5, 0.8, 0.7), rot=(0.3, 0.5, 0.2), seg=14, name=n + "_bit")]
+
+
+def p_shards(m, rng, W, kit, n, r=0.26):
+    """What is left of a jar."""
+    vs, fs = [], []
+    for i in range(11):
+        a, d = i * 2.4, r * math.sqrt((i + 0.6) / 11)
+        c, s0, h = (d * math.cos(a), 0.7 * d * math.sin(a), 0.022), 0.075 - 0.003 * i, 0.4 * math.sin(i * 1.7)
+        k = len(vs)
+        for z in (0.0, 0.020):
+            for q in range(5):
+                b = a + 2 * math.pi * q / 5
+                rr = s0 * (0.75 + 0.35 * math.sin(q * 2.1 + i))
+                vs.append((c[0] + rr * math.cos(b), c[1] + 0.8 * rr * math.sin(b), c[2] + z + h * 0.10 * math.cos(b)))
+        fs += [tuple(k + q for q in reversed(range(5))), tuple(k + 5 + q for q in range(5))] + [(k + q, k + (q + 1) % 5, k + 5 + (q + 1) % 5, k + 5 + q) for q in range(5)]
+    o = _mesh(W, n + "_bits", vs, fs, m["clayjar"])
+    for p in o.data.polygons:
+        p.use_smooth = False
+    return [o]
+
+
+def p_flaxpile(m, rng, W, kit, n, w=1.35, h=0.42):
+    """Bundles of flax, drying on a roof; they lie along X, higher in the middle."""
+    a, b, t = W.M("flaxA", (0.82, 0.68, 0.36)), W.M("flaxB", (0.70, 0.60, 0.32)), W.M("flaxtie", (0.52, 0.34, 0.18))
+    o = []
+    rows = [(0.00, 4), (0.15, 3), (0.28, 2)]
+    for z, k in rows:
+        for i in range(k):
+            y, x0 = (i - (k - 1) / 2) * 0.21, 0.05 * math.sin(i * 2.7 + z * 9)
+            L = w * (1 - 0.35 * z / h)
+            st = []
+            for q in range(34):
+                u, v = q * 2.4, math.sqrt((q + 0.5) / 34)
+                dy, dz = 0.098 * v * math.cos(u), 0.085 * v * math.sin(u)
+                e = 0.05 * math.sin(q * 1.9)
+                st.append(((x0 - L / 2 + e, y + dy * 1.25, z + 0.095 + dz * 1.2), (x0 + L / 2 + e, y + dy * 1.25, z + 0.095 + dz * 1.2), 0.0125))
+            o += [_tubes(W, n + "_stalk", st[::2], a, 6), _tubes(W, n + "_stalk", st[1::2], b, 6)]
+            for sx in (-0.26, 0.26):
+                bpy.ops.mesh.primitive_torus_add(major_radius=0.106, minor_radius=0.013, location=(x0 + sx * L, y, z + 0.095), rotation=(0, math.pi / 2, 0))
+                r = bpy.context.object
+                r.name = n + "_tie"
+                r.data.materials.append(t)
+                W.smooth_obj(r)
+                o.append(r)
+    return o
+
+
+def p_wallhouse(m, rng, W, kit, n, h=1.95, sides=True, half=2.3):
+    """Rahab's house, built into the city wall. Its window (sill at z = h - 0.72) looks out at us; the wall runs on to both sides."""
+    a, b, c = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38)), m["wall"]
+    o, hw = [], 0.62
+    def stones(x0, x1, z0, z1, y, tag):                                       # noqa: E306
+        it, r = [[], []], 0
+        z = z0
+        while z < z1 - 0.02:
+            dz, x, k = min(0.20, z1 - z), x0 - 0.17 * (r % 2), 0
+            while x < x1:
+                q0, q1 = max(x, x0), min(x + 0.36, x1)
+                if q1 - q0 > 0.06:
+                    it[(k + r) % 2].append(((q0 + q1) / 2, y, z + dz / 2, q1 - q0 - 0.014, 0.10, dz - 0.014))
+                x, k = x + 0.36, k + 1
+            z, r = z + 0.20, r + 1
+        for its, mt in zip(it, (a, b)):
+            for x, yy, zz, dx, dy, dz in its:
+                o.append(kit.box(f"{n}_{tag}", (x, yy, zz), (dx, dy, dz), mt, 0.016))
+    stones(-hw, hw, 0.0, h - 1.05, 0.0, "stone")
+    o.append(kit.box(n + "_core", (0, 0.32, h / 2 - 0.02), (2 * hw - 0.05, 0.55, h - 0.10), a, 0.0))
+    wz, ww, wh = h - 0.46, 0.44, 0.52                                         # the window
+    for x, z, dx, dz in ((-(hw + ww / 2) / 2, h - 0.50, hw - ww / 2, 1.10), ((hw + ww / 2) / 2, h - 0.50, hw - ww / 2, 1.10), (0, h - 0.89, ww + 0.02, 0.34), (0, h - 0.075, ww + 0.02, 0.25)):
+        o.append(kit.box(n + "_house", (x, 0.0, z), (dx, 0.12, dz), c, 0.004))
+    o += [kit.box(n + "_room", (0, 0.055, wz), (ww + 0.06, 0.02, wh + 0.06), m["warmroom"], 0.0), kit.box(n + "_sill", (0, -0.075, wz - wh / 2 - 0.01), (ww + 0.16, 0.13, 0.055), m["door"], 0.012), kit.box(n + "_head", (0, -0.065, wz + wh / 2 + 0.02), (ww + 0.14, 0.05, 0.06), m["door"], 0.010)]
+    o += [kit.box(n + "_jamb", (sx * (ww / 2 + 0.02), -0.064, wz), (0.045, 0.04, wh), m["door"], 0.008) for sx in (-1, 1)]
+    o.append(kit.box(n + "_roof", (0, 0.24, h + 0.07), (2 * hw + 0.12, 0.80, 0.09), m["roof"], 0.03))
+    if sides:
+        for sx in (-1, 1):
+            x0, x1 = (hw, half) if sx > 0 else (-half, -hw)
+            stones(x0, x1, 0.0, h - 0.55, 0.05, "side")
+            o.append(kit.box(n + "_sidecore", ((x0 + x1) / 2, 0.34, (h - 0.6) / 2), (half - hw - 0.02, 0.50, h - 0.62), b, 0.0))
+            o += [kit.box(n + "_tooth", (sx * (hw + 0.20 + 0.36 * k), 0.10, h - 0.46), (0.20, 0.20, 0.18), a if k % 2 else b, 0.02) for k in range(int((half - hw) / 0.36))]
+    return o
+
+
+def p_redrope(m, rng, W, kit, n, L=1.25, r=0.020, tail=True):
+    """The scarlet rope, hanging down from the origin."""
+    c, d = W.M("scarlet", (0.78, 0.055, 0.050)), W.M("scarlet2", (0.60, 0.035, 0.040))
+    k = max(6, int(L / 0.035))
+    p = lambda q, i: (r * 0.62 * math.cos(i * 0.95 + q * math.pi), -0.03 + r * 0.62 * math.sin(i * 0.95 + q * math.pi), -L * i / k)      # noqa: E731
+    o = [_tubes(W, n + f"_strand{q}", [(p(q, i), p(q, i + 1), r * 0.78) for i in range(k)], (c, d)[q], 8) for q in (0, 1)]
+    if tail:
+        o += [W.ball((0, -0.03, -L), r * 2.0, c, seg=18, name=n + "_knot"), _tubes(W, n + "_tassel", [((0, -0.03, -L), (0.035 * math.sin(i * 1.1), -0.03 + 0.03 * math.cos(i * 1.1), -L - 0.10), 0.006) for i in range(9)], d, 6)]
+    return o
+
+
+def p_rubble(m, rng, W, kit, n, x0=0.75, x1=2.5, h=0.55, count=64):
+    """A fallen city wall: stones in two heaps, left and right of the middle."""
+    a, b = W.M("jwallA", (0.80, 0.63, 0.44)), W.M("jwallB", (0.72, 0.55, 0.38))
+    o = []
+    for i in range(count):
+        sx = -1 if i % 2 else 1
+        u, v = rng.random(), rng.random()
+        x, y = x0 + (x1 - x0) * u, -0.45 + 1.1 * rng.random()
+        z = h * (0.10 + 0.72 * v * math.sin(math.pi * min(1.0, 0.25 + 0.75 * u))) * (1 - 0.5 * abs(y - 0.1))
+        q = kit.box(n + "_block", (sx * x, y, z), (rng.uniform(0.20, 0.34), rng.uniform(0.16, 0.24), rng.uniform(0.13, 0.20)), a if i % 3 else b, 0.022)
+        q.rotation_euler = (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), rng.uniform(-1.5, 1.5))
+        o.append(q)
+    return o
+
+
+def p_roofdeck(m, rng, W, kit, n, w=3.0, d=2.1, h=0.24):
+    """A flat roof with a low edge all round; people stand at z = 0."""
+    a = m["wall"]
+    o = [kit.box(n + "_deck", (0, 0, -0.03), (w, d, 0.07), m["wall2"], 0.01), kit.box(n + "_back", (0, d / 2, h / 2), (w + 0.1, 0.13, h), a, 0.03)]
+    o += [kit.box(n + "_side", (sx * w / 2, 0, h / 2), (0.13, d, h), a, 0.03) for sx in (-1, 1)]
+    return o + [kit.box(n + "_front", (0, -d / 2 - 0.02, -0.30), (w + 0.1, 0.10, 0.56), a, 0.01)] + [W.rod((x, -d / 2 - 0.10, -0.10), (x, -d / 2 - 0.02, -0.10), 0.040, m["door"], name=n + "_beam") for x in (-1.2, -0.6, 0.0, 0.6, 1.2)]
+
+
+def p_namepage(m, rng, W, kit, n, head="MATTHEW 1", names=("ABRAHAM", "ISAAC", "JACOB", "JUDAH", "RAHAB", "BOAZ", "DAVID"), hot="RAHAB", w=0.98, h=1.34):
+    """A big open page with a family on it; one name in red, on its own little plaque that can glow. The origin is the foot of the page."""
+    pg, ink, red = W.M("pagecol", (0.95, 0.89, 0.75)), W.M("pageink", (0.24, 0.15, 0.10)), W.M("pagered", (0.74, 0.07, 0.06))
+    o = [kit.box(n + "_page", (0, 0, h / 2), (w, 0.045, h), pg, 0.018)] + [W.rod((-w / 2 - 0.06, 0, z), (w / 2 + 0.06, 0, z), 0.042, m["plank"], name=n + "_roll") for z in (0.0, h)]
+    o += [W.ball((sx * (w / 2 + 0.08), 0, z), 0.052, m["gold"], seg=20, name=n + "_knob") for sx in (-1, 1) for z in (0.0, h)]
+    o += [_words(W, n + "_head", head, 0.125, ink, (0, -0.027, h - 0.16)), kit.box(n + "_line", (0, -0.026, h - 0.26), (w * 0.62, 0.006, 0.010), ink, 0.001)]
+    dz = (h - 0.46) / len(names)
+    for i, s in enumerate(names):
+        o.append(_words(W, n + ("_hot" if s == hot else "_name"), s, 0.118 if s == hot else 0.092, red if s == hot else ink, (0, -0.030 if s == hot else -0.027, h - 0.38 - dz * i)))
+    return o
+
+
+def p_wraps(m, rng, W, kit, n, face=True):
+    """Grave clothes round a person (hold "x.robe", origin at the feet): strips of linen round the body, and a band round the head that leaves the eyes free."""
+    c, d = W.M("wrapA", (0.93, 0.89, 0.80), rough=0.95), W.M("wrapB", (0.84, 0.79, 0.69), rough=0.95)
+    o = []
+    for i in range(13):
+        z = 0.045 + 0.064 * i
+        r = 0.302 - 0.133 * z / 0.85 + 0.010
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.036, major_segments=56, minor_segments=10, location=(0, 0, z), rotation=(0.10 * math.sin(i * 2.3), 0.13 * math.cos(i * 1.9), 0))
+        t = bpy.context.object
+        t.name, t.scale = n + "_strip", (1, 1, 0.80)
+        t.data.materials.append(c if i % 2 else d)
+        W.smooth_obj(t)
+        o.append(t)
+    for z, r, tx, ty in ((0.90, 0.215, 0.10, 0.05), (0.945, 0.190, -0.12, -0.08)) + (((1.185, 0.176, 0.18, 0.05), (1.235, 0.150, 0.10, -0.12), (1.005, 0.150, -0.10, 0.06)) if face else ()):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.030, major_segments=48, minor_segments=10, location=(0, 0.012, z), rotation=(tx, ty, 0))
+        t = bpy.context.object
+        t.name, t.scale = n + "_strip", (1, 1, 0.95)
+        t.data.materials.append(c if int(z * 100) % 2 else d)
+        W.smooth_obj(t)
+        o.append(t)
+    return o + [W.ball((0.235, -0.16, 0.42), 1.0, c, scale=(0.030, 0.016, 0.13), rot=(0.25, -0.2, 0), seg=18, name=n + "_loose")]
+
+
+def p_wallpanel(m, rng, W, kit, n, w=3.0, h=1.65, z0=0.55, words=("MENE", "MENE", "TEKEL", "PERES")):
+    """The plaster of the king's wall. write_pose(root, u): the first u letters of the writing are there."""
+    pl, ink = W.M("plaster", (0.90, 0.82, 0.68)), W.M("scorch", (1.0, 0.72, 0.30), emit=(1.0, 0.52, 0.14), strength=2.6, clay=0.1)
+    o = [kit.box(n + "_plaster", (0, 0, z0 + h / 2), (w, 0.06, h), pl, 0.012)]
+    o += [kit.box(n + "_frame", (0, -0.01, z), (w + 0.10, 0.10, 0.07), m["gold"], 0.012) for z in (z0 - 0.01, z0 + h + 0.01)]
+    k, dz = 0, h / (len(words) + 0.35)
+    for j, s in enumerate(words):
+        gap = 0.225
+        for i, ch in enumerate(s):
+            o.append(_words(W, f"{n}_ltr{k:02d}", ch, 0.30, ink, ((i - (len(s) - 1) / 2) * gap, -0.036, z0 + h - dz * (j + 0.68))))
+            k += 1
+    return o
+
+
+def write_pose(root, u):
+    for o in root.children:
+        if "_ltr" in o.name:
+            k = min(1.0, max(0.0, u - int(o.name.split("_ltr")[1][:2])))
+            o.scale = (k, 1.0 if k > 0 else 0.0, k)
+
+
+def letter_at(root, u):
+    """Where the finger is while letter u is being written (the panel's own coordinates)."""
+    q = {int(o.name.split("_ltr")[1][:2]): o.location for o in root.children if "_ltr" in o.name}
+    i = min(max(q), max(0, int(u)))
+    f = u - i
+    return (q[i][0] - 0.07 + 0.14 * min(1.0, f), q[i][2] + 0.10 * math.cos(f * 9.0))
+
+
+def p_lighthand(m, rng, W, kit, n, s=1.0):
+    """A hand made of light, writing: the tip of the pointing finger is the origin, the wrist fades away up and to the right."""
+    c, g = W.M("handlight", (1.0, 0.93, 0.78), emit=(1.0, 0.80, 0.48), strength=1.15, clay=0.25), W.M("handglow", (1.0, 0.90, 0.66), emit=(1.0, 0.72, 0.34), strength=3.0, clay=0)
+    pt = lambda *a: tuple(s * q for q in a)                                   # noqa: E731
+    seg = [(pt(0, -0.02, 0.015), pt(0.045, -0.07, 0.085), 0.027 * s), (pt(0.045, -0.07, 0.085), pt(0.115, -0.10, 0.150), 0.031 * s)]          # the pointing finger
+    for k, (dx, dz) in enumerate(((0.055, -0.035), (0.095, -0.070), (0.128, -0.108))):
+        seg += [(pt(0.115 + dx, -0.10, 0.150 + dz), pt(0.055 + dx, -0.125, 0.085 + dz), 0.029 * s), (pt(0.055 + dx, -0.125, 0.085 + dz), pt(0.080 + dx, -0.070, 0.060 + dz), 0.026 * s)]
+    seg += [(pt(0.120, -0.055, 0.175), pt(0.052, -0.030, 0.120), 0.030 * s), (pt(0.052, -0.030, 0.120), pt(0.030, -0.045, 0.075), 0.025 * s)]    # the thumb
+    o = [_tubes(W, n + "_fingers", seg, c, 14), _balls(W, n + "_joints", [(b, (r * 1.02,) * 3, None) for _, b, r in seg] + [(a, (r * 1.02,) * 3, None) for a, _, r in seg], c, 16, 10)]
+    o.append(W.ball(pt(0.205, -0.085, 0.140), 1.0, c, scale=(0.105 * s, 0.062 * s, 0.098 * s), rot=(0, 0.65, 0), seg=28, name=n + "_palm"))
+    o.append(W.rod(pt(0.25, -0.085, 0.175), pt(0.42, -0.085, 0.300), 0.058 * s, c, name=n + "_wrist"))
+    return o + [_balls(W, n + "_spark", [(pt(0.40 + 0.05 * math.cos(i * 2.4) + 0.012 * i, -0.085 + 0.07 * math.sin(i * 1.7), 0.29 + 0.05 * math.sin(i * 2.4) + 0.010 * i), (0.012 * s,) * 3, None) for i in range(18)], g, 10, 7)]
+
+
+def p_balance(m, rng, W, kit, n, h=1.25, arm=0.52, weight=True):
+    """A pair of scales. balance_pose(root, a): a > 0 lets the right pan sink. On the left pan lies a heavy weight."""
+    g, w = m["gold"], m["plank"]
+    o = [W.cone((0, 0, 0.035), 0.24, 0.20, 0.07, w, name=n + "_foot", bevel=0.012), W.rod((0, 0, 0.05), (0, 0, h), 0.028, g, name=n + "_post"), W.ball((0, 0, h + 0.05), 0.050, g, seg=24, name=n + "_top")]
+    o.append(_grp(n + "_beam", [W.rod((-arm, 0, 0), (arm, 0, 0), 0.024, g, name=n + "_bar")] + [W.ball((sx * arm, 0, 0), 0.034, g, seg=18, name=n + "_pin") for sx in (-1, 1)], (0, -0.035, h)))
+    for sx, k in ((-1, "L"), (1, "R")):
+        q = [_tubes(W, n + "_cord", [((0, 0, 0), (0.17 * math.cos(a), 0.17 * math.sin(a), -0.52), 0.006) for a in (0.5, 2.6, 4.7)], g, 8), _lathe(W, n + "_pan", [(0.001, -0.565), (0.10, -0.560), (0.175, -0.520), (0.195, -0.512), (0.170, -0.505), (0.09, -0.540), (0.001, -0.545)], g, 40)]
+        if sx < 0 and weight:
+            q += [W.cone((0, 0, -0.455), 0.105, 0.075, 0.16, m["iron"], name=n + "_weight", bevel=0.014), W.ball((0, 0, -0.355), 0.034, m["iron"], seg=16, name=n + "_grip")]
+        o.append(_grp(n + "_pan" + k, q, (sx * arm, -0.035, h)))
+    return o
+
+
+def balance_pose(root, a, arm=0.52, h=1.25):
+    for o in root.children:
+        if o.name.split(".")[0].endswith("_beam"):
+            o.rotation_euler.y = a
+        elif o.name.split(".")[0].endswith("_panL"):
+            o.location = (-arm * math.cos(a), -0.035, h + arm * math.sin(a))
+        elif o.name.split(".")[0].endswith("_panR"):
+            o.location = (arm * math.cos(a), -0.035, h - arm * math.sin(a))
+
+
+def p_goldcup(m, rng, W, kit, n):
+    """A gold cup from the temple; the origin is the grip on its stem."""
+    g = m["gold"]
+    return [_lathe(W, n + "_cup", [(0.001, -0.085), (0.062, -0.085), (0.058, -0.072), (0.018, -0.050), (0.016, -0.005), (0.050, 0.030), (0.074, 0.080), (0.078, 0.125), (0.070, 0.125), (0.060, 0.075), (0.001, 0.045)], g, 36), W.cone((0, 0, 0.100), 0.066, 0.068, 0.008, m["wine"], name=n + "_wine", bevel=0.0)]
+
+
+def p_neckchain(m, rng, W, kit, n, r=0.15):
+    """A gold chain with a round pendant, held up or worn; the origin is its middle."""
+    g = m["gold"]
+    return [_balls(W, n + "_links", [((r * math.cos(a), -0.02 * math.cos(a * 2), r * 1.15 * math.sin(a)), (0.021, 0.015, 0.021), None) for a in [2 * math.pi * i / 26 for i in range(26)]], g, 14, 9), W.cone((0, -0.02, -r * 1.15 - 0.055), 0.052, 0.052, 0.016, g, rot=(math.pi / 2, 0, 0), name=n + "_disc", bevel=0.005)]
+
+
+def p_porchpool(m, rng, W, kit, n, w=3.3, d=1.25, front=-0.62, roof=True):
+    """The pool of Bethesda: a stone basin (its water at z = 0.10, the rim at z = 0.17) in front of a row of columns. pool_pose(root, u) stirs the water."""
+    st, s2, wat = W.M("poolstone", (0.90, 0.82, 0.68)), W.M("poolstone2", (0.82, 0.72, 0.57)), W.M("poolwater", (0.22, 0.52, 0.62), rough=0.18, clay=0.05)
+    y0, y1 = front, front + d
+    o = [kit.box(n + "_bed", (0, (y0 + y1) / 2, 0.02), (w, d, 0.05), s2, 0.0)]
+    for x, y, dx, dy in ((0, y0, w + 0.30, 0.20), (0, y1, w + 0.30, 0.20), (-w / 2, (y0 + y1) / 2, 0.24, d), (w / 2, (y0 + y1) / 2, 0.24, d)):
+        o.append(kit.box(n + "_rim", (x, y, 0.085), (dx, dy, 0.17), st, 0.022))
+    nu, nv = 90, 36
+    vs = [(-w / 2 + 0.08 + (w - 0.16) * i / nu, y0 + 0.07 + (d - 0.14) * j / nv, 0.10) for j in range(nv + 1) for i in range(nu + 1)]
+    q = _mesh(W, n + "_water", vs, [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)], wat)
+    o.append(q)
+    o.append(kit.box(n + "_floor", (0, y1 + 0.62, 0.030), (w + 0.6, 1.15, 0.06), s2, 0.01))
+    if roof:
+        for i in range(5):
+            x = -w / 2 + 0.05 + (w - 0.1) * i / 4
+            o += [W.cone((x, y1 + 0.42, 0.98), 0.095, 0.080, 1.84, st, name=n + "_col", bevel=0.010), kit.box(n + "_foot", (x, y1 + 0.42, 0.10), (0.27, 0.27, 0.10), st, 0.012), kit.box(n + "_cap", (x, y1 + 0.42, 1.93), (0.27, 0.27, 0.09), st, 0.012)]
+        o += [kit.box(n + "_lintel", (0, y1 + 0.42, 2.06), (w + 0.35, 0.30, 0.18), st, 0.015), kit.box(n + "_roof", (0, y1 + 0.75, 2.20), (w + 0.55, 1.05, 0.11), m["roof"], 0.03), kit.box(n + "_wall", (0, y1 + 1.12, 1.05), (w + 0.35, 0.10, 2.05), s2, 0.0)]
+    return o
+
+
+def pool_pose(root, t, k, at=(0.0, 0.0)):
+    """Ripples: k = 0 still, 1 stirred; `at` is where they start (the pool's own coordinates)."""
+    for o in root.children:
+        if o.name.split(".")[0].endswith("_water"):
+            if "x0" not in o:
+                o["x0"] = 1
+                o.data["base"] = [c for v in o.data.vertices for c in v.co]
+            b = list(o.data["base"])
+            for i in range(0, len(b), 3):
+                r = math.hypot(b[i] - at[0], 1.25 * (b[i + 1] - at[1]))
+                b[i + 2] += k * 0.030 * math.sin(11 * r - 7.5 * t) / (1 + 1.3 * r) + (0.004 + 0.006 * k) * math.sin(5.1 * b[i] + 1.7 * t) * math.cos(6.3 * b[i + 1] - 1.3 * t)
+            o.data.vertices.foreach_set("co", b)
+            o.data.update()
