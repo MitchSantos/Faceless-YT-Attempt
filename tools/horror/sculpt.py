@@ -306,6 +306,45 @@ def horse():
 
 
 
+def passenger():
+    """The one in the back seat: a head that is too long, no hair, no ears to speak of, deep eyes and a thin shut mouth. c = (hollow, damp, line)."""
+    F = Field((-0.098, -0.128, -0.330), (0.098, 0.128, 0.176), 0.00150)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    F.add(F.ell((0, 0.022, 0.066), (0.071, 0.092, 0.096)))
+    F.add(F.ell((0, -0.026, 0.020), (0.059, 0.058, 0.070)), 0.024)
+    F.add(F.ell((0, -0.034, -0.052), (0.043, 0.040, 0.066)), 0.024)
+    F.add(F.cap((0, -0.050, -0.098), (0, -0.058, -0.132), 0.0215, 0.0150), 0.016)             # a long narrow chin
+    both(lambda s: F.add(F.cap((s * 0.046, 0.000, -0.050), (s * 0.018, -0.050, -0.116), 0.0110, 0.0100), 0.018))
+    both(lambda s: F.add(F.cap((s * 0.052, -0.026, -0.014), (s * 0.029, -0.066, -0.026), 0.0100, 0.0085), 0.016))
+    both(lambda s: F.cut(F.ell((s * 0.066, -0.052, -0.064), (0.0230, 0.0330, 0.0380)), 0.018))
+    both(lambda s: F.cut(F.ell((s * 0.086, -0.030, 0.040), (0.0200, 0.0400, 0.0360)), 0.016))
+    both(lambda s: F.add(F.cap((s * 0.010, -0.079, 0.0330), (s * 0.050, -0.054, 0.0370), 0.0080, 0.0070), 0.012))
+    both(lambda s: F.cut(F.ell((s * 0.0300, -0.094, 0.0120), (0.0215, 0.0300, 0.0190)), 0.010))
+    F.add(F.cap((0, -0.078, 0.022), (0, -0.0900, -0.024), 0.0062, 0.0078), 0.010)              # hardly a nose
+    both(lambda s: F.cut(F.cap((s * 0.0034, -0.0990, -0.0320), (s * 0.0056, -0.0940, -0.0215), 0.0022, 0.0014), 0.0025))
+    for s in (-1, 1):
+        e = (s * 0.0300, -0.0600, 0.0110)
+        F.add(F.ell(e, (0.0196,) * 3), 0.004)
+        F.cut(F.ell((s * 0.0300, -0.0820, 0.0110), (0.0165, 0.0170, 0.0100)), 0.0022)
+        F.cut(F.ell(e, (0.0176,) * 3), 0.0008)
+    lip = lambda X: -0.0660 - 6.0 * X * X    # noqa: E731
+    F.cut(np.maximum(np.sqrt(((z - lip(x)) / 0.0011) ** 2 + ((y + 0.0830 - 7.0 * x * x) / 0.0150) ** 2) * 0.0011 - 0.0011, ax - 0.0300), 0.0030)
+    F.add(F.cap((0, 0.016, -0.060), (0, 0.050, -0.420), 0.0330, 0.0360), 0.020)               # the neck, and its cords
+    both(lambda s: F.add(F.cap((s * 0.040, 0.020, -0.040), (s * 0.014, 0.006, -0.420), 0.0090, 0.0095), 0.012))
+    both(lambda s: F.add(F.cap((s * 0.0085, -0.006, -0.110), (s * 0.0075, 0.006, -0.420), 0.0080, 0.0080), 0.010))
+    both(lambda s: F.cut(F.ell((s * 0.0725, 0.012, 0.004), (0.0080, 0.0085, 0.0130)), 0.0060))    # a hollow where an ear would be
+    near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
+    F.d += (0.00070 * np.sin((z - 4.0 * x * x) * 560) * near((0, -0.075, 0.070), (0.050, 0.05, 0.022)) + 0.00060 * np.sin((ax * 0.8 - z * 0.7) * 600) * near((0, -0.07, -0.055), (0.060, 0.04, 0.040))
+            + 0.00080 * np.sin(z * 300 + 40 * ax) * near((0, 0.0, -0.200), (0.08, 0.09, 0.10)) + 0.00040 * np.sin(x * 330 + 2 * np.sin(z * 90)) * np.sin(z * 300 + 2 * np.sin(y * 80)) * np.sin(y * 310))
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ax = np.abs(x)
+    sock = np.exp(-((ax - 0.030) / 0.022) ** 2 - ((z - 0.011) / 0.018) ** 2) * (y < -0.03)
+    line = np.exp(-((z - lip(np.minimum(ax, 0.034))) / 0.0045) ** 2) * (ax < 0.034) * (y < -0.055)
+    save("passenger", v, f, dict(c=np.stack([np.clip(sock + 0.5 * np.exp(-((ax - 0.055) / 0.02) ** 2 - ((z + 0.064) / 0.03) ** 2) * (y < -0.01), 0, 1), np.clip(line, 0, 1), np.clip(line, 0, 1)], 1)))
+
+
 def save(name, v, f, extra):
     np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
     print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")

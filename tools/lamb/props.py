@@ -6,6 +6,7 @@ build(kind, mats, rng, args, W, kit, name=...) returns one empty holding the pie
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import bpy
 from mathutils import Euler, Matrix, Vector
@@ -3805,7 +3806,21 @@ def p_strawhat(m, rng, W, kit, n):
     return o + [_tubes(W, n + "_weave", rings, W.M("strawh2", (0.74, 0.55, 0.26)))]
 
 
-def p_signpost(m, rng, W, kit, n):
-    """A wooden signpost with an empty board; the words are put on by a label."""
+def p_signpost(m, rng, W, kit, n, text="FOR SALE", size=0.105, col=(0.20, 0.11, 0.06)):
+    """A wooden signpost with painted words on it."""
+    import bpy
     w = W.M("signwood", (0.58, 0.40, 0.23))
-    return [W.rod((0, 0, 0), (0, 0, 0.72), 0.028, m["wood"], name=n + "_post"), kit.box(n + "_board", (0, -0.035, 0.62), (0.52, 0.040, 0.27), w, 0.018)] + [kit.box(n + "_groove", (0, -0.0565, 0.62 + z), (0.50, 0.004, 0.008), m["wood"], 0.001) for z in (-0.045, 0.045)] + [W.ball((sx * 0.20, -0.058, 0.62), 0.011, m["iron"], seg=12, name=n + "_nail") for sx in (-1, 1)]
+    cu = bpy.data.curves.new(n + "_words", "FONT")
+    cu.body, cu.size, cu.extrude, cu.align_x, cu.align_y = text, size, 0.004, "CENTER", "CENTER"
+    cu.font = bpy.data.fonts.load(str(Path(__file__).resolve().parents[2] / "assets/fonts/Lora-Bold.ttf"), check_existing=True)
+    tmp = bpy.data.objects.new(n + "_tmp", cu)
+    bpy.context.scene.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    me.materials.clear()
+    me.materials.append(W.M(f"signpaint{int(col[0] * 100)}", col))
+    o = bpy.data.objects.new(n + "_words", me)
+    o.location, o.rotation_euler = (0, -0.0605, 0.62), (math.pi / 2, 0, 0)
+    bpy.context.scene.collection.objects.link(o)
+    return [o] + [W.rod((0, 0, 0), (0, 0, 0.72), 0.028, m["wood"], name=n + "_post"), kit.box(n + "_board", (0, -0.035, 0.62), (0.52, 0.040, 0.27), w, 0.018)] + [kit.box(n + "_groove", (0, -0.0565, 0.62 + z), (0.50, 0.004, 0.008), m["wood"], 0.001) for z in (-0.045, 0.045)] + [W.ball((sx * 0.20, -0.058, 0.62), 0.011, m["iron"], seg=12, name=n + "_nail") for sx in (-1, 1)]
