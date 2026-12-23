@@ -81,7 +81,7 @@ def mats():
         tinm=a(BI._metal(D.mat("d_tinm", (0.52, 0.53, 0.52), 0.40, (0.30, 0.30, 0.29), 18, 0.3), 0.7)), redp=a(D.mat("d_redp", (0.46, 0.045, 0.030), 0.6, (0.32, 0.030, 0.022), 5)), whitep=a(D.mat("d_whitep", (0.66, 0.64, 0.58), 0.7, (0.52, 0.50, 0.45), 5)),
         fred=a(D.mat("d_fred", (0.42, 0.034, 0.030), 0.9, (0.31, 0.024, 0.022), 3)), fwhite=a(D.mat("d_fwhite", (0.68, 0.65, 0.57), 0.9, (0.54, 0.51, 0.44), 3)),
         oil=a(U._wet(D.mat("d_oil", (0.50, 0.165, 0.026), 0.35, (0.35, 0.105, 0.018), 7, 0.4), 0.34, 0.5)), crew=a(U._wet(D.mat("d_crew", (0.050, 0.062, 0.074), 0.6, (0.028, 0.034, 0.042), 40, 0.5), 0.55, 0.35)), navy=a(U._wet(D.mat("d_navy", (0.040, 0.056, 0.092), 0.7, (0.022, 0.030, 0.050), 60, 0.5), 0.50, 0.40)),
-        toque=a(D.mat("d_toque", (0.055, 0.070, 0.110), 1.0, (0.034, 0.043, 0.070), 120, 0.7)), skinme=a(D.mat("d_skinme", (0.55, 0.375, 0.290), 0.55, (0.44, 0.275, 0.205), 55, 0.3)), skingh=a(U._wet(D.mat("d_skingh", (0.40, 0.455, 0.410), 0.4, (0.255, 0.315, 0.285), 40, 0.35), 0.36, 0.45)),
+        toque=a(D.mat("d_toque", (0.055, 0.070, 0.110), 1.0, (0.034, 0.043, 0.070), 120, 0.7)), skinme=a(D.mat("d_skinme", (0.55, 0.375, 0.290), 0.55, (0.44, 0.275, 0.205), 55, 0.3)), skingh=a(U._wet(D.mat("d_skingh", (0.300, 0.330, 0.285), 0.4, (0.185, 0.215, 0.185), 40, 0.35), 0.40, 0.40)),
         mine=a(D.mat("d_mine", (0.52, 0.345, 0.265), 0.5, (0.42, 0.265, 0.195), 45, 0.25)), minen=a(D.mat("d_minen", (0.62, 0.46, 0.39), 0.35)), ghn=a(D.mat("d_ghn", (0.200, 0.215, 0.185), 0.4)), greyb=a(D.mat("d_greyb", (0.300, 0.300, 0.265), 0.6, (0.165, 0.170, 0.150), 60)),
         paper=a(D.mat("d_paper", (0.56, 0.44, 0.27), 0.95, (0.40, 0.29, 0.165), 16, 0.15)), paper2=a(D.mat("d_paper2", (0.50, 0.385, 0.225), 0.95, (0.33, 0.235, 0.130), 11, 0.15)), white=a(D.mat("d_whitepaper", (0.80, 0.79, 0.74), 0.9, (0.74, 0.73, 0.68), 7)),
         wax=a(U._wet(D.mat("d_wax", (0.30, 0.018, 0.014), 0.3), 0.28, 0.6)), blue=a(D.mat("d_blue", (0.050, 0.095, 0.270), 0.8)), stone=a(D.mat("d_stone", (0.205, 0.205, 0.185), 0.95, (0.090, 0.100, 0.072), 5.5, 0.9)), cut=a(D.mat("d_cut", (0.018, 0.019, 0.016), 1.0)),
@@ -91,6 +91,7 @@ def mats():
     m["inkw"], m["writeto"] = _ink("d_inkw", (0.016, 0.022, 0.080), True)
     m["inkw2"], m["writeto2"] = _ink("d_inkw2", (0.016, 0.022, 0.080), True)
     m["ember"], m["emberk"] = V.emit("d_ember", (1.0, 0.15, 0.040), 5.0)
+    m["inkold"].use_fake_user = True
     m["pane"], m["panek"] = V.emit("d_pane", (1.0, 0.66, 0.30), 2.2)
     m["flame"], m["flamek"] = V.emit("d_flame", (1.0, 0.58, 0.20), 14.0)
     m["bulb"], m["bulbk"] = V.emit("d_bulb", (1.0, 0.92, 0.76), 8.0)
@@ -270,7 +271,7 @@ class Dutchman:
         for li, e, sz in self.li:
             li.energy = e * k * s * s * (1 + 0.10 * S(t * 2.3 + e) + 0.05 * S(t * 7.1 + e)) if M is not None else 0.0
             li.shadow_soft_size = sz * s
-        self.m["emberk"].inputs["Emission Strength"].default_value = 2.3 * k * (1 + 0.10 * S(t * 2.3))
+        self.m["emberk"].inputs["Emission Strength"].default_value = 1.05 * k * (1 + 0.10 * S(t * 2.3))
         for o, z, L in zip(self.pen, (30.4, 26.9), (6.0, 4.0)):
             n = len(o.data.vertices)
             u, v = np.meshgrid(np.linspace(0, 1, 40), np.linspace(0, 1, 5))
@@ -280,7 +281,7 @@ class Dutchman:
             assert len(co) == n
             o.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
             o.data.update()
-        for h, (x, z, q, a) in zip(self.halo, ((2.0, 8.0, 17.0, 0.34), (8.0, 14.0, 13.0, 0.20), (-13.0, 8.0, 9.0, 0.22))):
+        for h, (x, z, q, a) in zip(self.halo, ((2.0, 8.0, 17.0, 0.17), (8.0, 14.0, 13.0, 0.10), (-13.0, 8.0, 9.0, 0.12))):
             if M is None or cam is None:
                 h((0, -900, -200), (0, 0, 0), 1.0, 0.0)
             else:
@@ -447,8 +448,8 @@ class Coaster:
         d = V3((0.80, 0.60, 0)).normalized()
         n = V3((-d.y, d.x, 0))
         wv = 0.20 * k * u ** 0.8 * np.sin(8.2 * u + 1.6 * v - 11.0 * t) + 0.07 * k * u * np.sin(17 * u - 3 * v - 17 * t)
-        fo = (1 - k) * (0.085 * np.sin(v * 10 + u * 5) * np.clip(u * 3, 0, 1) + 0.03 * np.sin(v * 23 + 2 * u))
-        along = u * L * (math.cos(th) + 0.02) + (1 - k) * 0.10 * (1 - v) * np.clip(u * 2, 0, 1) + 0.035 * k * u * np.cos(8.2 * u - 11 * t)
+        fo = (1 - k) * (0.10 * np.sin(v * 10 + u * 5) * np.clip(u * 3, 0, 1) + 0.03 * np.sin(v * 23 + 2 * u))
+        along = u * L * (math.cos(th) + 0.02) + (1 - k) * (0.16 * (1 - v) + 0.10 * np.sin(3.0 * u + 5 * v)) * np.clip(u * 2, 0, 1) + 0.035 * k * u * np.cos(8.2 * u - 11 * t)
         up = v * Hh * (1 - (1 - k) * 0.42 * u) + u * L * math.sin(th) * (0.86 + 0.14 * k) - 0.10 * k * u * u
         P = np.array((MAST.x - 0.14, MAST.y, DK + 7.75)) + along[:, None] * np.array(d) + (wv + fo)[:, None] * np.array(n)
         P[:, 2] += up
@@ -480,9 +481,9 @@ class Coaster:
         self.m["panek"].inputs["Emission Strength"].default_value = 2.0 * pane
         self.flame.scale, self.flame.rotation_euler = (1, 1, fl if lamp > 0.05 else 0.02), (0, lean, 0)
         R = self.root.matrix_world
-        for h, (p, q, a) in zip(self.halo, ((V3((-6.28, -1.55, DK + 2.05)), 1.35, 0.42 * bulk), (LAMP + V3((0, 0, 0.09)), 0.40, 0.26 * lamp), (V3((MAST.x - 0.22, MAST.y, DK + 5.25)), 1.7, 0.42 * top), (V3((0, -3.2, 5.0)), 13.0, 0.36 * red))):
+        for h, (p, q, a) in zip(self.halo, ((V3((-6.28, -1.55, DK + 2.05)), 1.35, 0.42 * bulk), (LAMP + V3((0, 0, 0.09)), 0.40, 0.26 * lamp), (V3((MAST.x - 0.22, MAST.y, DK + 5.25)), 1.7, 0.42 * top), (V3((0, -3.2, 5.0)), 15.0, 0.13 * min(red, 1.6)))):
             p = R @ p
-            h(p + (V3(cam) - p).normalized() * (0.05 if q < 5 else -8), cam, q, a)
+            h(p + (V3(cam) - p).normalized() * (0.05 if q < 5 else -2), cam, q, a)
 
 
 # ---------------------------------------------------------------- the boat she lowers. Bow along +Y, water at z = 0
@@ -609,12 +610,14 @@ def captain(m):
     for o in list(g.root.children_recursive):
         if o.name.startswith(("l_hat", "l_brim", "l_pocket", "l_collar")):
             bpy.data.objects.remove(o)
+    hat = H.empty("l_hatg", g.head)                             # pushed back, so that his eyes can be seen
+    hat.matrix_local = tr(hc + V3((0, 0.006, 0.012))) @ rot(-0.20, 4, "X") @ tr(-hc)
     ring = lambda a, b, z, w=0.0, n=72: [tuple(hc + V3((C(t) * a, 0.004 + S(t) * b, z + w * S(3 * t + 0.7) + 0.016 * S(t)))) for t in [2 * PI * i / n for i in range(n)]]    # noqa: E731
-    D.loft("l_hat3", [ring(0.093, 0.113, 0.046), ring(0.093, 0.113, 0.060), ring(0.088, 0.106, 0.110), ring(0.079, 0.095, 0.170), ring(0.071, 0.085, 0.222, 0.004), ring(0.064, 0.077, 0.232, 0.004), ring(0.030, 0.036, 0.222, 0.004)], m["tar"], g.head)
-    D.loft("l_brim3", [ring(0.092 + q, 0.112 + q, 0.050 + z, w) for q, z, w in ((0.0, 0.0, 0.0), (0.020, 0.004, 0.001), (0.060, 0.001, 0.004), (0.092, -0.008, 0.008), (0.096, -0.010, 0.008))], m["tar"], g.head, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.006
-    D.loft("l_band3", [ring(0.0965, 0.1165, 0.054), ring(0.0950, 0.1150, 0.082)], m["navy"], g.head, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
+    D.loft("l_hat3", [ring(0.093, 0.113, 0.046), ring(0.093, 0.113, 0.060), ring(0.088, 0.106, 0.110), ring(0.079, 0.095, 0.170), ring(0.071, 0.085, 0.222, 0.004), ring(0.064, 0.077, 0.232, 0.004), ring(0.030, 0.036, 0.222, 0.004)], m["tar"], hat)
+    D.loft("l_brim3", [ring(0.092 + q, 0.112 + q, 0.050 + z, w) for q, z, w in ((0.0, 0.0, 0.0), (0.020, 0.004, 0.001), (0.060, 0.001, 0.004), (0.092, -0.008, 0.008), (0.096, -0.010, 0.008))], m["tar"], hat, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.006
+    D.loft("l_band3", [ring(0.0965, 0.1165, 0.054), ring(0.0950, 0.1150, 0.082)], m["navy"], hat, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
     for x, z, w, h in ((-0.021, 0, 0.006, 0.040), (0.021, 0, 0.006, 0.040), (0, 0.017, 0.044, 0.006), (0, -0.017, 0.044, 0.006)):
-        bx("l_buckle", tuple(hc + V3((x, -0.1165, 0.052 + z))), (w, 0.006, h), m["brass"], g.head, 0.001)
+        bx("l_buckle", tuple(hc + V3((x, -0.1165, 0.052 + z))), (w, 0.006, h), m["brass"], hat, 0.001)
     rows = []                                                   # a wide linen collar, once white
     for q, z in ((0.0, 1.345), (0.012, 1.352), (0.050, 1.325), (0.095, 1.268), (0.125, 1.205), (0.127, 1.200)):
         rows.append([(C(t) * (0.066 + q * 1.18), 0.004 + S(t) * (0.062 + q * 0.80), z - 0.010 * S(9 * t) * (q / 0.127) ** 2 - 0.030 * (q / 0.127) * abs(C(t)) ** 2 * -0.6) for t in [math.radians(-90 + 7 + 346 * i / 90) for i in range(91)]])
@@ -624,7 +627,7 @@ def captain(m):
     for _ in range(26):
         t, q = r.uniform(2.4, 4.2), r.uniform(0.015, 0.085)
         sp.append((hc + V3((C(t) * (0.092 + q), 0.004 + S(t) * (0.112 + q), 0.056 + 0.016 * S(t))), (0, 0, 1), r.uniform(0.004, 0.010)))
-    _barnacles("l_barn", sp, m["barnacle"], g.head)
+    _barnacles("l_barn", sp, m["barnacle"], hat)
     sp = [(V3((-0.150 + r.uniform(-0.035, 0.035), r.uniform(-0.05, 0.05), 1.268 + r.uniform(-0.012, 0.010))), (-0.5, 0, 1), r.uniform(0.005, 0.012)) for _ in range(24)]
     _barnacles("l_barn", sp, m["barnacle"], g.root)
     g.mouth = _mouth(g)
@@ -702,7 +705,7 @@ def page(m):
     f = lambda u, v, z=0.0: ((u - 0.5) * 0.150, (v - 0.5) * 0.205, z + 0.0055 * np.exp(-((v - 0.66) / 0.018) ** 2) * -0.4 + 0.006 * np.cos((u - 0.5) * 2.4) - 0.006 + 0.0025 * np.exp(-((v - 0.33) / 0.018) ** 2))    # noqa: E731
     K.sheet("e_page", lambda u, v: f(u, v), 30, 60, m["white"], g, 0.0004)
     for k, (tx, x, y, sz) in enumerate((("Dear Mom,", -0.022, 0.066, 0.0215), ("Don't worry.", -0.004, 0.030, 0.0200), ("We'll be around", 0.0, -0.006, 0.0185), ("the Cape any day now.", 0.0, -0.034, 0.0170))):
-        ink("e_ink", tx, sz, m["inkme"], (x, y, 0.0012), (0, 0, 0), g, MYHAND, 0.024)
+        ink("e_ink", tx, sz, m["inkme"], (x, y, 0.0036), (0, 0, 0), g, MYHAND, 0.024)
     return g
 
 
@@ -768,7 +771,7 @@ class Liner:
 
     def set(self, M=None, cam=None, k=1.0):
         self.root.matrix_world = M if M is not None else tr((0, -800, -150))
-        for h, p, q in zip(self.halo, self.pts, (3.6, 3.6, 2.6)):
+        for h, p, q in zip(self.halo, self.pts, (2.3, 2.3, 1.9)):
             if M is None:
                 h((0, -800, -150), (0, 0, 0), 1, 0)
             else:

@@ -34,6 +34,7 @@ checked in more than one source. Before an episode in a new world is built: stor
 | 22 | This One Is Mine | decision, 2 choices | The Night Marchers (huakaʻi pō), Hawaii | teal night, torch orange, black sand (`lava`) | staged, tested, in the render queue (Jan 1, 7 pm ET) |
 | 23 | One Child Too Many | told | The zashiki-warashi, Iwate, Japan | hearth amber on straw, indigo snow (`hearth`) | staged, tested, in the render queue (Jan 2, 2 pm ET) |
 | 24 | The Truck That Keeps Flashing Its Lights | decision, 2 choices | High Beams / the killer in the backseat, USA (modern legend) | ink violet night, straw and white headlights, one red light (`beams`) | staged, tested, in the render queue (Jan 2, 7 pm ET) |
+| 25 | If a Ship Asks You to Carry Her Mail | told | The Flying Dutchman, Cape of Good Hope | bottle green and umber fog, cream sails, one ember red that means "lost" (`varnish`) | staged, tested, in the render queue (Jan 3, 2 pm ET) |
 
 ## 03 The Tracks Into the Loch
 - Who and where: a family in a stone cottage by a Scottish loch, grey fog, last light.
@@ -349,3 +350,13 @@ Draft narration (about 95 seconds with both countdowns):
 **Clues that are fair:** the red light is on from the first picture; the rear door is seen closing at the gas station.
 **The turn:** the back seat is empty. It has moved into his truck.
 **The loop:** the last picture is you flashing him, and the first is him flashing you.
+
+## 25 If a Ship Asks You to Carry Her Mail (story card, told)
+
+- **Folklore**: the captain swore he would round the Cape if it took him until the end of time, and he still tries. His crew hails passing ships and begs them to take letters home, addressed to people long dead; who accepts them has bad luck. In 1881 a royal log speaks of "a strange red light as of a phantom ship all aglow". Sources: https://en.wikipedia.org/wiki/Flying_Dutchman, https://sites.pitt.edu/~dash/type0777ast.html, https://explorersweb.com/?p=96816
+- **Ours**: the watchman, the letter to his mother in his own handwriting, the flag that flies without wind, the last line.
+- **Hook**: a man in orange oilskins stands in a rowing boat and holds a letter up to the lens: "Mom". It is also the last picture, so the film runs into itself.
+- **Turn**: he takes the letters because the captain looks tired. At the bottom lies a new one, in his own hand: "Dear Mom. Don't worry. We'll be around the Cape any day now."
+- **End**: his ship has the red glow now. Another ship's lights are in the fog. He says the captain's words.
+- **Planted early**: the line "0400 Fog. No wind." that he writes in the log (same handwriting), the flag that hangs still, the name on the top letter (then on the stone).
+- **Colour rule**: the red belongs to those who are lost. It is on her sails, then on his back, then on his whole ship.

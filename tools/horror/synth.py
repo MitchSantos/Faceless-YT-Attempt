@@ -307,6 +307,124 @@ def gravel_stop(secs=2.6, seed=6):
     return inside(x + 0.55 * g, 0.3, 3200, 0.25, 3)
 
 
+def ship_bell(secs=5.2):
+    """A small bronze bell on a ship: two strokes close together, and two again."""
+    n = int(SR * secs)
+    x = np.zeros(n)
+    r = np.random.default_rng(3)
+    for a, g in ((0.03, 1.0), (0.44, 0.86), (1.75, 0.95), (2.17, 0.82)):
+        t = np.arange(n - int(a * SR)) / SR
+        h = sum(q * np.sin(2 * np.pi * 742 * m * (1 + 0.0009 * w) * t + w) * np.exp(-t * d) for m, q, d, w in ((0.5, 0.35, 0.9, 0), (1.0, 1.0, 1.3, 1), (1.0021, 0.5, 1.3, 2), (1.19, 0.55, 1.7, 3), (1.56, 0.35, 2.6, 4), (2.0, 0.50, 2.9, 5), (2.66, 0.30, 4.6, 6), (3.01, 0.22, 6.0, 7), (4.17, 0.16, 9.0, 8), (5.4, 0.10, 14.0, 9)))
+        h += 0.5 * band(r.normal(size=len(t)), 1800, 7000) * np.exp(-t * 160)
+        x[int(a * SR):] += g * h * np.minimum(1, t / 0.0012)
+    return room(x, 2.6, 1500, 0.42, 5)[:n]
+
+
+def oar_row(secs=9.68, step=2.42):
+    """Four oars in time: the wood groans in its pins, the blades go in, the water runs off."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.05 * band(r.normal(size=n), 120, 700) * (1 + 0.3 * np.sin(2 * np.pi * 0.21 * t))
+        for k in range(int(secs / step) + 1):
+            a = k * step + 0.10
+            for j in range(4):                                  # the pins
+                o = a + 0.055 * j * (1 + 0.3 * r.random())
+                u = (t - o) / 0.62
+                w = np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 1.5, 0)
+                f = (92 + 17 * j) * (1 + 0.25 * np.clip(u, 0, 1) + 0.03 * np.sin(t * 60 + j))
+                saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+                x += 0.15 * w * band(saw * (0.6 + 0.4 * r.random(n)), 260, 1900)
+            u = t - a - 0.06                                      # in goes the blade
+            x += 0.55 * band(r.normal(size=n), 260, 1500) * np.where(u > 0, np.exp(-np.clip(u, 0, 9) * 7.0) * np.minimum(1, np.clip(u, 0, 9) / 0.05), 0)
+            x += 0.24 * band(r.normal(size=n), 500, 3200) * np.exp(-((t - a - 0.62) / 0.26) ** 2)
+            for q in range(9):                                    # drops
+                o = a + 1.15 + 1.05 * r.random()
+                u = t - o
+                f = 900 + 1500 * r.random()
+                x += 0.045 * r.random() * np.where(u > 0, np.sin(2 * np.pi * f * np.clip(u, 0, 1) * (1 + 2.0 * np.clip(u, 0, 0.05))) * np.exp(-np.clip(u, 0, 9) * 70), 0)
+        return x
+    return loop(wide(one))[: int(SR * secs)]
+
+
+def flag_gale(secs=9.0):
+    """A big flag in a wind that is not there: heavy cloth, cracking at its end, and a rope that beats the mast."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.10 * band(r.normal(size=n), 90, 420) * (1 + 0.35 * np.sin(2 * np.pi * 0.31 * t))
+        a = 0.0
+        while a < secs + 0.9:
+            u = t - a
+            g = 0.5 + 0.5 * r.random()
+            w = np.where(u > 0, np.exp(-np.clip(u, 0, 9) * (20 + 14 * r.random())) * np.minimum(1, np.clip(u, 0, 9) / 0.006), 0)
+            x += g * w * (0.60 * band(r.normal(size=n), 110, 620) + 0.22 * band(r.normal(size=n), 900, 4200))
+            a += 0.29 * (0.75 + 0.5 * r.random())
+        for k in range(int(secs / 0.83)):
+            u = t - (0.4 + 0.83 * k + 0.12 * r.random())
+            x += 0.10 * np.where(u > 0, (np.sin(2 * np.pi * 612 * u) + 0.6 * np.sin(2 * np.pi * 1490 * u)) * np.exp(-np.clip(u, 0, 9) * 26), 0)
+        return x
+    return loop(wide(one))
+
+
+def fog_horn(secs=5.5):
+    """A big modern ship, far away in fog: one long low note."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    w = np.clip(t / 0.22, 0, 1) * np.clip((2.7 - t) / 0.35, 0, 1)
+    x = np.zeros(n)
+    for f, g in ((73.4, 1.0), (110.3, 0.7), (147.2, 0.35)):
+        for k in range(1, 9):
+            x += g / k ** 1.25 * np.sin(2 * np.pi * f * k * t * (1 + 0.0006 * k) + k * f + 0.02 * np.sin(2 * np.pi * 5.1 * t))
+    return room(band(np.tanh(0.7 * x) * w, 50, 900), 3.4, 520, 0.80, 8)[:n]
+
+
+def pencil(secs=1.6):
+    """A pencil on paper: quick small strokes."""
+    r = np.random.default_rng(12)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x, a = np.zeros(n), 0.04
+    while a < secs - 0.12:
+        d = 0.045 + 0.075 * r.random()
+        u = (t - a) / d
+        x += (0.5 + 0.5 * r.random()) * np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 0.8, 0) * band(r.normal(size=n), 1500 + 700 * r.random(), 5200)
+        a += d * 1.15 + (0.09 if r.random() < 0.22 else 0.012)
+    x += 0.25 * band(x, 180, 600)
+    return inside(x, 0.12, 2400, 0.20, 4)[:n]
+
+
+def cape_sea(secs=13.0):
+    """Heavy water against a rock, heard from the open sea."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.22 * band(r.normal(size=n), 45, 260)
+        a = -0.6
+        while a < secs + 1:
+            u = (t - a) / (2.4 + r.random())
+            w = np.where(u > 0, np.clip(u / 0.35, 0, 1) ** 2 * np.exp(-np.clip(u - 0.35, 0, 9) * 2.6), 0)
+            x += (0.6 + 0.4 * r.random()) * w * (0.55 * band(r.normal(size=n), 70, 620) + 0.20 * band(r.normal(size=n), 700, 3400))
+            a += 2.1 + 1.0 * r.random()
+        return x
+    return loop(wide(one))
+
+
+def ship_under(secs=6.0):
+    """The old ship leans over us: big timbers, slowly."""
+    r = np.random.default_rng(21)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for a, d, f0 in ((0.1, 2.3, 46), (1.6, 1.5, 71), (2.7, 2.4, 39), (4.2, 1.5, 58)):
+        u = np.clip((t - a) / d, 0, 1)
+        f = f0 * (1 + 0.45 * u * u) * (1 + 0.10 * np.sin(2 * np.pi * 3.1 * t + a))
+        ph = np.cumsum(f) / SR
+        tick = np.exp(-((ph % 1) * 9)) * (0.6 + 0.4 * r.random(n))
+        x += np.sin(np.pi * u) ** 1.3 * (band(tick, 90, 900) + 0.5 * band(tick, 900, 2600))
+    return room(x, 1.5, 900, 0.45, 9)[:n]
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -317,6 +435,7 @@ def save(name, y, peak):
     print(name, round(len(y) / SR, 2), "s", "rms", round(20 * np.log10(np.sqrt((y ** 2).mean())), 1))
 
 
+SEASET = dict(ship_bell=(ship_bell, 0.60), oar_row=(oar_row, 0.62), flag_gale=(flag_gale, 0.72), fog_horn=(fog_horn, 0.62), pencil=(pencil, 0.55), cape_sea=(cape_sea, 0.70), ship_under=(ship_under, 0.70))
 ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70), beam_flash=(beam_flash, 0.80), belt_chime=(belt_chime, 0.55), latch_open=(lambda: car_latch(False), 0.75), latch_shut=(lambda: car_latch(True), 0.85), corn_night=(corn_night, 0.55),
                floor_it=(floor_it, 0.75), gravel_stop=(gravel_stop, 0.75))
 
@@ -324,7 +443,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            save(q, ROADSET[q][0](), ROADSET[q][1])
+            save(q, {**ROADSET, **SEASET}[q][0](), {**ROADSET, **SEASET}[q][1])
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
         save(q, fn(), pk)
