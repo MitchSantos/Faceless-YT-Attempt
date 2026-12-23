@@ -22,9 +22,6 @@ def asleep(t, eyes=1.0, **ch):
 
 def dream(st, t):
     """The stairs build themselves from the ground up; then the angels walk on them."""
-    sky = stage.bpy.data.objects["sky"]
-    if sky.scale.z < 1.5:                    # a taller sky: here we look right up into it
-        sky.scale.z, sky.location.z = 1.75, sky.location.z + 0.75 * 4.0
     a = st.A["stairs"]["root"]
     if st.state["stairs"]["vis"] < 0.5:
         return
@@ -65,7 +62,7 @@ EP = dict(
     mood=[("0", "dusk", 0.04), ("m:open-0.45", "night", 0.04), ("b1-0.10", "story", 0.04), ("m:bed-0.40", "dusk", 0.04), ("m:lay-0.40", "night", 0.9), ("b7-0.10", "firstlight", 0.04), ("b9-0.10", "night", 0.04), ("b10-0.10", "story", 0.04)],
     labels=[("m:pillow-0.30", "m:pillow+0.45", "BONK"), ("m:just+0.0", "m:with2-0.10", "...")],
     clip_ok=[(n, "*") for n in ("rock", "stairs", "gate", "warm", "shine", "flask", "oil", "z", "stick", "bag")] + [("bed", "jacob"), ("f1", "f2")],
-    set=dict(road=False, desert=False, hills=9, stones=16, trees=[(-3.6, 2.6, 0.8), (3.7, 2.9, 0.75)], sun=None, clouds=[(1.7, 4.4, 5.6, 0.7), (-2.3, 4.4, 5.9, 0.7)], clear=[(-2.6, 2.6, -2.4, 3.2)]),
+    set=dict(road=False, tall=1.75, hills=9, stones=16, trees=[(-3.6, 2.6, 0.8), (3.7, 2.9, 0.75)], sun=None, clouds=[(1.7, 4.4, 5.6, 0.7), (-2.3, 4.4, 5.9, 0.7)], clear=[(-2.6, 2.6, -2.4, 3.2)]),
     cast=dict(
         jacob=dict(preset="man4", robe=(0.22, 0.44, 0.44), hair=(0.20, 0.12, 0.07), skin=(0.64, 0.44, 0.30), beard=True, brows=True, sash=(0.84, 0.62, 0.30)),
         esau=dict(preset="man4", robe=(0.52, 0.30, 0.17), hair=(0.62, 0.22, 0.08), skin=(0.66, 0.42, 0.29), beard=True, brows=True, sash=(0.28, 0.18, 0.11), s=0.0),

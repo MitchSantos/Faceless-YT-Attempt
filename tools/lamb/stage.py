@@ -318,6 +318,9 @@ class Stage:
         W.hills(mats, rng, n=S.get("hills", 10), r=4.2, ymin=0.9)
         W.stones(mats, rng, n=S.get("stones", 16), r=3.8)
         W.sky_card(mats, ep.get("look", "story"))
+        if S.get("tall"):                                 # a taller sky, for looking up into it
+            o = bpy.data.objects["sky"]
+            o.scale.z, o.location.z = S["tall"], o.location.z + (S["tall"] - 1) * 4.0
         if S.get("sun", (-1.6, 4.4, 2.6)):
             sun = W.M("sun", (1.0, 0.86, 0.5), emit=(1.0, 0.8, 0.45), strength=4.0, clay=0.2)
             W.ball(S.get("sun", (-1.6, 4.4, 2.6)), 0.55, sun, scale=(1, 0.3, 1), name="sun")
@@ -726,7 +729,7 @@ class Stage:
                 fonts[(n, s)] = ImageFont.truetype(str(ROOT / "assets/fonts" / n), s)
             return fonts[(n, s)]
         caps = chunks(T.words)
-        tags = [(T(a), T(b), who, label) for a, b, who, label in ep.get("tags", [])]
+        tags = [(T(q[0]), T(q[1]), q[2], q[3], q[4] if len(q) > 4 else 26) for q in ep.get("tags", [])]     # (from, until, over whom, words[, size])
         labels = [(T(a), T(b), text) for a, b, text in ep.get("labels", [])]          # big words where the title was
         flash = [(T(a), up, down, k) for a, up, down, k in ep.get("flash", [])]        # one soft burst of light
         endt = T(ep.get("endcard_at", "b%d-0.2" % (len(T.beats) - 1)))
@@ -749,11 +752,11 @@ class Stage:
                        stroke_width=6, stroke_fill=INK + (int(a * 0.85),))
                 d.text((Wd / 2, 238), ep["ref"], font=F("Lora-MediumItalic.ttf", 40), fill=CREAM + (a,),
                        anchor="mm", stroke_width=4, stroke_fill=INK + (int(a * 0.8),))
-            for t0, t1, who, label in tags:
+            for t0, t1, who, label, size in tags:
                 if t0 <= t < t1 and who in row["pts"]:
                     x, y = row["pts"][who]
                     a = int(255 * hud.ease((t - t0) / 0.2) * (1 - hud.ease((t - t1 + 0.3) / 0.3)))
-                    hud.chip(d, x * Wd, y * Hd - 26, label, 26, fill=CREAM, ink=WINE, a=a, pad=(18, 12))
+                    hud.chip(d, x * Wd, y * Hd - size, label, size, fill=CREAM, ink=WINE, a=a, pad=(int(size * 0.7), int(size * 0.46)))
             if t >= endt:
                 k = hud.ease((t - endt) / 0.5)
                 a = int(255 * k)

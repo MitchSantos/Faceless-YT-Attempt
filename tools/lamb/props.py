@@ -4252,3 +4252,124 @@ def spring_pose(root, t, u=1.0, h=0.75, r=0.36):
         o.location = (d * k * math.cos(a), d * k * math.sin(a), z)
         e = (0.55 + 0.75 * ((i * 3) % 5) / 5) * u * min(1.0, k / 0.08, (1 - k) / 0.08)
         o.scale = (max(1e-4, e * 0.85), max(1e-4, e * 0.85), max(1e-4, e * 1.25))
+
+
+# ---------------------------------------------------------------- the tower of Babel (Genesis 11)
+def _bricks(W, name, items, mat, ch=0.16):
+    """Many clay bricks [(centre, (length, depth, height), turn), ...] with worn edges, as one mesh."""
+    vs, fs = [], []
+    for c, d, rz in items:
+        k, cs, sn = len(vs), math.cos(rz), math.sin(rz)
+        e = ch * min(d)
+        hx, hy, hz = (q / 2 for q in d)
+        for sz in (-1, 1):
+            for ix, iy, zz in ((0, e, hz - e), (e, 0, hz - e), (e, e, hz)):
+                for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+                    x, y = sx * (hx - ix), sy * (hy - iy)
+                    vs.append((c[0] + x * cs - y * sn, c[1] + x * sn + y * cs, c[2] + sz * zz))
+        q = lambda lv, r, i: k + lv * 12 + r * 4 + i % 4  # noqa: E731  (level 0 low, 1 high; ring 0 x-face, 1 y-face, 2 top)
+        for lv in (0, 1):
+            f = [tuple(q(lv, 2, i) for i in range(4))]
+            for i in range(4):
+                a, b = (0, 1) if i % 2 == 0 else (1, 0)
+                f.append((q(lv, 1 if i % 2 == 0 else 0, i), q(lv, 1 if i % 2 == 0 else 0, i + 1), q(lv, 2, i + 1), q(lv, 2, i)))
+                f.append((q(lv, 0, i), q(lv, 1, i), q(lv, 2, i)))
+            fs += f
+        for i in range(4):
+            r = 1 if i % 2 == 0 else 0
+            fs.append((q(0, r, i), q(0, r, i + 1), q(1, r, i + 1), q(1, r, i)))
+            fs.append((q(0, 0, i), q(0, 1, i), q(1, 1, i), q(1, 0, i)))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+TOWER = [(1.02 - 0.112 * k, 0.46 - 0.018 * k) for k in range(8)]        # radius and height of each storey
+
+
+def tower_top(u):
+    """Height of the tower when u storeys stand."""
+    return sum(h for _, h in TOWER[:int(u)]) + (TOWER[int(u)][1] * (u - int(u)) if u < len(TOWER) else 0)
+
+
+def p_tower(m, rng, W, kit, n, ragged=True):
+    """A round brick tower, storey on storey, with dark doorways; the last storey is broken off. Pose with tower_pose()."""
+    ma, mb, dk = W.M("babel1", (0.80, 0.53, 0.33)), W.M("babel2", (0.69, 0.42, 0.26)), W.M("babeldark", (0.15, 0.09, 0.07), rough=1.0)
+    led = W.M("babelledge", (0.88, 0.68, 0.46))
+    out, z0 = [], 0.0
+    for k, (r, h) in enumerate(TOWER):
+        last = ragged and k == len(TOWER) - 1
+        rows, a, b, doors = 4, [], [], max(5, 9 - k)
+        bh = (h - 0.045) / rows
+        for j in range(rows):
+            c = max(10, int(2 * math.pi * r / 0.185))
+            for i in range(c):
+                t = 2 * math.pi * (i + (0.5 if j % 2 else 0)) / c
+                if last and j > 1.2 + 1.5 * math.sin(t * 2 + 0.6) + rng.uniform(-0.5, 0.5):
+                    continue
+                dt = min(abs((t - 2 * math.pi * (q + 0.25 * (k % 2)) / doors - math.pi * 1.5 + math.pi) % (2 * math.pi) - math.pi) for q in range(doors))
+                if j < 3 and dt * r < 0.075 and not last:
+                    continue                              # a doorway
+                w = 2 * math.pi * r / c
+                (a if rng.random() < 0.62 else b).append(((r * math.cos(t), r * math.sin(t), bh * (j + 0.5)), (w * 0.95, 0.15 + rng.uniform(-0.012, 0.012), bh * 0.93), t + math.pi / 2))
+        o = [_bricks(W, f"{n}_a{k}", a, ma), _bricks(W, f"{n}_b{k}", b, mb), W.cone((0, 0, h * (0.14 if last else 0.44)), r - 0.045, r - 0.045, h * (0.28 if last else 0.88), dk, name=f"{n}_in{k}", bevel=0.0)]
+        if not last:
+            o.append(_lathe(W, f"{n}_ledge{k}", [(r - 0.10, h - 0.045), (r + 0.095, h - 0.045), (r + 0.105, h - 0.022), (r + 0.095, h), (r - 0.10, h)], led, 72))
+        e = _grp(f"{n}_storey{k}", o, (0, 0, z0))
+        e["z0"] = z0
+        z0 += h
+        out.append(e)
+    return out
+
+
+def tower_pose(root, u):
+    """u storeys stand (0 to 8); each new one drops into place."""
+    for k, o in enumerate(sorted((q for q in root.children if "_storey" in q.name), key=lambda q: q.name)):
+        q = min(1.0, max(0.0, u - k))
+        e = 1 - (1 - q) ** 3
+        o.scale = (max(1e-4, 0.6 + 0.4 * e) if q > 0 else 1e-4,) * 3
+        o.location = (0, 0, o["z0"] + (0.55 * (1 - e) if q < 1 else 0.0))
+
+
+def p_builders(m, rng, W, kit, n, R=1.62, count=15, s=0.27):
+    """Small workers going round the tower, some with a brick on the shoulder: turn them with rz."""
+    base = [_folk(m, W, f"{n}_base{i}", i, spear=False) for i in range(6)]
+    br, o = W.M("babel1", (0.80, 0.53, 0.33)), []
+    for i in range(count):
+        a, q = 2 * math.pi * i / count + rng.uniform(-0.08, 0.08), R + rng.uniform(-0.12, 0.16)
+        f = _again(base[(i * 5) % 6], f"{n}_w{i}")
+        f.location, f.rotation_euler, f.scale = (q * math.cos(a), q * math.sin(a), 0), (0, 0, a + math.pi), (s,) * 3
+        o.append(f)
+        if i % 3:
+            b = _bricks(W, f"{n}_load{i}", [((0, 0, 0), (0.115, 0.075, 0.062), 0.0)], br)
+            b.location, b.rotation_euler = (q * math.cos(a), q * math.sin(a), 1.36 * s), (0, 0, a)
+            o.append(b)
+    for b in base:
+        if not b.get("used"):
+            b.hide_render = True
+            o.append(b)
+    return o
+
+
+def p_brickpile(m, rng, W, kit, n, rows=5, w=0.92, step=0.23):
+    """A stack of fresh bricks, four deep, narrowing upwards. The front faces us."""
+    a, b = [], []
+    for j in range(rows):
+        k = int(round(w / step)) - j // 2
+        for i in range(k):
+            for y in range(2):
+                (a if rng.random() < 0.6 else b).append((((i - (k - 1) / 2) * step + (0.03 if j % 2 else 0) + rng.uniform(-0.006, 0.006), 0.13 * y, 0.052 + 0.100 * j), (step * 0.93, 0.122, 0.094), rng.uniform(-0.04, 0.04)))
+    return [_bricks(W, n + "_a", a, W.M("babel1", (0.80, 0.53, 0.33))), _bricks(W, n + "_b", b, W.M("babel2", (0.69, 0.42, 0.26)))]
+
+
+def p_brick(m, rng, W, kit, n, s=1.0):
+    return [_bricks(W, n + "_b", [((0, 0, 0), (0.24 * s, 0.13 * s, 0.10 * s), 0.0)], W.M("babel1", (0.80, 0.53, 0.33)))]
