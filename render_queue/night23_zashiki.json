@@ -1,0 +1,12 @@
+{
+ "script": "../horror/eps/zashiki",
+ "overlay": "../horror/eps/zashiki",
+ "frames": 1901,
+ "end": 79.19,
+ "res": "720x1280",
+ "samples": 12,
+ "chunks": 36,
+ "out": "nightmare_23_zashiki.mp4",
+ "music": "assets/horror/zashiki_bed.mp3",
+ "rev": 1
+}

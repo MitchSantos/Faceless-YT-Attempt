@@ -3656,3 +3656,156 @@ def p_fume(m, rng, W, kit, n, count=8):
         q["ph"], q["x"], q["y"] = k / count, rng.uniform(-0.10, 0.10), rng.uniform(-0.12, 0.12)
         o.append(q)
     return o
+
+
+# ---------------------------------------------------------------- the burning bush (Exodus 3)
+def _lick(W, name, h, w, mat, ph, k=1.0):
+    """One slim tongue of flame standing on its tip, with a bend in it; origin at the foot."""
+    prof = [(0.001, 0.0), (0.30, 0.05), (0.62, 0.13), (0.88, 0.24), (1.0, 0.35), (0.92, 0.47), (0.70, 0.60), (0.44, 0.73), (0.22, 0.86), (0.08, 0.95), (0.002, 1.0)]
+    f = _lathe(W, name, [(r * w * k, z * h * k) for r, z in prof], mat, 24)
+    for v in f.data.vertices:
+        u = v.co.z / h
+        v.co.x += 0.16 * h * math.sin(3.6 * u + ph) * u
+        v.co.y = v.co.y * 0.72 + 0.07 * h * math.sin(3.1 * u + ph + 1.3) * u
+    return f
+
+
+def p_burnbush(m, rng, W, kit, n, count=1150, flames=30):
+    """A thorn bush full of green leaves, with flames licking out between them; `burn_pose` makes them dance and the leaves stay as they are."""
+    o, st, lv = [], [], {0: [], 1: [], 2: []}
+    for i in range(8):
+        a = 2 * math.pi * i / 8 + rng.uniform(-0.25, 0.25)
+        p, d = Vector((0.04 * math.cos(a), 0.04 * math.sin(a), -0.02)), Vector((0.13 * math.cos(a), 0.11 * math.sin(a), 0.27))
+        for k in range(3):
+            q = p + d * 0.80
+            st.append(((p.x, p.y, p.z), (q.x, q.y, q.z), 0.034 - 0.007 * k))
+            p, d = q, (d + Vector((0.05 * math.cos(a + k), 0.05 * math.sin(a + k), -0.02))) * 0.90
+    o.append(_tubes(W, n + "_stem", st, m["thorn"]))
+    c = Vector((0, 0, 0.70))
+    P = lambda v, k: c + Vector((v.x * 0.58 * k, v.y * 0.50 * k, v.z * (0.46 if v.z > 0 else 0.34) * k))  # noqa: E731
+    for i in range(count):
+        z = 1 - 2 * (i + 0.5) / count
+        a, r = i * 2.39996, math.sqrt(max(0.0, 1 - z * z))
+        v = Vector((r * math.cos(a), r * math.sin(a), z))
+        p = P(v, rng.uniform(0.70, 1.05) + 0.07 * math.sin(5 * a) * r)
+        lv[i % 3].append(((p.x, p.y, p.z), (0.034, 0.015, 0.060), (rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0), rng.uniform(0, 3))))
+    for i, col in enumerate(((0.20, 0.42, 0.13), (0.30, 0.52, 0.18), (0.42, 0.62, 0.24))):
+        o.append(_balls(W, n + "_leaf", lv[i], W.M(f"bushleaf{i}", col), 12, 8))
+    f0, f1 = W.M("bushfire0", (1.0, 0.27, 0.02), emit=(1.0, 0.13, 0.004), strength=0.75, clay=0.05), W.M("bushfire1", (1.0, 0.66, 0.06), emit=(1.0, 0.46, 0.02), strength=1.0, clay=0)
+    for i in range(flames):
+        z = 0.96 - 1.36 * (i + 0.5) / flames
+        a, r = i * 2.39996 + 0.7, math.sqrt(max(0.0, 1 - z * z))
+        v = Vector((r * math.cos(a), r * math.sin(a), z))
+        h = 0.26 + 0.24 * max(0.0, z) + 0.07 * math.sin(i * 2.3)
+        w = 0.050 + 0.060 * h
+        e = bpy.data.objects.new(f"{n}_fl{i:02d}", None)
+        bpy.context.collection.objects.link(e)
+        e.location = P(v, 0.94)
+        e["i"], e["ax"], e["ay"] = i, -0.55 * v.y * (1 - 0.6 * max(0, v.z)), 0.55 * v.x * (1 - 0.6 * max(0, v.z))
+        q, u = _lick(W, n + "_out", h, w, f0, i * 1.7), _lick(W, n + "_in", h, w, f1, i * 1.7, 0.60)
+        q.parent, u.parent = e, e
+        u.location = (0, -0.030 if v.y < 0.2 else 0.030, 0.012)
+        o.append(e)
+    return o
+
+
+def burn_pose(fam, t, g=1.0):
+    """The flames of a burning bush at time t, g = how high."""
+    for o in fam:
+        if "i" not in o:
+            continue
+        j = o["i"]
+        q = math.sin(t * (6.3 + 0.7 * (j % 5)) + j * 1.9) * 0.55 + math.sin(t * (10.7 + 0.9 * (j % 3)) + j * 0.7) * 0.45
+        o.scale = (1 - 0.08 * q, 1 - 0.08 * q, max(1e-3, g * (1 + 0.24 * q)))
+        o.rotation_euler = (o["ax"] + 0.08 * math.sin(t * 5.1 + j), o["ay"] + 0.13 * math.sin(t * (4.3 + 0.5 * (j % 4)) + j * 2.3), 0)
+
+
+def p_sandals(m, rng, W, kit, n):
+    """A pair of old leather sandals, toes to -Y; origin between them on the ground."""
+    l, d, o = W.M("sandal", (0.56, 0.36, 0.20)), W.M("sandals", (0.34, 0.20, 0.11)), []
+    for sx in (-1, 1):
+        x = sx * 0.075
+        o += [W.ball((x, -0.045, 0.014), 0.058, l, scale=(0.95, 1.35, 0.26), seg=28, name=n + "_sole"), W.ball((x, 0.050, 0.014), 0.050, l, scale=(0.90, 1.30, 0.29), seg=28, name=n + "_heel")]
+        arc = [(x + 0.052 * math.cos(math.pi * k / 10), 0.052 * math.sin(math.pi * k / 10)) for k in range(11)]
+        o.append(_tubes(W, n + "_strap", [((a[0], -0.060, 0.012 + a[1]), (b[0], -0.060, 0.012 + b[1]), 0.010) for a, b in zip(arc, arc[1:])] + [((a[0], 0.030, 0.012 + 1.15 * a[1]), (b[0], 0.030, 0.012 + 1.15 * b[1]), 0.010) for a, b in zip(arc, arc[1:])] + [((x, -0.060, 0.064), (x, 0.030, 0.071), 0.009)], d))
+    return o
+
+
+def p_sledge(m, rng, W, kit, n):
+    """A heavy block of stone on a wooden sledge, with a rope towards +X."""
+    w, r = m["wood"], W.M("ropey", (0.74, 0.60, 0.40))
+    o = [kit.box(n + "_stone", (0, 0, 0.36), (0.66, 0.50, 0.46), m["sandstone"], 0.035)] + [W.rod((-0.46, y, 0.060), (0.46, y, 0.060), 0.045, w, name=n + "_run") for y in (-0.17, 0.17)] + [W.rod((x, -0.22, 0.110), (x, 0.22, 0.110), 0.030, w, name=n + "_bar") for x in (-0.28, 0.0, 0.28)]
+    pts = [(0.44 + 0.62 * k, 0.0, 0.10 + 0.52 * min(1.0, k / 1.0) - 0.02 * (k % 2)) for k in range(5)]
+    return o + [_tubes(W, n + "_rope", [(a, b, 0.017) for a, b in zip(pts, pts[1:])], r)]
+
+
+# ---------------------------------------------------------------- the treasure hidden in a field (Matthew 13:44)
+def _hoard(m, W, n, rng, at=(0, 0, 0), w=0.52, d=0.30, h=0.22, lid=True):
+    """An open old chest heaped with gold."""
+    x0, y0, z0 = at
+    wd, br = W.M("oldchest", (0.36, 0.22, 0.12)), W.M("chestbrass", (0.66, 0.46, 0.20), rough=0.35)
+    kb = _hoard.box
+    o = [kb(n + "_box", (x0, y0, z0 + h / 2), (w, d, h), wd, 0.022)]
+    o += [kb(n + "_iron", (x0 + sx * w * 0.36, y0 - d / 2 - 0.004, z0 + h / 2), (0.040, 0.016, h + 0.008), br, 0.006) for sx in (-1, 1)] + [kb(n + "_lock", (x0, y0 - d / 2 - 0.010, z0 + h * 0.72), (0.075, 0.022, 0.085), br, 0.010)]
+    if lid:                                                 # standing open behind
+        q = kb(n + "_lid", (x0, y0 + d / 2 + 0.045, z0 + h + 0.115), (w, 0.050, 0.240), wd, 0.020)
+        q.rotation_euler = (-0.28, 0, 0)
+        o += [q] + [kb(n + "_iron", (x0 + sx * w * 0.36, y0 + d / 2 + 0.016, z0 + h + 0.115), (0.040, 0.020, 0.235), br, 0.006) for sx in (-1, 1)]
+    o.append(W.ball((x0, y0, z0 + h - 0.015), 1.0, m["gold"], scale=(w * 0.45, d * 0.42, 0.085), seg=36, name=n + "_heap"))
+    co = []
+    for i in range(95):
+        a, r = i * 2.39996, math.sqrt((i + 0.5) / 95)
+        x, y = w * 0.44 * r * math.cos(a), d * 0.41 * r * math.sin(a)
+        co.append(((x0 + x, y0 + y, z0 + h - 0.010 + 0.086 * math.sqrt(max(0.0, 1 - r * r * 0.92))), (0.030, 0.030, 0.007), (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), 0)))
+    o.append(_balls(W, n + "_coins", co, W.M("coingold", (0.98, 0.74, 0.22), rough=0.28), 16, 8))
+    gem = [W.M("gemr", (0.70, 0.08, 0.12), rough=0.15), W.M("gemg", (0.10, 0.50, 0.30), rough=0.15), W.M("gemb", (0.12, 0.26, 0.66), rough=0.15)]
+    o += [W.ball((x0 + dx, y0 + dy, z0 + h + dz), 0.030, gem[k], scale=(1, 0.9, 0.85), seg=18, name=n + "_gem") for k, dx, dy, dz in ((0, -0.12, -0.075, 0.050), (1, 0.05, -0.095, 0.046), (2, 0.15, -0.040, 0.058), (0, 0.02, 0.01, 0.090))]
+    cup = _lathe(W, n + "_cup", [(0.001, 0.0), (0.045, 0.002), (0.040, 0.012), (0.013, 0.022), (0.012, 0.055), (0.040, 0.075), (0.052, 0.110), (0.050, 0.140), (0.044, 0.140), (0.044, 0.112), (0.030, 0.084), (0.001, 0.078)], m["gold"], 28)
+    cup.location, cup.rotation_euler = (x0 - 0.10, y0 + 0.030, z0 + h + 0.050), (0.10, -0.35, 0)
+    return o + [cup]
+
+
+def p_hoard(m, rng, W, kit, n, lid=True):
+    _hoard.box = kit.box
+    return _hoard(m, W, n, rng, lid=lid)
+
+
+def p_shutchest(m, rng, W, kit, n):
+    """The same chest with its lid down."""
+    wd, br = W.M("oldchest", (0.36, 0.22, 0.12)), W.M("chestbrass", (0.66, 0.46, 0.20), rough=0.35)
+    o = [kit.box(n + "_box", (0, 0, 0.11), (0.52, 0.30, 0.22), wd, 0.022), kit.box(n + "_lid", (0, 0, 0.255), (0.54, 0.32, 0.075), wd, 0.032)]
+    return o + [kit.box(n + "_iron", (sx * 0.187, -0.004, 0.150), (0.040, 0.324, 0.290), br, 0.010) for sx in (-1, 1)] + [kit.box(n + "_lock", (0, -0.162, 0.200), (0.075, 0.022, 0.095), br, 0.010)]
+
+
+def p_undercut(m, rng, W, kit, n, w=3.4, h=1.45):
+    """A slice through the field: grass on top (z = 0 is the ground people stand on), brown earth with roots, stones and a worm, and the chest down in its hollow."""
+    e1, e2, dk, st = W.M("earth1", (0.44, 0.29, 0.18)), W.M("earth2", (0.34, 0.215, 0.13)), W.M("earth3", (0.16, 0.10, 0.065)), m["rock"]
+    o = [kit.box(n + "_turf", (0, 0.45, -0.045), (w, 1.5, 0.11), W.M("turf", (0.42, 0.50, 0.20)), 0.030), kit.box(n + "_top", (0, 0.47, -0.30), (w - 0.03, 1.45, 0.44), e1, 0.020), kit.box(n + "_low", (0, 0.47, -0.52 - (h - 0.52) / 2), (w - 0.03, 1.45, h - 0.52), e2, 0.020)]
+    o.append(_balls(W, n + "_seam", [((-w / 2 + 0.05 + i * w / 44, -0.262, -0.525 + 0.018 * math.sin(i * 1.3)), (0.055, 0.020, 0.034), None) for i in range(44)], e1, 14, 9))
+    o.append(_balls(W, n + "_blade", [((-w / 2 + 0.03 + i * w / 120, -0.295 + 0.03 * math.sin(i * 2.1), 0.022), (0.009, 0.007, 0.050), (0.2 * math.sin(i), 0.25 * math.sin(i * 1.7), 0)) for i in range(120)], W.M("turf2", (0.36, 0.46, 0.17)), 8, 6))
+    o.append(W.ball((0, -0.262, -0.86), 1.0, dk, scale=(0.46, 0.020, 0.27), seg=48, name=n + "_hollow"))
+    o.append(_balls(W, n + "_stone", [((x, -0.262, z), (r * 1.25, 0.040, r), (0, rng.uniform(-0.4, 0.4), 0)) for x, z, r in ((-1.05, -0.36, 0.070), (-0.72, -0.98, 0.095), (0.78, -0.42, 0.060), (1.10, -0.88, 0.085), (0.66, -1.20, 0.070), (-1.28, -0.80, 0.055), (-0.30, -1.30, 0.060), (1.32, -0.30, 0.050))], st, 20, 14))
+    rt = [((x + 0.030 * math.sin(k * 1.4 + x * 5), -0.268, -0.09 - 0.055 * k), (x + 0.030 * math.sin((k + 1) * 1.4 + x * 5), -0.268, -0.09 - 0.055 * (k + 1)), 0.010 - 0.0016 * k) for x in (-1.30, -0.86, -0.45, 0.40, 0.98, 1.22) for k in range(5)]
+    o.append(_tubes(W, n + "_root", rt, W.M("rootc", (0.70, 0.58, 0.40))))
+    wm = [(0.92 + 0.030 * k, -0.272, -0.62 + 0.022 * math.sin(k * 1.1)) for k in range(9)]
+    o.append(_tubes(W, n + "_worm", [(a, b, 0.016) for a, b in zip(wm, wm[1:])], W.M("wormc", (0.86, 0.52, 0.46))))
+    _hoard.box = kit.box
+    return o + _hoard(m, W, n + "h", rng, at=(0, -0.330, -1.06), lid=True)
+
+
+def p_strawhat(m, rng, W, kit, n):
+    """A wide straw hat; origin = the middle of the head that wears it."""
+    s, b = W.M("strawh", (0.88, 0.70, 0.38)), W.M("hatband", (0.62, 0.20, 0.15))
+    o = [_lathe(W, n + "_hat", [(0.001, 0.262), (0.080, 0.258), (0.128, 0.235), (0.158, 0.190), (0.178, 0.110), (0.200, 0.092), (0.290, 0.070), (0.340, 0.078), (0.342, 0.090), (0.292, 0.084), (0.204, 0.108), (0.186, 0.122), (0.166, 0.200), (0.134, 0.247), (0.001, 0.275)], s, 56)]
+    o.append(_lathe(W, n + "_band", [(0.178, 0.108), (0.196, 0.112), (0.186, 0.150), (0.170, 0.152), (0.178, 0.108)], b, 56))
+    rings = []
+    for r, z in ((0.225, 0.107), (0.258, 0.099), (0.292, 0.092), (0.322, 0.094)):
+        q = [(r * math.cos(2 * math.pi * i / 60), r * math.sin(2 * math.pi * i / 60), z) for i in range(61)]
+        rings += [(a, c, 0.0045) for a, c in zip(q, q[1:])]
+    return o + [_tubes(W, n + "_weave", rings, W.M("strawh2", (0.74, 0.55, 0.26)))]
+
+
+def p_signpost(m, rng, W, kit, n):
+    """A wooden signpost with an empty board; the words are put on by a label."""
+    w = W.M("signwood", (0.58, 0.40, 0.23))
+    return [W.rod((0, 0, 0), (0, 0, 0.72), 0.028, m["wood"], name=n + "_post"), kit.box(n + "_board", (0, -0.035, 0.62), (0.52, 0.040, 0.27), w, 0.018)] + [kit.box(n + "_groove", (0, -0.0565, 0.62 + z), (0.50, 0.004, 0.008), m["wood"], 0.001) for z in (-0.045, 0.045)] + [W.ball((sx * 0.20, -0.058, 0.62), 0.011, m["iron"], seg=12, name=n + "_nail") for sx in (-1, 1)]
