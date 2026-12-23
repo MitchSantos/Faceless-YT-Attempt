@@ -179,7 +179,8 @@ def main(slug):
         for w in ws:
             for a, b in spoken.items():
                 w["w"] = w["w"].replace(b, a)
-            words.append(dict(w=w["w"], s=round(t + w["s"], 3), e=round(t + w["e"], 3), id=e["id"]))
+            if any(c.isalnum() for c in w["w"]):                 # a lone "..." is a pause, not a caption
+                words.append(dict(w=w["w"], s=round(t + w["s"], 3), e=round(t + w["e"], 3), id=e["id"]))
         marks[e["id"]], marks[e["id"] + "_e"] = round(t, 3), round(t + ws[-1]["e"], 3)
         for k, phrase in e.get("marks", {}).items():
             phrase, _, nth = phrase.partition("@")            # "word@2" is the second time the word is said

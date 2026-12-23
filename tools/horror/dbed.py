@@ -45,6 +45,30 @@ def band(x, lo, hi):
     return y / (np.abs(y).max() + 1e-9)
 
 
+def under(bed, vo, over=0.0, most=11.0):
+    """Wherever somebody speaks, whatever is louder than the voice above 250 Hz steps back just far enough. Deep notes stay."""
+    n = len(bed)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    lp = 1 / (1 + (f / 250) ** 4)
+    low = np.stack([np.fft.irfft(np.fft.rfft(bed[:, k]) * lp, n) for k in (0, 1)], 1)
+    high = bed - low
+    v = vo - np.fft.irfft(np.fft.rfft(vo) * lp, n)
+    h = SR // 100
+
+    def level(x, win):                                          # dB every 10 ms
+        c = np.concatenate([[0], np.cumsum(x ** 2)])
+        i = np.arange(0, n, h)
+        a, b = np.clip(i - win // 2, 0, n), np.clip(i + win // 2, 0, n)
+        return 10 * np.log10((c[b] - c[a]) / np.maximum(1, b - a) + 1e-9)
+    V, B = level(v, int(0.45 * SR)), level(high.mean(1), int(0.25 * SR))
+    cut = np.where(V > -40, np.clip(B - V - over, 0, most), 0)
+    hold = np.max([np.roll(cut, k) for k in range(-6, 13)], 0)   # down a little before, back a little after
+    k = np.hanning(17) / np.hanning(17).sum()
+    g = np.interp(np.arange(n), np.arange(0, n, h), np.convolve(np.pad(hold, 8, "edge"), k, "valid"))
+    print("steps back for the voice: %.1f dB at most, %d %% of the time" % (g.max(), 100 * (g > 1).mean()))
+    return low + high * (10 ** (-g / 20))[:, None]
+
+
 def main(slug):
     s = importlib.util.spec_from_file_location("ep", HERE / "eps" / f"{slug}.py")
     m = importlib.util.module_from_spec(s)
@@ -163,7 +187,7 @@ def main(slug):
     cut = T(ep["black_from"]) if ep.get("black_from") else T.end
     out *= (np.clip((cut + 0.05 - t) / 0.05, 0, 1) * np.clip(t / 0.05, 0, 1))[:, None]
     print("peak %.2f" % np.abs(out).max())
-    out = np.tanh(out * 1.15) * 0.9
+    out = under(np.tanh(out * 1.15) * 0.9, vo)
     wav = Path(f"/tmp/{slug}_bed.wav")
     with wave.open(str(wav), "wb") as f:
         f.setnchannels(2), f.setsampwidth(2), f.setframerate(SR)

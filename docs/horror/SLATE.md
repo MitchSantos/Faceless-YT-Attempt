@@ -436,3 +436,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last doors close from the landing; the first ones open from inside. The film starts again as the boy sees it.
 - **Colour rule**: steel and old green paint, nearly no colour. Only the oranges are orange; the red light belongs to the tenth floor.
 - **Comment question**: Was she ever a ghost?
+
+## 32 If Your Car Stops on These Tracks, Don't Get Out (story card, told)
+
+- **Legend**: a railroad crossing outside San Antonio, Texas. Stop on the tracks, put the car in neutral, and it rolls "uphill" to safety; people say the ghosts of schoolchildren push it. Dust the trunk with baby powder and small handprints show up. Explanations: the slope is an optical illusion and the powder brings out old fingerprints; the story seems to come from newspaper reports about a bus and a train far away, in another state. Sources: https://www.legendsofamerica.com/tx-ghostlychildren/, https://folklore.usc.edu/haunted-train-tracks-san-antonio/, https://www.texasmonthly.com/travel/haunted-san-antonio/, https://www.sacurrent.com/news/legend-of-the-haunted-railroad-tracks-2330167/
+- **Ours**: the town, the car that creeps down the street night after night, the line on the map, the school run, the ending. No place name, no real accident: the voice only says "they say a school bus stalled here once".
+- **Hook**: a fogged window with small handprints, seen from the driver's seat. "These handprints aren't mine."
+- **The turn**: everybody tells it as a sweet rescue story. "They weren't saving me. They were trying to get to school."
+- **Fair clues**: always the same direction, even with the brake pulled; the prints are always on the back; the line on the map goes past the tracks.
+- **The nice part**: he drives them. The car sinks a little, three belts click, he looks left and right at the tracks for them. A voice from the back seat: "Okay. Now."
+- **End**: the car came back up, but not all the way. One hand draws itself on the inside of the back window, and the film starts again there.
+- **Colour rule**: early morning, cold blue and one warm band of sun. Red only for the crossing lights and the belts' lamp.
+- **Comment question**: Would you have opened the doors?

@@ -30,6 +30,14 @@ def lost(t, x=CX, y=CY):
     return thing(t, "coin", x, y, 0.35, 1.0, 0.075, rx=-0.32)
 
 
+def tries(t, far, dt):
+    """The coin stands up, rolls off a little, and rolls back against the jar."""
+    c, s = math.cos(0.35), math.sin(0.35)
+    a = far / 0.079
+    return [(t, "coin", dict(rx=0.0, z=0.079), 0.16), (f"{t}+0.18", "coin", dict(x=CX - far * c, y=CY - far * s, ry=-a), dt), (f"{t}+{0.24 + dt:.2f}", "coin", dict(x=CX, y=CY, ry=0.0), dt * 1.2),
+            (f"{t}+{0.26 + 2.2 * dt:.2f}", "coin", dict(rx=-0.32, z=0.075), 0.12)]
+
+
 def lamp(t, who_, side="R", power=1.0, dx=0.0, dy=-0.03):
     """The burning lamp on her palm."""
     h = f"{who_}.{side}"
@@ -107,7 +115,11 @@ EP = dict(
         # the angels in heaven
         *place("b6-0.10", "out", "jesus", "l1", "l2", things=("burst", "gate")), *thing("b6-0.10", "gate", 0.0, 3.3, 0.0, 0.7, 2.1, lit=0.0), ("m:angels-0.1", "gate", dict(lit=1.0), 0.9), *who("b6-0.10", "jesus", 0.0, 0.05, 0.0, joy=0.7, arms=(-0.7, 0.35)), *who("b6-0.10", "l1", -0.58, -0.80, PI - 0.55), *who("b6-0.10", "l2", 0.58, -0.80, PI + 0.55), *thing("b6-0.10", "burst", 0.0, 1.2, 0.0, 1.0, 2.35, lit=0.0), ("m:angels-0.1", "burst", dict(lit=1.0), 0.8), ("m:angels-0.15", "jesus", dict(armR=(-2.6, 0.25), head=(-0.25, 0, 0)), 0.4), ("m:angels+0.2", "l1", dict(head=(-0.4, 0, 0)), 0.4), ("m:angels+0.3", "l2", dict(head=(-0.4, 0, 0)), 0.4), ("m:one-0.1", "jesus", dict(armR=(-1.0, -0.40), armL=(-1.0, -0.40), head=(0.05, 0, 0)), 0.5), ("m:home-0.1", "jesus", dict(arms=(-1.4, 0.75), joy=1.0), 0.5),
         # in the dark
-        *place("b7-0.10", "home", things=("coin", "lampg", "gleam")), *home("b7-0.10", 0.05), *thing("b7-0.10", "lampg", -1.9, -0.55, 0.0, 1.0, 0.75, lit=0.0), *thing("b7-0.10", "gleam", CX, CY - 0.06, 0.0, 0.02, 0.12, lit=0.0), ("m:dark+0.2", "lampg", dict(lit=1.3, x=-0.35), 2.4), ("m:looking+0.1", "gleam", dict(lit=0.8, s=1.0), 0.7),
+        *place("b7-0.10", "home", "mom", things=("coin", "lamp", "flame", "lampg", "gleam")), *home("b7-0.10", 0.05), *thing("b7-0.10", "gleam", CX, CY - 0.06, 0.0, 0.02, 0.12, lit=0.0),
+        # it tries to roll home, twice, and rolls back
+        *tries("b7+0.45", 0.15, 0.42), *tries("m:way-0.05", 0.07, 0.26),
+        # somebody comes by with the lamp
+        *who("b7-0.10", "mom", -1.45, 0.15, PI2 - 0.40, armL=(-1.30, 0.20), armR=(-0.4, 0.1), head=(0.22, 0, 0.20)), *lamp("b7-0.10", "mom", "L"), ("m:dark-0.70", "mom", dict(x=-0.10), 2.3), ("m:looking-0.15", "mom", dict(head=(0.30, 0, -0.35), lean=-0.14), 0.45), ("m:looking+0.1", "gleam", dict(lit=0.8, s=1.0), 0.7),
         # who holds the lamp
         *place("b8-0.10", "out", "pip", things=("lampg",)), *pip("b8-0.10", 0.10, -0.55, 0.55, s=0.70), ("b8-0.10", "pip", dict(look=-0.6), 0.04), *thing("b8-0.10", "lampg", -2.0, -0.9, 0.0, 1.0, 1.0, lit=0.0), ("m:guess-0.3", "lampg", dict(lit=1.6, x=-0.75), 1.4), ("m:guess+0.1", "pip", dict(look=0.5, face=-0.55), 0.4), *hop("m:lamp+0.3", "pip", 3, 0.06, 0.14),
     ],
@@ -126,7 +138,7 @@ EP = dict(
         ("b8-0.10", (CX - 0.05, CY, 0.26), -90, 8, 2.1, 46, 0.14),
         (None, (0.06, -0.4, 0.46), -90, 8, 3.2, 45, 0.08),
     ],
-    sfx=[("m:lost-0.35", "clink.wav", 0.10), ("m:lost+0.45", "ding.wav", 0.12), ("m:turned-0.05", "puff.wav", 0.09), ("m:turned+0.25", "puff.wav", 0.09), ("m:turned+0.62", "puff.wav", 0.09), ("m:turned+1.35", "clonk.wav", 0.10), ("m:still+0.0", "clink.wav", 0.05), ("m:still+0.4", "clink.wav", 0.05), ("m:still+0.8", "clink.wav", 0.05), ("m:was-0.05", "sparkle.wav", 0.14), ("m:was+0.24", "ding.wav", 0.12), ("m:come-0.1", "crowd_shout.wav", 0.09), ("m:angels-0.1", "sparkle.wav", 0.12), ("m:guess-0.2", "sparkle.wav", 0.08)],
+    sfx=[("m:lost-0.35", "clink.wav", 0.10), ("m:lost+0.45", "ding.wav", 0.12), ("m:turned-0.05", "puff.wav", 0.09), ("m:turned+0.25", "puff.wav", 0.09), ("m:turned+0.62", "puff.wav", 0.09), ("m:turned+1.35", "clonk.wav", 0.10), ("m:still+0.0", "clink.wav", 0.05), ("m:still+0.4", "clink.wav", 0.05), ("m:still+0.8", "clink.wav", 0.05), ("m:was-0.05", "sparkle.wav", 0.14), ("m:was+0.24", "ding.wav", 0.12), ("m:come-0.1", "crowd_shout.wav", 0.09), ("m:angels-0.1", "sparkle.wav", 0.12), ("b7+1.60", "clink.wav", 0.06), ("m:way+0.75", "clink.wav", 0.05), ("m:guess-0.2", "sparkle.wav", 0.08)],
 )
 
 if __name__ == "__main__":
