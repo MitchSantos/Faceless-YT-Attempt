@@ -3155,10 +3155,10 @@ def p_plan(m, rng, W, kit, n):
     return o
 
 
-def p_warlord(m, rng, W, kit, n, w=2.9, d=2.0, h=1.95):
+def p_warlord(m, rng, W, kit, n, w=2.9, d=2.0, h=1.95, cols=((0.44, 0.20, 0.17), (0.72, 0.52, 0.32)), rug=(0.40, 0.16, 0.22), key=""):
     """Inside the king of Syria's tent: striped cloth walls, two poles, a carpet."""
-    c = [W.M("tentA", (0.44, 0.20, 0.17), rough=0.9), W.M("tentB", (0.72, 0.52, 0.32), rough=0.9)]
-    o = [kit.box(n + "_carpet", (0, 0, 0.006), (w - 0.4, d - 0.3, 0.022), W.M("carpet", (0.40, 0.16, 0.22)), 0.006), kit.box(n + "_lining", (0, d / 2 + 0.05, h * 0.38), (w, 0.02, h * 0.76), c[0], 0.0)]
+    c = [W.M("tentA" + key, cols[0], rough=0.9), W.M("tentB" + key, cols[1], rough=0.9)]
+    o = [kit.box(n + "_carpet", (0, 0, 0.006), (w - 0.4, d - 0.3, 0.022), W.M("carpet" + key, rug), 0.006), kit.box(n + "_lining", (0, d / 2 + 0.05, h * 0.38), (w, 0.02, h * 0.76), c[0], 0.0)]
     N = 14
     for i in range(N):
         x0, x1 = -w / 2 + w * i / N, -w / 2 + w * (i + 1) / N
@@ -3824,3 +3824,173 @@ def p_signpost(m, rng, W, kit, n, text="FOR SALE", size=0.105, col=(0.20, 0.11, 
     o.location, o.rotation_euler = (0, -0.0605, 0.62), (math.pi / 2, 0, 0)
     bpy.context.scene.collection.objects.link(o)
     return [o] + [W.rod((0, 0, 0), (0, 0, 0.72), 0.028, m["wood"], name=n + "_post"), kit.box(n + "_board", (0, -0.035, 0.62), (0.52, 0.040, 0.27), w, 0.018)] + [kit.box(n + "_groove", (0, -0.0565, 0.62 + z), (0.50, 0.004, 0.008), m["wood"], 0.001) for z in (-0.045, 0.045)] + [W.ball((sx * 0.20, -0.058, 0.62), 0.011, m["iron"], seg=12, name=n + "_nail") for sx in (-1, 1)]
+
+
+# ---------------------------------------------------------------- the bread from the sky (Exodus 16)
+def p_camptent(m, rng, W, kit, n, w=1.75, h=1.55, d=1.45, col=(0.36, 0.25, 0.19), stripe=(0.80, 0.66, 0.46), shut=False):
+    """A goat-hair tent with its door towards -Y, the flaps tied back. Origin on the ground under the ridge."""
+    a, b, dk = W.M(n + "_hair", col, rough=0.95), W.M(n + "_stripe", stripe, rough=0.95), W.M("tentdark", (0.13, 0.085, 0.07), rough=1.0)
+    prof = lambda u, v: (u * w / 2, -d / 2 + d * v, h * (1 - abs(u)) ** 1.22 * (1 - 0.07 * math.sin(math.pi * v)) + 0.012)  # noqa: E731
+    nu, nv, o = 48, 18, []
+    vs = [prof(-1 + 2 * i / nu, j / nv) for i in range(nu + 1) for j in range(nv + 1)]
+    fs = [(i * (nv + 1) + j, i * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j) for i in range(nu) for j in range(nv)]
+    q = _mesh(W, n + "_cover", vs, fs, a)
+    q.data.materials.append(b)
+    for k, f in enumerate(q.data.polygons):
+        f.material_index = 1 if min(k // nv, nu - 1 - k // nv) in (5, 6, 11, 12, 13, 18) else 0
+    sm = q.modifiers.new("t", "SOLIDIFY")
+    sm.thickness = 0.022
+    o.append(q)
+    for y, f in ((d / 2 - 0.03, dk), (-d / 2 + 0.55, dk)):                       # the back wall, and the dark inside
+        side = [prof(-1 + 2 * i / 30, 0.5) for i in range(31)]
+        o.append(_mesh(W, n + "_back", [(x, y, 0.0) for x, _, _ in side] + [(x, y, z) for x, _, z in side], [(i, i + 1, 32 + i, 31 + i) for i in range(30)], f))
+    for sx in (-1, 1):                                                          # two flaps, gathered at the knot
+        vs, N, K = [], 26, 9
+        for i in range(N + 1):
+            z = i / N
+            u = 1 - z ** (1 / 1.22)                                              # where the roof is at that height
+            open_ = 0.0 if shut else (0.60 * (1 - z) ** 0.75 * (1.0 - 0.18 * math.exp(-((z - 0.34) / 0.12) ** 2)) if z > 0.34 else 0.60 * 0.66 ** 0.75 * 0.82 + 0.05 * (0.34 - z))
+            for j in range(K + 1):
+                k = j / K
+                x = u * (1 - k) + min(u, open_) * k
+                vs.append((sx * x * w / 2, -d / 2 - 0.012 - 0.022 * math.sin(k * 14 + 3 * z) * min(1.0, 4 * u), z * h))
+        fs = [(i * (K + 1) + j, i * (K + 1) + j + 1, (i + 1) * (K + 1) + j + 1, (i + 1) * (K + 1) + j) for i in range(N) for j in range(K)]
+        g = _mesh(W, n + "_flap", vs, fs, b if sx > 0 else b)
+        sg = g.modifiers.new("t", "SOLIDIFY")
+        sg.thickness = 0.018
+        o.append(g)
+        if not shut:
+            o.append(W.ball((sx * 0.375 * w / 2 * 1.06, -d / 2 - 0.045, 0.34 * h), 0.034, a, seg=14, name=n + "_knot"))
+        for v in (0.04, 0.5, 0.96):                                             # ropes and pegs
+            x, y, z = prof(sx * 0.62, v)
+            o += [_tubes(W, n + "_rope", [((x, y, z), (sx * (w / 2 + 0.30), y * 1.08, 0.03), 0.008)], m["ropem"] if "ropem" in m else m["straw"], 6), W.rod((sx * (w / 2 + 0.29), y * 1.08, 0.0), (sx * (w / 2 + 0.33), y * 1.08, 0.09), 0.014, m["wood"], name=n + "_peg")]
+    o.append(W.rod((0, -d / 2 - 0.10, h + 0.005), (0, d / 2 + 0.10, h + 0.005), 0.024, m["wood"], name=n + "_ridge"))
+    return o
+
+
+def _white(W):
+    return W.M("mannam", (0.95, 0.97, 1.0), rough=0.85)
+
+
+def p_mannaground(m, rng, W, kit, n, w=5.6, y0=-2.3, y1=2.6, count=3600, hole=None):
+    """The morning ground: small white flakes everywhere, thick as frost. hole = (x, y, r) stays bare."""
+    out = lambda x, y: hole and math.hypot(x - hole[0], y - hole[1]) < hole[2]  # noqa: E731
+    q = []
+    for _ in range(count):
+        x, y, r = rng.uniform(-w / 2, w / 2), rng.uniform(y0, y1), rng.uniform(0.012, 0.029)
+        if not out(x, y):
+            q.append(((x, y, 0.4 * r), (r * rng.uniform(0.9, 1.4), r, r * 0.55), (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 3))))
+    from mathutils import noise
+    nx, ny, vs = 150, 130, []                                                   # a thin crust that breaks up into soft patches
+    for i in range(nx + 1):
+        for j in range(ny + 1):
+            x, y = -w / 2 + w * i / nx, y0 + (y1 - y0) * j / ny
+            z = 0.016 + 0.045 * noise.noise(Vector((1.1 * x, 1.5 * y, 3.0))) + 0.022 * noise.noise(Vector((3.4 * x, 4.2 * y, 7.0))) + 0.006 * noise.noise(Vector((13 * x, 13 * y, 1.0)))
+            e = min(1.0, 3 * min(x + w / 2, w / 2 - x), 3 * min(y - y0, y1 - y))
+            z = min(0.030, z) * e - 0.03 * (1 - e)
+            if hole:
+                z -= 0.08 * max(0.0, 1 - math.hypot(x - hole[0], y - hole[1]) / hole[2])
+            vs.append((x, y, max(-0.03, z)))
+    fs = [(i * (ny + 1) + j, (i + 1) * (ny + 1) + j, (i + 1) * (ny + 1) + j + 1, i * (ny + 1) + j + 1) for i in range(nx) for j in range(ny)]
+    return [_balls(W, n + "_flakes", q, _white(W), 9, 6), _mesh(W, n + "_frost", vs, fs, _white(W))]
+
+
+def p_mannafall(m, rng, W, kit, n, w=4.6, y0=-1.7, y1=2.4, h=5, count=95):
+    """Flakes in the air, the same pattern every metre: use loop=(0, -1.0, 1.7)."""
+    q = []
+    for _ in range(count):
+        x, y, z, r, e = rng.uniform(-w / 2, w / 2), rng.uniform(y0, y1), rng.random(), rng.uniform(0.014, 0.034), (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(0, 3))
+        q += [((x, y, z + i), (r * 1.25, r, r * 0.55), e) for i in range(0, h + 1)]
+    return [_balls(W, n + "_air", q, _white(W), 9, 6)]
+
+
+def p_tumbleweed(m, rng, W, kit, n, r=0.20):
+    """A ball of dry twigs that the wind rolls along (origin in its middle)."""
+    segs = []
+    for _ in range(150):
+        a = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
+        b = a.cross(Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))).normalized()
+        q, L = r * rng.uniform(0.70, 1.0), rng.uniform(0.6, 1.5)
+        p = [(a * math.cos(L * i / 6) + b * math.sin(L * i / 6)) * q for i in range(7)]
+        segs += [(tuple(c), tuple(d), 0.0052) for c, d in zip(p, p[1:])]
+    return [_tubes(W, n + "_twigs", segs, W.M("tumbletwig", (0.58, 0.42, 0.24), rough=0.9), 6)]
+
+
+def p_flake(m, rng, W, kit, n, r=0.045):
+    """One big flake, for a hand or a nose."""
+    return [_balls(W, n + "_flake", [((0, 0, 0), (r * 1.2, r, r * 0.45), None), ((r * 0.5, r * 0.3, r * 0.2), (r * 0.6, r * 0.5, r * 0.35), None), ((-r * 0.5, -r * 0.2, r * 0.15), (r * 0.55, r * 0.6, r * 0.3), None)], _white(W), 18, 12)]
+
+
+def p_mannaheap(m, rng, W, kit, n, r=0.165, h=0.10, count=230):
+    """A heap of flakes (for a basket or a jar); its foot is at z=0."""
+    q = [((0, 0, 0.0), (r * 0.98, r * 0.98, h * 0.86), None)]
+    for i in range(count):
+        a, k = 2.399963 * i, math.sqrt((i + 0.5) / count)
+        e = rng.uniform(0.016, 0.028)
+        q.append(((r * k * math.cos(a), r * k * math.sin(a), h * math.sqrt(max(0.0, 1 - k * k)) + 0.004), (e * 1.2, e, e * 0.6), (rng.uniform(-0.7, 0.7), rng.uniform(-0.7, 0.7), a)))
+    return [_balls(W, n + "_heap", q, _white(W), 12, 8)]
+
+
+def p_crocklid(m, rng, W, kit, n, r=0.15):
+    """The lid of p_crock(lid=False), origin at its own foot (rest it at 0.222 * r / 0.15)."""
+    k = r / 0.15
+    return [W.ball((0, 0, 0.008 * k), 1.0, m["clayjar"], scale=(0.124 * k, 0.124 * k, 0.030 * k), seg=32, name=n + "_lid"), W.ball((0, 0, 0.048 * k), 0.022 * k, m["clayjar"], seg=16, name=n + "_knob")]
+
+
+def p_worms(m, rng, W, kit, n, count=6):
+    """A jar full of silly clay worms: each stands on its own pivot; worms_pose() makes them rise and sway."""
+    cols = [W.M(f"worm{i}", c, rough=0.6) for i, c in enumerate(((0.92, 0.50, 0.46), (0.86, 0.62, 0.36), (0.78, 0.46, 0.58)))]
+    wh, bk = W.M("wormeye", (0.98, 0.97, 0.94), rough=0.4), W.M("wormpupil", (0.05, 0.04, 0.05), rough=0.3)
+    spots = [(0.0, -0.055), (-0.062, -0.010), (0.062, -0.012), (-0.034, 0.050), (0.040, 0.050), (0.0, 0.006)]
+    o = []
+    for k in range(count):
+        L, ph, body = (0.20, 0.165, 0.180, 0.235, 0.215, 0.285)[k % 6], 1.3 * k, []
+        N = 13
+        for i in range(N):
+            u = i / (N - 1)
+            r = 0.0235 * (1.0 + 0.10 * (i % 2)) * (1.0 if i < N - 1 else 1.22)
+            body.append(((0.020 * math.sin(5.0 * u + ph) * u, 0.010 * math.cos(4.0 * u + ph) * u, L * u), (r, r, r * 0.92), None))
+        hx, hy, hz = body[-1][0]
+        q = _balls(W, f"{n}_worm{k}", body, cols[k % 3], 18, 12)
+        eyes = _balls(W, f"{n}_eye{k}", [((hx + s * 0.0125, hy - 0.0235, hz + 0.010), (0.0105, 0.0080, 0.0125), None) for s in (-1, 1)], wh, 14, 10)
+        pup = _balls(W, f"{n}_pup{k}", [((hx + s * 0.0120, hy - 0.0308, hz + 0.010), (0.0050, 0.0035, 0.0062), None) for s in (-1, 1)], bk, 12, 8)
+        g = bpy.data.objects.new(f"{n}_pv{k}", None)
+        bpy.context.collection.objects.link(g)
+        for e in (q, eyes, pup):
+            e.parent = g
+        g["wx"], g["wy"], g["wk"] = *spots[k % 6], k
+        o.append(g)
+    return o
+
+
+def worms_pose(root, t, up):
+    """up 0..1: down inside the jar .. all out, looking about."""
+    for g in root.children:
+        if "wk" in g:
+            k = int(g["wk"])
+            u = min(1.0, max(0.0, up * 1.6 - 0.12 * k))
+            u = u + 0.18 * math.sin(math.pi * u)
+            g.location = (g["wx"], g["wy"], -0.30 + 0.285 * u + 0.012 * math.sin(6.0 * t + 1.7 * k) * u)
+            g.rotation_euler = (0.16 * math.sin(3.1 * t + k) * u, 0.24 * math.sin(4.3 * t + 2.1 * k) * u, 0.5 * math.sin(1.7 * t + k))
+
+
+def p_stink(m, rng, W, kit, n, count=4):
+    """Green squiggles that rise from something that smells (stink_pose moves them)."""
+    c, o = W.M("stinkm", (0.56, 0.66, 0.22), rough=0.7), []
+    for k in range(count):
+        L = 0.30 + 0.06 * (k % 2)
+        p = [(0.036 * math.sin(13.0 * u + k), 0.0, L * u) for u in (i / 90 for i in range(91))]
+        q = _balls(W, f"{n}_sq{k}", [(a, (0.0125 * (0.45 + 0.55 * math.sin(math.pi * (i + 1) / 92)),) * 3, None) for i, a in enumerate(p)], c, 12, 8)
+        q["ph"], q["x"] = k / count, (-0.17, 0.06, 0.19, -0.05)[k % 4]
+        o.append(q)
+    return o
+
+
+def stink_pose(root, t):
+    for q in root.children:
+        if "ph" in q:
+            u = (t * 0.55 + q["ph"]) % 1.0
+            k = math.sin(math.pi * u) ** 0.6
+            q.location = (q["x"] * (0.7 + 0.8 * u), 0.03 * math.sin(6 * q["ph"]), 0.02 + 0.42 * u)
+            q.scale = (k, k, k * (0.6 + 0.5 * u))
+            q.rotation_euler = (0, 0.25 * math.sin(2.2 * t + 5 * q["ph"]), 0)
