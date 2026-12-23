@@ -151,9 +151,9 @@ def build(st):
     O["arr"] = [join("arr", [tube("ar", [(0.92 * math.cos(q), 0.92 * math.sin(q), 0) for q in [PI * 1.05 + PI * 0.9 * i / 20 for i in range(21)]], 0.045, M["accent"]), ]) for _ in range(2)]
     # ---- the kittens
     st.set("filhote", 5.6, 4.4, (0.86, 0.76, 0.60), (0.62, 0.34, 0.28))
-    O["cats"]["mom"] = Cat("mom", fur, drk, bel, M, 1.30)
+    O["cats"]["mom"] = Cat("mom", fur, drk, bel, M, 1.12)
     O["cats"]["k1"] = Cat("k1", mat("fur2", (0.52, 0.50, 0.50)), mat("fur2d", (0.30, 0.29, 0.30)), bel, M, 0.72)
-    blob("cush2", (0.75, -0.65, 0.10), (0.85, 0.62, 0.15), mat("cushm2", (0.20, 0.55, 0.58)), 40)
+    blob("cush2", (0.98, -0.65, 0.10), (0.85, 0.62, 0.15), mat("cushm2", (0.20, 0.55, 0.58)), 40)
     return O
 
 
@@ -171,14 +171,14 @@ def when(t):
     """(u of the flip, height) of the big cat"""
     if t < T_ONE:                                               # the hook: one real drop, again and again in the first seconds
         v = min(1.0, max(0.0, (t - 0.9) / 1.0))
-        return v, lerp(3.05, 0.93, max(0.0, (t - 1.15) / 0.85) ** 2 if t < 2.0 else 1.0)
+        return v, lerp(3.05, 1.23, max(0.0, (t - 1.15) / 0.85) ** 2 if t < 2.0 else 1.0)
     if t < T_TWO:                                               # stop: upside down, looking for the floor
         return 0.0, 2.10
     if t < T_THREE:
         return 0.50 * smooth((t - T_TWO - 0.2) / 3.4), 2.10
     if t < T_LAND:
         return 0.50 + 0.50 * smooth((t - T_THREE - 2.8) / 2.6), 2.10
-    return 1.0, lerp(2.10, 0.93, min(1.0, max(0.0, (t - T_LAND - 0.3) / 0.45)) ** 2)
+    return 1.0, lerp(2.10, 1.23, min(1.0, max(0.0, (t - T_LAND - 0.3) / 0.45)) ** 2)
 
 
 def pose(st, O, t):
@@ -188,13 +188,13 @@ def pose(st, O, t):
     if w == "ar":
         u, z = when(t)
         fr, bk, bd, fa, ba = flip(u)
-        down = z < 0.95
+        down = z < 1.25
         since = t - 2.0 if t < T_ONE else t - T_LAND - 0.75
         sq = 0.55 * math.exp(-4 * max(0, since)) * C(9 * max(0, since)) if down and since > 0 else 0.0
         slow = T_ONE < t < T_LAND + 0.3
         look = 0.75
         mouth = "o" if not down and (t < T_TWO) else "smile"
-        c["ar"].set((0.0, 0, z - 0.14 * max(0, sq) + (0.05 * S(t * 1.8) if slow else 0.0)), -0.34 if not slow else -0.30 + 0.12 * S(t * 0.6), fr, bk, bd, fa, ba, tail=1.0, look=look, nod=0.35 * (u < 0.1) * (T_ONE < t), mouth=mouth, t=t, fold=max(0.0, sq), tw=(6.0 * u + 0.01) if 0.02 < u < 0.98 else 0.0)
+        c["ar"].set((0.0, 0, z - 0.23 * max(0, sq) + (0.05 * S(t * 1.8) if slow else 0.0)), -0.34 if not slow else -0.30 + 0.12 * S(t * 0.6), fr, bk, bd, fa, ba, tail=1.0, look=look, nod=0.35 * (u < 0.1) * (T_ONE < t), mouth=mouth, t=t, fold=max(0.0, sq), tw=(6.0 * u + 0.01) if 0.02 < u < 0.98 else 0.0)
         O["you"].set((-1.72, -1.15, 0.03), 0.45, armL=(0.2, 0.1), armR=(1.9 if down else 0.4, 0.2), look=(0.25, 0.35 if z > 1.5 else 0.05), mouth="laugh" if down else "o", brow=0.8, t=t)
         for i, o in enumerate(O["wind"]):
             uu = (t * (2.2 if not slow else 0.45) + i * 0.37) % 1.0
@@ -213,13 +213,13 @@ def pose(st, O, t):
         return {"pts": {"p1": (-1.05, -0.9, 0.05), "p2": (1.05, -0.9, 0.05)}}
     if w == "filhote":
         a = t - T_KIT
-        c["mom"].set((-0.62, 0.40, 1.02), -0.20, tail=1.0, look=0.55, mouth="smile", t=t)
+        c["mom"].set((-0.92, 0.30, 0.62), -0.20, tail=1.0, look=0.55, mouth="smile", t=t)
         u = smooth((a - 0.9) / 1.3)
         z = lerp(2.05, 0.66, min(1.0, max(0.0, (a - 1.3) / 0.9)) ** 2)
         fr, bk, bd, fa, ba = flip(u)
         wob = 0.25 * S(9 * a) * math.exp(-1.6 * max(0, a - 2.2)) if a > 2.2 else 0.0
-        c["k1"].set((0.80, -0.65, z), -0.35, fr + wob, bk + 0.6 * wob, bd, fa, ba, tail=1.0, look=0.7, mouth="o" if u < 0.9 else "smile", t=t + 1, tw=(6.0 * u + 0.01) if 0.02 < u < 0.98 else 0.0)
-        return {"pts": {"k": (0.80, -0.8, z + 0.75)}, "a": a}
+        c["k1"].set((0.98, -0.65, z), -0.35, fr + wob, bk + 0.6 * wob, bd, fa, ba, tail=1.0, look=0.7, mouth="o" if u < 0.9 else "smile", t=t + 1, tw=(6.0 * u + 0.01) if 0.02 < u < 0.98 else 0.0)
+        return {"pts": {"k": (0.98, -0.8, z + 0.75)}, "a": a}
     return {}
 
 
@@ -240,9 +240,9 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE O GATO", "CAI DE PÉ?"), counter=counter, fstop=3.2,
-    shots=[(0, "ar", (0, 0, 2.05), 7.4, -5, 6), (T_ONE, "ar", (0, 0, 1.90), 7.0, 2, 6), (T_ONE, "ar", (0.10, 0, 2.05), 6.9, 6, 4, "cut"), (T_TWO, "ar", (0.10, 0, 2.10), 6.7, -2, 4), (T_TWO + 4.0, "ar", (0.10, 0, 2.10), 6.6, -8, 4),
-           (T_TWO + 4.0, "roda", (0, 0, 1.15), 6.4, 0, 12, "cut"), (T_THREE + 1.8, "roda", (0, 0, 1.15), 6.1, 0, 12), (T_THREE + 1.8, "ar", (0.10, 0, 2.10), 6.7, -8, 4, "cut"), (T_LAND, "ar", (0.10, 0, 2.05), 6.8, 4, 5),
-           (T_LAND + 0.8, "ar", (0, 0, 1.80), 7.2, 4, 6), (T_KIT, "ar", (0, 0, 1.80), 7.0, 0, 6), (T_KIT, "filhote", (0, 0, 1.40), 6.4, -5, 7, "cut"), (T_CARD - 0.1, "filhote", (0, 0, 1.35), 6.0, 3, 7), (T_CARD + 1.2, "filhote", (0, 0, 0.70), 8.2, 0, 7)],
+    shots=[(0, "ar", (0, 0, 2.05), 7.4, -5, 6), (T_ONE, "ar", (0, 0, 1.90), 7.0, 2, 6), (T_ONE, "ar", (0.0, 0, 2.05), 7.3, 6, 4, "cut"), (T_TWO, "ar", (0.0, 0, 2.10), 7.2, -2, 4), (T_TWO + 4.0, "ar", (0.0, 0, 2.10), 7.1, -8, 4),
+           (T_TWO + 4.0, "roda", (0, 0, 1.15), 6.4, 0, 12, "cut"), (T_THREE + 1.8, "roda", (0, 0, 1.15), 6.1, 0, 12), (T_THREE + 1.8, "ar", (0.0, 0, 2.10), 7.2, -8, 4, "cut"), (T_LAND, "ar", (0.0, 0, 2.05), 7.2, 4, 5),
+           (T_LAND + 0.8, "ar", (0, 0, 1.80), 7.2, 4, 6), (T_KIT, "ar", (0, 0, 1.80), 7.0, 0, 6), (T_KIT, "filhote", (0, 0, 1.45), 7.0, -5, 7, "cut"), (T_CARD - 0.1, "filhote", (0, 0, 1.35), 6.0, 3, 7), (T_CARD + 1.2, "filhote", (0, 0, 0.70), 8.2, 0, 7)],
     caps=[(0.0, "ELE CAI DE COSTAS…"), (2.0, "…E POUSA DE PÉ", GOLD, INK), (T_ONE, "PARA TUDO! NO AR NÃO TEM APOIO"), (T_ONE + 3.0, "COMO ELE VIRA, ENTÃO?", GOLD, INK), (T_TWO, "1º: ELE DOBRA NO MEIO"), (T_TWO + 1.9, "2º: GIRA SÓ A FRENTE", TEAL, CREAM), (T_TWO + 4.0, "PATA ENCOLHIDA GIRA RÁPIDO"), (T_TWO + 6.2, "PATA ESTICADA QUASE NÃO GIRA"),
           (T_THREE + 1.8, "3º: TROCA! AGORA GIRA A TRASEIRA", TEAL, CREAM), (T_LAND, "PRONTO, É SÓ POUSAR"), (T_LAND + 2.4, "MAS QUEDA AINDA MACHUCA: NÃO TESTE", RED, CREAM), (T_KIT, "E OS FILHOTES?"), (T_KIT + 2.3, "APRENDEM RAPIDINHO", TEAL, CREAM), (T_KIT + 4.4, "SEU GATO JÁ FEZ ISSO?", GOLD, INK)],
     tags=[(T_TWO + 0.4, T_LAND, "f", "FRENTE", TEAL, CREAM, 0, 32), (T_TWO + 0.4, T_LAND, "b", "TRÁS", GOLD, INK, 0, 32), (T_TWO + 4.2, T_THREE + 1.8, "p1", "ENCOLHIDO", TEAL, CREAM, 0, 34), (T_TWO + 4.2, T_THREE + 1.8, "p2", "ESTICADO", GOLD, INK, 0, 34)],
