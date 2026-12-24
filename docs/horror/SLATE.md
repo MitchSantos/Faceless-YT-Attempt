@@ -498,3 +498,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is the keyhole from the inside: he holds out the keys to somebody new and points at us. "The second he stops talking, I'm going to knock." The video starts again, he stops talking, and we hear the knock.
 - **Colour rule**: petrol blue and old brass. The drop is the only red thing in the film.
 - **Comment question**: Would you have used the small key?
+
+## 37 Never Pick Up a Red Envelope From the Street (story card, decision)
+
+- **Folklore**: spirit marriage in Taiwan. A family whose daughter died before she could marry leaves a red envelope on the street, with money and something of hers in it, and waits nearby; whoever picks it up is asked to be her groom. The bride at such a wedding is a figure of bamboo, paper and cloth. Real cases are rare today, but the warning is still told to children. Paper money is burned in small metal drums in front of shops on the 1st and 15th of the lunar month, and what is burned reaches the dead. The red thread that ties two people who will marry is a separate old belief (Yue Lao, the old man under the moon). Sources: https://www.wikipedia.org/wiki/Taiwanese_superstitions, https://folklore.usc.edu/red-envelopes-and-marriage-to-a-ghost/, https://soranews24.com/2020/06/22/find-a-red-envelope-on-the-ground-heres-why-you-should-never-pick-it-up/, https://www.taiwannews.com.tw/en/news/5920535, https://en.wikipedia.com/wiki/Chinese_ghost_marriage, https://pages.ucsd.edu/~dkjordan/scriptorium/gga/ggach08.html, https://www.taipeitimes.com/News/feat/archives/2007/09/02/2003376960, https://en.wikipedia.org/wiki/Yue_Lao
+- **Ours**: the envelope that follows you home, the knock, the answer sent by fire, the broom, the thread around the ankle. No source was found that puts a photograph of the dead on the figure's face, so it is not said.
+- **Told with respect**: the parents are kind and hopeful, not villains. Nobody's faith is the joke. The bride is an object made of paper, not a caricature of a person. No real case is used, nobody is hurt.
+- **Hook**: a fat red envelope on a tiled walkway in the rain, with a red thread that runs out of the picture. "In Taiwan, you never pick up a red envelope from the street."
+- **Choice 1**: PICK IT UP / LEAVE IT THERE. Money, a lock of hair, a photograph. "Thank you. She's waited so long."
+- **Choice 2**: BURN IT / PUSH IT BACK OUT. What you burn, you send to the dead. "You just sent her your answer." "I do."
+- **Fair clues**: the neighbour at the drum says how it works before the first choice. Two feet stand in the light under the door.
+- **The loop**: the thread around your ankle goes out under the door, and somebody pulls. The first picture is the envelope with its thread.
+- **Colour rule**: sea green and lamplight. Only the envelope, the thread and the bride are red.
+- **Comment question**: Would you have picked it up?

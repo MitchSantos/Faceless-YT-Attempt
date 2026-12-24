@@ -1190,6 +1190,76 @@ def sponge_rub(secs=3.0, rate=2.47):
     return inside(x, 0.16, 3600, 0.20, 16)
 
 
+def steel_three(secs=2.4, step=0.42):
+    """Three polite knocks on a hollow steel door, with a tiled staircase behind it."""
+    x = np.zeros(int(SR * secs))
+    for k, g in enumerate((0.80, 0.86, 1.0)):
+        put(x, modes([(146, 1.0, 11), (233, 0.75, 13), (391, 0.55, 17), (612, 0.42, 22), (985, 0.22, 30), (1540, 0.10, 42)], 0.9, g, 0.16, 190 + k), 0.004 + step * k)
+        put(x, modes([(2350, 0.5, 90), (3300, 0.35, 120)], 0.12, 0.07 * g, 0.2, 195 + k), 0.010 + step * k)            # the chain
+    return inside(np.tanh(1.3 * x) / 1.3, 0.95, 2600, 0.42, 24)
+
+
+def env_slide(secs=1.1):
+    """A thick envelope pushed over floor tiles: a dry hiss that slows, with a tick at each joint."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(201)
+    v = np.clip(1 - t / 0.85, 0, 1) ** 0.8 * np.clip(t / 0.03, 0, 1)
+    x = v * (0.55 * band(r.normal(size=n), 1500, 5200) + 0.35 * band(r.normal(size=n), 5200, 11000)) * (1 + 0.35 * band(r.normal(size=n), 8, 40) * 6)
+    for at, g in ((0.10, 0.6), (0.26, 0.5), (0.52, 0.35)):
+        put(x, modes([(980, 1, 160), (2100, 0.7, 200), (3900, 0.4, 260)], 0.05, g * 0.5, 0.6, int(210 + at * 100)), at)
+    return inside(x, 0.35, 4200, 0.20, 25)
+
+
+def paper_bride(secs=2.4):
+    """Somebody made of paper turns her head: dry crackles in little runs, bamboo that gives, folds rubbing."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(221)
+    env = np.exp(-((t - 0.22) / 0.16) ** 2) + 0.75 * np.exp(-((t - 0.80) / 0.24) ** 2) + 0.45 * np.exp(-((t - 1.55) / 0.30) ** 2)
+    x = 0.16 * env * band(r.normal(size=n), 1800, 9000)
+    for _ in range(210):
+        a = r.choice((0.22, 0.80, 1.55), p=(0.42, 0.36, 0.22)) + r.normal() * 0.15
+        if 0.004 < a < secs - 0.08:
+            put(x, modes([(1200 + 2600 * r.random(), 1, 320), (4200 + 3000 * r.random(), 0.7, 420)], 0.03, 0.10 + 0.42 * r.random() ** 3, 0.8, int(r.integers(1e6))), a)
+    for at, f0, d in ((0.30, 310, 0.34), (0.98, 262, 0.42)):    # bamboo
+        q = np.arange(int(d * SR)) / SR
+        ph = np.cumsum(38 + 30 * q / d + 5 * np.sin(40 * q))
+        cl = np.maximum(0, np.cos(2 * np.pi * ph / SR)) ** 40
+        put(x, sosfilt(butter(2, (f0, f0 * 5), "band", fs=SR, output="sos"), cl) * np.sin(np.pi * q / d) ** 0.7, at, 0.85)
+    return inside(x, 0.22, 5000, 0.16, 26)
+
+
+def thread_pull(secs=2.2):
+    """A slack thread that snaps tight and hums."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(231)
+    x = np.clip(t / 0.10, 0, 1) * (t < 0.12) * 0.30 * band(r.normal(size=n), 2500, 9000)                                  # it runs over the floor
+    q = np.arange(n - int(0.12 * SR)) / SR
+    f = 196 * (1 + 0.10 * np.exp(-q * 18) + 0.004 * np.sin(2 * np.pi * 5 * q))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(g * np.sin(k * ph * (1 + 0.0006 * k * k)) * np.exp(-q * (2.2 + 1.3 * k)) for k, g in ((1, 1.0), (2, 0.7), (3, 0.5), (4, 0.35), (5, 0.25), (7, 0.15), (9, 0.08)))
+    y += 0.8 * band(r.normal(size=len(q)), 700, 5000) * np.exp(-q * 90)
+    put(x, y, 0.12, 0.9)
+    return inside(x, 0.60, 2600, 0.30, 27)
+
+
+def broom_tile(secs=2.6):
+    """Two strokes of a plastic broom on tiles with something flat in front of it."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(241)
+    e = np.zeros(n)
+    for a, b, g in ((0.10, 0.80, 0.8), (1.20, 1.70, 1.0)):
+        u = np.clip((t - a) / (b - a), 0, 1)
+        e += g * np.sin(np.pi * u) ** 0.7
+    x = e * (0.7 * band(r.normal(size=n), 900, 3800) + 0.45 * band(r.normal(size=n), 3800, 9500)) * (1 + 1.2 * np.abs(band(r.normal(size=n), 20, 90)))
+    for at in (0.12, 1.22):
+        put(x, modes([(240, 1, 40), (610, 0.6, 60), (1300, 0.3, 90)], 0.12, 0.35, 0.5, int(250 + at * 10)), at)
+    return inside(x, 0.35, 3600, 0.22, 28)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1211,6 +1281,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+PAPERSET = dict(steel_three=(steel_three, 0.85), env_slide=(env_slide, 0.62), paper_bride=(paper_bride, 0.80), thread_pull=(thread_pull, 0.75), broom_tile=(broom_tile, 0.60))
 HOOKSET = dict(keys_jingle=(keys_jingle, 0.62), keys_small=(lambda: keys_jingle(0.9, 37, 9), 0.50), key_lock=(key_lock, 0.72), door_three=(door_three, 0.85), clock_room=(clock_room, 0.55), pool_vault=(pool_vault, 0.60), sponge_rub=(sponge_rub, 0.50))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
 
@@ -1218,7 +1289,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
