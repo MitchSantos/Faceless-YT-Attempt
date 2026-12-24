@@ -8,9 +8,9 @@ import stage  # noqa: E402
 from acts import each_of, held, hop, nod, pip, places, run, shake, thing, who  # noqa: E402, F401
 
 PI2, PI = math.pi / 2, math.pi
-SETS = dict(farm=("hA",), out=("oli", "olj"), shed=("barnA",))
+SETS = dict(farm=("hA",), out=(), shed=("barnA",))
 WHO = ("far", "h1", "h2", "bad", "jesus", "pip")
-THINGS = ("fldA", "fldB", "fldC", "whe", "wee", "weH", "shf", "shf2", "bagF", "bagB", "sdA", "sdB", "moonP", "starP", "crw", "soilA")
+THINGS = ("fldA", "fldB", "fldC", "whe", "wee", "weH", "shf", "shf2", "bagF", "bagB", "oli", "olj", "sdA", "sdB", "moonP", "starP", "crw", "soilA")
 place = places(SETS, WHO, THINGS)
 
 
@@ -88,7 +88,7 @@ EP = dict(
         # weeds all over his field, and the farmer said "Leave them."
         *place("0", "farm", "far"), *farm("0"), *field("0"), *far("0", 0.0, -0.95, 0.0, arms="hips", head=(0, 0, 0.5)), ("0.9", "far", dict(head=(0, 0, -0.5)), 0.6), ("m:said0-0.1", "far", dict(face=0.0, head=(0, 0, 0), arms=(-0.8, 0.9), joy=0.4), 0.35), *nod("m:said0+0.7", "far", 2),
         # Jesus told this story
-        *place("b1-0.10", "out", "jesus", things=("crw",)), *thing("b1-0.10", "oli", -1.15, 2.6, 0.0, 1.35), *thing("b1-0.10", "crw", 0.0, 0.85), *who("b1-0.10", "jesus", 0.0, 0.0, 0.0, arms=(-1.2, 0.7), joy=0.4),
+        *place("b1-0.10", "out", "jesus", things=("crw", "oli")), *thing("b1-0.10", "oli", -1.15, 2.6, 0.0, 1.35), *thing("b1-0.10", "crw", 0.0, 0.85), *who("b1-0.10", "jesus", 0.0, 0.0, 0.0, arms=(-1.2, 0.7), joy=0.4),
         *place("m:man-0.12", "farm", "far", things=("bagF",)), *farm("m:man-0.12"), *field("m:man-0.12", up=0.0), *far("m:man-0.12", 0.35, 0.20, -0.35, armR=(-0.9, -0.1), joy=0.5), *thing("m:man-0.12", "bagF", 0.0, -0.30, 0.0, 0.70, 0.36, hold="far.robe"), *sow("m:man+0.0", "sdA", "far", 0.34, -0.30, 0.80, 4),
         *place("m:asleep-0.12", "farm", things=("moonP", "starP")), *farm("m:asleep-0.12"), *field("m:asleep-0.12", up=0.0), *thing("m:asleep-0.12", "moonP", -0.70, 5.6, 0.0, 1.0, 3.7), *thing("m:asleep-0.12", "starP", 0.0, 0.0),
         *place("m:sneak-0.12", "farm", "bad", things=("moonP", "starP", "bagB")), *farm("m:sneak-0.12"), *field("m:sneak-0.12", up=0.0), *thing("m:sneak-0.12", "moonP", -0.70, 5.6, 0.0, 1.0, 3.7), *thing("m:sneak-0.12", "starP", 0.0, 0.0), *who("m:sneak-0.12", "bad", -1.50, 0.05, PI2 - 0.2, lean=-0.18, arms=(-1.2, 0.0), sad=-0.8), *thing("m:sneak-0.12", "bagB", 0.0, -0.32, 0.0, 0.70, 0.36, hold="bad.robe"), *run("m:sneak+0.0", "bad", -1.50, 0.05, 0.0, 0.05, 1.3, 0.04, 0.22),
@@ -98,7 +98,7 @@ EP = dict(
         *place("m:sir-0.12", "farm", "far", "h1", "h2"), *farm("m:sir-0.12"), *field("m:sir-0.12", "fldB", 0.0, 0.95), *far("m:sir-0.12", 0.55, 0.15, -PI2 + 0.45), *who("m:sir-0.12", "h1", -0.55, 0.0, PI2 - 0.45, armL=(-2.4, 0.4)), *who("m:sir-0.12", "h2", -0.98, 0.55, PI2 - 0.5, s=0.88), ("m:sir+0.7", "h1", dict(armL=(-0.6, 0.2), arms=(-1.2, 0.7)), 0.3), ("m:where-0.1", "h1", dict(armR=(-1.7, 0.7), armL=(-1.2, 0.3), sad=0.5), 0.3), *shake("m:where+0.4", "h2", 4, 0.24, 0.15),
         # an enemy did this. Should we pull them out?
         *place("b3-0.10", "farm", "far"), *farm("b3-0.10"), *field("b3-0.10", "fldB", 0.0, 0.95), *far("b3-0.10", 0.0, 0.0, -0.15, sad=0.6, arms=(-0.9, -0.30)), *nod("b3+0.3", "far", 2),
-        *place("m:pull-0.12", "farm", "h1", "h2"), *farm("m:pull-0.12"), *field("m:pull-0.12", "fldB", 0.0, 1.05), *who("m:pull-0.12", "h1", -0.36, 0.0, 0.15, armL=(-0.9, 0.2)), *who("m:pull-0.12", "h2", 0.44, 0.15, -0.15, s=0.88), *thing("m:pull-0.12", "weH", 0.0, -0.02, 0.0, 0.62, -0.52, hold="h1.R"), ("m:pull-0.05", "h1", dict(armR=(-2.2, 0.25)), 0.3), ("m:now-0.1", "h2", dict(arms=(-2.0, 0.5)), 0.2), *hop("m:now+0.0", "h2", 2, 0.06, 0.13),
+        *place("m:pull-0.12", "farm", "h1", "h2"), *farm("m:pull-0.12"), *field("m:pull-0.12", "fldB", 0.0, 1.05), *who("m:pull-0.12", "h1", -0.36, 0.0, 0.15, armL=(-0.9, 0.2)), *who("m:pull-0.12", "h2", 0.44, 0.15, -0.15, s=0.88), *thing("m:pull-0.12", "weH", 0.0, -0.02, 0.0, 0.62, -0.26, hold="h1.R"), ("m:pull-0.05", "h1", dict(armR=(-2.2, 0.25)), 0.3), ("m:now-0.1", "h2", dict(arms=(-2.0, 0.5)), 0.2), *hop("m:now+0.0", "h2", 2, 0.06, 0.13),
         *place("m:no-0.12", "farm", "far"), *farm("m:no-0.12"), *field("m:no-0.12", "fldB", 0.0, 0.95), *far("m:no-0.12", 0.0, -0.10, 0.0, armL=(-2.0, 0.30), sad=0.2), *shake("m:no+0.0", "far", 4, 0.28, 0.14),
         # which one would you pull out?
         *place("b4-0.10", "out", things=("whe", "wee")), *thing("b4-0.10", "soilA", 0.0, 0.0, 0.0, 1.0, -0.02), *thing("b4-0.10", "whe", -0.30, 0.0, 0.0, 1.15), *thing("b4-0.10", "wee", 0.34, 0.0, 0.3, 1.15), ("m:one-0.1", "whe", dict(s=1.24), 0.15), ("m:one+0.1", "whe", dict(s=1.15), 0.2), ("m:other-0.1", "wee", dict(s=1.24), 0.15), ("m:other+0.1", "wee", dict(s=1.15), 0.2), *[(f"m:which+{0.1 + 0.4 * i:.2f}", k, dict(rz=a), 0.36) for i in range(6) for k, a in (("whe", 0.35 if i % 2 else -0.35), ("wee", 0.65 if i % 2 else -0.05))],
@@ -108,11 +108,11 @@ EP = dict(
         *place("m:both-0.12", "farm", "far", "h1", "h2"), *farm("m:both-0.12"), *field("m:both-0.12", "fldB", 0.0, 0.95), *far("m:both-0.12", 0.0, -0.05, 0.0, arms=(-1.0, 0.95), joy=0.7), *who("m:both-0.12", "h1", -0.74, 0.30, 0.6, s=0.88), *who("m:both-0.12", "h2", 0.74, 0.30, -0.6, s=0.88), *nod("m:harvest+0.0", "h1", 3), *nod("m:harvest+0.1", "h2", 3),
         # the harvest: my wheat goes in the barn
         *place("b6-0.10", "shed", "far", "h1", things=("shf",)), *field("b6-0.10", "fldC", 0.0, 1.10), *thing("b6-0.10", "barnA", 0.0, 0.0, 0.0, 0.0), *far("b6-0.10", 0.46, -0.10, -0.2, joy=0.6, armL=(-1.5, 0.6)), *who("b6-0.10", "h1", -0.46, -0.10, 0.3, joy=0.5, arms=(-1.25, -0.10)), *thing("b6-0.10", "shf", 0.0, -0.40, 0.0, 0.80, 0.42, hold="h1.robe"),
-        *place("m:barn-0.12", "shed", "far", "h1", "h2", things=("shf", "shf2")), *thing("m:barn-0.12", "barnA", 0.0, 1.55, 0.0, 1.35), *far("m:barn-0.12", 0.82, 0.30, -0.6, joy=1.0, armR=(-2.4, 0.4)), *who("m:barn-0.12", "h1", -0.98, -0.10, PI2 + 0.4, joy=0.6, arms=(-1.25, -0.10)), *thing("m:barn-0.12", "shf", 0.0, -0.40, 0.0, 0.80, 0.42, hold="h1.robe"), *who("m:barn-0.12", "h2", -0.30, 0.05, PI - 0.2, joy=0.6, arms=(-1.25, -0.10)), *thing("m:barn-0.12", "shf2", 0.0, -0.40, 0.0, 0.80, 0.42, hold="h2.robe"), ("m:barn+0.0", "h1", dict(x=-0.35, y=0.20), 1.5), ("m:barn+0.0", "h2", dict(x=0.0, y=0.62), 1.3),
+        *place("m:barn-0.12", "shed", "far", "h1", "h2", things=("shf", "shf2")), *thing("m:barn-0.12", "barnA", 0.0, 1.55, 0.0, 1.35), *far("m:barn-0.12", 0.74, 0.30, -0.6, joy=1.0, armR=(-2.4, 0.4)), *who("m:barn-0.12", "h1", -0.98, -0.10, PI2 + 0.4, joy=0.6, arms=(-1.25, -0.10)), *thing("m:barn-0.12", "shf", 0.0, -0.40, 0.0, 0.80, 0.42, hold="h1.robe"), *who("m:barn-0.12", "h2", -0.30, 0.05, PI - 0.2, joy=0.6, arms=(-1.25, -0.10)), *thing("m:barn-0.12", "shf2", 0.0, -0.40, 0.0, 0.80, 0.42, hold="h2.robe"), ("m:barn+0.0", "h1", dict(x=-0.58, y=0.05), 1.5), ("m:barn+0.0", "h2", dict(x=0.08, y=0.62), 1.3),
         # he'd rather wait than lose one good plant
         *place("b7-0.10", "farm", "far"), *farm("b7-0.10"), *field("b7-0.10", "fldA", 0.0, 0.85), *far("b7-0.10", 0.0, -0.75, PI - 0.5, arms="back"), ("m:lose-0.3", "far", dict(face=0.35, kneel=0.75), 0.6), *thing("m:lose-0.3", "whe", 0.50, -1.02, 0.0, 0.70), ("m:lose+0.2", "far", dict(armL=(-1.0, -0.20), armR=(-1.0, -0.05), head=(0.15, 0, 0.2)), 0.4),
         # is there somebody you gave up on?
-        *place("b8-0.10", "out", "pip", things=("whe", "wee")), *thing("b8-0.10", "oli", -1.15, 2.1, 0.0, 1.35), *thing("b8-0.10", "whe", 0.44, -0.10, 0.0, 0.95), *thing("b8-0.10", "wee", 0.66, 0.02, 0.4, 0.95), *pip("b8-0.10", -0.24, -0.45, PI2 - 0.4, s=0.76), ("b8+1.0", "pip", dict(face=0.0), 0.4), *nod("m:soon-0.05", "pip", 3),
+        *place("b8-0.10", "out", "pip", things=("whe", "wee", "oli")), *thing("b8-0.10", "oli", -1.15, 2.1, 0.0, 1.35), *thing("b8-0.10", "whe", 0.44, -0.10, 0.0, 0.95), *thing("b8-0.10", "wee", 0.66, 0.02, 0.4, 0.95), *pip("b8-0.10", -0.24, -0.45, PI2 - 0.4, s=0.76), ("b8+1.0", "pip", dict(face=0.0), 0.4), *nod("m:soon-0.05", "pip", 3),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.2, 0.86), -90, 11, 5.0, 45, 0.10),

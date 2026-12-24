@@ -1013,8 +1013,8 @@ def p_footing(m, rng, W, kit, n, w=1.20, d=0.92, rows=2):
     return o
 
 
-def p_block(m, rng, W, kit, n):
-    return [kit.box(n + "_block", (0, 0, 0), (0.19, 0.13, 0.098), m["wall"], 0.02)]
+def p_block(m, rng, W, kit, n, mat="wall"):
+    return [kit.box(n + "_block", (0, 0, 0), (0.19, 0.13, 0.098), m[mat], 0.02)]
 
 
 RAIN = (0.22, 1.0)       # slant per metre, pattern height
@@ -5275,9 +5275,14 @@ def p_beam(m, rng, W, kit, n, h=4.2, r0=0.85, r1=0.45, power=70.0, a=0.13):
     b, lw, mr = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeMapRange")
     b.inputs["Base Color"].default_value, b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (0, 0, 0, 1), (1.0, 0.80, 0.46, 1), 1.9
     lw.inputs["Blend"].default_value = 0.5
-    mr.interpolation_type = "SMOOTHSTEP"
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.05, 0.95, a, 0.0
-    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], b.inputs["Alpha"])
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.0, 1.0, 1.0, 0.0
+    pw, up, tc, sp, mz = nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeMapRange")
+    pw.operation, up.operation = "POWER", "MULTIPLY"                          # a soft edge: thin at the sides, thick in the middle, gone at the ground
+    pw.inputs[1].default_value = 4.0
+    mz.interpolation_type = "SMOOTHSTEP"
+    mz.inputs["From Min"].default_value, mz.inputs["From Max"].default_value, mz.inputs["To Min"].default_value, mz.inputs["To Max"].default_value = 0.0, 0.5, 0.0, 1.45 * a
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"]), nt.links.new(mr.outputs[0], pw.inputs[0]), nt.links.new(tc.outputs["Object"], sp.inputs[0]), nt.links.new(sp.outputs["Z"], mz.inputs["Value"])
+    nt.links.new(pw.outputs[0], up.inputs[0]), nt.links.new(mz.outputs[0], up.inputs[1]), nt.links.new(up.outputs[0], b.inputs["Alpha"])
     nu, vs = 64, []
     for z, r in ((0.02, r0), (h, r1)):
         vs += [(r * math.cos(2 * math.pi * i / nu), r * math.sin(2 * math.pi * i / nu), z) for i in range(nu)]
@@ -6705,9 +6710,9 @@ def dustbook_pose(root, dust=1.0):
             o.hide_render = dust < 0.02
 
 
-def p_alabaster(m, rng, W, kit, n):
+def p_alabaster(m, rng, W, kit, n, col=None):
     """A small white stone jar of perfume with a gold band and a stopper. Origin under it."""
-    a = W.M("alabaster", (0.95, 0.90, 0.84), rough=0.32, clay=0.15)
+    a = W.M("alabaster", (0.95, 0.90, 0.84), rough=0.32, clay=0.15) if col is None else W.M(n + "_alab", col, rough=0.32, clay=0.15)
     prof = [(0.036, 0.0), (0.062, 0.012), (0.078, 0.055), (0.066, 0.110), (0.030, 0.145), (0.026, 0.170), (0.040, 0.186), (0.034, 0.190), (0.0, 0.180)]
     return [_lathe(W, n + "_jar", prof, a, 40), W.cone((0, 0, 0.158), 0.034, 0.034, 0.014, m["gold"], name=n + "_band", bevel=0.004), W.ball((0, 0, 0.200), 0.024, m["gold"], seg=24, name=n + "_stop")]
 
@@ -6872,3 +6877,17 @@ def p_claylump(m, rng, W, kit, n, r=0.13):
     """A lump of wet clay, pressed by hand."""
     c = W.M("potclay", (0.68, 0.36, 0.22), rough=0.55)
     return [W.ball((0, 0, r * 0.75), 1.0, c, scale=(r * 1.12, r, r * 0.82), seg=40, name=n + "_a"), W.ball((r * 0.35, -r * 0.30, r * 1.15), 1.0, c, scale=(r * 0.60, r * 0.55, r * 0.45), seg=32, name=n + "_b")]
+
+
+def p_coinstacks(m, rng, W, kit, n, stacks=10, per=10, r=0.072, t=0.019):
+    """Neat stacks of gold coins, one stack is 50 coins: a triangle of them, the widest row in front."""
+    rows, left, k = [], stacks, max(1, int((math.sqrt(8 * stacks + 1) - 1) / 2 + 0.999))
+    while left > 0:
+        rows.append(min(k, left))
+        left, k = left - rows[-1], max(1, k - 1)
+    o = []
+    for j, c in enumerate(rows):
+        for i in range(c):
+            x, y = (i - (c - 1) / 2) * 2.35 * r, j * 2.05 * r
+            o += [W.cone((x + rng.uniform(-0.005, 0.005), y + rng.uniform(-0.005, 0.005), (q + 0.5) * t), r, r, t * 0.86, m["gold"], name=f"{n}_c", bevel=0.003) for q in range(per)]
+    return [_merge(W, n + "_stacks", o)]

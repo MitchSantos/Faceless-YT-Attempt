@@ -20,7 +20,7 @@ def machinery(st, t):
     if c["vis"] > 0.5:
         P.foot_pose(st.A["fJ"]["root"], c["look"], c["sad"])
     for n, sd in (("tL", -1), ("tR", 1)):
-        P.tear_pose(st, t, n, "wom", sd, T("m:stood") - 0.4 + (0.6 if sd > 0 else 0.0))
+        P.tear_pose(st, t, n, "wom", sd, (T("m:stood") if t < T("b7") else T("m:washed")) - 0.4 + (0.6 if sd > 0 else 0.0))
 
 
 def room(t, lit=0.8):
@@ -45,8 +45,8 @@ def sim(t, x, y, face, **ch):
 
 
 def feet(t, look=0.0, sad=0.0):
-    """Close: the feet of Jesus on a little stool, she kneels behind them."""
-    return room(t, 0.6) + thing(t, "stl", 0.0, -0.28, 0.0, 1.35, -0.10) + thing(t, "fJ", 0.0, -0.18, 0.0, 1.45, 0.285) + [(t, "fJ", dict(look=look, sad=sad), 0.04)]
+    """He sits, his feet peep out from under the robe; she kneels beside them."""
+    return room(t, 0.6) + jesus(t, -0.26, 0.24, 0.12, kneel=0.45, head=(0.22, 0, 0.35), arms=(-0.8, 0.0)) + thing(t, "fJ", -0.25, 0.06, 0.12, 1.15, 0.0) + [(t, "fJ", dict(look=look, sad=sad), 0.04)]
 
 
 EP = dict(
@@ -82,8 +82,8 @@ EP = dict(
     ),
     props=dict(
         house1=dict(kind="openhouse", vis=0.0, args=dict(w=3.7, d=2.2, h=1.90, hole=False)), table=dict(kind="feast", vis=0.0, args=dict(L=1.7, w=0.44, h=0.42)), loafA=dict(kind="loaf", vis=0.0), gobA=dict(kind="goblet", vis=0.0), doorA=dict(kind="boltdoor", vis=0.0),
-        roomL=dict(kind="glow", vis=0.0, args=dict(power=30.0, r=0.01, count=0)), jar=dict(kind="alabaster", vis=0.0), jarO=dict(kind="alabaster", vis=0.0), fJ=dict(kind="footpair", vis=0.0), tL=dict(kind="tear", vis=0.0), tR=dict(kind="tear", vis=0.0), stl=dict(kind="stool", vis=0.0), bowlW=dict(kind="washbowl", vis=0.0),
-        pile5=dict(kind="goldhill", vis=0.0, args=dict(r=0.42, h=0.62, count=260)), pile1=dict(kind="goldhill", vis=0.0, args=dict(r=0.17, h=0.12, count=36)), purA=dict(kind="purse", vis=0.0), drp1=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)), drp2=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)),
+        roomL=dict(kind="glow", vis=0.0, args=dict(power=30.0, r=0.01, count=0)), jar=dict(kind="alabaster", vis=0.0, args=dict(col=(0.72, 0.40, 0.16))), jarO=dict(kind="alabaster", vis=0.0, args=dict(col=(0.72, 0.40, 0.16))), fJ=dict(kind="footpair", vis=0.0), tL=dict(kind="tear", vis=0.0), tR=dict(kind="tear", vis=0.0), stl=dict(kind="stool", vis=0.0), bowlW=dict(kind="washbowl", vis=0.0),
+        pile5=dict(kind="coinstacks", vis=0.0, args=dict(stacks=10, per=14)), pile1=dict(kind="coinstacks", vis=0.0, args=dict(stacks=1, per=14)), purA=dict(kind="purse", vis=0.0), drp1=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)), drp2=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)),
         gleam=dict(kind="glow", vis=0.0, args=dict(power=8.0, r=0.42, count=50, size=0.35)), shine=dict(kind="glow", vis=0.0, args=dict(power=16.0, r=0.55, count=44, size=0.4)),
         fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),
@@ -97,25 +97,25 @@ EP = dict(
         # she stood behind Jesus, and she cried
         *place("b2-0.10", "room", "jesus", "wom", things=("table", "loafA", "gobA", "jar")), *room("b2-0.10"), *thing("b2-0.10", "table", -0.35, -0.10), *thing("b2-0.10", "loafA", -0.55, -0.16, 0.4, 0.85, 0.45), *thing("b2-0.10", "gobA", -0.05, -0.16, 0.0, 0.8, 0.45), *jesus("b2-0.10", -0.36, 0.34, -0.10, kneel=0.60, arms=(-1.0, 0.0)), *wom("b2-0.10", 0.40, 0.72, -0.25, arms=(-1.15, -0.20), sad=0.9, head=(0.18, 0, 0)), *held("b2-0.10", "jar", "wom.robe", 0.0, -0.40, 0.72, 0.9),
         *place("m:cried-0.12", "room", "wom", things=("tL", "tR")), *room("m:cried-0.12"), *wom("m:cried-0.12", 0.0, 0.0, 0.0, sad=1.0, head=(0.18, 0, 0), arms=(-0.8, -0.1)), *[(f"m:cried+{0.1 + 0.22 * i:.2f}", "wom", dict(lean=-0.10 if i % 2 else -0.04), 0.2) for i in range(5)],
-        *place("m:wet-0.12", "room", "wom", things=("fJ", "stl", "drp1", "drp2")), *feet("m:wet-0.12"), *wom("m:wet-0.12", 0.0, 0.32, 0.0, kneel=0.92, sad=0.9, lean=-0.10, head=(0.30, 0, 0), arms=(-0.6, 0.2)), *[k for i in range(4) for k in ((f"m:wet+{0.02 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(vis=1.0, x=-0.085 if i % 2 else 0.085, y=-0.20, z=0.62, s=0.9), 0.03), (f"m:wet+{0.06 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(z=0.40), 0.24), (f"m:wet+{0.31 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(s=0.0), 0.04))], ("m:wet+0.4", "fJ", dict(look=0.7), 0.9), ("m:wet+0.7", "fJ", dict(sad=0.7), 0.9),
-        ("m:dried-0.1", "wom", dict(lean=-0.30, head=(0.42, 0, 0), arms=(-1.1, -0.05)), 0.4), *[(f"m:dried+{0.35 + 0.3 * i:.2f}", "wom", dict(head=(0.42, 0.10 if i % 2 else -0.10, 0.16 if i % 2 else -0.16)), 0.28) for i in range(6)], ("m:dried+0.3", "fJ", dict(look=1.0, sad=1.0), 1.4),
+        *place("m:wet-0.12", "room", "jesus", "wom", things=("fJ", "drp1", "drp2")), *feet("m:wet-0.12"), *wom("m:wet-0.12", 0.40, -0.12, -PI2 + 0.35, kneel=0.92, sad=0.9, lean=-0.30, head=(0.35, 0, 0), arms=(-0.6, 0.1)), *[k for i in range(4) for k in ((f"m:wet+{0.02 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(vis=1.0, x=-0.16 if i % 2 else -0.05, y=-0.16, z=0.42, s=0.9), 0.03), (f"m:wet+{0.06 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(z=0.08), 0.24), (f"m:wet+{0.31 + 0.36 * i:.2f}", "drp1" if i % 2 else "drp2", dict(s=0.0), 0.04))], ("m:wet+0.4", "fJ", dict(look=0.7), 0.9), ("m:wet+0.7", "fJ", dict(sad=0.7), 0.9),
+        ("m:dried-0.1", "wom", dict(lean=-0.55, head=(0.42, 0, 0), arms=(-1.0, 0.0)), 0.4), *[(f"m:dried+{0.35 + 0.3 * i:.2f}", "wom", dict(head=(0.42, 0.10 if i % 2 else -0.10, 0.16 if i % 2 else -0.16)), 0.28) for i in range(6)], ("m:dried+0.3", "fJ", dict(look=1.0, sad=1.0), 1.4),
         # perfume on his feet
-        *place("b3-0.10", "room", "wom", things=("fJ", "stl", "jarO", "gleam")), *feet("b3-0.10", 1.0, 1.0), *wom("b3-0.10", 0.0, 0.32, 0.0, kneel=0.92, joy=0.3, head=(0.28, 0, 0), arms=(-1.25, 0.05)), *thing("b3-0.10", "jarO", 0.20, -0.06, 0.0, 0.80, 0.56), ("b3+0.1", "jarO", dict(ry=-1.9, z=0.64, x=0.16), 0.5), *thing("b3-0.10", "gleam", 0.0, -0.30, 0.0, 0.02, 0.45), ("b3+0.4", "gleam", dict(s=0.9), 0.5),
+        *place("b3-0.10", "room", "jesus", "wom", things=("fJ", "jarO", "gleam")), *feet("b3-0.10", 1.0, 1.0), *wom("b3-0.10", 0.40, -0.12, -PI2 + 0.35, kneel=0.92, joy=0.3, lean=-0.18, head=(0.28, 0, 0), arms=(-1.15, -0.05)), *thing("b3-0.10", "jarO", 0.05, -0.24, 0.0, 0.85, 0.34), ("b3+0.1", "jarO", dict(ry=-1.9, z=0.42, x=0.02), 0.5), *thing("b3-0.10", "gleam", -0.18, -0.20, 0.0, 0.02, 0.16), ("b3+0.4", "gleam", dict(s=0.9), 0.5),
         *place("m:thought-0.12", "room", "sim"), *room("m:thought-0.12"), *sim("m:thought-0.12", 0.0, 0.0, 0.15, sad=-0.6, armR=(-1.95, -0.42)), ("m:if+0.0", "sim", dict(head=(0, 0.12, 0.45)), 0.4), *shake("m:if+1.4", "sim", 5, 0.20, 0.16),
         # he only thought it, but Jesus answered him
         *place("b4-0.10", "room", "sim", "jesus"), *room("b4-0.10"), *sim("b4-0.10", 0.46, 0.05, 0.25, sad=-0.5, armR=(-1.95, -0.42)), *jesus("b4-0.10", -0.46, 0.0, 0.10), ("m:answered-0.05", "jesus", dict(face=PI2 - 0.45, armL=(-1.2, 0.5)), 0.35), ("m:answered+0.3", "sim", dict(armR=(-0.6, 0.3), sad=0.4, face=-PI2 + 0.5, eyes=0.0, lean=0.12), 0.18),
         # two men owed money
         *place("b5-0.10", "room", "jesus"), *room("b5-0.10"), *jesus("b5-0.10", 0.0, 0.0, 0.35, armL=(-1.4, 0.5)),
         *place("m:two-0.12", "room", "o1", "o2", "len"), *room("m:two-0.12"), *who("m:two-0.12", "o1", -0.72, 0.10, 0.35, sad=0.5), *who("m:two-0.12", "o2", 0.72, 0.10, -0.35, sad=0.5), *who("m:two-0.12", "len", 0.0, 0.62, 0.0, arms="hips"),
-        *place("m:five-0.12", "room", "o1", things=("pile5",)), *room("m:five-0.12"), *who("m:five-0.12", "o1", 0.0, 0.42, 0.0, sad=1.0, arms=(-2.2, -0.40)), *thing("m:five-0.12", "pile5", 0.0, -0.20, 0.0, 0.05), ("m:five+0.0", "pile5", dict(s=1.05), 0.35),
-        *place("m:fifty-0.12", "room", "o2", things=("pile1",)), *room("m:fifty-0.12"), *who("m:fifty-0.12", "o2", 0.0, 0.42, 0.0, sad=0.6, arms=(-0.8, 0.6)), *thing("m:fifty-0.12", "pile1", 0.0, -0.20, 0.0, 0.05), ("m:fifty+0.0", "pile1", dict(s=1.05), 0.3),
+        *place("m:five-0.12", "room", "o1", things=("pile5",)), *room("m:five-0.12"), *who("m:five-0.12", "o1", 0.0, 0.42, 0.0, sad=1.0, arms=(-2.2, -0.40)), *thing("m:five-0.12", "pile5", 0.0, -0.36, 0.0, 0.05), ("m:five+0.0", "pile5", dict(s=1.25), 0.35),
+        *place("m:fifty-0.12", "room", "o2", things=("pile1",)), *room("m:fifty-0.12"), *who("m:fifty-0.12", "o2", 0.0, 0.42, 0.0, sad=0.6, arms=(-0.8, 0.6)), *thing("m:fifty-0.12", "pile1", 0.0, -0.20, 0.0, 0.05), ("m:fifty+0.0", "pile1", dict(s=1.25), 0.3),
         *place("m:pay-0.12", "room", "o1", "o2", "len"), *room("m:pay-0.12"), *who("m:pay-0.12", "o1", -0.72, 0.10, 0.35, sad=0.9, arms=(-0.9, 0.8)), *who("m:pay-0.12", "o2", 0.72, 0.10, -0.35, sad=0.9, arms=(-0.9, 0.8)), *who("m:pay-0.12", "len", 0.0, 0.62, 0.0), ("m:didnt-0.1", "len", dict(arms=(-1.2, 0.8), joy=0.8), 0.3), *shake("m:didnt+0.1", "len", 3, 0.24, 0.14), ("m:didnt+0.4", "o1", dict(arms=(-2.6, 0.3), sad=0.0, joy=1.0), 0.25), ("m:didnt+0.5", "o2", dict(arms=(-2.4, 0.4), sad=0.0, joy=1.0), 0.25), *hop("m:didnt+0.5", "o1", 3, 0.09, 0.14),
-        *place("m:which-0.12", "room", "o1", "o2", things=("pile5", "pile1")), *room("m:which-0.12"), *who("m:which-0.12", "o1", -0.50, 0.42, 0.1, joy=0.7), *who("m:which-0.12", "o2", 0.55, 0.42, -0.1, joy=0.7), *thing("m:which-0.12", "pile5", -0.48, -0.18, 0.0, 0.85), *thing("m:which-0.12", "pile1", 0.52, -0.18, 0.0, 0.85),
+        *place("m:which-0.12", "room", "o1", "o2", things=("pile5", "pile1")), *room("m:which-0.12"), *who("m:which-0.12", "o1", -0.50, 0.42, 0.1, joy=0.7), *who("m:which-0.12", "o2", 0.55, 0.42, -0.1, joy=0.7), *thing("m:which-0.12", "pile5", -0.46, -0.32, 0.0, 1.0), *thing("m:which-0.12", "pile1", 0.54, -0.18, 0.0, 1.0),
         # the one who owed more, I guess
         *place("b6-0.10", "room", "sim", "jesus"), *room("b6-0.10"), *sim("b6-0.10", 0.46, 0.05, -PI2 + 0.7, armR=(-1.95, -0.30)), *jesus("b6-0.10", -0.46, 0.0, PI2 - 0.45), ("m:guess-0.1", "sim", dict(arms=(-0.9, 0.7), head=(0.1, 0.16, 0)), 0.3), *nod("m:right+0.0", "jesus", 3), ("m:right+0.0", "jesus", dict(joy=0.7), 0.3),
         # you gave me no water for my feet
         *place("b7-0.10", "room", "jesus", "sim", things=("bowlW",)), *room("b7-0.10"), *jesus("b7-0.10", -0.42, 0.10, PI2 - 0.6, armL=(-1.4, 0.2)), *sim("b7-0.10", 0.52, 0.25, -PI2 + 0.6), *thing("b7-0.10", "bowlW", 0.06, -0.32, 0.0, 1.0), ("m:water-0.1", "sim", dict(head=(0.32, 0, 0), sad=0.7), 0.4), ("m:water+0.0", "jesus", dict(armL=(-1.0, 0.25)), 0.3),
-        *place("m:washed-0.12", "room", "wom", things=("fJ", "stl", "shine")), *feet("m:washed-0.12", 1.0, 1.0), *wom("m:washed-0.12", 0.0, 0.32, 0.0, kneel=0.92, sad=0.3, head=(0.10, 0, 0), arms=(-0.8, 0.1)),
+        *place("m:washed-0.12", "room", "jesus", "wom", things=("fJ", "tL", "tR")), *feet("m:washed-0.12", 1.0, 1.0), *wom("m:washed-0.12", 0.40, -0.12, -PI2 + 0.75, kneel=0.92, sad=0.6, head=(0.18, 0, 0.2), arms=(-0.8, 0.0)),
         # your sins are forgiven, go in peace
         *place("b8-0.10", "room", "jesus", "wom", things=("shine",)), *room("b8-0.10"), *jesus("b8-0.10", -0.42, 0.0, PI2 - 0.45, joy=0.4), *wom("b8-0.10", 0.42, 0.0, -PI2 + 0.45, kneel=0.75, sad=0.4, head=(-0.12, 0, 0)), ("m:forgiven-0.3", "jesus", dict(armL=(-1.25, 0.05), head=(0.15, 0, 0)), 0.4), *thing("m:forgiven-0.1", "shine", 0.30, -0.15, 0.0, 0.02, 0.8), ("m:forgiven+0.1", "shine", dict(s=0.9), 0.5), ("m:forgiven+0.2", "wom", dict(kneel=0.0, sad=0.0, joy=0.9, head=(0, 0, 0)), 0.7),
         *place("m:peace-0.12", "room", "wom"), *room("m:peace-0.12"), *wom("m:peace-0.12", 0.0, 0.0, 0.0, joy=1.0, armR=(-1.70, -0.45)), ("m:peace+0.2", "wom", dict(head=(-0.10, 0.08, 0)), 0.5),
@@ -129,8 +129,8 @@ EP = dict(
         ("b2-0.10", (0.0, 0.0, 0.98), -90, 3, 3.1, 45, 0.06),
         ("m:cried-0.12", (0.0, 0.2, 0.86), -90, 5, 4.0, 45, 0.06),
         ("m:wet-0.12", (0.0, 0.0, 0.98), -90, 3, 2.6, 45, 0.06),
-        ("b3-0.10", (0.0, 0.0, 0.52), -90, 10, 2.6, 45, 0.05),
-        ("m:thought-0.12", (0.0, 0.0, 0.54), -90, 10, 2.7, 45, 0.05),
+        ("b3-0.10", (0.06, 0.0, 0.46), -90, 10, 2.8, 45, 0.05),
+        ("m:thought-0.12", (0.06, 0.0, 0.46), -90, 10, 2.7, 45, 0.05),
         ("b4-0.10", (0.0, 0.0, 0.98), -90, 3, 3.0, 45, 0.08),
         ("b5-0.10", (0.0, 0.0, 0.96), -90, 4, 3.7, 45, 0.05),
         ("m:two-0.12", (0.0, 0.0, 0.98), -90, 3, 3.0, 45, 0.06),
@@ -141,7 +141,7 @@ EP = dict(
         ("b6-0.10", (0.0, 0.1, 0.84), -90, 6, 4.4, 45, 0.06),
         ("b7-0.10", (0.0, 0.0, 0.96), -90, 4, 3.7, 45, 0.05),
         ("m:washed-0.12", (0.0, 0.0, 0.88), -90, 5, 4.1, 45, 0.05),
-        ("b8-0.10", (0.0, 0.0, 0.56), -90, 10, 2.8, 45, 0.05),
+        ("b8-0.10", (0.06, 0.0, 0.48), -90, 8, 2.8, 45, 0.05),
         ("m:peace-0.12", (0.0, 0.0, 0.92), -90, 4, 3.8, 45, 0.06),
         ("b9-0.10", (0.0, 0.0, 0.98), -90, 3, 2.9, 45, 0.08),
         (None, (0.06, -0.1, 0.60), -90, 8, 3.5, 45, 0.08),
