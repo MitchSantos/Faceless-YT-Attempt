@@ -474,3 +474,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is the first one, eight bricks in the morning sun.
 - **Colour rule**: nothing is red except the bricks. Candle gold in Gogo's hut, chalk and mint in the city room, slate blue at night.
 - **Comment question**: Would you take the bricks away?
+
+## 35 You've Passed This Tree Three Times (story card, decision)
+
+- **Folklore**: the Leshy, lord of the forest in the old Slavic stories. He leads people and animals astray, he can look like anybody, he can be as tall as the trees, and he gives himself away by his clothes: fastened on the wrong side, with the shoes on the wrong feet. Some sources add that he has no shadow. The remedy that is told most often: put your own clothes on inside out or back to front and swap your shoes. The sources do not agree why it works (it makes him laugh, or it simply undoes his trick). Sources: https://en.wikipedia.org/wiki/Leshy, https://www.pbs.org/video/leshy-the-slavic-lord-of-the-forest-ni1mmk, https://www.iheart.com/podcast/stuff-to-blow-your-mind-21123915/episode/the-leshii-72864694, https://www.historicmysteries.com/myths-legends/leshy/23217/, https://allthatsinteresting.com/leshy
+- **Ours**: the red scarf, the brother's voice, the two men at the fire, the ending. The missing shadow was not found in a first-hand source, so it is only shown and never said. He is not given antlers, a skull or anything else that a game or a film made up for him: he is a man in a felt hat with bark for trousers and moss for a beard.
+- **Hook**: a crooked tree with your own red scarf on it. "You've passed this tree before. Three times."
+- **Choice 1**: FOLLOW HIS VOICE / TURN YOUR COAT INSIDE OUT. The voice leads back to the tree, and now there are dozens of scarves on it, all of them old.
+- **Choice 2**: THE MAN ON THE LEFT / THE MAN ON THE RIGHT. Two men, one coat, one hat. The left one gets taller with every step.
+- **Fair clues**: "he always puts his shoes on the wrong feet" is said before the first choice. At the fire the shoes of the left man curve outwards, his coat is buttoned from the other side and he throws no shadow. In the very first picture two of the trunks are legs.
+- **End**: the village, and you turn your coat back round. "Don't turn it back until you're through your own door", and you were not.
+- **The loop**: the last picture is the first one, to the centimetre. "There's a tree. With a red scarf on it." "You've passed this tree before."
+- **Colour rule**: honey light, moss and rust. The scarf is the only red thing in the film.
+- **Comment question**: How would you get out?

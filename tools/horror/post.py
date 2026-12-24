@@ -524,6 +524,25 @@ def bohio(a):
     return grain(vignette(a + np.array([0.001, 0.008, 0.007]), 0.42), 0.028, 9)
 
 
+def bor(a):
+    """An old pine wood late in the day: honey light in shafts, moss that almost glows, trunks the colour of rust, and shadows that go bottle green. Only the scarf is really red."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.36 * np.clip(glow - 0.42, 0, 1) * np.array([1.12, 0.94, 0.62])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    red = np.clip((a[..., :1] - 2.1 * a[..., 1:2]) * 6, 0, 1) * np.clip((a[..., :1] - 0.08) * 8, 0, 1)
+    tone = np.array([0.88, 1.05, 0.95]) * (1 - m) + np.array([1.05, 1.00, 0.88]) * m
+    a = (lum + (a - lum) * (1.04 + 0.30 * red)) * (tone * (1 - red) + np.array([1.08, 0.92, 0.88]) * red)
+    a = np.clip(a, 0, None)
+    a = a + 0.24 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.007, 0.004]), 0.42), 0.028, 9)
+
+
 def gogo(a):
     """A bedroom nine floors up: chalk and mint by day, slate blue by night. Nothing in it is red, except the bricks."""
     small = a[::8, ::8]
