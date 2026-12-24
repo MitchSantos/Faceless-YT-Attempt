@@ -461,3 +461,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is framed like the first one, and the film starts again with "do not go inside".
 - **Colour rule**: teal night, coral and turquoise paint, one lamp. The cousin's house is yellow and blue. The dress is the colour of the earth, never white.
 - **Comment question**: So where is she now?
+
+## 34 Something Keeps Putting Bricks Under My Bed (story card, told)
+
+- **Folklore**: the Tokoloshe of southern Africa (Zulu, Xhosa and Sotho tradition), a small spirit that comes at night. Beds are raised on bricks so that he can't reach the sleeper, and many families still do it. Sources: https://en.wikipedia.org/wiki/Tokoloshe, https://folklore.usc.edu/custom-south-africa/, https://folklore.usc.edu/tokolosh-2/, https://www.citizen.co.za/lifestyle/tokoloshe-fear-is-real, https://www.pbs.org/video/blame-the-tokoloshe-south-africas-most-notorious-goblin-jt5k6u
+- **Ours**: the bed that grows by one brick a night, and the reason. We leave out the darker parts of the belief, and the theory that sleeping high saved people from fire gases, which nobody has shown.
+- **Respect**: Gogo is dignified and right. He looks like nothing in any drawing of a person or an animal: smooth, dried river clay, two wet eyes, no hair, no nose, no mouth.
+- **Hook**: a bed leg on a tower of eight red bricks. "Every morning, there's one more brick under my bed. And I live alone."
+- **The turn**: four bricks feel like love ("she's still tucking me in"). Then five. "My gogo never used five."
+- **Fair clues**: the fifth brick is wet and has four long finger marks; the bricks come from under the bed, not from the door; the door has a chain.
+- **End**: somebody stretches out his legs. "He's not trying to reach me. He was making room." Gogo said he was small. Maybe he was, back then.
+- **The loop**: the last picture is the first one, eight bricks in the morning sun.
+- **Colour rule**: nothing is red except the bricks. Candle gold in Gogo's hut, chalk and mint in the city room, slate blue at night.
+- **Comment question**: Would you take the bricks away?

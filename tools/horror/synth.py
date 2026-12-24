@@ -1066,6 +1066,50 @@ def palm_glass(secs=1.0, seed=5):
     return inside(x, 0.18, 3200, 0.30, 5)
 
 
+BRICK = [(212, 1.0, 34), (437, 0.75, 46), (815, 0.60, 60), (1330, 0.42, 78), (2090, 0.26, 95)]
+
+
+def brick_set(secs=1.1, seed=4, scrape=0.16):
+    """A brick is put down on a brick: one edge, the other edge, and the grit between them."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    n = int(SR * scrape)
+    t = np.arange(n) / SR
+    gr = band(r.normal(size=n), 900, 5200) * (0.35 + 0.65 * (np.interp(t, np.arange(0, scrape + 0.02, 0.006), r.random(len(np.arange(0, scrape + 0.02, 0.006)))) > 0.45))
+    put(x, gr * np.sin(np.pi * np.clip(t / scrape, 0, 1)) ** 0.7, 0.13, 0.17)
+    for at, g, k in ((0.02, 1.0, 1.0), (0.105, 0.62, 1.09), (0.31, 0.16, 0.95)):
+        put(x, modes([(f * k, a, d) for f, a, d in BRICK] + [(62, 1.1, 22), (104, 0.7, 26)], 0.5, g, 0.20, seed + int(100 * at)), at)
+    return inside(x, 0.32, 2600, 0.30, 7)
+
+
+def brick_drag(secs=2.6, seed=9):
+    """Fired clay dragged over floorboards, in two pulls, slowly. It chatters over every gap."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    tt = np.arange(0, secs + 0.05, 0.004)
+    chat = np.interp(t, tt, r.random(len(tt)))
+    on = np.interp(t, [0, 0.05, 0.42, 0.52, 0.66, 0.74, 1.14, 1.34, secs], [0, 1, 0.8, 0, 0, 1, 0.9, 0, 0])
+    no = r.normal(size=n)
+    x = on * (0.45 * band(no, 240, 900) + 0.32 * band(no, 1100, 3600) * (0.25 + chat ** 2) + 0.42 * band(no, 60, 170))
+    ph = np.cumsum(96 + 26 * on + 5 * chat) / SR
+    x += on * 0.10 * band(2 * (ph % 1) - 1, 150, 1700)
+    for at, g in ((0.03, 0.5), (0.27, 0.32), (0.45, 0.55), (0.76, 0.40), (0.98, 0.30), (1.22, 0.60)):
+        put(x, modes(BRICK + [(88, 0.8, 26)], 0.3, g * 0.8, 0.10, seed + int(100 * at)), at)
+    return inside(x, 0.34, 2200, 0.32, 8)
+
+
+def clay_crack(secs=1.8, seed=12, m=26):
+    """Dried mud that bends: many small dry ticks, close together at first."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    for k in range(m):
+        at = 0.02 + (secs - 0.35) * (k / m) ** 1.35 + 0.03 * r.random()
+        f = 900 + 2600 * r.random() ** 2
+        put(x, modes([(f, 1.0, 210), (f * 2.3, 0.6, 330), (f * 0.31, 0.5, 120)], 0.08, 0.25 + 0.75 * r.random() ** 2, 0.45, 40 + k), at)
+    return inside(x, 0.22, 3400, 0.22, 9)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1086,13 +1130,14 @@ ROADSET = dict(cabin_road=(cabin_road, 0.62), truck_rumble=(truck_rumble, 0.70),
 RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freight_pass=(freight_pass, 0.78), belt_click=(belt_click, 0.72), spring_sink=(spring_sink, 0.70), spring_up=(lambda: spring_sink(up=True, seed=8), 0.68),
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
+BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

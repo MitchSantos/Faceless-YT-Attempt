@@ -524,6 +524,25 @@ def bohio(a):
     return grain(vignette(a + np.array([0.001, 0.008, 0.007]), 0.42), 0.028, 9)
 
 
+def gogo(a):
+    """A bedroom nine floors up: chalk and mint by day, slate blue by night. Nothing in it is red, except the bricks."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * np.clip(glow - 0.48, 0, 1) * np.array([1.06, 0.98, 0.86])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.4, 0, 1)
+    red = np.clip((a[..., :1] - 1.9 * a[..., 1:2]) * 6, 0, 1) * np.clip((a[..., :1] - 0.08) * 8, 0, 1)
+    tone = np.array([0.86, 1.00, 1.12]) * (1 - m) + np.array([1.03, 1.00, 0.95]) * m
+    a = (lum + (a - lum) * (0.84 + 0.46 * red)) * (tone * (1 - red) + np.array([1.08, 0.94, 0.90]) * red)
+    a = np.clip(a, 0, None)
+    a = a + 0.26 * (a - 0.38) * np.clip(1 - np.abs(a - 0.42) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.006, 0.010]), 0.40), 0.028, 9)
+
+
 def den(a):
     """A living room in 1987 after midnight: carpet orange and walnut under one lamp, television blue on the other side, and the shadows go plum."""
     small = a[::8, ::8]
