@@ -1568,6 +1568,89 @@ def face_wipe(secs=1.0):
     return inside(y * np.clip((secs - t) / 0.08, 0, 1), 0.4, 4200, 0.12, 403)
 
 
+def satin_slip(secs=2.6):
+    """A satin bow is pulled open: the loops give, one after the other, then the ribbon runs, long and soft, off a neck."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(421)
+    e = 0.55 * np.clip(t / 0.05, 0, 1) * np.exp(-((t - 0.10) / 0.10) ** 2) + 0.75 * np.exp(-((t - 0.42) / 0.075) ** 2)
+    u = np.clip((t - 0.62) / 1.45, 0, 1)
+    e = e + 0.62 * np.sin(np.pi * u ** 0.75) ** 0.8 * (u > 0) * (u < 1)
+    f = 1 + 0.35 * u
+    x = band(r.normal(size=n), 1400, 5200) * e * (0.80 + 0.20 * np.sin(2 * np.pi * np.cumsum(38 * f) / SR)) + 0.45 * band(r.normal(size=n), 5200, 11000) * e ** 1.4
+    x = x + 0.35 * band(r.normal(size=n), 260, 900) * np.exp(-((t - 0.42) / 0.05) ** 2)
+    put(x, 0.6 * band(r.normal(size=int(0.10 * SR)), 900, 7000) * np.exp(-np.arange(int(0.10 * SR)) / SR / 0.018), 2.10)          # the end lets go
+    return inside(x, 0.45, 5200, 0.20, 421)
+
+
+def satin_tie(secs=3.2):
+    """Fingers make a bow: cross, through, two loops, and a small firm tug."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(422)
+    e = np.zeros(n)
+    for a, w, g in ((0.18, 0.09, 0.5), (0.52, 0.07, 0.7), (0.95, 0.12, 0.5), (1.42, 0.08, 0.8), (1.85, 0.10, 0.6), (2.42, 0.045, 1.2), (2.56, 0.05, 0.9)):
+        e += g * np.exp(-((t - a) / w) ** 2)
+    x = band(r.normal(size=n), 1200, 4800) * e + 0.4 * band(r.normal(size=n), 4800, 10000) * e ** 1.5
+    return inside(x, 0.45, 4600, 0.20, 422)
+
+
+def shears_snip(secs=2.9):
+    """Old steel scissors, three cuts through hair."""
+    n = int(SR * secs)
+    r = np.random.default_rng(423)
+    x = np.zeros(n)
+    for k, at in enumerate((0.12, 0.99, 1.86)):
+        m = int(0.20 * SR)
+        q = np.arange(m) / SR
+        g = np.clip(q / 0.15, 0, 1) ** 1.5 * (q < 0.155)
+        put(x, 0.35 * band(r.normal(size=m), 2600, 9000) * g * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * (90 + 260 * q) * q))), at)      # blades, and hair between them
+        put(x, modes([(2350, 0.7, 30), (3720, 1.0, 26), (5480, 0.6, 34), (7900, 0.35, 50)], 0.30, 0.55, 0.9, 430 + k), at + 0.155)
+        put(x, 0.12 * band(r.normal(size=m), 1800, 6000) * np.exp(-((q - 0.10) / 0.05) ** 2), at + 0.40)
+    return inside(x, 0.40, 5200, 0.22, 423)
+
+
+def roll_drums(secs=9.0):
+    """Many side drums far away on a wet square, one long roll that grows, and stops."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(424)
+    x = np.zeros(n)
+    m = int(0.16 * SR)
+    q = np.arange(m) / SR
+    stop = secs - 1.9
+    for d in range(7):                                          # seven drummers, never quite together
+        f0, at = r.uniform(165, 205), r.uniform(0, 0.03)
+        k = 0
+        while at < stop:
+            h = np.sin(2 * np.pi * f0 * q * (1 + 0.25 * np.exp(-q * 60))) * np.exp(-q * 34) + 0.65 * band(r.normal(size=m), 700, 4200) * np.exp(-q * 42)
+            put(x, h, at + 0.004 * r.normal() + 0.01, (0.30 + 0.70 * (at / stop) ** 1.3) * (1.25 if k % 8 == 0 else 1) * r.uniform(0.7, 1.0))
+            at += 0.0625
+            k += 1
+    x = x + 0.0 * t
+    return room(np.tanh(x / 4), 1.7, 1300, 0.62, 424)[:n]
+
+
+def crowd_low(secs=11.0):
+    """A few hundred people who talk low, in the open."""
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+
+    def one(r):
+        x = np.zeros(n)
+        for k in range(46):
+            f0 = r.uniform(85, 135) if k % 3 else r.uniform(165, 230)
+            syl = np.interp(t, np.cumsum(r.uniform(0.10, 0.30, 120)), r.uniform(0, 1, 120) ** 1.6 * (r.random(120) < 0.72))
+            ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.06 * np.sin(2 * np.pi * r.uniform(0.3, 1.1) * t + 6 * r.random()))) / SR
+            src = sum(np.sin(j * ph + j) / j ** 0.9 for j in range(1, 12))
+            a = r.uniform(380, 760)
+            x += syl * (band(src, a * 0.8, a * 1.25) + 0.45 * band(src, a * 2.0, a * 2.9)) * r.uniform(0.4, 1)
+        return x + 0.10 * np.abs(x).max() * band(r.normal(size=n), 250, 1800)
+    y = wide(one, (425, 426))
+    y = np.stack([room(y[:, k] / np.abs(y).max(), 1.3, 1500, 0.55, 425 + k)[:n, k] for k in (0, 1)], 1)
+    return loop(y, 1.0)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1589,6 +1672,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+RIBBONSET = dict(satin_slip=(satin_slip, 0.62), satin_tie=(satin_tie, 0.55), shears_snip=(shears_snip, 0.62), roll_drums=(roll_drums, 0.72), crowd_low=(crowd_low, 0.55))
 CANOESET = dict(air_row=(air_row, 0.60), reel_far=(reel_far, 0.62), iron_touch=(iron_touch, 0.75), bow_drops=(bow_drops, 0.80), flakes_melt=(flakes_melt, 0.45))
 PHONESET = dict(phone_deny=(phone_deny, 0.62), phone_open=(phone_open, 0.55), face_wipe=(face_wipe, 0.62))
 CRYSET = dict(tree_cry=(tree_cry, 0.85), sash_down=(sash_down, 0.78), tree_step=(tree_step, 0.80), twig_glass=(twig_glass, 0.55))
@@ -1601,7 +1685,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

@@ -1,6 +1,7 @@
 """Sculpts made of smooth solids (signed distances), stored as plain meshes in assets/horror, so the render machines need nothing extra.
     PYTHONPATH=<where scikit-image is> python tools/horror/sculpt.py [skull] [crone] [yiayia] [gramps] [dulla] [goblin] [horse]
 Front is -Y, up is +Z, metres. crone.npz also holds how each point moves: jaw (j), smile (sm), upper lids (l) and a colour map (c)."""
+import os
 import sys
 from pathlib import Path
 
@@ -429,6 +430,142 @@ def passenger():
     sock = np.exp(-((ax - 0.030) / 0.022) ** 2 - ((z - 0.011) / 0.018) ** 2) * (y < -0.03)
     line = np.exp(-((z - lip(np.minimum(ax, 0.034))) / 0.0045) ** 2) * (ax < 0.034) * (y < -0.055)
     save("passenger", v, f, dict(c=np.stack([np.clip(sock + 0.5 * np.exp(-((ax - 0.055) / 0.02) ** 2 - ((z + 0.064) / 0.03) ** 2) * (y < -0.01), 0, 1), np.clip(line, 0, 1), np.clip(line, 0, 1)], 1)))
+
+
+def weld(v, f, nr, eps):
+    """Marching cubes leaves slivers whose shading shows as dark dots: points closer than eps become one."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    p = cKDTree(v).query_pairs(eps, output_type="ndarray")
+    n, lab = connected_components(coo_matrix((np.ones(len(p)), (p[:, 0], p[:, 1])), shape=(len(v),) * 2), directed=False)
+    k = np.bincount(lab, minlength=n)
+    w = np.stack([np.bincount(lab, v[:, i], n) / k for i in range(3)], 1)
+    g = lab[f]
+    g = g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])]
+    m = np.stack([np.bincount(lab, nr[:, i], n) for i in range(3)], 1)
+    m /= np.linalg.norm(m, axis=1)[:, None] + 1e-9
+    e = np.concatenate([g[:, (0, 1)], g[:, (1, 2)], g[:, (2, 0)]])
+    e = np.concatenate([e, e[:, ::-1]])
+    A = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)).tocsr()
+    dg = np.asarray(A.sum(1))
+    for _ in range(8):                                          # slide the points along the surface until the triangles are even
+        d = A @ w / np.maximum(dg, 1) - w
+        w = w + 0.5 * (d - m * (d * m).sum(1)[:, None])
+    return w.astype(np.float32), g
+
+
+def lady(old=0):
+    """The wife in EP42, twice: lady() is thirty, lady(1) is seventy, the same bones. The neck runs down into the shoulders, whole and smooth."""
+    H_ = float(os.environ.get("LADY_H", 0.00135))                # coarser for a quick look
+    F = Field((-0.190, -0.128, -0.322), (0.190, 0.128, 0.128), H_)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    F.add(F.ell((0, 0.018, 0.034), (0.0755, 0.0960, 0.0880)))
+    F.add(F.ell((0, -0.026, -0.030), (0.0560, 0.0590, 0.0760)), 0.022)
+    both(lambda s: F.add(F.cap((s * 0.0410, -0.002, -0.056), (s * 0.0110, -0.0620, -0.0970), 0.0125, 0.0115), 0.026))
+    F.add(F.ell((0, -0.0735, -0.0985), (0.0150, 0.0135, 0.0120)), 0.016)                     # chin
+    F.add(F.ell((0, -0.066, -0.062), (0.0300, 0.0270, 0.0270)), 0.014)
+    both(lambda s: F.add(F.ell((s * 0.0360, -0.0600, -0.0250), (0.0215, 0.0180, 0.0190)), 0.028))   # cheeks
+    both(lambda s: F.cut(F.ell((s * 0.0660, -0.0690, -0.0600), (0.0120, 0.0190, 0.0260)), 0.034 if not old else 0.026))
+    # the neck, long, a little forward at the top, and the slope of the shoulders
+    F.add(F.cap((0, 0.022, -0.050), (0, 0.040, -0.235), 0.0400, 0.0425), 0.022)
+    F.add(F.cap((0, 0.010, -0.075), (0, 0.022, -0.220), 0.0350, 0.0400), 0.020)
+    both(lambda s: F.add(F.cap((s * 0.030, 0.046, -0.215), (s * 0.150, 0.046, -0.290), 0.0300, 0.0400), 0.045))
+    F.add(F.ell((0, 0.020, -0.330), (0.150, 0.078, 0.075)), 0.045)
+    both(lambda s: F.add(F.cap((s * 0.0430, 0.008, -0.070), (s * 0.0110, -0.0170, -0.238), 0.0085, 0.0070), 0.016))   # the two long muscles
+    both(lambda s: F.add(F.cap((s * 0.0140, -0.0310, -0.2560), (s * 0.1200, 0.012, -0.2520), 0.0062, 0.0050), 0.026))  # collarbones
+    F.cut(F.ell((0, -0.0420, -0.2380), (0.0105, 0.0120, 0.0110)), 0.014)
+    both(lambda s: F.add(F.cap((s * 0.0150, 0.0520, -0.050), (s * 0.0200, 0.0690, -0.230), 0.0085, 0.0100), 0.022))    # the nape
+    F.add(F.ell((0, 0.0830, -0.2300), (0.0080, 0.0060, 0.0100)), 0.014)
+    # brow, sockets, nose
+    both(lambda s: F.add(F.cap((s * 0.0100, -0.0815, 0.0250), (s * 0.0400, -0.0640, 0.0290), 0.0062, 0.0030), 0.026))
+    both(lambda s: F.cut(F.ell((s * 0.0300, -0.1030, 0.0080), (0.0200, 0.0180, 0.0150)), 0.016))
+    F.add(F.cap((0, -0.0795, 0.0200), (0, -0.0965, -0.0150), 0.0046, 0.0052), 0.013)
+    F.add(F.ell((0, -0.0990, -0.0222), (0.0064, 0.0078, 0.0070)), 0.010)
+    both(lambda s: F.add(F.ell((s * 0.0080, -0.0880, -0.0222), (0.0038, 0.0070, 0.0042)), 0.008))
+    both(lambda s: F.cut(F.ell((s * 0.0046, -0.0925, -0.0300), (0.0020, 0.0042, 0.0022)), 0.0026))
+    for s in (-1, 1):                                           # small ears, close to the head
+        F.add(F.ell((s * 0.0755, 0.0140, -0.0060), (0.0070, 0.0165, 0.0275)), 0.006)
+        F.cut(F.ell((s * 0.0835, 0.0080, -0.0020), (0.0070, 0.0095, 0.0165)), 0.004)
+        F.add(F.ell((s * 0.0735, 0.0050, -0.0300), (0.0055, 0.0070, 0.0075)), 0.005)
+        F.add(F.ell((s * 0.0765, -0.0015, -0.0080), (0.0035, 0.0045, 0.0060)), 0.003)
+        # lids
+        e = (s * 0.0300, -0.0715, 0.0070)
+        F.add(F.ell(e, (0.0160,) * 3), 0.0045)
+        F.cut(F.cap((s * 0.0180, -0.0915, 0.0040), (s * 0.0425, -0.0820, 0.0066), 0.0024, 0.0022), 0.0014)
+        F.cut(F.ell((s * 0.0302, -0.0885, 0.0064), (0.0130, 0.0150, 0.0052)), 0.0016)
+        F.cut(F.ell(e, (0.0139,) * 3), 0.0008)
+        fold = lambda a: (s * (0.0300 + 0.0155 * a), -0.0880 + 0.0105 * a * a + 0.0025 * a, 0.0186 - 0.0072 * a * a - 0.0006 * a)    # noqa: B023, E731
+
+        def clear(p):                                           # never so deep that the lid breaks
+            d = np.array(p) - np.array(e)                       # noqa: B023
+            return tuple(np.array(e) + d * max(1.0, 0.0186 / np.linalg.norm(d)))    # noqa: B023
+        for k in range(8):
+            a0, a1 = -1 + k / 4, -1 + (k + 1) / 4
+            F.cut(F.cap(clear(fold(a0)), clear(fold(a1)), 0.0007), 0.0026)
+        if old:
+            for r, dz in ((0.0030, -0.0135), (0.0024, -0.0195)):
+                for k in range(6):
+                    a0, a1 = -1 + k / 3, -1 + (k + 1) / 3
+                    q = lambda a: (s * (0.0305 + 0.0150 * a), -0.0850 + 0.010 * a * a + (0.004 if dz < -0.015 else 0.0) + 0.0030 * a, 0.007 + dz + 0.0055 * a * a)    # noqa: B023, E731
+                    F.add(F.cap(q(a0), q(a1), r * (1 - 0.4 * a0 * a0), r * (1 - 0.4 * a1 * a1)), 0.0040)
+            for k in range(5):
+                a = -0.75 + 0.36 * k
+                F.cut(F.cap((s * 0.0490, -0.0670, 0.006 + 0.004 * a), (s * 0.0650, -0.0440, 0.006 + 0.021 * a), 0.0007, 0.0004), 0.0028)
+            F.cut(F.cap((s * 0.0185, -0.0920, -0.0280), (s * 0.0320, -0.0815, -0.0600), 0.0012, 0.0016), 0.006)
+            F.cut(F.cap((s * 0.0320, -0.0815, -0.0600), (s * 0.0290, -0.0740, -0.0880), 0.0016, 0.0008), 0.006)
+            F.add(F.ell((s * 0.0350, -0.0480, -0.0880), (0.0130, 0.0170, 0.0120)), 0.016)      # the jaw has softened
+            F.add(F.cap((s * 0.0120, -0.0290, -0.1050), (s * 0.0100, -0.0160, -0.2350), 0.0050, 0.0050), 0.016)
+    # the mouth: full lips, a bow in the upper one
+    lip = lambda X: -0.0620 + 0.0013 * np.cos(X * 190) - 0.6 * X * X    # noqa: E731
+    w = np.exp(-(x / 0.0225) ** 4)
+    k_ = 0.72 if old else 1.0
+    bow = 0.0009 * np.exp(-((ax - 0.0062) / 0.0035) ** 2) - 0.0008 * np.exp(-(x / 0.0026) ** 2)
+    for dz, r in ((0.0040, 0.0043 * k_), (-0.0050, 0.0054 * k_)):
+        cy = -0.0895 + 11.0 * x * x + (0.0012 if dz > 0 else 0.0004)
+        rr = (r + (bow if dz > 0 else 0)) * w
+        F.add(np.sqrt((y - cy) ** 2 * 0.60 + (z - lip(x) - dz * (0.35 + 0.65 * w)) ** 2) - rr * 0.95 + 0.004 * (1 - w), 0.0030)
+    F.cut(np.maximum(np.maximum(np.abs(z - lip(x)) - 0.0010, ax - 0.0225), np.maximum(y + 0.040, -(y + 0.115))), 0.0009)
+    F.cut(F.ell((0, -0.063, -0.0620), (0.0185, 0.0180, 0.0110)), 0.002)
+    F.cut(F.cap((0, -0.0935, -0.0360), (0, -0.0925, -0.0500), 0.0014, 0.0018), 0.0045)        # the groove under the nose
+    F.cut(F.ell((0, -0.0890, -0.0795), (0.0120, 0.0060, 0.0040)), 0.010)
+    near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
+    front = 1 / (1 + np.exp((y + 0.035) / 0.010))
+    if old:
+        F.d += front * (0.00036 * np.sin(x * 1450 + 1.5 * np.sin(z * 200)) * (near((0, -0.092, -0.0510), (0.020, 0.03, 0.0070)) + near((0, -0.092, -0.0745), (0.020, 0.03, 0.0065)))
+                        + 0.00060 * np.sin((z - 0.9 * x * x * 6) * 780 + 1.3 * np.sin(x * 70)) * near((0, -0.08, 0.058), (0.048, 0.05, 0.020))
+                        + 0.00026 * np.sin((ax * 0.75 + z * 0.66) * 760 + 1.2 * np.sin(z * 150)) * (near((0.047, -0.053, -0.046), (0.016, 0.04, 0.028)) + near((-0.047, -0.053, -0.046), (0.016, 0.04, 0.028))))
+        for z0, dp in ((-0.122, 0.0006), (-0.204, 0.0005)):                                    # two soft creases; none where the ribbon sits
+            F.d += dp * np.exp(-((z - z0 + 0.10 * (y - 0.02) + 0.002 * np.sin(x * 60 + z0 * 900)) / 0.0024) ** 2) * near((0, -0.02, z0), (0.070, 0.055, 0.03))
+    v, f, n = F.mesh()
+    v, f = weld(v, f, n, H_ * 0.30)
+    x, y, z = v.T
+    ax = np.abs(x)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))    # noqa: E731
+    infront = sm((-0.005 - y) / 0.045)
+    side = sm((ax - 0.0205) / 0.016)
+    j = np.where(z < lip(x), 1.0 - 0.75 * np.clip(ax / 0.0212, 0, 1) ** 2.2 * np.exp(-((z - lip(x)) / 0.012) ** 2), 0.0) * (1 - side) + side * sm((lip(np.minimum(ax, 0.03)) + 0.020 - z) / 0.050)
+    j *= infront * sm((z + 0.150) / 0.040)
+    j *= 1 - 0.80 * sm((-0.100 - z) / 0.025) * sm((y + 0.075) / 0.035)
+    g = lambda cx, cy, cz, r: np.exp(-(((ax - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / r ** 2))    # noqa: E731
+    sg = np.sign(x)
+    c, ch = g(0.0235, -0.083, -0.062, 0.0150), g(0.042, -0.068, -0.028, 0.022)
+    sv = np.stack([sg * (0.0100 * c + 0.0018 * ch), 0.0060 * c - 0.0040 * ch, 0.0100 * c + 0.0050 * ch], 1)
+    e = np.stack([ax - 0.0300, y + 0.0715, z - 0.0070], 1)
+    r = np.sqrt((e ** 2).sum(1))
+    l = (r < 0.0178) * (r > 0.0132) * (e[:, 1] < 0.0) * sm((e[:, 2] + 0.0002) / 0.0030) * sm((0.0190 - np.abs(e[:, 0])) / 0.006) * sm((0.0150 - e[:, 2]) / 0.006)
+    inner = (y > -0.089) * (np.abs(z + 0.0620) < 0.013) * (ax < 0.0212) * (y > -0.0855 + 11 * x * x + 0.004) * (y < -0.03)
+    sock = np.exp(-((ax - 0.0305) / 0.021) ** 2 - ((z - 0.010) / 0.015) ** 2) * (y < -0.03)
+    lips = np.exp(-((z - lip(np.minimum(ax, 0.022)) + 0.0006) / (0.0078 * k_ + 0.0008)) ** 4) * np.exp(-(ax / 0.0212) ** 6) * (y < -0.070)
+    blush = 0.16 * g(0.0, -0.103, -0.021, 0.013) + 0.42 * g(0.043, -0.066, -0.026, 0.020) + 0.22 * g(0.077, 0.012, -0.010, 0.026)
+    col = np.stack([np.clip((0.30 if old else 0.16) * sock + 1.0 * inner, 0, 1), np.clip(blush + 0.74 * lips, 0, 1), inner * 1.0], 1)
+    save("ladyold" if old else "lady", v, f, dict(j=j, sm=sv, l=l, c=col))
+    print("lady", old, len(v))
+
+
+def ladyold():
+    lady(1)
 
 
 def save(name, v, f, extra):

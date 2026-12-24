@@ -560,3 +560,14 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "But the man in the back does the steering." The lights of the camp slide out of the picture, the men turn round one by one. "Eight men got into this canoe."
 - **Colour rule**: indigo and moonlight, one lantern. The only red thing is the hat of the man who did nothing.
 - **Comment question**: When did you know who was number nine?
+
+## 42 My Wife Never Takes Off Her Ribbon (story card, told)
+
+- **Folklore**: the woman with the band round her neck. The best-known literary telling is Washington Irving's "The Adventure of the German Student" in Tales of a Traveller (1824): Paris during the Revolution, a stormy night, a woman with a broad black band round her neck, clasped by diamonds. It goes back to an older French tale whose origin is not known; Alexandre Dumas used it too. In the 20th century it became a children's campfire story with a velvet or a green ribbon. Sources: https://en.wikipedia.org/wiki/The_Adventure_of_the_German_Student, https://www.mentalfloss.com/posts/the-girl-with-the-green-ribbon-story-history, https://storyoftheweek.loa.org/2016/03/the-adventure-of-german-student.html, https://americanliterature.com/author/washington-irving/short-story/the-adventure-of-the-german-student/ (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: everything the modern retellings do not have: the husband tells it, her neck is unharmed, and the ribbon that matters is his. No names, lines or scenes from the children's books are used.
+- **No gore**: the machine on the square is two posts and a beam in the rain, never named, no blade. At the end only the picture tips over, and two hands catch it. No wound is ever shown.
+- **Hook**: a bare nape and a green bow, nothing else has a colour. "My wife has never taken off her ribbon."
+- **Fair clues**: there is no mirror in the house (a pale oval and a nail on the wall). She cuts his hair herself and does up his collar to the top. When he laughs too hard she holds his face in both hands. He met her lying on his back on a square, and she was out of breath, with a ribbon in her hands.
+- **The loop**: "Every winter, you ask." She ties her own ribbon again, and the last picture is the first one.
+- **Colour rule**: dove grey, snow light and candlelight. The only green in the world is the ribbon.
+- **Comment question**: When did you know whose ribbon it was?

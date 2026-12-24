@@ -22,6 +22,8 @@ SET = {"stability": 0.42, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}
 
 VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.76}),         # soft, close, very polite
           "mom": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.88}),          # the same voice, in a warm kitchen
+          "wife": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.84}),        # soft, close, a little amused
+          "wifeo": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.38, "speed": 0.78}),       # the same woman forty years on
           "lily": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "speed": 0.78}),
           "hag": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.45, "speed": 0.72}),
           "tailypo": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.7, "style": 0.55, "speed": 0.74}),
@@ -77,6 +79,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "mari": "asetrate=44100*0.82,aresample=44100,atempo=1.219512,highpass=f=110,lowpass=f=4200,aecho=0.9:0.5:17|39|61:0.34|0.22|0.14,acompressor=threshold=0.1:ratio=3,volume=1.40",
       "sis": "asetrate=44100*1.15,aresample=44100,atempo=0.869565,highpass=f=170,treble=g=2:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.30",
       "sis2": "asetrate=44100*1.15,aresample=44100,atempo=0.869565,highpass=f=170,treble=g=2:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.30",
+      "wife": "highpass=f=100,acompressor=threshold=0.1:ratio=3,volume=1.45",
+      "wifeo": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=100,vibrato=f=5.2:d=0.10,acompressor=threshold=0.1:ratio=3,volume=1.75",
       "lily": "highpass=f=120,aecho=0.9:0.35:38|71:0.22|0.13,volume=1.05",
       "hag": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=90,aecho=0.9:0.5:23|47:0.30|0.18,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "nishi": "highpass=f=260,lowpass=f=3400,aecho=0.8:0.6:140|290|470:0.34|0.22|0.12,volume=1.15",
