@@ -579,6 +579,28 @@ class Gran:
                     for j in range(17, 20):
                         for i in range(k):
                             v[j * k + i].co.z = a0 + (a1 - a0) * (j - 16) / 3
+        for a in y.arms:                                        # the sleeve bends with the elbow and is gathered at the wrist
+            for o in fam(a.u):
+                if o.name.startswith("g_sleeve"):
+                    v = o.data.vertices
+                    lo = min(q.co.z for q in v)
+                    for q in v:
+                        q.co.z = 0.03 + (q.co.z - 0.03) * (H.A + 0.020) / (0.03 - lo)
+                        w = min(1.0, max(0.0, (-q.co.z - (H.A - 0.075)) / 0.065))
+                        f_ = 1 - 0.30 * w * w * (3 - 2 * w)             # tucked into the elbow
+                        q.co.x, q.co.y = q.co.x * f_, q.co.y * f_
+            rows = []
+            for j in range(34):
+                u = j / 33
+                r_ = float(np.interp(u, (0, 0.10, 0.35, 0.75, 0.90, 1.0), (0.040, 0.0585, 0.0600, 0.0560, 0.0420, 0.0300)))
+                z = 0.046 - 0.232 * u
+                rows.append([(C(t) * r_ * f, S(t) * r_ * f, z + 0.004 * S(3 * t + 5 * u)) for t, f in ((t, 1 + 0.035 * S(6 * t + 5 * u) * min(1, 4 * (1 - u) + 0.3) + 0.05 * noise.noise((C(t) * 1.6, S(t) * 1.6, u * 7 + a.s))) for t in [2 * PI * i / 72 for i in range(72)])])
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=0.0595, location=(0, 0, 0))
+            o = bpy.context.object
+            o.name, o.parent = "y_elbow", a.f
+            o.data.materials.append(m["linen2"])
+            o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
+            D.loft("y_fsleeve", rows, m["linen2"], a.f).modifiers.new("t", "SOLIDIFY").thickness = 0.004
         self.hat = hat("gr_hat", m)
         self.cape = H.empty("gr_cape")
         rows = []
