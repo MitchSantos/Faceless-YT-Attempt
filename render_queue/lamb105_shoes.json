@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/shoes",
+ "overlay": "../lamb/eps/shoes",
+ "frames": 1792,
+ "end": 74.65,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_105_shoes.mp4",
+ "music": "assets/lamb/shoes_music.mp3",
+ "rev": 1
+}

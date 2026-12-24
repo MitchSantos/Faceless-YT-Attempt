@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/sheet",
+ "overlay": "../lamb/eps/sheet",
+ "frames": 1824,
+ "end": 76.0,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_119_sheet.mp4",
+ "music": "assets/lamb/sheet_music.mp3",
+ "rev": 1
+}

@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/cave",
+ "overlay": "../lamb/eps/cave",
+ "frames": 1974,
+ "end": 82.27,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_102_cave.mp4",
+ "music": "assets/lamb/cave_music.mp3",
+ "rev": 1
+}

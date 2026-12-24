@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/buried",
+ "overlay": "../lamb/eps/buried",
+ "frames": 2027,
+ "end": 84.45,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_112_buried.mp4",
+ "music": "assets/lamb/buried_music.mp3",
+ "rev": 1
+}
