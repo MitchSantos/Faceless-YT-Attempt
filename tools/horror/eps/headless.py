@@ -65,7 +65,7 @@ def run(a, b, p0, p1, q0, q1, ln, bob=0.045, step=0.36):
 # (from, until, name of the shot, light)
 SHOTS = (("0", "look-0.25", "hook", "sunset"), ("look-0.25", "a2-0.35", "eyes", "sunset"), ("a2-0.35", "sleep-0.30", "wash", "kitchen"), ("sleep-0.30", "a3-0.35", "sleep", "lamp"), ("a3-0.35", "walked-0.45", "nurse", "ward"),
          ("walked-0.45", "a4-0.35", "palm", "day"), ("a4-0.35", "v1-0.25", "phone", "window"), ("v1-0.25", "he-0.25", "call", "window"), ("he-0.25", "a5-0.35", "gold", "window"), ("a5-0.35", "sun-0.20", "run", "low"),
-         ("sun-0.20", "a6-0.35", "gates", "low"), ("a6-0.35", "at-0.30", "past", "last"), ("at-0.30", "a6_e-0.45", "window", "last"), ("a6_e-0.45", "w1+0.05", "c1", "last"), ("w1+0.05", "up-0.30", "wall", "last"),
+         ("sun-0.20", "a6-0.35", "gates", "low"), ("a6-0.35", "at-0.30", "past", "last"), ("at-0.30", "a6_e-0.45", "window", "last"), ("a6_e-0.45", "w1", "c1", "last"), ("w1", "up-0.30", "wall", "last"),
          ("up-0.30", "rw1", "dark", "last"), ("rw1", "b1-0.15", "c1", "last"), ("b1-0.15", "b2-0.30", "put", "last"), ("b2-0.30", "b3-0.35", "stops", "last"), ("b3-0.35", "in-0.45", "lower", "last"),
          ("in-0.45", "v2_e-0.05", "talk", "last"), ("v2_e-0.05", "w2", "c2", "last"), ("w2", "rw2", "pick", "last"), ("rw2", "d1-0.15", "c2", "last"), ("d1-0.15", "all-0.30", "still", "night0"),
          ("all-0.30", "d2-0.35", "night", "night"), ("d2-0.35", "first-0.25", "dawn", "dawn"), ("first-0.25", "d3-0.35", "name", "dawn"), ("d3-0.35", "puts-0.45", "bring", "ward"), ("puts-0.45", "v3-0.35", "puts", "ward"),
@@ -588,8 +588,8 @@ EP = dict(
         *run("sun-0.20", "a6-0.35", (0.25, -6.4, 1.62), (0.25, 7.6, 1.62), (0.0, -30.0, 0.9), (0.0, -16.0, 1.0), 30, 0.030, 0.40),
         ("a6-0.35", *look((0.62, -2.2, 1.52), (-0.18, -8.0, 1.80), 44, "cut")), ("at-0.30", *look((0.50, -2.6, 1.54), (-0.22, -6.8, 1.83), 46)),
         ("at-0.30", *look((-0.98, -9.45, 1.96), (0.14, -1.0, 2.40), 40, "cut")), ("window-0.25", *look((-0.98, -8.95, 1.97), (0.22, 0.0, 2.52), 41)), ("a6_e-0.45", *look((-1.10, -7.60, 2.05), (13.4, 160.0, 25.6), 76)),
-        ("a6_e-0.45", *look((0.34, 1.20, 1.62), (-0.12, -6.0, 1.50), 30, "cut")), ("c1", *C1), ("w1+0.05", *C1),
-        ("w1+0.05", *look((-0.70, 1.35, 1.62), (-2.6, 2.1, 0.85), 28, "cut")), ("jump+0.10", *look((-1.90, 1.80, 1.84), (-3.2, -1.8, 1.10), 28)), ("jump+0.55", *look((-3.45, 2.3, 1.22), (-0.2, -1.35, 1.55), 26)), ("rides-0.05", *look((-3.45, 2.3, 1.24), (-0.2, 0.75, 1.55), 26)), ("past-0.25", *look((-3.45, 2.3, 1.24), (-0.2, 2.35, 1.55), 26)), ("past+0.15", *look((-3.45, 2.3, 1.24), (-0.1, 4.5, 1.55), 26)), ("past+0.45", *look((-3.45, 2.3, 1.25), (0.0, 6.1, 1.60), 27)), ("up-0.30", *look((-3.45, 2.3, 1.26), (0.2, 8.6, 1.75), 28)),
+        ("a6_e-0.45", *look((0.34, 1.20, 1.62), (-0.12, -6.0, 1.50), 30, "cut")), ("c1", *C1), ("w1", *C1),
+        ("w1", *look((-0.70, 1.35, 1.62), (-2.6, 2.1, 0.85), 28, "cut")), ("jump+0.10", *look((-1.90, 1.80, 1.84), (-3.2, -1.8, 1.10), 28)), ("jump+0.55", *look((-3.45, 2.3, 1.22), (-0.2, -1.35, 1.55), 26)), ("rides-0.05", *look((-3.45, 2.3, 1.24), (-0.2, 0.75, 1.55), 26)), ("past-0.25", *look((-3.45, 2.3, 1.24), (-0.2, 2.35, 1.55), 26)), ("past+0.15", *look((-3.45, 2.3, 1.24), (-0.1, 4.5, 1.55), 26)), ("past+0.45", *look((-3.45, 2.3, 1.25), (0.0, 6.1, 1.60), 27)), ("up-0.30", *look((-3.45, 2.3, 1.26), (0.2, 8.6, 1.75), 28)),
         ("up-0.30", *look((-3.2, 3.2, 1.30), (6.6, 100.0, 11.5), 32, "cut")), ("window1", *look((-3.2, 3.4, 1.34), (10.5, 130.0, 19.0), 50)), ("got1", *look((-3.2, 3.5, 1.36), (14.0, 165.0, 26.6), 72)), ("rw1", *look((-3.2, 3.6, 1.37), (14.8, 165.0, 27.0), 82)),
         ("rw1", "@c1", "cut"), ("b1-0.15", "@c1"),
         ("b1-0.15", *look((0.13, 0.56, 0.36), (0.02, -0.10, 0.10), 34, "cut")), ("down", *look((0.11, 0.47, 0.27), (0.01, -0.12, 0.08), 36)), ("b2-0.30", *look((0.08, 0.42, 0.19), (-0.01, -0.80, 0.16), 34)),
@@ -622,9 +622,9 @@ EP = dict(
         *[("iron_gate", f"every+{-1.00 + 1.02 * k:.2f}", f"every+{1.6 + 1.02 * k:.2f}", 0.20 + 0.10 * k, dict(loop=False, fade=0.5, fadein=0.02, rate=(0.92, 1.06, 0.98, 0.86)[k], lp=(1100, 1700, 2800, 6000)[k])) for k in range(4)],
         ("hooves_run", "behind-0.6", "a6-0.35", 0.46, dict(fade=0.05, fadein=3.2, lp=1800)),
         # right next to you, at a walk
-        ("hooves_slow", "a6-0.35", "w1+0.05", 0.60, dict(fade=0.05, fadein=0.05)), ("curtain_wind", "a6-0.35", "rw1", 0.32, dict(fade=0.05, fadein=0.05, lp=1500)), ("horse_breath", "even-0.2", "at-0.3", 0.34, dict(loop=False, fade=0.2, fadein=0.05)), ("breath_cold", "at-0.2", "at+2.4", 0.24, dict(loop=False, fade=0.4, rate=0.8)),
+        ("hooves_slow", "a6-0.35", "w1", 0.60, dict(fade=0.05, fadein=0.05)), ("curtain_wind", "a6-0.35", "rw1", 0.32, dict(fade=0.05, fadein=0.05, lp=1500)), ("horse_breath", "even-0.2", "at-0.3", 0.34, dict(loop=False, fade=0.2, fadein=0.05)), ("breath_cold", "at-0.2", "at+2.4", 0.24, dict(loop=False, fade=0.4, rate=0.8)),
         # over the wall
-        ("run_leaves", "w1+0.05", "jump+0.60", 0.62, dict(fade=0.1, fadein=0.03)), ("wool_coat", "jump+0.05", "jump+0.9", 0.40, dict(loop=False, fade=0.3)), ("body_fall", "jump+0.48", "jump+2.0", 0.34, dict(loop=False, fade=0.4, fadein=0.01, rate=1.15)),
+        ("run_leaves", "w1", "jump+0.60", 0.62, dict(fade=0.1, fadein=0.03)), ("wool_coat", "jump+0.05", "jump+0.9", 0.40, dict(loop=False, fade=0.3)), ("body_fall", "jump+0.48", "jump+2.0", 0.34, dict(loop=False, fade=0.4, fadein=0.01, rate=1.15)),
         ("hooves_run", "jump+0.10", "past+0.5", 0.92, dict(fade=0.5, fadein=0.35)), ("hooves_run", "past+0.10", "dark+0.6", 0.40, dict(fade=1.4, fadein=0.4, lp=1000, start=2.0)), ("lamp_out", "dark-0.03", "dark+1.4", 0.40, dict(loop=False, fade=0.5, fadein=0.002)),
         # the ring on the stone
         ("curtain_wind", "b1-0.15", "c2", 0.26, dict(fade=0.05, fadein=0.05, lp=1300)), ("hooves_run", "b1-0.15", "b2-0.30", 0.52, dict(fade=0.05, fadein=2.6, lp=1500)), ("wool_coat", "put-0.2", "put+0.6", 0.30, dict(loop=False, fade=0.3)), ("ring_stone", "down+0.12", "down+1.4", 0.52, dict(loop=False, fade=0.3, fadein=0.001)),
