@@ -481,12 +481,14 @@ class Stage:
                 return v
             return r
         self.state = {}
+        self.snap(t)
+        fresh = any(u <= t < u + 0.1 for u in self.cuts)      # just after a camera cut a small new position is not a step
         for name, tr in self.tracks.items():
             c = tr.at(t, facing(name))
             if c["walk"] is None:   # walking is automatic while moving across the ground
                 c2 = tr.at(max(0.0, t - 0.1), facing(name))
                 sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
-                if sp > 3.0 or c2["s"] < 0.1 <= c["s"]:      # put in place on a cut: go by where they walk next
+                if fresh or sp > 3.0 or c2["s"] < 0.1 <= c["s"]:      # put in place on a cut: go by where they walk next
                     c2 = tr.at(t + 0.1, facing(name))
                     sp = math.hypot(c["x"] - c2["x"], c["y"] - c2["y"]) / 0.1 if not c.get("hold") else 0.0
                     sp = 0.0 if sp > 3.0 else sp

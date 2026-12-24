@@ -1,1 +1,1 @@
-{"script": "../lamb/eps/breakfast", "overlay": "../lamb/eps/breakfast", "frames": 1844, "end": 76.83, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_39_breakfast.mp4", "music": "assets/lamb/breakfast_music.mp3", "rev": 2}
+{"script": "../lamb/eps/breakfast", "overlay": "../lamb/eps/breakfast", "frames": 1844, "end": 76.83, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_39_breakfast_v2.mp4", "music": "assets/lamb/breakfast_music.mp3", "rev": 3, "only": ["632-643", "1353-1360"], "from_run": "51631672948"}
