@@ -55,6 +55,9 @@ def build(st):
     tube("s5", [(PX - w / 2 + 0.03, -0.312, PZ - 0.035), (PX + w / 2 - 0.03, -0.312, PZ - 0.035)], 0.008, sti)
     O["you"] = Boneco(M, you=True, s=0.95)
     O["tiny"] = Boneco(M, you=True, s=0.80)
+    for q in O["tiny"].leg:                              # inside the pocket nobody sees them
+        for c in q.children:
+            c.scale = (0, 0, 0)
     O["ar"] = join("ar", [tube("a0", bez([(0.95, 0, 0.42), (0.70, 0, 0.62), (0.40, 0, 0.42), (0.20, 0, 0.16)], 16), 0.036, mat("arrr", (0.94, 0.30, 0.24), 0.35)), prism("a1", [(-0.12, 0.0), (0.12, 0.0), (0.0, 0.22)], 0.07, mat("arrr", (0.94, 0.30, 0.24), 0.35), (0.21, 0, 0.18), 0.01, (0, -2.55, 0))])
     O["gu"] = [cyl("g0", (0, 0, 0), 0.17, 0.045, mat("coing", (0.96, 0.78, 0.30), 0.3), 36, (PI / 2, 0, 0)),
                join("gum", [box("g1", (0, 0, 0), (0.17, 0.05, 0.40), mat("gumw", (0.98, 0.52, 0.66)), 0.01), box("g2", (0, 0, -0.06), (0.175, 0.055, 0.20), M["white"], 0.005)]),
@@ -198,7 +201,7 @@ EP = dict(
            (T_STAY, "calca", (-0.30, 0, 1.55), 4.6, -4, 7, "cut"), (T_YOU, "calca", (-0.42, 0, 1.66), 3.9, 3, 7), (T_CARD - 0.1, "calca", (-0.40, 0, 1.70), 3.7, -2, 6), (T_CARD + 1.2, "calca", (-0.05, 0, 1.15), 7.8, -2, 6)],
     caps=[(0.0, "TODO JEANS TEM ESSE BOLSINHO"), (2.0, "VOCÊ SABE PRA QUÊ?", GOLD, INK), (T_GUESS, "NEM O DEDO CABE DIREITO…"), (T_WATCH, "ELE FOI FEITO PRA ISTO"), (T_IN, "ENCAIXA CERTINHO!", GOLD, INK), (T_OLD, "O TRABALHADOR GUARDAVA ALI"), (T_OLD + 1.8, "PRA NÃO QUEBRAR NO SERVIÇO"), (T_YEAR, "O JEANS MAIS ANTIGO GUARDADO"), (T_YEAR + 2.2, "É DE CERCA DE 1879 E JÁ TEM", GOLD, INK), (T_WRIST, "AÍ O RELÓGIO MUDOU DE LUGAR"), (T_STAY, "NINGUÉM TIROU O BOLSINHO"), (T_YOU, "HOJE CABE DE TUDO UM POUCO"), (T_YOU + 2.2, "O QUE VOCÊ GUARDA AÍ?", GOLD, INK)],
     tags=[(T_YOU + 1.0, T_CARD, "p", "EU!", CREAM, INK, 0, 34), (T_YEAR + 0.2, T_WRIST, "w", "AQUI!", GOLD, INK, 0, 32)],
-    card=(T_CARD, [(GOLD, "ERA PRO RELÓGIO", "aquele de bolso, com corrente"), (CREAM, "CERCA DE 1879", "o jeans mais antigo já tinha"), (TEAL, "O RELÓGIO SAIU", "o bolsinho ficou")], "PRÓXIMO: POR QUE O PAPEL CORTA TANTO?"),
+    card=(T_CARD, [(GOLD, "ERA PRO RELÓGIO", "aquele de bolso, com corrente"), (RED, "CERCA DE 1879", "o jeans mais antigo já tinha"), (TEAL, "O RELÓGIO SAIU", "o bolsinho ficou")], "PRÓXIMO: POR QUE O PAPEL CORTA TANTO?"),
     cues=[(0.1, "puff.wav", 0.2), (2.0, "ding.wav", 0.35), *[(T_GUESS + 0.3 + 1.25 * i, "boing.wav", 0.3) for i in range(3)], *[(T_GUESS + 1.0 + 1.25 * i, "slide-down.wav", 0.18) for i in range(3)], (T_WATCH, "sparkle.wav", 0.45), *[(T_WATCH + 0.6 + 0.5 * i, "clink.wav", 0.22) for i in range(6)], (T_IN + 0.8, "clonk.wav", 0.4), (T_OLD, "puff.wav", 0.25), (T_OLD + 1.0, "zip-up.wav", 0.25), *[(T_OLD + 1.8 + 0.5 * i, "clink.wav", 0.18) for i in range(10)], (T_YEAR + 2.2, "ding.wav", 0.4), (T_WRIST + 1.6, "clonk.wav", 0.4), (T_WRIST + 1.7, "sparkle.wav", 0.35), (T_STAY, "ding.wav", 0.3), (T_YOU + 0.3, "boing.wav", 0.4), (T_YOU + 2.2, "ding.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
 )
 

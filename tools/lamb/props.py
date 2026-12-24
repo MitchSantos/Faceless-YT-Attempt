@@ -6295,3 +6295,574 @@ def p_hitchpost(m, rng, W, kit, n):
 def p_plinth(m, rng, W, kit, n, w=0.86, d=0.66, h=0.22):
     """The low stone block a statue stands on."""
     return [kit.box(n + "_plinth", (0, 0, h / 2), (w, d, h), m["sandstone"], 0.02)]
+
+
+# ---------------------------------------------------------------- EP101 to EP121
+def p_figtree(m, rng, W, kit, n, count=13):
+    """A small fig tree with a low round crown and big leaves; its figs hang below it. figtree_pose() grows them."""
+    t, a, b = W.M("figtrunk", (0.50, 0.41, 0.33)), W.M("figleaf", (0.22, 0.42, 0.16)), W.M("figleaf2", (0.32, 0.52, 0.20))
+    o = [W.rod((0, 0, -0.02), (0.05, 0, 0.62), 0.085, t, name=n + "_trunk"), W.ball((0.05, 0, 0.62), 0.088, t, name=n + "_fork"), W.ball((0, 0, 0.02), 1.0, t, scale=(0.15, 0.13, 0.07), name=n + "_foot")]
+    tips = [(-0.44, 0.02, 1.10), (0.02, 0.14, 1.28), (0.50, 0.04, 1.12), (0.16, -0.12, 1.16)]
+    o += [W.rod((0.05, 0, 0.60), q, 0.048, t, name=n + "_limb") for q in tips]
+    crown = [(-0.52, 0.02, 1.24, .27), (-0.26, 0.10, 1.46, .29), (0.04, 0.08, 1.60, .30), (0.34, 0.08, 1.48, .30), (0.60, 0.02, 1.26, .27), (0.04, -0.06, 1.34, .30), (-0.24, -0.10, 1.22, .24), (0.32, -0.10, 1.24, .25)]
+    o += [W.ball(q[:3], q[3], a if i % 2 else b, scale=(1, 0.86, 0.80), seg=32, name=n + "_crown") for i, q in enumerate(crown)]
+    leaf = []
+    for i in range(64):                                   # single leaves sticking out of the crown
+        q = crown[i % len(crown)]
+        u, v = rng.uniform(-2.7, -0.4), rng.uniform(-0.5, 1.2)
+        d = Vector((math.cos(u) * math.cos(v), math.sin(u) * math.cos(v) * 0.86, math.sin(v) * 0.80))
+        leaf.append((tuple(Vector(q[:3]) + d * q[3] * 1.0), (0.085, 0.014, 0.098), (rng.uniform(-0.5, 0.5), rng.uniform(-0.7, 0.7), u + math.pi / 2)))
+    o += [_balls(W, n + "_lvA", leaf[::2], a, 12, 8), _balls(W, n + "_lvB", leaf[1::2], b, 12, 8)]
+    f, g = W.M("figfruit", (0.36, 0.13, 0.30), rough=0.5), W.M("figstem", (0.46, 0.52, 0.26))
+    one = _merge(W, n + "_figone", [W.ball((0, 0, -0.075), 0.047, f, scale=(1, 1, 0.98), seg=24, name="b"), W.ball((0, 0, -0.030), 0.026, f, scale=(1, 1, 1.5), seg=18, name="t"), W.rod((0, 0, -0.01), (0, 0, 0.03), 0.008, g, name="s")])
+    spots = [(-0.60, -0.16, 1.06), (-0.42, -0.24, 1.10), (-0.22, -0.30, 1.05), (-0.04, -0.32, 1.12), (0.16, -0.33, 1.05), (0.34, -0.31, 1.08), (0.52, -0.22, 1.08), (0.70, -0.14, 1.12), (-0.32, -0.36, 1.32), (0.06, -0.36, 1.38), (0.42, -0.36, 1.36), (-0.62, -0.22, 1.30), (0.68, -0.24, 1.34)]
+    for i in range(min(count, len(spots))):
+        q = _again(one, f"{n}_fig{i}")
+        q.location, q["fig"] = spots[i], (i * 5 % 13) / 13.0
+        o.append(q)
+    return o
+
+
+def figtree_pose(root, u, t=0.0):
+    """u 0: not one fig; 1: all of them ripe."""
+    for o in root.children:
+        if "fig" in o:
+            k = min(1.0, max(0.0, (u - 0.6 * o["fig"]) / 0.4))
+            k = k * k * (3 - 2 * k) * (1 + 0.18 * math.sin(math.pi * k))
+            o.scale = (max(1e-4, k),) * 3
+            o.rotation_euler = (0.06 * math.sin(t * 1.7 + 6 * o["fig"]), 0.08 * math.sin(t * 1.3 + 9 * o["fig"]), 0)
+
+
+def _robe_patch(W, name, za, zb, a1, mat, off, h=0.85, nx=36, nz=6):
+    """A patch lying on the front of a person's robe: from za(k) to zb(k), k = -1..1 across; a1 its half width in radians."""
+    vs, fs = [], []
+    for i in range(nx + 1):
+        k = -1 + 2 * i / nx
+        lo, hi = za(k), max(za(k) + 1e-4, zb(k))
+        for j in range(nz + 1):
+            z = lo + (hi - lo) * j / nz
+            r = 0.30 - 0.13 * z / h + off
+            vs.append((r * math.sin(a1 * k), -r * math.cos(a1 * k), z))
+    fs = [(i * (nz + 1) + j, (i + 1) * (nz + 1) + j, (i + 1) * (nz + 1) + j + 1, i * (nz + 1) + j + 1) for i in range(nx) for j in range(nz)]
+    return _mesh(W, name, vs, fs, mat)
+
+
+def p_robenotch(m, rng, W, kit, n, col=(0.13, 0.06, 0.07)):
+    """The place in the hem of a robe where a piece is missing. Worn on the robe (hold = "king.robe")."""
+    zz = lambda k: 0.17 + 0.020 * math.sin(k * 14) + 0.012 * math.sin(k * 31)          # noqa: E731
+    return [_robe_patch(W, n + "_gap", lambda k: 0.002, zz, 0.52, W.M(n + "_dark", col), 0.012)]
+
+
+def p_robetear(m, rng, W, kit, n, col=(0.90, 0.85, 0.74), edge=(0.20, 0.10, 0.09)):
+    """A robe torn open from the neck down, the shirt under it showing. Worn on the robe."""
+    top = lambda k: 0.835                                                              # noqa: E731
+    lo = lambda k: 0.40 + 0.40 * abs(k) ** 0.85 + 0.014 * math.sin(k * 23)             # noqa: E731
+    lo2 = lambda k: 0.36 + 0.44 * abs(k) ** 0.85 + 0.018 * math.sin(k * 19 + 1)        # noqa: E731
+    return [_robe_patch(W, n + "_rim", lo2, top, 0.60, W.M(n + "_edge", edge), 0.010), _robe_patch(W, n + "_shirt", lo, top, 0.50, W.M(n + "_in", col), 0.016)]
+
+
+def p_robebit(m, rng, W, kit, n, col=(0.48, 0.18, 0.22), w=0.27, h=0.19):
+    """A piece cut off a king's robe: a cloth with a gold hem and fringes, hanging from its top edge (the origin)."""
+    c, N = W.M(n + "_cloth", col), 22
+    def at(i, z):                                         # noqa: E306
+        x = -w / 2 + w * i / N
+        return x, 0.012 * math.sin(i * 0.9) * (0.4 - z / h), z
+    vs, fs = [], []
+    for sy in (-1, 1):
+        for j in range(5):
+            vs += [(p[0], p[1] + sy * 0.006, p[2]) for p in (at(i, (0.010 * math.sin(i * 1.9) + 0.008 * math.sin(i * 4.1) if j == 0 else 0) - h * j / 4) for i in range(N + 1))]
+    q, r = N + 1, 5 * (N + 1)
+    fs = [(j * q + i, (j + 1) * q + i, (j + 1) * q + i + 1, j * q + i + 1) for j in range(4) for i in range(N)]
+    fs += [tuple(r + k for k in reversed(f)) for f in fs]
+    b = [i for i in range(q)] + [j * q + N for j in range(1, 5)] + [4 * q + i for i in range(N - 1, -1, -1)] + [j * q for j in range(3, 0, -1)]
+    fs += [(a, b2, r + b2, r + a) for a, b2 in zip(b, b[1:] + b[:1])]
+    o = [_mesh(W, n + "_bit", vs, fs, c)]
+    o.append(_tubes(W, n + "_hem", [((*at(i, -h + 0.028)[:2], -h + 0.028), (*at(i + 1, -h + 0.028)[:2], -h + 0.028), 0.014) for i in range(N)], m["gold"], 10))
+    o.append(_tubes(W, n + "_fringe", [((*at(i, -h)[:2], -h + 0.004), (at(i, -h)[0] + 0.004 * math.sin(i * 2.2), at(i, -h)[1], -h - 0.042), 0.0046) for i in range(0, N + 1)], m["gold"], 8))
+    return o
+
+
+POTSHAPES = dict(
+    lump=[(0.150, 0), (0.176, 0.040), (0.170, 0.090), (0.140, 0.135), (0.095, 0.160), (0.060, 0.166), (0.045, 0.164), (0.030, 0.160), (0.016, 0.158), (0.0005, 0.157)],
+    bowl=[(0.130, 0), (0.160, 0.040), (0.168, 0.100), (0.164, 0.160), (0.156, 0.205), (0.146, 0.215), (0.134, 0.205), (0.130, 0.150), (0.110, 0.075), (0.0005, 0.045)],
+    tall=[(0.105, 0), (0.150, 0.085), (0.165, 0.190), (0.138, 0.310), (0.092, 0.395), (0.106, 0.455), (0.092, 0.455), (0.078, 0.390), (0.120, 0.270), (0.0005, 0.050)],
+    flop=[(0.165, 0), (0.205, 0.050), (0.215, 0.105), (0.200, 0.150), (0.165, 0.178), (0.150, 0.195), (0.130, 0.186), (0.116, 0.155), (0.100, 0.110), (0.0005, 0.080)],
+    vase=[(0.100, 0), (0.168, 0.075), (0.212, 0.190), (0.180, 0.315), (0.098, 0.395), (0.140, 0.470), (0.127, 0.472), (0.085, 0.390), (0.155, 0.280), (0.0005, 0.045)])
+POTR, POTS_N = 41, 56
+
+
+def _potprof(q):
+    """The ten points of a pot, rounded off."""
+    p = [Vector((*a, 0)) for a in q]
+    p = [p[0] * 2 - p[1]] + p + [p[-1] * 2 - p[-2]]
+    out = []
+    for k in range(POTR):
+        s = k / (POTR - 1) * (len(q) - 1)
+        i = min(int(s), len(q) - 2)
+        f = s - i
+        a, b, c, d = p[i], p[i + 1], p[i + 2], p[i + 3]
+        v = 0.5 * ((2 * b) + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
+        out.append((max(0.0004, v.x), max(0.0, v.y)))
+    return out
+
+
+def p_potwheel(m, rng, W, kit, n, clay=(0.68, 0.36, 0.22)):
+    """A potter's wheel: a flywheel for the feet, a head at z = 0.52 and a piece of clay on it. potwheel_pose() turns and shapes it."""
+    w, s, c = m["plank"], W.M("wheelstone", (0.70, 0.64, 0.55)), W.M("potclay", clay, rough=0.55)
+    o = [W.rod((0, 0, 0.02), (0, 0, 0.50), 0.045, w, name=n + "_axle")]
+    o += [W.rod((sx * 0.52, 0.34, 0), (sx * 0.52, 0.34, 0.60), 0.040, w, name=n + "_leg") for sx in (-1, 1)] + [W.rod((-0.56, 0.34, 0.40), (0.56, 0.34, 0.40), 0.035, w, name=n + "_bar"), W.rod((0, 0.34, 0.40), (0, 0.02, 0.40), 0.034, w, name=n + "_bar")]
+    fly = W.cone((0, 0, 0.09), 0.42, 0.42, 0.09, s, name=n + "_fly", bevel=0.02)
+    head = W.cone((0, 0, 0.495), 0.300, 0.300, 0.05, s, name=n + "_head", bevel=0.012)
+    marks = [W.ball((0.24 * math.cos(a), 0.24 * math.sin(a), 0.520), 1.0, m["tabline"], scale=(0.040, 0.014, 0.004), rot=(0, 0, a), seg=14, name=n + "_mark") for a in (0.0, 2.1, 4.2)]
+    marks += [W.ball((0.34 * math.cos(a), 0.34 * math.sin(a), 0.135), 1.0, m["tabline"], scale=(0.060, 0.022, 0.005), rot=(0, 0, a), seg=14, name=n + "_mark") for a in (0.5, 2.6, 4.7)]
+    e = _pivot(n + "_spin", (0, 0, 0), [fly, head] + marks)
+    e["spin"] = 1
+    k = _mesh(W, n + "_clay", [(0, 0, 0)] * (POTR * POTS_N), [(j * POTS_N + i, j * POTS_N + (i + 1) % POTS_N, (j + 1) * POTS_N + (i + 1) % POTS_N, (j + 1) * POTS_N + i) for j in range(POTR - 1) for i in range(POTS_N)], c)
+    k["clay"], k.location = 1, (0, 0, 0.521)
+    potclay_pose(k, 0.0)
+    return o + [e, k]
+
+
+def potclay_pose(k, u, ang=0.0, path=("lump", "bowl", "tall", "flop", "lump", "bowl", "vase"), wob=0.0):
+    """u walks along the shapes in `path`: 0 the first one, 1 the second one ..."""
+    i = min(int(max(0.0, u)), len(path) - 2)
+    f = min(1.0, max(0.0, u - i))
+    f = f * f * (3 - 2 * f)
+    a, b = _potprof(POTSHAPES[path[i]]), _potprof(POTSHAPES[path[i + 1]])
+    bad = (1 - f) * (path[i] == "flop") + f * (path[i + 1] == "flop")
+    co = []
+    for j, ((r0, z0), (r1, z1)) in enumerate(zip(a, b)):
+        r, z = r0 + (r1 - r0) * f, z0 + (z1 - z0) * f
+        ridge = 0.0022 * math.sin(z * 190) * (j < POTR * 0.55) * (1 - bad)          # the marks of the fingers
+        for s in range(POTS_N):
+            q = 2 * math.pi * s / POTS_N
+            g = (r + ridge) * (1 + bad * (0.16 * math.sin(2 * q + 0.6) + 0.10 * math.sin(3 * q + 5 * z)))
+            x, y = g * math.cos(q) + bad * 0.36 * z + wob * z * 0.20, g * math.sin(q)
+            ca, sa = math.cos(ang), math.sin(ang)
+            co += [x * ca - y * sa, x * sa + y * ca, max(0.0, z - bad * 0.045 * (1 + math.cos(q - 0.4)) * (z > 0.05))]
+    k.data.vertices.foreach_set("co", co)
+    k.data.update()
+
+
+def potwheel_pose(root, u, ang, path=("lump", "bowl", "tall", "flop", "lump", "bowl", "vase"), wob=0.0):
+    for o in root.children:
+        if "spin" in o:
+            o.rotation_euler.z = ang
+        if "clay" in o:
+            potclay_pose(o, u, ang, path, wob)
+
+
+def p_potshelf(m, rng, W, kit, n, w=1.9):
+    """Two boards on the wall with finished pots."""
+    o, cols = [], ((0.74, 0.42, 0.26), (0.80, 0.56, 0.38), (0.60, 0.30, 0.20), (0.86, 0.68, 0.48))
+    for r, z in enumerate((1.04, 1.52)):
+        o.append(kit.box(n + "_board", (0, 0, z), (w, 0.26, 0.045), m["plank"], 0.012))
+        for i in range(5):
+            sh = ("round", "tall", "crock", "bowl", "round")[(i + 2 * r) % 5]
+            q, k = POTS[sh]
+            e = 0.20 if sh == "bowl" else 0.27
+            g = _lathe(W, f"{n}_p{r}{i}", [(a * e, b * e) for a, b in q], W.M(f"shelfclay{(i + r) % 4}", cols[(i + r) % 4]), 36)
+            g.location = (-w / 2 + 0.20 + (w - 0.40) * i / 4, 0, z + 0.022)
+            o.append(g)
+    return o
+
+
+def p_oldshoes(m, rng, W, kit, n):
+    """A pair of worn-out shoes with patches and a hole, toes to -Y."""
+    a, d, p1, p2, st = W.M("oldleather", (0.44, 0.29, 0.18), rough=0.95), W.M("oldinside", (0.16, 0.09, 0.06)), W.M("patchA", (0.62, 0.24, 0.18)), W.M("patchB", (0.34, 0.44, 0.50)), m["swaddle"]
+    o = []
+    for i, sx in enumerate((-1, 1)):
+        x, rz = sx * 0.115, sx * 0.14
+        sole = [W.cone((0, y, 0.013), r0, r0, 0.026, m["pitch"], name="sole", bevel=0.008) for y, r0 in ((-0.085, 0.084), (0.095, 0.070))] + [kit.box("sole", (0, 0.005, 0.013), (0.140, 0.180, 0.026), m["pitch"], 0.006)]
+        g = sole + [W.ball((0, -0.080, 0.036), 1.0, a, scale=(0.078, 0.090, 0.052), seg=36, name="toe"), W.ball((0, 0.010, 0.050), 1.0, a, scale=(0.066, 0.100, 0.062), seg=36, name="mid"), W.cone((0, 0.090, 0.085), 0.066, 0.058, 0.130, a, name="heel", bevel=0.012),
+                    W.ball((0, 0.090, 0.148), 1.0, d, scale=(0.046, 0.046, 0.010), seg=28, name="in"), W.ball((0.010 * sx, -0.158, 0.046), 1.0, d, scale=(0.040, 0.022, 0.026), seg=20, name="hole")]
+        g += [W.ball((0.010 * sx + k * 0.021, -0.176, 0.042), 0.0135, m["babyskin"], seg=16, name="toes") for k in (-1, 0, 1)]
+        rg = _ring(W, "collar", (0, 0.090, 0.150), 0.056, 0.012, m["swaddle"] if i else W.M("patchC", (0.50, 0.42, 0.24)))
+        g += [rg, _tubes(W, "lace", [((-0.046, y, 0.092 + 0.010 * k), (0.046, y + 0.022, 0.092 + 0.010 * k), 0.006) for k, y in enumerate((-0.040, -0.010, 0.020))], m["straw"], 8)]
+        for c, at, rot in ((p1 if i else p2, (sx * 0.062, 0.075, 0.080), (0.0, sx * 1.52, 0.0)), (p2 if i else p1, (-0.022 * sx, -0.098, 0.084), (0.30, -sx * 0.30, 0.4))):
+            q = kit.box("pt", at, (0.062, 0.058, 0.012), c, 0.005)
+            q.rotation_euler = rot
+            g.append(q)
+            R = Euler(rot).to_matrix()
+            g.append(_tubes(W, "stitch", [(tuple(Vector(at) + R @ Vector((u * 0.026, v * 0.024, 0.006))), tuple(Vector(at) + R @ Vector((u * 0.040, v * 0.037, 0.004))), 0.0030) for u in (-1, 0, 1) for v in (-1, 0, 1) if u or v], st, 6))
+        bpy.context.view_layer.update()
+        e = _merge(W, f"{n}_shoe{i}", g)
+        e.location, e.rotation_euler = (x, 0.02 * i, 0), (0, 0, rz)
+        o.append(e)
+    return o
+
+
+def p_moldbread(m, rng, W, kit, n, r=0.15):
+    """A dry loaf with cracks and soft green patches of mould."""
+    b, k, g1, g2 = W.M("drybread", (0.62, 0.45, 0.28), rough=1.0), W.M("breadcrack", (0.26, 0.16, 0.09)), W.M("mould1", (0.42, 0.62, 0.46), rough=1.0), W.M("mould2", (0.78, 0.86, 0.76), rough=1.0)
+    o = [W.ball((0, 0, r * 0.50), 1.0, b, scale=(r, r * 0.92, r * 0.54), seg=48, name=n + "_loaf")]
+    def on(a, q, d=1.0):                                  # noqa: E306
+        return (r * d * math.cos(a) * math.sin(q), r * 0.92 * d * math.sin(a) * math.sin(q), r * 0.50 + r * 0.54 * d * math.cos(q))
+    o.append(_tubes(W, n + "_crack", [(on(a, q), on(a + 0.13 * s, q + 0.17), 0.0055) for a0, s0 in ((-1.1, 1), (-2.2, -1), (0.4, 1)) for i, (a, q, s) in enumerate((a0 + 0.11 * (j % 2), 0.12 + 0.17 * j, s0 if j % 2 else -s0) for j in range(5))], k, 8))
+    fur = []
+    for a, q, c in ((-1.62, 0.92, 9), (-0.75, 0.62, 8), (-2.55, 0.80, 8), (-1.35, 0.25, 7), (-0.55, 1.20, 7), (-2.05, 1.30, 7)):
+        for i in range(c):
+            u, v = rng.gauss(0, 0.10), rng.gauss(0, 0.11)
+            fur.append((on(a + u, q + v, 1.0), (0.021 * r / 0.15, 0.021 * r / 0.15, 0.015 * r / 0.15), None))
+    return o + [_balls(W, n + "_fur", fur[::3] + fur[1::3], g1, 12, 8), _balls(W, n + "_fur2", fur[2::3], g2, 12, 8)]
+
+
+def p_patchsack(m, rng, W, kit, n):
+    """An old sack with patches."""
+    o = p_sack(m, rng, W, kit, n)
+    for c, a, z in ((W.M("patchA", (0.62, 0.24, 0.18)), -1.35, 0.17), (W.M("patchB", (0.34, 0.44, 0.50)), -2.10, 0.10), (W.M("patchC", (0.50, 0.42, 0.24)), -0.75, 0.09)):
+        r = 0.168
+        q = kit.box(n + "_patch", (r * math.cos(a), r * math.sin(a), z), (0.012, 0.082, 0.078), c, 0.005)
+        q.rotation_euler = (0.2 * math.sin(9 * a), 0, a)
+        o.append(q)
+        o.append(_tubes(W, n + "_stitch", [((r + 0.007) * math.cos(a) * 1.0 + 0, 0, 0) and (((r + 0.008) * math.cos(a + s * 0.23), (r + 0.008) * math.sin(a + s * 0.23), z + k * 0.028), ((r + 0.004) * math.cos(a + s * 0.31), (r + 0.004) * math.sin(a + s * 0.31), z + k * 0.028), 0.0028) for s in (-1, 1) for k in (-1, 0, 1)], m["swaddle"], 6))
+    return o
+
+
+FIRSTSTARS = ((-0.62, 2.10), (0.06, 2.52), (0.66, 2.06), (-0.30, 3.00), (0.52, 3.12))
+
+
+def p_bigstars(m, rng, W, kit, n, count=90, x=1.7, z0=1.75, z1=4.6):
+    """Stars that come on one after another: five big ones first, then more than anybody can count."""
+    s = m["starm"]
+    one = _merge(W, n + "_starone", [_balls(W, "b", [((0, 0, 0), (0.030, 0.012, 0.030), None)], s), _balls(W, "r", [((0, 0, 0), (0.090, 0.006, 0.0085), None), ((0, 0, 0), (0.0085, 0.006, 0.090), None), ((0, 0, 0), (0.042, 0.005, 0.0065), (0, 0.785, 0)), ((0, 0, 0), (0.0065, 0.005, 0.042), (0, 0.785, 0))], s)])
+    o, spots = [], list(FIRSTSTARS)
+    while len(spots) < count:
+        p = (rng.uniform(-x, x), z0 + (z1 - z0) * rng.random())
+        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 0.13 ** 2 for q in spots):
+            spots.append(p)
+    for i, (a, b) in enumerate(spots):
+        q = _again(one, f"{n}_st{i}")
+        q.location = (a, 0.02 * (i % 3), b)
+        q["i"], q["k"] = i, 1.35 if i < 5 else rng.uniform(0.35, 0.85)
+        o.append(q)
+    return o
+
+
+def bigstars_pose(root, k, t=0.0, dim=0.0):
+    """k stars are on (5.0: the five big ones); each pops when it comes on. dim: how much of the others already shows."""
+    for o in root.children:
+        if "i" in o:
+            f = min(1.0, max(0.0, (k - o["i"]) * (1.0 if o["i"] < 5 else 0.35)))
+            pop = f * (1 + 0.9 * math.sin(math.pi * f))
+            v = max(pop, 0.45 * dim if o["i"] >= 5 else 0.0) * o["k"] * (1 + 0.10 * math.sin(t * 2.4 + 2.1 * o["i"]))
+            o.scale = (max(1e-4, v),) * 3
+
+
+def p_rooster(m, rng, W, kit, n):
+    """A proud clay rooster, about 0.55 tall, looking to -Y. rooster_pose() lets him crow."""
+    A, B, C, R, Y = W.M("roo1", (0.78, 0.42, 0.16)), W.M("roo2", (0.10, 0.24, 0.22)), W.M("roo3", (0.92, 0.68, 0.28)), W.M("roored", (0.80, 0.10, 0.08)), W.M("rooyel", (0.94, 0.66, 0.18))
+    o = [W.ball((0, 0.03, 0.235), 0.125, A, scale=(0.90, 1.30, 0.98), rot=(-0.25, 0, 0), name=n + "_body"), W.ball((0, -0.085, 0.225), 0.092, W.M("roo4", (0.24, 0.13, 0.10)), scale=(0.94, 0.90, 1.05), name=n + "_breast")]
+    for i, (a, L) in enumerate(((0.25, 0.27), (0.60, 0.33), (0.95, 0.35), (1.30, 0.32), (1.62, 0.27))):      # the tail: five curved feathers, fanned
+        for sx in (-1, 1):
+            p0, d = Vector((sx * 0.020, 0.150, 0.285)), Vector((sx * 0.10 * (1 + 0.4 * i), math.cos(a) * 0.9 + 0.1, math.sin(a)))
+            pts = [p0 + d * L * f + Vector((0, 0.08 * f * f, -0.17 * f * f * f)) for f in (k / 14 for k in range(15))]
+            o.append(_balls(W, n + "_tail", [(tuple(v), (0.030 * math.sin(math.pi * (0.16 + 0.80 * k / 14)),) * 3, None) for k, v in enumerate(pts)], B if (i + (sx > 0)) % 2 else W.M("roo5", (0.16, 0.36, 0.30)), 10))
+    for sx in (-1, 1):
+        o += [W.rod((sx * 0.050, 0.02, 0.15), (sx * 0.052, 0.0, 0.015), 0.013, Y, name=n + "_leg"), _tubes(W, n + "_toes", [((sx * 0.052, 0.0, 0.014), (sx * 0.052 + dx, -0.062 if dx or 1 else 0, 0.010), 0.010) for dx in (-0.032, 0.0, 0.032)] + [((sx * 0.052, 0.0, 0.014), (sx * 0.052, 0.045, 0.010), 0.009)], Y, 8)]
+        w = _pivot(f"{n}_wing{'LR'[sx > 0]}", (sx * 0.098, -0.02, 0.290), [W.ball((sx * 0.112, 0.055, 0.235), 1.0, W.M("roo6", (0.60, 0.28, 0.12)), scale=(0.030, 0.115, 0.078), rot=(-0.35, 0, sx * 0.08), seg=30, name=n + "_wing"), W.ball((sx * 0.120, 0.105, 0.205), 1.0, B, scale=(0.022, 0.082, 0.045), rot=(-0.40, 0, sx * 0.08), seg=26, name=n + "_wing2")])
+        w["wing"] = sx
+        o.append(w)
+    hd = [W.rod((0, -0.095, 0.275), (0, -0.140, 0.400), 0.062, C, name=n + "_neck"), W.ball((0, -0.100, 0.290), 0.078, C, scale=(1.0, 0.9, 1.0), name=n + "_ruff"), W.ball((0, -0.150, 0.430), 0.066, C, name=n + "_head"),
+          _balls(W, n + "_comb", [((0, -0.205 + 0.034 * i, 0.498 + (0.014, 0.024, 0.020, 0.004)[i]), (0.013, 0.021, 0.034), (0.25 - 0.18 * i, 0, 0)) for i in range(4)], R, 14, 10)]
+    for sx in (-1, 1):
+        hd += [W.ball((sx * 0.054, -0.180, 0.444), 0.0125, m["pupil"], seg=16, name=n + "_eye"), W.ball((sx * 0.057, -0.190, 0.449), 0.0036, m["spark"], seg=8, name=n + "_spk"), W.ball((sx * 0.018, -0.200, 0.368), 1.0, R, scale=(0.014, 0.014, 0.034), seg=16, name=n + "_wattle")]
+    up = W.cone((0, 0, 0), 0.026, 0.003, 0.068, Y, name=n + "_beakup", bevel=0.002)
+    up.location, up.rotation_euler = (0, -0.240, 0.432), (math.pi / 2, 0, 0)
+    lo = W.cone((0, 0, 0), 0.020, 0.003, 0.052, Y, name=n + "_beaklo", bevel=0.002)
+    jaw = _pivot(n + "_jaw", (0, -0.200, 0.418), [lo], base=(0, -0.080, 0.270))
+    lo.location, lo.rotation_euler = (0, -0.028, 0.0), (math.pi / 2, 0, 0)
+    jaw["jaw"] = 1
+    e = _pivot(n + "_neckp", (0, -0.080, 0.270), hd + [up] + [jaw])
+    e["neck"] = 1
+    return o + [e]
+
+
+def rooster_pose(root, u, t=0.0):
+    """u 1: neck up, beak open, wings beating; 0: standing there and looking about."""
+    for o in root.children:
+        if "neck" in o:
+            o.rotation_euler = (-0.50 * u + 0.05 * math.sin(t * 2.2) * (1 - u), 0, 0.45 * (1 - u) * (1 if math.sin(t * 1.7) > 0 else -1) * min(1.0, abs(math.sin(t * 1.7)) * 6))
+            o.scale = (1, 1, 1 + 0.22 * u)
+            for q in o.children:
+                if "jaw" in q:
+                    q.rotation_euler.x = 0.75 * u * (0.75 + 0.25 * math.sin(t * 26))
+        if "wing" in o:
+            o.rotation_euler.y = -o["wing"] * u * (0.55 + 0.45 * math.sin(t * 24))
+
+
+def p_treefolk(m, rng, W, kit, n, count=3, gap=0.72):
+    """Trees that walk like people: a trunk with two legs, two branches for arms, and a round green top."""
+    o = []
+    bk = (W.M("tfbark", (0.46, 0.31, 0.20)), W.M("tfbark2", (0.54, 0.38, 0.25)))
+    gr = (W.M("tfgreen", (0.34, 0.54, 0.24)), W.M("tfgreen2", (0.46, 0.62, 0.28)), W.M("tfgreen3", (0.26, 0.46, 0.28)))
+    for i in range(count):
+        b, g, g2 = bk[i % 2], gr[i % 3], gr[(i + 1) % 3]
+        body = [W.rod((0, 0, 0.16), (0.0, 0, 0.78), 0.105, b, name="tr"), W.ball((0, 0, 0.16), 0.105, b, name="hip")]
+        body += [W.rod((sx * 0.07, 0, 0.60), (sx * 0.34, -0.03, 0.78 + 0.05 * i % 0.1), 0.034, b, name="br") for sx in (-1, 1)] + [W.ball((sx * 0.37, -0.03, 0.82), 0.095, g2, seg=22, name="tuft") for sx in (-1, 1)]
+        body += [W.ball((x, y, z), r, c, seg=30, name="top") for x, y, z, r, c in ((0, 0, 1.05, 0.28, g), (-0.20, -0.02, 0.96, 0.20, g2), (0.21, 0.0, 0.97, 0.20, g), (0.02, -0.06, 1.24, 0.20, g2))]
+        bpy.context.view_layer.update()
+        q = _merge(W, f"{n}_tf{i}", body)
+        legs = []
+        for sx in (-1, 1):
+            L = _merge(W, f"{n}_leg{i}{sx}", [W.rod((0, 0, 0), (0, 0, -0.16), 0.045, b, name="lg"), W.ball((0, -0.025, -0.160), 1.0, b, scale=(0.052, 0.085, 0.036), seg=20, name="ft")])
+            L.location, L["leg"] = (sx * 0.058, 0, 0.185), sx
+            legs.append(L)
+        e = _grp(f"{n}_walker{i}", [q] + legs)
+        e["i"], e["x0"] = i, (i - (count - 1) / 2) * gap
+        o.append(e)
+    return o
+
+
+def treefolk_pose(root, t, dx=0.0, walk=1.0, face=0.0):
+    """They stroll by; dx: how far they have come (along x)."""
+    for e in root.children:
+        if "x0" in e:
+            p = t * 7.0 + 1.9 * e["i"]
+            e.location = (e["x0"] + dx, 0.24 * (e["i"] % 2), 0.035 * abs(math.sin(p)) * walk)
+            e.rotation_euler = (0, 0.07 * math.sin(p) * walk, face)
+            for q in e.children:
+                if "leg" in q:
+                    q.rotation_euler.x = 0.65 * math.sin(p) * q["leg"] * walk
+
+
+def p_talentbag(m, rng, W, kit, n):
+    """A heavy bag of money with a gold coin on its front, tied at the top, standing."""
+    c, t = W.M("talentsack", (0.50, 0.32, 0.18), rough=0.9), W.M("talenttie", (0.86, 0.64, 0.26))
+    prof = [(0.085, 0.0), (0.135, 0.015), (0.160, 0.075), (0.150, 0.145), (0.105, 0.205), (0.044, 0.235), (0.040, 0.250), (0.074, 0.290), (0.064, 0.294), (0.0, 0.262)]
+    o = [_lathe(W, n + "_bag", prof, c, 40), W.cone((0, 0, 0.242), 0.050, 0.050, 0.024, t, name=n + "_tie", bevel=0.008)]
+    k = W.cone((0, -0.158, 0.105), 0.062, 0.062, 0.014, m["gold"], name=n + "_coin", bevel=0.004)
+    k.rotation_euler = (math.pi / 2 + 0.05, 0, 0)
+    return o + [k, _ring(W, n + "_rim", (0, -0.166, 0.105), 0.050, 0.0045, m["copper"], rot=(math.pi / 2 + 0.05, 0, 0))]
+
+
+def p_grainplant(m, rng, W, kit, n, weed=False, ripe=0.0, h=0.62):
+    """One stalk of wheat, or of the weed that looks just like it (thin ears, small and far apart)."""
+    mix = lambda a, b: tuple(x + (y - x) * ripe for x, y in zip(a, b))                  # noqa: E731
+    st, ear = W.M(f"gps{int(ripe * 9)}{int(weed)}", mix((0.40, 0.60, 0.24), (0.80, 0.62, 0.30)) if not weed else mix((0.38, 0.59, 0.25), (0.52, 0.50, 0.28))), W.M(f"gpe{int(ripe * 9)}{int(weed)}", mix((0.56, 0.68, 0.30), (0.93, 0.68, 0.26)) if not weed else mix((0.50, 0.64, 0.30), (0.34, 0.30, 0.24)))
+    p = [Vector((0.030 * math.sin(1.7 * f) * f, 0, h * 0.74 * f)) for f in (0, 0.2, 0.4, 0.6, 0.8, 1.0)]
+    o = [_tubes(W, n + "_stem", [(a, b, 0.0095) for a, b in zip(p, p[1:])], st, 12)]
+    for f, sx in ((0.18, -1), (0.40, 1), (0.60, -1)):                                  # long leaves that bend over
+        a, L = p[0].lerp(p[-1], f), 0.24
+        pts = [a + Vector((sx * L * g, -0.02 * g, L * (0.85 * g - 0.95 * g * g))) for g in (0, 0.25, 0.5, 0.75, 1.0)]
+        o.append(_tubes(W, n + "_leaf", [(u, v, (0.013, 0.014, 0.011, 0.006)[j]) for j, (u, v) in enumerate(zip(pts, pts[1:]))], st, 10))
+    top, N = p[-1], (11 if not weed else 8)
+    grains = []
+    for i in range(N):
+        sx = -1 if i % 2 else 1
+        z = i * (0.0215 if not weed else 0.032)
+        grains.append((tuple(top + Vector((sx * (0.022 if not weed else 0.016), -0.004, z))), ((0.019, 0.017, 0.030) if not weed else (0.0095, 0.010, 0.026)), (0, sx * (0.42 if not weed else 0.55), 0)))
+    grains.append((tuple(top + Vector((0, 0, N * (0.0215 if not weed else 0.032)))), ((0.015, 0.015, 0.030) if not weed else (0.008, 0.008, 0.024)), None))
+    o.append(_balls(W, n + "_ear", grains, ear, 14, 10))
+    o.append(_tubes(W, n + "_axis", [(top, top + Vector((0, 0, N * (0.0215 if not weed else 0.032))), 0.007)], st, 8))
+    if not weed:
+        o.append(_tubes(W, n + "_awn", [(tuple(top + Vector(((-1 if i % 2 else 1) * 0.032, -0.004, 0.0215 * i + 0.02))), tuple(top + Vector(((-1 if i % 2 else 1) * 0.062, -0.006, 0.0215 * i + 0.115))), 0.0022) for i in range(N)], ear, 6))
+    return o
+
+
+def p_mixfield(m, rng, W, kit, n, rows=6, cols=11, w=2.5, d=1.7, ripe=0.0, weeds=0.34, s=0.95):
+    """A field with wheat and weeds, all mixed up. mixfield_pose() makes it grow."""
+    a = [_merge(W, f"{n}_w{k}", p_grainplant(m, rng, W, kit, f"{n}_a{k}", weed=k > 0, ripe=ripe)) for k in (0, 1)]
+    o, i = [W.ball((0, 0, 0.0), 1.0, m["soil2"], scale=(w * 0.60, d * 0.66, 0.045), seg=48, name=n + "_bed")], 0
+    for r in range(rows):
+        for c in range(cols):
+            k = 1 if (i * 0.61803 + 0.21) % 1.0 < weeds else 0
+            q = _again(a[k], f"{n}_g{i}")
+            q.location = (-w / 2 + w * (c + 0.5 * (r % 2)) / (cols - 0.5) + rng.uniform(-0.04, 0.04), -d / 2 + d * r / max(1, rows - 1) + rng.uniform(-0.04, 0.04), 0.025)
+            q.rotation_euler.z, q["ph"], q["wd"], q["ks"] = rng.uniform(-0.6, 0.6) + math.pi * (i % 2), rng.random(), k, s * rng.uniform(0.88, 1.12)
+            o.append(q)
+            i += 1
+    return o
+
+
+def mixfield_pose(root, u, t=0.0, weeds=1.0):
+    """u: how far everything has come up (1: full height); weeds: the same for the weeds only."""
+    for o in root.children:
+        if "wd" in o:
+            v = u * (weeds if o["wd"] else 1.0)
+            f = min(1.0, max(0.0, v * 1.4 - 0.4 * o["ph"]))
+            o.scale = (max(1e-4, o["ks"] * min(1.0, 2.2 * f)), max(1e-4, o["ks"] * min(1.0, 2.2 * f)), max(1e-4, o["ks"] * f))
+            o.rotation_euler.y = 0.05 * math.sin(t * 1.8 + 6 * o["ph"])
+
+
+def p_dustbook(m, rng, W, kit, n):
+    """An old closed scroll on two rods, lying along X, under a thick layer of dust (dustbook_pose blows it off)."""
+    c, d = W.M("oldpaper", (0.90, 0.80, 0.58)), W.M("bookdust", (0.62, 0.59, 0.56), rough=1.0)
+    o = [W.rod((-0.24, sy * 0.062, 0.070), (0.24, sy * 0.062, 0.070), 0.066, c, name=n + "_roll") for sy in (-1, 1)] + [W.rod((-0.33, sy * 0.062, 0.070), (0.33, sy * 0.062, 0.070), 0.020, m["chestwood"], name=n + "_rod") for sy in (-1, 1)]
+    o += [W.ball((sx * 0.345, sy * 0.062, 0.070), 0.034, m["gold"], seg=24, name=n + "_knob") for sx in (-1, 1) for sy in (-1, 1)] + [W.rod((x, -0.131, 0.070), (x, 0.131, 0.070), 0.0, m["red"], name=n + "_x") for x in ()]
+    o.append(_ring(W, n + "_tie", (0, 0, 0.070), 0.104, 0.011, m["red"], rot=(0, math.pi / 2, 0)))
+    o[-1].scale = (0.76, 1.36, 1.0)
+    q = _balls(W, n + "_dustlay", [((-0.22 + 0.44 * rng.random(), rng.uniform(-0.085, 0.085), 0.129 + 0.004 * rng.random()), (rng.uniform(0.030, 0.075), rng.uniform(0.024, 0.045), 0.010), None) for _ in range(60)], d, 16, 9)
+    q["dust"] = 1
+    return o + [q]
+
+
+def dustbook_pose(root, dust=1.0):
+    for o in root.children:
+        if "dust" in o:
+            o.scale = (1, 1, max(1e-4, dust))
+            o.location.z = -0.13 * (1 - max(1e-4, dust)) + 0.13 * (1 - max(1e-4, dust)) * 0.92
+            o.hide_render = dust < 0.02
+
+
+def p_alabaster(m, rng, W, kit, n):
+    """A small white stone jar of perfume with a gold band and a stopper. Origin under it."""
+    a = W.M("alabaster", (0.95, 0.90, 0.84), rough=0.32, clay=0.15)
+    prof = [(0.036, 0.0), (0.062, 0.012), (0.078, 0.055), (0.066, 0.110), (0.030, 0.145), (0.026, 0.170), (0.040, 0.186), (0.034, 0.190), (0.0, 0.180)]
+    return [_lathe(W, n + "_jar", prof, a, 40), W.cone((0, 0, 0.158), 0.034, 0.034, 0.014, m["gold"], name=n + "_band", bevel=0.004), W.ball((0, 0, 0.200), 0.024, m["gold"], seg=24, name=n + "_stop")]
+
+
+def _sheetz(x, y, w, d, sag):
+    """How high the great sheet hangs at (x, y): low in the middle, up at its four corners."""
+    a, b = abs(2 * x / w), abs(2 * y / d)
+    return sag * (0.10 * (a ** 2 + b ** 2) + 0.90 * (a * b) ** 2.2)
+
+
+def p_bigsheet(m, rng, W, kit, n, w=2.6, d=1.5, sag=0.95, rope=3.4):
+    """A great linen sheet let down by its four corners; its middle is the origin, animals can stand on it near z = 0.03."""
+    c, N = W.M("greatsheet", (0.95, 0.93, 0.88), rough=1.0), 44
+    vs, fs = [], []
+    for side in (0, 1):
+        for j in range(N + 1):
+            for i in range(N + 1):
+                x, y = -w / 2 + w * i / N, -d / 2 + d * j / N
+                pull = 1 - 0.14 * (abs(2 * x / w) * abs(2 * y / d)) ** 2
+                fold = 0.012 * math.sin(13 * x) * abs(2 * y / d) ** 3 + 0.010 * math.sin(15 * y) * abs(2 * x / w) ** 3
+                vs.append((x * pull, y * pull, _sheetz(x, y, w, d, sag) + fold - 0.022 * side))
+    q = N + 1
+    for j in range(N):
+        for i in range(N):
+            a = j * q + i
+            fs.append((a, a + 1, a + q + 1, a + q))
+            k = a + q * q
+            fs.append((k, k + q, k + q + 1, k + 1))
+    ed = [i for i in range(N)] + [j * q + N for j in range(N)] + [N * q + i for i in range(N, 0, -1)] + [j * q for j in range(N, 0, -1)]
+    fs += [(a, a + q * q, b + q * q, b) for a, b in zip(ed, ed[1:] + ed[:1])]
+    o = [_mesh(W, n + "_linen", vs, fs, c)]
+    z = _sheetz(w / 2, d / 2, w, d, sag)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * w / 2 * 0.86, sy * d / 2 * 0.86
+            o += [W.ball((x, y, z + 0.01), 0.070, c, scale=(1, 1, 1.25), seg=24, name=n + "_knot"), W.rod((x, y, z), (x * 0.90, y * 0.90, z + rope), 0.016, m["straw"], name=n + "_cord")]
+    return o
+
+
+def p_bier(m, rng, W, kit, n, L=1.50, w=0.52):
+    """A stretcher along X: two long poles and a woven bed between them. The origin is under its middle, at the height of the poles."""
+    o = [W.rod((-L / 2 - 0.34, sy * w / 2, 0), (L / 2 + 0.34, sy * w / 2, 0), 0.030, m["wood"], name=n + "_pole") for sy in (-1, 1)]
+    o.append(kit.box(n + "_bed", (0, 0, -0.005), (L, w, 0.045), W.M("bierweave", (0.80, 0.66, 0.44)), 0.014))
+    return o + [kit.box(n + "_slat", (x, 0, 0.0), (0.045, w + 0.03, 0.060), m["wood"], 0.010) for x in (-L / 2, -L / 6, L / 6, L / 2)]
+
+
+def p_ironhost(m, rng, W, kit, n, rows=((0.0, 4), (0.72, 5), (1.44, 5), (2.16, 6), (2.90, 7)), s=0.42, gap=0.66):
+    """Row upon row of iron chariots with horses and drivers. ironhost_pose() lets them roll, or throws them into a muddle."""
+    base = [_team(m, rng, W, kit, f"{n}_ib{i}", False, i, ("bay", "bay", "bay")[i], W.M("psk0", (0.60, 0.40, 0.26))) for i in (0, 1)]
+    o = []
+    for r, (y, k) in enumerate(rows):
+        for i in range(k):
+            q = _again(base[(i + r) % 2], f"{n}_ih{r}{i}")
+            q["x0"], q["y0"], q["ph"], q["i"] = (i - (k - 1) / 2) * gap, y, rng.random(), i + 7 * r
+            q.location, q.scale = (q["x0"], y, 0), (s, s, s)
+            o.append(q)
+    return o
+
+
+def ironhost_pose(root, t, roll=1.0, mess=0.0, face=0.0):
+    """roll: they come on (on the spot); mess 0..1: they slide, tip over and stand every way."""
+    for o in root.children:
+        if "x0" in o:
+            p, i = o["ph"], o["i"]
+            a, b = math.sin(i * 2.3 + 1), math.sin(i * 3.7)
+            o.location = (o["x0"] + 0.22 * mess * a, o["y0"] + 0.24 * mess * b, 0.018 * roll * (1 - mess) * abs(math.sin(t * 9 + 6 * p)) - 0.055 * mess)
+            o.rotation_euler = (0.16 * mess * a, 0.42 * mess * b * (0.8 + 0.2 * math.sin(t * 3 + 6 * p)), face + 1.5 * mess * a)
+
+
+def p_bentrobe(m, rng, W, kit, n):
+    """The robe of someone whose back is bent. bend_pose() puts it in place of the straight one."""
+    N, S = 30, 40
+    vs = [(0.0, 0.0, 0.001 * j) for j in range(N + 1) for _ in range(S)]
+    fs = [(j * S + i, j * S + (i + 1) % S, (j + 1) * S + (i + 1) % S, (j + 1) * S + i) for j in range(N) for i in range(S)] + [tuple(range(N * S, (N + 1) * S))]
+    return [_mesh(W, n + "_cloth", vs, fs, m["cloth2"])]
+
+
+def bend_pose(st, name, who, u, s0=0.16, L=0.46):
+    """Bend `who` forward at the waist by u (radians) with the help of the bentrobe prop `name`; 0 = straight."""
+    A, B, c = st.A[who], st.A[name]["root"], st.state[who]
+    q = B.children[0]
+    if u < 0.01 or c["s"] < 0.02 or c["vis"] < 0.5:
+        q.hide_render = True
+        return
+    h = A["h"] * (1 - 0.5 * c["kneel"])
+    q.hide_render = False
+    if q.data.materials[0] is not A["robe"].data.materials[0]:
+        q.data.materials[0] = A["robe"].data.materials[0]
+    N, S = 30, 40
+    L = min(L, h - s0 - 0.05)
+
+    def spine(s):
+        if s <= s0:
+            return 0.0, s, 0.0
+        a = u * min(1.0, (s - s0) / L)
+        r = L / u
+        y, z = -r * (1 - math.cos(a)), s0 + r * math.sin(a)
+        k = max(0.0, s - s0 - L)
+        return y - k * math.sin(u), z + k * math.cos(u), a
+
+    co = []
+    for j in range(N + 1):
+        s = h * j / N
+        y, z, a = spine(s)
+        r = (0.30 - 0.13 * j / N) * (1 - 0.35 * max(0.0, 1 - s / 0.03) * 0.25)
+        for i in range(S):
+            f = 2 * math.pi * i / S
+            px, py = r * math.cos(f), r * math.sin(f)
+            co += [px, y + py * math.cos(a), max(0.0, z + py * math.sin(a))]
+    q.data.vertices.foreach_set("co", co)
+    q.data.update()
+    y, z, a = spine(h)
+    A["robe"].scale = (0, 0, 0)
+    A["torso"].location = (0, y, z)
+    A["torso"].rotation_euler.x += u
+    B.matrix_world = A["tilt"].matrix_world
+
+
+def shrivel_pose(st, who, side, u):
+    """One arm small and thin (u 1), or like the other one (0)."""
+    k, f = 1 - 0.40 * u, 1 - 0.20 * u
+    st.A[who]["sh"][side].scale = (k, k, f)
+
+
+def p_yokes(m, rng, W, kit, n, count=5, s=0.60, gap=0.82, dx=0.30):
+    """Five pairs of oxen, each pair under one yoke, one behind the other in a slanting line."""
+    b = _merge(W, n + "_one", p_ox(m, rng, W, kit, n + "_x"))
+    y0 = _merge(W, n + "_yk", [W.rod((-0.36, -0.40, 0.90), (0.36, -0.40, 0.90), 0.036, m["wood"], name="yk")] + [W.rod((sx * 0.22 + d, -0.40, 0.90), (sx * 0.22 + d, -0.43, 0.62), 0.016, m["wood"], name="yk") for sx in (-1, 1) for d in (-0.11, 0.11)])
+    o = []
+    for i in range(count):
+        x, y = dx * (i - (count - 1) / 2), gap * i
+        for sx in (-1, 1):
+            q = _again(b, f"{n}_yo{i}{sx}")
+            q.location, q.scale, q["ph"] = (x + sx * 0.22, y, 0), (s, s, s), 0.37 * i + 0.2 * (sx > 0)
+            o.append(q)
+        k = _again(y0, f"{n}_yj{i}")
+        k.location, k.scale = (x, y, 0), (1.0, s, s)
+        o.append(k)
+    return o
+
+
+def p_opensack(m, rng, W, kit, n, cup=False):
+    """An open sack full of grain; with cup=True a silver cup stands in it."""
+    prof = [(0.10, 0.0), (0.155, 0.02), (0.180, 0.10), (0.176, 0.20), (0.165, 0.27), (0.185, 0.300), (0.180, 0.312), (0.158, 0.290), (0.150, 0.255), (0.0, 0.250)]
+    o = [_lathe(W, n + "_bag", prof, W.M("sackcloth", (0.78, 0.64, 0.44)), 40), W.ball((0, 0, 0.250), 1.0, m["straw"], scale=(0.150, 0.150, 0.045), seg=32, name=n + "_grain")]
+    o.append(_balls(W, n + "_corn", [((0.142 * math.sqrt((i + .5) / 90) * math.cos(2.4 * i), 0.142 * math.sqrt((i + .5) / 90) * math.sin(2.4 * i), 0.296 - 0.040 * (i + .5) / 90), (0.015, 0.010, 0.009), (0, 0, 1.9 * i)) for i in range(90)], m["straw"], 8, 6))
+    return o
+
+
+def p_silvercup(m, rng, W, kit, n):
+    """The big boss's silver cup, two handles; origin under its foot, 0.23 tall."""
+    s = W.M("silver", (0.86, 0.88, 0.92), rough=0.22, emit=(0.7, 0.75, 0.85), strength=0.10, clay=0.06)
+    prof = [(0.062, 0.0), (0.060, 0.012), (0.020, 0.030), (0.018, 0.062), (0.040, 0.080), (0.082, 0.115), (0.092, 0.165), (0.096, 0.222), (0.086, 0.224), (0.080, 0.165), (0.060, 0.115), (0.0, 0.095)]
+    o = [_lathe(W, n + "_cup", prof, s, 44)]
+    for sx in (-1, 1):
+        p = [Vector((sx * (0.090 + 0.050 * math.sin(math.pi * i / 8)), 0, 0.205 - 0.085 * i / 8)) for i in range(9)]
+        o.append(_tubes(W, n + "_ear", [(a, b, 0.0095) for a, b in zip(p, p[1:])], s, 12))
+    return o + [_ring(W, n + "_rim", (0, 0, 0.150), 0.0915, 0.006, m["gold"])]
