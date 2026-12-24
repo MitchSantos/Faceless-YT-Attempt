@@ -1,12 +1,1 @@
-{
- "script": "../lamb/eps/treasure",
- "overlay": "../lamb/eps/treasure",
- "frames": 1545,
- "end": 64.39,
- "res": "720x1280",
- "samples": 16,
- "chunks": 18,
- "out": "littlelamb_42_treasure.mp4",
- "music": "assets/lamb/treasure_music.mp3",
- "rev": 1
-}
+{"script": "../lamb/eps/treasure", "overlay": "../lamb/eps/treasure", "frames": 1545, "end": 64.39, "res": "720x1280", "samples": 16, "chunks": 18, "out": "littlelamb_42_treasure.mp4", "music": "assets/lamb/treasure_music.mp3", "rev": 2}
