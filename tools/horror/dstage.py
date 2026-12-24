@@ -418,7 +418,8 @@ def _frame(i):
                 k, sz = min(1.0, (t - c["s"] + 0.04) / 0.10), 74
                 while d.textlength(c["text"], font=g["font"](sz)) > post.W - 150:
                     sz -= 3
-                d.text((post.W / 2, 1400), c["text"], font=g["font"](sz), fill=(244, 240, 232, int(255 * k)), anchor="mm", stroke_width=6,
+                y = next((h for p, q, h in ep.get("cap_y", []) if T(p) <= t < T(q)), 1400)      # out of the way of something to read
+                d.text((post.W / 2, y), c["text"], font=g["font"](sz), fill=(244, 240, 232, int(255 * k)), anchor="mm", stroke_width=6,
                        stroke_fill=(0, 0, 0, int(200 * k)))
                 break
         img = Image.alpha_composite(img, lay)

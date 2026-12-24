@@ -596,6 +596,7 @@ EP = dict(
     sound=dict(drone=[(0, 1.2), ("ship", 1.0), ("dont-0.3", 1.5), ("a2-0.1", 0.4), ("breath", 0.25), ("came", 0.9), ("every-0.25", 1.6), ("a4", 0.7), ("held", 0.9), ("v1", 0.6), ("a5", 0.6), ("swore", 0.9), ("so", 1.2), ("a6", 0.8), ("dead", 0.5), ("a7", 0.4), ("tired", 0.4), ("took", 0.9), ("a8", 0.35),
                       ("bottom", 0.7), ("new", 1.2), ("a9", 1.3), ("hand+0.6", 0.8), ("a10", 0.6), ("cape2", 1.0), ("notyet", 1.6), ("a12", 0.8), ("still", 1.0), ("flag-0.35", 1.8), ("a13-0.4", 1.0), ("tonight", 0.8), ("rowing", 0.8), ("a14", 0.9), ("home2", 1.3), ("end", 1.2)],
                booms=[("every-0.25", 0.50), ("took+0.10", 0.34), ("new-0.02", 0.36), ("hand-0.02", 0.46), ("notyet-0.02", 0.50), ("flag-0.35", 0.58), ("a14-0.40", 0.40)], heart=[("a9-0.3", "a10-0.4"), ("a11-0.4", "a12-0.3")]),
+    cap_y=[("0", "a2-0.35", 330), ("a10-0.35", "a11-0.40", 236), ("a14-0.40", "end+9", 330)],      # the letters stay readable
     say=[
         dict(id="a1", text="If a ship ever asks you to carry her mail... don't.", pre=0.45, post=0.5, marks={"ship": "ship", "mail": "mail", "dont": "don't"}),
         dict(id="a2", text="Four in the morning, off the Cape of Good Hope. I had the watch. Thick fog. And not a breath of wind.", post=0.5, marks={"cape": "cape", "watch": "watch", "fog": "fog", "breath": "breath", "wind": "wind"}),
