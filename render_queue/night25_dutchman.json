@@ -1,12 +1,1 @@
-{
- "script": "../horror/eps/dutchman",
- "overlay": "../horror/eps/dutchman",
- "frames": 2182,
- "end": 90.9,
- "res": "720x1280",
- "samples": 12,
- "chunks": 36,
- "out": "nightmare_25_dutchman.mp4",
- "music": "assets/horror/dutchman_bed.mp3",
- "rev": 1
-}
+{"script": "../horror/eps/dutchman", "overlay": "../horror/eps/dutchman", "frames": 2182, "end": 90.9, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_25_dutchman.mp4", "music": "assets/horror/dutchman_bed.mp3", "rev": 2}
