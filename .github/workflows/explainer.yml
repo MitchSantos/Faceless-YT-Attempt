@@ -39,8 +39,12 @@ jobs:
           cache-dependency-path: tools/ci/requirements.txt
       - run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft*  # a broken third-party mirror once failed whole chunks
-          sudo apt-get update -qq || (sleep 20; sudo apt-get update -qq) || true
-          sudo apt-get install -y -qq libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
+          for try in 1 2 3; do  # a mirror that stops answering once held a finished video for half an hour
+            sudo timeout -k 10 180 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=2 update -qq || true
+            sudo timeout -k 10 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=2 install -y -qq libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1 && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 15; sudo dpkg --configure -a || true
+          done
           pip install -q -r tools/ci/requirements.txt
       - name: render ${{ matrix.slug }} ${{ matrix.frames }}
         run: python tools/explainer/${{ matrix.script }}.py frames --frames ${{ matrix.frames }} --res ${{ matrix.res }} --samples ${{ matrix.samples }}
@@ -69,8 +73,12 @@ jobs:
           cache-dependency-path: tools/ci/requirements.txt
       - run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft*  # a broken third-party mirror once failed whole chunks
-          sudo apt-get update -qq || (sleep 20; sudo apt-get update -qq) || true
-          sudo apt-get install -y -qq ffmpeg libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1
+          for try in 1 2 3; do  # a mirror that stops answering once held a finished video for half an hour
+            sudo timeout -k 10 180 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=2 update -qq || true
+            sudo timeout -k 10 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=2 install -y -qq ffmpeg libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libgl1 libsm6 libegl1 libxrender1 && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 15; sudo dpkg --configure -a || true
+          done
           pip install -q -r tools/ci/requirements.txt
       - uses: actions/download-artifact@v4
         if: matrix.from_run != ''
