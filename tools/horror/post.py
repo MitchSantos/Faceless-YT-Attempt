@@ -601,6 +601,25 @@ def galerie(a):
     return grain(vignette(a + np.array([0.003, 0.004, 0.012]), 0.42), 0.028, 9)
 
 
+def myrka(a):
+    """An Icelandic winter night: silver on the snow, ink in the shadows, breath you can see, and one red coat."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * np.clip(glow - 0.42, 0, 1) * np.array([0.94, 0.98, 1.04])
+    a = np.clip(a, 0, None) ** 0.93
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    warm = np.clip((a[..., :1] - 1.12 * a[..., 2:3]) * 7, 0, 1)
+    tone = np.array([0.82, 0.96, 1.13]) * (1 - m) + np.array([0.98, 1.00, 1.01]) * m
+    a = (lum + (a - lum) * (0.68 + 0.26 * warm)) * (tone * (1 - warm) + np.array([1.03, 0.98, 0.95]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.30 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.7, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.005, 0.010]), 0.46), 0.030, 9)
+
+
 def ridge(a):
     """A cabin in the old mountains: lamplight like honey on logs, a yard the colour of cold tea with blue in it, and a green that does not belong to any lamp."""
     small = a[::8, ::8]

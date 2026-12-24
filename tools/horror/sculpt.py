@@ -455,8 +455,9 @@ def weld(v, f, nr, eps):
     return w.astype(np.float32), g
 
 
-def lady(old=0):
-    """The wife in EP42, twice: lady() is thirty, lady(1) is seventy, the same bones. The neck runs down into the shoulders, whole and smooth."""
+def lady(old=0, lad=0):
+    """The wife in EP42, twice: lady() is thirty, lady(1) is seventy, the same bones. The neck runs down into the shoulders, whole and smooth.
+    lad=1: a man of thirty with a heavier jaw and brow, hollow cheeks and thin lips (the deacon in EP43)."""
     H_ = float(os.environ.get("LADY_H", 0.00135))                # coarser for a quick look
     F = Field((-0.190, -0.128, -0.322), (0.190, 0.128, 0.128), H_)
     x, y, z = (F.P[..., i] for i in range(3))
@@ -467,10 +468,17 @@ def lady(old=0):
     F.add(F.ell((0, -0.0735, -0.0985), (0.0150, 0.0135, 0.0120)), 0.016)                     # chin
     F.add(F.ell((0, -0.066, -0.062), (0.0300, 0.0270, 0.0270)), 0.014)
     both(lambda s: F.add(F.ell((s * 0.0360, -0.0600, -0.0250), (0.0215, 0.0180, 0.0190)), 0.028))   # cheeks
-    both(lambda s: F.cut(F.ell((s * 0.0660, -0.0690, -0.0600), (0.0120, 0.0190, 0.0260)), 0.034 if not old else 0.026))
+    if lad:
+        both(lambda s: F.add(F.cap((s * 0.0450, 0.004, -0.056), (s * 0.0135, -0.0620, -0.0995), 0.0140, 0.0120), 0.020))    # the jaw, square
+        F.add(F.ell((0, -0.0750, -0.1020), (0.0165, 0.0135, 0.0135)), 0.012)
+        both(lambda s: F.add(F.cap((s * 0.0560, -0.0350, -0.0190), (s * 0.0390, -0.0650, -0.0230), 0.0100, 0.0080), 0.016))    # cheekbones
+    both(lambda s: F.cut(F.ell((s * (0.0660 if not lad else 0.0630), -0.0690, -0.0600), (0.0120, 0.0190, 0.0260)), 0.034 if not old else 0.026))
     # the neck, long, a little forward at the top, and the slope of the shoulders
     F.add(F.cap((0, 0.022, -0.050), (0, 0.040, -0.235), 0.0400, 0.0425), 0.022)
     F.add(F.cap((0, 0.010, -0.075), (0, 0.022, -0.220), 0.0350, 0.0400), 0.020)
+    if lad:
+        F.add(F.cap((0, 0.018, -0.060), (0, 0.030, -0.235), 0.0440, 0.0480), 0.020)
+        F.add(F.ell((0, -0.0290, -0.1500), (0.0070, 0.0095, 0.0110)), 0.016)
     both(lambda s: F.add(F.cap((s * 0.030, 0.046, -0.215), (s * 0.150, 0.046, -0.290), 0.0300, 0.0400), 0.045))
     F.add(F.ell((0, 0.020, -0.330), (0.150, 0.078, 0.075)), 0.045)
     both(lambda s: F.add(F.cap((s * 0.0430, 0.008, -0.070), (s * 0.0110, -0.0170, -0.238), 0.0085, 0.0070), 0.016))   # the two long muscles
@@ -481,6 +489,11 @@ def lady(old=0):
     # brow, sockets, nose
     both(lambda s: F.add(F.cap((s * 0.0100, -0.0815, 0.0250), (s * 0.0400, -0.0640, 0.0290), 0.0062, 0.0030), 0.026))
     both(lambda s: F.cut(F.ell((s * 0.0300, -0.1030, 0.0080), (0.0200, 0.0180, 0.0150)), 0.016))
+    if lad:                                                     # a straight, heavy brow and a longer nose
+        both(lambda s: F.add(F.cap((s * 0.0080, -0.0855, 0.0215), (s * 0.0440, -0.0650, 0.0250), 0.0082, 0.0046), 0.016))
+        F.add(F.cap((0, -0.0850, 0.0170), (0, -0.1000, -0.0170), 0.0058, 0.0066), 0.011)
+        F.add(F.ell((0, -0.1010, -0.0232), (0.0080, 0.0088, 0.0076)), 0.009)
+        both(lambda s: F.add(F.ell((s * 0.0096, -0.0885, -0.0232), (0.0045, 0.0078, 0.0050)), 0.008))
     F.add(F.cap((0, -0.0795, 0.0200), (0, -0.0965, -0.0150), 0.0046, 0.0052), 0.013)
     F.add(F.ell((0, -0.0990, -0.0222), (0.0064, 0.0078, 0.0070)), 0.010)
     both(lambda s: F.add(F.ell((s * 0.0080, -0.0880, -0.0222), (0.0038, 0.0070, 0.0042)), 0.008))
@@ -520,8 +533,9 @@ def lady(old=0):
     # the mouth: full lips, a bow in the upper one
     lip = lambda X: -0.0620 + 0.0013 * np.cos(X * 190) - 0.6 * X * X    # noqa: E731
     w = np.exp(-(x / 0.0225) ** 4)
-    k_ = 0.72 if old else 1.0
+    k_ = 0.72 if old else 0.66 if lad else 1.0
     bow = 0.0009 * np.exp(-((ax - 0.0062) / 0.0035) ** 2) - 0.0008 * np.exp(-(x / 0.0026) ** 2)
+    bow = bow * (0.4 if lad else 1.0)
     for dz, r in ((0.0040, 0.0043 * k_), (-0.0050, 0.0054 * k_)):
         cy = -0.0895 + 11.0 * x * x + (0.0012 if dz > 0 else 0.0004)
         rr = (r + (bow if dz > 0 else 0)) * w
@@ -559,13 +573,17 @@ def lady(old=0):
     sock = np.exp(-((ax - 0.0305) / 0.021) ** 2 - ((z - 0.010) / 0.015) ** 2) * (y < -0.03)
     lips = np.exp(-((z - lip(np.minimum(ax, 0.022)) + 0.0006) / (0.0078 * k_ + 0.0008)) ** 4) * np.exp(-(ax / 0.0212) ** 6) * (y < -0.070)
     blush = 0.16 * g(0.0, -0.103, -0.021, 0.013) + 0.42 * g(0.043, -0.066, -0.026, 0.020) + 0.22 * g(0.077, 0.012, -0.010, 0.026)
-    col = np.stack([np.clip((0.30 if old else 0.16) * sock + 1.0 * inner, 0, 1), np.clip(blush + 0.74 * lips, 0, 1), inner * 1.0], 1)
-    save("ladyold" if old else "lady", v, f, dict(j=j, sm=sv, l=l, c=col))
+    col = np.stack([np.clip((0.30 if old else 0.16) * sock + 1.0 * inner, 0, 1), np.clip(blush + (0.74 if not lad else 0.40) * lips, 0, 1), inner * 1.0], 1)
+    save("deacon" if lad else "ladyold" if old else "lady", v, f, dict(j=j, sm=sv, l=l, c=col))
     print("lady", old, len(v))
 
 
 def ladyold():
     lady(1)
+
+
+def deacon():
+    lady(0, 1)
 
 
 def save(name, v, f, extra):

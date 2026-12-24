@@ -326,6 +326,8 @@ def _card(img, c, t, T, mode, k=1.0):
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     A = lambda v: int(v * k)    # noqa: E731
+    late = mode == "late"                                                       # answered long after it was asked, over the running picture
+    mode = "answer" if late else mode
     d.text((W / 2, 330), c["title"], font=F(76), fill=(250, 246, 238, A(255)), anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0, A(190)))
     if mode == "ask":
         left = T(c["id"] + "_e") - t
@@ -339,7 +341,8 @@ def _card(img, c, t, T, mode, k=1.0):
         slide = 1 - (1 - min(1, max(0, (t - T(c["id"]) - 0.08 * i) / 0.22))) ** 3 if mode == "ask" else 1
         x0, x1 = x0 - (1 - slide) * 500, x1 - (1 - slide) * 500
         bad, good = mode == "answer" and key in c["wrong"], mode == "answer" and key not in c["wrong"]
-        since = t - T(c["rewind"] + "_e")
+        since = t - T(c["late"][2 if bad else 3]) + (0.55 if good else 0.0) if late else t - T(c["rewind"] + "_e")
+        bad = bad and not (late and since < 0)
         gk = min(1, max(0, (since - 0.55) / 0.2)) if good else 0
         fill = (44, 10, 9, A(215)) if bad else (12 + int(24 * gk), 13 + int(62 * gk), 15 + int(22 * gk), A(218))
         line = (222, 62, 44, A(255)) if bad else (244, 240, 230, A(255)) if not good else (244 - int(130 * gk), 240 - int(14 * gk), 230 - int(110 * gk), A(255))
@@ -393,6 +396,8 @@ def _frame(i):
         elif ag <= t < ag + 0.9 or ce <= t < ce + 0.7:
             s = t - (ag if t >= ag else ce)
             tape = ("PLAY", "play", 1.0 if s < 0.6 else 0.0)
+        if c.get("late") and T(c["late"][0]) <= t < T(c["late"][1]):           # (from, until, wrong one struck out, right one lit)
+            card = (c, "late", min(1, (t - T(c["late"][0])) / 0.15, (T(c["late"][1]) - t) / 0.18))
     if a is None:
         a = _graded(i)
         if a is None:
@@ -400,7 +405,7 @@ def _frame(i):
     if ep.get("black_from") and t >= T(ep["black_from"]):
         a = a * 0
     if card:
-        a = a * (1 - 0.30 * card[2])
+        a = a * (1 - (0.12 if card[1] == "late" else 0.30) * card[2])
     img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
     if card:
         img = _card(img, card[0], t, T, card[1], card[2])
@@ -410,7 +415,7 @@ def _frame(i):
         ox = 70 + (int(3 * math.sin(i * 2.3)) if tape[1] == "rew" else 0)
         img.paste((0, 0, 0, 255), (ox + 5, 131), m)
         img.paste((236, 242, 236, 255), (ox, 126), m)
-    if not card and not (tape and tape[1] == "rew"):
+    if (not card or card[1] == "late") and not (tape and tape[1] == "rew"):
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         for c in g["caps"]:

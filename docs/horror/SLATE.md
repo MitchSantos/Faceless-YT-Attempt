@@ -571,3 +571,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "Every winter, you ask." She ties her own ribbon again, and the last picture is the first one.
 - **Colour rule**: dove grey, snow light and candlelight. The only green in the world is the ribbon.
 - **Comment question**: When did you know whose ribbon it was?
+
+## 43 He Can't Say My Name (story card, decision)
+
+- **Folklore**: Djákninn á Myrká, the Deacon of Dark River, one of Iceland's best known ghost stories, first printed in Konrad Maurer's collection in 1860 and then by Jón Árnason and Magnús Grímsson. A deacon at Myrká in the north of Iceland promises Guðrún across the river to fetch her for the Christmas feast. On the way home the ice breaks and he drowns; the weather keeps the news from her. On Christmas Eve there is a knock. She throws on her coat with only one arm in a sleeve and rides off with him. Crossing the river his hat slips and the moon shines on a bare white spot on the back of his head. He asks her whether she sees it, and he calls her Garún, because the dead cannot say God, and Guð is in her name. At the churchyard he asks her to wait by an open grave; she grabs the bell rope and rings, and he pulls at her coat and is gone, with the coat. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1), [Guide to Iceland](https://guidetoiceland.is/connect-with-locals/regina/the-deacon-of-dark-river---a-ghost-story), [The Reykjavík Grapevine](https://grapevine.is/icelandic-culture/2025/12/08/silent-night-unholy-night/), [Transparent Language](https://blogs.transparent.com/icelandic/?p=1740) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: told by you, Gudrun. The promise is for "the night of the dance", so it works on any night of the year. He covers his ears when a church bell rings far away. The next night there is a knock again (in the old story he haunts her afterwards).
+- **No gore**: a pale face, frozen hair, and one smooth white spot of bone under the hat. The grave is dark and empty, and nobody is seen in the river.
+- **Hook**: a man in the snow, calling a name that is almost yours. "That's not your name."
+- **Choice 1**: your coat? "Put on the other sleeve" or "no time, just go". There is no answer for eighty seconds, only "Remember what you picked." At the grave he holds your coat, and only the empty sleeve lets go of you.
+- **Choice 2**: what do you do? "Run" (wrong: a long dress, deep snow, and he has a horse) or "ring the bell" (right: he could not bear the bell on the way).
+- **Fair clues**: alive, he says Gudrun; only your breath smokes at night (his and his horse's smoke in the daytime); frost on his gloves and in his hair; he covers his ears at the bell; the river broke open the week he rode home.
+- **The loop**: the last knock is on the door that stands open in the first picture.
+- **Colour rule**: silver-blue night and blacks; your coat is the only red thing on the ride; lamp light only at the farm.
+- **Comment question**: both sleeves or one? Be honest.

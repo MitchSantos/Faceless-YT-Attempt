@@ -159,6 +159,9 @@ def main(slug):
             add(a + k, tick, 0.10 + 0.018 * k, 0.42 + 0.16 * (k % 2))
             if k >= 3:
                 add(a + k + 0.5, tick, 0.09)
+        if c.get("late"):                                       # nothing runs backwards: the answer comes much later
+            add(T(c["late"][2]), clunk, 0.42), add(T(c["late"][3]), clunk, 0.30)
+            continue
         # the wrong branch, backwards: read the finished mix from its end to its start on the same curve as the picture
         L = int((r1 - r0) * SR)
         q = np.arange(L) / L
