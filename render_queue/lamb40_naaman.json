@@ -1,12 +1,1 @@
-{
- "script": "../lamb/eps/naaman",
- "overlay": "../lamb/eps/naaman",
- "frames": 2050,
- "end": 85.43,
- "res": "720x1280",
- "samples": 16,
- "chunks": 20,
- "out": "littlelamb_40_naaman.mp4",
- "music": "assets/lamb/naaman_music.mp3",
- "rev": 1
-}
+{"script": "../lamb/eps/naaman", "overlay": "../lamb/eps/naaman", "frames": 2050, "end": 85.43, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_40_naaman.mp4", "music": "assets/lamb/naaman_music.mp3", "rev": 2}
