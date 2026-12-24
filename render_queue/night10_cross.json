@@ -1,12 +1,1 @@
-{
- "script": "../horror/eps/cross",
- "overlay": "../horror/eps/cross",
- "frames": 2911,
- "end": 121.3,
- "res": "720x1280",
- "samples": 12,
- "chunks": 36,
- "out": "nightmare_10_crossroads.mp4",
- "music": "assets/horror/cross_bed.mp3",
- "rev": 1
-}
+{"script": "../horror/eps/cross", "overlay": "../horror/eps/cross", "frames": 2911, "end": 121.3, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_10_crossroads.mp4", "music": "assets/horror/cross_bed.mp3", "rev": 2}
