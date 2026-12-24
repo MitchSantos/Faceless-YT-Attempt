@@ -1110,6 +1110,86 @@ def clay_crack(secs=1.8, seed=12, m=26):
     return inside(x, 0.22, 3400, 0.22, 9)
 
 
+def keys_jingle(secs=1.6, seed=31, n=34, heavy=1.0):
+    """A big ring of old keys that is set down or shaken once: brass against iron, and it settles."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    for k in range(n):
+        at = 0.01 + (secs - 0.5) * (k / n) ** 1.7 + 0.02 * r.random()
+        f = 1500 + 3300 * r.random()
+        put(x, modes([(f, 1.0, 26 + 22 * r.random()), (f * 1.83, 0.55, 40), (f * 2.71, 0.30, 60), (f * 0.31 * heavy, 0.35, 70)], 0.35, 0.95 * (1 - 0.75 * k / n) * (0.35 + 0.65 * r.random()), 0.12, seed + 3 * k), at)
+    return inside(x, 0.30, 4200, 0.24, 8)
+
+
+def key_lock(secs=1.7, seed=6):
+    """A small key finds its way into an old iron lock, turns, and the bolt goes back."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(seed)
+    for k, (at, g) in enumerate(((0.02, 0.25), (0.11, 0.35), (0.17, 0.20), (0.24, 0.45))):
+        put(x, modes([(2900 + 700 * r.random(), 1, 90), (1240, 0.5, 80), (410, 0.4, 70)], 0.2, g, 0.5, seed + k), at)
+    for k in range(9):                                          # the wards
+        put(x, modes([(1700 + 900 * r.random(), 1, 160), (620, 0.6, 120)], 0.1, 0.16 + 0.10 * r.random(), 0.6, 60 + k), 0.72 + 0.034 * k)
+    put(x, modes([(165, 1.0, 26), (392, 0.7, 38), (980, 0.45, 60), (2150, 0.22, 90)], 0.6, 1.0, 0.55, 77), 1.06)
+    put(x, modes([(210, 0.6, 34), (1330, 0.35, 70)], 0.4, 0.45, 0.3, 78), 1.15)
+    return inside(x, 0.45, 2500, 0.32, 12)
+
+
+def door_three(secs=2.0, step=0.34):
+    """Three knocks on a small thick door, from the other side of it."""
+    x = np.zeros(int(SR * secs))
+    for k, g in enumerate((0.85, 0.92, 1.0)):
+        put(x, modes([(104, 1.0, 22), (171, 0.8, 27), (268, 0.55, 36), (455, 0.25, 55), (760, 0.10, 80)], 0.6, g, 0.10, 90 + k), 0.004 + step * k)
+        put(x, modes([(1850, 0.5, 120), (2700, 0.3, 150)], 0.12, 0.10 * g, 0.2, 95 + k), 0.012 + step * k)         # the lock rattles
+    return inside(np.tanh(1.4 * x) / 1.4, 0.75, 1500, 0.38, 14)
+
+
+def clock_room(secs=8.0):
+    """Twenty clocks that agree about the hour and not about the second."""
+    n = int(SR * secs)
+    r = np.random.default_rng(44)
+    x = np.zeros(n)
+    for c in range(20):
+        beat, f, g = r.choice((0.25, 0.4, 0.5, 1.0)), 900 + 2600 * r.random(), 0.12 + 0.35 * r.random()
+        if beat == 1.0:
+            f, g = 420 + 260 * r.random(), 0.9
+        for k, at in enumerate(np.arange(beat * r.random(), secs - 0.12, beat)):
+            put(x, modes([(f * (1.0 if k % 2 else 0.86), 1, 120), (f * 2.3, 0.4, 200), (f * 0.4, 0.4, 90)], 0.10, g, 0.5, 200 + c), at)
+    y = inside(x, 0.40, 3000, 0.30, 15)
+    return y
+
+
+def pool_vault(secs=9.0):
+    """Still water under a stone vault: a lap at the edge now and then, and drops with a long answer."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.05 * band(r.normal(size=n), 120, 480) * (1 + 0.5 * np.sin(2 * np.pi * 0.31 * t))
+        for _ in range(int(3.2 * secs)):
+            a = r.random() * (secs + 0.7)
+            f, d = 260 + 420 * r.random(), 0.16
+            q = np.arange(int(d * SR)) / SR
+            put(x, np.sin(2 * np.pi * f * q * (1 + 2.6 * q)) * np.sin(np.pi * q / d) ** 1.5, a, 0.10 + 0.14 * r.random())
+        for _ in range(int(0.55 * secs)):
+            a, f = r.random() * (secs + 0.6), 900 + 900 * r.random()
+            q = np.arange(int(0.09 * SR)) / SR
+            put(x, np.sin(2 * np.pi * f * q * (1 + 5 * q)) * np.exp(-q * 48), a, 0.55)
+        m = int(SR * 2.2)
+        h = lfilter([0.35], [1, -0.65], r.normal(size=m)) * np.exp(-np.arange(m) / SR * 2.6)
+        return x + 0.55 * fftconvolve(x, h / np.sqrt((h ** 2).sum()))[: n]
+    return loop(wide(one, (61, 62)))
+
+
+def sponge_rub(secs=3.0, rate=2.47):
+    """A wet sponge on metal, in quick small circles."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(71)
+    e = 0.35 + 0.65 * np.abs(np.sin(2 * np.pi * rate * t)) ** 1.3
+    x = e * (0.5 * band(r.normal(size=n), 700, 2600) + 0.35 * band(r.normal(size=n), 2600, 6500))
+    x += 0.05 * e ** 3 * np.sin(2 * np.pi * np.cumsum(1500 + 420 * np.sin(2 * np.pi * rate * t)) / SR)
+    return inside(x, 0.16, 3600, 0.20, 16)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1131,13 +1211,14 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+HOOKSET = dict(keys_jingle=(keys_jingle, 0.62), keys_small=(lambda: keys_jingle(0.9, 37, 9), 0.50), key_lock=(key_lock, 0.72), door_three=(door_three, 0.85), clock_room=(clock_room, 0.55), pool_vault=(pool_vault, 0.60), sponge_rub=(sponge_rub, 0.50))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

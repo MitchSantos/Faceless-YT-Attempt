@@ -487,3 +487,14 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last picture is the first one, to the centimetre. "There's a tree. With a red scarf on it." "You've passed this tree before."
 - **Colour rule**: honey light, moss and rust. The scarf is the only red thing in the film.
 - **Comment question**: How would you get out?
+
+## 36 Open Any Door You Like. Just Not That One (story card, told)
+
+- **Folklore**: Bluebeard, written down by Charles Perrault in 1697. A rich man with a frightening beard hands over every key of the house and forbids the smallest one. She opens the door, the key falls, and the stain on it cannot be washed off: scrubbed away on one side, it comes back on the other. He comes home early and asks for his keys. Folklorists file it as ATU 312; the English cousin is Mr. Fox. Sources: https://en.wikipedia.org/wiki/Bluebeard, https://mdpi.com/2076-0787/13/6/160, https://www.folklore.ee/Folklore/vol92/demir.pdf
+- **Ours**: the house-sitter instead of a wife, the nightly message, the seven hooks with names, the pricked thumb (the whole stain is one drop, there is nothing else in that room), the knocking.
+- **No gore**: nobody is hurt on screen, no bodies. One drop on one key. The people behind the door are alive, tired and polite.
+- **Hook**: he holds out the keys and points back at a small blue door with light under it. "Open any door you like. Just not that one." Then somebody knocks from the other side. "Old pipes."
+- **Fair clues**: two feet stand in the light under the small door in the first seconds and step aside. The phone greets "Sam". The seventh label says SAM. Every clock stands at nine, when the message comes.
+- **The loop**: the last picture is the keyhole from the inside: he holds out the keys to somebody new and points at us. "The second he stops talking, I'm going to knock." The video starts again, he stops talking, and we hear the knock.
+- **Colour rule**: petrol blue and old brass. The drop is the only red thing in the film.
+- **Comment question**: Would you have used the small key?

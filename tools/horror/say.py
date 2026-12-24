@@ -52,6 +52,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "lift": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.52, "similarity_boost": 0.8, "style": 0.12, "speed": 0.82}),       # a polite young neighbour who has asked this many times
           "bro": ("cjVigY5qzO86Huf0OWal", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.42, "speed": 0.92}),         # your brother, calling between the trees
           "bro2": ("cjVigY5qzO86Huf0OWal", {"stability": 0.55, "similarity_boost": 0.8, "style": 0.15, "speed": 0.76}),        # the same voice, from much too high up
+          "host": ("onwK4e9ZLuTAKqWW03F9", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.30, "speed": 0.82}),        # rich, polite, never in a hurry
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
 FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f=520,treble=g=7:f=5200,aecho=0.9:0.30:9|17:0.16|0.10,acompressor=threshold=0.08:ratio=3,volume=1.05",
@@ -84,6 +85,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "yuki": "highpass=f=170,treble=g=5:f=6000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.38:41|83|167:0.20|0.14|0.09,volume=1.30",
       "bro": "highpass=f=230,lowpass=f=5200,aecho=0.85:0.5:150|320|560:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "bro2": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=80,aecho=0.88:0.6:90|210|400:0.34|0.24|0.15,acompressor=threshold=0.1:ratio=3,volume=1.50",
+      "host": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=80,bass=g=2:f=160,aecho=0.9:0.34:31|67|118:0.16|0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "kalli": "asetrate=44100*1.22,aresample=44100,atempo=0.819672,highpass=f=170,treble=g=3:f=4200,aecho=0.9:0.4:13|27:0.22|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}
