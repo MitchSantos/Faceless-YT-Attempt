@@ -187,7 +187,7 @@ def animate(st, f):
         wk = w == "wake"
         sh = 0.0 if wk else (0.012 * S(31 * t) * S(7 * t) if t > T("one-0.2") else 0.004 * S(26 * t) * S(3 * t))
         hut.update(open_=1.0 if wk else 0.012 + abs(sh), snow=1.0 if wk else 0.0, light=0.55 if wk else 0.9)
-        fill(st, 0, (HU - 0.9, -1.4, 1.5), (HU + 0.5, -0.5, 0.2), 0.8, 7.0 if wk else 17.0, (0.50, 0.68, 1.0))
+        fill(st, 0, (HU - 0.9, -1.4, 1.5), (HU + 0.5, -0.5, 0.2), 0.8, 7.0 if wk else 42.0, (0.50, 0.68, 1.0))
         if wk:
             a = T("open-0.35")
             q = ease(t, a - 0.45, a) * (1 - ease(t, a + 0.10, a + 1.0))
