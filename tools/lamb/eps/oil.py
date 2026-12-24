@@ -78,6 +78,8 @@ def oil(st, t):
     T, V, bpy = st.T, stage.Vector, stage.bpy
     if not hasattr(st, "O"):
         st.O = {n: next(o for o in st.family(st.A[n]["root"]) if "_oil" in o.name) for n in POTS}
+        st.home = next(o for o in bpy.data.objects if o.name.startswith("openhouse") and o.parent is None)
+    st.home.scale.z = 1.12 if T("b8-0.08") <= t < T("b9-0.10") or T("b10-0.10") <= t < T("b11-0.12") else 1.0     # she is up on the stool: room for her head
     lvl, on = {n: 0.0 for n in POTS}, None
     for n, a in FULL.items():
         lvl[n] = 1.0 if t >= T(a) else 0.0
@@ -199,7 +201,7 @@ EP = dict(
         ("m:little-0.32", "stool", dict(vis=0.0), 0.04), *mom("m:little-0.32", HX, 0.40, arms=(-1.18, -0.16), head=(0.34, 0, 0), joy=0.3), *jar("m:little-0.32", "mom.robe", y=-0.40, z=0.66), *b1("m:little-0.32", HX - 0.55, 0.12, 0.9, head=(0.15, 0, 0)), *b2("m:little-0.32", HX + 0.50, 0.10, -0.9, head=(0.0, 0, 0)), ("m:little-0.32", "glow", dict(x=HX, y=0.15, z=0.98, s=0.8, lit=0.10), 1.0), ("m:full-0.1", "mom", dict(joy=1.0, head=(0.05, 0, 0)), 0.45), ("m:full+0.1", "b1", dict(joy=1.0), 0.4), ("m:full+0.2", "b2", dict(joy=1.0, head=(-0.15, 0, 0)), 0.4),
         # another one!
         ("b8-0.08", "glow", dict(s=0.02, lit=0.0), 0.04), *room("b8-0.08", BACK, big=(-0.765, 0.36), v1=(-0.30, -0.10), v2=(-0.62, -0.34), v11=(-1.90, 0.62)), ("b8-0.08", "step", dict(vis=1.0, x=-1.41, y=0.14), 0.04), ("b8-0.08", "big", dict(rz=1.05), 0.04), *mom("b8-0.08", -1.41, 0.14, PI2, z=0.636, armR=(-1.68, 0.02), armL=(-0.3, 0.2), head=(0.20, 0, 0), joy=1.0), *jar("b8-0.08", "mom.R", rz=PI2, rx=1.45), ("m:another-0.35", "mom", dict(armL=(1.20, 0.32), head=(0.05, 0, -1.05)), 0.35), ("m:another+0.35", "mom", dict(armL=(0.80, 0.36)), 0.2), ("m:another+0.6", "mom", dict(armL=(1.20, 0.32)), 0.2), ("m:another+0.8", "mom", dict(armL=(0.80, 0.36)), 0.2),
-        *b1("b8-0.08", -2.02, -0.30, 0.6, head=(-0.1, 0, 0.3)), *b2("b8-0.08", -2.38, 0.02, 0.8, head=(-0.1, 0, 0.3)), ("m:another+0.5", "b1", dict(head=(0, 0, 0.9)), 0.4), ("m:another+0.8", "b2", dict(head=(0, 0, -0.6)), 0.4),
+        *b1("b8-0.08", -2.02, -0.30, 0.6, head=(-0.1, 0, 0.3)), *off("b8-0.08", "b2"), ("m:another+0.5", "b1", dict(head=(0, 0, 0.9)), 0.4),
         # there aren't any more
         *b1("b9-0.10", -2.04, -0.22, 0.35, sad=0.5, head=(-0.12, 0, 0.35)), *b2("b9-0.10", -1.50, -0.22, 0.10, sad=0.5, head=(-0.10, 0, 0.5)), *room("b9-0.10", v6=(-2.40, 0.62), v7=(-1.94, 0.72), v12=(-1.52, 0.70), v5=(-1.14, 0.50), v9=(-2.42, 0.06), v1=(-0.96, -0.06), v4=(-2.48, -0.40), v11=(-1.12, -0.42)), *off("b9-0.10", "mom"), ("b9-0.10", "step", dict(vis=0.0), 0.04), *jar("b9-0.10", None), ("m:mom+0.45", "b1", dict(head=(0.05, 0, -0.6)), 0.4), ("m:mom+0.95", "b1", dict(head=(-0.05, 0, 0.35)), 0.4), ("m:more-0.55", "b1", dict(arms=(-0.75, 0.90)), 0.35), ("m:more-0.40", "b2", dict(arms=(-0.75, 0.90), head=(-0.05, 0, 0.1)), 0.35),
         # plip

@@ -1,1 +1,1 @@
-{"script": "../lamb/eps/oil", "overlay": "../lamb/eps/oil", "frames": 2252, "end": 93.83, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_34_oil.mp4", "music": "assets/lamb/oil_music.mp3", "rev": 2}
+{"script": "../lamb/eps/oil", "overlay": "../lamb/eps/oil", "frames": 2252, "end": 93.83, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_34_oil_v2.mp4", "music": "assets/lamb/oil_music.mp3", "rev": 2, "only": ["1508-1533", "1534-1559", "1560-1583", "1655-1682", "1683-1710", "1711-1737"], "from_run": "51507220932"}

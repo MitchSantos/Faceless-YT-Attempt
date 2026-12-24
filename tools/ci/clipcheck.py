@@ -66,6 +66,12 @@ def tree(o):
     return out
 
 
+def thin(v):
+    """How thick a flat board, wall or roof is (0.0 for anything that is not a big flat thing)."""
+    e = sorted(v.max(0) - v.min(0))
+    return float(e[0]) if e[0] < 0.16 and e[1] > 0.45 else 0.0
+
+
 dg = bpy.context.evaluated_depsgraph_get()
 parts = {}
 for name, root in groups.items():
@@ -79,7 +85,7 @@ for name, root in groups.items():
         v = np.empty(len(me.vertices) * 3, np.float32)
         me.vertices.foreach_get("co", v)
         v = v.reshape(-1, 3)
-        ps.append((o, v, [tuple(p.vertices) for p in me.polygons], v if len(v) < 700 else v[:: max(1, len(v) // 700)]))
+        ps.append((o, v, [tuple(p.vertices) for p in me.polygons], v if len(v) < 700 else v[:: max(1, len(v) // 700)], thin(v)))
     parts[name] = ps
 ok = {frozenset(p) for p in EP.get("clip_ok", []) if "*" not in p}
 star = {x for p in EP.get("clip_ok", []) if "*" in p for x in p if x != "*"}
@@ -89,12 +95,12 @@ names = [n for n in parts if n not in soft and n not in star and parts[n]]
 
 def world(name):
     out = []
-    for o, v, f, few in parts[name]:
+    for o, v, f, few, th in parts[name]:
         m = np.array(o.matrix_world, np.float32)
         if abs(np.linalg.det(m[:3, :3])) < 1e-7 or o.hide_render:
             continue
         w = v @ m[:3, :3].T + m[:3, 3]
-        out.append(dict(o=o, w=w, f=f, few=few @ m[:3, :3].T + m[:3, 3], lo=w.min(0), hi=w.max(0), bvh=None))
+        out.append(dict(o=o, w=w, f=f, few=few @ m[:3, :3].T + m[:3, 3], lo=w.min(0), hi=w.max(0), bvh=None, th=th))
     return out
 
 
@@ -111,6 +117,18 @@ def depth(a, b):
         if q is not None and (Vector(p) - q).dot(n) < 0 and d > best:
             best, at = d, Vector(p)
     return best, at
+
+
+def through(a, b):
+    """Does a stick out on both sides of the flat board b?"""
+    m = np.array(b["o"].matrix_world, np.float32)
+    k = (a["w"] - m[:3, 3]) @ np.linalg.inv(m[:3, :3]).T
+    c = (b["w"] - m[:3, 3]) @ np.linalg.inv(m[:3, :3]).T
+    lo, hi = c.min(0), c.max(0)
+    i = int(np.argmin(hi - lo))
+    j = [x for x in range(3) if x != i]
+    k = k[((k[:, j] > lo[j]) & (k[:, j] < hi[j])).all(1)]
+    return len(k) > 0 and k[:, i].min() < lo[i] - 0.01 and k[:, i].max() > hi[i] + 0.01
 
 
 def shot(t):
@@ -138,7 +156,8 @@ for t in np.arange(t0, t1, A.step):
                         continue
                     for p, q in ((x, y), (y, x)):
                         d, at = depth(p, q)
-                        if d < A.min:
+                        slab = q["th"] and d > 0.3 * q["th"] and through(p, q)       # a head in a ceiling: never deep, but out at the other side
+                        if d < A.min and not slab:
                             continue
                         c = world_to_camera_view(sc, sc.camera, at)
                         if not (-0.05 < c.x < 1.05 and -0.05 < c.y < 1.05 and c.z > 0):
