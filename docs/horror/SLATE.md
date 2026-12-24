@@ -511,3 +511,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the thread around your ankle goes out under the door, and somebody pulls. The first picture is the envelope with its thread.
 - **Colour rule**: sea green and lamplight. Only the envelope, the thread and the bride are red.
 - **Comment question**: Would you have picked it up?
+
+## 38 The Hotel Says My Mother Was Never Here (story card, told)
+
+- **Folklore**: the vanishing hotel room, a legend printed since the 1890s. A mother and her daughter stop at a Paris hotel during a World's Fair (1889 or 1900, depending on who tells it). The mother falls ill, the hotel doctor sends the daughter across the city for medicine, and when she is back everybody swears that she came alone; the room has other wallpaper. The usual ending: the mother had the plague, and the city was full of visitors who must not hear of it. Quote Investigator found an early printed version by Nancy Vincent McClelland; Alexander Woollcott retold it in While Rome Burns (1934). No real case was ever found. Sources: https://en.wikipedia.org/wiki/Vanishing_Hotel_Room, https://quoteinvestigator.com/2010/09/14/vanishing-lady/, https://www.snopes.com/horrors/ghosts/hotel.asp, https://strangehistory.net/2017/12/09/victorian-urban-legend-lady-vanishes
+- **Said as belief**: "People will tell you it was the plague." The Paris World's Fairs of 1855, 1867, 1878 and 1889 are real dates.
+- **Ours**: a son instead of a daughter, the room number, the older papers under the new one with the years in pencil, the page of the register, the last picture.
+- **No gore**: nobody is hurt on screen. A hand pushes against a wall from behind; that is all.
+- **Hook**: a very polite clerk with folded hands. "The hotel says my mother was never here."
+- **Fair clues**: the hook of 342 on the key board is empty in the first picture. The doctor's note says "Retenez-le quatre heures" (keep him for four hours). The paperhangers carry blue rolls, and scraps of roses in the pail. The register jumps from 341 to 343. The corridor wears the striped paper of 1867.
+- **The loop**: "And now the hotel says I was never here, either." The first picture is the clerk again.
+- **Colour rule**: rose belongs to her, blue is the lie.
+- **Comment question**: What did the doctor write on that note?

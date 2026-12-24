@@ -1260,6 +1260,110 @@ def broom_tile(secs=2.6):
     return inside(x, 0.35, 3600, 0.22, 28)
 
 
+def desk_bell(secs=2.6):
+    """The bell on a hotel counter, pressed once: bright, clean, a long shine."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(2093, 1.0, 3.4), (2101, 0.6, 3.0), (4310, 0.55, 5.5), (7050, 0.30, 9), (10400, 0.14, 15), (1046, 0.10, 6)], secs - 0.1, 0.8, 0.10, 301), 0.030)
+    put(x, modes([(420, 1, 90), (980, 0.6, 130), (3100, 0.4, 200)], 0.06, 0.40, 0.5, 302), 0.004)
+    return inside(x, 0.70, 5200, 0.22, 31)
+
+
+def coach(secs=9.0):
+    """Inside a closed cab: two horses at a trot on cobbles, iron tyres, leather straps, a loose pane."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(311)
+    x = 0.55 * band(r.normal(size=n), 60, 300) * (1 + 0.5 * band(r.normal(size=n), 3, 12) * 5) + 0.10 * band(r.normal(size=n), 900, 2600) * (0.6 + 0.4 * np.abs(band(r.normal(size=n), 8, 30)) * 8)
+    k, at = 0, 0.01
+    while at < secs - 0.12:                                     # a trot: pairs of hooves
+        for h, o in ((0, 0.0), (1, 0.115)):
+            f = (820, 700)[h] * (1 + 0.06 * r.normal())
+            put(x, modes([(f, 1, 60), (f * 1.62, 0.7, 80), (f * 2.7, 0.35, 120), (190, 0.6, 40)], 0.14, 0.40 + 0.16 * r.random(), 0.5, int(r.integers(1e6))), min(at + o + 0.012 * r.random(), secs - 0.15))
+        k += 1
+        at = 0.01 + 0.375 * k
+    for _ in range(26):                                         # wheels over the joints, the pane in its frame
+        a = r.uniform(0.0, secs - 0.2)
+        put(x, modes([(95, 1, 28), (170, 0.7, 36), (410, 0.3, 60)], 0.18, 0.55 * r.random() + 0.2, 0.3, int(r.integers(1e6))), a)
+        put(x, modes([(2700, 1, 150), (4100, 0.6, 190)], 0.05, 0.10 * r.random(), 0.7, int(r.integers(1e6))), a + 0.03)
+    for a, f0 in ((1.4, 290), (3.9, 240), (6.3, 330)):
+        q = np.arange(int(0.5 * SR)) / SR
+        cl = np.maximum(0, np.cos(2 * np.pi * np.cumsum(46 + 24 * q / 0.5 + 5 * np.sin(31 * q)) / SR)) ** 30
+        put(x, sosfilt(butter(2, (f0, f0 * 5), "band", fs=SR, output="sos"), cl) * np.sin(np.pi * q / 0.5) ** 0.7, a, 0.30)
+    x = sosfilt(butter(2, 5200, "low", fs=SR, output="sos"), x)
+    return loop(inside(x, 0.12, 2600, 0.25, 32), 0.75)
+
+
+def wall_rip(secs=1.9):
+    """Fresh, wet wallpaper comes off in one long strip: a thick zip with a smack of paste at the end."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(321)
+    e = np.clip(t / 0.05, 0, 1) * np.clip((1.12 - t) / 0.12, 0, 1) * (0.55 + 0.45 * np.sin(np.pi * np.clip(t / 1.1, 0, 1)))
+    ph = np.cumsum(70 + 85 * np.clip(t / 1.1, 0, 1) + 26 * band(r.normal(size=n), 2, 14) * 3) / SR                    # the paper lets go in steps
+    st = np.abs(np.sin(np.pi * ph)) ** 6
+    x = e * ((0.25 + 0.95 * st) * band(r.normal(size=n), 700, 3400) + 0.45 * st * band(r.normal(size=n), 3400, 8000) + 0.35 * st * band(r.normal(size=n), 180, 700))
+    put(x, modes([(150, 1, 30), (310, 0.7, 40), (720, 0.4, 70)], 0.2, 0.55, 0.9, 322), 1.12)
+    for a in (1.17, 1.26, 1.40):
+        put(x, modes([(900 + 500 * r.random(), 1, 160), (2100, 0.5, 220)], 0.05, 0.22, 0.8, int(r.integers(1e6))), a)
+    return inside(np.tanh(1.4 * x) / 1.4, 0.35, 3800, 0.18, 33)
+
+
+def page_rip(secs=1.5):
+    """A page leaves a big book: a dry, slow tear, then the sheet shakes once."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(331)
+    e = np.clip(t / 0.02, 0, 1) * np.clip((0.86 - t) / 0.05, 0, 1) * (0.45 + 0.55 * np.clip(t / 0.8, 0, 1) ** 1.5)
+    st = np.abs(np.sin(np.pi * np.cumsum(95 + 130 * np.clip(t / 0.85, 0, 1)) / SR)) ** 8
+    x = e * (0.25 + st) * (0.8 * band(r.normal(size=n), 1600, 5200) + 0.7 * band(r.normal(size=n), 5200, 12000))
+    f = np.exp(-((t - 1.02) / 0.05) ** 2) + 0.6 * np.exp(-((t - 1.16) / 0.05) ** 2)
+    x += 0.5 * f * band(r.normal(size=n), 300, 4200)
+    return inside(x, 0.45, 4600, 0.20, 34)
+
+
+def palm_wet(secs=1.2):
+    """A palm on a wall that should be dry: a soft slap, then it sticks a little and lets go."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(341)
+    x = np.zeros(n)
+    put(x, modes([(120, 1, 28), (260, 0.6, 40)], 0.2, 0.55, 0.5, 342), 0.02)
+    for _ in range(46):
+        a = 0.60 + 0.22 * r.random() ** 0.8
+        f = 500 + 1500 * r.random()
+        q = np.arange(int(0.018 * SR)) / SR
+        put(x, np.sin(2 * np.pi * f * q * (1 + 18 * q)) * np.exp(-q * 230), a, 0.10 + 0.22 * r.random())
+    x += 0.20 * np.exp(-((t - 0.70) / 0.09) ** 2) * band(r.normal(size=n), 900, 4200)
+    return inside(x, 0.30, 3600, 0.16, 35)
+
+
+def wall_push(secs=3.2):
+    """Paper pushed out from behind: it creaks, stretches, and a little plaster runs down inside."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(351)
+    u = np.clip(t / 1.7, 0, 1)
+    x = 0.10 * np.sin(np.pi * np.clip(t / 2.2, 0, 1)) * band(r.normal(size=n), 700, 3600) * (1 + 1.4 * np.abs(band(r.normal(size=n), 5, 28)) * 6)
+    cl = np.maximum(0, np.cos(2 * np.pi * np.cumsum(24 + 46 * u + 7 * np.sin(9 * t)) / SR)) ** 36
+    x += 0.95 * sosfilt(butter(2, (330, 1900), "band", fs=SR, output="sos"), cl) * np.sin(np.pi * np.clip(t / 2.0, 0, 1)) ** 0.8
+    for _ in range(90):
+        a = 0.9 + 2.0 * r.random()
+        put(x, modes([(1500 + 2600 * r.random(), 1, 380), (4300, 0.5, 500)], 0.02, 0.03 + 0.10 * r.random() ** 2, 0.7, int(r.integers(1e6))), a)
+    return inside(x, 0.40, 3000, 0.22, 36)
+
+
+def hall_run(secs=3.0):
+    """Shoes that run on a carpet and then on a marble floor."""
+    x = np.zeros(int(SR * secs))
+    for k in range(9):
+        a = 0.02 + 0.285 * k
+        hard = k > 5
+        put(x, modes([(92, 1, 34), (185, 0.7, 44), (340, 0.3, 60)], 0.2, 0.75, 0.4, 360 + k), a)
+        if hard:
+            put(x, modes([(1250, 1, 95), (2300, 0.7, 130), (3900, 0.3, 170)], 0.08, 0.55, 0.6, 380 + k), a + 0.004)
+    return inside(x, 0.80, 3400, 0.26, 37)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1281,6 +1385,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+HOTELSET = dict(desk_bell=(desk_bell, 0.55), coach=(coach, 0.65), wall_rip=(wall_rip, 0.80), page_rip=(page_rip, 0.72), palm_wet=(palm_wet, 0.62), wall_push=(wall_push, 0.70), hall_run=(hall_run, 0.72))
 PAPERSET = dict(steel_three=(steel_three, 0.85), env_slide=(env_slide, 0.62), paper_bride=(paper_bride, 0.80), thread_pull=(thread_pull, 0.75), broom_tile=(broom_tile, 0.60))
 HOOKSET = dict(keys_jingle=(keys_jingle, 0.62), keys_small=(lambda: keys_jingle(0.9, 37, 9), 0.50), key_lock=(key_lock, 0.72), door_three=(door_three, 0.85), clock_room=(clock_room, 0.55), pool_vault=(pool_vault, 0.60), sponge_rub=(sponge_rub, 0.50))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
@@ -1289,7 +1394,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

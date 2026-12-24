@@ -27,7 +27,7 @@ tr, rot = Matrix.Translation, Matrix.Rotation
 CX, RX, WX, VX = 40.0, 80.0, 120.0, 160.0                       # corridor, room, wall, cab; the desk is at 0
 ROOT = Path(__file__).resolve().parents[2]
 SERIF, HAND = str(ROOT / "assets/fonts/Lora-Bold.ttf"), str(ROOT / "assets/fonts/HomemadeApple.ttf")
-KEY = Vector((0.27, 1.700, 1.835))                              # the hook of 342
+KEY = Vector((0.27, 1.700, 1.788))                              # the hook of 342
 CT = 1.06                                                       # top of the counter
 DOORS = (-0.35, 1.55, 3.45)                                     # y of the doors 340, 342, 344
 TILE = 0.62                                                     # metres of one repeat of a wallpaper
@@ -41,7 +41,7 @@ def paper(name, kind, wet=0.80, back=(0.60, 0.55, 0.46)):
     nt = m.node_tree
     b, N, ln = nt.nodes["Principled BSDF"], (lambda q: nt.nodes.new("ShaderNode" + q)), nt.links.new
     tx, ge, mx = N("TexImage"), N("NewGeometry"), N("MixRGB")
-    tx.image, tx.extension = bpy.data.images.load(str(ROOT / f"assets/horror/wp_{kind}.jpg"), check_existing=True), "REPEAT"
+    tx.image, tx.extension = bpy.data.images.load(str(ROOT / f"assets/horror/{kind}.jpg"), check_existing=True), "REPEAT"
     mx.inputs[2].default_value = (*back, 1)
     ln(ge.outputs["Backfacing"], mx.inputs[0]), ln(tx.outputs[0], mx.inputs[1]), ln(mx.outputs[0], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = wet, 0.35
@@ -69,24 +69,25 @@ def sheet(name, P, UV, m, par=None):
 def wall(name, a, b, z0, z1, m, par=None):
     """A papered wall from a to b (floor points). Its front looks to the left of a -> b."""
     L = math.hypot(b[0] - a[0], b[1] - a[1])
-    return sheet(name, [[(*a, z0), (*b, z0)], [(*a, z1), (*b, z1)]], [[(0, z0 / TILE), (L / TILE, z0 / TILE)], [(0, z1 / TILE), (L / TILE, z1 / TILE)]], m, par)
+    return sheet(name, [[(*b, z0), (*a, z0)], [(*b, z1), (*a, z1)]], [[(L / TILE, z0 / TILE), (0, z0 / TILE)], [(L / TILE, z1 / TILE), (0, z1 / TILE)]], m, par)
 
 
 def mats():
     m = A.mats()
     g, n, wood = Q.gloss, D.mat, E._straw
     m.update(
-        roses=paper("p_roses", "roses"), bluep=paper("p_blue", "blue"), rosesw=paper("p_rosesw", "roses", 0.42), bluew=paper("p_bluew", "blue", 0.16), green=paper("p_green", "green"), stripes=paper("p_stripes", "stripes"), birds=paper("p_birds", "birds"),
-        mah=g(wood("p_mah", (0.185, 0.060, 0.030), (0.082, 0.024, 0.013), (26.0, 1.6, 26.0)), 0.16, 0.6), mahz=g(wood("p_mahz", (0.185, 0.060, 0.030), (0.082, 0.024, 0.013), (26.0, 26.0, 1.6)), 0.18, 0.55), walnut=g(wood("p_wal", (0.075, 0.042, 0.026), (0.034, 0.019, 0.012), (26.0, 1.6, 26.0)), 0.25, 0.45),
+        recipe=paper("p_recm", "recipe", 0.9, (0.70, 0.66, 0.55)), regr=paper("p_regr", "register", 0.85), regl=paper("p_regl", "register_l", 0.85),
+        roses=paper("p_roses", "wp_roses"), bluep=paper("p_blue", "wp_blue"), rosesw=paper("p_rosesw", "wp_roses", 0.42), bluew=paper("p_bluew", "wp_blue", 0.16), green=paper("p_green", "wp_green"), stripes=paper("p_stripes", "wp_stripes"), birds=paper("p_birds", "wp_birds"),
+        mah=g(wood("p_mah", (0.112, 0.042, 0.027), (0.056, 0.020, 0.013), (18.0, 1.0, 18.0)), 0.16, 0.6), mahz=g(wood("p_mahz", (0.112, 0.042, 0.027), (0.056, 0.020, 0.013), (18.0, 18.0, 1.0)), 0.18, 0.55), walnut=g(wood("p_wal", (0.075, 0.042, 0.026), (0.034, 0.019, 0.012), (26.0, 1.6, 26.0)), 0.25, 0.45),
         cream=n("p_cream", (0.50, 0.440, 0.340), 0.75, (0.455, 0.395, 0.300), 8, 0.05), plum=n("p_plum", (0.115, 0.030, 0.048), 0.85, (0.082, 0.020, 0.034), 60, 0.2), tassel=n("p_tassel", (0.300, 0.030, 0.060), 0.8, (0.190, 0.016, 0.036), 160, 0.4), runr=n("p_run", (0.190, 0.028, 0.046), 1.0, (0.125, 0.017, 0.030), 120, 0.5),
         runs=n("p_runs", (0.46, 0.33, 0.13), 1.0, (0.36, 0.25, 0.09), 90, 0.4), page=n("p_page", (0.760, 0.700, 0.560), 0.85, (0.690, 0.625, 0.480), 12, 0.05), penink=g(n("p_ink", (0.012, 0.016, 0.048), 0.35), 0.35, 0.5), rule=n("p_rule", (0.44, 0.25, 0.22), 0.9), leather=g(n("p_leather", (0.115, 0.028, 0.022), 0.5, (0.075, 0.018, 0.014), 60, 0.3), 0.45, 0.4),
         tail=n("p_tail", (0.020, 0.020, 0.027), 0.8, (0.012, 0.012, 0.017), 90, 0.2), waist=n("p_waist", (0.190, 0.032, 0.052), 0.8, (0.150, 0.024, 0.040), 60, 0.2), tweed=n("p_tweed", (0.110, 0.090, 0.066), 0.95, (0.066, 0.053, 0.039), 170, 0.5), grey=n("p_grey", (0.110, 0.108, 0.115), 0.9, (0.078, 0.076, 0.083), 90, 0.3), shirtw=n("p_shirtw", (0.70, 0.68, 0.63), 0.85),
         slick=g(n("p_slick", (0.022, 0.014, 0.010), 0.28, (0.010, 0.006, 0.005), 60), 0.26, 0.7), silver=g(n("p_silver", (0.44, 0.42, 0.40), 0.5, (0.30, 0.285, 0.27), 60), 0.45, 0.5), brownh=g(n("p_brown", (0.090, 0.045, 0.022), 0.45, (0.050, 0.024, 0.012), 60), 0.42, 0.5),
         mdress=n("p_mdress", (0.235, 0.095, 0.120), 0.92, (0.175, 0.066, 0.086), 60, 0.25), shawl=n("p_shawl", (0.480, 0.400, 0.330), 0.95, (0.390, 0.320, 0.260), 90, 0.4), ddress=n("p_ddress", (0.070, 0.130, 0.118), 0.92, (0.048, 0.094, 0.086), 60, 0.25), dcoat=n("p_dcoat", (0.150, 0.120, 0.080), 0.95, (0.108, 0.086, 0.056), 90, 0.3),
         carpet=n("p_carpet", (0.330, 0.140, 0.110), 0.95, (0.100, 0.075, 0.070), 26, 0.5), bagh=g(n("p_bagh", (0.120, 0.060, 0.028), 0.5, (0.070, 0.034, 0.016), 40), 0.4, 0.5), sheetw=n("p_sheetw", (0.68, 0.65, 0.59), 0.9, (0.61, 0.58, 0.52), 6, 0.1), quiltr=n("p_quiltr", (0.440, 0.120, 0.150), 0.9, (0.360, 0.090, 0.115), 20, 0.2), quiltb=n("p_quiltb", (0.140, 0.200, 0.270), 0.9, (0.105, 0.155, 0.215), 20, 0.2),
-        curtr=n("p_curtr", (0.330, 0.066, 0.090), 0.9, (0.260, 0.046, 0.066), 40, 0.2), curtb=n("p_curtb", (0.095, 0.150, 0.215), 0.9, (0.070, 0.112, 0.165), 40, 0.2), paste=g(n("p_paste", (0.60, 0.58, 0.50), 0.08), 0.06, 0.8), plastr=n("p_plastr", (0.430, 0.380, 0.310), 0.95, (0.320, 0.275, 0.220), 14, 0.4), pencil=n("p_pencil", (0.060, 0.058, 0.066), 0.6), pencill=n("p_pencill", (0.62, 0.58, 0.52), 0.8),
+        curtr=n("p_curtr", (0.330, 0.066, 0.090), 0.9, (0.260, 0.046, 0.066), 40, 0.2), curtb=n("p_curtb", (0.095, 0.150, 0.215), 0.9, (0.070, 0.112, 0.165), 40, 0.2), paste=g(n("p_paste", (0.24, 0.36, 0.50), 0.08), 0.05, 0.9), plastr=n("p_plastr", (0.430, 0.380, 0.310), 0.95, (0.320, 0.275, 0.220), 14, 0.4), pencil=n("p_pencil", (0.060, 0.058, 0.066), 0.6), pencill=n("p_pencill", (0.62, 0.58, 0.52), 0.8),
         iron2=n("p_tower", (0.070, 0.040, 0.026), 0.8), roof=n("p_roof", (0.020, 0.024, 0.036), 0.9), house=n("p_house", (0.085, 0.074, 0.062), 0.95, (0.060, 0.052, 0.044), 3, 0.1), hide=g(n("p_hide", (0.040, 0.050, 0.036), 0.45, (0.026, 0.034, 0.024), 40, 0.3), 0.42, 0.4), bone=n("p_bone", (0.60, 0.54, 0.42), 0.5),
-        meskin=n("p_me", (0.62, 0.43, 0.34), 0.5, (0.54, 0.35, 0.27), 60, 0.2), suit=n("p_suit", (0.060, 0.056, 0.070), 0.95, (0.040, 0.037, 0.048), 170, 0.4),
+        gskin=n("p_gskin", (0.600, 0.405, 0.315), 0.5, (0.520, 0.330, 0.250), 40, 0.12), oldsk=n("p_oldsk", (0.640, 0.450, 0.355), 0.55, (0.560, 0.370, 0.285), 50, 0.16), meskin=n("p_me", (0.62, 0.43, 0.34), 0.5, (0.54, 0.35, 0.27), 60, 0.2), suit=n("p_suit", (0.060, 0.056, 0.070), 0.95, (0.040, 0.037, 0.048), 170, 0.4),
     )
     m["checker"] = Q.gloss(D.mat("p_check", (0.42, 0.38, 0.32), 0.14), 0.14, 0.5)
     nt = m["checker"].node_tree
@@ -142,6 +143,44 @@ class Gent(TI.Logger):
         E.ribbons("l_hairt", P, 0.00125 * (1 - 0.6 * np.linspace(0, 1, k_)), m[hair], self.head)
 
 
+def groomed(g, m, hair, seed=3):
+    """A gentleman from the barber: short sides, fine brows, a thin moustache with waxed tips that leaves the smile free."""
+    import bmesh
+    hd, hc = g.head, g.hc
+    bpy.data.objects.remove([q for q in hd.children if q.name.startswith("l_beard")][0])
+    for o in [q for q in hd.children if q.name.startswith("l_hairt")]:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        gone = [f for f in bm.faces for v in [f.calc_center_median() - hc] if v.z < (0.012 if v.y < 0.02 else -0.045)]
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bm.to_mesh(o.data)
+        bm.free()
+    face = [o for o in hd.children if o.name.startswith("h_face")][0]
+    bpy.context.view_layer.update()
+    r, P = np.random.default_rng(seed), []
+
+    def root(x, z):
+        hit, p, n, _ = face.ray_cast(Vector((x, -3, z)), Vector((0, 1, 0)))
+        return np.array(face.matrix_local @ p)
+    for sx in (-1, 1):
+        for _ in range(210):
+            x = r.uniform(0.17, 0.60)
+            z = 0.290 - 0.34 * (x - 0.40) ** 2 + r.normal() * 0.010
+            p, d = root(sx * x, z) + np.array((0, -0.0012, 0)), np.array((sx * 1.0, -0.15, 0.30 - 1.1 * (x - 0.30))) + r.normal(size=3) * 0.12
+            u = np.linspace(0, 1, 5)[:, None]
+            P.append(p + d / np.linalg.norm(d) * 0.0085 * u + np.array((0, 0.0020, 0)) * u ** 2)
+        for q in range(420):                                    # the moustache
+            u = r.random() ** 0.9
+            x = 0.03 + 0.36 * u
+            z = -0.345 - 0.030 * u + 0.090 * max(0, u - 0.72) / 0.28
+            p = root(sx * min(x, 0.34), min(z, -0.330)) + np.array((sx * 0.085 * max(0, x - 0.34), -0.0018 - 0.004 * u, (z - min(z, -0.330)) * 0.10 + r.normal() * 0.0016 * (1 - 0.7 * u)))
+            d = np.array((sx * 1.0, -0.12, -0.10 + 0.95 * max(0, u - 0.45)))
+            v = np.linspace(0, 1, 5)[:, None]
+            P.append(p + d / np.linalg.norm(d) * 0.012 * v + np.array((0, 0.0, 0.0010)) * v ** 2)
+    E.ribbons("l_groom", np.array(P), 0.0013 * (1 - 0.6 * np.linspace(0, 1, 5)), m[hair], hd)
+    return g
+
+
 def bowtie(m, g, col="tail"):
     o = [D.loft("p_bow", [[(s * x, -0.004 - 0.010 * C(a), w * S(a)) for a in [2 * PI * i / 16 for i in range(16)]] for x, w in ((0.004, 0.007), (0.018, 0.015), (0.040, 0.019), (0.044, 0.002))], m[col], g.root) for s in (-1, 1)]
     return o
@@ -149,8 +188,8 @@ def bowtie(m, g, col="tail"):
 
 def people(m):
     """The clerk, the doctor, two men with rolls of paper."""
-    base = dict(m, skinm=m["skinm"])
-    ck = Gent(base, "ck", 1.10, "tail", "trous", "slick", 0.0, 5)
+    base = dict(m, skinm=m["gskin"])
+    ck = groomed(Gent(base, "ck", 1.10, "tail", "trous", "slick", 0.0, 5), m, "slick")
     dr = Gent(base, "dr", 1.12, "tweed", "trous", "silver", 0.80, 9)
     # his glasses: two rings and a bridge
     hc = dr.hc
@@ -164,7 +203,7 @@ def people(m):
 
 def women(m):
     """My mother in her chair; and the two who come after us."""
-    q = dict(m, old=m["old"])
+    q = dict(m, old=m["oldsk"])
     mo = R.Girl(dict(q, dress=m["mdress"], knit=m["shawl"], hair=m["silver"]), "mo", True, True, dict(bun=5200), 61)
     mo.wear("bun", True)
     da = R.Girl(dict(q, dress=m["ddress"], knit=m["dcoat"], hair=m["brownh"]), "da", False, False, dict(bun=5200), 62)
@@ -189,6 +228,8 @@ def key_obs(m, name="p_key", tag="342"):
 class Desk:
     """A counter of dark red wood, the register, a bell, an ink pot; behind it the board with every key of the house."""
 
+    BOOK = Vector((-0.03, 0.130, CT))
+
     def __init__(self, m, rng, sc):
         n0 = set(bpy.data.objects)
         r = self.root = H.empty("desk")
@@ -209,7 +250,7 @@ class Desk:
         for j in range(6):
             bx("p_shelf", (0, y1 - 0.075, 1.085 + H_ * j), (7 * W_ + 0.06, 0.13, 0.014), m["mah"], r, 0.002)
         for i in range(8):
-            bx("p_post", (-3.5 * W_ + W_ * i, y1 - 0.075, 1.71), (0.014, 0.13, 5 * H_ + 0.014), m["mahz"], r, 0.002)
+            bx("p_post", (-3.5 * W_ + W_ * i, y1 - 0.075, 1.71), (0.0136, 0.126, 5 * H_ + 0.010), m["mahz"], r, 0.002)
         for z, h in ((1.71 + 2.5 * H_ + 0.10, 0.16), (1.02, 0.08)):
             bx("p_cor", (0, y1 - 0.085, z), (7 * W_ + 0.20, 0.17, h), m["mah"], r, 0.020)
         proto = key_obs(m, "p_keyp")
@@ -242,31 +283,16 @@ class Desk:
             o = lathe("p_globe", [(0.034, 0.0), (0.075, 0.030), (0.092, 0.075), (0.080, 0.125), (0.045, 0.155), (0.034, 0.165)], m["lamp"], r, (s * 1.02, 0.34, CT + 0.452), 36)
             o.visible_shadow = False
         # register, open, turned to us
-        bk = self.book = H.empty("p_book", r, (-0.03, 0.130, CT))
+        bk = self.book = H.empty("p_book", r, self.BOOK)
         bx("p_cover", (0, 0, 0.006), (0.62, 0.42, 0.012), m["leather"], bk, 0.004)
         for s in (-1, 1):
             P, UV = [], []
             for j in range(2):
-                P.append([(s * 0.300 * u, (-0.195, 0.195)[j], 0.014 + 0.030 * (S(PI * min(1, u * 1.15) ** 0.55) ** 0.8 if u < 0.87 else 0) + 0.004) for u in np.linspace(0, 1, 24)])
+                P.append([(s * 0.300 * u, (-0.195, 0.195)[j], 0.012 + 0.030 * (S(PI * min(1, u * 1.15) ** 0.55) ** 0.8 if u < 0.87 else 0) + 0.004) for u in np.linspace(0, 1, 24)])
                 UV.append([(u, j) for u in np.linspace(0, 1, 24)])
-            sheet("p_pages", P if s > 0 else [q[::-1] for q in P], UV, m["page"], bk)
-        self.lines = []
-        self.leaf = H.empty("p_leaf", bk)                       # the right hand page: the one he tears out
-        zf = lambda x: 0.0195 + 0.030 * (S(PI * min(1, abs(x) / 0.300 * 1.15) ** 0.55) ** 0.8 if abs(x) < 0.26 else 0)    # noqa: E731
-        self.rows = [("339", "Mme. Colbert"), ("340", "J. & E. Duval"), ("341", "Henry Ward"), ("343", "Dr. A. Lindt"), ("344", "The Misses Hale")]
-        for k, (a, b) in enumerate(self.rows):
-            y = 0.118 - 0.058 * k
-            for body, x, f, sz in ((a, 0.052, HAND, 0.017), (b, 0.160, HAND, 0.0175)):
-                o = K.text("p_line", body, sz, m["penink"], (x, y, zf(x) + 0.0012), (0, 0, 0), self.leaf, 0.0, f)
-                self.lines.append(o)
-            bx("p_rule", (0.150, y - 0.021, zf(0.15) + 0.0006), (0.235, 0.0006, 0.0004), m["rule"], self.leaf, 0)
-        for k in range(6):
-            bx("p_rule", (-0.150, 0.118 - 0.058 * k - 0.021, zf(0.15) + 0.0006), (0.235, 0.0006, 0.0004), m["rule"], bk, 0)
-        for k, (a, b) in enumerate((("331", "C. Fontaine"), ("332", "Mr. Aldous Grey"), ("334", "Baron Este"), ("335", "S. Okafor"), ("337", "Mlle. Roux"))):
-            y = 0.118 - 0.058 * k
-            K.text("p_line", a, 0.017, m["penink"], (-0.248, y, zf(0.248) + 0.0012), (0, 0, 0), bk, 0.0, HAND), K.text("p_line", b, 0.0175, m["penink"], (-0.140, y, zf(0.14) + 0.0012), (0, 0, 0), bk, 0.0, HAND)
+            sheet("p_pages", P if s > 0 else [q[::-1] for q in P], UV, m["regl" if s < 0 else "page"], bk)
         # the page as a sheet of its own, for tearing
-        self.page = sheet("p_page", [[(0, 0, 0)] * 14 for _ in range(18)], [[(i / 13, j / 17) for i in range(14)] for j in range(18)], m["page"], None)
+        self.page = sheet("p_page", [[(0, 0, 0)] * 14 for _ in range(18)], [[(i / 13, j / 17) for i in range(14)] for j in range(18)], m["regr"], None)
         self.stub = sheet("p_stub", [[(0.006 + 0.010 * u + (0.006 * noise.noise((j * 0.9, 3, 1)) if u else 0), -0.195 + 0.39 * j / 40, 0.030 + 0.016 * u) for u in (0, 1)] for j in range(41)], [[(u, j / 40) for u in (0, 1)] for j in range(41)], m["page"], bk)
         # bell, ink, pen
         lathe("p_bellb", [(0.050, 0), (0.050, 0.008), (0.040, 0.014)], m["walnut"], r, (0.47, 0.10, CT), 32), lathe("p_bell", [(0.044, 0.014), (0.043, 0.026), (0.034, 0.044), (0.016, 0.054), (0.004, 0.056), (0.004, 0.066), (0.008, 0.068), (0.007, 0.074), (0.001, 0.075)], m["brass"], r, (0.47, 0.10, CT), 40)
@@ -274,6 +300,9 @@ class Desk:
         self.pen = H.empty("p_pen")
         lathe("p_penh", [(0.0008, 0), (0.0022, 0.012), (0.0036, 0.026), (0.0042, 0.060), (0.0036, 0.150), (0.0015, 0.165)], m["walnut"], self.pen, n=14), lathe("p_penn", [(0.0006, -0.002), (0.0024, 0.012), (0.0034, 0.024)], m["brass"], self.pen, n=14)
         self.key = key_obs(m, "p_k342")
+        bx("p_k342p", (0.004, -0.014, -0.050), (0.040, 0.0022, 0.026), m["brass"], self.key, 0.003)
+        K.text("p_k342n", "342", 0.017, m["penink"], (0.004, -0.0153, -0.0505), (PI / 2, 0, 0), self.key, 0.0002, SERIF)
+        D.tube("p_k342c", [Vector((0.002, -0.002, -0.004)), Vector((0.004, -0.012, -0.022)), Vector((0.004, -0.014, -0.038))], 0.0011, m["brass"], self.key)
         # behind us: the door to the street
         bx("p_front", (0, -4.62, 2.75), (6.4, 0.10, 0.70), m["cream"], r, 0)
         for s in (-1, 1):
@@ -282,13 +311,13 @@ class Desk:
                 bx("p_leafd", (s * 0.51, -4.57, z), (0.86, 0.05, h), m["mahz"], r, 0.006)
             Q.plane("p_pane", s * 0.51 - 0.43, s * 0.51 + 0.43, 0.6, 2.32, 0, m["winl"], par=r).matrix_local = tr((0, -4.60, 0)) @ rot(-PI / 2, 4, "X")
         self.lights = [BZ.lamp(f"dk{k}", "POINT", (1.0, 0.72, 0.42), 0.0, 0.09) for k in range(3)]
-        self.lights[0].location, self.lights[1].location, self.lights[2].location = (-1.02, 0.34, CT + 0.55), (1.02, 0.34, CT + 0.55), (0, -1.9, 2.8)
-        self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY") and o not in fam(self.leaf) and o not in fam(self.key) and o not in fam(self.pen) and o not in (self.page, self.stub)]
-        self.leafo, self.keyo, self.peno = ([o for o in fam(q) if o.type != "EMPTY"] for q in (self.leaf, self.key, self.pen))
+        self.lights[0].location, self.lights[1].location, self.lights[2].location = (-1.02, 0.34, CT + 0.55), (1.02, 0.34, CT + 0.55), (0, -1.9, 2.25)
+        self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY") and o not in fam(self.key) and o not in fam(self.pen) and o not in (self.page, self.stub)]
+        self.keyo, self.peno = ([o for o in fam(q) if o.type != "EMPTY"] for q in (self.key, self.pen))
 
     def tear(self, u):
         """The page lets go of the book from the top. u: 0 flat, 1 free in his hand (up and turned towards him)."""
-        B_ = self.book.matrix_world
+        B_ = tr(self.BOOK)
         n, k = 18, 14
         for j in range(n):
             v = j / (n - 1)
@@ -308,13 +337,12 @@ class Desk:
     def set(self, on=True, k=1.0, key="hook", pen=None, page=None):
         """key: "hook", None or a matrix. pen: a matrix or None (it lies in front of the ink). page: None whole, else how far it is torn out."""
         show(self.obs, on), show(self.keyo, on and key is not None), show(self.peno, on)
-        show(self.leafo, on and page is None), show([self.page, self.stub], on and page is not None)
-        for q, e in zip(self.lights, (26, 26, 60)):
+        show([self.page], on), show([self.stub], on and page is not None)
+        for q, e in zip(self.lights, (26, 26, 34)):
             q.data.energy = e * k if on else 0.0
         if not on:
             return
-        if page is not None:
-            self.tear(page)
+        self.tear(page or 0.0)
         if key is not None:
             self.key.matrix_world = tr(KEY + Vector((0, 0.016, 0))) if isinstance(key, str) else key
         self.pen.matrix_world = pen if pen is not None else tr((-0.42, 0.115, CT + 0.004)) @ rot(-0.3, 4, "Z") @ rot(PI / 2, 4, "Y")
@@ -337,6 +365,7 @@ class Corridor:
             bx("p_wains", (x + s * 0.008, (Y0 + Y1) / 2, 0.45), (0.016, Y1 - Y0, 0.90), m["mahz"], r, 0.0), bx("p_wainr", (x + s * 0.018, (Y0 + Y1) / 2, 0.91), (0.036, Y1 - Y0, 0.040), m["mah"], r, 0.008), bx("p_skirt", (x + s * 0.014, (Y0 + Y1) / 2, 0.07), (0.028, Y1 - Y0, 0.14), m["mah"], r, 0.008), bx("p_cornice", (x + s * 0.04, (Y0 + Y1) / 2, HT - 0.05), (0.08, Y1 - Y0, 0.10), m["cream"], r, 0.03)
         bx("p_wains", (CX, Y1 - 0.008, 0.45), (1.6, 0.016, 0.90), m["mahz"], r, 0.0), bx("p_wainr", (CX, Y1 - 0.018, 0.91), (1.6, 0.036, 0.040), m["mah"], r, 0.008)
         bx("p_pic", (CX, Y1 - 0.02, 1.62), (0.62, 0.04, 0.78), m["brass"], r, 0.012), bx("p_pic", (CX, Y1 - 0.043, 1.62), (0.50, 0.01, 0.66), m["plum"], r, 0.002)
+        bx("p_wains", (CX, Y0 + 0.008, 0.45), (1.6, 0.016, 0.90), m["mahz"], r, 0.0), bx("p_wainr", (CX, Y0 + 0.018, 0.91), (1.6, 0.036, 0.040), m["mah"], r, 0.008), bx("p_skirt", (CX, Y0 + 0.014, 0.07), (1.6, 0.028, 0.14), m["mah"], r, 0.008)
         self.leaf = {}
         for y, no in zip(DOORS, ("340", "342", "344")):
             for d in (-0.50, 0.50):
@@ -422,7 +451,7 @@ class Outside:
                 D.loft("p_rf", R_, m["roof"], r, shade=False) if False else D.loft("p_rf", R_, m["roof"], r)
                 for i in range(int(w_ / 0.75)):
                     for z in (h - 0.75, h - 1.75, h - 2.75):
-                        if rng.random() < 0.30:
+                        if rng.random() < 0.55:
                             bx("p_wl", (x + 0.45 + 0.75 * i, y - 1.51, z), (0.26, 0.02, 0.52), m["winl"], r, 0)
                 for _ in range(rng.randint(1, 3)):
                     bx("p_ch", (x + rng.uniform(0.5, w_ - 0.5), y, h + 1.2), (0.40, 0.30, 0.9), m["house"], r, 0)
@@ -430,9 +459,9 @@ class Outside:
         self.tw = tower(m, r, tw, (0.0, 36.0, -5.0))
         self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY")]
 
-    def set(self, on=True, x=0.0):
+    def set(self, on=True, x=0.0, k=0.040, z=-5.0):
         show(self.obs, on)
-        self.tw.location.x = x
+        self.tw.location, self.tw.scale = (x, 36.0, z), (k, k, k)
 
 
 def curtain(name, x0, x1, y, z0, z1, m, par, tie=None, side=1):
@@ -623,9 +652,13 @@ class Wall:
         self.note = {}
         for q, txt in YEAR.items():                             # somebody dated the wall with a pencil before the next paper went on
             k = LAYER.index(q)
-            self.note[q] = K.text("p_note", txt, 0.066, m["pencill" if q == "birds" else "pencil"], (0.010 * (k % 2), -0.0016 * (len(LAYER) - k) - 0.0006, 0.085 + 0.016 * k), (PI / 2, 0.05, 0), r, 0.0, HAND)
+            self.note[q] = K.text("p_note", txt, 0.066, m["pencil" if q == "stripes" else "pencill"], (0.010 * (k % 2), -0.0016 * (len(LAYER) - k) - 0.0006, 0.085 + 0.016 * k), (PI / 2, 0.05, 0), r, 0.0, HAND)
         # wet paste that runs out under the new paper
-        self.run = [D.tube("p_paste", [Vector((x, -0.0095, z)), Vector((x + 0.002, -0.0098, z - 0.5 * L)), Vector((x + 0.001, -0.0095, z - L))], 0.0032, m["paste"], r) for x, z, L in ((-0.13, 0.02, 0.10), (0.09, 0.12, 0.16), (0.21, -0.04, 0.07), (-0.24, 0.16, 0.12))]
+        self.run = []
+        for x, z, L in ((0.030, -0.055, 0.085), (0.062, -0.040, 0.130), (0.085, -0.075, 0.060)):
+            g = H.empty("p_run", r, (x, -0.0088, z))
+            D.loft("p_paste", [[(q * C(a), -0.45 * q * abs(S(a)) if S(a) < 0 else 0.0, -L * v) for a in [2 * PI * i / 14 for i in range(14)]] for v, q in ((0, 0.0006), (0.1, 0.0016), (0.6, 0.0017), (0.86, 0.0024), (0.96, 0.0032), (1.0, 0.0012))], m["paste"], g)
+            self.run.append(g)
         self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY")]
 
     def pull(self, k, u):
@@ -659,22 +692,122 @@ class Wall:
         n = len(o.data.vertices)
         return self.root.matrix_world @ o.data.vertices[n - 8].co, self.root.matrix_world @ o.data.vertices[n - 8 - 15 * 6].co
 
-    def set(self, on=True, u=(0, 0, 0, 0), wet=True):
-        """u: how far each of the four strips has come off."""
+    def set(self, on=True, u=(0, 0, 0, 0), wet=0.0):
+        """u: how far each of the four strips has come off; from 1 on it is gone."""
         show(self.obs, False)
         if not on:
             return
-        show(self.run, wet and u[0] <= 0)
+        for i, g in enumerate(self.run):
+            k = max(0.0, min(1.0, wet * 1.5 - 0.25 * i))
+            show(fam(g), k > 0.02 and u[0] <= 0)
+            g.scale = (1, 1, max(0.02, k))
         for k in range(len(LAYER)):
             covered = k > 0 and u[k - 1] <= 0
             if k == len(LAYER) - 1:
                 show([self.full[k]], not covered)
             elif not covered:
-                show([self.full[k]], u[k] <= 0), show(self.torn[k] + [self.strip[k][0]], u[k] > 0)
-                if u[k] > 0:
+                show([self.full[k]], u[k] <= 0), show(self.torn[k], u[k] > 0), show([self.strip[k][0]], 0 < u[k] < 1)
+                if 0 < u[k] < 1:
                     self.pull(k, u[k])
             if LAYER[k] in self.note:
-                show([self.note[LAYER[k]]], not covered)
+                o, z = self.note[LAYER[k]], self.note[LAYER[k]].location.z      # it leaves with its strip
+                ends = self.TIP[k] + (self.TOP - self.TIP[k]) * (1 - u[k]) if k < 4 else 9.0
+                show([o], not covered and (k == 4 or u[k] <= 0 or ends > z + 0.09))
+
+
+class Bulge:
+    """The same wall, whole again. Somebody pushes a hand against it from the other side."""
+
+    def __init__(self, m):
+        n0 = set(bpy.data.objects)
+        r = self.root = H.empty("p_blg", None, (WX, 0, 1.40))
+        h = B.Hand("p_tmp", m["meskin"], m["meskin"], 1, 1.12)
+        h.set((0.02, 0.0, 0.03, 0.06), -0.10)
+        h.place(B.grip(Vector((0.005, 0, -0.085)), Vector((-0.06, 0, 1)), Vector((0, -1, 0))))
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        N, X0, X1, Z0, Z1 = 170, -0.24, 0.24, -0.26, 0.26
+        xs, zs = np.linspace(X0, X1, N), np.linspace(Z0, Z1, N)
+        Y = np.full((N, N), np.nan)
+        for o in [q for q in fam(h.root) if q.type == "MESH"]:
+            e = o.evaluated_get(dg)
+            Mi = o.matrix_world.inverted()
+            d = (Mi.to_3x3() @ Vector((0, 1, 0))).normalized()
+            for j, z in enumerate(zs):
+                for i, x in enumerate(xs):
+                    ok, p, _, _ = e.ray_cast(Mi @ Vector((x, -1.0, z)), d)
+                    if ok:
+                        y = (o.matrix_world @ p).y
+                        Y[j, i] = y if np.isnan(Y[j, i]) else min(y, Y[j, i])
+        on = ~np.isnan(Y)
+        h_ = np.where(on, 0.030 - 0.5 * np.clip(np.nan_to_num(Y) + 0.012, -0.012, 0.030), 0.0)
+
+        def blur(a, s):
+            k = np.exp(-0.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2)
+            k /= k.sum()
+            a = np.apply_along_axis(lambda q: np.convolve(q, k, "same"), 0, a)
+            return np.apply_along_axis(lambda q: np.convolve(q, k, "same"), 1, a)
+        h_ *= np.clip((np.linspace(Z0, Z1, N)[:, None] + 0.155) / 0.10, 0, 1) ** 1.3
+        self.H = 0.80 * blur(h_, 2) + 0.55 * np.maximum(blur(h_, 9) - 0.25 * blur(h_, 2), 0) + 0.45 * blur(h_, 20)
+        rr = np.hypot(xs[None, :] / 0.24, zs[:, None] / 0.26)
+        self.H *= np.clip((1.0 - rr) / 0.35, 0, 1) ** 1.0
+        for o in fam(h.root):
+            bpy.data.objects.remove(o)
+        uv = lambda x, z: (x / TILE + 0.24, z / TILE + 0.18)    # noqa: E731
+        q = lambda x, z: (x, -0.008, z)    # noqa: E731
+        self.xs, self.zs, self.N = xs, zs, N
+        self.o = sheet("p_push", [[q(x, z) for x in xs] for z in zs], [[uv(x, z) for x in xs] for z in zs], m["bluew"], r)
+        for a, b, c, d in ((-1.3, X0, -1.4, 1.3), (X1, 1.3, -1.4, 1.3), (X0, X1, -1.4, Z0), (X0, X1, Z1, 1.3)):
+            sheet("p_rest", [[q(a, c), q(b, c)], [q(a, d), q(b, d)]], [[uv(a, c), uv(b, c)], [uv(a, d), uv(b, d)]], m["bluew"], r)
+        self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY")]
+
+    def set(self, on=True, u=0.0, t=0.0):
+        show(self.obs, on)
+        if not on:
+            return
+        k = u * (1 + 0.05 * S(3.1 * t))
+        a = np.zeros((self.N * self.N, 3), "f")
+        a[:, 0], a[:, 1], a[:, 2] = np.tile(self.xs, self.N), -0.008 - k * self.H.ravel(), np.repeat(self.zs, self.N)
+        self.o.data.vertices.foreach_set("co", a.ravel())
+        self.o.data.update()
+
+
+class Trade:
+    """What the two men carry: rolls of blue paper on a shoulder; a pail of paste with a brush and with what they took down."""
+
+    def __init__(self, m):
+        r = self.rolls = H.empty("p_rolls")
+        for x, z in ((-0.036, 0), (0.036, 0), (0.0, 0.062)):
+            o = sheet("p_roll", [[(x + 0.034 * C(a), y, z + 0.034 * S(a)) for a in np.linspace(0, 2 * PI, 25)] for y in (-0.36, 0.36)], [[(0.11 * q, v) for q in np.linspace(0, 1, 25)] for v in (0, 1.1)], m["bluep"], r)
+            for y in (-0.36, 0.36):
+                D.loft("p_rolle", [[(x + q * C(a), y, z + q * S(a)) for a in [2 * PI * i / 24 for i in range(24)]] for q in (0.034, 0.026, 0.018, 0.009)], m["page"], r, cap=False)
+        bx("p_strap", (0, 0, -0.004), (0.150, 0.022, 0.080), m["bagh"], r, 0.004) if False else None
+        p = self.pail = H.empty("p_pail")                       # hangs from its handle at the origin
+        lathe("p_pailb", [(0.095, -0.50), (0.100, -0.495), (0.128, -0.235), (0.134, -0.230), (0.128, -0.226), (0.120, -0.240), (0.096, -0.480), (0.001, -0.480)], m["steel"] if "steel" in m else m["iron"], p, n=40)
+        lathe("p_pastep", [(0.001, -0.285), (0.118, -0.286)], m["sheetw"], p, n=36, cap=False) if False else D.loft("p_pastep", [[(q * C(a), q * S(a), -0.285) for a in [2 * PI * i / 36 for i in range(36)]] for q in (0.117, 0.06, 0.002)], m["sheetw"], p, cap=False)
+        D.tube("p_pailh", D.bez([Vector((-0.131, 0, -0.235)), Vector((-0.125, 0, -0.10)), Vector((-0.050, 0, -0.004)), Vector((0, 0, 0)), Vector((0.050, 0, -0.004)), Vector((0.125, 0, -0.10)), Vector((0.131, 0, -0.235))], 30), 0.0035, m["iron"], p)
+        for k, (a0, x, y, L, q) in enumerate(((0.4, 0.045, 0.03, 0.26, 0.7), (1.9, -0.05, 0.02, 0.22, -0.5), (3.6, -0.02, -0.055, 0.28, 0.2))):
+            sheet("p_scrap", [[(x + (0.075 * (i / 8 - 0.5)) * C(a0) * (1 + 0.3 * j / 10) + 0.022 * S(j * 0.5 + k) , y + (0.075 * (i / 8 - 0.5)) * S(a0) + 0.018 * S(i * 0.8 + j * 0.35), -0.30 + L * j / 10 - 0.10 * max(0, j / 10 - 0.6) ** 1.2 * 2) for i in range(9)] for j in range(11)], [[(q + 0.16 * i / 8, k * 0.3 + 0.42 * j / 10) for i in range(9)] for j in range(11)], m["roses"], p)
+        self.obs = [o for q in (r, p) for o in fam(q) if o.type != "EMPTY"]
+
+    def hide(self):
+        show(self.obs, False)
+
+    def walk(self, st, s, t, cx):
+        """Both men come along the corridor towards us; s metres on their way."""
+        show(self.obs, True)
+        M1, M2 = tr((cx - 0.16, 5.1 - s, 0)), tr((cx + 0.20, 5.9 - s, 0)) @ rot(-0.02, 4, "Z")
+        b = 0.012 * abs(S(PI * s / 0.62))
+        R1 = M1 @ tr((-0.215, 0.02, 1.455 + b)) @ rot(-0.20, 4, "X")
+        self.rolls.matrix_world = R1
+        st.w1.hands[0].set((0.45, 0.48, 0.52, 0.56), 0.20)
+        g = R1 @ Vector((-0.012, -0.260, -0.052))
+        st.w1.walk(M1, s, arms=(B.grip(g + Vector((0.02, 0.03, -0.11)), Vector((-0.08, -0.25, 1)), Vector((0.25, 0.9, 0.35))), ("swing", 0.30)))
+        P2 = M2 @ tr((0.285, -0.02, 0.715 + b)) @ rot(0.05 * S(PI * s / 0.62), 4, "X")
+        self.pail.matrix_world = P2
+        st.w2.hands[1].set((0.86, 0.90, 0.92, 0.94), 0.70)
+        st.w2.walk(M2, s + 0.3, arms=(("swing", 0.30), B.grip(P2.translation + Vector((0.022, 0.0, 0.085)), Vector((0, 0, -1)), Vector((-1, 0, 0)))))
+        st.w1.look(0, 0, 0.8, 0.0), st.w2.look(0, 0, 0.8, 0.0)
 
 
 # ---------------------------------------------------------------- the cab
@@ -706,7 +839,7 @@ class Cab:
             w_ = min(rng.uniform(2.6, 4.2), -x)
             if w_ < 1.4:
                 break
-            cells.append((x, w_, rng.uniform(1.35, 2.05), [rng.random() < 0.32 for _ in range(12)]))
+            cells.append((x, w_, rng.uniform(0.35, 1.05), [rng.random() < 0.55 for _ in range(12)]))
             x += w_ + (rng.uniform(0.6, 1.4) if rng.random() < 0.35 else 0.0)
         for rep in (0, 1, 2):
             for x, w_, h, lit in cells:
@@ -724,7 +857,7 @@ class Cab:
         self.str = [o for o in bpy.data.objects if o not in n1 and o.type not in ("LIGHT", "EMPTY")]
         n1 = set(bpy.data.objects)
         V.grid("p_sky2", 2, 2, lambda u, v: ((u - 0.5) * 120, 60.0 + 0 * u, -14 + 50 * v), m["dusk"]).parent = r
-        self.tw = tower(m, r, 0.052, (0, 44.0, -3.0))
+        self.tw = tower(m, r, 0.068, (0, 44.0, -4.6))
         self.far = [o for o in bpy.data.objects if o not in n1 and o.type not in ("LIGHT", "EMPTY")]
 
     def set(self, on=True, s=0.0, tx=0.0, jolt=0.0):
