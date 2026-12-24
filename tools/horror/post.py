@@ -543,6 +543,25 @@ def barbe(a):
     return grain(vignette(a + np.array([0.001, 0.004, 0.009]), 0.44), 0.026, 9)
 
 
+def yatai(a):
+    """A city hill after rain: bottle glass in the shadows, vermilion paper lanterns, and one small cold screen."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.40, 0, 1) * np.array([1.06, 0.98, 0.90])
+    a = np.clip(a, 0, None) ** 0.91
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - 1.3 * a[..., 2:3]) * 6, 0, 1)
+    tone = np.array([0.82, 1.03, 1.02]) * (1 - m) + np.array([0.98, 1.01, 0.98]) * m
+    a = (lum + (a - lum) * (0.96 + 0.04 * warm)) * (tone * (1 - warm) + np.array([1.05, 0.99, 0.92]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.24 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.001, 0.007, 0.007]), 0.42), 0.028, 9)
+
+
 def ridge(a):
     """A cabin in the old mountains: lamplight like honey on logs, a yard the colour of cold tea with blue in it, and a green that does not belong to any lamp."""
     small = a[::8, ::8]

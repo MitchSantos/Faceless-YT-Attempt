@@ -1436,6 +1436,49 @@ def twig_glass(secs=5.0):
     return inside(x, 0.45, 6000, 0.20, 42)
 
 
+def phone_deny(secs=0.8):
+    """A phone says no: two short dry shakes of its motor against a palm."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    y = np.zeros(n)
+    for at, ln in ((0.0, 0.085), (0.150, 0.110)):
+        u = t - at
+        e = np.clip(u / 0.006, 0, 1) * np.clip((ln - u) / 0.014, 0, 1) * (u > 0)
+        x = np.sin(2 * np.pi * 172 * u) + 0.55 * np.sin(2 * np.pi * 344 * u + 0.4) + 0.30 * np.sin(2 * np.pi * 860 * u) + 0.16 * np.sin(2 * np.pi * 1560 * u)
+        y += e * np.tanh(1.8 * x)
+    return inside(y, 0.35, 5200, 0.08, 401)
+
+
+def phone_open(secs=1.3):
+    """A lock lets go: a tiny latch, then two soft notes, going up."""
+    n = int(SR * secs)
+    y = np.zeros(n)
+    r = np.random.default_rng(402)
+    k = int(SR * 0.05)
+    c = band(r.normal(size=k) * np.exp(-np.arange(k) / SR / 0.004), 1800, 9000)
+    put(y, c / np.abs(c).max(), 0.0, 0.42), put(y, c / np.abs(c).max(), 0.045, 0.26)
+    for at, f, g in ((0.075, 659.3, 0.8), (0.190, 987.8, 1.0)):
+        m = int(SR * 0.95)
+        u = np.arange(m) / SR
+        x = (np.sin(2 * np.pi * f * u) + 0.28 * np.sin(2 * np.pi * 2 * f * u) * np.exp(-u / 0.10) + 0.10 * np.sin(2 * np.pi * 3.01 * f * u) * np.exp(-u / 0.05)) * np.exp(-u / 0.26) * np.clip(u / 0.004, 0, 1)
+        put(y, x, at, 0.5 * g)
+    return inside(y, 0.5, 6500, 0.10, 402)
+
+
+def face_wipe(secs=1.0):
+    """Cloth goes slowly over skin, once, and under it something gives, like a thumb on wet clay."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(403)
+    e = np.sin(np.pi * np.clip(t / 0.62, 0, 1)) ** 0.8
+    a = band(r.normal(size=n), 500, 3400) * e * (0.75 + 0.25 * np.sin(2 * np.pi * 21 * t + 2 * np.sin(9 * t)))
+    g = (r.random(n) < 260 / SR * (0.3 + e)) * r.random(n)
+    k = np.exp(-np.arange(int(SR * 0.012)) / SR / 0.0025) * np.sin(2 * np.pi * 620 * np.arange(int(SR * 0.012)) / SR)
+    w = band(np.convolve(g, k)[:n] * e, 220, 1900)
+    y = a / np.abs(a).max() * 0.8 + 0.75 * w / (np.abs(w).max() + 1e-9)
+    return inside(y * np.clip((secs - t) / 0.08, 0, 1), 0.4, 4200, 0.12, 403)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1457,6 +1500,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+PHONESET = dict(phone_deny=(phone_deny, 0.62), phone_open=(phone_open, 0.55), face_wipe=(face_wipe, 0.62))
 CRYSET = dict(tree_cry=(tree_cry, 0.85), sash_down=(sash_down, 0.78), tree_step=(tree_step, 0.80), twig_glass=(twig_glass, 0.55))
 HOTELSET = dict(desk_bell=(desk_bell, 0.55), coach=(coach, 0.65), wall_rip=(wall_rip, 0.80), page_rip=(page_rip, 0.72), palm_wet=(palm_wet, 0.62), wall_push=(wall_push, 0.70), hall_run=(hall_run, 0.72))
 PAPERSET = dict(steel_three=(steel_three, 0.85), env_slide=(env_slide, 0.62), paper_bride=(paper_bride, 0.80), thread_pull=(thread_pull, 0.75), broom_tile=(broom_tile, 0.60))
@@ -1467,7 +1511,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

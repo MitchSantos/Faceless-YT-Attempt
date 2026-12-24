@@ -65,7 +65,7 @@ def mats():
         slab=g(n("k_slab", (0.012, 0.014, 0.017), 0.22), 0.20, 0.7), hallw=n("k_hallw", (0.420, 0.410, 0.360), 0.92, (0.350, 0.340, 0.295), 1.8, 0.06), hfloor=E._straw("k_hfloor", (0.270, 0.165, 0.090), (0.170, 0.098, 0.050), (24.0, 1.4, 24.0)), hdoor_=g(n("k_hdoor", (0.110, 0.160, 0.155), 0.42, (0.085, 0.128, 0.124), 5, 0.06), 0.40, 0.5), chrome=g(n("k_chrome", (0.42, 0.43, 0.42), 0.25, (0.32, 0.33, 0.32), 30, 0.03), 0.22, 0.8),
         towelc=n("k_towelc", (0.72, 0.71, 0.66), 0.95, (0.56, 0.56, 0.52), 60, 0.4), shelfk=E._straw("k_shelf", (0.360, 0.220, 0.120), (0.230, 0.132, 0.068), (26.0, 1.6, 26.0)))
     m["towelm"], m["towelb"] = waffle("k_towel", (0.80, 0.79, 0.74)), waffle("k_towelb", (0.090, 0.180, 0.400))
-    for k, c, s in (("lampk", (0.80, 1.0, 0.86), 6.0), ("redlan", (1.0, 0.115, 0.045), 1.9), ("bulbw", (1.0, 0.72, 0.38), 9.0), ("winw", (1.0, 0.72, 0.40), 0.9), ("wing", (0.62, 0.90, 0.80), 0.7), ("shadew", (1.0, 0.74, 0.44), 1.6)):
+    for k, c, s in (("lampk", (0.80, 1.0, 0.86), 6.0), ("redlan", (1.0, 0.060, 0.022), 1.15), ("bulbw", (1.0, 0.72, 0.38), 9.0), ("winw", (1.0, 0.72, 0.40), 0.9), ("wing", (0.62, 0.90, 0.80), 0.7), ("shadew", (1.0, 0.74, 0.44), 1.6)):
         m[k], m[k + "k"] = V.emit("k_" + k, c, s)
     w = m["water"] = D.mat("k_water", (0.006, 0.014, 0.014), 0.10, (0.004, 0.010, 0.010), 0.5, 0.05)
     Q.gloss(w, 0.06, 1.0)
@@ -151,6 +151,10 @@ class Blank:
             self.face.data.shape_keys.update_tag(), self.face.data.update_tag()
             self.lo.default_value, self.hi.default_value = ln - 0.05, ln + 0.05
         show(self.eyes, ln > 0.10), show(self.brow, ln > 0.36), show(self.mouth, ln > -0.44)
+        if ln < -0.20:                                          # it does not smile either
+            for q in self.face.data.shape_keys.key_blocks[1:]:
+                if q.name != "egg":
+                    q.value = 0.0
 
 
 def brows(head, hc, m, seed=3, thick=1.0, n=420):
@@ -213,7 +217,7 @@ def soba(m):
 def me(m):
     """The one who holds the phone."""
     q = dict(m, skinm=m["meskin"], old=m["meskin"], skin=m["meskin"], wool1=m["jacket"], pants=m["slackk"], boot=m["dark"], band=m["dark"], nail=m["menail"])
-    g = groom(Man(q, "me", 1.04, "wool1", "pants", "cap", "jacket", "blackh", 0.0, 41, 9000), q, "blackh", 12, (0.020, 0.034), 13000)
+    g = groom(Man(q, "me", 1.04, "wool1", "pants", "cap", "jacket", "blackh", 0.0, 41, 9000), q, "blackh", 12, (0.010, 0.019), 15000)
     g.blank = Blank(g)
     return g
 
@@ -269,7 +273,7 @@ class Lady(F.Yuki):
         z = 1.335 + 0.114 + 0.075 - 0.305 * q
         w = G @ Vector((0.045 + 0.012 * S(t * 2.1), -0.205 - 0.020 * S(PI * min(1, max(0, q))), z))
         h = B.grip(w, R3 @ Vector((1.0, -0.06, 0.10 - 0.05 * q)), R3 @ Vector((0.0, 1.0, 0.0)))
-        self.stand(at, face, lean, nod, turn, hands=(h, None), hint=(0.95, 0.40, 0.20 - 0.95 * q), sway=sway)
+        self.stand(at, face, lean, nod, turn, hands=(h, None), hint=(0.95, 0.40, 0.20 - 0.95 * min(1.0, q)), sway=sway)
         self.hands[0].set((0.62, 0.66, 0.70, 0.74), 0.35)
         self.look(0, gaze, lids)
         bpy.context.view_layer.update()
@@ -304,6 +308,13 @@ class Mask:
         self.jaw, self.msm, self.mop = Q.speech(hd, hc)
         hd.scale = (1.0, 0.36, 1.0)
         fc = next(o for o in hd.children if o.name.startswith("h_face"))
+        n = len(fc.data.vertices)
+        for k in fc.data.shape_keys.key_blocks:                 # no back of the head
+            co = np.empty(3 * n, np.float32)
+            k.data.foreach_get("co", co)
+            co = co.reshape(n, 3)
+            co[:, 1] = np.where(co[:, 1] > 0, co[:, 1] * 0.08, co[:, 1])
+            k.data.foreach_set("co", co.ravel())
         nt = fc.data.materials[0].node_tree
         bs = nt.nodes["Principled BSDF"].inputs["Base Color"]
         src = bs.links[0].from_socket
@@ -357,6 +368,15 @@ class Towel:
         self.o.data.vertices.foreach_set("co", P.reshape(-1, 3).astype(np.float32).ravel())
         self.o.data.update()
 
+    def spread(self, u, t=0.0, face=1.0):
+        """Drawn out sideways between two hands: u 0.2 a bunch of folds .. 1 flat, the face in it."""
+        P = self.hang(t, 0.020 * u, face * ease(u, 0.55, 1.0))
+        k = 1 - u
+        x = P[..., 0].copy()
+        P[..., 0] = x * u
+        P[..., 1] += k * 0.040 * np.sin(x / self.w * 2 * PI * 5.5 + 0.6 * P[..., 2] / self.h)
+        return P
+
     def hang(self, t=0.0, sag=0.020, face=0.0, seed=1.0):
         """Held by its two upper corners. face: 1 leaves room for the face in the middle, a little lower than the middle of the sheet."""
         P = self.flat()
@@ -366,9 +386,25 @@ class Towel:
         y = 0.010 * np.sin(u * 5.2 + seed + 0.8 * np.sin(1.4 * t)) * (0.25 + v) + 0.006 * np.sin(u * 9 + 2.1 * v + seed) * v
         rr = np.sqrt((x / 0.086) ** 2 + ((P[..., 2]) / 0.126) ** 2)
         near = 1 - smooth((rr - 0.92) / 0.75)
-        y = y * (1 - face * near) - face * 0.010 * near + face * 0.018 * (rr < 0.80)
+        y = y * (1 - face * near) - face * 0.010 * near + face * 0.018 * (1 - smooth((rr - 0.52) / 0.34))
         P[..., 1] = y
         return P
+
+
+class Roll:
+    """The towel as he hands it over: rolled up, hot. It lies along X."""
+
+    def __init__(self, m, name="k_roll"):
+        r = self.root = H.empty(name)
+        L = 0.160
+        ring = lambda x, q, sq=1.0: [(x + 0.0015 * noise.noise((C(a) * 2, S(a) * 2, x * 60)), C(a) * q * (1 + 0.05 * noise.noise((C(a) * 1.5, S(a) * 1.5, x * 25))), S(a) * q * 0.88 * sq) for a in [2 * PI * i / 40 for i in range(40)]]    # noqa: E731
+        D.loft("k_rollb", [ring(-L / 2 + 0.004, 0.004), ring(-L / 2 + 0.002, 0.012), ring(-L / 2, 0.019)] + [ring(-L / 2 + 0.003 + (L - 0.006) * k / 30, 0.0225 + 0.0008 * S(k * 1.9)) for k in range(31)] + [ring(L / 2, 0.019), ring(L / 2 - 0.002, 0.012), ring(L / 2 - 0.004, 0.004)], m["towelc"], r)
+        for x, w in ((-0.052, 0.008), (-0.038, 0.004), (0.052, 0.008), (0.038, 0.004)):
+            D.loft("k_rollr", [ring(x - w / 2, 0.0236), ring(x + w / 2, 0.0236)], m["towelb"], r, cap=False)
+        D.tube("k_rollf", [Vector((x, -0.0215, 0.0085 + 0.001 * S(x * 90))) for x in np.linspace(-L / 2 + 0.004, L / 2 - 0.004, 9)], 0.0024, m["towelc"], r)
+
+    def set(self, M=None):
+        self.root.matrix_world = M or FAR
 
 
 class Phone:
@@ -564,7 +600,7 @@ class Cart:
         b = lambda n, c, s, mt, bv=0.006, rt=(0, 0, 0): bx(n, c, s, m[mt], r, bv, rt)    # noqa: E731
         for k in range(9):                                      # boards of the front
             b("k_cf", (0, 0.02 + 0.002 * (k % 2), 0.30 + 0.072 * k), (W, 0.030, 0.069), "woodx")
-        b("k_cb", (0, 0.34, 0.60), (W - 0.04, 0.60, 0.68), "wood"), b("k_ct", (0, 0.10, 0.965), (W + 0.16, 0.50, 0.040), "woodx", 0.010), b("k_ct2", (0, -0.09, 0.930), (W + 0.10, 0.05, 0.040), "wood")
+        b("k_cb", (0, 0.25, 0.60), (W - 0.04, 0.42, 0.68), "wood"), b("k_cb3", (0.47, 0.50, 0.60), (0.31, 0.17, 0.68), "wood"), b("k_ct", (0, 0.10, 0.965), (W + 0.16, 0.50, 0.040), "woodx", 0.010), b("k_ct2", (0, -0.09, 0.930), (W + 0.10, 0.05, 0.040), "wood")
         for s in (-1, 1):
             for y in (0.0, 0.92):
                 b("k_cp", (s * (W / 2 - 0.02), y, 1.32), (0.060, 0.060, 1.50 + 0.9 * (y > 0.5) * 0), "woodz")
@@ -629,7 +665,7 @@ class Cart:
         lathe("k_bulbs", [(0.012, 0.10), (0.014, 0.05), (0.075, 0.020), (0.110, -0.010), (0.106, -0.012), (0.070, 0.014), (0.004, 0.040)], m["steelk"], r, (0.05, 0.40, 1.99), 32)
         lathe("k_bulb", [(0.004, 0.028), (0.020, 0.015), (0.032, -0.022), (0.024, -0.052), (0.004, -0.062)], m["bulbw"], r, (0.05, 0.40, 1.985), 24)
         self.m = m
-        self.pt = [BZ.lamp("k_cl", "POINT", (1.0, 0.70, 0.38), 0.0, 0.05), BZ.lamp("k_cl", "POINT", (1.0, 0.16, 0.06), 0.0, 0.12), BZ.lamp("k_cl", "POINT", (1.0, 0.16, 0.06), 0.0, 0.12)]
+        self.pt = [BZ.lamp("k_cl", "POINT", (1.0, 0.80, 0.56), 0.0, 0.05), BZ.lamp("k_cl", "POINT", (1.0, 0.20, 0.09), 0.0, 0.12), BZ.lamp("k_cl", "POINT", (1.0, 0.20, 0.09), 0.0, 0.12)]
         self.pt[0].location = r.location + Vector((0.05, 0.36, 1.88))
         for p, s in zip(self.pt[1:], (-1, 1)):
             p.location = r.location + Vector((s * (W / 2 + 0.17), -0.42, 1.62))
@@ -640,18 +676,18 @@ class Cart:
     def world(self, x, y, z):
         return self.root.location + Vector((x, y, z))
 
-    def set(self, on, k=1.0, t=0.0, cam=None):
-        """k: how bright its lamps burn."""
+    def set(self, on, k=1.0, t=0.0, cam=None, red=1.0):
+        """k: how bright its lamps burn. red: how much of the lanterns' light falls on things."""
         show(self.obs, on)
-        for p, e in zip(self.pt, (46, 16, 16)):
+        for p, e in zip(self.pt, (46 if red > 0.5 else 11, 16 * red, 16 * red)):
             p.data.energy = e * k if on else 0.0
         if on:
-            self.m["redlank"].inputs["Emission Strength"].default_value = 0.02 + 1.9 * k
+            self.m["redlank"].inputs["Emission Strength"].default_value = 0.02 + 1.15 * k
             self.m["bulbwk"].inputs["Emission Strength"].default_value = 0.01 + 9.0 * k
         for i in range(7):
             u = (t * 0.22 + i / 7) % 1.0
             if not on or cam is None or k < 0.2:
-                self.steam.set(i, None, cam, 0.1, 0.0, (1, 1, 1), 0.0)
+                self.steam.set(i, (0, 0, -90), (0, 0, 0), 0.1, 0.0, (1, 1, 1), 0.0)
                 continue
             p = self.world(0.46 + 0.05 * S(t + i * 2), 0.44 + 0.03 * C(t * 0.8 + i), 1.20 + 0.72 * u)
             self.steam.set(i, tuple(p), cam, 0.09 + 0.19 * u, 0.34 * S(PI * u) ** 0.8 * k, (0.62, 0.50, 0.36), 0.35 * t + i)

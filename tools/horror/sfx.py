@@ -161,6 +161,7 @@ SFX = {
     "rail_hands": ("Cold wet bare hands slapping down one after another onto the wooden edge of a small boat and gripping it, water dripping, wood creaking, close, night, no music, no voices", 5.0, 0.7),
     "boat_fill": ("A small wooden boat filling with water and going under: water rushing in over the side, wood groaning, then deep bubbles, night, no music, no voices", 5.0, 0.7),
     "baby_woods": ("One newborn baby crying alone outdoors in a dark forest at night, about thirty metres away: thin tired cries with short breaths between them, soft echo from the trees, no other voices, no music", 6.0, 0.7),
+    "sob_moat": ("One woman sobbing very quietly into cloth outdoors at night, a few metres away: held-back crying, small broken breaths, long pauses, no words, no music", 7.0, 0.7),
     "tall_steps": ("Something very tall and very light walking slowly over dry pine needles at night: one long careful step, a pause, another step, thin wooden joints creaking, close, no music, no voice", 8.0, 0.7),
 }
 

@@ -536,3 +536,14 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: in the morning there are three trees; the near one opens its eyes and cries, and the first picture is the crying again.
 - **Colour rule**: honey indoors, cold blue in the yard. Green belongs to the rotten wood, and to what is inside the tree.
 - **Comment question**: When did you first see the third tree?
+
+## 40 My Phone Doesn't Recognize My Face Anymore (story card, told)
+
+- **Folklore**: the faceless ones (noppera-bō). In "Mujina", from Lafcadio Hearn's Kwaidan (1904), it happens on Kii-no-kuni-zaka, a slope on the Akasaka road in Tokyo, with an old moat and high green banks on one side and the long high walls of a palace on the other. People went miles out of their way rather than climb it alone after sunset. A man finds a woman there, weeping, her face behind her sleeve; he is kind to her, she turns round, strokes her face with her hand, and there are no eyes, no nose, no mouth. He runs until he sees the light of a soba seller and tells him everything. "Was it anything like this that she showed you?" The man strokes his own face, it becomes like an egg, and the light goes out. Hearn's title blames a mujina, a badger that plays tricks; the figure itself is usually called a noppera-bō today. Sources: https://sacred-texts.com/shi/kwaidan/kwai09.htm, https://gutenberg.org/files/1210/1210-h/1210-h.htm, https://en.wikipedia.org/wiki/Noppera-b%C5%8D, https://yokai.jp/en/yokai/nopperabo/nopperabo-kunizaka, https://journal.rikumo.com/journal/2016/10/27/rikumo-folktale-the-faceless-woman
+- **Ours**: the phone, the hot towel, the face that stays in it, the last picture. The palace is not named: it is "an old hill in Tokyo" with a long white wall.
+- **No gore**: a face is wiped away like chalk. Nobody is hurt, nothing bleeds.
+- **Hook**: a phone in a dark hall. FACE NOT RECOGNIZED. "My phone doesn't know my face anymore."
+- **Fair clues**: she already stands by the water in the wide picture of the hill. The first thing the old man says is "Wipe your face", and we do, a few seconds before we learn what wiping does here.
+- **The loop**: the phone says "Welcome back" to the towel, the towel goes down, and there is nobody it could recognize. The first picture is the phone again.
+- **Colour rule**: bottle green and black. Red belongs to the noodle cart and to the phone when it says no.
+- **Comment question**: Would you have used the towel?
