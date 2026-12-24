@@ -382,7 +382,8 @@ class Stage:
     def set(self, name, W=5.6, D=4.4, top=(0.86, 0.76, 0.60), wall=(0.40, 0.56, 0.72), k=1.0, light=1.0, floor=True, dark=False):
         """Open a new set. k: how big it is (the lights grow with it); wall None: the open desk."""
         self.close()
-        x = STEP * len(self.sets)
+        n = len(self.sets)
+        x = STEP * (n if n < 5 else 4 - n)                      # the desk reaches 200 to each side: from the sixth set on go left
         S = dict(x=x, k=k, light=light, objs=[], dark=dark)
         self.sets[name] = S
         self.cur = name
