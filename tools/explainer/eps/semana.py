@@ -28,7 +28,7 @@ def build(st):
     cs = [mat("dc%d" % i, c, 0.5) for i, c in enumerate(((0.96, 0.40, 0.30), (0.98, 0.74, 0.24), (0.46, 0.74, 0.42), (0.24, 0.66, 0.66), (0.30, 0.50, 0.84), (0.62, 0.44, 0.82), (0.96, 0.54, 0.66)))]
     # ---- seven blocks
     st.set("dias", 6.0, 4.6, (0.80, 0.70, 0.56), (0.40, 0.62, 0.76))
-    O["d"] = [tile(M, DAYS[i], cs[i], 0.74, 0.24) for i in range(7)]
+    O["d"] = [tile(M, DAYS[i], cs[i], 0.69, 0.22) for i in range(7)]
     O["you"] = Boneco(M, you=True, s=1.0)
     O["puf"] = [ball("pf", (0, 0, 0), 0.10, M["white"], 14) for _ in range(8)]
     # ---- Babylon, seven lights that move
@@ -47,7 +47,7 @@ def build(st):
     L = (((1.0, 0.78, 0.22), 0.27, "SOL"), ((0.92, 0.93, 0.98), 0.22, "LUA"), ((0.72, 0.66, 0.60), 0.085, "MERCÚRIO"), ((1.0, 0.93, 0.74), 0.125, "VÊNUS"), ((0.96, 0.38, 0.22), 0.105, "MARTE"), ((0.94, 0.72, 0.48), 0.17, "JÚPITER"), ((0.92, 0.80, 0.50), 0.14, "SATURNO"))
     O["pl"] = []
     for i, (c, r, _) in enumerate(L):
-        m = mat("pl%d" % i, c, 0.6, emit=c, strength=0.9)
+        m = mat("pl%d" % i, c, 0.6, emit=c, strength=0.22)
         q = [ball("pb", (0, 0, 0), r, m, 28)]
         if i == 0:
             q += [tube("pr", [(1.22 * r * math.cos(a), 0, 1.22 * r * math.sin(a)), (1.62 * r * math.cos(a), 0, 1.62 * r * math.sin(a))], 0.022, m) for a in [k * PI / 5 for k in range(10)]]
@@ -66,8 +66,8 @@ def build(st):
     O["nm"] = []
     for i, (es, k) in enumerate((("LUNES", 1), ("MARTES", 4), ("VIERNES", 3))):
         c, r, _ = L[k]
-        b = blob("nb", (0, 0, 0), (0.30, 0.30, 0.30), mat("pl%d" % k, c, 0.6, emit=c, strength=0.9), 32)
-        O["nm"].append((tile(M, es, cs[(4, 0, 3)[i]], 0.90, 0.19), b, V(((-0.94, 0.0, 0.94)[i], 0.25, 0.80))))
+        b = blob("nb", (0, 0, 0), (0.30, 0.30, 0.30), mat("pl%d" % k, c, 0.6, emit=c, strength=0.22), 32)
+        O["nm"].append((tile(M, es, cs[(4, 0, 3)[i]], 0.88, 0.160), b, V(((-0.94, 0.0, 0.94)[i], 0.25, 0.80))))
     O["y3"] = Boneco(M, you=True, s=0.95)
     # ---- Rome had eight
     st.set("roma", 6.0, 4.8, (0.82, 0.74, 0.62), (0.94, 0.62, 0.40))
@@ -76,7 +76,8 @@ def build(st):
         for z, r, h in ((0.10, 0.24, 0.14), (1.30, 0.15, 2.3), (2.50, 0.23, 0.14)):
             cyl("co", (x, 1.30, z), r, h, wh, 28)
     box("cb", (0, 1.30, 2.68), (3.1, 0.5, 0.24), wh, 0.02)
-    O["e"] = [tile(M, c, cs[i % 7] if i < 7 else mat("goldw", (0.96, 0.72, 0.22), 0.25), 0.62, 0.32) for i, c in enumerate("ABCDEFGH")]
+    box("stp", (0.42, 0.40, 0.14), (2.50, 0.70, 0.22), wh, 0.02)
+    O["e"] = [tile(M, c, cs[i % 7] if i < 7 else mat("goldw", (0.96, 0.72, 0.22), 0.25), 0.56, 0.30) for i, c in enumerate("ABCDEFGH")]
     O["rom"] = Boneco(M, wh, 1, 0, wh, s=1.15)
     sh = tube("sash", [(-0.17, -0.125, 0.33), (-0.02, -0.150, 0.18), (0.14, -0.135, 0.02)], 0.045, mat("sashm", (0.80, 0.22, 0.24)))
     sh.parent = O["rom"].body
@@ -103,10 +104,9 @@ def pose(st, O, t):
         hopk = S(PI * ((a / 0.62) % 1))
         kick = a - 3.2 if ask else -1
         for i, o in enumerate(O["d"]):
-            p = V((-0.80 + 0.80 * (i % 3), 0.62 - 0.30 * (i // 3), 0.03 + 0.66 * (2 - i // 3)))
+            p = V((-1.04 + 0.73 * (i % 3), 0.62 - 0.06 * (i // 3), 0.03 + 0.60 * (2 - i // 3)))
             if i == 6:
-                p = V((0.0, 0.02, 0.03))
-                p.x = 0.0
+                p = V((-0.31, 0.50, 0.03))
             z = 0.0
             r = 0.0
             if i == 1 and kick > 0:                             # goodbye Monday
@@ -116,7 +116,7 @@ def pose(st, O, t):
             put(o, (p.x, p.y, p.z + z), (0, r, 0), 1.0 if not (i == 1 and kick > 1.1) else 0.0)
         for i, o in enumerate(O["puf"]):
             b = i * PI / 4
-            put(o, (0.0 + (0.2 + 0.8 * kick) * C(b), 0.20, 1.62 + (0.2 + 0.6 * kick) * S(b)), None, max(0.0, 1 - kick / 0.5) if kick > 0 else 0.0)
+            put(o, (-0.31 + (0.2 + 0.8 * kick) * C(b), 0.20, 1.50 + (0.2 + 0.6 * kick) * S(b)), None, max(0.0, 1 - kick / 0.5) if kick > 0 else 0.0)
         O["you"].set((1.10, -0.75, 0.03), -0.55, armL=(0.3, 0.2) if not ask else (2.6, 0.3 + 0.2 * S(t * 9)), armR=(2.0, 0.1), look=(-0.22, 0.25), mouth="o" if not ask else ("laugh" if kick > 0 else "smile"), brow=0.8, hop=0.10 * abs(S(t * 7)) * (kick > 0), t=t, arrow=not ask and t < 3.0)
         return {"pts": {}, "ask": ask, "kick": kick, "n": n}
     if w == "ceu":
@@ -126,9 +126,9 @@ def pose(st, O, t):
         for i, o in enumerate(O["pl"]):
             on = pop(b, 0.15 + 0.62 * i, 0.35)
             n += on > 0.5
-            u = (0.10 + 0.135 * i + 0.022 * a * (1 + 0.35 * (i % 3))) % 1.0
-            x = lerp(-1.32, 1.32, u)
-            z = 2.05 + 0.82 * S(PI * u) + (0.26 if i % 2 else -0.12)
+            x, z = ((-0.86, 2.36), (-0.62, 3.06), (-0.10, 2.20), (0.10, 2.86), (0.48, 2.36), (0.72, 3.02), (1.10, 2.52))[i]
+            x += 0.13 * S(0.55 * a + 1.3 * i)
+            z += 0.05 * C(0.55 * a + 1.3 * i)
             P.append((x, z))
             put(o, (x, 1.9, z), None, on)
         for i, q in enumerate(O["bab"]):
@@ -147,15 +147,15 @@ def pose(st, O, t):
         a, b = t - T_ROME, t - T_EIGHT
         for i, o in enumerate(O["e"]):
             k = pop(a, 0.6 + 0.22 * i, 0.3)
-            x = -0.99 + 0.66 * (i % 4)
-            z = 0.70 if i < 4 else 0.03
-            y = 0.62 if i < 4 else 0.10
+            x = -0.47 + 0.59 * (i % 4)
+            z = 0.735 if i < 4 else 0.25
+            y = 0.40
             hi = i == 7 and b > 0
-            put(o, (x, y, z + 0.10 * abs(S(t * 6)) * hi), None, k * (1.06 if hi else 1.0))
-        O["rom"].set((-0.55, -0.70, 0.03), 0.30, armL=(1.9, 0.1), armR=(0.3, 0.2), look=(0.25, 0.12), mouth="smile", t=t, arrow=False, s=0.92)
+            put(o, (x, y - 0.20 * hi, z + 0.0 * hi), None, k * (1.06 if hi else 1.0))
+        O["rom"].set((-1.08, -0.30, 0.03), 0.30, armL=(1.9, 0.1), armR=(0.3, 0.2), look=(0.25, 0.12), mouth="smile", t=t, arrow=False, s=0.92)
         for i, o in enumerate(O["bas"]):
-            put(o, (0.35 + 0.44 * i, -0.72, 0.03), None, pop(b, 0.3 + 0.2 * i, 0.3))
-        return {"pts": {"h": (1.0, -0.6, 1.62)}, "b": b, "n": max(0, min(8, int((a - 0.4) / 0.22)))}
+            put(o, (-0.18 + 0.52 * i, -0.62, 0.03), None, pop(b, 0.3 + 0.2 * i, 0.3))
+        return {"pts": {"h": (1.0, 0.2, 1.52)}, "b": b, "n": max(0, min(8, int((a - 0.4) / 0.22)))}
     return {}
 
 

@@ -80,7 +80,7 @@ def build(st):
     wt = lathe("wt", [(0.0, 0.0), (0.30, 0.0), (0.33, 0.05), (0.33, 0.24), (0.25, 0.32), (0.0, 0.32)], dark, seg=36)
     O["wt"] = [copy(wt) for _ in range(3)]
     wt.location = (0, 0, -60)
-    O["y4"] = Boneco(M, you=True, s=0.80)
+    O["y4"] = Boneco(M, you=True, s=0.60)
     # ---- the can again, from below
     st.set("fundo", 5.8, 4.6, (0.62, 0.70, 0.74), (0.88, 0.56, 0.48))
     O["cn2"] = can(M, "cn2", red)
@@ -94,7 +94,7 @@ def pose(st, O, t):
     w = st.name
     S, C = math.sin, math.cos
     if w == "lata":
-        q = T((-0.34, -0.10, 1.15)) @ R(0.42 + 0.16 * S(t * 1.1), 4, "Z") @ R(-1.30 + 0.08 * S(t * 1.7), 4, "X") @ T((0, 0, -0.55))
+        q = T((-0.34, -0.10, 1.15)) @ R(0.14 + 0.16 * S(t * 1.1), 4, "Z") @ R(-1.30 + 0.08 * S(t * 1.7), 4, "X") @ T((0, 0, -0.55))
         O["can"].matrix_basis = q @ cena.Matrix.Scale(1.06, 4)
         O["star"].matrix_basis = q @ T((0, -0.665, 1.05))
         O["you"].set((0.98, -0.62, 0.03), -0.62, armL=(0.3, 0.2), armR=(1.9, 0.1), look=(-0.25, 0.18), mouth="o" if t > 0.8 else "smile", brow=0.8, t=t, arrow=t < 3.0)
@@ -114,17 +114,18 @@ def pose(st, O, t):
             s = pop(a, 1.0 + 0.10 * i, 0.3) * lerp(0.45, 1.05, k)
             ps = 0.05 * abs(S(t * 5))
             put(o, (sx * (0.18 + ps), -0.62, z + sz * ps), (0, sx * PI / 2 if sx else (0 if sz > 0 else PI), 0), s)
-        return {"pts": {"w": (1.12, -0.5, 0.78)}, "p": pr, "thin": t > T_THIN}
+        return {"pts": {"w": (0.98, -0.3, 1.62)}, "p": pr, "thin": t > T_THIN}
     if w == "reta":
         a, b = t - T_FLAT, t - T_POP
         bl = smooth(b / 0.35)
         if b > 0:
             am = min(0.26, 0.06 + 0.10 * b)
-            wob = am * S(5.2 * b) if b < 2.2 else lerp(am * S(5.2 * 2.2), 1.50, smooth((b - 2.2) / 0.55) ** 1.5)
+            wob = am * S(5.2 * b) * (1 - smooth((b - 2.0) / 0.4))
         else:
             wob = 0.0
         h = 0.20 * bl
-        q = T((-0.42 + (0.55 * smooth((b - 2.2) / 0.55) if b > 2.2 else 0), 0.05, 0.03 + h * C(min(abs(wob), 1.5)) + (0.62 * abs(S(wob)) if b > 2.2 else 0.30 * abs(S(wob))))) @ R(wob, 4, "Y")
+        fall = 1.50 * smooth((b - 2.2) / 0.60) ** 1.6                  # it tips over towards us
+        q = T((-0.42, 0.05 + 0.45 * S(fall), 0.03 + h * C(fall) + 0.62 * S(fall) + 0.30 * abs(S(wob)))) @ R(fall, 4, "X") @ R(wob, 4, "Y")
         O["fc"].matrix_basis = q
         O["bel"].matrix_basis = q @ T((0, 0, 0.03)) @ cena.Matrix.Diagonal((1, 1, max(0.01, 0.20 * bl + 0.01), 1))
         ex = b > 0.1
@@ -185,11 +186,11 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE A LATINHA TEM", "O FUNDO PRA DENTRO?"), counter=counter, fstop=3.2,
-    shots=[(0, "lata", (0.08, 0, 1.25), 5.3, -5, 8), (T_IN, "lata", (0.08, 0, 1.25), 4.9, 4, 7), (T_IN, "corte", (0, 0, 1.45), 5.3, -5, 8, "cut"), (T_THIN, "corte", (0, 0, 1.45), 4.8, 3, 8), (T_THIN + 1.0, "corte", (0.42, 0, 1.15), 3.4, 6, 8), (T_FLAT, "corte", (0.46, 0, 1.12), 3.2, 8, 8),
+    shots=[(0, "lata", (0.08, 0, 1.25), 5.3, -5, 8), (T_IN, "lata", (0.08, 0, 1.25), 4.9, 4, 7), (T_IN, "corte", (0, 0, 1.45), 5.3, -5, 8, "cut"), (T_THIN, "corte", (0, 0, 1.45), 4.8, 3, 8), (T_THIN + 1.0, "corte", (0.34, 0, 1.30), 4.0, 6, 8), (T_FLAT, "corte", (0.38, 0, 1.28), 3.8, 8, 8),
            (T_FLAT, "reta", (0.05, 0, 1.25), 5.4, -5, 7, "cut"), (T_ARCH, "reta", (0.05, 0, 1.22), 5.1, 4, 7), (T_ARCH, "arco", (0, 0, 1.28), 5.6, -5, 7, "cut"), (T_DOME, "arco", (0, 0, 1.28), 5.2, 4, 7),
            (T_DOME, "fundo", (0, 0, 1.50), 5.2, -4, 5, "cut"), (T_ASK, "fundo", (0, 0, 1.50), 4.8, 3, 5), (T_ASK, "fundo", (0, 0, 1.30), 5.6, -4, 8, "cut"), (T_CARD - 0.1, "fundo", (0, 0, 1.28), 5.3, 4, 8), (T_CARD + 1.2, "fundo", (0, 0, 0.85), 7.9, 4, 7)],
     caps=[(0.0, "JÁ OLHOU EMBAIXO DA LATINHA?"), (2.0, "POR QUE NÃO É RETO?", GOLD, INK), (T_IN, "LÁ DENTRO O GÁS EMPURRA TUDO"), (T_SIX, "ATÉ CERCA DE 6 VEZES MAIS FORTE", RED, CREAM), (T_THIN, "E A PAREDE É FININHA"), (T_FLAT, "COM O FUNDO RETO…"), (T_POP, "ELE ESTUFA E A LATA DANÇA!", GOLD, INK), (T_ARCH, "SOLUÇÃO: A MESMA DAS PONTES"), (T_ARCH + 2.4, "UM ARCO ESPALHA A FORÇA", GOLD, INK), (T_DOME, "O FUNDO É UM ARCO AO CONTRÁRIO"), (T_DOME + 2.2, "O GÁS EMPURRA E ELE SEGURA"), (T_ASK, "AGORA A DÚVIDA QUE DIVIDE TODOS"), (T_ASK + 2.0, "VOCÊ AMASSA A LATINHA?", GOLD, INK)],
-    tags=[(0.8, T_IN, "c", "AQUI", RED, CREAM, 0, 34), (T_FLAT + 0.4, T_POP, "b", "RETO", CREAM, INK, 0, 34), (T_POP + 0.2, T_POP + 2.2, "b", "OPA!", RED, CREAM, 0, 36), (T_ASK + 1.2, T_CARD, "a", "AMASSO", RED, CREAM, 0, 30), (T_ASK + 1.4, T_CARD, "b", "NÃO", CREAM, INK, 0, 34)],
+    tags=[(0.8, T_IN, "c", "AQUI", RED, CREAM, 0, 34), (T_THIN + 0.8, T_FLAT, "w", "FININHA", CREAM, INK, 0, 28), (T_FLAT + 0.4, T_POP, "b", "RETO", CREAM, INK, 0, 34), (T_POP + 0.2, T_POP + 2.2, "b", "OPA!", RED, CREAM, 0, 36), (T_ASK + 1.2, T_CARD, "a", "AMASSO", RED, CREAM, 0, 30), (T_ASK + 1.4, T_CARD, "b", "NÃO", CREAM, INK, 0, 34)],
     card=(T_CARD, [(RED, "O GÁS EMPURRA FORTE", "até cerca de 6 vezes o ar"), (GOLD, "FUNDO RETO ESTUFA", "e a lata não para em pé"), (TEAL, "O ARCO SEGURA", "com parede de menos de 0,1 mm")], "PRÓXIMO: POR QUE A MAÇÃ FICA MARROM?"),
     cues=[(0.1, "clink.wav", 0.35), (2.0, "ding.wav", 0.35), (T_GUESS, "clonk.wav", 0.25), (T_GUESS + 1.9, "clonk.wav", 0.25), (T_IN, "zip-up.wav", 0.3), *[(T_IN + 1.0 + 0.1 * i, "boing.wav", 0.12) for i in range(8)], (T_SIX, "power-up.wav", 0.4), (T_THIN, "clink.wav", 0.4), (T_FLAT, "puff.wav", 0.25), (T_POP, "clonk_big.wav", 0.5), *[(T_POP + 0.4 + 0.6 * i, "clink.wav", 0.35) for i in range(3)], (T_POP + 2.7, "clonk_big.wav", 0.5), *[(T_ARCH + 0.3 + 0.16 * i, "clonk.wav", 0.35) for i in range(5)], *[(T_ARCH + 1.85 + 0.5 * i, "clonk_big.wav", 0.3) for i in range(3)], (T_ARCH + 3.4, "ding.wav", 0.3), (T_DOME, "sparkle.wav", 0.4), (T_DOME + 2.2, "boing.wav", 0.3), (T_ASK + 1.0, "squeak.wav", 0.5), (T_ASK + 1.05, "clonk.wav", 0.4), (T_ASK + 2.0, "ding.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
 )

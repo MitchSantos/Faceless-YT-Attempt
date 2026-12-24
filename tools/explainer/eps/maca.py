@@ -95,7 +95,7 @@ def build(st):
     O["a3"], O["f3"] = half(M, "a3", red, fm)
     O["lem"] = lemon(M, "lem")
     O["dp"] = [blob("dp", (0, 0, 0), (0.038, 0.038, 0.056), mat("juice", (1.0, 0.92, 0.42), 0.15), 14) for _ in range(9)]
-    O["ck2"], O["ch2"] = copy(merge("ckm", [lathe("k0", [(0, 0), (0.33, 0), (0.33, 0.05), (0, 0.05)], M["white"], seg=48), ring("k1", (0, 0, 0.03), 0.34, 0.040, M["accent"], seg=48)])), box("k3", (0, 0, 0), (0.030, 0.24, 0.012), M["dark"], 0.003)
+    O["ck2"], O["ch2"] = (merge("ckm", [lathe("k0", [(0, 0), (0.33, 0), (0.33, 0.05), (0, 0.05)], M["white"], seg=48), ring("k1", (0, 0, 0.03), 0.34, 0.040, M["accent"], seg=48)])), box("k3", (0, 0, 0), (0.030, 0.24, 0.012), M["dark"], 0.003)
     # ---- would you eat it?
     st.set("come", 5.8, 4.4, (0.74, 0.58, 0.42), (0.40, 0.56, 0.68))
     O["a4"], O["f4"] = half(M, "a4", red, fm)
@@ -123,7 +123,7 @@ def pose(st, O, t):
     if w == "celula":
         a, b, c, d = t - T_IN, t - T_CUT, t - T_AIR, t - T_MIX
         kx = 0.12
-        ky = lerp(4.6, 0.55, smooth((b + 0.2) / 0.75)) + 4.5 * smooth((b - 1.2) / 0.6)
+        ky = lerp(4.6, 0.55, smooth((b + 0.2) / 0.75)) + 6.5 * smooth((b - 1.2) / 0.6)
         put(O["kn"], (kx - 0.02, -0.42, ky), (0, 0.0, 0), 1.0)
         op = smooth((b - 0.25) / 0.5)
         for (o, h), (q, h2), (p, hp, cc), (e, he, _) in zip(O["cw"], O["ce"], O["pp"], O["en"]):
@@ -159,7 +159,7 @@ def pose(st, O, t):
         tone(O["f2"], 0.92 * k), tone(O["f3"], 0.10 * k)
         sq = 0.10 * abs(S(t * 5)) * (0 < b < 2.6)
         up = smooth((d + 0.2) / 0.5)
-        put(O["lem"], (0.80, -0.25, 2.12 + 1.8 * up), (0.15, 0.10 * S(t * 3), 0), (pop(a, 0.2, 0.35) * (1 - sq), pop(a, 0.2, 0.35) * (1 + 0.4 * sq), pop(a, 0.2, 0.35)))
+        put(O["lem"], (0.80, -0.25, 2.12 + 3.4 * up), (0.15, 0.10 * S(t * 3), 0), (pop(a, 0.2, 0.35) * (1 - sq), pop(a, 0.2, 0.35) * (1 + 0.4 * sq), pop(a, 0.2, 0.35)))
         for i, o in enumerate(O["dp"]):
             u = (b * 1.5 - i / 9 * 1.0) % 1
             on = 0 < b - i / 14 and b < 2.9
@@ -192,8 +192,8 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE A MAÇÃ", "FICA MARROM?"), counter=counter, fstop=3.2,
-    shots=[(0, "corta", (0.08, 0, 1.25), 5.4, -5, 8), (T_IN, "corta", (0.06, 0, 1.22), 5.0, 4, 8), (T_IN, "celula", (0, 0, 1.55), 5.2, -3, 4, "cut"), (T_AIR, "celula", (0, 0, 1.60), 5.5, 3, 4), (T_LEMON, "celula", (0, 0, 1.55), 5.1, -2, 4),
-           (T_LEMON, "limao", (0, 0, 1.40), 5.7, -4, 7, "cut"), (T_ASK, "limao", (0, 0, 1.38), 5.4, 4, 7), (T_ASK, "come", (0.05, 0, 1.42), 5.0, -4, 6, "cut"), (T_CARD - 0.1, "come", (0.05, 0, 1.42), 4.7, 4, 6), (T_CARD + 1.2, "come", (0.05, 0, 0.92), 8.0, 4, 6)],
+    shots=[(0, "corta", (0.10, 0, 1.28), 5.6, -5, 8), (T_IN, "corta", (0.12, 0, 1.28), 5.4, 4, 8), (T_IN, "celula", (0, 0, 1.55), 5.2, -3, 4, "cut"), (T_AIR, "celula", (0, 0, 1.60), 5.5, 3, 4), (T_LEMON, "celula", (0, 0, 1.55), 5.1, -2, 4),
+           (T_LEMON, "limao", (0, 0, 1.44), 6.2, -4, 7, "cut"), (T_ASK, "limao", (0, 0, 1.44), 6.0, 4, 7), (T_ASK, "come", (0.05, 0, 1.42), 5.0, -4, 6, "cut"), (T_CARD - 0.1, "come", (0.05, 0, 1.42), 4.7, 4, 6), (T_CARD + 1.2, "come", (0.05, 0, 0.92), 8.0, 4, 6)],
     caps=[(0.0, "CORTOU, VIROU AS COSTAS…"), (T_BROWN + 1.4, "E ELA JÁ ESTÁ ASSIM!", GOLD, INK), (T_IN, "DENTRO DELA TEM SALINHAS"), (T_IN + 1.6, "CADA COISA NO SEU CANTO"), (T_CUT, "A FACA RASGA AS PAREDES", RED, CREAM), (T_AIR, "E O AR ENTRA PELO CORTE"), (T_MIX, "QUANDO TUDO SE ENCONTRA…"), (T_MIX + 1.8, "APARECE O MARROM", GOLD, INK), (T_LEMON, "QUER SEGURAR ISSO?"), (T_DRIP, "PINGUE LIMÃO", GOLD, INK), (T_WAIT, "AGORA É SÓ ESPERAR"), (T_WAIT + 3.2, "OLHA A DIFERENÇA!", GOLD, INK), (T_ASK, "E A PERGUNTA QUE IMPORTA"), (T_ASK + 2.2, "COME OU JOGA FORA?", GOLD, INK)],
     tags=[(T_AIR + 0.3, T_MIX + 1.0, "o", "AR", TEAL, CREAM, 0, 38), (T_LEMON + 0.4, T_ASK, "a", "SEM", CREAM, INK, 0, 34), (T_LEMON + 0.6, T_ASK, "b", "COM LIMÃO", GOLD, INK, 0, 30)],
     card=(T_CARD, [(RED, "O CORTE ABRE TUDO", "o que era separado se mistura"), (TEAL, "O AR ENTRA", "e a cor muda rapidinho"), (GOLD, "LIMÃO SEGURA", "o ácido atrasa o marrom")], "PRÓXIMO: POR QUE A SEMANA TEM 7 DIAS?"),

@@ -102,7 +102,7 @@ def build(st):
     return O
 
 
-def cell(i, x0=0.0, z0=2.52, dx=0.70, dz=0.74):
+def cell(i, x0=0.0, z0=2.82, dx=0.70, dz=0.72):
     return V((x0 - 1.5 * dx + dx * (i % 4), 0.7, z0 - dz * (i // 4)))
 
 
@@ -123,8 +123,8 @@ def pose(st, O, t):
         for i, (o, n) in enumerate(O["m"]):
             f = i == 1 and hi
             put(o, cell(i) + V((0, -0.25 * f, 0.05 * abs(S(t * 5)) * f)), (0, 0.05 * S(t * 9) * f, 0), 1.12 if f else 1.0)
-        O["you"].set((0.95, -0.75, 0.03), -0.45, armL=(0.3, 0.2), armR=(2.5, 0.1), look=(-0.20, 0.40), mouth="o" if hi else "smile", brow=0.8, t=t, arrow=t < 3.0, s=0.9)
-        return {"pts": {"f": (-0.35, -0.4, 2.02)}}
+        O["you"].set((0.95, -0.75, 0.03), -0.45, armL=(0.3, 0.2), armR=(2.5, 0.1), look=(-0.20, 0.40), mouth="o" if hi else "smile", brow=0.8, t=t, arrow=False, s=0.80)
+        return {"pts": {"f": (-0.35, -0.4, 2.30)}}
     if w == "rei":
         a, b = t - T_KING, t - T_EVEN
         fr = smooth(b / 0.3)
@@ -140,7 +140,7 @@ def pose(st, O, t):
         tot = 0
         for i, (o, n) in enumerate(O["o"]):
             k = pop(a, 0.3 + 0.24 * i, 0.25)
-            p = cell(i, 0.0, 2.52)
+            p = cell(i)
             tot += (29 if i == 1 and f < 0.5 else OLD[i]) if a > 0.3 + 0.24 * i else 0
             if i == 1:
                 q = 0.10 * S(t * 18) * (0 < b < 2.2)
@@ -149,8 +149,8 @@ def pose(st, O, t):
             else:
                 put(o, p, None, k)
         bad = 0 < b and f < 0.4
-        O["k2"].set((0.0, -0.80, 0.03), 0.0, armL=(2.5, 0.3) if f > 0.5 else (1.2, 0.1) if not bad else (2.6, 0.05), armR=(2.5, 0.3) if f > 0.5 else (0.3, 0.2) if not bad else (2.6, 0.05), look=(0.35 * S(t * 9) if bad else 0.2 * S(t * 2), 0.18), mouth="none", brow=1.0 if bad else 0.2, hop=0.10 * abs(S(t * 6)) * (0.5 < f < 2.6), t=t, arrow=False, s=0.92)
-        return {"pts": {"f": (-0.35, -0.6, 2.02)}, "tot": tot, "b": b, "f": f}
+        O["k2"].set((0.0, -0.80, 0.03), 0.0, armL=(2.5, 0.3) if f > 0.5 else (1.2, 0.1) if not bad else (2.6, 0.05), armR=(2.5, 0.3) if f > 0.5 else (0.3, 0.2) if not bad else (2.6, 0.05), look=(0.35 * S(t * 9) if bad else 0.2 * S(t * 2), 0.18), mouth="none", brow=1.0 if bad else 0.2, hop=0.10 * abs(S(t * 6)) * (0.5 < f < 2.6), t=t, arrow=False, s=0.74)
+        return {"pts": {"f": (-0.35, -0.6, 2.30)}, "tot": tot, "b": b, "f": f}
     if w == "cesar":
         a, b = t - T_CAES, t - T_GROW
         tot = 0
@@ -164,8 +164,8 @@ def pose(st, O, t):
             if i == 1 and b > 2.6:
                 o.rotation_euler = (0, 0.05 * S(t * 9), 0)
                 o.location.y -= 0.2
-        O["cz"].set((0.0, -0.80, 0.03), 0.0, armL=(2.4, 0.3), armR=(1.0, 0.2), look=(0.2 * S(t * 2), 0.15), mouth="smile", t=t, arrow=False, s=0.92)
-        return {"pts": {"f": (-0.35, -0.6, 2.02)}, "tot": tot, "b": b}
+        O["cz"].set((0.0, -0.80, 0.03), 0.0, armL=(2.4, 0.3), armR=(1.0, 0.2), look=(0.2 * S(t * 2), 0.15), mouth="smile", t=t, arrow=False, s=0.74)
+        return {"pts": {"f": (-0.35, -0.6, 2.30)}, "tot": tot, "b": b}
     if w == "festa":
         a = t - T_ASK
         for i, (o, p) in enumerate(O["fl"]):
@@ -193,8 +193,8 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE FEVEREIRO", "TEM SÓ 28 DIAS?"), counter=counter, fstop=3.2,
-    shots=[(0, "meses", (0, 0, 1.52), 5.6, -4, 5), (T_KING, "meses", (-0.05, 0, 1.58), 5.0, 3, 5), (T_KING, "rei", (0, 0, 1.42), 5.4, -5, 7, "cut"), (T_SUM, "rei", (0, 0, 1.42), 5.0, 4, 7),
-           (T_SUM, "conta", (0, 0, 1.52), 5.6, -3, 5, "cut"), (T_CAES, "conta", (0, 0, 1.55), 5.2, 3, 5), (T_CAES, "cesar", (0, 0, 1.52), 5.6, 3, 5, "cut"), (T_ASK, "cesar", (0, 0, 1.55), 5.2, -3, 5),
+    shots=[(0, "meses", (0, 0, 1.56), 5.7, -4, 5), (T_KING, "meses", (0, 0, 1.58), 5.4, 3, 5), (T_KING, "rei", (0, 0, 1.42), 5.4, -5, 7, "cut"), (T_SUM, "rei", (0, 0, 1.42), 5.0, 4, 7),
+           (T_SUM, "conta", (0, 0, 1.56), 5.7, -3, 5, "cut"), (T_CAES, "conta", (0, 0, 1.58), 5.4, 3, 5), (T_CAES, "cesar", (0, 0, 1.56), 5.7, 3, 5, "cut"), (T_ASK, "cesar", (0, 0, 1.58), 5.4, -3, 5),
            (T_ASK, "festa", (0, 0, 1.42), 5.3, -4, 7, "cut"), (T_CARD - 0.1, "festa", (0, 0, 1.40), 5.0, 4, 7), (T_CARD + 1.2, "festa", (0, 0, 0.90), 8.0, 4, 7)],
     caps=[(0.0, "TODO MÊS TEM 30 OU 31 DIAS"), (1.8, "MENOS UM. POR QUÊ?", GOLD, INK), (T_KING, "A HISTÓRIA MAIS CONHECIDA:"), (T_KING + 1.6, "UM REI MORRIA DE MEDO…"), (T_EVEN, "DE NÚMERO PAR!", RED, CREAM), (T_SUM, "ELE QUIS SÓ MESES ÍMPARES"), (T_BAD, "MAS 12 ÍMPARES DÃO SEMPRE PAR"), (T_FIX, "UM MÊS TINHA QUE SE SACRIFICAR", GOLD, INK), (T_FIX + 2.2, "O MÊS DOS MORTOS: FEVEREIRO"), (T_CAES, "DEPOIS VEIO JÚLIO CÉSAR"), (T_GROW, "ELE ESTICOU O ANO PRA 365"), (T_GROW + 2.8, "E FEVEREIRO? FICOU CURTO", RED, CREAM), (T_ASK, "E QUEM NASCE NO DIA 29?"), (T_ASK + 2.2, "FAZ FESTA QUANDO?", GOLD, INK)],
     tags=[(1.8, T_KING, "f", "28?", RED, CREAM, 0, 36), (T_EVEN + 0.3, T_SUM, "k", "SOCORRO!", RED, CREAM, 0, 30), (T_FIX + 0.6, T_CAES, "f", "28", TEAL, CREAM, 0, 36), (T_GROW + 2.8, T_ASK, "f", "28…", RED, CREAM, 0, 36)],
