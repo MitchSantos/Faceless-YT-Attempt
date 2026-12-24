@@ -1,1 +1,1 @@
-{"script": "../lamb/eps/gideon", "overlay": "../lamb/eps/gideon", "frames": 2127, "end": 88.63, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_38_gideon.mp4", "music": "assets/lamb/gideon_music.mp3", "rev": 2}
+{"script": "../lamb/eps/gideon", "overlay": "../lamb/eps/gideon", "frames": 2127, "end": 88.63, "res": "720x1280", "samples": 16, "chunks": 20, "out": "littlelamb_38_gideon_v2.mp4", "music": "assets/lamb/gideon_music.mp3", "rev": 3, "only": ["1850-1936"], "from_run": "51611845539"}
