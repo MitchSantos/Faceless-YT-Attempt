@@ -1,12 +1,1 @@
-{
- "script": "../horror/eps/mari",
- "overlay": "../horror/eps/mari",
- "frames": 2030,
- "end": 84.59,
- "res": "720x1280",
- "samples": 12,
- "chunks": 36,
- "out": "nightmare_21_mari.mp4",
- "music": "assets/horror/mari_bed.mp3",
- "rev": 1
-}
+{"script": "../horror/eps/mari", "overlay": "../horror/eps/mari", "frames": 2030, "end": 84.59, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_21_mari.mp4", "music": "assets/horror/mari_bed.mp3", "rev": 2}
