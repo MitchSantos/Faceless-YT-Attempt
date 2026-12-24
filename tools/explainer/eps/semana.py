@@ -175,7 +175,7 @@ def counter(t, row):
 EP = dict(
     end=END, title=("POR QUE A SEMANA", "TEM 7 DIAS?"), counter=counter, fstop=3.2,
     shots=[(0, "dias", (0.06, 0, 1.25), 5.4, -5, 8), (T_SKY, "dias", (0.06, 0, 1.22), 5.0, 4, 8), (T_SKY, "ceu", (0, 0, 1.60), 5.6, -4, 4, "cut"), (T_NAME, "ceu", (0, 0, 1.62), 5.3, 4, 4),
-           (T_NAME, "nomes", (0, 0, 1.50), 5.7, -4, 6, "cut"), (T_ROME, "nomes", (0, 0, 1.52), 5.3, 4, 6), (T_ROME, "roma", (0, 0, 1.30), 5.7, -5, 8, "cut"), (T_ASK, "roma", (0, 0, 1.28), 5.3, 4, 8),
+           (T_NAME, "nomes", (0, 0, 1.50), 5.7, -4, 6, "cut"), (T_ROME, "nomes", (0, 0, 1.52), 5.3, 4, 6), (T_ROME, "roma", (0.04, 0, 1.42), 6.5, -5, 8, "cut"), (T_ASK, "roma", (0.10, 0, 1.40), 6.2, 4, 8),
            (T_ASK, "dias", (0.06, 0, 1.25), 5.4, -5, 8, "cut"), (T_CARD - 0.1, "dias", (0.06, 0, 1.22), 5.2, 4, 8), (T_CARD + 1.2, "dias", (0.06, 0, 0.85), 7.9, 4, 8)],
     caps=[(0.0, "O ANO TEM 12, O DIA TEM 24"), (2.0, "DE ONDE SAIU O 7?", GOLD, INK), (T_SKY, "A HISTÓRIA MAIS ACEITA: BABILÔNIA"), (T_SEVEN, "7 LUZES MUDAVAM DE LUGAR"), (T_SEVEN + 4.4, "UM DIA PRA CADA UMA", GOLD, INK), (T_NAME, "OS NOMES GUARDARAM ISSO"), (T_MART, "TERÇA É O DIA DE MARTE", RED, CREAM), (T_ROME, "MAS NEM TODO MUNDO USAVA 7"), (T_EIGHT, "EM ROMA ERAM 8, COM FEIRA", GOLD, INK), (T_ASK, "SE VOCÊ MANDASSE NA SEMANA…"), (T_ASK + 2.0, "QUAL DIA IA EMBORA?", GOLD, INK)],
     tags=[(T_NAME + 0.8, T_ROME, "a", "LUA", CREAM, INK, 0, 32), (T_NAME + 1.2, T_ROME, "b", "MARTE", RED, CREAM, 0, 32), (T_NAME + 1.6, T_ROME, "c", "VÊNUS", GOLD, INK, 0, 32), (T_EIGHT + 0.3, T_ASK, "h", "FEIRA!", GOLD, INK, 0, 34)],

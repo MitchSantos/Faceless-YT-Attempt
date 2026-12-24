@@ -6866,3 +6866,9 @@ def p_silvercup(m, rng, W, kit, n):
         p = [Vector((sx * (0.090 + 0.050 * math.sin(math.pi * i / 8)), 0, 0.205 - 0.085 * i / 8)) for i in range(9)]
         o.append(_tubes(W, n + "_ear", [(a, b, 0.0095) for a, b in zip(p, p[1:])], s, 12))
     return o + [_ring(W, n + "_rim", (0, 0, 0.150), 0.0915, 0.006, m["gold"])]
+
+
+def p_claylump(m, rng, W, kit, n, r=0.13):
+    """A lump of wet clay, pressed by hand."""
+    c = W.M("potclay", (0.68, 0.36, 0.22), rough=0.55)
+    return [W.ball((0, 0, r * 0.75), 1.0, c, scale=(r * 1.12, r, r * 0.82), seg=40, name=n + "_a"), W.ball((r * 0.35, -r * 0.30, r * 1.15), 1.0, c, scale=(r * 0.60, r * 0.55, r * 0.45), seg=32, name=n + "_b")]

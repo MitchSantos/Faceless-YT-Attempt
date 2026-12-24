@@ -53,7 +53,7 @@ def build(st):
     for x in (-1, 1):
         ball("tk", (x * 0.46, 1.10, 2.36), 0.11, mat("goldw", (0.96, 0.72, 0.22), 0.25), 20)
     O["kg"] = Boneco(M, pu, 1, mat("greyh", (0.82, 0.80, 0.76)), pu, s=1.55)
-    be = blob("beard", (0, -0.185, 0.025), (0.150, 0.060, 0.150), mat("greyh", (0.82, 0.80, 0.76)), 20)
+    be = join("beard", [box("bdA", (0, -0.205, 0.045), (0.30, 0.055, 0.12), mat("beardg", (0.60, 0.57, 0.53)), 0.022), box("bdB", (0, -0.208, -0.045), (0.20, 0.050, 0.12), mat("beardg", (0.60, 0.57, 0.53)), 0.022), box("bdC", (0, -0.222, 0.108), (0.17, 0.035, 0.035), mat("beardg", (0.60, 0.57, 0.53)), 0.012)])
     be.parent = O["kg"].head
     cr = crown(M, "crn")
     cr.parent = O["kg"].head
@@ -70,7 +70,7 @@ def build(st):
     st.set("conta", 5.8, 4.4, (0.72, 0.62, 0.54), (0.34, 0.44, 0.60))
     O["o"] = [leaf(M, i, (OLD[i], 29) if i == 1 else (OLD[i],), co) for i in range(12)]
     O["k2"] = Boneco(M, pu, 1, mat("greyh", (0.82, 0.80, 0.76)), pu, s=0.95)
-    b2 = blob("beard", (0, -0.185, 0.025), (0.150, 0.060, 0.150), mat("greyh", (0.82, 0.80, 0.76)), 20)
+    b2 = join("beard", [box("bdA", (0, -0.205, 0.045), (0.30, 0.055, 0.12), mat("beardg", (0.60, 0.57, 0.53)), 0.022), box("bdB", (0, -0.208, -0.045), (0.20, 0.050, 0.12), mat("beardg", (0.60, 0.57, 0.53)), 0.022), box("bdC", (0, -0.222, 0.108), (0.17, 0.035, 0.035), mat("beardg", (0.60, 0.57, 0.53)), 0.012)])
     b2.parent = O["k2"].head
     c2 = crown(M, "crn2")
     c2.parent = O["k2"].head
@@ -193,11 +193,11 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE FEVEREIRO", "TEM SÓ 28 DIAS?"), counter=counter, fstop=3.2,
-    shots=[(0, "meses", (0, 0, 1.56), 5.7, -4, 5), (T_KING, "meses", (0, 0, 1.58), 5.4, 3, 5), (T_KING, "rei", (0, 0, 1.42), 5.4, -5, 7, "cut"), (T_SUM, "rei", (0, 0, 1.42), 5.0, 4, 7),
-           (T_SUM, "conta", (0, 0, 1.56), 5.7, -3, 5, "cut"), (T_CAES, "conta", (0, 0, 1.58), 5.4, 3, 5), (T_CAES, "cesar", (0, 0, 1.56), 5.7, 3, 5, "cut"), (T_ASK, "cesar", (0, 0, 1.58), 5.4, -3, 5),
+    shots=[(0, "meses", (0, 0, 1.78), 5.9, -4, 5), (T_KING, "meses", (0, 0, 1.76), 5.7, 3, 5), (T_KING, "rei", (0, 0, 1.42), 5.4, -5, 7, "cut"), (T_SUM, "rei", (0, 0, 1.42), 5.0, 4, 7),
+           (T_SUM, "conta", (0, 0, 1.78), 5.9, -3, 5, "cut"), (T_CAES, "conta", (0, 0, 1.76), 5.7, 3, 5), (T_CAES, "cesar", (0, 0, 1.78), 5.9, 3, 5, "cut"), (T_ASK, "cesar", (0, 0, 1.76), 5.7, -3, 5),
            (T_ASK, "festa", (0, 0, 1.42), 5.3, -4, 7, "cut"), (T_CARD - 0.1, "festa", (0, 0, 1.40), 5.0, 4, 7), (T_CARD + 1.2, "festa", (0, 0, 0.90), 8.0, 4, 7)],
     caps=[(0.0, "TODO MÊS TEM 30 OU 31 DIAS"), (1.8, "MENOS UM. POR QUÊ?", GOLD, INK), (T_KING, "A HISTÓRIA MAIS CONHECIDA:"), (T_KING + 1.6, "UM REI MORRIA DE MEDO…"), (T_EVEN, "DE NÚMERO PAR!", RED, CREAM), (T_SUM, "ELE QUIS SÓ MESES ÍMPARES"), (T_BAD, "MAS 12 ÍMPARES DÃO SEMPRE PAR"), (T_FIX, "UM MÊS TINHA QUE SE SACRIFICAR", GOLD, INK), (T_FIX + 2.2, "O MÊS DOS MORTOS: FEVEREIRO"), (T_CAES, "DEPOIS VEIO JÚLIO CÉSAR"), (T_GROW, "ELE ESTICOU O ANO PRA 365"), (T_GROW + 2.8, "E FEVEREIRO? FICOU CURTO", RED, CREAM), (T_ASK, "E QUEM NASCE NO DIA 29?"), (T_ASK + 2.2, "FAZ FESTA QUANDO?", GOLD, INK)],
-    tags=[(1.8, T_KING, "f", "28?", RED, CREAM, 0, 36), (T_EVEN + 0.3, T_SUM, "k", "SOCORRO!", RED, CREAM, 0, 30), (T_FIX + 0.6, T_CAES, "f", "28", TEAL, CREAM, 0, 36), (T_GROW + 2.8, T_ASK, "f", "28…", RED, CREAM, 0, 36)],
+    tags=[(T_EVEN + 0.3, T_SUM, "k", "SOCORRO!", RED, CREAM, 0, 30), ],
     card=(T_CARD, [(RED, "PAR DAVA AZAR", "pro rei Numa, de Roma"), (GOLD, "UM MÊS FICOU PAR", "pra o ano dar 355 dias"), (TEAL, "CÉSAR MUDOU O RESTO", "fevereiro continuou curto")], "AMANHÃ TEM MAIS"),
     cues=[(0.1, "clonk.wav", 0.3), (1.8, "boing.wav", 0.4), (T_KING, "shofar_short.wav", 0.25), (T_EVEN, "clonk_big.wav", 0.4), *[(T_EVEN + 0.3 + 0.3 * i, "boing.wav", 0.22) for i in range(8)], *[(T_SUM + 0.3 + 0.24 * i, "clonk.wav", 0.26) for i in range(12)], (T_BAD, "slide-down.wav", 0.4), (T_FIX + 0.3, "zip-up.wav", 0.35), (T_FIX + 0.7, "sparkle.wav", 0.45), (T_CAES, "puff.wav", 0.25), *[(T_GROW + 0.3 + 0.18 * i, "clink.wav", 0.3) for i in range(12)], (T_GROW + 2.8, "slide-down.wav", 0.3), (T_ASK, "sparkle.wav", 0.3), (T_ASK + 2.2, "ding.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
 )
