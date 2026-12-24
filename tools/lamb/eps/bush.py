@@ -193,7 +193,7 @@ EP = dict(
         ("b10-0.10", (0.05, 0.4, 0.72), -90, 6, 5.4, 45, 0.10),
         (None, (0.02, -0.2, 0.68), -90, 8, 5.4, 45, 0.10),
     ],
-    sfx=[("0.0", "fire_roar.wav", 0.05), ("m:saw+0.85", "fire_roar.wav", 0.05), ("m:holy-0.6", "fire_roar.wav", 0.05), ("m:one+0.0", "fire_roar.wav", 0.05), ("m:hiding+0.10", "slide-down.wav", 0.05), ("m:saw-0.05", "ding.wav", 0.05), ("m:moses1-0.02", "boing.wav", 0.07), ("m:sandals+0.92", "boing.wav", 0.06), ("m:sandals+1.26", "clonk.wav", 0.08), ("m:holy-0.35", "sparkle.wav", 0.12), ("m:me-0.05", "ding.wav", 0.06), ("m:believe-0.55", "slide-down.wav", 0.06), ("m:else-0.30", "slide-up.wav", 0.06), ("m:one+0.25", "sparkle.wav", 0.12), ("m:old+0.62", "clonk.wav", 0.07)],
+    sfx=[("0.0", "fire_roar.wav", 0.05), ("m:saw+0.85", "fire_roar.wav", 0.05), ("m:holy-0.6", "fire_roar.wav", 0.05), ("m:one+0.0", "fire_roar.wav", 0.05), ("m:hiding+0.10", "slide-down.wav", 0.05), ("m:saw-0.05", "ding.wav", 0.05), ("m:moses1-0.02", "boing.wav", 0.07), ("m:sandals+0.92", "boing.wav", 0.06), ("m:sandals+1.26", "clonk.wav", 0.08), ("m:holy-0.35", "sparkle.wav", 0.12), ("m:me-0.05", "ding.wav", 0.06), ("m:believe-0.55", "slide-down.wav", 0.06), ("m:else-0.30", "zip-up.wav", 0.06), ("m:one+0.25", "sparkle.wav", 0.12), ("m:old+0.62", "clonk.wav", 0.07)],
 )
 
 if __name__ == "__main__":
