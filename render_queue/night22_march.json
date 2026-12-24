@@ -1,1 +1,1 @@
-{"script": "../horror/eps/march", "overlay": "../horror/eps/march", "frames": 2625, "end": 109.38, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_22_march.mp4", "music": "assets/horror/march_bed.mp3", "rev": 2}
+{"script": "../horror/eps/march", "overlay": "../horror/eps/march", "frames": 2625, "end": 109.38, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_22_march_v2.mp4", "music": "assets/horror/march_bed.mp3", "rev": 3, "only": ["764-772", "1333-1407"], "from_run": "51579358954"}
