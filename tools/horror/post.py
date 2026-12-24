@@ -543,6 +543,26 @@ def barbe(a):
     return grain(vignette(a + np.array([0.001, 0.004, 0.009]), 0.44), 0.026, 9)
 
 
+def ridge(a):
+    """A cabin in the old mountains: lamplight like honey on logs, a yard the colour of cold tea with blue in it, and a green that does not belong to any lamp."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.36 * np.clip(glow - 0.42, 0, 1) * np.array([1.02, 1.00, 0.86])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    fox = np.clip((a[..., 1:2] - 1.35 * a[..., 2:3]) * 5, 0, 1) * np.clip((a[..., 1:2] - 1.8 * a[..., :1]) * 6, 0, 1)
+    warm = np.clip((a[..., :1] - 1.25 * a[..., 2:3]) * 6, 0, 1)
+    tone = np.array([0.90, 1.00, 1.08]) * (1 - m) + np.array([0.98, 1.01, 1.00]) * m
+    a = (lum + (a - lum) * (0.92 - 0.14 * warm + 0.22 * fox)) * (tone * (1 - warm) + np.array([1.04, 1.00, 0.92]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.005, 0.009]), 0.40), 0.028, 9)
+
+
 def belle(a):
     """A grand hotel by gaslight: plum in the shadows, old gold in the light. Rose stays rose, and the blue of the other room stays cold."""
     small = a[::8, ::8]

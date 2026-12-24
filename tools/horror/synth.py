@@ -1364,6 +1364,78 @@ def hall_run(secs=3.0):
     return inside(x, 0.80, 3400, 0.26, 37)
 
 
+def _take(name, a, b):
+    """A piece of one of our effects as mono samples."""
+    import subprocess
+    q = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", str(OUT / f"{name}.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(q, "<f4").astype(float)
+
+
+def _bend(x, n, r0, r1):
+    """Play x at a speed that goes from r0 to r1, for n samples."""
+    at = np.cumsum(np.linspace(r0, r1, n))
+    return np.interp(at, np.arange(len(x)), x, right=0.0)
+
+
+def tree_cry(secs=1.9):
+    """The crying, very close now, and it slides down into something made of wood."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    c = _take("baby_woods", 2.42, 5.2)
+    x = 1.0 * _bend(c, n, 1.02, 0.46) + 0.8 * _bend(c, n, 0.72, 0.30) + 0.5 * _bend(c, n, 0.36, 0.17)
+    r = np.random.default_rng(391)
+    ph = np.cumsum(52 + 30 * np.sin(2 * np.pi * 1.3 * t) + 14 * t) / SR
+    g = np.maximum(0, np.sin(2 * np.pi * ph)) ** 14 * (0.6 + 0.4 * r.random(n))
+    w = band(g, 140, 900) + 0.7 * band(g, 900, 3200)
+    x = x / (np.abs(x).max() + 1e-9) + 0.75 * w / (np.abs(w).max() + 1e-9) * np.clip(t / 0.5, 0.25, 1)
+    x = np.tanh(1.6 * x) * np.clip(t / 0.012, 0, 1) * np.clip((secs - t) / 0.12, 0, 1)
+    return inside(x, 0.5, 5200, 0.14, 39)
+
+
+def sash_down(secs=1.6):
+    """An old wooden window slides down in its frame and shuts hard."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(392)
+    e = np.clip(t / 0.05, 0, 1) * (t < 0.60) * (0.35 + 0.65 * np.clip(t / 0.6, 0, 1) ** 1.6)
+    st = np.abs(np.sin(np.pi * np.cumsum(26 + 60 * np.clip(t / 0.6, 0, 1)) / SR)) ** 6
+    x = 0.55 * e * (0.35 + st) * (band(r.normal(size=n), 260, 1500) + 0.5 * band(r.normal(size=n), 1500, 4200))
+    put(x, modes([(118, 1, 24), (236, 0.8, 34), (410, 0.5, 46), (830, 0.3, 70)], 0.5, 0.9, 0.6, 393), 0.60, 1.5)
+    put(x, modes([(1900, 0.6, 38), (2750, 0.5, 46), (3900, 0.3, 60)], 0.35, 0.35, 0.5, 394), 0.605, 0.35)      # the panes
+    return inside(x, 0.5, 4600, 0.22, 40)
+
+
+def tree_step(secs=2.0):
+    """Something very heavy sets one root down: soil, then the whole trunk settles."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(395)
+    x = np.zeros(n)
+    put(x, modes([(41, 1, 9), (63, 0.8, 12), (97, 0.5, 20)], 0.9, 1.0, 0.5, 396), 0.02, 1.4)
+    x += 0.5 * np.exp(-t / 0.10) * band(r.normal(size=n), 120, 1400)
+    ph = np.cumsum(30 + 24 * np.sin(2 * np.pi * 0.8 * t + 1)) / SR
+    g = np.maximum(0, np.sin(2 * np.pi * ph)) ** 18 * np.clip((t - 0.18) / 0.15, 0, 1) * np.clip((1.75 - t) / 0.7, 0, 1)
+    x += 2.6 * (band(g, 180, 1100) + 0.5 * band(g, 1100, 3000))
+    return inside(x, 0.6, 3600, 0.20, 41)
+
+
+def twig_glass(secs=5.0):
+    """Thin dry fingers on a window pane, in no hurry."""
+    n = int(SR * secs)
+    r = np.random.default_rng(397)
+    x = np.zeros(n)
+    at = 0.25
+    while at < secs - 0.4:
+        for k in range(r.integers(2, 5)):
+            put(x, modes([(1450 + 260 * r.random(), 1, 70), (2600 + 300 * r.random(), 0.7, 90), (4300, 0.4, 130)], 0.12, 0.3, 0.5, int(r.integers(9999))), at + 0.075 * k, 0.35 + 0.4 * r.random())
+        at += 0.55 + 0.7 * r.random()
+    t = np.arange(n) / SR
+    for a in (1.6, 3.4):                                        # and one long scratch
+        e = np.clip((t - a) / 0.1, 0, 1) * np.clip((a + 0.7 - t) / 0.3, 0, 1)
+        x += 0.10 * e * (0.4 + np.abs(np.sin(2 * np.pi * 31 * t)) ** 4) * band(r.normal(size=n), 2400, 6200)
+    return inside(x, 0.45, 6000, 0.20, 42)
+
+
 def save(name, y, peak):
     y = y / np.abs(y).max() * peak
     n = int(0.02 * SR)
@@ -1385,6 +1457,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+CRYSET = dict(tree_cry=(tree_cry, 0.85), sash_down=(sash_down, 0.78), tree_step=(tree_step, 0.80), twig_glass=(twig_glass, 0.55))
 HOTELSET = dict(desk_bell=(desk_bell, 0.55), coach=(coach, 0.65), wall_rip=(wall_rip, 0.80), page_rip=(page_rip, 0.72), palm_wet=(palm_wet, 0.62), wall_push=(wall_push, 0.70), hall_run=(hall_run, 0.72))
 PAPERSET = dict(steel_three=(steel_three, 0.85), env_slide=(env_slide, 0.62), paper_bride=(paper_bride, 0.80), thread_pull=(thread_pull, 0.75), broom_tile=(broom_tile, 0.60))
 HOOKSET = dict(keys_jingle=(keys_jingle, 0.62), keys_small=(lambda: keys_jingle(0.9, 37, 9), 0.50), key_lock=(key_lock, 0.72), door_three=(door_three, 0.85), clock_room=(clock_room, 0.55), pool_vault=(pool_vault, 0.60), sponge_rub=(sponge_rub, 0.50))
@@ -1394,7 +1467,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

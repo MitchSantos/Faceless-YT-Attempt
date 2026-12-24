@@ -523,3 +523,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "And now the hotel says I was never here, either." The first picture is the clerk again.
 - **Colour rule**: rose belongs to her, blue is the lie.
 - **Comment question**: What did the doctor write on that note?
+
+## 39 If You Hear a Baby Crying in These Woods, No You Didn't (story card, decision)
+
+- **Folklore**: the rules people pass on for the Appalachian woods at night. If you heard something out there, no you didn't; if a voice calls your name and nobody is there, you don't answer, because it isn't somebody you know. The wording "no you didn't" is modern (it went around the internet); no folklorist was found who traces it, so the video calls it Grandma's rule and nothing more. A red fox really does scream like a baby or a woman in winter. The American chestnut once filled these mountains; a blight killed about four billion of them between 1904 and the 1940s, and the dead trunks that stayed standing were called gray ghosts. Rotten wood in these forests really can glow (foxfire). Never rock an empty cradle: written down in Ireland ("it's the devil you'd be rocking"); in Appalachia the same is said of an empty rocking chair. Sources: https://duchas.ie/en/cbes/4666608/4666310, https://folklore.usc.edu/rocking-an-empty-cradle-mexican-superstition/, https://www.appalachiabare.com/never-say-pig-on-a-boat-appalachias-superstitions-and-old-wives-tales/, https://www.thetravel.com/things-never-do-appalachia-mountains/, https://gayinthecle.com/2025/08/09/haints-and-hollow/, https://www.nationalgeographic.com/environment/article/appalachian-mountains-ancient-geology-modern-horror-stories, https://pc.gc.ca/pn-np/mb/riding/nature/animals/mammals/renard-fox, https://mountainx.com/living/0315chestnut-php, https://www.allianceforthebay.org/2018/10/american-chestnut-ghosts-of-our-eastern-forests/, https://newswire.caes.uga.edu/story/3715/fox-fire-glow.html
+- **Ours**: the note on the door, the dead chestnut that cries and walks, the borrowed voice, the key.
+- **No gore**: there is no baby, only an empty cradle. Nobody is hurt on screen. The people of the mountains are not the joke: Grandma is kind and right about everything.
+- **Hook**: an old cradle that rocks by itself where the rotten wood glows, and crying. "If you hear a baby crying in these woods... no, you didn't."
+- **Choice 1**: GO AND LOOK / SHUT THE WINDOW. What if it's real? The cradle is empty, and the crying comes from the tree.
+- **Choice 2**: OPEN THE DOOR / DON'T ANSWER. It is Grandma's voice. The answer is the last line of the note: "I have my key."
+- **Fair clues**: the note can be read on the door in both choices, last line included. "The two trees in her yard" is said before anything happens. While the baby cries, a third one already stands at the edge of the woods, and the fireflies go out.
+- **The loop**: in the morning there are three trees; the near one opens its eyes and cries, and the first picture is the crying again.
+- **Colour rule**: honey indoors, cold blue in the yard. Green belongs to the rotten wood, and to what is inside the tree.
+- **Comment question**: When did you first see the third tree?

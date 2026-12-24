@@ -56,6 +56,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "amah": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.36, "similarity_boost": 0.8, "style": 0.35, "speed": 0.76}),        # somebody's mother, close to tears, happy
           "clerk": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.48, "similarity_boost": 0.8, "style": 0.28, "speed": 0.84}),       # a very good hotel, and very sorry
           "bride": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.52, "similarity_boost": 0.8, "style": 0.20, "speed": 0.80}),       # sweet, light, a little flat
+          "gran": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.40, "speed": 0.80}),        # a mountain grandmother, warm
+          "notgran": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.34, "speed": 0.76}),    # the same voice through a door, from something else
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
 # colour on the voices that are not the narrator: the same time, so the word times still hold
 FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f=520,treble=g=7:f=5200,aecho=0.9:0.30:9|17:0.16|0.10,acompressor=threshold=0.08:ratio=3,volume=1.05",
@@ -92,6 +94,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "clerk": "highpass=f=95,treble=g=2:f=4200,aecho=0.9:0.34:29|61|107:0.17|0.11|0.06,acompressor=threshold=0.1:ratio=3,volume=2.85",
       "bride": "asetrate=44100*1.05,aresample=44100,atempo=0.952381,highpass=f=260,treble=g=4:f=5200,tremolo=f=11:d=0.12,aecho=0.9:0.34:17|37|71:0.20|0.13|0.08,acompressor=threshold=0.1:ratio=3,volume=2.40",
       "host": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=80,bass=g=2:f=160,aecho=0.9:0.34:31|67|118:0.16|0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=1.35",
+      "gran": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=110,acompressor=threshold=0.1:ratio=3,volume=1.55",
+      "notgran": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=140,lowpass=f=3400,vibrato=f=4.2:d=0.045,aecho=0.9:0.40:31|67:0.24|0.14,acompressor=threshold=0.1:ratio=3,volume=1.75",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "kalli": "asetrate=44100*1.22,aresample=44100,atempo=0.819672,highpass=f=170,treble=g=3:f=4200,aecho=0.9:0.4:13|27:0.22|0.12,acompressor=threshold=0.1:ratio=3,volume=1.45",
       "tailypo": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=110,treble=g=3:f=4500,aecho=0.9:0.45:19|41:0.28|0.16,acompressor=threshold=0.1:ratio=3,volume=1.35"}
