@@ -505,6 +505,25 @@ def lava(a):
     return grain(vignette(a + np.array([0.002, 0.007, 0.010]), 0.42), 0.028, 9)
 
 
+def bohio(a):
+    """A painted wooden house in the Dominican mountains, just after the rain: wet green-black night, a turquoise wall, a coral door, one mango-yellow lamp."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.42 * np.clip(glow - 0.32, 0, 1) * np.array([1.12, 0.92, 0.62])
+    a = a ** 0.90
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    warm = np.clip((a[..., :1] - a[..., 2:]) * 4, 0, 1)
+    cool = np.array([0.80, 1.07, 0.99]) * (1 - m) + np.array([0.97, 1.01, 1.00]) * m
+    a = (lum + (a - lum) * (1.18 + 0.05 * warm)) * (cool * (1 - warm) + np.array([1.06, 0.99, 0.84]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.12 * (a - 0.32) * np.clip(1 - np.abs(a - 0.36) * 1.9, 0, 1)
+    return grain(vignette(a + np.array([0.001, 0.008, 0.007]), 0.42), 0.028, 9)
+
+
 def den(a):
     """A living room in 1987 after midnight: carpet orange and walnut under one lamp, television blue on the other side, and the shadows go plum."""
     small = a[::8, ::8]

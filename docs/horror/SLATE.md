@@ -448,3 +448,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **End**: the car came back up, but not all the way. One hand draws itself on the inside of the back window, and the film starts again there.
 - **Colour rule**: early morning, cold blue and one warm band of sun. Red only for the crossing lights and the belts' lamp.
 - **Comment question**: Would you have opened the doors?
+
+## 33 If the Footprints Lead Away From Your Door, Don't Go In (story card, decision)
+
+- **Folklore**: the Ciguapa of the Dominican Republic, a wild woman of the mountains with brown skin, very long smooth hair that covers her, and feet that point backwards, so that anyone who follows her footprints is led the wrong way. She comes out at night. Her traits change from one teller to the next. The first written version is "La ciguapa" by Francisco Javier Angulo Guridi, 1866. Sources: https://en.wikipedia.org/wiki/Ciguapa, https://www.pbs.org/video/the-dominican-republics-most-infamous-monster-terrified-me-gbmhwc/, https://cdn.com.do/estilos-de-vida/la-ciguapa-el-enigma-de-la-mujer-de-los-pies-al-reves/, https://muse.jhu.edu/article/871060, https://www.dominicanaonline.org/?p=1198
+- **Ours**: the grandmother's house, the dog that won't go near the porch, the two paths, the cousin's house, the ending. A polydactyl dog and a full moon are often mentioned as the way to catch her; we could not confirm that well enough, so our dog is just a dog. She is dressed and she is never mocked: in many stories she is shy.
+- **Hook**: bare footprints in wet mud, leading away from an open door. "Do not go inside."
+- **Choice 1**: GO INSIDE / STAY OUTSIDE. Inside: a woman in the corner. You see her heels, so she must be facing the wall. And then she blinks.
+- **Choice 2**: LEFT: TOES POINT AT YOU / RIGHT: TOES POINT AWAY. Left: long, black, wet vines over the path. They are not vines.
+- **Fair clues**: the dog; the heels; after "her feet are on backwards" everything can be worked out. Toes that point at you mean that she went down there. Toes that point away mean that she came from there. While you choose, the dog looks right.
+- **End**: morning at the cousin's house. Our boots and the dog's paws lead to the door. One bare trail leads away from it.
+- **The loop**: the last picture is framed like the first one, and the film starts again with "do not go inside".
+- **Colour rule**: teal night, coral and turquoise paint, one lamp. The cousin's house is yellow and blue. The dress is the colour of the earth, never white.
+- **Comment question**: So where is she now?
