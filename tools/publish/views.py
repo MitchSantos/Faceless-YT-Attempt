@@ -33,7 +33,7 @@ log = R / "docs/stats/views.tsv"; log.parent.mkdir(exist_ok=True)
 if not log.exists(): log.write_text("checked\tchannel\tcard\tvideo_id\tpublished\thours\tviews\n")
 with open(log, "a") as out:
     for h in ("CuboLabs", "Little_Lamb_Stories", "NightmareMinute"):
-        got = page(h); print(f"== {h}: {len(got)} public Shorts read")
+        got = page(h) or time.sleep(5) or page(h); print(f"== {h}: {len(got)} public Shorts read")
         for at, card, i in sorted(cards):
             if i in got:
                 hrs = "" if not at else round((now - d.datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds() / 3600)
