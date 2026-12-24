@@ -239,7 +239,7 @@ EP = dict(
         ("m:smooth-0.55", (0.0, -0.1, 0.48), -90, 8, 5.0, 45, 0.16),
         ("b12-0.10", (0.0, NR, 0.62), -90, 4, 3.0, 47, 0.10),
         ("b13-0.12", (-0.12, -0.1, 0.60), -90, 5, 3.5, 46, 0.12),
-        (None, (0.0, -0.3, 0.62), -90, 9, 5.8, 45, 0.10),
+        (None, (0.02, -0.3, 0.62), -90, 9, 6.9, 45, 0.10),
     ],
     sfx=[("m:furious-0.05", "puff.wav", 0.08), ("m:won+0.30", "crowd_shout.wav", 0.10), ("m:under+0.92", "clonk.wav", 0.12), ("m:horses-0.4", "crowd_walk.wav", 0.10), ("m:door+0.30", "knock.wav", 0.14), ("m:even+1.70", "clonk.wav", 0.12), ("m:muddy+0.05", "splash.wav", 0.05), ("m:better-0.10", "sparkle.wav", 0.12), ("m:stormed-0.40", "puff.wav", 0.06), ("m:hard-0.10", "clonk.wav", 0.10), ("m:took+0.10", "clonk.wav", 0.12), ("m:walked+0.1", "splash.wav", 0.10),
          *[(f"m:{w}-0.02", "splash.wav", 0.17) for w in ("one", "two", "three", "four", "five", "six")], *[(f"m:{w}+0.42", "splash.wav", 0.07) for w in ("one", "two", "three", "four", "five", "six")], ("m:five+0.55", "boing.wav", 0.06), ("m:nothing+0.05", "slide-down.wav", 0.09), ("m:seven+0.05", "splash.wav", 0.14), ("m:seven+1.05", "sparkle.wav", 0.16), ("m:seven+1.08", "splash.wav", 0.16), ("m:easy-0.35", "sparkle.wav", 0.07)],

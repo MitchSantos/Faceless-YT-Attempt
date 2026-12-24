@@ -239,7 +239,7 @@ EP = dict(
         ("b10-0.10", (-0.12, -0.80, 0.24), -90, 24, 2.3, 47, 0.12),
         ("b11-0.10", (-0.15, -0.35, 0.70), -90, 6, 3.9, 46, 0.10),
         ("b12-0.12", (-0.28, -0.35, 0.58), -90, 6, 3.4, 46, 0.12),
-        (None, (-0.22, -0.55, 0.66), -90, 9, 5.6, 45, 0.10),
+        (None, (-0.06, -0.55, 0.66), -90, 9, 6.6, 45, 0.10),
     ],
     sfx=[("m:breakfast-0.30", "puff.wav", 0.05), ("m:breakfast+0.32", "clonk.wav", 0.10), ("m:caught-0.10", "drip.wav", 0.30), ("m:caught+0.5", "drip.wav", 0.22), ("m:all-0.05", "splash.wav", 0.07), ("m:all+0.35", "drip.wav", 0.25), ("m:other+0.62", "splash.wav", 0.07), ("m:did+0.42", "splash.wav", 0.12), ("m:suddenly+0.82", "splash.wav", 0.10), ("m:lift-0.05", "splash.wav", 0.08),
          ("m:lord-0.05", "sparkle.wav", 0.10), ("m:coat-0.36", "zip-up.wav", 0.07), ("m:jumped-0.18", "boing.wav", 0.06), ("m:jumped+0.31", "splash.wav", 0.20), ("m:counted+0.04", "ding.wav", 0.05), ("m:counted+0.40", "ding.wav", 0.05), ("m:counted+0.76", "ding.wav", 0.05), ("m:hundred+0.35", "sparkle.wav", 0.12), ("m:fire+0.55", "puff.wav", 0.05), ("m:fish+0.35", "puff.wav", 0.05), ("m:empty-0.02", "slide-down.wav", 0.10)],

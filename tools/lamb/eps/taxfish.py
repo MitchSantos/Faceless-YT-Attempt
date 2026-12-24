@@ -192,7 +192,7 @@ EP = dict(
         # for me, and for you
         *place("m:me-0.30", "home", "peter", "jesus", things=("fish",)), *[("m:me-0.30", n, dict(vis=0.0), 0.04) for n in ("bowl", "loaves", "rug")], *who("m:me-0.30", "jesus", -1.62, 0.02, PI2 - 0.75, armR=(-0.95, -0.42), joy=1.0), *who("m:me-0.30", "peter", -0.98, 0.0, -PI2 + 0.75, armR=(-0.80, 0.14), joy=0.4), *held("m:me-0.30", x=0.28, y=-0.36, z=0.50, face=-0.35, look=0.25), ("m:you-0.45", "jesus", dict(armR=(-0.2, 0.2), armL=(-1.42, -0.05)), 0.45), ("m:you-0.05", "peter", dict(joy=1.0, head=(-0.10, 0, 0.1)), 0.4),
         # what are you worried about?
-        *place("b11-0.12", "lake", "jesus", "peter", "pip", things=("fish",)), *who("b11-0.12", "peter", -0.72, -0.40, PI2 - 0.45, arms=(-1.10, 0.16), joy=0.8, head=(0.15, 0, 0)), *who("b11-0.12", "jesus", -1.30, -0.28, PI2 - 0.75, joy=0.8, armL=(-0.9, 0.2)), *held("b11-0.12", face=-0.40, look=0.2), ("b11-0.12", "pip", dict(s=0.66, x=-0.12, y=-1.06, face=PI2 + 0.75, look=0.1), 0.04),
+        *place("b11-0.12", "lake", "jesus", "peter", "pip", things=("fish",)), *who("b11-0.12", "peter", -0.72, -0.40, PI2 - 0.45, arms=(-1.10, 0.16), joy=0.8, head=(0.15, 0, 0)), *who("b11-0.12", "jesus", -1.30, -0.28, PI2 - 0.75, joy=0.8, armL=(-0.9, 0.2)), *held("b11-0.12", face=-0.40, look=0.2), ("m:knows+0.50", "peter", dict(s=0.0), 0.04), ("m:knows+0.50", "jesus", dict(s=0.0), 0.04), ("b11-0.12", "pip", dict(s=0.66, x=-0.12, y=-1.06, face=PI2 + 0.75, look=0.1), 0.04),
         ("b11+0.55", "peter", dict(arms=(-0.75, 0.16), lean=0.05), 0.25), ("b11+0.85", "peter", dict(arms=(-1.9, 0.30), lean=-0.12), 0.22), ("b11+0.98", "fish", dict(hold=None, x=-0.28, y=-0.36, z=0.95, face=0.35, ry=-0.7), 0.04), ("b11+1.02", "fish", dict(x=0.66, y=0.02), 0.72), ("b11+1.02", "fish", dict(z=1.30), 0.26), ("b11+1.28", "fish", dict(z=-0.35, ry=1.0), 0.46), ("b11+1.5", "splash", dict(vis=1.0, x=0.64, y=0.02, z=0.0, s=0.4), 0.04), ("b11+1.54", "splash", dict(s=1.0), 0.22), ("b11+1.8", "splash", dict(s=0.0), 0.35),
         ("b11+1.5", "peter", dict(arms="down", lean=0.0, face=0.45, head=(0, 0, 0)), 0.5), ("b11+1.6", "peter", dict(wave=1.0, armR=(-2.4, 0.4)), 0.4), ("b11+3.2", "peter", dict(wave=0.0, armR="down"), 0.4), ("b11+1.9", "jesus", dict(face=0.45), 0.5), ("b11+1.6", "pip", dict(look=0.3), 0.4),
         # and Pip looks into it too
@@ -226,7 +226,7 @@ EP = dict(
         ("m:me-0.30", (0.84, -0.2, 0.74), -90, 7, 3.9, 45, 0.08),
         ("b11-0.12", (-1.30, 0.0, 0.84), -90, 4, 3.0, 47, 0.10),
         ("m:knows+0.50", (-0.42, -0.2, 0.86), -90, 7, 5.4, 45, 0.06),
-        (None, (0.46, -0.6, 0.56), -90, 7, 2.9, 46, 0.06),
+        (None, (0.28, -0.6, 0.56), -90, 7, 3.7, 46, 0.06),
     ],
     sfx=[("0.22", "splash.wav", 0.12), ("m:fish-0.32", "boing.wav", 0.06), ("m:fish-0.05", "sparkle.wav", 0.10), ("m:hurried+0.90", "clonk.wav", 0.25), ("m:knew-0.95", "ding.wav", 0.05), ("m:free-0.40", "squeak.wav", 0.05), ("m:coin+0.30", "slide-down.wav", 0.05), ("b6+0.62", "splash.wav", 0.08), ("b6+1.45", "splash.wav", 0.08), ("m:never+0.15", "boing.wav", 0.05),
          ("m:threw+0.55", "drip.wav", 0.30), ("m:tug-0.15", "drip.wav", 0.35), ("m:tug-0.02", "zip-up.wav", 0.08), ("m:one-0.04", "splash.wav", 0.14), ("m:opened+0.95", "squeak.wav", 0.05), ("m:was", "sparkle.wav", 0.14), ("m:silver-0.2", "clink.wav", 0.14), ("m:pay+0.34", "clink.wav", 0.26), ("m:pay+1.36", "boing.wav", 0.06), ("b11+1.5", "splash.wav", 0.12), ("m:knows+0.66", "splash.wav", 0.06), ("m:knows+2.36", "clonk.wav", 0.12)],
