@@ -1405,6 +1405,95 @@ def sash_down(secs=1.6):
     return inside(x, 0.5, 4600, 0.22, 40)
 
 
+def air_row(secs=11.424, step=2.856):
+    """Eight paddles that push nothing but cold air: a soft sweep, a creak of birchbark, and no water at all."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.05 * band(r.normal(size=n), 160, 900) * (1 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
+        for k in range(int(secs / step) + 1):
+            for j in range(8):
+                a = k * step + 0.05 + 0.050 * j + 0.03 * r.random()
+                u = (t - a) / 1.05
+                w = np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 2.2, 0)
+                c = 520 + 90 * j
+                x += 0.13 * w * band(r.normal(size=n), c * 0.55, c * 1.9)
+            for j in range(3):                                  # the bark and the root lashings
+                o = k * step + 0.35 + 0.42 * j + 0.1 * r.random()
+                u = (t - o) / 0.34
+                w = np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 1.4, 0)
+                ph = np.cumsum(38 + 16 * np.clip(u, 0, 1) + 3 * j) / SR
+                x += 0.55 * w * band(np.maximum(0, np.sin(2 * np.pi * ph)) ** 16, 420, 2600)
+        return x
+    return loop(wide(one))[: int(SR * secs)]
+
+
+def reel_far(secs=6.4):
+    """A dance behind a window: one fiddle, two feet that never stop, and a floor that gives. The tune is mine."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(411)
+    b = 60 / 118 / 4                                             # sixteenths
+    tune = [7, 11, 14, 11, 16, 14, 11, 9, 7, 9, 11, 7, 4, 7, 2, 4, 7, 11, 14, 16, 19, 16, 14, 11, 12, 9, 6, 9, 7, 7, 2, 2]
+    x = np.zeros(n)
+    k = 0
+    while k * b < secs - 0.05:
+        f = 220 * 2 ** ((tune[k % 32] + 0.05 * r.normal()) / 12)
+        ln = int(SR * b * 1.15)
+        u = np.arange(ln) / SR
+        ph = np.cumsum(f * (1 + 0.004 * np.sin(2 * np.pi * 5.8 * u))) / SR
+        y = (2 * (ph % 1) - 1) + 0.35 * (2 * ((ph * 1.4983) % 1) - 1)
+        y = band(y + 0.10 * r.normal(size=ln), 200, 5200) * np.minimum(1, u / 0.012) * np.exp(-u * 3.2) * (1.0 if k % 4 == 0 else 0.72)
+        put(x, y, k * b, 0.34)
+        k += 1
+    for q in range(int(secs / (2 * b))):                         # the feet: long, short, short
+        for o, g in ((0.0, 1.0), (1.0, 0.55), (1.5, 0.62)):
+            if q % 2 == 0:
+                put(x, modes([(72, 1, 26), (118, 0.7, 34), (240, 0.35, 60)], 0.22, 1.0, 0.35, 420 + q), (q + o) * 2 * b + 0.004 * r.random(), 0.85 * g)
+    x += 0.05 * band(r.normal(size=n), 250, 1500) * (1 + 0.5 * np.sin(2 * np.pi * 0.9 * t))
+    y = band(x, 60, 1050)                                        # through the glass
+    return inside(y, 0.5, 1500, 0.35, 43)
+
+
+def iron_touch(secs=4.0):
+    """Wood against a wrought-iron cross: a dry knock, then the iron goes on by itself."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, modes([(310, 1, 60), (690, 0.6, 85), (1210, 0.3, 110)], 0.4, 1.0, 0.6, 431), 0.02, 0.9)
+    put(x, modes([(196, 1.0, 1.1), (207.5, 0.7, 1.2), (523, 0.55, 1.7), (884, 0.4, 2.4), (1391, 0.22, 3.6), (2230, 0.10, 6)], 3.9, 1.0, 0.2, 432), 0.025, 0.75)
+    r = np.random.default_rng(433)
+    x += 0.10 * band(r.normal(size=n), 2500, 8000) * np.exp(-((t - 0.45) / 0.35) ** 2)   # it hisses where it was touched
+    return inside(x, 1.2, 3000, 0.25, 44)
+
+
+def bow_drops(secs=2.6):
+    """What was flying is not flying any more: the wind climbs, the lashings strain."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        u = t / secs
+        lo, mid, hi = band(r.normal(size=n), 90, 420), band(r.normal(size=n), 400, 1400), band(r.normal(size=n), 1300, 5200)
+        x = 0.7 * lo * np.minimum(1, t / 0.15) + mid * u ** 1.2 * 0.9 + hi * u ** 2.4 * 0.7
+        ph = np.cumsum(34 + 70 * u ** 1.5) / SR
+        x += 1.1 * band(np.maximum(0, np.sin(2 * np.pi * ph)) ** 14, 260, 2400) * np.clip((t - 0.1) / 0.2, 0, 1) * (1 - 0.3 * u)
+        return x * np.minimum(1, (secs - t) / 0.03)
+    return wide(one)
+
+
+def flakes_melt(secs=4.0):
+    """Snow on something hot: tiny, dry, one flake after the other."""
+    def one(r):
+        n = int(SR * secs)
+        x = 0.02 * band(r.normal(size=n), 3000, 9000)
+        for _ in range(int(secs * 9)):
+            ln = int(SR * r.uniform(0.05, 0.22))
+            u = np.arange(ln) / ln
+            put(x, band(r.normal(size=ln), 2600, 9500) * (1 - u) ** 1.5 * np.minimum(1, u / 0.06), r.uniform(0, secs - 0.25), r.uniform(0.15, 0.7))
+        return x
+    return wide(one)
+
+
 def tree_step(secs=2.0):
     """Something very heavy sets one root down: soil, then the whole trunk settles."""
     n = int(SR * secs)
@@ -1500,6 +1589,7 @@ RAILSET = dict(xing_bell=(xing_bell, 0.50), train_horn=(train_horn, 0.72), freig
                powder_shake=(powder_shake, 0.60), hand_pats=(hand_pats, 0.72), hand_pats2=(lambda: hand_pats(1.6, [0.02 + 0.085 * k for k in range(10)], 9), 0.72), tyre_creep=(tyre_creep, 0.55), brake_ratchet=(brake_ratchet, 0.70),
                gear_shift=(gear_shift, 0.70), school_bell=(school_bell, 0.60), palm_glass=(palm_glass, 0.65))
 BRICKSET = dict(brick_set=(brick_set, 0.75), brick_drag=(brick_drag, 0.62), clay_crack=(clay_crack, 0.55))
+CANOESET = dict(air_row=(air_row, 0.60), reel_far=(reel_far, 0.62), iron_touch=(iron_touch, 0.75), bow_drops=(bow_drops, 0.80), flakes_melt=(flakes_melt, 0.45))
 PHONESET = dict(phone_deny=(phone_deny, 0.62), phone_open=(phone_open, 0.55), face_wipe=(face_wipe, 0.62))
 CRYSET = dict(tree_cry=(tree_cry, 0.85), sash_down=(sash_down, 0.78), tree_step=(tree_step, 0.80), twig_glass=(twig_glass, 0.55))
 HOTELSET = dict(desk_bell=(desk_bell, 0.55), coach=(coach, 0.65), wall_rip=(wall_rip, 0.80), page_rip=(page_rip, 0.72), palm_wet=(palm_wet, 0.62), wall_push=(wall_push, 0.70), hall_run=(hall_run, 0.72))
@@ -1511,7 +1601,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

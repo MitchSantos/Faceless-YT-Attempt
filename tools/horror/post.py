@@ -562,6 +562,25 @@ def yatai(a):
     return grain(vignette(a + np.array([0.001, 0.007, 0.007]), 0.42), 0.028, 9)
 
 
+def galerie(a):
+    """New Year's Eve over the snow: indigo in the shadows, the moon like cream, and one lantern."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.40 * np.clip(glow - 0.40, 0, 1) * np.array([1.00, 0.98, 0.94])
+    a = np.clip(a, 0, None) ** 0.91
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    warm = np.clip((a[..., :1] - 1.20 * a[..., 2:3]) * 6, 0, 1)
+    tone = np.array([0.88, 0.95, 1.12]) * (1 - m) + np.array([1.01, 1.00, 0.97]) * m
+    a = (lum + (a - lum) * (0.90 + 0.10 * warm)) * (tone * (1 - warm) + np.array([1.05, 0.99, 0.91]) * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.23 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.004, 0.012]), 0.42), 0.028, 9)
+
+
 def ridge(a):
     """A cabin in the old mountains: lamplight like honey on logs, a yard the colour of cold tea with blue in it, and a green that does not belong to any lamp."""
     small = a[::8, ::8]

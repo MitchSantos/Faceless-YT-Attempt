@@ -547,3 +547,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the phone says "Welcome back" to the towel, the towel goes down, and there is nobody it could recognize. The first picture is the phone again.
 - **Colour rule**: bottle green and black. Red belongs to the noodle cart and to the phone when it says no.
 - **Comment question**: Would you have used the towel?
+
+## 41 Eight Men Got Into the Canoe. I Count Nine (story card, decision)
+
+- **Folklore**: the chasse-galerie of Quebec, the best-known telling by Honoré Beaugrand (The Century Magazine, August 1892; book 1900). Lumberjacks from the camps, the Gatineau is often named, make a pact on New Year's Eve for a canoe that flies them home to a dance and back. On the way they may not swear or speak God's name, they may not touch the cross of a church steeple, and they have to be back before six in the morning, or their souls are lost. In one version the devil steers on the way back and tries to break the rules himself, and they throw him out. One telling counts eight lumberjacks. Sources: https://en.wikipedia.org/wiki/Chasse-galerie, https://www.canadashistory.ca/explore/transportation/enchanted-canoe, https://www.reseaupatrimoine.ca/actualite/capsule-dinformation-la-legende-de-la-chasse-galerie/, https://square.banq.qc.ca/la-fabrique-de-creature-imaginaires/chasse-galerie, https://creepycurrent.com/la-chasse-galerie-flying-canoe-legend/, https://gutenberg.org/ebooks/16210
+- **Ours**: the counting, the man in the red hat, and who is telling this. The word devil is never said in the video ("or he keeps us"); the description says what the legend is.
+- **Handled with care**: the cross and the holy name are the rules, not the joke. Nobody is hurt on screen. The magic words from the book are not quoted (their exact wording was not checked in the text itself).
+- **Hook**: eight backs in a canoe, treetops far below. "Eight men got into this canoe. I count nine." You start to count at once.
+- **Choice 1**: PUSH OFF WITH THE PADDLE / LEAN, ALL TOGETHER. The paddle would touch the cross.
+- **Choice 2**: COUNT AGAIN / THROW HIM OUT. The man in the red hat is the cook's nephew.
+- **Fair clues**: the teller stands in the stern, and the stern steers. He says "they", never "we", when it is about the men. He waits with the canoe while they dance. He wears black gloves. Every man has snow on his cap and shoulders; there is none on his sleeves. When the canoe takes off you can count nine figures, and the ninth has a tall hat.
+- **The loop**: "But the man in the back does the steering." The lights of the camp slide out of the picture, the men turn round one by one. "Eight men got into this canoe."
+- **Colour rule**: indigo and moonlight, one lantern. The only red thing is the hat of the man who did nothing.
+- **Comment question**: When did you know who was number nine?
