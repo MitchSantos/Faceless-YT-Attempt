@@ -17,7 +17,7 @@ SEAT = dict(kneel=0.60, z=0.10)
 
 
 def road(t):
-    return thing(t, "lane", 0.0, 1.2) + thing(t, "wallL", -1.55, 1.4) + thing(t, "olvA", 1.65, 1.7, 0.0, 1.15) + thing(t, "olvB", -1.05, 3.0, 0.5, 1.2)
+    return thing(t, "lane", 0.0, 1.2) + thing(t, "wallL", -1.55, 1.4) + thing(t, "olvA", 1.65, 1.7, 0.0, 1.15) + thing(t, "olvB", -1.95, 3.0, 0.5, 1.2)
 
 
 def walk(t, n, x, y0, y1, d, dx=0.0, **ch):
