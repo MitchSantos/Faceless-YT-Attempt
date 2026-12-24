@@ -79,7 +79,7 @@ EP = dict(
     endcard_at="b9-0.1",
     push=False, hands=False,
     mood=[("0", "story", 0.04), ("b4-0.10", "dusk", 0.04), ("b5-0.10", "story", 0.04), ("m:lose-0.12", "dusk", 0.04), ("b9-0.10", "story", 0.04)],
-    labels=[("m:ten+0.2", "m:four-0.25", "5 \u2192 10"), ("m:four+0.9", "b4-0.25", "2 \u2192 4")],
+    labels=[("m:ten+0.2", "m:four-0.25", "5 BECAME 10"), ("m:four+0.9", "b4-0.25", "2 BECAME 4")],
     clip_ok=[(n, "*") for n in THINGS + ("h1", "h2", "oli", "olj")] + [("boss", "ha"), ("boss", "hb")],
     touch=[("boss", "ha"), ("boss", "hb"), ("boss", "hc")],
     set=dict(road=False, hills=0, stones=0, trees=[(-3.7, 3.2, 1.0), (3.8, 3.3, 1.0)], sun=None, clouds=[(-1.6, 4.4, 4.9, 0.8), (1.7, 4.5, 5.3, 0.7)], clear=[(-2.9, 2.9, -3.0, 3.2)],
