@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(1, str(Path(__file__).resolve().parent))
 import cena  # noqa: E402
 from cena import CREAM, GOLD, INK, NAVY, PI, RED, TEAL, R, T, V, Boneco, ball, bez, blob, box, bpy, copy, cyl, empty, glass, join, lathe, lerp, mat, merge, mesh, pop, prism, put, ramp, retube, ring, show, smooth, text, tint, tube  # noqa: E402,F401
 
@@ -167,7 +168,7 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE O PÃO CAI COM", "A MANTEIGA PRA BAIXO?"), counter=counter, fstop=3.4,
-    shots=[(0, "mesa", (0.12, 0, 1.12), 4.6, -4, 14), (T_SLOW, "mesa", (0.20, 0, 1.08), 4.3, 4, 14), (T_SLOW, "mesa", (0.06, 0, 0.82), 3.2, -3, 9, "cut"), (T_WHY, "mesa", (0.24, 0, 0.74), 2.9, 4, 14),
+    shots=[(0, "mesa", (0.12, 0, 1.24), 4.9, -4, 14), (T_SLOW, "mesa", (0.20, 0, 1.20), 4.6, 4, 14), (T_SLOW, "mesa", (0.06, 0, 0.82), 3.2, -3, 9, "cut"), (T_WHY, "mesa", (0.24, 0, 0.74), 2.9, 4, 14),
            (T_WHY, "balanca", (0, 0, 1.45), 5.7, -4, 9, "cut"), (T_TEST, "balanca", (0, 0, 1.45), 5.5, 4, 9), (T_TEST, "cem", (0, 0, 0.55), 6.4, -3, 52, "cut"), (T_HIGH, "cem", (0, 0, 0.45), 6.0, 3, 56),
            (T_HIGH, "alta", (-0.10, 0, 1.95), 6.6, -4, 8, "cut"), (T_TOP, "alta", (0.0, 0, 1.80), 6.2, 3, 8), (T_TOP, "alta", (-0.55, 0, 2.95), 4.0, -4, 4, "cut"), (T_CARD - 0.1, "alta", (-0.55, 0, 2.95), 3.8, 4, 4), (T_CARD + 1.2, "alta", (-0.40, 0, 2.10), 7.8, 4, 4)],
     caps=[(0.0, "ELE SEMPRE CAI DO LADO ERRADO?"), (T_VOTE, "VOTE ANTES DE VER A RESPOSTA"), (T_SLOW, "EM CÂMERA LENTA…"), (T_SLOW + 2.6, "A QUEDA É CURTA DEMAIS"), (T_SLOW + 5.4, "SÓ DÁ TEMPO DE MEIA VOLTA", GOLD, INK), (T_WHY, "A CULPA É DA MANTEIGA?"), (T_WHY + 2.4, "NÃO! ELA É LEVE DEMAIS", RED, CREAM), (T_TEST, "100 PÃES DERRUBADOS DA MESA"), (T_TEST + 4.0, "NÃO É SEMPRE… MAS É MAIS", GOLD, INK), (T_HIGH, "E DE UMA MESA DE 3 METROS?"), (T_FALL + 2.7, "VOLTA INTEIRA: PÃO SALVO!", TEAL, CREAM), (T_TOP, "SOLUÇÃO: COMER AQUI EM CIMA"), (T_TOP + 2.2, "NA SUA CASA, CAI COMO?", GOLD, INK)],

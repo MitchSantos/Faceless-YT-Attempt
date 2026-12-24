@@ -87,7 +87,7 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "hoje":
         u = smooth(t / 1.6)
-        x = lerp(-2.6, 0.30, u)
+        x = lerp(-1.10, 0.30, u)
         O["c0"].matrix_basis = T((x, 0.0, 1.03)) @ R(lerp(0.0, 0.85, smooth((t - 1.4) / 0.9)) + 0.10 * S(t * 1.2) * (t > 2.3), 4, "Z") @ R((x - 0.30) / 1.0, 4, "Y")
         O["you"].set((-0.95, -0.75, 0.03), 0.6, armR=(1.9, 0.1) if t > 1.5 else (2.4, 0.5), armL=(0.3, 0.2) if t > 1.5 else (2.4, 0.5), look=(0.3, 0.12), mouth="o", brow=0.8, t=t, arrow=t > 1.8)
         return {"pts": {"r": (0.95, -0.7, 2.00)}}
