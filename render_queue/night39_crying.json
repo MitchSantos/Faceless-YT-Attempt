@@ -1,1 +1,1 @@
-{"script": "../horror/eps/crying", "overlay": "../horror/eps/crying", "frames": 2638, "end": 109.92, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_39_crying.mp4", "music": "assets/horror/crying_bed.mp3", "rev": 2}
+{"script": "../horror/eps/crying", "overlay": "../horror/eps/crying", "frames": 2638, "end": 109.92, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_39_crying_v2.mp4", "music": "assets/horror/crying_bed.mp3", "rev": 3, "only": ["1-8"], "from_run": "51836299370"}

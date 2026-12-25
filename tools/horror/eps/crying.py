@@ -302,6 +302,7 @@ CAMERA = [
 ]
 
 EP = dict(
+    cap_y=[("4.29", "8.50", 300), ("91.0", "92.75", 1600)],                # never over the line on the note that matters
     slug="crying", look="ridge", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=CAMERA,
     black=[("blink+0.06", "blink+0.26"), ("got1+1.60", "rw1"), ("got2+1.60", "rw2")], mute=[("got1+1.75", "rw1"), ("got2+1.75", "rw2")],
     choices=[dict(id="c1", title="THE BABY KEEPS CRYING", a="GO AND LOOK", b="SHUT THE WINDOW", wrong="a", rewind="rw1", again="b1-0.15"),
