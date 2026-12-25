@@ -606,6 +606,25 @@ def minmin(a):
     return grain(vignette(a + np.array([0.007, 0.010, 0.013]), 0.42), 0.028, 9)
 
 
+def vanity(a):
+    """EP51: a pink and mint bathroom at night. Pink stays pink, the dark goes green, and lamps bloom like on an old print."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.26 * np.clip(glow - 0.42, 0, 1) * np.array([1.05, 0.88, 0.72])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.5, 0, 1)
+    tone = np.array([0.82, 1.03, 0.99]) * (1 - m) + np.array([1.05, 0.99, 0.92]) * m
+    red = np.clip((a[..., :1] - a[..., 1:2]) / np.maximum(a.max(2, keepdims=True), 0.05) * 1.6 - 0.35, 0, 1)
+    a = (lum + (a - lum) * (0.86 + 0.20 * red)) * (tone * (1 - 0.6 * red) + 0.6 * red)
+    a = np.clip(a, 0, None)
+    a = a + 0.20 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.006, 0.012, 0.011]), 0.44), 0.028, 9)
+
+
 def koikoi(a):
     """EP49: a school at night. One pair of heels is red; nothing else is."""
     small = a[::8, ::8]

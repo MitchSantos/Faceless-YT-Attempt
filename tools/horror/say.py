@@ -35,6 +35,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "girl2": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.48, "similarity_boost": 0.8, "style": 0.15, "speed": 0.80}),
           "girl3": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.32, "similarity_boost": 0.75, "style": 0.40, "speed": 0.74}),
           "drowned": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.34, "similarity_boost": 0.7, "style": 0.35, "speed": 0.72}),       # many at once
+          "sly": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.60, "similarity_boost": 0.75, "style": 0.10, "speed": 0.74}),        # my own reflection, close to the glass
+          "maya": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.34, "similarity_boost": 0.78, "style": 0.50, "speed": 0.96}),         # eleven, afraid of nothing
           "kid": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.62, "similarity_boost": 0.75, "style": 0.08, "speed": 0.80}),        # flat and polite
           "dad": ("cjVigY5qzO86Huf0OWal", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.30, "speed": 0.86}),        # on the telephone
           "mamm": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.40, "similarity_boost": 0.78, "style": 0.35, "speed": 0.80}),       # an old woman who is not done yet
@@ -113,6 +115,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "girl2": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=120,aecho=0.9:0.35:19|41:0.16|0.08,volume=1.20",
       "girl3": "asetrate=44100*0.88,aresample=44100,atempo=1.136364,highpass=f=105,treble=g=2:f=4200,vibrato=f=5.2:d=0.05,volume=1.30",
       "drowned": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=150,lowpass=f=5200,chorus=0.75:0.9:42|63|88|117:0.55|0.50|0.45|0.40:0.35|0.55|0.45|0.70:2.6|1.9|3.1|2.2,aecho=0.85:0.6:180|390|640:0.32|0.22|0.13,acompressor=threshold=0.1:ratio=3,volume=1.45",
+      "sly": "highpass=f=240,treble=g=6:f=5000,aecho=0.9:0.42:37|71|149:0.26|0.18|0.12,acompressor=threshold=0.08:ratio=3,volume=1.60",
+      "maya": "asetrate=44100*1.13,aresample=44100,atempo=0.884956,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.25:17|29:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.90",
       "kid": "asetrate=44100*1.17,aresample=44100,atempo=0.854701,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.42:21|33:0.30|0.20,acompressor=threshold=0.1:ratio=3,volume=1.40",
       "dad": "highpass=f=420,lowpass=f=3100,acompressor=threshold=0.05:ratio=6,acrusher=bits=11:mode=log:mix=0.25,volume=1.7",
       "mamm": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=120,treble=g=2:f=4200,vibrato=f=5.6:d=0.045,aecho=0.9:0.35:17|33:0.14|0.07,acompressor=threshold=0.1:ratio=3,volume=1.45",

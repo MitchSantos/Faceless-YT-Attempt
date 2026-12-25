@@ -2432,11 +2432,82 @@ UTESET = dict(ute_drive=(ute_drive, 0.62), ute_rough=(ute_rough, 0.72), ute_idle
               dog_nod=(dog_nod, 0.55), tin_tick=(tin_tick, 0.55), light_rush=(light_rush, 0.80), pump_bell=(pump_bell, 0.70), hand_glass=(hand_glass, 0.65))
 
 
+# ---------------------------------------------------------------- EP51: a bathroom, and the one behind the glass
+def fan_hum(secs=10.03):
+    """The little fan in the ceiling that comes on with the light."""
+    def one(r):
+        n = int(SR * (secs + 1))
+        t = np.arange(n) / SR
+        x = sum(g * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) for f, g in ((59.7, 0.8), (119.4, 0.55), (238.9, 0.20), (358.0, 0.08)))
+        return loop(0.35 * x * (1 + 0.06 * np.sin(2 * np.pi * 1.7 * t)) + 0.55 * band(r.normal(size=n), 160, 1500) + 0.10 * band(r.normal(size=n), 1500, 5000), 1.0)
+    return wide(one, (5101, 5102))
+
+
+def _glassy(seed, secs, soft=1.0):
+    return modes([(311, 0.8, 1.6), (742, 1.0, 1.9), (1189, 0.75 * soft, 2.4), (1873, 0.5 * soft, 3.1), (2741, 0.32 * soft, 4.4), (4127, 0.2 * soft, 6.5)], secs, 1.0, 0.05, seed)
+
+
+def mirror_turn(secs=3.4):
+    """A sheet of glass breathes in; at 1.00 s everything in it changes places, with one low knock."""
+    ring = _glassy(5111, 2.3)
+    n = int(SR * 1.0)
+    x = np.zeros(int(SR * secs))
+    put(x, ring[:n][::-1] * np.linspace(0, 1, n) ** 1.3, 0.0, 0.55), put(x, ring, 1.0, 0.85)
+    put(x, modes([(46, 1.0, 5), (71, 0.7, 7), (118, 0.3, 14)], 1.2, 1.0, 0.25, 5113), 1.0, 1.5)
+    return inside(x, secs, 5200, 0.30, 5114)
+
+
+def glass_bang(secs=2.7):
+    """Two fists on the wrong side of a mirror, one after the other, every 0.21 s from 0.004."""
+    x = np.zeros(int(SR * secs))
+    for k in range(10):
+        put(x, modes([(88 + 5 * (k % 2), 1.0, 24), (171, 0.8, 30), (402, 0.35, 42), (961, 0.10, 60)], 0.35, 1.0, 0.45, 5120 + k), 0.004 + 0.21 * k, 1.0 - 0.02 * k)
+    return inside(x, secs, 1500, 0.24, 5131)
+
+
+def glass_grip(secs=1.7):
+    """Skin that will not come off a pane."""
+    r = np.random.default_rng(5141)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = 330 + 190 * np.sin(2 * np.pi * 1.1 * t + 0.4) + 60 * np.sin(2 * np.pi * 7.3 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    e = np.clip(np.sin(2 * np.pi * 2.3 * t + 0.3), 0, 1) ** 1.6 * np.exp(-0.3 * t)
+    x = e * (np.sin(ph) + 0.6 * np.sin(2.01 * ph) + 0.4 * np.sin(3.02 * ph)) * (0.8 + 0.2 * np.sign(np.sin(ph * 0.25))) * 0.5 + 0.25 * e * band(r.normal(size=n), 700, 4200)
+    y = np.zeros(n)
+    put(y, x, 0.0), put(y, modes([(74, 1.0, 9), (131, 0.6, 14)], 0.6, 1.0, 0.3, 5143), 0.02, 0.9)
+    return inside(y, secs, 3800, 0.18, 5144)
+
+
+def fall_away(secs=5.4):
+    """No floor: air that gets lower and wider, and the room up there going out like a radio."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        u = (t / secs).clip(0, 1)
+        w = band(r.normal(size=n), 60, 420) * (0.15 + 1.1 * u ** 1.3) + 0.35 * band(r.normal(size=n), 420, 1800) * np.sin(np.pi * u) ** 2
+        ph = 2 * np.pi * np.cumsum(138 * 2 ** (-2.1 * u)) / SR
+        return (w + 0.45 * (np.sin(ph) + 0.5 * np.sin(1.503 * ph + r.uniform(0, 1))) * np.sin(np.pi * u) ** 0.8) * np.minimum(1, t / 0.5) * np.minimum(1, (secs - t) / 0.15)
+    return wide(one, (5151, 5152))
+
+
+def letters_flip(secs=1.8):
+    """Fourteen letters turn over, 0.045 s apart, the first at 0.02."""
+    x = np.zeros(int(SR * secs))
+    for k in range(14):
+        put(x, modes([(1240 * 1.035 ** k, 1.0, 60), (2610 * 1.03 ** k, 0.5, 85), (640, 0.5, 48)], 0.15, 0.8 + 0.03 * k, 0.5, 5160 + k), 0.02 + 0.045 * k)
+    put(x, _glassy(5179, 1.0, 0.7), 0.70, 0.55)
+    return inside(x, secs, 5200, 0.22, 5180)
+
+
+VANITYSET = dict(fan_hum=(fan_hum, 0.50), mirror_turn=(mirror_turn, 0.80), glass_bang=(glass_bang, 0.85), glass_grip=(glass_grip, 0.72), fall_away=(fall_away, 0.78), letters_flip=(letters_flip, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

@@ -677,3 +677,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "What if we're the light?" Ahead of them, two red tail lights. "It's been 6:52 since sunset." Back to the rear window: that light has been behind us since sunset.
 - **Colour rule**: red earth under a petrol-blue sky. Only the light, the clock and the jacket are allowed to be yellow.
 - **Comment question**: when did you notice the clock?
+
+## 51 I Said It Twice. My Reflection Said It Three Times. (story card, decision)
+
+- **Folklore**: Bloody Mary, the mirror game of American sleepovers. A dark bathroom, a mirror, and her name, most often three times. Folklorists have written about it since Janet Langlois's essay "Mary Whales, I Believe in You" (Indiana Folklore, 1978); older customs in which people looked into mirrors to see the future are often named as its roots. And there is a real experiment: in 2010 Giovanni Caputo had fifty people look at themselves in a mirror in a dimly lit room for ten minutes, and 66 % reported huge deformations of their own face. Sources: [Wikipedia, Bloody Mary (folklore)](https://en.wikipedia.org/wiki/Bloody_Mary_(folklore)), [Snopes](https://www.snopes.com/fact-check/bloody-mary), [USC Digital Folklore Archives](https://folklore.usc.edu/childhood-game-bloody-mary), [Scientific American](https://www.scientificamerican.com/blog/illusion-chasers/locking-eyes-with-a-monster/), [University of Urbino, the paper](https://ora.uniurb.it/handle/11576/2502312) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: she never appears. Whoever finishes the third one trades places with whoever is on the other side of the glass. You stop at two, and your reflection says the last one for you.
+- **Handled with care**: no ghost of a real queen, no blood, no wounds. Three friends at a sleepover, a flashlight instead of a candle, a pink bathroom. The other one is the same boy with a smile that comes too early.
+- **No gore**: a hand that is held through the glass, a light that is switched off.
+- **Hook**: two fingers in front of the mirror. The reflection puts up a third.
+- **Choice 1**: "He wants your hand." Touch the glass (wrong: it is warm, and it holds on) or turn on the light. In the light you can read.
+- **Choice 2**: "He's leaving." Bang on the glass (wrong: people look at themselves in a mirror, never at what is in it) or say it one more time. It takes three, and you only said two. The wrong branch ends with the light going out: behind a mirror there is nothing left to stand on.
+- **Fair clues**: from the third finger on, everything on your side is the wrong way round: the poster, the clock and the side the bathtub stands on. On his side the poster can be read. Maya's shirt can be read when she closes the door.
+- **The loop**: you are out, and you tell them not to play. Maya goes in anyway and comes out smiling. "Relax. I stopped at two." Her shirt says KEEP IT REAL, and it says it backwards. Back to: I said her name twice.
+- **Colour rule**: pink tiles, mint paint, black. Warm light belongs to the hall.
+- **Comment question**: when did you notice the poster?
