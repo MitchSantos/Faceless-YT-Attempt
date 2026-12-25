@@ -46,7 +46,10 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "sis2": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.40, "similarity_boost": 0.75, "style": 0.25, "speed": 0.84}),
           "dutch": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.35, "speed": 0.78}),       # worn out, polite, three hundred years at sea
           "trucker": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.86}),      # out of breath, and kind
-          "ted": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.40, "similarity_boost": 0.78, "style": 0.34, "speed": 0.86}),        # a man from the north who has seen this before
+          "ify": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.36, "similarity_boost": 0.78, "style": 0.45, "speed": 0.92}),          # twelve, whispering with a torch under her chin, enjoying it
+    "amaka": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.44, "similarity_boost": 0.78, "style": 0.30, "speed": 0.80}),        # twelve, and so tired
+    "madam": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.78}),         # a teacher: she never had to raise her voice
+    "ted": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.40, "similarity_boost": 0.78, "style": 0.34, "speed": 0.86}),        # a man from the north who has seen this before
           "tess": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.45, "similarity_boost": 0.75, "style": 0.25, "speed": 0.92}),      # five, puzzled, not afraid
           "gramps": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.36, "similarity_boost": 0.8, "style": 0.40, "speed": 0.88}),     # an old man who means it
           "grampst": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.45, "speed": 0.95}),    # the same man, on the telephone, afraid
@@ -80,7 +83,10 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "lift": "highpass=f=170,treble=g=2:f=4800,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.40:13|27|44:0.24|0.17|0.10,volume=1.35",
       "mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
-      "ted": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=85,treble=g=2:f=3800,acompressor=threshold=0.1:ratio=3,volume=1.90",
+      "ify": "asetrate=44100*1.10,aresample=44100,atempo=0.909091,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.25:17|29:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.90",
+    "amaka": "asetrate=44100*1.09,aresample=44100,atempo=0.917431,highpass=f=190,aecho=0.9:0.40:37|83|131:0.18|0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=1.60",
+    "madam": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=110,aecho=0.9:0.45:41|97|167:0.24|0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=1.80",
+    "ted": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=85,treble=g=2:f=3800,acompressor=threshold=0.1:ratio=3,volume=1.90",
       "tess": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.35:19|31:0.20|0.14,acompressor=threshold=0.1:ratio=3,volume=1.50",
       "gramps": "highpass=f=95,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:23|47:0.12|0.07,volume=1.35",
       "grampst": "highpass=f=420,lowpass=f=3100,acompressor=threshold=0.05:ratio=6,acrusher=bits=11:mode=log:mix=0.25,volume=1.7",
@@ -240,13 +246,13 @@ def main(slug):
             phrase, _, nth = phrase.partition("@")            # "word@2" is the second time the word is said
             j = [q for q, w in enumerate(ws) if w["w"].strip('".,?!').lower() == phrase.lower()][int(nth or 1) - 1]
             marks[k] = round(t + ws[j]["s"], 3)
-        parts.append((t, cache / f"{e['id']}.mp3", e.get("voice")))
+        parts.append((t, cache / f"{e['id']}.mp3", e.get("voice"), e.get("gain", 1.0)))
         t += ws[-1]["e"] + e.get("post", 0.25)
     end = round(t, 2)
     inp, flt = [], []
-    for k, (at, f, who) in enumerate(parts):
+    for k, (at, f, who, gain) in enumerate(parts):
         inp += ["-i", str(f)]
-        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,{FX[who] + "," if who in FX else ""}adelay={int(at * 1000)}:all=1[a{k}]")
+        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,{FX[who] + "," if who in FX else ""}{f"volume={gain}," if gain != 1.0 else ""}adelay={int(at * 1000)}:all=1[a{k}]")
     flt.append("".join(f"[a{k}]" for k in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0,apad=whole_dur={end}[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(flt), "-map", "[o]", "-b:a", "160k",
                     str(OUT / f"{slug}_vo.mp3")], check=True)

@@ -586,6 +586,26 @@ def mere(a):
     return grain(vignette(a + np.array([0.005, 0.008, 0.010]), 0.42), 0.026, 9)
 
 
+def koikoi(a):
+    """EP49: a school at night. One pair of heels is red; nothing else is."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.28 * np.clip(glow - 0.38, 0, 1) * np.array([0.92, 0.96, 1.00])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi, lo = a.max(2, keepdims=True), np.maximum(a[..., 1:2], a[..., 2:3])
+    red = np.clip(((a[..., :1] - lo) / np.maximum(hi, 0.04) - 0.66) / 0.16, 0, 1) * np.clip(hi * 6 - 0.5, 0, 1)
+    m = np.clip(lum * 1.4, 0, 1)
+    tone = np.array([0.84, 0.99, 1.10]) * (1 - m) + np.array([1.04, 1.01, 0.92]) * m
+    a = (lum + (a - lum) * (0.70 + 0.42 * red)) * (tone * (1 - red) + red)
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.007, 0.010, 0.013]), 0.42), 0.027, 9)
+
+
 def bayou(a):
     """Still black water: everything goes the green of moss and old glass, and only copper, brown eggs and two eyes stay warm."""
     small = a[::8, ::8]

@@ -2122,11 +2122,157 @@ MERESET = dict(mere_day=(mere_day, 0.60), ball_kick=(ball_kick, 0.85), ball_plop
                tub_drip=(tub_drip, 0.70), wet_grin=(wet_grin, 0.75), ball_stone=(ball_stone, 0.80), ball_truck=(ball_truck, 0.85))
 
 
+def _heel(seed, force=1.0, floor="cement", gap=0.082):
+    """A thin heel, and after it the sole: ko-i."""
+    r = np.random.default_rng(seed)
+    q = r.uniform(0.97, 1.03)
+    if floor == "cement":
+        a = modes([(1180 * q, 1.0, 62), (2040 * q, 0.75, 85), (3310 * q, 0.42, 120), (640 * q, 0.70, 48), (4600 * q, 0.20, 160)], 0.30, force, 0.55, seed)
+        b = modes([(410 * q, 0.9, 55), (870 * q, 0.5, 75), (1650 * q, 0.22, 110)], 0.30, 0.42 * force, 0.40, seed + 1)
+    else:                                                       # earth that a thousand feet have made hard
+        a = modes([(520 * q, 1.0, 75), (960 * q, 0.45, 95), (210 * q, 0.9, 45)], 0.30, force, 0.55, seed)
+        b = modes([(230 * q, 0.9, 50), (480 * q, 0.35, 80)], 0.30, 0.45 * force, 0.70, seed + 1)
+        k = band(r.normal(size=int(SR * 0.16)), 900, 5200) * np.exp(-np.arange(int(SR * 0.16)) / SR * 32)
+        b[:len(k)] += 0.10 * force * k
+    x = np.zeros(int(SR * 0.6))
+    put(x, a, 0.004), put(x, b, 0.004 + gap)
+    return x
+
+
+def heel_one(secs=1.3):
+    """Koi. A long room with a cement floor."""
+    x = np.zeros(int(SR * secs))
+    put(x, _heel(4900), 0.0)
+    return inside(x, secs, 3600, 0.34, 4901)
+
+
+def heel_two(secs=1.3):
+    """Koi. The other foot."""
+    x = np.zeros(int(SR * secs))
+    put(x, _heel(4910, 0.92, gap=0.074), 0.0)
+    return inside(x, secs, 3400, 0.34, 4911)
+
+
+def heel_dust(secs=0.9):
+    """The same shoes in the yard."""
+    x = np.zeros(int(SR * secs))
+    put(x, _heel(4920, 1.0, "dust", 0.090), 0.0)
+    return inside(x, secs, 2600, 0.07, 4921)
+
+
+def heel_dust2(secs=0.9):
+    x = np.zeros(int(SR * secs))
+    put(x, _heel(4930, 0.92, "dust", 0.084), 0.0)
+    return inside(x, secs, 2600, 0.07, 4931)
+
+
+def dorm_night(secs=14.03):
+    """Thirty-six girls asleep: slow breath from many beds, and the crickets behind the louvres."""
+    q0 = np.random.default_rng(4940)
+    beds = [(q0.uniform(3.4, 5.2), q0.uniform(0, 5), q0.uniform(380, 700), q0.uniform(-1, 1), q0.uniform(0.35, 1.0)) for _ in range(9)]
+
+    def one(r, side=[0]):
+        side[0] += 1
+        n = int(SR * (secs + 2))
+        t = np.arange(n) / SR
+        x = 0.05 * band(r.normal(size=n), 60, 240)
+        for per, ph, f, pan, g in beds:
+            c = ((t + ph) % per) / per
+            e = np.sin(np.pi * np.clip(c / 0.40, 0, 1)) ** 2 + 0.75 * np.sin(np.pi * np.clip((c - 0.46) / 0.42, 0, 1)) ** 2
+            x += 0.16 * g * (0.5 + 0.5 * pan * (1 if side[0] % 2 else -1)) * e * band(r.normal(size=n), f, f * 2.4)
+        for f, rate, g in ((3150, 14.0, 0.030), (3620, 17.5, 0.020), (2480, 9.0, 0.016)):
+            on = np.clip(np.sin(2 * np.pi * t / r.uniform(2.6, 4.1) + r.uniform(0, 6)) * 3 + 1.2, 0, 1)
+            x += g * np.sin(2 * np.pi * f * t) * np.clip(np.sin(2 * np.pi * rate * t), 0, 1) ** 2 * on
+        return x
+    return loop(wide(one, (4941, 4942)), 2.0)
+
+
+def dusk_yard(secs=12.03):
+    """A dry wind over the yard, doves in the mango tree, voices behind a wall."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        t = np.arange(n) / SR
+        x = 0.50 * _slosh(n, r, 160, 800, 0.7) + 0.22 * _slosh(n, r, 1500, 5200, 1.6)
+        q = np.random.default_rng(4951)
+        for at in (0.7, 4.4, 9.2):
+            for k, (d, dt, f) in enumerate(((0.16, 0.0, 520), (0.42, 0.24, 585), (0.20, 0.78, 505), (0.20, 1.06, 505))):
+                m = int(SR * d)
+                u = np.arange(m) / m
+                put(x, np.sin(2 * np.pi * np.cumsum(f * (1 + 0.05 * np.sin(np.pi * u))) / SR) * np.sin(np.pi * u) ** 0.8, at + dt, 0.085)
+        for _ in range(26):
+            m = int(SR * q.uniform(0.09, 0.22))
+            u = np.arange(m) / SR
+            f = q.uniform(240, 400)
+            v = band(np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.12 * np.sin(2 * np.pi * 3 * u + q.uniform(0, 6)))) / SR)), 450, 1300)
+            put(x, v * np.sin(np.pi * np.arange(m) / m), q.uniform(0, secs), 0.020)
+        return x
+    return loop(wide(one, (4952, 4953)), 2.0)
+
+
+def rim_bell(secs=3.6):
+    """The school bell: an iron rod against the rim of a lorry wheel."""
+    x = np.zeros(int(SR * secs))
+    for at, g, sd in ((0.02, 1.0, 4960), (0.62, 0.8, 4961)):
+        put(x, modes([(437, 1.0, 1.9), (903, 0.8, 2.4), (1391, 0.65, 3.0), (2118, 0.5, 4.2), (2954, 0.35, 6.0), (4180, 0.22, 9.0)], secs - at, g, 0.5, sd), at)
+    return inside(x, secs, 4200, 0.06, 4962)
+
+
+def net_press(secs=2.4):
+    """Fingers on a mosquito net: the threads stretch, the bed frame gives a little."""
+    r = np.random.default_rng(4970)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.25, 0.9, 1.3, 2.4), (0, 0.8, 1.0, 0.35, 0))
+    x = 0.5 * band(r.normal(size=n), 2600, 7000) * e * (0.6 + 0.4 * np.sin(2 * np.pi * 5.1 * t) ** 2)
+    for k in range(46):                                         # single threads
+        put(x, modes([(r.uniform(1400, 3200), 1.0, 90)], 0.06, 1.0, 0.8, 4971 + k), 0.15 + 1.1 * r.random(), r.uniform(0.05, 0.22))
+    m = int(SR * 0.9)
+    u = np.arange(m) / m
+    put(x, band(np.sign(np.sin(2 * np.pi * np.cumsum(58 + 30 * u + 6 * r.normal(size=m).cumsum() / 60) / SR)), 300, 1500) * np.sin(np.pi * u) ** 2, 0.55, 0.20)
+    return inside(x, secs, 3600, 0.16, 4972)
+
+
+def shoe_slide(secs=1.5):
+    """A pair of shoes is pushed over cement, under a bed."""
+    r = np.random.default_rng(4980)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.06, 0.5, 0.95, 1.05, 1.5), (0, 1.0, 0.8, 0.7, 0, 0))
+    x = band(r.normal(size=n), 420, 3600) * e * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * t))
+    for at, g in ((0.03, 0.7), (0.41, 0.3), (0.72, 0.35), (1.0, 0.9)):
+        put(x, _heel(4981 + int(at * 10), 1.0), at, g)
+    return inside(x, secs, 3200, 0.18, 4985)
+
+
+def shoes_off(secs=1.6):
+    """Two red shoes are set down, side by side, by somebody who doesn't want to wake anyone."""
+    x = np.zeros(int(SR * secs))
+    put(x, _heel(4990, 0.55, gap=0.055), 0.02), put(x, _heel(4993, 0.42, gap=0.050), 0.46)
+    return inside(x, secs, 2800, 0.30, 4995)
+
+
+def bare_pats(secs=4.6):
+    """Bare feet on cement, slow, a step behind."""
+    r = np.random.default_rng(5000)
+    x = np.zeros(int(SR * secs))
+    for k in range(8):
+        m = int(SR * 0.16)
+        u = np.arange(m) / SR
+        y = np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.04, 0.16), (150, 95, 80))) / SR) * np.exp(-u * 34) + 0.55 * band(r.normal(size=m), 260, 1900) * np.exp(-u * 46)
+        put(x, y, 0.03 + 0.56 * k + r.uniform(-0.01, 0.01), r.uniform(0.75, 1.0))
+        put(x, 0.5 * band(r.normal(size=m), 700, 3400) * np.exp(-((u - 0.05) / 0.03) ** 2), 0.12 + 0.56 * k, 0.28)
+    return inside(x, secs, 2400, 0.12, 5001)
+
+
+KOISET = dict(heel_one=(heel_one, 0.85), heel_two=(heel_two, 0.82), heel_dust=(heel_dust, 0.82), heel_dust2=(heel_dust2, 0.80), dorm_night=(dorm_night, 0.45), dusk_yard=(dusk_yard, 0.55), rim_bell=(rim_bell, 0.80),
+              net_press=(net_press, 0.70), shoe_slide=(shoe_slide, 0.80), shoes_off=(shoes_off, 0.80), bare_pats=(bare_pats, 0.80))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

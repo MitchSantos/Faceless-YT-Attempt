@@ -650,3 +650,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: thirty years later, "Daddy? There's grass in the bathtub." The leaves part, and somebody smiles underneath. The small hand reaches in, exactly as in the first picture.
 - **Colour rule**: slate, brick and rain grey. Only her green and the red of the ball are allowed to shine.
 - **Comment question**: would you have thrown the ball back?
+
+## 49 As Long as You Can Hear Her Heels, You're Safe (story card, decision)
+
+- **Folklore**: Madam Koi Koi (also Lady Koi Koi or Madam Moke in Nigeria, Miss Konkoko in Tanzania), the best-known ghost of Nigerian boarding schools. She walks the dormitories, corridors and toilets at night in red high heels, and the name is the sound of them: koi, koi, koi. In most versions she was a teacher; how she died changes from school to school. Sources: [Wikipedia, Madam Koi Koi](https://en.wikipedia.org/wiki/Madam_Koi_Koi), [Pulse Nigeria](https://www.pulse.ng/gist/madam-koi-koi-the-legend-of-the-dead-teacher-who-haunts-secondary-school-students/es1w4ex), [Oriire](https://www.oriire.com/article/beyond-the-bell-rings-nigerian-high-school-urban-legends-madam-koi-koi-bush-baby-and-bunk-shaker-chronicles), [Mythlok](https://mythlok.com/urban-legends/madam-koi-koi/) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the hidden shoes and the barefoot walk out of the gate, Amaka who had the bed before you and can't stop walking, the greeting, the walk to the gate, and the last rung of the ladder. None of it comes from the films or series about her.
+- **Handled with care**: an ordinary, tidy school with a mango tree and a wheel rim for a bell. The girls are funny, brave and kind, and manners save the day. She was wronged; she is stern, never ugly. Her face is never shown. Everybody wears long nightgowns, and the low pictures show shoes and hems, nothing else.
+- **No gore**: a hand under a blanket and a black screen; a pair of shoes that walks by itself. Nobody is hurt.
+- **Hook**: red heels come up a moonlit dormitory, koi, koi, koi. "As long as you can hear her heels, you're safe."
+- **Choice 1**: "She's at your bed." Hide under the blanket (wrong: it isn't empty under there) or sit up and greet her. Ify said it: they always pick the one who's hiding.
+- **Choice 2**: "She can't stop." Pull the heels off (wrong: now they are on your feet) or walk her to the gate. Madam Koi Koi left through that gate barefoot, and she wants her shoes back.
+- **Fair clues**: she walked out of the gate barefoot. The outline behind the net is too tall for a girl, and it ducks when you sit up. The shoes are much too big for Amaka. Beside every heel print there is a bare foot.
+- **The loop**: the next night there are no heels. The shoes stand under your bunk, and two bare feet are on the ladder. "She took them off." Back to: as long as you can hear her heels, you're safe.
+- **Colour rule**: cement, moonlight and khaki. Only the shoes and her nails are red.
+- **Comment question**: hide, or say good evening?
