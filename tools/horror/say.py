@@ -54,6 +54,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
     "boss": ("CwhRBWXzGAHq8TQ4Fs17", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.42, "speed": 0.92}),         # EP56: a man who has never been told no
     "boss2": ("CwhRBWXzGAHq8TQ4Fs17", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.80}),        # the same man, much later, from the other side of the door
+    "wode": ("rfHVfqlu6LXw4vLf7q4i", {"stability": 0.55, "similarity_boost": 0.8, "style": 0.22, "speed": 0.82}),         # he who hunts: very old, in no hurry, almost friendly
     "nak": ("hpp4J3VqNfWAUOO0d1Us", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.24, "speed": 0.78}),          # a young wife, soft, glad he is home
     "ferry": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.34, "speed": 0.80}),        # an old man with an oar, not looking round
     "spring": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.48, "speed": 0.92}),       # a policeman in a hurry, at a gate, 1838
@@ -103,6 +104,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",
     "boss": "highpass=f=85,treble=g=1.5:f=4000,acompressor=threshold=0.1:ratio=3,volume=2.20,alimiter=limit=0.8:level=0",
     "boss2": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,vibrato=f=4.6:d=0.22,lowpass=f=1250,equalizer=f=420:t=q:w=1.2:g=6,aecho=0.9:0.6:31|67|113|190:0.36|0.28|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=3.4,alimiter=limit=0.8:level=0",
+    "wode": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=60,equalizer=f=150:t=q:w=1.1:g=4,aecho=0.9:0.34:61|127|241:0.20|0.13|0.08,acompressor=threshold=0.1:ratio=3,volume=3.30,alimiter=limit=0.8:level=0",
     "nak": "highpass=f=130,treble=g=2:f=5000,aecho=0.9:0.28:21|47|83:0.13|0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=5.40,alimiter=limit=0.8:level=0",
     "ferry": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.25:97|173:0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=4.30,alimiter=limit=0.8:level=0",
     "spring": "highpass=f=120,treble=g=2:f=3800,aecho=0.9:0.32:23|58:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=2.10",

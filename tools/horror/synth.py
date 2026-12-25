@@ -3429,11 +3429,163 @@ QUEENSET = dict(bay_day=(bay_day, 0.60), bay_night=(bay_night, 0.75), sea_stops=
                 queen_knock=(queen_knock, 0.90), air_thick=(air_thick, 0.85), under_room=(under_room, 0.75), hotel_below=(hotel_below, 0.70), door_seep=(door_seep, 0.60))
 
 
+def storm_oak(secs=15.0):
+    """A storm goes through bare old trees: a deep roar that comes and goes, dry branches knock, one trunk complains."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        k = np.arange(0, secs + 1.5, 1.5)
+        g = np.interp(t, k, r.uniform(0.35, 1.0, len(k)))
+        x = 1.5 * band(r.normal(size=n), 60, 330) * g + 0.75 * band(r.normal(size=n), 330, 1100) * g ** 1.8 + 0.18 * band(r.normal(size=n), 1100, 4200) * g ** 3
+        for _ in range(34):
+            put(x, _wood(r, 1.0, r.uniform(1.1, 2.6), 0.2), r.uniform(0.1, secs - 0.4), r.uniform(0.03, 0.12))
+        for at in (3.2, 9.6):
+            put(x, _creak(r, 1.3, 120), at + r.uniform(-0.5, 0.5), 0.16)
+        return x
+    return loop(wide(one, (5701, 5702)), 1.0)
+
+
+def _links(r, secs, rate, hz=1.0, heavy=1.0):
+    """Links of a thick iron chain knock against each other. rate: how many a second, over time (array)."""
+    n = int(SR * secs)
+    x, at = np.zeros(n), 0.0
+    rate = np.asarray(rate, float)
+    while at < secs - 0.12:
+        at += r.exponential(1.0 / rate.max())
+        if at > secs - 0.12 or r.random() * rate.max() > float(np.interp(at / secs, np.linspace(0, 1, len(rate)), rate)):
+            continue
+        f = r.uniform(0.86, 1.16) * hz
+        put(x, modes([(612 * f, 1.0, 26), (1490 * f, 0.8, 30), (2710 * f, 0.6, 36), (4380 * f, 0.4, 48), (6100 * f, 0.18, 60)], 0.24, 1.0, 0.35, int(r.integers(1 << 30))), at, r.uniform(0.25, 1.0))
+        if r.random() < 0.35:
+            put(x, modes([(168 * f, 1.0, 22), (295 * f, 0.7, 28)], 0.25, 1.0, 0.1, int(r.integers(1 << 30))), at, 0.8 * heavy)
+    return x
+
+
+def chain_down(secs=2.2):
+    """One end of a heavy chain hits a wet road (0.02) and the rest comes after it."""
+    r = np.random.default_rng(5710)
+    x = _links(r, secs, (46, 38, 24, 9, 2, 0, 0), 0.92, 1.3)
+    n = int(SR * 0.4)
+    v = np.arange(n) / SR
+    put(x, band(r.normal(size=n), 45, 260) * np.exp(-v * 15) * np.minimum(1, v / 0.003), 0.02, 14.0)
+    return room(x, secs, 2600, 0.45, 5711)
+
+
+def chain_up(secs=3.4):
+    """The other end goes up: the chain runs off the road link by link, higher and higher away."""
+    r = np.random.default_rng(5720)
+    x = _links(r, secs, (10, 22, 30, 30, 26, 18, 8, 0), 1.0, 0.8)
+    t = np.arange(len(x)) / SR
+    far = np.clip(t / secs, 0, 1)
+    x = x * (1 - far) ** 0.8 + band(x, 300, 1900) * far * 0.8
+    return room(x, secs, 2400, 0.50, 5721)
+
+
+def chain_wind(secs=4.4):
+    """A chain is dragged round a trunk three times: rasp of bark, and a clank as each turn lies down (0.6, 2.0, 3.3)."""
+    r = np.random.default_rng(5730)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.zeros(n)
+    for a in (0.0, 1.35, 2.65):
+        e += np.interp(t, (a, a + 0.15, a + 0.75, a + 1.0), (0, 1, 0.8, 0), left=0, right=0)
+    x = 0.55 * band(r.normal(size=n), 260, 2300) * e * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t)) + 0.8 * _links(r, secs, (22, 26, 12, 24, 26, 12, 24, 24, 6), 0.95, 1.0)
+    for a in (0.6, 2.0, 3.3):
+        put(x, _wood(r, 1.0, 0.55, 0.4), a, 1.6)
+        put(x, _links(r, 0.5, (40, 20, 0), 0.8, 1.6), a, 0.9)
+    return inside(x, secs, 2600, 0.18, 5731)
+
+
+def chain_tug(secs=3.6):
+    """He pulls. The slack goes (0.02), iron rings tight, the whole oak groans, the bark burns under the links."""
+    r = np.random.default_rng(5740)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, _links(r, 0.4, (60, 60, 10), 0.85, 1.8), 0.0, 1.0)
+    put(x, modes([(74, 1.0, 5), (118, 0.8, 6), (392, 0.5, 5), (911, 0.35, 6), (1733, 0.2, 7)], 1.8, 1.0, 0.4, 5741), 0.10, 2.2)
+    put(x, _creak(r, 2.3, 74), 0.25, 1.5)
+    put(x, _creak(r, 1.9, 118), 0.45, 0.8)
+    e = np.interp(t, (0, 0.2, 0.6, 2.3, secs), (0, 0, 1, 0.55, 0))
+    x += 0.38 * band(r.normal(size=n), 2100, 8200) * e * (0.7 + 0.3 * band(r.normal(size=n), 4, 22) * 6).clip(0.2, 1.4) + 0.7 * band(r.normal(size=n), 38, 130) * e
+    return inside(x, secs, 2100, 0.30, 5742)
+
+
+def root_crack(secs=2.6):
+    """Roots as thick as a man give way under a road: three cracks (0.02, 0.30, 0.52), asphalt breaks, earth thumps."""
+    r = np.random.default_rng(5750)
+    x = np.zeros(int(SR * secs))
+    for a, g in ((0.02, 1.0), (0.30, 0.75), (0.52, 1.1)):
+        m = int(SR * 0.10)
+        put(x, band(r.normal(size=m), 500, 7000) * np.linspace(1, 0, m) ** 3, a, 1.7 * g)
+        put(x, modes([(61, 1.0, 9), (133, 0.9, 13), (287, 0.6, 22)], 0.8, 1.0, 0.3, int(r.integers(1 << 30))), a, 1.9 * g)
+    for _ in range(46):
+        put(x, _wood(r, 0.6, r.uniform(1.6, 3.4), 0.12), 0.55 + 1.4 * r.random() ** 1.7, r.uniform(0.05, 0.28))
+    return room(x, secs, 2200, 0.40, 5751)
+
+
+def chain_slack(secs=2.4):
+    """The pull is gone. The whole chain comes down out of the sky at once (0.35 on) and lies still."""
+    r = np.random.default_rng(5760)
+    x = _links(r, secs, (0, 6, 52, 48, 26, 10, 3, 0, 0, 0), 0.90, 1.5)
+    n = int(SR * 0.5)
+    v = np.arange(n) / SR
+    for a, g in ((0.40, 12.0), (0.62, 8.0), (0.95, 4.0)):
+        put(x, band(r.normal(size=n), 45, 300) * np.exp(-v * 14) * np.minimum(1, v / 0.004), a, g)
+    return room(x, secs, 2600, 0.42, 5761)
+
+
+def pack_run(secs=7.0):
+    """A hundred dogs run past, left and right: claws on a wet road, spray, breath. No barking now."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = 0.35 * band(r.normal(size=n), 500, 3200) + 0.5 * band(r.normal(size=n), 60, 300)
+        for _ in range(int(secs * 46)):
+            m = int(SR * r.uniform(0.010, 0.030))
+            put(x, band(r.normal(size=m), 1200, 6500) * np.linspace(1, 0, m) ** 2, r.uniform(0, secs - 0.05), r.uniform(0.4, 1.7))
+        for _ in range(int(secs * 15)):
+            put(x, modes([(r.uniform(70, 120), 1.0, 34)], 0.12, 1.0, 0.05, int(r.integers(1 << 30))), r.uniform(0, secs - 0.2), r.uniform(0.6, 1.4))
+        for k in range(int(secs / 0.30)):                       # breath, in the time of a gallop
+            m = int(SR * 0.15)
+            put(x, band(r.normal(size=m), 700, 2600) * np.hanning(m), 0.02 + 0.30 * k + r.uniform(-0.03, 0.03), r.uniform(0.5, 1.2))
+        return x
+    return loop(wide(one, (5771, 5772)), 1.0)
+
+
+def coat_road(secs=1.8):
+    """Somebody lies down on a wet road: knees (0.10), two hands (0.42, 0.52), a parka, a torch that rolls (0.95)."""
+    r = np.random.default_rng(5780)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.45 * band(r.normal(size=n), 700, 4200) * np.interp(t, (0, 0.1, 0.9, 1.3, secs), (0, 0.6, 1, 0.2, 0))
+    for a, g, f in ((0.10, 1.6, 95), (0.42, 1.0, 180), (0.52, 1.0, 190), (0.80, 1.2, 80)):
+        put(x, modes([(f, 1.0, 26), (f * 2.3, 0.4, 40)], 0.3, 1.0, 0.25, int(r.integers(1 << 30))), a, g)
+    for k in range(6):
+        put(x, modes([(940, 1.0, 45), (2210, 0.5, 60)], 0.12, 1.0, 0.3, 5781 + k), 0.95 + 0.11 * k, 0.5 * math_exp(-0.4 * k))
+    return inside(x, secs, 3000, 0.12, 5790)
+
+
+def dog_gone(secs=2.2):
+    """What was a dog is a boy: a breath of wind goes inwards, claws stop, two shoes stand on the road (1.30, 1.42)."""
+    r = np.random.default_rng(5795)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 200, 2600) * np.interp(t, (0, 1.05, 1.20, secs), (0, 1, 0, 0)) ** 2.2
+    for a in (1.30, 1.42):
+        put(x, modes([(120, 1.0, 30), (310, 0.5, 44)], 0.25, 1.0, 0.4, int(r.integers(1 << 30))), a, 0.9)
+    return room(x, secs, 2400, 0.30, 5796)
+
+
+HUNTSET = dict(storm_oak=(storm_oak, 0.60), chain_down=(chain_down, 0.85), chain_up=(chain_up, 0.75), chain_wind=(chain_wind, 0.80), chain_tug=(chain_tug, 0.90), root_crack=(root_crack, 0.90),
+               chain_slack=(chain_slack, 0.85), pack_run=(pack_run, 0.75), coat_road=(coat_road, 0.75), dog_gone=(dog_gone, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

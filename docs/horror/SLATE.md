@@ -757,3 +757,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The turn/The loop**: the bed is made and the housekeeper did not make it: he works for her now. "So now, I knock first." His voice from inside, wet and far away: "Occupied." And that is why you can't book the room.
 - **Colour rule**: cream, teak and brass. Green belongs to her: the door, the silk, the sea, and the jacket he should not have put on.
 - **Comment question**: She knocks. What do you say?
+
+## 57 There Are Dogs Barking Above the Trees. One of Them Is My Brother (story card, decision)
+
+- **Folklore**: the Wild Hunt as it was told in Mecklenburg, in the north of Germany, where its rider was called Wode or Wod. On stormy nights he rides over the woods with his dogs. Whoever keeps to the middle of the road is left alone ("midden in den weg!"), and lying face down until it has passed also helps. In the best-known tale a peasant has to pull on a chain against the rider, who holds the other end up in the sky; the peasant winds his end round an oak and wins, and is rewarded. In the same region the hunt is also led by Frau Gauden, whose daughters loved hunting more than heaven and were turned into its hounds. Sources (read as search summaries only; the pages themselves could not be opened from here): [The Wild Huntsman, D. L. Ashliman](https://sites.pitt.edu/~dash/huntsman.html), [Wodan and the Peasant](https://www.goodreads.com/author_blog_posts/14710889-wodan-and-the-peasant), [Grimm on the furious host](https://germanicmythology.com/original/earthmother/wildhunt.html), [Wild Hunt](https://en.wikipedia.org/wiki/Wild_Hunt), [Legends of Mecklenburg](https://emecklenburg.de/Mecklenburg/en/legends.htm).
+- **Ours**: the brother with the red scarf, the white line on the road, "always a hundred", the choice between gold and a dog, and the exchange.
+- **Handled with care**: he is an old hunter who keeps his word, not a god and not a devil; no runes, no symbols, no warriors. The missing boy is invented and comes home unhurt.
+- **No gore**: nobody is bitten. Both wrong answers end before anything happens: two paws on the leaves, two shoes over the clouds.
+- **Hook**: a pack of dogs runs across the clouds over a bare oak, one with a red scarf. "There are dogs barking above the trees. One of them is my brother."
+- **Choice 1**: hide in the woods (wrong: "So did my brother.") or lie down on the line (right: the middle of the road).
+- **Choice 2**: hold on with both hands (wrong: "That was the problem.") or wrap the chain around the oak (right: the oak stands in the middle too, and it has better roots).
+- **Fair clues**: "Always a hundred" in the first half minute; the oak stands in the middle of the road; ninety-nine run past and one stops; "stay on the ground"; the paws after the first wrong answer.
+- **The turn**: I win my brother, and that leaves ninety-nine. It's always a hundred.
+- **The loop**: he ties his scarf round my neck, so he'd know me. "There are dogs barking above the trees. One of them is me." Now it is my brother who stands on the line and says the first sentence.
+- **Colour rule**: storm blue, white line, brown leaves. Red is the scarf and nothing else.
+- **Comment question**: would you have taken the gold?

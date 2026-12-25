@@ -163,6 +163,9 @@ SFX = {
     "boat_fill": ("A small wooden boat filling with water and going under: water rushing in over the side, wood groaning, then deep bubbles, night, no music, no voices", 5.0, 0.7),
     "baby_woods": ("One newborn baby crying alone outdoors in a dark forest at night, about thirty metres away: thin tired cries with short breaths between them, soft echo from the trees, no other voices, no music", 6.0, 0.7),
     "sob_moat": ("One woman sobbing very quietly into cloth outdoors at night, a few metres away: held-back crying, small broken breaths, long pauses, no words, no music", 7.0, 0.7),
+    "pack_sky": ("A big pack of hunting hounds baying and barking all together, running, far away high up in a stormy night sky, echoing over a forest, wind, many dogs at once, no horses, no voices, no music", 9.0, 0.7),
+    "wild_horn": ("One long deep blast of an ancient hunting horn made from an ox horn, raw and hoarse, swelling and then falling off, echoing far across a dark forest at night, no melody, no voices, no music", 4.5, 0.7),
+    "hound_whine": ("One large hound whining softly through its nose, twice, sad, as if it recognises somebody, very close, outdoors, quiet, no barking, no music", 2.5, 0.75),
     "tall_steps": ("Something very tall and very light walking slowly over dry pine needles at night: one long careful step, a pause, another step, thin wooden joints creaking, close, no music, no voice", 8.0, 0.7),
 }
 
