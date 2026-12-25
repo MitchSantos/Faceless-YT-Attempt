@@ -645,6 +645,26 @@ def khlong(a):
     return grain(vignette(a + np.array([0.003, 0.009, 0.014]), 0.42), 0.027, 9)
 
 
+def ulua(a):
+    """EP54: one lantern on old lime. Whatever is drawn is black, whatever is sea is blue."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * np.clip(glow - 0.42, 0, 1) * np.array([1.03, 0.94, 0.80])
+    a = np.clip(a, 0, None) ** 0.88
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    blue = np.clip((a[..., 2:3] - a[..., :1]) / np.maximum(hi, 0.04) * 2.4 - 0.25, 0, 1) * np.clip(hi * 6 - 0.2, 0, 1)
+    m = np.clip(lum * 1.4, 0, 1)
+    tone = np.array([1.00, 0.97, 0.88]) * (1 - m) + np.array([1.03, 1.00, 0.92]) * m
+    a = (lum + (a - lum) * (0.80 + 0.34 * blue)) * (tone * (1 - blue) + blue)
+    a = np.clip(a, 0, None)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.006, 0.005, 0.004]), 0.42), 0.030, 9)
+
+
 def soot(a):
     """EP52: London in 1838, all smoke and lamp oil. Everything is brown but one thing: his blue."""
     small = a[::8, ::8]

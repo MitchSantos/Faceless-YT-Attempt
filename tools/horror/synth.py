@@ -2863,11 +2863,147 @@ LIMESET = dict(canal_night=(canal_night, 0.50), canal_dusk=(canal_dusk, 0.50), s
                jar_dry=(jar_dry, 0.65), plug_pop=(plug_pop, 0.80), water_glide=(water_glide, 0.65), boat_grab=(boat_grab, 0.85), leaf_peel=(leaf_peel, 0.70), eave_bells=(eave_bells, 0.55))
 
 
+def _coal(r, secs, force=1.0, hz=1.0):
+    """One stroke of charcoal over rough lime: dry grains, a little squeak, the wall behind it."""
+    n = int(SR * secs)
+    e = np.sin(np.pi * np.linspace(0, 1, n) ** 0.8) ** 0.7
+    grit = np.interp(np.arange(n), np.arange(0, n + 90, 90), r.uniform(0, 1, len(np.arange(0, n + 90, 90))) ** 2.2)
+    x = band(r.normal(size=n), 1100 * hz, 5200 * hz) * (0.25 + grit) + 0.5 * band(r.normal(size=n), 260, 900) * (0.3 + 0.7 * grit)
+    return force * x * e
+
+
+def _surf(r, secs, every, lo=70, hi=900):
+    """The sea against a wall: every wave comes, stands, and runs down again."""
+    n = int(SR * secs)
+    x, at = np.zeros(n), r.uniform(0.0, 0.6)
+    while at < secs - 0.4:
+        m = int(SR * min(r.uniform(2.6, 4.2), secs - at))
+        v = np.linspace(0, 1, m)
+        e = np.interp(v, (0, 0.22, 0.34, 1), (0, 0.55, 1.0, 0)) ** 1.5
+        put(x, band(r.normal(size=m), lo, hi) * e + 0.35 * band(r.normal(size=m), hi, hi * 4) * np.interp(v, (0, 0.30, 0.45, 1), (0, 0.2, 1, 0)) ** 2, at, r.uniform(0.5, 1.0))
+        at += every * r.uniform(0.75, 1.25)
+    return x
+
+
+def _creak(r, secs=0.9, hz=170):
+    """Wood that carries weight: a slow row of small clicks through a hollow hull."""
+    x, at, d = np.zeros(int(SR * (secs + 0.4))), 0.0, r.uniform(0.020, 0.034)
+    while at < secs:
+        k = at / secs
+        put(x, modes([(hz * (1 + 0.25 * k), 1.0, 34), (hz * 2.7, 0.7, 48), (hz * 5.1, 0.35, 70)], 0.12, 1.0, 0.25, int(r.integers(1 << 30))), at, math_sin(k) * r.uniform(0.5, 1.0))
+        at += d * (1 + 0.9 * (k - 0.5) ** 2) * r.uniform(0.85, 1.15)
+    return x
+
+
+def math_sin(k):
+    return float(np.sin(np.pi * min(1.0, max(0.0, k))) ** 0.6)
+
+
+def _flap(r, force=1.0, secs=0.34):
+    """A yard of old canvas."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    return force * (band(r.normal(size=n), 90, 520) * np.exp(-v * 13) * 1.5 + band(r.normal(size=n), 700, 3400) * np.exp(-v * 30)) * np.minimum(1, v / 0.004)
+
+
+def cell_night(secs=15.03):
+    """A stone room with the sea on the other side of the wall. One drop, now and then."""
+    def one(r):
+        x = 0.60 * _surf(r, secs, 3.4, 60, 420) + 0.05 * band(r.normal(size=int(SR * secs)), 90, 380)
+        for _ in range(4):
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(700, 1300), 0.3), r.uniform(0.3, secs - 1.4), 0.14 * r.uniform(0.4, 1))
+        return x
+    return loop(wide(one, (5401, 5402)), 1.0)
+
+
+def fort_sea(secs=13.03):
+    """The open sea at night, against a long wall."""
+    return loop(wide(lambda r: _surf(r, secs, 2.3, 110, 1500) + 0.5 * _lap(r, secs, 0.8), (5403, 5404)), 1.0)
+
+
+def coal_draw(secs=3.4):
+    """Somebody draws: long, short, short, long. First stroke at 0.02."""
+    r, x = np.random.default_rng(5411), np.zeros(int(SR * secs))
+    for at, d, g in ((0.02, 0.62, 1.0), (0.80, 0.22, 0.8), (1.08, 0.24, 0.85), (1.50, 0.80, 1.0), (2.50, 0.30, 0.8), (2.86, 0.34, 0.7)):
+        put(x, _coal(r, d, g, r.uniform(0.9, 1.15)), at)
+    return inside(x, secs, 3200, 0.22, 5412)
+
+
+def coal_long(secs=3.2):
+    """One line, as long as an arm, then a second one under it."""
+    r, x = np.random.default_rng(5413), np.zeros(int(SR * secs))
+    put(x, _coal(r, 1.45, 1.0, 0.95), 0.02), put(x, _coal(r, 1.05, 0.9, 1.05), 1.75)
+    return inside(x, secs, 3000, 0.22, 5414)
+
+
+def coal_ticks(secs=3.0):
+    """Four short ones and one across; again; again."""
+    r, x = np.random.default_rng(5415), np.zeros(int(SR * secs))
+    for j in range(3):
+        for i in range(4):
+            put(x, _coal(r, 0.10, 0.9, 1.15), 0.02 + 0.98 * j + 0.16 * i)
+        put(x, _coal(r, 0.20, 1.0, 1.0), 0.02 + 0.98 * j + 0.66)
+    return inside(x, secs, 3400, 0.18, 5416)
+
+
+def sails_full(secs=3.4):
+    """Loose canvas in a closed room: it stirs at 0.10, it flaps, and at 1.20 the wind has it. Then the ropes take the weight."""
+    r, x = np.random.default_rng(5421), np.zeros(int(SR * secs))
+    n = len(x)
+    t = np.arange(n) / SR
+    x += 0.9 * band(r.normal(size=n), 140, 760) * np.interp(t, (0, 0.5, 1.15, 1.5, 2.6, secs), (0, 0.25, 1.0, 0.45, 0.18, 0))
+    for at, g in ((0.10, 0.25), (0.42, 0.40), (0.70, 0.5), (0.92, 0.6)):
+        put(x, _flap(r, g), at)
+    put(x, _flap(r, 1.7, 0.5), 1.20)
+    put(x, modes([(62, 1.0, 7), (124, 0.5, 9)], 1.0, 1.3, 0.0, 5422), 1.20)
+    put(x, _creak(r, 1.0, 150), 1.55, 0.35), put(x, _creak(r, 0.5, 210), 2.45, 0.22)
+    return inside(x, secs, 2300, 0.24, 5423)
+
+
+def ship_room(secs=11.03):
+    """A ship under way, and the room round it: hull, ropes, water along the side."""
+    def one(r):
+        n = int(SR * secs)
+        x = 0.50 * _slosh(n, r, 260, 1700, 2.2) + 0.30 * _surf(r, secs, 2.6, 90, 700)
+        for _ in range(6):
+            put(x, _creak(r, r.uniform(0.5, 1.1), r.uniform(120, 230)), r.uniform(0.1, secs - 1.8), 0.20 * r.uniform(0.5, 1))
+        for _ in range(3):
+            put(x, _flap(r, 0.30), r.uniform(0.1, secs - 1.2))
+        return x
+    return loop(wide(one, (5431, 5432)), 1.0)
+
+
+def step_in(secs=2.0):
+    """A foot on a wall that is not there: a soft dry breath of dust at 0.05, then a deck plank at 0.72."""
+    r, x = np.random.default_rng(5441), np.zeros(int(SR * secs))
+    n = int(SR * 0.9)
+    v = np.linspace(0, 1, n)
+    put(x, band(r.normal(size=n), 500, 3800) * np.sin(np.pi * v ** 0.6) ** 2, 0.05, 0.7)
+    put(x, modes([(104, 1.0, 16), (233, 0.8, 22), (512, 0.35, 34)], 0.7, 1.4, 0.3, 5442), 0.72)
+    put(x, _creak(r, 0.6, 180), 0.86, 0.30)
+    return inside(x, secs, 2600, 0.24, 5443)
+
+
+def sail_out(secs=3.6):
+    """It goes round the corner and out of the window: canvas and water, smaller and smaller, and then only the sea."""
+    r = np.random.default_rng(5451)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 0.5, 1.3, 2.2, secs), (0.4, 1.0, 0.7, 0.22, 0))
+    x = (0.8 * _slosh(n, r, 300, 2100, 5) + 0.7 * band(r.normal(size=n), 160, 620)) * g
+    put(x, _flap(r, 0.8), 0.45), put(x, _creak(r, 0.8, 190), 0.75, 0.25), put(x, _flap(r, 0.35), 1.35)
+    return inside(x, secs, 2400, 0.22, 5452)
+
+
+COALSET = dict(cell_night=(cell_night, 0.50), fort_sea=(fort_sea, 0.50), coal_draw=(coal_draw, 0.70), coal_long=(coal_long, 0.70), coal_ticks=(coal_ticks, 0.70), sails_full=(sails_full, 0.85), ship_room=(ship_room, 0.55),
+               step_in=(step_in, 0.80), sail_out=(sail_out, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

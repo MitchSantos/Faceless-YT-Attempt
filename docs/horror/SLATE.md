@@ -718,3 +718,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: he lives at the temple across the water now, and tonight he dropped a lime through the floor. Somebody handed it back. "She still hasn't gotten up." Back to: My wife dropped a lime through the floor.
 - **Colour rule**: teal night and amber lamp. Green belongs to the lime and the leaves.
 - **Comment question**: when did you notice the water?
+
+## 54 She Drew a Ship on Her Cell Wall. Then It Sailed. (story card, told)
+
+- **Folklore**: La Mulata de Córdoba, from Veracruz, Mexico, one of the best-known legends of the colonial time. A woman who heals people is accused of witchcraft and locked up, in most versions in the sea fort of San Juan de Ulúa. She asks the jailer for a piece of charcoal, draws a ship on the wall and asks him what it still needs. He answers that it only has to sail. She steps on board, and the ship sails away through a corner of the cell. Luis González Obregón wrote it down in "Las calles de México" (1922). Sources (read as search summaries only; the pages themselves could not be opened from here): [UnoTV](https://www.unotv.com/entretenimiento/la-mulata-de-cordoba-una-leyenda-de-terror-que-no-te-dejara-dormir/), [Milenio](https://www.milenio.com/estados/leyendas-mexicanas-la-mulata-de-cordoba), [Cultura Genial](https://www.culturagenial.com/es/la-mulata-de-cordoba/), [Mexico News Daily](https://mexiconewsdaily.com/culture/mexicos-witch-legends-recall-inquisitions-reign-terror), [Mito y Leyenda](https://mitoyleyenda.com/leyenda/la-mulata-de-cordoba/).
+- **Ours**: the wet floor, the sails that fill, the way out through the window, and everything that happens to the jailer afterwards.
+- **Handled with care**: she is a healer, clever, calm and kind, and never a wicked witch. The town is wrong about her, and the story says so. No chains, no stake, no torture. Her old name in the legend is only used in the description, because that is the title people search for.
+- **No gore**: nobody is hurt.
+- **Hook**: a full ship in charcoal on a cell wall, and the woman who draws it. "My prisoner drew a ship on her wall. Then she asked me what it was missing."
+- **Fair clues**: the drawn waves already move in the first shot. Hull on the first night, sails on the second, a wet floor on the third. She smiles before he has finished his sentence.
+- **The turn**: they give him her cell, and she has left him the charcoal. His ship is perfect too, and it won't move. He can't say it himself.
+- **The loop**: "So look at it. What is it missing?" The viewer knows the answer. In the last half second one drawn wave moves. Back to: My prisoner drew a ship on her wall.
+- **Colour rule**: whatever is drawn is black, on lime plaster in lantern light. Blue is the sea, and her.
+- **Comment question**: tell him what his ship is missing.

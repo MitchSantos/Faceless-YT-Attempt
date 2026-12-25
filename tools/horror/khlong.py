@@ -312,13 +312,15 @@ class Nak:
     TAB = [(0.86, 0.176, 0.150, 0.000, 0.006), (0.97, 0.138, 0.112, 0.002, 0.005), (1.05, 0.128, 0.102, 0.000, 0.004), (1.12, 0.134, 0.106, 0.000, 0.004), (1.175, 0.140, 0.116, -0.007, 0.003), (1.215, 0.146, 0.112, -0.007, 0.002),
            (1.26, 0.146, 0.098, -0.002, 0.0), (1.30, 0.125, 0.086, 0.004, 0.0), (1.325, 0.096, 0.078, 0.010, 0.0)]
 
+    FACE, HEAD = staticmethod(nakface), NakHead
+
     def __init__(self, m, name="nk"):
         self.name = name
         self.root = H.empty(name)
         self.tors = H.empty(name + "_t", self.root)
         hc = HC - V3((0, 0, WAIST))
         self.body = H.empty(name + "_hc", self.tors, hc)
-        self.h = warped(nakface, NakHead, name, "lady", m, m["nskin"], self.body, m["iris"], m["nhair"], 3)
+        self.h = warped(type(self).FACE, type(self).HEAD, name, "lady", m, m["nskin"], self.body, m["iris"], m["nhair"], 3)
         self.eye = V3((0, 0, 1.5))
         self._blouse(m), self._sash(m), self._skirts(m), self._jasmine(m)
         self.arms = [Arm(name + "_a0", m, 1), Arm(name + "_a1", m, -1)]

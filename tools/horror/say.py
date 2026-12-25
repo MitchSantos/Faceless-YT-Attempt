@@ -50,6 +50,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "trucker": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.86}),      # out of breath, and kind
           "ify": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.36, "similarity_boost": 0.78, "style": 0.45, "speed": 0.92}),          # twelve, whispering with a torch under her chin, enjoying it
     "ozdad": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.90}),        # an Australian who has an answer to everything
+    "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "nak": ("hpp4J3VqNfWAUOO0d1Us", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.24, "speed": 0.78}),          # a young wife, soft, glad he is home
     "ferry": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.34, "speed": 0.80}),        # an old man with an oar, not looking round
     "spring": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.48, "speed": 0.92}),       # a policeman in a hurry, at a gate, 1838
@@ -95,6 +96,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
       "ify": "asetrate=44100*1.10,aresample=44100,atempo=0.909091,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.25:17|29:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.90",
     "ozdad": "highpass=f=100,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.28:9|17:0.10|0.06,volume=5.40",
+    "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "nak": "highpass=f=130,treble=g=2:f=5000,aecho=0.9:0.28:21|47|83:0.13|0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=5.40,alimiter=limit=0.8:level=0",
     "ferry": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.25:97|173:0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=4.30,alimiter=limit=0.8:level=0",
     "spring": "highpass=f=120,treble=g=2:f=3800,aecho=0.9:0.32:23|58:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=2.10",
