@@ -840,4 +840,7 @@ Draft narration (about 95 seconds with both countdowns):
 - **The turn:** first the dog ("I was standing in the kitchen with a bowl of dog food. We don't have a dog."), then the girl (a red shoe, "I don't know whose it is"), then his wife (two plates, "I've always lived alone"). Then he sees the photograph: himself, his arm around nobody. He waits for the little monk and asks what he is paying for. He gets the fourth coin.
 - **The loop:** the landlady shows us the room. The photograph on the wall shows only a beach. "The last tenant? ... There was no last tenant. ... If he likes you, he leaves you a little something." Back to the coin under the pillow.
 - **Colour rule:** gold belongs to the coins alone; the well breathes blue green; the red shoe is the only red.
+- **The hidden first loss:** in the very first shot the photograph shows FIVE: there is also a boy in a striped jumper, with a ball. One shot later he is gone, and nobody ever mentions him. His sailor cap hangs on the fifth hook, there is a fifth chair, a white ball lies about in the kitchen and ends up in the landlady's crate. And there is always one coin more than he counts ("one coin", but one was already lying there).
+- **Also in the pictures:** when he says "I've always lived alone", the camera passes five hooks with everybody's things. In the hood there is no face: you look down a well, with light on the water at the end. A small mandolin tune loses a few notes with every coin.
 - **Comment question:** "What was the first thing that disappeared?"
+- **The answer:** the boy.

@@ -236,6 +236,9 @@ def animate(st, f):
             h.place(G(p, Fd, V3((0.10, 0.02, 0.99))), V3((BX + 1.18, 0.98, 0.98)), (0.5, -0.3, -0.8), 0.32)
         hero = cp + V3((0, 0, 0.01))
         if w == "hook":
+            k = ease(t, T("coin+0.15"), T("coin+0.62"))           # from the coin to the photograph
+            q = V3((BX + b.FX, 2.09, 1.27))
+            hero = cam + Dv(0, 0, -1) * (1 / ((1 - k) / max(0.2, -(M4.inverted() @ hero).z) + k / max(0.2, -(M4.inverted() @ q).z)))
             F(2, tuple(cam + V3((0.2, 0.3, 0.5))), tuple(cp), 0.4, 3.2 * lf, SUNNY)
     elif w == "shine":
         a = day(0.0, BX)
@@ -609,7 +612,7 @@ PAIRS = [("wife", "girl"), ("wife", "hound"), ("girl", "hound"), ("my", "shoe"),
 BLACK = []
 
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
-CAPS = []
+CAPS = [("a2-0.15", "b1-0.15", 1660), ("wife-0.15", "b2-0.15", 420), ("c3-0.15", "nodog-0.30", 640), ("whose-0.30", "e1-0.15", 1590), ("e2-0.15", "alone-0.30", 1650), ("g2-0.15", "m1-0.15", 1640), ("h1-0.15", "h2-0.15", 420), ("h2-0.15", "tip-0.15", 1660)]
 
 
 def one(name, at, long, vol, hit=0.0, **k):
