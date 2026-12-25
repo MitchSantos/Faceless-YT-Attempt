@@ -57,7 +57,7 @@ EP = dict(
                "screamed": "screamed", "please": "Please", "give": "Give him", "live": "him live", "smiled": "smiled", "to": "to her", "mother": "his mother", "wanted": "wanted to use", "truth": "the truth", "real": "a real", "lose": "lose her", "hurt": "hurt him", "how": "How would"},
         hold=3.6),
     music=dict(sad="m:terrible", resolve="m:smiled"),
-    endcard_at="b13-0.1",
+    endcard_at="b13-0.1", card_y=160,
     push=False, hands=False,
     mood=[("0", "story", 0.04), ("m:then-0.10", "dusk", 0.9), ("m:smiled-0.35", "firstlight", 0.8), ("b11-0.10", "story", 0.04)],
     labels=[("m:silent+0.35", "b7-0.12", "...")],
