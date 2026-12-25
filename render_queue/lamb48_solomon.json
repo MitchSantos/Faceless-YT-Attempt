@@ -1,12 +1,1 @@
-{
- "script": "../lamb/eps/solomon",
- "overlay": "../lamb/eps/solomon",
- "frames": 1668,
- "end": 69.5,
- "res": "720x1280",
- "samples": 16,
- "chunks": 18,
- "out": "littlelamb_48_solomon.mp4",
- "music": "assets/lamb/solomon_music.mp3",
- "rev": 1
-}
+{"script": "../lamb/eps/solomon", "overlay": "../lamb/eps/solomon", "frames": 1668, "end": 69.5, "res": "720x1280", "samples": 16, "chunks": 18, "out": "littlelamb_48_solomon.mp4", "music": "assets/lamb/solomon_music.mp3", "rev": 2}
