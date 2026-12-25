@@ -52,6 +52,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "ozdad": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.90}),        # an Australian who has an answer to everything
     "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
+    "donna": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.48, similarity_boost=0.8, style=0.34, speed=0.86)),   # EP62: the landlady, she has said this many times
+    "monk": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.46, similarity_boost=0.8, style=0.22, speed=0.80)),    # the little one from the well: kind, and very old
     "edad": ("bIHbv24MWmeRgasZH58o", dict(stability=0.40, similarity_boost=0.8, style=0.30, speed=0.92)),    # EP61: Dad behind the front door
     "edad2": ("bIHbv24MWmeRgasZH58o", dict(stability=0.55, similarity_boost=0.8, style=0.12, speed=0.84)),   # the one next to me on the couch
     "edad3": ("bIHbv24MWmeRgasZH58o", dict(stability=0.38, similarity_boost=0.8, style=0.40, speed=0.96)),   # Dad in the hall
@@ -109,6 +111,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "ozdad": "highpass=f=100,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.28:9|17:0.10|0.06,volume=5.40",
     "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",
+    "donna": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=100,aecho=0.9:0.35:29|67:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.15,alimiter=limit=0.8:level=0",
+    "monk": "asetrate=44100*1.09,aresample=44100,atempo=0.917431,highpass=f=150,aecho=0.9:0.55:31|73|131|211:0.30|0.22|0.15|0.09,acompressor=threshold=0.1:ratio=3,volume=2.0,alimiter=limit=0.8:level=0",
     "edad": "highpass=f=110,lowpass=f=1500,equalizer=f=320:t=q:w=1.1:g=4,aecho=0.9:0.35:17|41:0.18|0.10,acompressor=threshold=0.1:ratio=3,volume=3.0,alimiter=limit=0.8:level=0",
     "edad2": "highpass=f=80,equalizer=f=160:t=q:w=1:g=3,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
     "edad3": "highpass=f=90,treble=g=1.5:f=4000,aecho=0.9:0.25:19|43:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",

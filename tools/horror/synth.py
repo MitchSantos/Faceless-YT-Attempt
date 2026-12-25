@@ -4387,11 +4387,277 @@ VARDESET = dict(plow_far=(plow_far, 0.55), plow_pass=(plow_pass, 0.85), plow_sto
                 house_snow=(house_snow, 0.40), cushion=(cushion, 0.75), cold_door=(cold_door, 0.75), tv_off=(tv_off, 0.70), beacon=(beacon, 0.50))
 
 
+# ------------------------------------------------------------------- EP62: the coin under the pillow (Naples)
+def _pluck(m, secs=2.6, force=1.0, seed=1, soft=0.5):
+    """A pair of thin steel strings, nearly in tune, plucked with a bit of horn: a mandolin."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    out = np.zeros(n)
+    for c in (-2.6, 2.6):
+        d = SR / (440 * 2 ** ((m - 69 + c / 100) / 12))
+        k = int(d)
+        q = d - k
+        x = np.zeros(n)
+        x[:k] = r.uniform(-1, 1, k)
+        x[:k] = lfilter([1 - soft], [1, -soft], x[:k])
+        p = max(2, int(k * 0.17))
+        x[p:k + p] -= x[:k] * 0.9                               # plucked near the bridge
+        a = np.zeros(k + 2)
+        g = 0.9962 if m > 60 else 0.9978
+        a[0], a[k], a[k + 1] = 1.0, -g * (1 - q), -g * q
+        out += lfilter([1.0], a, x)
+    out = out / np.abs(out).max()
+    body = band(out, 280, 900) * 0.5
+    return force * (out + body) * np.clip(np.arange(n) / (0.0008 * SR), 0, 1)
+
+
+BASSOTUNE = ((0, 74, 4), (2, 69, 3), (3, 77, 4), (4, 76, 1), (5, 74, 2), (6, 73, 4), (8, 76, 3), (9, 69, 4), (10, 70, 1), (11, 69, 2), (12, 67, 4), (13, 70, 3), (14, 74, 1), (15, 77, 4), (16, 76, 3), (17, 74, 2),
+             (18, 73, 4), (19, 70, 2), (20, 67, 1), (21, 69, 4), (23, 69, 3),
+             (0, 50, 3), (6, 45, 4), (12, 43, 3), (18, 45, 4), (3, 57, 2), (9, 57, 1), (15, 58, 2), (21, 57, 1),
+             (0, 65, 0), (6, 64, 0), (12, 62, 0), (15, 74, 0), (18, 64, 0))
+
+
+def _mando(left, secs=9.6, beat=0.30, slow=0.0):
+    """The same small tune every time; whoever is gone takes his notes with him. left: how many are still there (5 .. 1)."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(620)
+    for k, (b, m, who) in enumerate(BASSOTUNE):
+        if who < 5 - left:
+            continue
+        at = 0.03 + b * beat * (1 + slow * b / 24) + r.uniform(-0.008, 0.008)
+        if at < secs - 0.4:
+            put(x, _pluck(m, 2.8, (0.95 if m > 60 else 0.70) * r.uniform(0.82, 1.0), 700 + k), at)
+    return inside(x, 0.9, 3400, 0.40, 621)
+
+
+def _buckle(r, force=1.0):
+    """A small wet shoe on a tile, and a silver buckle that answers."""
+    x = np.zeros(int(SR * 0.34))
+    q = r.uniform(0.95, 1.06)
+    n = int(SR * 0.05)
+    put(x, band(r.normal(size=n), 500, 3600) * np.exp(-np.arange(n) / SR * 95), 0.0, 1.7 * force)
+    put(x, modes([(265 * q, 1.0, 60), (610 * q, 0.5, 80)], 0.16, 0.8 * force, 0.2, int(r.integers(1 << 30))), 0.0)
+    for at, g in ((0.036, 1.0), (0.060, 0.45), (0.079, 0.22)):
+        put(x, modes([(4180 * q, 1.0, 46), (6120 * q, 0.75, 60), (7850 * q, 0.4, 82), (2660 * q, 0.35, 55)], 0.20, 0.62 * force * g, 0.08, int(r.integers(1 << 30))), at)
+    return x
+
+
+def buckle_walk(secs=3.25):
+    """Ten small steps, one every 0.325 s from 0.02. Runs round."""
+    def one(r):
+        x = np.zeros(int(SR * (secs + 0.5)))
+        for k in range(10):
+            put(x, _buckle(np.random.default_rng(6200 + k), 1.0 if k % 2 == 0 else 0.82), 0.02 + k * 0.325)
+        x += 0.10 * _slosh(len(x), r, 300, 1500, 3.0) * 0.35
+        return x
+    return _round(inside(one(np.random.default_rng(1)), 0.55, 4200, 0.42, 622), int(SR * secs))
+
+
+def buckle_hall(secs=4.6):
+    """The same, two rooms away, coming nearer; the wall takes the edges off."""
+    x = np.zeros(int(SR * secs))
+    for k in range(9):
+        put(x, _buckle(np.random.default_rng(6230 + k), 0.40 + 0.075 * k), 0.10 + k * 0.42)
+    y = lfilter([0.22], [1, -0.78], x) + 0.30 * x
+    return inside(y, 1.5, 2100, 0.75, 623)
+
+
+def well_breath(secs=9.03):
+    """Nine metres of stone breathe in and out, and far down it drips. A loop."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+
+    def one(r):
+        e = np.abs(np.sin(np.pi * t / 2.0075)) ** 1.7
+        x = band(r.normal(size=n), 130, 520) * e * 2.0 + band(r.normal(size=n), 60, 170) * (0.5 + 0.5 * e) * 2.6
+        at = 0.6
+        while at < secs - 0.4:
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(520, 1150)), at, r.uniform(0.25, 0.75))
+            at += r.uniform(0.7, 1.9)
+        return x
+    return loop(shaft(one(np.random.default_rng(5)), 0.80, 2.4, 1900, 624), 1.0)
+
+
+def hatch_shut(secs=1.9):
+    """A wooden leaf swings to (creak), knocks shut at 0.80, the bolt goes over at 1.12."""
+    r = np.random.default_rng(6250)
+    x = np.zeros(int(SR * secs))
+    put(x, _creak(r, 0.66, 330), 0.04, 0.55)
+    put(x, _wood(r, 1.5, 0.75), 0.80), put(x, _wood(r, 0.7, 1.05), 0.835)
+    n = int(SR * 0.13)
+    put(x, band(r.normal(size=n), 900, 4200) * np.sin(np.pi * np.linspace(0, 1, n)), 1.12, 0.8)
+    put(x, _iron(r, 0.7, 0.5, 1.9), 1.25)
+    return inside(x, 0.6, 3400, 0.35, 625)
+
+
+def hatch_open(secs=2.6):
+    """The bolt slides by itself (0.02), both leaves come open slowly and stop against the wall at 1.25; behind them the shaft."""
+    r = np.random.default_rng(6260)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.16)
+    put(x, band(r.normal(size=n), 900, 4200) * np.sin(np.pi * np.linspace(0, 1, n)), 0.02, 0.9)
+    put(x, _iron(r, 0.8, 0.5, 1.8), 0.17)
+    put(x, _creak(r, 0.95, 250), 0.22, 0.8), put(x, _creak(r, 0.90, 300), 0.30, 0.55)
+    put(x, _wood(r, 0.8, 0.8), 1.25), put(x, _wood(r, 0.6, 0.9), 1.33)
+    m = int(SR * 2.2)
+    put(x, band(r.normal(size=m), 110, 480) * np.sin(np.pi * np.linspace(0, 1, m)) ** 1.2, 0.25, 1.6)
+    return shaft(x, 0.45, 1.8, 2200, 626)
+
+
+def climb_well(secs=2.6):
+    """Hands and small shoes in the holes of the shaft, coming up: one every 0.45 s from 0.02; grit falls into the water."""
+    r = np.random.default_rng(6270)
+    x = np.zeros(int(SR * secs))
+    for k in range(5):
+        at = 0.02 + 0.45 * k
+        put(x, _buckle(np.random.default_rng(6271 + k), 1.0), at)
+        n = int(SR * 0.22)
+        put(x, band(r.normal(size=n), 700, 3000) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2, at + 0.17, 0.7)
+        put(x, _drop(6280 + k, r.uniform(700, 1100)), min(secs - 0.3, at + 0.62), 0.6)
+    return shaft(x, 0.70, 2.0, 2300, 627)
+
+
+def kibble(secs=1.6):
+    """Dry dog food shifts in a china bowl."""
+    r = np.random.default_rng(6290)
+    x = np.zeros(int(SR * secs))
+    for _ in range(64):
+        at = 0.03 + 1.05 * r.beta(1.3, 2.6)
+        f = r.uniform(900, 2100)
+        put(x, modes([(f, 1.0, 95), (f * 1.8, 0.5, 130)], 0.07, r.uniform(0.2, 0.9), 0.5, int(r.integers(1 << 30))), at)
+    for at in (0.10, 0.31, 0.52):
+        put(x, modes([(1460, 1.0, 26), (3300, 0.4, 40)], 0.25, 0.30, 0.05, int(r.integers(1 << 30))), at)
+    return inside(x, 0.35, 4200, 0.25, 628)
+
+
+def _coin(r, force=1.0, damp=1.0):
+    q = r.uniform(0.985, 1.015)
+    return modes([(5230 * q, 1.0, 13 * damp), (7940 * q, 0.62, 17 * damp), (11300 * q, 0.35, 24 * damp), (2890 * q, 0.22, 20 * damp)], 0.9, force, 0.10, int(r.integers(1 << 30)))
+
+
+def coin_wood(secs=1.1):
+    """A gold coin is laid on a night table, against another one: click at 0.02, ring."""
+    r = np.random.default_rng(6300)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 0.55, 1.5), 0.02), put(x, _coin(r, 0.8, 1.6), 0.02), put(x, _coin(r, 0.45, 1.2), 0.075)
+    return inside(x, 0.45, 5200, 0.30, 629)
+
+
+def coin_pile(secs=1.2):
+    """And one more on top of them."""
+    r = np.random.default_rng(6310)
+    x = np.zeros(int(SR * secs))
+    for at, g in ((0.02, 0.9), (0.058, 0.5), (0.10, 0.28)):
+        put(x, _coin(r, g, 0.95), at)
+    put(x, _wood(r, 0.30, 1.5), 0.025)
+    return inside(x, 0.45, 5200, 0.30, 630)
+
+
+def coin_tiles(secs=2.6):
+    """It falls on glazed tiles at 0.02, once more at 0.26, spins on its edge faster and faster, and is still at 0.90."""
+    r = np.random.default_rng(6320)
+    x = np.zeros(int(SR * secs))
+    put(x, _coin(r, 1.0, 0.7), 0.02), put(x, modes([(1750, 1.0, 60), (3100, 0.6, 80)], 0.2, 0.7, 0.4, 3), 0.02)
+    put(x, _coin(r, 0.7, 0.8), 0.26)
+    at, d = 0.34, 0.052
+    while at < 0.90:
+        u = (at - 0.34) / 0.56
+        put(x, _coin(r, 0.34 * (1 - 0.45 * u), 3.2 + 3 * u), at)
+        put(x, modes([(1700, 1.0, 90)], 0.06, 0.16, 0.3, int(r.integers(1 << 30))), at)
+        d *= 0.93
+        at += max(0.013, d)
+    return inside(x, 1.1, 5000, 0.42, 631)
+
+
+def hand_gone(secs=1.6):
+    """Something is no longer there: the air closes over the place at 0.30."""
+    r = np.random.default_rng(6330)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.where(t < 0.30, (t / 0.30) ** 3.0, np.exp(-(t - 0.30) * 26))
+    x = band(r.normal(size=n), 260, 2600) * e * 1.4 + 1.5 * np.sin(2 * np.pi * (62 + 60 * np.exp(-t * 7)) * t) * np.where(t < 0.30, 0, np.exp(-(t - 0.30) * 9))
+    return inside(x, 0.8, 2600, 0.35, 632)
+
+
+def vico_day(secs=14.03):
+    """An open window over an alley: pigeons, a scooter two streets away, somebody's plates, a church far off. A loop."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+
+    def one(r):
+        x = band(r.normal(size=n), 90, 700) * 0.55 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 7.5 + 6 * r.random()))
+        for at in (1.2, 5.9, 10.1):                             # a pigeon
+            for k in range(4):
+                m = int(SR * 0.30)
+                u = np.arange(m) / SR
+                f = 330 + 55 * np.sin(np.pi * u / 0.30)
+                put(x, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * u / 0.30) ** 1.5 * (1 + 0.6 * np.sin(2 * np.pi * 23 * u)), at + 0.38 * k + r.uniform(0, 0.03), 0.36 * r.uniform(0.5, 1))
+        m = int(SR * 5.0)                                       # the scooter
+        u = np.arange(m) / SR
+        f = np.interp(u, (0, 1.6, 1.9, 5.0), (70, 118, 84, 128))
+        ph = np.cumsum(f) / SR
+        put(x, band(np.sign(np.sin(2 * np.pi * ph)) * 0.5 + 0.3 * np.sin(4 * np.pi * ph), 110, 900) * np.sin(np.pi * u / 5.0) ** 2, 7.6, 0.55)
+        for at in (3.7, 3.95, 11.9):
+            put(x, modes([(2100 * r.uniform(0.9, 1.1), 1.0, 30), (4300, 0.5, 44)], 0.3, 0.30, 0.1, int(r.integers(1 << 30))), at)
+        return x
+    y = np.stack([one(np.random.default_rng(q)) for q in (31, 32)], 1)
+    b = np.zeros(n)
+    for at in (4.9, 6.7):
+        put(b, modes([(392, 1.0, 1.3), (784, 0.5, 2.0), (1010, 0.35, 2.6), (1960, 0.12, 4.0)], 3.4, 0.5, 0.0, 9), at)
+    return loop(y + 0.55 * room(b, secs + 1.0, 900, 0.8, 633)[:n], 1.0)
+
+
+def dog_home(secs=5.2):
+    """A small dog, happy: panting, and its tail against a chair, and the tag on its collar. A loop."""
+    r = np.random.default_rng(6350)
+    n = int(SR * (secs + 0.4))
+    x = np.zeros(n)
+    for k in range(int(secs / 0.26)):
+        m = int(SR * 0.19)
+        e = np.sin(np.pi * np.linspace(0, 1, m)) ** 1.4
+        put(x, band(r.normal(size=m), 700 if k % 2 else 450, 3600 if k % 2 else 2300) * e, 0.26 * k, r.uniform(0.6, 0.9))
+    for k in range(int(secs / 0.385)):
+        put(x, modes([(150, 1.0, 45), (320, 0.6, 60)], 0.14, 0.9 * r.uniform(0.6, 1), 0.3, int(r.integers(1 << 30))), 0.10 + 0.385 * k)
+        if r.random() < 0.5:
+            put(x, modes([(3900, 1.0, 40), (5700, 0.6, 52)], 0.12, 0.25, 0.05, int(r.integers(1 << 30))), 0.16 + 0.385 * k)
+    return _round(inside(x, 0.45, 3800, 0.30, 634), int(SR * secs))
+
+
+def lead_swing(secs=3.4):
+    """A dog's lead on a nail swings and slows down: clip and tag."""
+    r = np.random.default_rng(6360)
+    x = np.zeros(int(SR * secs))
+    for k in range(5):
+        at, g = 0.05 + 0.675 * k, 0.72 ** k
+        put(x, modes([(2950, 1.0, 26), (4700, 0.7, 34), (6900, 0.35, 48)], 0.4, 0.8 * g, 0.15, int(r.integers(1 << 30))), at)
+        put(x, _creak(r, 0.10, 620), at + 0.22, 0.20 * g)
+    return inside(x, 0.7, 4200, 0.40, 635)
+
+
+def slip_linen(secs=2.0):
+    """A small hand goes under a pillow with a coin (0.05 to 0.85) and comes back without it."""
+    r = np.random.default_rng(6370)
+    x = np.zeros(int(SR * secs))
+    for at, d, g in ((0.05, 0.80, 1.0), (1.05, 0.70, 0.7)):
+        n = int(SR * d)
+        put(x, _slosh(n, r, 900, 5200, 14) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.8, at, g)
+    put(x, _coin(r, 0.22, 5.0), 0.90)
+    return inside(x, 0.35, 5000, 0.20, 636)
+
+
+BASSOSET = dict(mando5=(lambda: _mando(5), 0.70), mando4=(lambda: _mando(4), 0.70), mando3=(lambda: _mando(3), 0.70), mando2=(lambda: _mando(2), 0.70), mando1=(lambda: _mando(1, 11.0, 0.33, 0.15), 0.70),
+                buckle_walk=(buckle_walk, 0.80), buckle_hall=(buckle_hall, 0.75), well_breath=(well_breath, 0.60), hatch_shut=(hatch_shut, 0.85), hatch_open=(hatch_open, 0.80), climb_well=(climb_well, 0.80), kibble=(kibble, 0.70),
+                coin_wood=(coin_wood, 0.80), coin_pile=(coin_pile, 0.80), coin_tiles=(coin_tiles, 0.80), hand_gone=(hand_gone, 0.80), vico_day=(vico_day, 0.50), dog_home=(dog_home, 0.55), lead_swing=(lead_swing, 0.70),
+                slip_linen=(slip_linen, 0.65))
+
+
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
