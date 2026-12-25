@@ -772,3 +772,31 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: he ties his scarf round my neck, so he'd know me. "There are dogs barking above the trees. One of them is me." Now it is my brother who stands on the line and says the first sentence.
 - **Colour rule**: storm blue, white line, brown leaves. Red is the scarf and nothing else.
 - **Comment question**: would you have taken the gold?
+
+## 58 I Wake Up Every Morning With Wax on My Hands (story card, told)
+
+- **Folklore:** the Santa Compaña of Galicia, Spain: a procession of the dead that walks the lanes at night. In front goes somebody who is still alive, with a cross (and in many versions a pail of holy water). In the morning he remembers nothing; one source adds that he turns pale and thin. Often nobody sees the dead, there is only a smell of wax and a light wind. He is free when somebody else takes the cross from him, and whoever is offered it is told to answer "Cruz xa teño", I already have a cross. (Sources: https://en.wikipedia.org/wiki/Santa_Compa%C3%B1a, https://viajecaminodesantiago.com/en/tourism-galicia/legend-santa-compana-camino/, https://vivecamino.com/en/la-santa-compana-la-leyenda-gallega-mas-extendida-no-71/, https://caminoways.com/spooky-camino-a-santa-compana, https://blog.turismo.gal/?p=10381, https://spanishviews.blogspot.com/2015/11/beware-dark-lanes.html, https://centros.edu.xunta.gal/ceipmenendezpelayo/aulavirtual/pluginfile.php/7189/mod_resource/content/1/A%20SANTA%20COMPA%C3%91A%204%C2%BA%20A.pdf; read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** the phone, the bakery, the writing on the arm that gets an answer, the two candles on the cross, the ending at the viewer's door.
+- **Handled with care:** no white pointed hoods; the dead are ordinary village people in coats and shawls, and only a puddle shows them. The cross is a plain wooden one and is treated as something heavy, not as something evil. No priest, no mockery of faith.
+- **No gore:** wax on skin, wet boots, a thin face with closed eyes.
+- **Hook:** two hands in the grey morning light, wax run down over the fingers.
+- **Fair clues:** the wet boots by the bed; the bakery gives him bread; the last candle in the row is not lit yet; in the phone picture he takes the cross without opening his eyes.
+- **The turn:** he writes himself a note and gets an answer in his own handwriting: they all say "I already have one". So he goes farther, to people who do not know the answer.
+- **The loop:** he stands at the viewer's door, the viewer's own hand takes the cross, he opens his eyes and says thank you. The first picture is that hand the next morning.
+- **Colour rule:** only wax and candle flames are warm; the village is wet slate and moss.
+- **Comment question:** he is at your door and holds out the cross. What do you say?
+
+## 59 If It Asks You a Question, Say the Word BLACK (story card, decision)
+
+- **Folklore:** the Karakoncolos of Turkey, a shaggy winter creature with bells at its belt and a wool comb in its hand. It walks in the hardest weeks of winter; one source gives December 24 to January 20, the "unclean days". It stands on corners and asks passers-by ordinary questions: your name, where you come from, where you are going. Every answer must have the word "kara", black, in it ("Kara Mahmut", "from Karaköy", "to Karadağ"), otherwise it strikes with the comb. (Sources: https://kureansiklopedi.com/en/detay/karakoncolos-5afe7, https://kureansiklopedi.com/tr/detay/karakoncolos-312b9, https://godsandmonsters.info/karakoncolos/, https://en.wikipedia.org/wiki/Turkish_folklore, https://academicrepository.khas.edu.tr/handle/20.500.12469/3604; read as search summaries only, the pages themselves could not be opened from here. The answer rule comes from popular sources, not from the scholarly article.)
+- **Ours:** the tea carrier and the hanging tray, the people who are struck and stand as snowmen, the handful of snow, the voice behind the tea house door, the last question to the viewer.
+- **Handled with care:** modern Istanbul, ordinary working people, nobody is a joke. Some sources describe the creature as "black-faced": we do NOT do that. Ours is a heap of grey, frozen fleece with ice in it, no human face at all, two pale eyes deep inside. "Black" is the word that protects.
+- **No gore:** the comb touches a shoulder, frost runs over the coat, somebody stands still under snow. The rake marks are in snow only.
+- **Hook:** the thing on the corner under the lamp, my tray with six red glasses of tea in front of it. "If it asks you a question, your answer needs the word black."
+- **Choice 1:** WHERE ARE YOU COMING FROM? A "FROM WORK", B "FROM THE BLACK SEA". B is right, and it is a lie. It only counts the word.
+- **Choice 2:** it holds out a handful of snow. WHAT COLOR IS THIS? A "WHITE", B "NOT BLACK". B is right: the truth without the word is no use.
+- **Fair clues:** my boss puts black into every single answer all evening ("Black coat. Black gloves."). The snowmen in the street wear a taxi driver's cap, a baker's apron, a guard's scarf; no children live here. The voice behind the door at the end answers WITHOUT the word. Before it speaks, the little bells.
+- **The turn:** I am home, the danger is over, and the boss calls through the door: "Everything delivered?" I say yes. The snow on his doorstep has rake marks. The seventh snowman carries a tray.
+- **The loop:** it leans down to us. "And you? What are you watching?" Back to the first line.
+- **Colour rule:** the night is blue grey, only the tea is red. When the glasses go dark, it is over.
+- **Comment question:** "It asks you: what are you watching? Answer it. Don't forget the word."

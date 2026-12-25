@@ -3581,11 +3581,189 @@ HUNTSET = dict(storm_oak=(storm_oak, 0.60), chain_down=(chain_down, 0.85), chain
                chain_slack=(chain_slack, 0.85), pack_run=(pack_run, 0.75), coat_road=(coat_road, 0.75), dog_gone=(dog_gone, 0.75))
 
 
+# ------------------------------------------------------------------ the Santa Compana (EP58)
+def wax_crack(secs=1.6):
+    """Stiff fingers bend, and the wax on them breaks: tiny dry ticks, two of them bigger."""
+    r = np.random.default_rng(581)
+    x = np.zeros(int(SR * secs))
+    for k in range(26):
+        g = r.uniform(0.15, 0.5) if k % 11 else 1.0
+        f = r.uniform(1500, 3600) * (0.7 if g == 1.0 else 1)
+        put(x, modes([(f, 1.0, 190), (f * 1.9, 0.6, 260)], 0.06, g, 0.7, int(r.integers(1 << 30))), min(secs - 0.1, 0.02 + r.beta(1.3, 2.2) * (secs - 0.2)))
+    return inside(x, 0.35, 4200, 0.18, 58)
+
+
+def wax_drops(secs=5.0):
+    """Hot wax falls on stone now and then: soft, no splash."""
+    r = np.random.default_rng(582)
+    x = np.zeros(int(SR * secs))
+    for at in (0.10, 1.30, 2.05, 3.60, 4.20):
+        put(x, modes([(210 * r.uniform(0.9, 1.2), 1.0, 60), (520, 0.5, 90)], 0.12, r.uniform(0.6, 1.0), 0.35, int(r.integers(1 << 30))), at)
+    return inside(x, 0.8, 2600, 0.35, 59)
+
+
+def boots_down(secs=5.6, gap=0.512):
+    """Rubber boots come down wooden stairs, no hurry, nobody awake in them."""
+    r = np.random.default_rng(583)
+    x = np.zeros(int(SR * secs))
+    for k in range(int((secs - 0.4) / gap)):
+        at, up = 0.05 + k * gap + r.uniform(-0.012, 0.012), k < 5
+        put(x, modes([(82, 1.4, 26), (148 if up else 118, 1.0, 34), (330, 0.35, 60)], 0.34, 1.0 if k % 2 else 0.88, 0.18, int(r.integers(1 << 30))), at)
+        n = int(SR * 0.10)
+        put(x, band(r.normal(size=n), 300, 1500) * np.hanning(n), at + 0.10, 0.9)                                    # the sole peels off again
+        if up and k % 2:
+            put(x, _creak(r, 0.26, 210), at + 0.04, 0.16)
+    return inside(x, 1.0, 2400, 0.42, 60)
+
+
+def boots_stone(secs=9.0, gap=0.62):
+    """The same boots on wet stone, and the foot of the staff at every second step."""
+    r = np.random.default_rng(584)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for k in range(int(secs / gap)):
+        at, m = 0.03 + k * gap, int(SR * 0.16)
+        v = np.arange(m) / SR
+        put(x, band(r.normal(size=m), 160, 1300) * np.exp(-v * 34) * np.minimum(1, v / 0.004), at, 4.2 * r.uniform(0.85, 1.1))
+        put(x, band(r.normal(size=m), 1200, 5200) * np.exp(-v * 50), at + 0.07, 0.7)
+        if k % 2:
+            put(x, modes([(410, 1.0, 46), (930, 0.7, 60), (2050, 0.4, 90)], 0.2, 0.55, 0.4, int(r.integers(1 << 30))), at + 0.05)
+    return room(x[:n], 1.4, 2200, 0.30, 61)
+
+
+def boots_lane():
+    """The same walk, slower: he has all night."""
+    return boots_stone(9.2, 0.935)
+
+
+def candles_pass(secs=6.03):
+    """Many small flames in moving air. Close to the ear it is almost cloth."""
+    n = int(SR * secs)
+
+    def one(r):
+        x = np.zeros(n)
+        t = np.arange(n) / SR
+        for _ in range(9):
+            f, p = r.uniform(5, 11), r.uniform(0, 6)
+            x += band(r.normal(size=n), 90, r.uniform(380, 900)) * np.clip(np.sin(2 * np.pi * f * t + p + 1.4 * np.sin(1.7 * t + p)), 0, 1) ** 2 * (0.5 + 0.5 * np.sin(0.8 * t + 2 * p))
+        for _ in range(26):
+            m = int(SR * 0.008)
+            put(x, band(r.normal(size=m), 1800, 7000) * np.linspace(1, 0, m), r.uniform(0, secs - 0.05), r.uniform(0.3, 1.2))
+        return x
+    return loop(wide(one, (585, 586)), 1.0)
+
+
+def wick_catch(secs=1.6):
+    """A candle nobody lit."""
+    r = np.random.default_rng(587)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = band(r.normal(size=n), 160, 1600) * np.exp(-((v - 0.16) / 0.09) ** 2) * 2.2 + band(r.normal(size=n), 90, 420) * np.clip((v - 0.2) / 0.2, 0, 1) * np.exp(-v * 2.0)
+    for k in range(7):
+        m = int(SR * 0.006)
+        put(x, band(r.normal(size=m), 2200, 8000) * np.linspace(1, 0, m), 0.01 + 0.03 * k, 1.6)
+    return inside(x, 0.6, 3000, 0.25, 62)
+
+
+def staff_take(secs=1.5):
+    """A hand closes round a long staff: skin on wood, the candles rattle in their cups, the foot of it leaves the stone."""
+    r = np.random.default_rng(588)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(300, 1.0, 40), (720, 0.6, 60)], 0.2, 0.9, 0.25, 5), 0.02)
+    for at, g in ((0.10, 0.5), (0.17, 0.35), (0.27, 0.22)):
+        put(x, modes([(1650, 1.0, 60), (2900, 0.7, 75), (4400, 0.4, 95)], 0.14, g * 0.7, 0.3, int(r.integers(1 << 30))), at)
+    m = int(SR * 0.4)
+    put(x, band(r.normal(size=m), 500, 2600) * np.hanning(m), 0.35, 0.9)
+    return inside(x, 0.8, 3000, 0.30, 63)
+
+
+def spoons_cross(secs=0.9):
+    """Two wooden spoons are held up as a cross."""
+    r = np.random.default_rng(589)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 1.0, 2.4, 0.2), 0.02), put(x, _wood(r, 0.45, 2.7, 0.2), 0.12), put(x, _wood(r, 0.2, 2.55, 0.2), 0.19)
+    return inside(x, 0.6, 3400, 0.30, 64)
+
+
+def pen_arm(secs=2.4, letters=12):
+    """A ballpoint on skin: short soft strokes, a lift between letters."""
+    r = np.random.default_rng(590)
+    x, at = np.zeros(int(SR * (secs + 0.1))), 0.02
+    gap = secs / letters
+    for _ in range(letters):
+        q = at
+        for _ in range(int(r.integers(2, 4))):
+            m = int(SR * r.uniform(0.35, 0.6) * gap / 2)
+            put(x, band(r.normal(size=m), 1300, 5200) * np.hanning(m) ** 0.6 * (1 + 0.5 * np.sin(np.arange(m) * 2 * np.pi * 120 / SR)), q, r.uniform(0.6, 1.0))
+            q += m / SR * 0.9
+        at += gap
+    return inside(x, 0.25, 4200, 0.10, 65)
+
+
+def coins_back(secs=1.3):
+    """Four coins under a flat hand, across an old wooden counter."""
+    r = np.random.default_rng(591)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.clip(np.sin(np.pi * np.clip(v / 0.75, 0, 1)), 0, 1)
+    x = band(r.normal(size=n), 300, 2400) * e * 1.6
+    for _ in range(22):
+        f = r.choice([5200, 6100, 7300, 8100]) * r.uniform(0.98, 1.02)
+        put(x, modes([(f, 1.0, 60), (f * 1.52, 0.5, 80)], 0.1, r.uniform(0.1, 0.4), 0.2, int(r.integers(1 << 30))), r.uniform(0.03, 0.74))
+    return inside(x, 0.6, 4200, 0.22, 66)
+
+
+def loaf_slide(secs=1.2):
+    """A heavy loaf over the same counter."""
+    r = np.random.default_rng(592)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.clip(np.sin(np.pi * np.clip(v / 0.90, 0, 1)), 0, 1)
+    x = (band(r.normal(size=n), 120, 700) * 1.6 + band(r.normal(size=n), 700, 2600) * 0.7) * e * (1 + 0.35 * np.sin(2 * np.pi * 31 * v))
+    return inside(x, 0.6, 2600, 0.24, 67)
+
+
+def phone_shelf(secs=0.9):
+    """Thin glass edge down on a board, then the back leans on a tin."""
+    r = np.random.default_rng(593)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(420, 1.0, 60), (1300, 0.7, 80), (3100, 0.3, 120)], 0.2, 1.0, 0.5, 9), 0.02)
+    put(x, modes([(900, 1.0, 40), (2350, 0.8, 50), (3900, 0.5, 60)], 0.3, 0.45, 0.2, int(r.integers(1 << 30))), 0.20)
+    return inside(x, 0.5, 3600, 0.24, 68)
+
+
+def stone_lane(secs=14.03):
+    """A village at night in fog: no wind to speak of, a gutter somewhere, very far a stream."""
+    n = int(SR * secs)
+
+    def one(r):
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 60, 300) * (0.55 + 0.25 * np.sin(2 * np.pi * t / 7.0)) + 0.16 * band(r.normal(size=n), 700, 2600)
+        for _ in range(9):
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(700, 1500)), r.uniform(0, secs - 0.4), r.uniform(0.05, 0.22))
+        return x
+    return loop(wide(one, (594, 595)), 1.0)
+
+
+def door_alone(secs=3.2):
+    """A heavy house door is drawn shut by no hand: hinge, a long pause, the latch."""
+    r = np.random.default_rng(596)
+    x = np.zeros(int(SR * secs))
+    put(x, _creak(r, 1.45, 150), 0.02, 0.55), put(x, _creak(r, 0.5, 118), 1.35, 0.40)
+    put(x, modes([(74, 1.6, 17), (131, 1.0, 26), (260, 0.5, 40)], 0.7, 1.2, 0.25, 12), 2.02)
+    put(x, modes([(1250, 0.8, 50), (2600, 0.6, 70)], 0.2, 0.8, 0.5, 13), 2.16), put(x, modes([(1050, 0.7, 50), (2300, 0.4, 70)], 0.2, 0.5, 0.4, 14), 2.27)
+    return inside(x, 1.2, 2600, 0.42, 69)
+
+
+WAXSET = dict(wax_crack=(wax_crack, 0.70), wax_drops=(wax_drops, 0.60), boots_down=(boots_down, 0.80), boots_stone=(boots_stone, 0.70), boots_lane=(boots_lane, 0.70), candles_pass=(candles_pass, 0.60), wick_catch=(wick_catch, 0.75), staff_take=(staff_take, 0.80),
+              spoons_cross=(spoons_cross, 0.80), pen_arm=(pen_arm, 0.60), coins_back=(coins_back, 0.70), loaf_slide=(loaf_slide, 0.70), phone_shelf=(phone_shelf, 0.75), stone_lane=(stone_lane, 0.55), door_alone=(door_alone, 0.85))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

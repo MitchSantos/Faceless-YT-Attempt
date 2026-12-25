@@ -708,6 +708,27 @@ def wode(a):
     return grain(vignette(a + np.array([0.003, 0.006, 0.012]), 0.38), 0.028, 9)
 
 
+def cera(a):
+    """EP58: wet slate, moss and lime. Only wax and what burns on it is warm."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.22 * np.clip(glow - 0.42, 0, 1) * np.array([1.05, 0.95, 0.80])
+    a = np.clip(a, 0, None) ** 0.86
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    warm = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.04) * 1.9 - 0.34, 0, 1) * np.clip(hi * 7 - 0.4, 0, 1)
+    m = np.clip(lum * 1.35, 0, 1)
+    tone = np.array([0.86, 1.00, 1.02]) * (1 - m) + np.array([0.97, 1.01, 0.99]) * m
+    cool = (lum + (a - lum) * 0.74) * tone
+    gold = (lum + (a - lum) * 1.06) * np.array([1.03, 1.00, 0.94])
+    a = np.clip(cool * (1 - warm) + gold * warm, 0, None)
+    a = a + 0.24 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.009, 0.009]), 0.36), 0.026, 9)
+
+
 def ulua(a):
     """EP54: one lantern on old lime. Whatever is drawn is black, whatever is sea is blue."""
     small = a[::8, ::8]
