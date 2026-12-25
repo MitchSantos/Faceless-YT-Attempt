@@ -221,7 +221,7 @@ def animate(st, f):
         x = 4.4 * (3.9 - clock)                                 # he runs a little apart from the others
         if -16 < x < 16:
             with_scarf(x, -3.5, 12.6 + 0.15 * S(3 * clock), 270, 7.6 * clock, 2.3, fly=(1, 0.05, 0.10))
-            fill(st, 1, (x - 0.8, -10.5, 18.5), (x, -3.5, 14.3), 1.0, 620, ICE)
+            fill(st, 1, (x - 0.8, -10.5, 18.5), (x, -3.5, 14.3), 1.0, 1000, ICE)
         if name == "last":                                      # he stands under the oak and listens
             boy.up(0.10, -7.7, PI, t=t, wind=0.3, fly=(0.8, 0.2, 0), head=0.0, nod=-0.10 * ease(t, b - 20, b), face=dict(lids=1, smile=0.0))
             boy.sc.hide()
@@ -299,7 +299,7 @@ def animate(st, f):
                     out.append(runner(i, X_, y, z, 6 * S(i), 7.4 * q, 1.0, 0.28 * min(1, max(0, y - 1) / 4)))
             st.pack.set(out)
             y = 27.0 - 7.4 * q
-            wo.ride(x=-0.4, y=y + 7, z=0.55 * max(0, y + 7) + 3.0, heading=0, dist=7.4 * q, run=1.0, wind=0.9, t=t)
+            wo.ride(x=-1.15, y=y + 11, z=0.55 * max(0, y + 7) + 3.6, heading=0, dist=7.4 * q, run=1.0, wind=0.9, t=t)
             wo.sit(cam=c, t=t, wind=0.9, hold=hold, side=-1)
             s = 0.2 * S(1.4 * t)
             st.torch.set((c[0] + 0.25, c[1], 1.10), (s, -2.0, 0.6), 150, 66)
@@ -371,7 +371,7 @@ def animate(st, f):
         k = ease(t, s0 + 0.75, s0 + 1.55)
         if t > s0 - 0.75:
             v = 1 - ease(t, s0 + 0.2, s0 + 0.55)
-            dog.pose(0.30, y, 5, dist=(y + 8.72) * -1.0, gait="run" if v > 0.5 else ("walk" if v > 0 else "stand"), look=(-14 * k, -30 * k), crouch=0.16 * k, t=t)
+            dog.pose(0.30 + 1.45 * math.exp(-(y / 3.0) ** 2), y, 5, dist=(y + 8.72) * -1.0, gait="run" if v > 0.5 else ("walk" if v > 0 else "stand"), look=(-14 * k, -30 * k), crouch=0.16 * k, t=t)
             st.scarf.on_dog(dog, t, (0.2, 1, 0.1), 0.15 + 0.6 * v)
         fill(st, 0, (1.3, -10.9, 1.0), (0.3, -9.0, 0.55), 0.6, 30, ICE)
         fill(st, 1, (-1.0, -10.6, 0.7), (0.3, -9.2, 0.6), 0.5, 9, WARM)
@@ -387,21 +387,22 @@ def animate(st, f):
         st.hero = V3(e)
         st.cam_o.data.dof.aperture_fstop = 3.4
     elif name in ("fall", "rise"):
-        G0 = V3((0.10, -9.15, 0.03))
+        G0 = V3((0.10, -9.15, 0.086))
         if name == "fall":
             wo.ride(x=-0.6, y=-6.2, heading=-4, amp=0, wind=0.5, t=t, neck=8)
             k = ease(t, T("landed") - 0.55, T("landed") - 0.25)
-            wo.sit(cam=c, t=t, wind=0.5, hold=(-0.40, -0.36 - 0.18 * S(PI * k), 1.72 + 0.30 * S(PI * k)), side=-1, look=(6, 12))
+            wo.sit(cam=c, t=t, wind=0.5, hold=(0.42, -0.30 - 0.22 * S(PI * k), 1.72 + 0.34 * S(PI * k)), side=1, look=(6, 12))
             q = min(1.0, max(0.0, (t - T("landed") + 0.42) / 0.42))
             if t > T("landed") - 0.42:
                 e = wo.G.lerp(G0, q) + V3((0, 0, 0.9 * S(PI * q)))
-                n = [wo.G, wo.G.lerp(e, 0.35) + V3((0, 0, -0.25 * q + 0.35 * S(PI * q))), wo.G.lerp(e, 0.72) + V3((0.10 * q, 0, -0.75 * q + 0.5 * S(PI * q))), e]
+                n = [wo.G, wo.G.lerp(e, 0.35) + V3((0.16 * q, 0, -0.25 * q + 0.35 * S(PI * q))), wo.G.lerp(e, 0.72) + V3((0.16 * q, 0, -0.75 * q + 0.5 * S(PI * q))), e]
                 if q >= 1:
-                    n = [wo.G, V3((-0.35, -7.3, 1.05)), V3((-0.10, -8.0, 0.16)), V3((0.12, -8.5, 0.035)), V3((-0.08, -8.85, 0.035)), G0]
+                    n = [wo.G, V3((0.08, -7.3, 1.05)), V3((0.02, -8.0, 0.16)), V3((0.12, -8.5, 0.035)), V3((-0.08, -8.85, 0.035)), G0]
                 P = M.D.bez([V3(p) for p in n], 60) if q < 1 else M.D.bez([V3(p) for p in n[:3]], 40) + [n[3], n[4], n[5]]
-                st.chain.set([V3((p.x, p.y, max(p.z, 0.03))) for p in P][::-1], s=1.12)
+                st.chain.set([V3((p.x, p.y, max(p.z, M.gz(p.x, p.y) + 0.036))) for p in P][::-1], s=1.12)
             sparks(G0, t - T("landed"), 60, 3.0)
-            fill(st, 0, (1.6, -10.0, 1.8), (-0.2, -7.4, 1.4), 1.0, 55, ICE)
+            fill(st, 0, (1.9, -9.4, 2.7), (-0.45, -6.4, 2.1), 1.0, 170, ICE)
+            fill(st, 1, (1.5, -10.6, 1.2), (0.0, -8.4, 0.5), 0.7, 30, WARM)
             st.hero = G0
         else:
             q = u
@@ -410,7 +411,7 @@ def animate(st, f):
             G = wo.G
             n = [V3((0.06, -5.3, 0.03)), V3((0.12, -5.9, 0.03)), V3((0.02, -6.6, 0.04 + 0.10 * q)), G.lerp(V3((0.02, -6.6, 0.05)), 0.45) + V3((0, 0, -0.9 / (1 + q))), G]
             P = M.D.bez([V3(p) for p in n], 90)
-            st.chain.set([V3((p.x, p.y, max(p.z, 0.03))) for p in P], s=1.12)
+            st.chain.set([V3((p.x, p.y, max(p.z, M.gz(p.x, p.y) + 0.036))) for p in P], s=1.12)
             out = []
             for i in range(26):
                 p, s, w = rr[i]
@@ -504,7 +505,7 @@ def animate(st, f):
         boots(0.0, -4.76, PI, ((0.10, -4.44, 0.10, -4.44, 0, 1), (-0.10, -4.42, -0.10, -4.42, 0, 1)))
         q = t - T("e3_e") + 0.60                                # the chain comes down
         n = [V3((0.55 + 0.16 * S(j * 1.1), -3.95 + 0.055 * j, 0.03)) for j in range(20)]
-        st.chain.set([V3((p.x, p.y, max(0.03, 2.6 + 0.12 * j - 4.9 * q * abs(q) if q > 0 else 2.6 + 0.12 * j))) for j, p in enumerate(n)] if q > 0 else None, s=1.1)
+        st.chain.set([V3((p.x, p.y, max(M.gz(p.x, p.y) + 0.036, 2.6 + 0.12 * j - 4.9 * q * abs(q) if q > 0 else 2.6 + 0.12 * j))) for j, p in enumerate(n)] if q > 0 else None, s=1.1)
         st.torch.set((0.30, -4.4, 1.05), (0.05, -3.7, 0.0), 24, 66)
         fill(st, 0, (-0.9, -3.4, 1.5), (0.0, -4.35, 0.1), 0.6, 26, ICE)
         st.hero = V3((0, -4.2, 0.1))
@@ -620,7 +621,7 @@ def focus(st, f):
 def movers(st):
     import allee as M
     mesh = lambda *r: [o for q in r for o in M.fam(q) if o.type in ("MESH", "CURVE")]    # noqa: E731
-    d = dict(oak=mesh(st.oak.root), bro=[st.dog.ob], horse=[o for o in M.fam(st.wode.horse.root) if o.type == "MESH"], myl=mesh(st.my["l"].root), myr=mesh(st.my["r"].root), boy=mesh(st.boy.g.root), me=mesh(st.me.root))
+    d = dict(oak=mesh(st.oak.root), wolf=[st.dog.ob], mount=[o for o in M.fam(st.wode.horse.root) if o.type == "MESH"], myl=mesh(st.my["l"].root), myr=mesh(st.my["r"].root), boy=mesh(st.boy.g.root), me=mesh(st.me.root))
     return d, ("al_", "packdog", "packeye", "bro_", "ds_", "ns_", "nt", "puff", "spark", "wo_", "du_", "tk_", "horse", "mypaw", "poster")
 
 
@@ -766,7 +767,7 @@ EP = dict(
     black=[("got1+1.60", "rw1"), ("got2+1.60", "rw2")], mute=[("got1+1.75", "rw1"), ("got2+1.75", "rw2")],
     choices=[dict(id="c1", title="WHERE DO YOU GO?", a="HIDE IN THE WOODS", b="LIE DOWN ON THE LINE", wrong="a", rewind="rw1", again="d1-0.15"),
              dict(id="c2", title="WHAT DO YOU DO?", a="HOLD ON WITH BOTH HANDS", b="WRAP IT AROUND THE OAK", wrong="a", rewind="rw2", again="e1-0.15")],
-    pairs=[("bro", "oak"), ("bro", "horse"), ("boy", "oak"), ("boy", "horse"), ("horse", "oak"), ("myl", "oak"), ("myr", "oak"), ("myl", "bro"), ("myr", "bro"), ("myl", "myr"), ("myl", "boy"), ("myr", "boy"), ("me", "oak"), ("me", "horse"), ("me", "bro")],
+    pairs=[("wolf", "oak"), ("wolf", "mount"), ("boy", "oak"), ("boy", "mount"), ("mount", "oak"), ("myl", "oak"), ("myr", "oak"), ("myl", "wolf"), ("myr", "wolf"), ("myl", "myr"), ("myl", "boy"), ("myr", "boy"), ("me", "oak"), ("me", "mount"), ("me", "wolf")],
     mix=[
         # above the trees
         ("storm_oak", "0", "b1-0.15", 0.26, LOOP), ("pack_sky", "0", "b1-0.15", 0.46, dict(fade=0.05, fadein=0.03)),
