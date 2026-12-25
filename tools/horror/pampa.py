@@ -105,7 +105,7 @@ def mats():
         blade=_a(n("mp_blade", (0.270, 0.225, 0.095), 0.85, (0.160, 0.150, 0.062), 5)), plume=_a(n("mp_plume", (0.690, 0.640, 0.540), 0.9, (0.560, 0.510, 0.420), 30)),
         lime=_a(n("mp_lime", (0.620, 0.600, 0.550), 0.95, (0.520, 0.500, 0.455), 2.2, 0.35)), roofc=_a(n("mp_roofc", (0.270, 0.105, 0.060), 0.9, (0.180, 0.070, 0.042), 6, 0.6)), green_=_a(n("mp_green", (0.060, 0.130, 0.095), 0.6, (0.045, 0.100, 0.074), 14, 0.2)),
         bark=_a(n("mp_bark", (0.175, 0.150, 0.125), 0.95, (0.085, 0.072, 0.060), 5, 1.2)), leafo=_a(n("mp_leafo", (0.070, 0.105, 0.036), 0.75, (0.040, 0.066, 0.022), 3)),
-        wool=_a(n("mp_wool", (0.560, 0.510, 0.430), 1.0, (0.400, 0.355, 0.290), 46, 1.2)), sface=_a(n("mp_sface", (0.060, 0.050, 0.044), 0.85, (0.038, 0.032, 0.029), 40, 0.2)), seye=g(n("mp_seye", (0.200, 0.120, 0.030), 0.2), 0.12, 0.8),
+        woolt=_a(n("mp_woolt", (0.820, 0.790, 0.720), 0.95, (0.700, 0.665, 0.590), 46, 0.0)), wool=_a(n("mp_wool", (0.560, 0.510, 0.430), 1.0, (0.400, 0.355, 0.290), 46, 1.2)), sface=_a(n("mp_sface", (0.060, 0.050, 0.044), 0.85, (0.038, 0.032, 0.029), 40, 0.2)), seye=g(n("mp_seye", (0.200, 0.120, 0.030), 0.2), 0.12, 0.8),
         s_crm=_a(cloth("mp_crm", (0.440, 0.385, 0.290), (0.365, 0.318, 0.238))), s_den=_a(cloth("mp_den", (0.085, 0.130, 0.190), (0.062, 0.098, 0.146), 380)), s_och=_a(cloth("mp_och", (0.330, 0.190, 0.065), (0.260, 0.146, 0.050))), s_gry=_a(cloth("mp_gry", (0.170, 0.168, 0.160), (0.125, 0.124, 0.118))),
         t_brn=_a(cloth("mp_tbrn", (0.105, 0.068, 0.042), (0.078, 0.050, 0.031), 380)), t_blk=_a(cloth("mp_tblk", (0.034, 0.032, 0.032), (0.023, 0.022, 0.022), 380)), t_olv=_a(cloth("mp_tolv", (0.100, 0.098, 0.060), (0.074, 0.073, 0.045), 380)),
         cel=_a(cloth("mp_cel", (0.130, 0.330, 0.520), (0.092, 0.250, 0.410), 330, 0.55)), celb=_a(cloth("mp_celb", (0.110, 0.300, 0.490), (0.080, 0.225, 0.385), 240, 0.6)), blank=_a(cloth("mp_blank", (0.230, 0.200, 0.160), (0.165, 0.142, 0.112), 300, 0.5)), dogb=_a(cloth("mp_dogb", (0.300, 0.052, 0.040), (0.220, 0.036, 0.028), 300, 0.5)),
@@ -772,11 +772,18 @@ class Bro(BT.Homem):
         try:
             if head == "beard":
                 BT.Cabeca = VD.HeadD
-            super().__init__(mm, nm, k, skin, shirt, trous, hair, "deacon", warp, "straw_", seed, beard)
+            super().__init__(mm, nm, k, skin, shirt, trous, hair, "deacon", warp, "straw_", seed, 0)
         finally:
             BT.Cabeca = real
         for o in list(self.hat.children_recursive):
             bpy.data.objects.remove(o)
+        for o in list(fam(self.g.root)):                        # the buttons of the pockets sit crooked: away with them
+            if o.type == "MESH" and len(o.data.vertices) and o.data.materials and o.data.materials[0] == m["ivory"]:
+                x = sum(v.co.x for v in o.data.vertices) / len(o.data.vertices) + o.location.x
+                if abs(x) > 0.03:
+                    bpy.data.objects.remove(o)
+        if beard:
+            self.stubble(m[hair], beard, seed)
         self.has = hat is not None
         if hat:
             boina(m, self.hat, hat[1], 1.0, (0.10, 0.22 if i % 2 else -0.20)) if hat[0] == "boina" else chambergo(m, self.hat, hat[1])
@@ -803,6 +810,22 @@ class Bro(BT.Homem):
         self.tufts = None
         self.wolfish(False)
 
+    def stubble(self, mat, many, seed):
+        """A few days without a razor: thick on the jaw and the lip, thinning out up the cheeks, no hard edge."""
+        r, P = np.random.default_rng(seed), []
+        for _ in range(int(many * 1.5)):
+            a, e = r.uniform(-1.45, 1.45), r.uniform(-1.12, -0.30)
+            top = -0.70 + 0.34 * min(1.0, abs(a) / 1.15) ** 2     # the line of the beard climbs toward the ears
+            p = min(1.0, max(0.0, (top - e) / 0.26)) ** 1.6
+            if abs(a) < 0.34 and -0.66 < e < -0.50:              # the upper lip
+                p = max(p, 0.8 * (1 - abs(a) / 0.40))
+            if (abs(a) < 0.30 and -0.80 < e < -0.62) or r.random() > p * min(1.0, (1.45 - abs(a)) / 0.25):
+                continue
+            q = np.array(self.h.on((S(a) * C(e), -C(a) * C(e), S(e)), 0.0005))
+            v = np.array((S(a) * 0.5, -0.5, -0.8)) + 0.25 * r.normal(size=3)
+            P.append(q + v / np.linalg.norm(v) * r.uniform(0.0030, 0.0050) * np.linspace(0, 1, 4)[:, None])
+        RU.strands(self.g.root.name + "_be", np.array(P), np.full(len(P), 0.00030), mat, self.h.head, 0.6)
+
     def teeth(self, k):
         for e in self.fang:
             e.scale = (1.0, 1.0, max(0.001, k))
@@ -815,7 +838,19 @@ class Bro(BT.Homem):
 
     def wool(self, m, spots):
         """Bits of wool that have caught somewhere (points in the torso's own frame)."""
-        self.tufts = [CN.heap("bo_wl", m["wool"], self.g.root, p, (0.013 * k, 0.010 * k, 0.012 * k), 3.0 + j) for j, (*p, k) in enumerate(spots)]
+        self.tufts = []
+        for j, (*p, k) in enumerate(spots):                      # a little lock of curls, not a pebble
+            r, P = np.random.default_rng(40 + j), []
+            u = np.linspace(0, 1, 12)
+            for _ in range(150):
+                q = np.array(p) + r.normal(size=3) * np.array((0.0085, 0.0030, 0.0070)) * k
+                d = r.normal(size=3) * np.array((1.0, 0.5, 0.8)) + np.array((0, -0.45, -0.5))
+                d, w, f = d / np.linalg.norm(d), r.uniform(0.0018, 0.0034) * k, r.uniform(9, 15)
+                e1 = np.cross(d, (0.3, 0.2, 0.9))
+                e1 /= np.linalg.norm(e1)
+                e2, h0 = np.cross(d, e1), r.uniform(0, 6)
+                P.append(q + d * (0.013 * k * r.uniform(0.5, 1.1)) * u[:, None] + w * (np.cos(h0 + f * u)[:, None] * e1 + np.sin(h0 + f * u)[:, None] * e2))
+            self.tufts.append(RU.strands("bo_wl", np.array(P), np.full(len(P), 0.00055), m["woolt"], self.g.root, 0.8))
 
     def pose(self, M, face=None, hat=True, **kw):
         super().pose(M, face, hat if self.has else None, **kw)
