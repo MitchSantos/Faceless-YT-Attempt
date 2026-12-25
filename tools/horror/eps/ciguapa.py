@@ -225,6 +225,7 @@ def animate(st, f):
         op = ease(t, T("blinks-0.05"), T("blinks+0.10")) * (1 - lerp(t, (T("blinks+0.42"), 0), (T("blinks+0.49"), 1), (T("blinks+0.60"), 0))) if w == "eyes" else 0.0
         st.her.pose(M, nod=0.0)
         st.her.look(0, 0, op)
+        st.her.part(ease(t, T("blinks-0.42"), T("blinks+0.22")) if w == "eyes" else 0.0)
         off = 1.0 if t < T("got1+0.55") else 0.35 if t < T("got1+0.65") else 1.0 if t < T("got1+1.05") else 0.25 if t < T("got1+1.12") else 0.9
         aim = (0.0, 0.0, -1.0)
         if w == "room":                                         # the light finds her

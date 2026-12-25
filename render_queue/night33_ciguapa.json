@@ -1,1 +1,1 @@
-{"script": "../horror/eps/ciguapa", "overlay": "../horror/eps/ciguapa", "frames": 2712, "end": 112.99, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_33_ciguapa.mp4", "music": "assets/horror/ciguapa_bed.mp3", "rev": 2}
+{"script": "../horror/eps/ciguapa", "overlay": "../horror/eps/ciguapa", "frames": 2712, "end": 112.99, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_33_ciguapa_v2.mp4", "music": "assets/horror/ciguapa_bed.mp3", "rev": 3, "only": ["746-776", "777-806", "880-916", "917-952", "953-988"], "from_run": "51786808147"}

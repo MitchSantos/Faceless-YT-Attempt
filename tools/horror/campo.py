@@ -545,6 +545,38 @@ class Ciguapa(R.Girl):
         self.fall = fall_("cig_fall", self.head, self.hc, ms) if fall else []
         self.dressed("mane")
 
+    def part(self, k):
+        """The hair in front of her face slides apart like a curtain: 0 closed (you would think it is the back of her head), 1 her whole face."""
+        hc = np.array(self.head.location + self.hc)
+        if not hasattr(self, "_veil"):
+            self._veil = []
+            r = np.random.default_rng(12)
+            for o in self.veil[:3]:
+                co = np.empty(len(o.data.vertices) * 3, np.float32)
+                o.data.vertices.foreach_get("co", co)
+                P = co.reshape(-1, 2, 62, 3).astype(float) - hc
+                C_ = P.mean(1)
+                i = np.argmin(np.abs(C_[:, :, 2] + 0.02), 1)
+                a = np.arctan2(C_[:, :, 0], -C_[:, :, 1])
+                n = len(P)
+                sd = np.where(a[np.arange(n), i] + 0.10 >= 0, 1.0, -1.0)
+                self._veil.append((o, P, sd[:, None, None], r.uniform(0.86, 1.10, n)[:, None, None]))
+        for o, P, sd, own in self._veil:
+            x, y, z = P[..., 0], P[..., 1], P[..., 2]
+            a, q = np.arctan2(x, -y), np.hypot(x, y)
+            up, dn = np.clip((0.108 - z) / 0.082, 0, 1), np.clip((z + 0.42) / 0.30, 0, 1)
+            A = 0.66 * k * own * up * up * (3 - 2 * up) * dn * dn * (3 - 2 * dn)
+            L_ = 2.0
+            b = np.clip(sd * a, -0.5, None)
+            b = np.where(b < L_, A + b * (L_ - A) / L_, b)
+            f = np.clip((L_ - np.abs(a)) / 0.3, 0, 1)
+            a2 = a * (1 - f) + sd * b * f
+            e = lambda v: 1 / np.sqrt((np.sin(v) / HR[0]) ** 2 + (np.cos(v) / HR[1]) ** 2)      # round the skull, not through it
+            q2 = q * (e(a2) / e(a)) + 0.004 * k * f * up
+            V = np.stack([np.sin(a2) * q2, -np.cos(a2) * q2, z], -1) + hc
+            o.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
+            o.data.update()
+
     def dressed(self, how):
         for a, b in ((self.mane, "mane"), (self.veil, "cover"), (self.fall, "fall")):
             for o in a:
@@ -612,7 +644,7 @@ GOWN = ((1.62, 0.090, 0.108), (1.40, 0.100, 0.116), (1.32, 0.118, 0.120), (1.265
         (0.26, 0.330, 0.290), (0.02, 0.326, 0.292))
 
 
-def mane(name, parent, hc, ms, cover=False, n=19000, seed=5):
+def mane(name, parent, hc, ms, cover=False, n=19000, seed=5, holes=False):
     """Hair to the ground in wet, wavy locks: down her back and down her front, the arms outside it. Parted in the middle, or (cover) thrown over the
     face so that only her eyes show between the locks."""
     r = np.random.default_rng(seed)
@@ -680,13 +712,13 @@ def mane(name, parent, hc, ms, cover=False, n=19000, seed=5):
             i_ = np.argmin(np.abs(z - hc[2] - 0.0095), 1)
             dx = x[np.arange(n), i_] - s * 0.0290               # where each hair passes the eye: it keeps to that side of it
             mv = np.where(np.abs(dx) < wd, (wd - np.abs(dx) * 0.6) * np.where(dx * s >= -0.004, s, -s), 0) * (r.random(n) < k_)
-            x = x + mv[:, None] * near
+            x = x + mv[:, None] * near * holes
             a_, b_ = wd * 0.92, 0.030 if s > 0 else 0.022        # and none is left right in front of it
             zz_ = (z - hc[2] - 0.0095) / b_
             half = a_ * np.sqrt(np.clip(1 - zz_ ** 2, 0, 1))
             sd = np.where(x[np.arange(n), i_] >= s * 0.0290, 1, -1)[:, None]
             in_ = (np.abs(x - s * 0.0290) < half) & (np.cos(az) > 0.4) & (r.random(n) < (1.0 if s > 0 else 0.97))[:, None]
-            x = np.where(in_, s * 0.0290 + sd * half, x)
+            x = np.where(in_ & holes, s * 0.0290 + sd * half, x)
     if not cover:                                                # combed from the parting over the sides of the head, then down
         j = np.nonzero(front)[0]
         s_, k1 = np.sign(goal[j]), 18
