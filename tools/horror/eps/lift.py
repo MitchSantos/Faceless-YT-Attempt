@@ -91,6 +91,15 @@ def fill(st, k, p, q, size, e, col):
     li.matrix_world = Matrix.Translation(p) @ (Vector(q) - Vector(p)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
 
 
+def tired(n):
+    """The lamp on the tenth floor: n frames after it starts to fail. Steady before and after, soft dips in between."""
+    v = (1.0, 0.80, 0.58, 0.52, 0.66, 0.88, 0.92, 0.74, 0.60, 0.70, 0.90, 0.98, 1.0)
+    if n <= 0 or n >= len(v) - 1:
+        return 1.0
+    i = int(n)
+    return v[i] + (v[i + 1] - v[i]) * (n - i)
+
+
 def animate(st, f):
     import birch as BI
     import lift as L
@@ -203,7 +212,7 @@ def animate(st, f):
         stand(HX, HYY, PI, nod=0.14)
     elif w in TENTH:
         floor = hall = 10
-        hk, ck, red, dr = 0.55 if S(31 * t) * S(7.3 * t) < 0.72 else 0.38, 0.0, True, 1.0
+        hk, ck, red, dr = 0.55 * tired(24 * (t - 66.10)) * tired(24 * (t - 79.55)), 0.0, True, 1.0
         lit = (1,) if w in ("ten", "win", "many", "shut10") else ()
         if w == "ten":
             dr = ease(t, t0 + 0.05, t0 + 0.85)
