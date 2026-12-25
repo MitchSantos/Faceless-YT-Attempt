@@ -50,6 +50,10 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "trucker": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.86}),      # out of breath, and kind
           "ify": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.36, "similarity_boost": 0.78, "style": 0.45, "speed": 0.92}),          # twelve, whispering with a torch under her chin, enjoying it
     "ozdad": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.90}),        # an Australian who has an answer to everything
+    "spring": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.48, "speed": 0.92}),       # a policeman in a hurry, at a gate, 1838
+    "spring2": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.42, "speed": 0.78}),      # the same man, close, not a policeman
+    "judge": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.34, "speed": 0.84}),        # bored and careful, high up in a wooden room
+    "alsop": ("pFZP5JQG7iQjIQuC4Bku", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.32, "speed": 0.88}),        # eighteen, and quite sure
     "stocky": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.82}),       # an old man at a fuel pump
     "amaka": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.44, "similarity_boost": 0.78, "style": 0.30, "speed": 0.80}),        # twelve, and so tired
     "madam": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.78}),         # a teacher: she never had to raise her voice
@@ -89,6 +93,10 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
       "ify": "asetrate=44100*1.10,aresample=44100,atempo=0.909091,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.25:17|29:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.90",
     "ozdad": "highpass=f=100,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.28:9|17:0.10|0.06,volume=5.40",
+    "spring": "highpass=f=120,treble=g=2:f=3800,aecho=0.9:0.32:23|58:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=2.10",
+    "spring2": "asetrate=44100*0.94,aresample=44100,atempo=1.063830,highpass=f=80,bass=g=2:f=150,treble=g=3:f=4600,aecho=0.9:0.24:15|31:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=4.10",
+    "judge": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=90,treble=g=2:f=4000,aecho=0.9:0.40:41|87|141:0.22|0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.40",
+    "alsop": "highpass=f=170,treble=g=2:f=4600,aecho=0.9:0.38:37|79|131:0.20|0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40",
     "stocky": "asetrate=44100*0.94,aresample=44100,atempo=1.063830,highpass=f=85,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,volume=1.60",
     "amaka": "asetrate=44100*1.09,aresample=44100,atempo=0.917431,highpass=f=190,aecho=0.9:0.40:37|83|131:0.18|0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=1.60",
     "madam": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=110,aecho=0.9:0.45:41|97|167:0.24|0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=1.80",

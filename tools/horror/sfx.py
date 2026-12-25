@@ -148,6 +148,7 @@ SFX = {
     "tv_static": ("An old television with no signal hissing quiet white-noise static in a dark living room at night, low and steady, a faint electrical hum, no voices, no music", 7.0, 0.6),
     "cart_creak": ("An old two-wheeled wooden hand cart pulled slowly over cobblestones at night, the dry wooden axle creaking and groaning once with every turn, close, no horse, no music, no voice", 9.0, 0.7),
     "midnight_bells": ("The bells of a small village church ringing out at midnight across cold still air, a slow rolling peal of two bells, heard from the road, no music", 8.0, 0.7),
+    "pub_laugh": ("Five or six working men in a small old wooden tavern suddenly burst out laughing together, hearty roaring laughter, a fist bangs on the table, a metal mug clanks, no words, no music", 3.5, 0.7),
     "gran_laugh": ("A very old woman laughing softly to herself in bed, a weak breathy happy chuckle that slowly fades out, close, quiet room, no words, no music", 3.5, 0.75),
     "phone_ring": ("An old rotary telephone with a real mechanical bell rings in a quiet hallway: one long double ring, then silence, close microphone, dry", 3.2, 0.75),
     "horse_teeth": ("Big dry horse teeth clack together three times, hollow bone jaw snapping shut, wooden and sharp, close microphone, small stone porch at night", 2.2, 0.75),

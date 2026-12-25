@@ -691,3 +691,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: you are out, and you tell them not to play. Maya goes in anyway and comes out smiling. "Relax. I stopped at two." Her shirt says KEEP IT REAL, and it says it backwards. Back to: I said her name twice.
 - **Colour rule**: pink tiles, mint paint, black. Warm light belongs to the hall.
 - **Comment question**: when did you notice the poster?
+
+## 52 They Let Me Go Because I Can't Breathe Fire. (story card, told)
+
+- **Folklore**: Spring-heeled Jack, London, 1838. For months people had told of a figure that leapt over walls and hedges. One night in February somebody rang violently at the gate of a house in the east of London. Jane Alsop, eighteen, went out to a man in a dark cloak who said he was a policeman and asked her for a light, because they had caught Spring-heeled Jack. She brought him a candle. He threw off the cloak: eyes like red balls of fire, tight white clothes like oilskin, blue and white flames from his mouth. She got away with the help of her sister. Later a man named Thomas Millbank boasted in a pub that he was Spring-heeled Jack; a greatcoat and a candle had been found outside the house. The story goes that he escaped conviction only because Jane insisted that her attacker breathed fire, and Millbank admitted that he could not. Sources: [Wikipedia, Spring-heeled Jack](https://en.wikipedia.org/wiki/Spring-heeled_Jack), [TheCollector](https://www.thecollector.com/spring-heeled-jack-victorian-england/), [Historic UK](https://historic-uk.com/CultureUK/Spring-Heeled-Jack), [All That's Interesting](https://allthatsinteresting.com/spring-heeled-jack), [History UK](https://www.history.co.uk/articles/the-mystery-of-spring-heeled-jack), [David Castleton](https://www.davidcastleton.net/spring-heeled-jack-victorian-london/) (read as search summaries only; the pages themselves could not be opened from here). The accounts disagree on the day and the district, so the film only says "London, 1838".
+- **Ours**: the man in the pub has no name and tells it himself; what the judge says; that they gave him the cloak; and who came to fetch it.
+- **Handled with care**: no real name is spoken. She is not touched: she holds up her hands, slams the gate, and is the calmest person in the courtroom. He has no horns, no claws and no big nose; only red eyes, white oilskin and a hat.
+- **No gore**: a flame, a gate, a hand on a cloak.
+- **Hook**: a finger on a newspaper, SPRING-HEELED JACK. "I told the whole pub I was Spring-heeled Jack. I was lying."
+- **Fair clues**: in the pub everybody laughs, except one man at the back in white, with a tall hat and no cloak. The cloak on the table in court has a blue corner, like his. "It was still warm." On the walk home he sits on the wall behind me. At my gate he is white, because I am wearing his cloak.
+- **The turn**: he doesn't need my candle this time. "Never mind. I brought my own."
+- **The loop**: "And that's my cloak." Back to the pub, where I am telling everybody that I am him.
+- **Colour rule**: London is brown: smoke, brick, lamp oil. Blue belongs to him: his fire and the lining of his cloak. In the last shot my own candle burns blue.
+- **Comment question**: who wasn't laughing?

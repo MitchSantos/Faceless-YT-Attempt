@@ -2503,11 +2503,148 @@ def letters_flip(secs=1.8):
 VANITYSET = dict(fan_hum=(fan_hum, 0.50), mirror_turn=(mirror_turn, 0.80), glass_bang=(glass_bang, 0.85), glass_grip=(glass_grip, 0.72), fall_away=(fall_away, 0.78), letters_flip=(letters_flip, 0.75))
 
 
+def _bell(seed, hz=1480.0, secs=1.6, soft=1.0):
+    """A small house bell, struck once by its own clapper."""
+    return modes([(hz * 0.5, 0.35, 3.2), (hz, 1.0, 3.6), (hz * 1.51, 0.55, 5.0), (hz * 2.02, 0.70, 6.5), (hz * 2.74, 0.42 * soft, 9.0), (hz * 3.63, 0.26 * soft, 13.0), (hz * 4.4, 0.15 * soft, 18.0)], secs, 1.0, 0.10 * soft, seed)
+
+
+def wire_bell(secs=3.4):
+    """A bell on a coil of steel in my kitchen: somebody pulls the wire once, it nods and nods. First stroke at 0.02."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(5201)
+    at, g, k = 0.02, 1.0, 0
+    while at < secs - 0.4 and g > 0.05:
+        put(x, _bell(5202 + k, 1710, min(1.3, secs - at), 0.5 + 0.5 * g), at, g * (1.0 if k % 2 == 0 else 0.72))
+        at += 0.115 + 0.018 * k ** 0.6 + 0.012 * r.normal()
+        g *= 0.86
+        k += 1
+    n = int(SR * 1.4)
+    t = np.arange(n) / SR
+    put(x, np.sin(2 * np.pi * (212 + 30 * np.sin(2 * np.pi * 9 * t)) * t) * np.exp(-3.2 * t), 0.0, 0.16)                      # the coil itself
+    return inside(x, secs, 4600, 0.20, 5230)
+
+
+def gate_ring(secs=3.0):
+    """The bell at her gate, pulled as if the house were on fire: a stroke every 0.13 s for 2.1 s, from 0.02."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(5241)
+    for k in range(16):
+        put(x, _bell(5242 + k, 1130, 1.1), 0.02 + 0.13 * k + 0.010 * r.normal() * (k > 0), (1.0 if k % 2 == 0 else 0.7) * (1 - 0.018 * k))
+    return inside(x, secs, 3600, 0.24, 5260)
+
+
+def blue_fire(secs=2.4):
+    """A breath of burning gas: it catches at 0.02 with a thump, roars, and is sucked back at 1.9."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.interp(t, (0, 0.02, 0.10, 0.5, 1.7, 2.05, secs), (0, 0.3, 1.0, 0.85, 0.80, 0.08, 0))
+        fl = 1 + 0.35 * np.interp(t, np.arange(0, secs + 0.05, 0.05), r.normal(size=len(np.arange(0, secs + 0.05, 0.05))))
+        x = e * fl * (1.5 * band(r.normal(size=n), 55, 330) + 0.8 * band(r.normal(size=n), 330, 1500) + 0.30 * band(r.normal(size=n), 2200, 7500))
+        m = int(SR * 0.5)
+        u = np.arange(m) / SR
+        put(x, np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-u * 26)) / SR) * np.exp(-u * 8), 0.02, 1.5)
+        return np.tanh(x * 1.1)
+    return wide(one, (5271, 5272))
+
+
+def irons_shut(secs=1.4):
+    """Two iron cuffs: click at 0.02, click at 0.20, then the chain runs out."""
+    x = np.zeros(int(SR * secs))
+    for k, (at, g) in enumerate(((0.02, 1.0), (0.20, 0.9))):
+        put(x, modes([(1240, 0.9, 38), (2310, 1.0, 46), (3870, 0.7, 60), (520, 0.7, 34), (5900, 0.3, 80)], 0.4, g, 0.9, 5281 + k), at), put(x, modes([(1660, 0.6, 60), (2980, 0.6, 80)], 0.2, g, 0.6, 5285 + k), at + 0.035, 0.6)
+    r = np.random.default_rng(5290)
+    for k in range(11):
+        put(x, modes([(r.uniform(2100, 5200), 1.0, 70), (r.uniform(1100, 1900), 0.6, 60)], 0.2, 1.0, 0.3, 5291 + k), 0.34 + 0.055 * k + 0.012 * r.normal(), 0.34 * (1 - 0.06 * k))
+    return inside(x, secs, 4200, 0.18, 5305)
+
+
+def cloak_leap(secs=1.6):
+    """Steel gives in a boot heel, and a big cloth goes over a wall: twang at 0.02, two flaps, the air closing."""
+    r = np.random.default_rng(5311)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    m = int(SR * 0.8)
+    u = np.arange(m) / SR
+    ph = 2 * np.pi * np.cumsum(118 + 85 * np.exp(-u * 9) + 14 * np.sin(2 * np.pi * 21 * u)) / SR
+    put(x, (np.sin(ph) + 0.6 * np.sin(2.76 * ph) + 0.35 * np.sin(5.4 * ph)) * np.exp(-u * 6.5) * np.minimum(1, u / 0.002), 0.02, 0.55)
+    x += 1.6 * band(r.normal(size=n), 160, 900) * np.interp(t, (0, 0.05, 0.28, 0.60, 1.2, secs), (0, 0.2, 1.0, 0.45, 0.06, 0))
+    for at, g in ((0.24, 1.0), (0.46, 0.75), (0.72, 0.4)):
+        k = int(SR * 0.16)
+        v = np.arange(k) / k
+        put(x, band(r.normal(size=k), 90, 1500) * np.sin(np.pi * v) ** 1.5 * (1 + 0.6 * np.sign(np.sin(2 * np.pi * 9 * v))), at, 1.5 * g)
+    return inside(x, secs, 2600, 0.20, 5320)
+
+
+def gate_slam(secs=2.0):
+    """An iron gate against its post at 0.02, a latch, the bars humming."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(96, 1.0, 12), (187, 0.9, 9), (433, 0.8, 6), (871, 0.7, 6), (1395, 0.5, 8), (2210, 0.35, 12), (3320, 0.22, 18)], 1.9, 1.0, 0.9, 5331), 0.02)
+    put(x, modes([(1180, 0.8, 40), (2440, 0.8, 55), (3900, 0.4, 70)], 0.3, 1.0, 0.7, 5332), 0.13, 0.55)
+    for k in range(5):
+        put(x, modes([(433, 0.8, 14), (871, 0.7, 15), (1395, 0.4, 18)], 0.5, 1.0, 0.4, 5333 + k), 0.20 + 0.085 * k, 0.40 * 0.72 ** k)
+    return inside(x, secs, 2800, 0.24, 5340)
+
+
+def puff_out(secs=1.4):
+    """I blow (0 to 0.40), the flame flaps, and at 0.42 it is gone: a small wet tick, and the wick."""
+    r = np.random.default_rng(5351)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 420, 3600) * np.interp(t, (0, 0.10, 0.30, 0.42, 0.50, secs), (0, 0.8, 1.0, 0.55, 0.0, 0))
+    x += 0.9 * band(r.normal(size=n), 60, 240) * np.interp(t, (0, 0.14, 0.40, 0.44, secs), (0, 0.7, 1.0, 0, 0)) * (1 + 0.7 * np.sin(2 * np.pi * 19 * t))
+    put(x, modes([(640, 0.6, 60), (1900, 0.3, 90)], 0.2, 1.0, 0.8, 5352), 0.42, 0.30)
+    x += 0.10 * band(r.normal(size=n), 3800, 9000) * np.interp(t, (0, 0.44, 0.50, secs), (0, 0, 1, 0))
+    return inside(x, secs, 4200, 0.14, 5353)
+
+
+def cobble_walk(secs=5.4):
+    """Leather soles on wet cobbles between two walls, a step every 0.60 s from 0.10."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(5361)
+    k, at = 0, 0.10
+    while at < secs - 0.4:
+        g = (0.95 if k % 2 else 1.0) * (1 + 0.08 * r.normal())
+        put(x, modes([(168 + 12 * (k % 2), 1.0, 44), (390, 0.6, 58), (930, 0.35, 80), (2100, 0.14, 120)], 0.25, g, 0.7, 5362 + k), at)
+        m = int(SR * 0.11)
+        put(x, band(r.normal(size=m), 900, 5200) * np.sin(np.pi * np.arange(m) / m) ** 2, at + 0.045, 0.20 * g)
+        at += 0.60 + 0.012 * r.normal()
+        k += 1
+    return inside(x, secs, 2400, 0.30, 5380)
+
+
+def smoke_night(secs=14.03):
+    """London in February, 1838: thick air, a gas lamp that breathes, something iron a street away."""
+    def one(r):
+        n = int(SR * (secs + 1))
+        t = np.arange(n) / SR
+        slow = np.interp(t, np.arange(int(secs) + 2), 1 + 0.30 * r.normal(size=int(secs) + 2)).clip(0.3, 2)
+        x = 1.5 * band(r.normal(size=n), 45, 190) * slow + 0.40 * band(r.normal(size=n), 190, 700) * slow + 0.055 * band(r.normal(size=n), 3000, 8000) * (1 + 0.4 * np.sin(2 * np.pi * 0.37 * t))
+        for k in range(4):
+            put(x, band(modes([(r.uniform(300, 700), 1.0, 7), (r.uniform(700, 1200), 0.4, 9)], 0.8, 1.0, 0.2, 5391 + k), 200, 1100), r.uniform(1, secs - 1), 0.10)
+        return loop(x, 1.0)
+    return wide(one, (5401, 5402))
+
+
+def blue_hiss(secs=1.6):
+    """A wick that catches the wrong fire: a small gulp at 0.02, then a thin steady gas flame."""
+    r = np.random.default_rng(5411)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 260, 1800) * np.interp(t, (0, 0.02, 0.09, 0.30, secs), (0, 0.2, 1.0, 0.22, 0)) + 0.40 * band(r.normal(size=n), 2600, 8000) * np.interp(t, (0, 0.05, 0.12, 1.0, secs), (0, 0.4, 1.0, 0.6, 0))
+    put(x, np.sin(2 * np.pi * np.cumsum(70 + 130 * np.exp(-t[: int(SR * 0.3)] * 22)) / SR) * np.exp(-t[: int(SR * 0.3)] * 13), 0.02, 1.1)
+    return inside(x, secs, 5200, 0.12, 5412)
+
+
+SOOTSET = dict(wire_bell=(wire_bell, 0.72), gate_ring=(gate_ring, 0.80), blue_fire=(blue_fire, 0.90), irons_shut=(irons_shut, 0.75), cloak_leap=(cloak_leap, 0.82), gate_slam=(gate_slam, 0.88), puff_out=(puff_out, 0.70), cobble_walk=(cobble_walk, 0.75), smoke_night=(smoke_night, 0.60), blue_hiss=(blue_hiss, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

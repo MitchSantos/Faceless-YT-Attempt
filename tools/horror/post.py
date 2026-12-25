@@ -625,6 +625,26 @@ def vanity(a):
     return grain(vignette(a + np.array([0.006, 0.012, 0.011]), 0.44), 0.028, 9)
 
 
+def soot(a):
+    """EP52: London in 1838, all smoke and lamp oil. Everything is brown but one thing: his blue."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.26 * np.clip(glow - 0.40, 0, 1) * np.array([1.04, 0.92, 0.74])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    blue = np.clip((a[..., 2:3] - a[..., :1]) / np.maximum(hi, 0.04) * 2.2 - 0.35, 0, 1) * np.clip(hi * 6 - 0.3, 0, 1)
+    m = np.clip(lum * 1.4, 0, 1)
+    tone = np.array([1.02, 0.98, 0.80]) * (1 - m) + np.array([1.05, 1.00, 0.88]) * m
+    a = (lum + (a - lum) * (0.74 + 0.46 * blue)) * (tone * (1 - blue) + blue)
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.012, 0.009, 0.004]), 0.44), 0.030, 9)
+
+
 def koikoi(a):
     """EP49: a school at night. One pair of heels is red; nothing else is."""
     small = a[::8, ::8]
