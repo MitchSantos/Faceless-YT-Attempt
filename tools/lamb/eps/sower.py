@@ -79,7 +79,7 @@ EP = dict(
     endcard_at="b9+1.9",
     push=False, hands=False,
     mood=[("0", "story", 0.04), ("m:roots+0.2", "firstlight", 0.8), ("b4-0.10", "story", 0.04), ("m:choked-0.2", "dusk", 0.9), ("b5-0.10", "story", 0.04), ("m:one-0.35", "morning", 0.5), ("b6-0.10", "story", 0.04)],
-    labels=[("m:hard+0.30", "m:who-0.40", "TINK TINK"), ("m:chomp-0.05", "m:chomp+0.65", "CHOMP"), ("m:thirty-0.05", "m:sixty-0.08", "30"), ("m:sixty-0.05", "m:hundred-0.20", "60"), ("m:hundred-0.15", "b6-0.15", "100!")],
+    labels=[("m:chomp-0.05", "m:chomp+0.65", "CHOMP"), ("m:thirty-0.05", "m:sixty-0.08", "30"), ("m:sixty-0.05", "m:hundred-0.20", "60"), ("m:hundred-0.15", "b6-0.15", "100!")],
     clip_ok=[(n, "*") for n in ("g_road", "g_rock", "g_thorn", "g_good", "bag", "green", "dry", "vines", "one", "w30", "w60", "w100", "spade", "boulder", "pulled", "seeds", "grain", "gleam", "boat", "lake")],
     set=dict(road=False, hills=9, stones=8, trees=[(-3.5, 2.9, 0.9), (3.6, 2.7, 0.95)], sun=None, clouds=[(1.5, 4.1, 4.9, 0.8), (-1.7, 4.1, 5.3, 0.8)], clear=[(-2.6, 2.6, -2.6, 2.5)], decor=[("mound", dict(at=(-2.0, 3.55), w=2.3, d=0.85, h=0.62)), ("mound", dict(at=(0.1, 3.75), w=2.0, d=0.8, h=0.50)), ("mound", dict(at=(2.1, 3.5), w=2.2, d=0.85, h=0.66))]),
     cast=dict(
@@ -145,7 +145,7 @@ EP = dict(
     ],
     shots=[
         ("m:hard-0.42", (0.0, -0.2, 0.72), -90, 7, 4.7, 45, 0.10),
-        ("m:who-0.35", (0.02, YP + 0.10, 0.30), -90, 12, 2.7, 46, 0.10),
+        ("m:who-0.35", (0.02, YP + 0.10, 0.47), -90, 12, 3.25, 46, 0.10),
         ("b1-0.10", (0.0, -0.3, 0.92), -90, 3, 3.3, 46, 0.08),
         ("m:you-0.30", (0.0, 0.2, 0.86), -90, 6, 5.6, 45, 0.12),
         ("b2-0.10", (0.0, 0.7, 1.16), -90, 2, 2.9, 46, 0.12),
