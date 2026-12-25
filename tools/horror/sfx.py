@@ -166,6 +166,7 @@ SFX = {
     "baby_woods": ("One newborn baby crying alone outdoors in a dark forest at night, about thirty metres away: thin tired cries with short breaths between them, soft echo from the trees, no other voices, no music", 6.0, 0.7),
     "wife_hum": ("A woman in her thirties humming a slow cheerful little waltz to herself while she cooks in a kitchen, warm, relaxed, close, mouth closed, no words, no instruments", 7.0, 0.7),
     "girl_giggle": ("A little girl giggling happily while she hops on one foot in a kitchen, light, natural, close, no words, no music", 3.0, 0.7),
+    "goat_bleat": ("One grown goat bleats once, short and calm and a little rude, very close, outdoors in quiet snow, no other animals, no music, no voices", 2.0, 0.75),
     "sob_moat": ("One woman sobbing very quietly into cloth outdoors at night, a few metres away: held-back crying, small broken breaths, long pauses, no words, no music", 7.0, 0.7),
     "pack_sky": ("A big pack of hunting hounds baying and barking all together, running, far away high up in a stormy night sky, echoing over a forest, wind, many dogs at once, no horses, no voices, no music", 9.0, 0.7),
     "wild_horn": ("One long deep blast of an ancient hunting horn made from an ox horn, raw and hoarse, swelling and then falling off, echoing far across a dark forest at night, no melody, no voices, no music", 4.5, 0.7),

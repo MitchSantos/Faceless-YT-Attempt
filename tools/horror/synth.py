@@ -5477,11 +5477,226 @@ KNOLLSET = dict(heavy_walk=(heavy_walk, 0.85), light_walk=(light_walk, 0.70), or
                 knees_down=(knees_down, 0.90), hop_two=(hop_two, 0.80), shrink=(shrink, 0.75), grow=(grow, 0.85), step_crack=(step_crack, 0.92), hands_off=(hands_off, 0.65), apple_set=(apple_set, 0.70), chair_load=(chair_load, 0.85), leier=(leier, 0.70))
 
 
+# ---------------------------------------------------------------- EP66: a gorge, a goat, a paper story, the first snow (GOTTSET)
+def gorge_day(secs=13.0):
+    """High over a river: it roars far down, the wind goes round the stones."""
+    def one_(r):
+        n = int(SR * (secs + 1.0))
+        x = band(r.normal(size=n), 70, 420) * 1.0 * (0.8 + 0.2 * _gust(r, n, 0.5)) + band(r.normal(size=n), 420, 1500) * 0.32
+        g = _gust(r, n, 0.10)
+        return x + band(r.normal(size=n), 260, 900) * 1.1 * g ** 2 + band(r.normal(size=n), 1800, 3600) * 0.16 * g ** 3
+    return loop(wide(one_, (6601, 6602)), 1.0)
+
+
+def snow_hush(secs=12.0):
+    """After the first snow: hardly anything. Now and then some of it slides off a branch."""
+    def one_(r):
+        n = int(SR * (secs + 1.0))
+        x = band(r.normal(size=n), 90, 380) * 0.55 * (0.7 + 0.3 * _gust(r, n, 0.3)) + band(r.normal(size=n), 2500, 5200) * 0.045
+        for t in (3.1, 7.7):
+            k = int(SR * 0.9)
+            put(x, band(r.normal(size=k), 300, 1800) * np.exp(-np.arange(k) / SR * 5.5) * np.linspace(0, 1, k) ** 0.3, t + r.uniform(0, 0.4), 0.55)
+        return x
+    return loop(wide(one_, (6603, 6604)), 1.0)
+
+
+def _goatbell(r, force=1.0):
+    """A folded iron bell with a bone clapper: more tonk than ring."""
+    return modes([(512, 1.0, 9), (803, 0.8, 13), (1290, 0.55, 18), (1985, 0.30, 26), (2770, 0.14, 36)], 0.8, force, 0.20, int(r.integers(1 << 30)))
+
+
+def toni_bell(secs=2.2):
+    """He turns his head: tonk at 0.02, 0.20 and 0.46."""
+    r = np.random.default_rng(6605)
+    x = np.zeros(int(SR * secs))
+    for t, g in ((0.02, 1.0), (0.20, 0.55), (0.46, 0.30)):
+        put(x, _goatbell(r, g), t)
+    return inside(x, 0.5, 4200, 0.18, 6606)
+
+
+def bridge_fall(secs=4.4):
+    """A piece of the old bridge lets go (0.02), knocks on the cliff (0.55, 0.95), goes into the river far down (1.95)."""
+    r = np.random.default_rng(6607)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.8)
+    put(x, band(r.normal(size=n), 60, 700) * np.exp(-np.arange(n) / SR * 5) * 6, 0.02), put(x, _clatter(r, 0.9, 0.055, 1.0), 0.04, 0.9)
+    for t, g in ((0.55, 0.8), (0.95, 0.55), (1.22, 0.35)):
+        put(x, _wood(r, g, 0.55, 0.3), t), put(x, _thud(r, g, 0.4), t, 1.4)
+    n = int(SR * 1.7)
+    v = np.arange(n) / SR
+    put(x, band(r.normal(size=n), 120, 1500) * np.minimum(1, v / 0.05) * np.exp(-v * 2.6) * 3.2, 1.95)
+    return room(x, 1.6, 1500, 0.30, 6608)[:int(SR * secs)]
+
+
+def one_night(secs=3.0):
+    """Something enormous puts the last stone down: a grind, then it sits (0.62)."""
+    r = np.random.default_rng(6609)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.62)
+    v = np.arange(n) / n
+    put(x, band(r.normal(size=n), 60, 520) * (0.3 + 0.7 * np.abs(np.sin(2 * PI * 13 * v))) * v ** 1.5 * 4.0, 0.0)
+    put(x, modes([(38, 1.0, 5), (61, 0.8, 7), (97, 0.5, 11), (163, 0.25, 16)], 1.8, 1.0, 0.0, 6610), 0.62, 1.5)
+    n = int(SR * 0.5)
+    put(x, band(r.normal(size=n), 80, 900) * np.exp(-np.arange(n) / SR * 11) * 5, 0.62)
+    return room(x, 1.8, 900, 0.40, 6611)[:int(SR * secs)]
+
+
+def _card(r, force=1.0, hz=1.0):
+    """A figure cut out of card is set down on a table."""
+    n = int(SR * 0.05)
+    x = band(r.normal(size=n), 700 * hz, 4200) * np.exp(-np.arange(n) / SR * 95) * 3.0
+    y = modes([(230 * hz, 1.0, 70), (460 * hz, 0.5, 90)], 0.10, 1.0, 0.3, int(r.integers(1 << 30)))
+    y[:n] += x
+    return force * y
+
+
+def card_steps(secs=3.3):
+    """The man in green comes down the paper mountain: a tap every 0.3307 s from 0.02."""
+    r = np.random.default_rng(6612)
+    x = np.zeros(int(SR * secs))
+    k = 0
+    while 0.02 + 0.3307 * k < secs - 0.12:
+        put(x, _card(r, 0.7 + 0.3 * (k % 2), 0.9 + 0.2 * (k % 2)), 0.02 + 0.3307 * k)
+        k += 1
+    return inside(x, 0.35, 5200, 0.14, 6613)
+
+
+def card_bridge(secs=2.2):
+    """Eleven stones of card: pairs at 0.02, 0.22 ... 0.82, the keystone at 1.02, and the road slaps down at 1.48."""
+    r = np.random.default_rng(6614)
+    x = np.zeros(int(SR * secs))
+    for k in range(6):
+        put(x, _card(r, 0.9, 0.8 + 0.07 * k), 0.02 + 0.20 * k)
+        if k < 5:
+            put(x, _card(r, 0.7, 0.95 + 0.07 * k), 0.045 + 0.20 * k)
+    n = int(SR * 0.25)
+    put(x, band(r.normal(size=n), 250, 2600) * np.exp(-np.arange(n) / SR * 26) * 3.4, 1.48), put(x, _card(r, 1.4, 0.55), 1.48)
+    return inside(x, 0.45, 4600, 0.18, 6615)
+
+
+def card_back(secs=0.8):
+    """Six paper people take one step back, all together: 0.02 to 0.25."""
+    r = np.random.default_rng(6616)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.24)
+    put(x, band(r.normal(size=n), 900, 5200) * np.sin(PI * np.arange(n) / n) ** 0.7 * 0.9, 0.02)
+    for k in range(6):
+        put(x, _card(r, 0.8, r.uniform(0.8, 1.3)), 0.19 + 0.012 * k)
+    return inside(x, 0.35, 5000, 0.14, 6617)
+
+
+def card_goat(secs=1.6):
+    """A paper goat trots: little taps every 0.2417 s from 0.02, in twos."""
+    r = np.random.default_rng(6618)
+    x = np.zeros(int(SR * secs))
+    for k in range(6):
+        put(x, _card(r, 0.8, 1.5), 0.02 + 0.2417 * k), put(x, _card(r, 0.55, 1.7), 0.075 + 0.2417 * k)
+    return inside(x, 0.35, 6000, 0.14, 6619)
+
+
+def card_town(secs=0.9):
+    """A page of a pop-up book: one village lies down, the next one stands up (0.02 to 0.38)."""
+    r = np.random.default_rng(6620)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.40)
+    v = np.arange(n) / n
+    put(x, band(r.normal(size=n), 700, 6000) * np.abs(np.sin(PI * v)) ** 0.8 * (0.5 + 0.5 * np.abs(np.sin(2 * PI * 9 * v))) * 1.3, 0.02)
+    for t in (0.24, 0.30, 0.37):
+        put(x, _card(r, 1.0, r.uniform(0.6, 0.9)), t)
+    return inside(x, 0.4, 5000, 0.16, 6621)
+
+
+def hackbrett(secs=19.6):
+    """An old round in three on a hammered dulcimer; one bar is 1.38 s from 0.02. It stops on the wrong note."""
+    e = 0.23
+    tune_ = ((57, 64, 69, 72, 69, 64), (55, 62, 67, 71, 67, 62), (53, 60, 65, 69, 72, 69), (52, 59, 64, 68, 71, 68), (57, 64, 69, 72, 76, 72), (55, 62, 67, 71, 74, 71), (53, 60, 65, 69, 67, 65), (52, 59, 64, 68, 64, 59), (57, 64, 69, 72, 69, 64), (55, 62, 67, 71, 74, 71),
+             (53, 60, 65, 69, 72, 69), (52, 59, 64, 68, 71, 74), (57, 64, 69, 76))
+    r = np.random.default_rng(6622)
+    x = np.zeros(int(SR * secs))
+    for b, bar in enumerate(tune_):
+        for k, q in enumerate(bar):
+            f = 440 * 2 ** ((q - 69) / 12)
+            n = modes([(f, 1.0, 2.6), (f * 1.004, 0.7, 2.9), (f * 2.001, 0.55, 4.2), (f * 3.004, 0.30, 6.0), (f * 4.01, 0.16, 9.0), (f * 5.9, 0.08, 15.0)], 2.2, 1.0, 0.10, 6623 + 7 * b + k)
+            put(x, n, 0.02 + e * (6 * b + k) + r.uniform(0, 0.012), (1.0 if k == 0 else 0.55 if k == 3 else 0.42) * r.uniform(0.88, 1.0))
+    return inside(x, 1.0, 5200, 0.26, 6624)
+
+
+def goat_chew(secs=2.963):
+    """He chews: once every 0.7407 s from 0.10. Loop."""
+    r = np.random.default_rng(6625)
+    x = np.zeros(int(SR * secs))
+    for k in range(4):
+        n = int(SR * 0.22)
+        v = np.arange(n) / n
+        put(x, band(r.normal(size=n), 350, 3000) * np.abs(np.sin(PI * v)) ** 1.4 * (0.6 + 0.4 * np.abs(np.sin(2 * PI * 6 * v))), 0.10 + 0.7407 * k)
+        put(x, _crust(r, 0.25, 0.16), 0.17 + 0.7407 * k, 0.5), put(x, _eyewet(r), 0.36 + 0.7407 * k, 0.4)
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+def _eyewet(r):
+    n = int(SR * 0.05)
+    v = np.arange(n) / n
+    return np.sin(2 * PI * np.cumsum(500 + 900 * v) / SR) * np.sin(PI * v) * 0.35 + band(r.normal(size=n), 1500, 5000) * np.sin(PI * v) * 0.3
+
+
+def _snowstep(r, hoof, force=1.0):
+    n = int(SR * 0.5)
+    x = np.zeros(n)
+    y = _squash(r, 0.34 if not hoof else 0.20, 1.0)
+    put(x, y, 0.0, 1.0 if not hoof else 0.75)
+    k = int(SR * 0.20)
+    put(x, band(r.normal(size=k), 60, 320) * np.exp(-np.arange(k) / SR * 22) * (5.0 if not hoof else 3.0), 0.004)
+    if hoof:                                                    # it is narrower, and there is horn under it
+        put(x, modes([(930, 1.0, 60), (1720, 0.6, 85), (2650, 0.3, 110)], 0.10, 0.8, 0.4, int(r.integers(1 << 30))), 0.012, 0.55)
+    return force * x
+
+
+def print_shoe(secs=1.0):
+    r = np.random.default_rng(6626)
+    x = np.zeros(int(SR * secs))
+    put(x, _snowstep(r, False), 0.02)
+    return inside(x, 0.5, 2600, 0.20, 6627)
+
+
+def print_hoof(secs=1.0):
+    r = np.random.default_rng(6628)
+    x = np.zeros(int(SR * secs))
+    put(x, _snowstep(r, True), 0.02)
+    return inside(x, 0.5, 3200, 0.20, 6629)
+
+
+def odd_walk(secs=6.4):
+    """Shoe, hoof, shoe, hoof: one every 0.64 s from 0.02, the shoe a little longer on the ground. Loop."""
+    r = np.random.default_rng(6630)
+    x = np.zeros(int(SR * (secs + 0.6)))
+    for k in range(10):
+        put(x, _snowstep(r, k % 2 == 1, r.uniform(0.85, 1.0)), 0.02 + 0.64 * k + (0.05 if k % 2 else 0))
+    n = int(SR * secs)
+    x[:len(x) - n] += x[n:]
+    y = x[:n]
+    return np.stack([y, np.roll(y, 70)], 1)
+
+
+def felt_off(secs=1.3):
+    """A felt hat comes off, politely: cloth 0.02, the band lets go 0.16, a small bow in a stiff coat to 0.9."""
+    r = np.random.default_rng(6631)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.30)
+    put(x, band(r.normal(size=n), 400, 3600) * np.abs(np.sin(PI * np.arange(n) / n)) ** 0.7 * 1.0, 0.02), put(x, _wood(r, 0.25, 0.8, 0.10), 0.16)
+    n = int(SR * 0.62)
+    put(x, band(r.normal(size=n), 250, 1800) * np.abs(np.sin(PI * np.arange(n) / n)) ** 1.5 * 0.7, 0.28)
+    return inside(x, 0.4, 3600, 0.16, 6632)
+
+
+GOTTSET = dict(gorge_day=(gorge_day, 0.50), snow_hush=(snow_hush, 0.45), toni_bell=(toni_bell, 0.70), bridge_fall=(bridge_fall, 0.92), one_night=(one_night, 0.95), card_steps=(card_steps, 0.65), card_bridge=(card_bridge, 0.75), card_back=(card_back, 0.65),
+               card_goat=(card_goat, 0.62), card_town=(card_town, 0.70), hackbrett=(hackbrett, 0.62), goat_chew=(goat_chew, 0.60), print_shoe=(print_shoe, 0.80), print_hoof=(print_hoof, 0.80), odd_walk=(odd_walk, 0.75), felt_off=(felt_off, 0.62))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

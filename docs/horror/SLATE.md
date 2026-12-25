@@ -888,3 +888,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** the apple goes back, he gets off. At home there is apple cake, still warm. "Mom? Where did you get the apples?" "The apples? I bought them." And over her shoulders come two long yellow hands. "Evening, Anna."
 - **Colour rule:** red belongs to the apples (and to his cheeks), everything else is blue night and yellow lamplight.
 - **Comment question:** "Would you have told your mom?"
+
+## 66 There's a New Bridge in Our Village. Nobody Wants to Go First (story card, told)
+
+- **Folklore:** the Devil's Bridge, told of many old bridges in Europe. The best-known one is in the Schöllenen gorge in Uri, Switzerland: the people cannot get a bridge across, the devil builds it and wants the first soul to cross, and they chase a billy goat over it. The name is first written down in 1587; a historian argues the devil only came into the story later. That he comes as a man in green is told in Switzerland too: in Jeremias Gotthelf's "The Black Spider" (1842) he is a huntsman in green with a feather in his cap. (Sources: https://en.wikipedia.org/wiki/Sch%C3%B6llenen_Gorge, https://www.andermatt-sedrun-disentis.ch/en/stories/blog-teufelsbruecke, https://atlasobscura.com/places/teufelsbrucke, https://hls-dhs-dss.ch/de/articles/008796, https://en.wikipedia.org/wiki/Devil%27s_Bridge, https://en.wikipedia.org/wiki/The_Black_Spider; read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** this village, its school, the eight hundred years, the fingerprints in the stone, the paper cuts, that he is still cross about the goat, and that he comes back over the bridge himself.
+- **Handled with care:** no real bridge or village is shown; nobody makes fun of anybody's faith; he is never called the devil and never seen, no horns, no red. The paper people are plain black silhouettes with hats and skirts, none of them a joke about how somebody looks. Toni is fine.
+- **No gore:** a shoe print, a hoof print, a very polite "Good morning".
+- **Hook:** a black goat looks into the camera; the camera pulls back and everybody else has their back to us, looking across a new stone bridge into the fog. "There's a new bridge in our village. Nobody wants to go first."
+- **Fair clues:** from the first picture the goat is the only one who looks the other way; it took one night; fingerprints as big as an arm in the stone; Grandpa isn't surprised; in the paper story everybody laughs except the man in green.
+- **The turn:** first snow, tracks on the bridge: shoe, hoof, shoe, hoof. "But Toni has four hooves. And no shoes." And they only go one way: this way.
+- **The end:** "We were so busy watching who would go over. Nobody asked who might come back." Past the church, past the bakery, to the barn. A green hat comes off. "Good morning. I'm here about the goat." The goat looks at him the way he looked in the first picture, because it was him he was looking at.
+- **Colour rule:** green belongs to the man in green and to nobody else; the firs are blue-grey, the grass is brown. Ochre is Lena's jumper.
+- **Comment question:** "Would you have gone first?"

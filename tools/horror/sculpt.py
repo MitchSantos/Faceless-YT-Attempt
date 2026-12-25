@@ -683,6 +683,71 @@ def babyold():
     baby(1)
 
 
+def goathead():
+    """EP66: the head of a goat, 0.26 m long. The poll at the origin, the muzzle toward -Y. j: how far a point goes with the jaw (hinge 0, -0.030, -0.030); l: upper lids; c: dark skin of nose and lips, rims of the eyes."""
+    F = Field((-0.105, -0.285, -0.125), (0.105, 0.085, 0.105), 0.0019)
+    F.add(F.ell((0, -0.020, 0.004), (0.053, 0.060, 0.056)))
+    F.add(F.ell((0, -0.056, 0.018), (0.050, 0.050, 0.043)), 0.022)                              # the forehead
+    F.add(F.cap((0, -0.075, 0.010), (0, -0.214, -0.030), 0.0385, 0.0245), 0.026)                 # a long straight nose
+    F.add(F.cap((0, -0.150, -0.024), (0, -0.222, -0.043), 0.0280, 0.0235), 0.018)
+    both(lambda s: F.add(F.ell((s * 0.030, -0.052, -0.040), (0.0250, 0.044, 0.036)), 0.024))     # cheeks
+    F.add(F.cap((0, -0.060, -0.060), (0, -0.196, -0.068), 0.0225, 0.0165), 0.018)                # the lower jaw
+    F.add(F.ell((0, -0.206, -0.070), (0.0180, 0.0200, 0.0130)), 0.012)
+    both(lambda s: F.add(F.cap((s * 0.030, -0.040, 0.044), (s * 0.044, -0.082, 0.030), 0.0125, 0.0100), 0.014))      # the bone over the eye
+    both(lambda s: F.add(F.cap((s * 0.026, -0.012, 0.046), (s * 0.030, 0.000, 0.066), 0.0170, 0.0150), 0.014))       # where the horns stand
+    both(lambda s: F.add(F.ell((s * 0.0165, -0.226, -0.030), (0.0120, 0.0135, 0.0125)), 0.010))  # nostrils
+    both(lambda s: F.cut(F.cap((s * 0.0150, -0.240, -0.030), (s * 0.0235, -0.228, -0.021), 0.0040, 0.0026), 0.0035))
+    F.cut(F.cap((0, -0.246, -0.036), (0, -0.240, -0.054), 0.0014, 0.0014), 0.005)                # the split of the lip
+    x, y, z = (F.P[..., i] for i in range(3))
+    # the mouth: a line that runs back and, being a goat's, a little up at the end
+    line = -0.0585 + 0.012 * np.clip((y + 0.225) / 0.10, 0, 1) ** 2
+    F.d += 0.0062 * np.exp(-((z - line) / 0.0022) ** 2) * (1 / (1 + np.exp((y + 0.128) / 0.004)))
+    both(lambda s: F.cut(F.ell((s * 0.056, -0.070, 0.0130), (0.0165, 0.0190, 0.0150)), 0.008))   # sockets
+    both(lambda s: F.add(F.ell((s * 0.0405, -0.070, 0.0125), (0.0160, 0.0195, 0.0168)), 0.006))
+    F.d += 0.0007 * np.sin(x * 160 + 2 * np.sin(z * 90)) * np.sin(y * 150) * np.sin(z * 170)
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ln = -0.0585 + 0.012 * np.clip((y + 0.225) / 0.10, 0, 1) ** 2
+    sm = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1))    # noqa: E731
+    j = sm((ln - z) / 0.004 + 0.5) * sm((-0.040 - y) / 0.075) * (y < -0.02)
+    e = np.stack([np.abs(x) - 0.0405, y + 0.070, z - 0.0125], 1)
+    r = np.sqrt((e ** 2).sum(1))
+    l = (r < 0.024) * sm(e[:, 2] / 0.006) * (np.abs(x) > 0.036)
+    dark = np.clip(sm((-0.205 - y) / 0.018) * sm((z + 0.056) / 0.02 + 0.4), 0, 1)
+    c = np.stack([dark, np.exp(-(r / 0.021) ** 6), np.exp(-((z - ln) / 0.004) ** 2) * (y < -0.125)], 1)
+    save("goathead", v, f, dict(j=j, l=l, c=c))
+
+
+def goatbody():
+    """EP66: the rest of her, 0.72 m at the shoulder, without a head: looking toward -Y, hooves at z = 0. Stored at a quarter of its size."""
+    F = Field((-0.215, -0.50, -0.004), (0.215, 0.56, 1.02), 0.0052)
+    F.add(F.ell((0, 0.000, 0.515), (0.138, 0.255, 0.165)))
+    F.add(F.ell((0, 0.110, 0.470), (0.152, 0.215, 0.150)), 0.05)                                # a hay belly
+    F.add(F.ell((0, 0.300, 0.545), (0.108, 0.140, 0.125)), 0.05)
+    F.add(F.cap((0, -0.170, 0.655), (0, 0.330, 0.640), 0.030, 0.034), 0.05)                      # the line of the back
+    both(lambda s: F.add(F.ell((s * 0.072, -0.185, 0.510), (0.056, 0.092, 0.140)), 0.045))
+    F.add(F.ell((0, -0.245, 0.500), (0.078, 0.075, 0.105)), 0.045)
+    F.add(F.cap((0, -0.220, 0.600), (0, -0.350, 0.835), 0.098, 0.060), 0.05)                     # the neck
+    F.add(F.cap((0, -0.350, 0.835), (0, -0.375, 0.905), 0.058, 0.046), 0.02)
+    F.add(F.cap((0, 0.405, 0.610), (0, 0.492, 0.662), 0.034, 0.016), 0.030)                      # the tail
+    for s in (-1, 1):
+        a = [(s * 0.078, -0.190, 0.440), (s * 0.076, -0.196, 0.262), (s * 0.076, -0.186, 0.092), (s * 0.076, -0.206, 0.040)]
+        F.add(F.cap(a[0], a[1], 0.048, 0.0265), 0.035)
+        F.add(F.ell(a[1], (0.0270, 0.0280, 0.0330)), 0.012)
+        F.add(F.cap(a[1], a[2], 0.0215, 0.0195), 0.012)
+        F.add(F.ell(a[2], (0.0240, 0.0260, 0.0250)), 0.010)
+        F.add(F.cap(a[2], a[3], 0.0205, 0.0235), 0.010)
+        b = [(s * 0.076, 0.290, 0.500), (s * 0.090, 0.225, 0.370), (s * 0.080, 0.365, 0.252), (s * 0.078, 0.338, 0.092), (s * 0.078, 0.316, 0.040)]
+        F.add(F.cap(b[0], b[1], 0.092, 0.056), 0.045)
+        F.add(F.cap(b[1], b[2], 0.050, 0.0270), 0.025)
+        F.add(F.ell(b[2], (0.0230, 0.0330, 0.0320)), 0.012)
+        F.add(F.cap(b[2], b[3], 0.0210, 0.0195), 0.012)
+        F.add(F.ell(b[3], (0.0240, 0.0260, 0.0250)), 0.010)
+        F.add(F.cap(b[3], b[4], 0.0205, 0.0235), 0.010)
+    v, f, n = F.mesh()
+    save("goatbody", v * 0.25, f, {})
+
+
 def save(name, v, f, extra):
     np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
     print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")
