@@ -3244,11 +3244,196 @@ KRATTSET = dict(rake_tap=(rake_tap, 0.60), pot_set=(pot_set, 0.80), broom_in=(br
                 rake_glass=(rake_glass, 0.80), pot_tilt=(pot_tilt, 0.60), kratt_come=(kratt_come, 0.95))
 
 
+# ---------------------------------------------------------------- EP56: a hotel on the south coast of Java
+def bay_day(secs=14.03):
+    """Her room in the morning: long surf below the terrace, silk that moves, two small birds."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = 0.8 * _surf(r, secs, 3.1, 90, 1300) + 0.05 * band(r.normal(size=n), 1800, 6000) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.21 * t + r.uniform(0, 6))) ** 2
+        for _ in range(4):
+            a, hz = r.uniform(0.3, secs - 1.8), r.uniform(2600, 3600)
+            for j in range(int(r.integers(3, 6))):
+                m = int(SR * 0.075)
+                q = np.arange(m) / SR
+                put(x, np.sin(2 * np.pi * (hz * q + 5200 * q * q)) * np.sin(np.pi * q / q[-1]) ** 2, a + 0.13 * j, 0.035)
+        return x
+    return loop(wide(one, (5601, 5602)), 1.0)
+
+
+def bay_night(secs=14.03):
+    """The same sea at night, nearer and heavier."""
+    return loop(wide(lambda r: _surf(r, secs, 2.4, 60, 1100) + 0.35 * _surf(r, secs, 3.7, 40, 260), (5603, 5604)), 1.0)
+
+
+def sea_stops(secs=3.0):
+    """The last wave runs back over the pebbles and takes its own sound with it (silence at 0.62)."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.interp(t, (0, 0.40, 0.58, 0.64, secs), (0.35, 1.0, 0.8, 0.0, 0.0))
+        x = band(r.normal(size=n), 260, 2600) * e
+        for _ in range(60):
+            put(x, modes([(r.uniform(900, 2400), 1.0, 120)], 0.05, 1.0, 0.5, int(r.integers(1 << 30))), r.uniform(0.05, 0.55), 0.18)
+        return x + 0.10 * np.sin(2 * np.pi * 61 * t) * np.interp(t, (0, 0.62, 0.8, secs), (0, 0, 1, 0))
+    return wide(one, (5605, 5606))
+
+
+def wet_dress(secs=5.6):
+    """Many yards of wet silk are pulled up a stone staircase, step by step: a pull every 0.60 s, it slaps, it runs out."""
+    r = np.random.default_rng(5610)
+    n = int(SR * secs)
+    x, t = np.zeros(n), np.arange(n) / SR
+    for k in range(9):
+        at = 0.04 + 0.60 * k + r.uniform(-0.03, 0.03)
+        m = int(SR * 0.52)
+        u = np.arange(m) / m
+        put(x, (band(r.normal(size=m), 380, 2300) + 0.45 * band(r.normal(size=m), 2300, 7000)) * np.sin(np.pi * u ** 0.6) ** 1.5 * (0.7 + 0.3 * np.sin(2 * np.pi * (31 * u + 9 * u * u))), at, r.uniform(0.7, 1.0))
+        q = int(SR * 0.16)
+        v = np.arange(q) / SR
+        put(x, band(r.normal(size=q), 120, 900) * np.exp(-v * 34) * np.minimum(1, v / 0.003), at + 0.40, 1.5 * r.uniform(0.7, 1.1))
+        for _ in range(4):
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(700, 1500)), at + r.uniform(0.3, 0.6), r.uniform(0.10, 0.28))
+    x += 0.20 * _slosh(n, r, 500, 2600, 5) * np.interp(t, (0, 0.5, secs - 0.4, secs), (0.3, 1, 1, 0))
+    return inside(x, secs, 2600, 0.34, 5611)
+
+
+def silk_smooth(secs=2.8):
+    """Two flat hands stroke a silk cover from the middle outwards; again (0.10 and 1.25)."""
+    r = np.random.default_rng(5612)
+    x = np.zeros(int(SR * secs))
+    for at, d in ((0.10, 0.95), (1.25, 1.05)):
+        m = int(SR * d)
+        u = np.arange(m) / m
+        put(x, band(r.normal(size=m), 1500, 7500) * np.sin(np.pi * u) ** 1.4 * (0.85 + 0.15 * np.sin(2 * np.pi * 23 * u)) + 0.3 * band(r.normal(size=m), 250, 900) * np.sin(np.pi * u) ** 2, at)
+    return inside(x, secs, 4200, 0.12, 5613)
+
+
+def sheet_soak(secs=1.8):
+    """A palm goes down on linen, and the linen is full of water (0.10)."""
+    r = np.random.default_rng(5614)
+    x = np.zeros(int(SR * secs))
+    m = int(SR * 0.95)
+    u = np.arange(m) / m
+    put(x, band(r.normal(size=m), 300, 1900) * np.exp(-u * 3.2) * np.minimum(1, u / 0.04) * (0.6 + 0.4 * np.sin(2 * np.pi * (22 * u - 8 * u * u)) ** 2), 0.10)
+    for k in range(26):
+        put(x, _drop(5615 + k, r.uniform(420, 1500), 0.4), 0.14 + 0.95 * r.random() ** 1.3, r.uniform(0.10, 0.42))
+    return inside(x, secs, 3400, 0.12, 5616)
+
+
+def cover_off(secs=2.6):
+    """A big cotton cover slides off a rail (0.02), falls, and six hangers knock together (0.55 on)."""
+    r = np.random.default_rng(5620)
+    x = np.zeros(int(SR * secs))
+    m = int(SR * 0.72)
+    u = np.arange(m) / m
+    put(x, (band(r.normal(size=m), 500, 4200) + 0.8 * band(r.normal(size=m), 110, 500)) * np.interp(u, (0, 0.15, 0.7, 0.85, 1), (0, 0.6, 1.0, 1.3, 0)), 0.02)
+    q = int(SR * 0.30)
+    v = np.arange(q) / SR
+    put(x, band(r.normal(size=q), 70, 620) * np.exp(-v * 17) * np.minimum(1, v / 0.004), 0.66, 1.9)
+    for k in range(15):
+        a = 0.55 + 0.09 * k + r.uniform(-0.03, 0.03)
+        put(x, modes([(r.uniform(2100, 2600), 1.0, 26), (r.uniform(3900, 4700), 0.6, 34), (6400, 0.3, 50)], 0.3, 1.0, 0.25, 5621 + k), a, 0.42 * math_exp(-0.16 * k))
+    return inside(x, secs, 3600, 0.20, 5640)
+
+
+def math_exp(v):
+    return float(np.exp(v))
+
+
+def wave_silk(secs=2.4):
+    """A wave gets up: low water, and over it a rustle, as if it wore something."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.interp(t, (0, 1.5, 2.0, secs), (0.15, 1.0, 0.8, 0)) ** 1.4
+        return (1.3 * band(r.normal(size=n), 45, 420) + 0.40 * band(r.normal(size=n), 1600, 6500) * (0.5 + 0.5 * np.sin(2 * np.pi * (3.1 * t + r.uniform(0, 1)))) ** 1.5) * e
+    return wide(one, (5641, 5642))
+
+
+def queen_knock(secs=3.2):
+    """Three slow, polite knocks on teak (0.04, 0.35, 0.65). Every one of them goes on under the floor, and gold rings answer."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(5650)
+    for k, at in enumerate((0.04, 0.35, 0.65)):
+        put(x, _wood(r, 1.0, 0.86 - 0.02 * k, 0.4), at)
+        put(x, modes([(58, 1.0, 3.2), (87, 0.6, 4.2), (131, 0.25, 6.0)], 2.2, 1.0, 0.0, 5651 + k), at, 0.75)
+        for j in range(3):
+            put(x, modes([(3150 + 260 * j, 1.0, 16), (5230 + 190 * j, 0.6, 22)], 0.4, 1.0, 0.1, 5655 + 3 * k + j), at + 0.012 + 0.021 * j, 0.10)
+    return inside(x, secs, 2300, 0.30, 5660)
+
+
+def _bubbles(r, secs, rate, lo=260, hi=1100):
+    x = np.zeros(int(SR * secs))
+    at = r.uniform(0, 0.2)
+    while at < secs - 0.25:
+        m = int(SR * r.uniform(0.04, 0.12))
+        q = np.arange(m) / SR
+        hz = r.uniform(lo, hi)
+        put(x, np.sin(2 * np.pi * (hz * q + 2600 * q * q)) * np.abs(np.sin(np.pi * q / q[-1])) ** 1.5, at, r.uniform(0.2, 1.0))
+        at += r.exponential(1.0 / rate)
+    return x
+
+
+def air_thick(secs=2.4):
+    """The hall fills with something heavier than air: every other sound goes dull, the ears press (full at 1.5)."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.interp(t, (0, 1.5, 2.2, secs), (0, 1.0, 1.0, 0.0)) ** 2
+        x = band(r.normal(size=n), 35, 190) * e * 1.4 + np.sin(2 * np.pi * np.cumsum(np.interp(t, (0, secs), (92, 47))) / SR) * e * 0.8
+        return x + 0.35 * _bubbles(r, secs, 9, 180, 600) * e
+    return wide(one, (5661, 5662))
+
+
+def under_room(secs=6.03):
+    """A room that is full of sea: pressure, slow water, bubbles, and far off a string of small shells."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = 0.9 * band(r.normal(size=n), 40, 260) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * t + r.uniform(0, 6))) + 0.30 * _bubbles(r, secs, 13)
+        for k in range(7):
+            put(x, modes([(r.uniform(700, 1150), 1.0, 7)], 0.8, 1.0, 0.0, int(r.integers(1 << 30))), r.uniform(0.1, secs - 1.6), 0.07)
+        return x
+    return loop(wide(one, (5663, 5664)), 1.0)
+
+
+def hotel_below(secs=9.03):
+    """Still water at night; from under it, dull, a hotel that is open: the bell on the desk, a trolley, steps, somebody hums."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        y = np.zeros(n)
+        for a in (0.6, 3.9, 4.25, 7.0):
+            put(y, _bell(5670, 1180.0, 1.6), a, 0.9)
+        for k in range(int(secs / 0.52)):
+            put(y, _wood(r, 0.5, 0.55, 0.25), 0.2 + 0.52 * k + r.uniform(-0.02, 0.02), 0.6)
+        y += 0.45 * band(r.normal(size=n), 180, 700) * (0.5 + 0.5 * np.sin(2 * np.pi * 7.3 * t)) * np.interp(t, (0, 2, 4.5, 6, secs), (0.2, 1, 0.2, 0.9, 0.2))
+        f = np.interp(t, np.arange(0, secs + 1, 0.75), np.array([196, 220, 247, 220, 196, 165, 185, 196, 247, 262, 247, 220, 196, 196])[:len(np.arange(0, secs + 1, 0.75))])
+        y += 0.35 * np.sin(2 * np.pi * np.cumsum(f * (1 + 0.006 * np.sin(2 * np.pi * 5.2 * t))) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 1.5 - 1)) ** 0.6
+        y = band(y, 70, 640) * (1 + 0.25 * np.sin(2 * np.pi * 0.7 * t + r.uniform(0, 6)))
+        return y + 0.35 * _lap(r, secs, 1.2) + 0.12 * _bubbles(r, secs, 3)
+    return loop(wide(one, (5665, 5666)), 1.0)
+
+
+def door_seep(secs=3.0):
+    """Water comes out from under a door and finds its way."""
+    r = np.random.default_rng(5680)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = _slosh(n, r, 420, 2400, 9) * np.interp(t, (0, 0.5, 2.2, secs), (0, 1, 0.8, 0)) + 0.5 * _bubbles(r, secs, 16, 500, 1700) * np.interp(t, (0, 0.4, 2.4, secs), (0, 1, 0.7, 0))
+    return inside(x, secs, 3000, 0.25, 5681)
+
+
+QUEENSET = dict(bay_day=(bay_day, 0.60), bay_night=(bay_night, 0.75), sea_stops=(sea_stops, 0.75), wet_dress=(wet_dress, 0.75), silk_smooth=(silk_smooth, 0.50), sheet_soak=(sheet_soak, 0.70), cover_off=(cover_off, 0.80), wave_silk=(wave_silk, 0.85),
+                queen_knock=(queen_knock, 0.90), air_thick=(air_thick, 0.85), under_room=(under_room, 0.75), hotel_below=(hotel_below, 0.70), door_seep=(door_seep, 0.60))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

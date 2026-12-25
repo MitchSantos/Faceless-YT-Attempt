@@ -645,6 +645,26 @@ def khlong(a):
     return grain(vignette(a + np.array([0.003, 0.009, 0.014]), 0.42), 0.027, 9)
 
 
+def kidul(a):
+    """EP56: an old hotel by the sea, cream and teak. Only what is hers has a colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.44, 0, 1) * np.array([0.98, 1.00, 0.88])
+    a = np.clip(a, 0, None) ** 0.87
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    sea = np.clip((a[..., 1:2] - a[..., :1]) / np.maximum(hi, 0.04) * 2.6 - 0.30, 0, 1) * np.clip(hi * 6 - 0.3, 0, 1)
+    m = np.clip(lum * 1.4, 0, 1)
+    tone = np.array([0.94, 0.98, 0.96]) * (1 - m) + np.array([1.03, 1.00, 0.91]) * m
+    a = (lum + (a - lum) * (0.80 + 0.32 * sea)) * (tone * (1 - sea) + sea)
+    a = np.clip(a, 0, None)
+    a = a + 0.20 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.007, 0.007]), 0.40), 0.026, 9)
+
+
 def rehe(a):
     """EP55: blue frost, white snow. The only warm thing for miles is what looks out of the pot."""
     small = a[::8, ::8]

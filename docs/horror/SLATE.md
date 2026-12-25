@@ -745,3 +745,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "What is my work?" "Quick. Give me a job that never ends." Same view from the same pillow as the first picture.
 - **Colour rule**: blue night and white snow; red belongs only to its fire and the three drops.
 - **Comment question**: which job never ends?
+
+## 56 Occupied (story card, told)
+
+- **Folklore**: On the south coast of Java many people revere Nyai Roro Kidul (Ratu Kidul), the Queen of the Southern Sea. Green is her colour, and visitors are asked not to wear green on the beach. A hotel on that coast keeps a room for her, furnished in green, that is not rented out. At Parangkusumo offerings go to the sea for her, and the rulers of Mataram are said to be bound to her since Panembahan Senopati. Sources: [Nyai Roro Kidul](https://en.wikipedia.org/wiki/Nyai_Roro_Kidul), [Digital Journal on the hotel](https://www.digitaljournal.com/life/pelabuhanratu-jakartas-seaside-getaway-with-a-ghost/article/34578), [Futility Closet, "No Vacancy"](https://futilitycloset.com/2010/05/30/no-vacancy-5), [RRI on Parangtritis and Parangkusumo](https://rri.co.id/en/tourism/2954636/parangtritis-beach-yogyakartas-blend-of-nature-and-tradition) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the housekeeper who tells it, the wet sheets, the new manager with the green uniforms, his answer through the door, and the hotel that is only open in the water.
+- **Handled with care**: she is a queen and not a monster. Her face is never shown, she climbs her own stairs and knocks politely on her own door; the one who is wrong is the man who laughs at a house rule. The real hotel and its room number are not named. No great wave, no sea that draws back, nobody is seen to suffer; her hair hangs open and never looks like a veil.
+- **No gore**: he sits up in a room full of sea and looks surprised. Next morning there is a made bed and a name tag.
+- **Hook**: "There's one room in our hotel you can't book." A green door at the end of a cream corridor, and water that comes out from under it.
+- **Fair clues**: the sheets are wet every morning (she does sleep there); the only two rules; "green is hers" just before he orders the uniforms; the lobby bell in the sound of the still water before we see the lit windows.
+- **The turn/The loop**: the bed is made and the housekeeper did not make it: he works for her now. "So now, I knock first." His voice from inside, wet and far away: "Occupied." And that is why you can't book the room.
+- **Colour rule**: cream, teak and brass. Green belongs to her: the door, the silk, the sea, and the jacket he should not have put on.
+- **Comment question**: She knocks. What do you say?
