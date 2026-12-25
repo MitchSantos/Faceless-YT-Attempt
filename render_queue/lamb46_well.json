@@ -1,12 +1,1 @@
-{
- "script": "../lamb/eps/well",
- "overlay": "../lamb/eps/well",
- "frames": 1847,
- "end": 76.97,
- "res": "720x1280",
- "samples": 16,
- "chunks": 18,
- "out": "littlelamb_46_well.mp4",
- "music": "assets/lamb/well_music.mp3",
- "rev": 1
-}
+{"script": "../lamb/eps/well", "overlay": "../lamb/eps/well", "frames": 1847, "end": 76.97, "res": "720x1280", "samples": 16, "chunks": 18, "out": "littlelamb_46_well.mp4", "music": "assets/lamb/well_music.mp3", "rev": 2}
