@@ -6092,11 +6092,186 @@ MARCHESET = dict(street_day=(street_day, 0.45), bare_field=(bare_field, 0.45), m
                  coat_by=(coat_by, 0.70), mitt_out=(mitt_out, 0.55), hand_in=(hand_in, 0.70), two_home=(two_home, 0.70))
 
 
+def _dynamo(r, v, hum=1.0, sand=1.0):
+    """The little generator that rubs against a bicycle tire, and the tire on a sandy path. v: how fast, 1 = 2.8 metres a second, for every sample."""
+    n = len(v)
+    turn = np.cumsum(v * 1.333) / SR                             # turns of the wheel
+    ph = 2 * PI * np.cumsum(232 * v * (1 + 0.007 * np.sin(2 * PI * turn) + 0.003 * np.sin(2 * PI * 3 * turn + 1))) / SR
+    a = np.clip(v, 0, 3) ** 0.8
+    y = a * (0.50 * np.sin(ph) + 0.36 * np.sin(2 * ph + 0.4) + 0.24 * np.sin(3 * ph + 1.1) + 0.12 * np.sin(5 * ph) + 0.07 * np.sin(8 * ph + 2)) * (0.86 + 0.14 * np.sin(2 * PI * turn))
+    y = y + 1.5 * a * band(r.normal(size=n), 900, 2600) * (0.7 + 0.3 * np.sin(ph / 4)) * 0.55
+    w = band(r.normal(size=n), 260, 3000) * 1.2 * np.clip(v, 0, 3) ** 0.9
+    c = np.zeros(n)
+    i = 0
+    while i < n:                                                # grains of sand
+        m = min(n - i, int(SR * 0.006))
+        c[i:i + m] += r.uniform(0.2, 1.0) * r.normal(size=m) * np.exp(-np.arange(m) / SR * 900) * min(1.0, v[i] * 1.3)
+        i += int(SR * r.exponential(1 / (30 + 60 * max(0.02, v[i])))) + 1
+    return hum * y + sand * (0.55 * w + 0.60 * band(c, 700, 7000))
+
+
+def dyn_ride(secs=9.0):
+    """Riding: one steady hum."""
+    r = np.random.default_rng(6901)
+    x = _dynamo(r, np.ones(int(SR * secs)), 0.62, 1.0)
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+def dyn_stop(secs=2.4):
+    """I stop: the hum sinks for 1.2 s and is gone; a last crunch of sand, a chain that settles."""
+    r = np.random.default_rng(6902)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = _dynamo(r, 0.68 * np.clip(1 - t / 1.2, 0, 1), 0.70, 1.0)
+    put(x, _crust(r, 0.55, 0.30), 1.12, 0.6), put(x, _iron(r, 0.10, 0.4, 1.5), 1.30), put(x, _iron(r, 0.05, 0.3, 1.8), 1.46)
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+def dyn_start(secs=3.2):
+    """And off again: from nothing to full in one second."""
+    r = np.random.default_rng(6903)
+    t = np.arange(int(SR * secs)) / SR
+    x = _dynamo(r, 0.96 * np.clip(t / 1.0, 0, 1), 0.66, 1.0)
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+def dyn_spin(secs=5.0):
+    """A wheel held up and spun by hand: three slaps of a palm on rubber, 0.62 s apart from 0.02, and the hum climbs a step each time."""
+    r = np.random.default_rng(6904)
+    t = np.arange(int(SR * secs)) / SR
+    v = np.zeros(len(t))
+    for i in range(3):
+        z = t - 0.02 - 0.62 * i
+        k = np.clip(z / 0.30, 0, 1)
+        v += np.where(z > 0, np.clip(1 - 0.16 * z, 0, 1) * k * k * (3 - 2 * k), 0)
+    x = _dynamo(r, 0.42 * v, 0.85, 0.0)
+    for i in range(3):
+        at = 0.02 + 0.62 * i
+        put(x, modes([(150, 1.0, 26), (320, 0.6, 38), (690, 0.25, 60)], 0.3, 0.8, 0.5, 6905 + i), at)
+        m = int(SR * 0.24)
+        q = np.arange(m) / m
+        put(x, 1.6 * band(r.normal(size=m), 500, 3200) * np.sin(PI * q) ** 1.5 * 0.5, at + 0.01)
+    k = 0
+    turns = np.cumsum(0.42 * v * 1.333) / SR
+    for i in range(1, len(t)):                                  # a spoke reflector ticks by
+        if int(turns[i] * 3) > k:
+            k = int(turns[i] * 3)
+            put(x, _iron(r, 0.05, 0.12, 2.6), i / SR)
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+def _hummer(r, secs, hz, late=0.0):
+    """Somebody hums with her mouth shut."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = hz * (1 + 0.0045 * np.sin(2 * PI * 4.7 * t + r.uniform(0, 6)) * np.clip((t - late - 0.8) / 1.2, 0, 1) + 0.004 * np.interp(t, np.linspace(0, secs, 9), r.uniform(-1, 1, 9)) - 0.020 * np.exp(-np.clip(t - late, 0, 99) * 5))
+    ph = 2 * PI * np.cumsum(f) / SR
+    y = sum(g * np.sin(k * ph + 0.7 * k) for k, g in ((1, 1.0), (2, 0.42), (3, 0.16), (4, 0.05), (5, 0.03)))
+    y = y + 0.10 * band(r.normal(size=n), hz * 0.8, hz * 3.0)
+    e = np.clip((t - late) / 0.9, 0, 1) * np.clip((secs - t) / 1.2, 0, 1)
+    return y * e * e * (3 - 2 * e) * (0.86 + 0.14 * np.sin(2 * PI * 0.23 * t + r.uniform(0, 6)))
+
+
+def fog_hum(secs=11.0):
+    """Three women hum the note of my dynamo, one after the other: the note, a third over it, a fourth under it."""
+    r = np.random.default_rng(6911)
+    x = [_hummer(r, secs - 2.0, hz, late) for hz, late in ((232.0, 0.0), (276.0, 0.7), (174.0, 1.3))]
+    m = int(SR * secs)
+    out = np.zeros((m, 2))
+    for y, (a, b) in zip(x, ((0.8, 0.8), (0.45, 1.0), (1.0, 0.45))):
+        w = room(np.concatenate([y, np.zeros(m - len(y))]), 2.2, 1500, 0.55, 6912)[:m]
+        out += w * np.array([a, b])[None]
+    return out
+
+
+def fog_rise(secs=5.0):
+    """Fog comes up out of a hill: a long breath without a mouth, and something in it that is nearly a voice. It is fullest at 2.0."""
+    r = np.random.default_rng(6913)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 2.0, 3.0, secs), (0, 1, 0.7, 0)) ** 1.4
+    x = 1.6 * band(r.normal(size=n), 160, 520) + 0.9 * band(r.normal(size=n), 700, 1300) * (0.6 + 0.4 * np.sin(2 * PI * 0.6 * t)) + 0.35 * band(r.normal(size=n), 2400, 6000)
+    x = x * e
+    for hz in (174.0, 232.0):
+        x = x + 0.16 * _hummer(r, secs, hz, 0.8)[:n]
+    return room(x, 2.4, 1800, 0.45, 6914)[:n]
+
+
+def heath_fog(secs=13.03):
+    """A heath at night in fog: nearly nothing. A little air low down, dry heather, a drop now and then. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.5))
+        g = _gust(r, n, 0.35)
+        x = 1.2 * band(r.normal(size=n), 70, 330) * g + 0.16 * band(r.normal(size=n), 1900, 5200) * g ** 2
+        for k in range(5):
+            put(x, 0.10 * modes([(r.uniform(900, 1500), 1.0, 34), (r.uniform(2000, 2900), 0.4, 60)], 0.2, 1.0, 0.1, int(r.integers(9999))), r.uniform(0.5, secs))
+        return x
+    y = np.stack([one(np.random.default_rng(6915)), one(np.random.default_rng(6916))], 1)
+    return loop(y, 1.5)
+
+
+def gate_kick(secs=3.2):
+    """A boot against a field gate: the kick at 0.02, the iron latch jumps, the hinges complain and it swings away."""
+    r = np.random.default_rng(6917)
+    x = np.zeros(int(SR * secs))
+    put(x, 2.2 * _thud(r, 1.0, 0.4), 0.02), put(x, _wood(r, 1.1, 0.75, 0.4), 0.022), put(x, _wood(r, 0.5, 1.2, 0.3), 0.075)
+    for k, (at, g) in enumerate(((0.05, 0.8), (0.13, 0.45), (0.24, 0.25), (0.40, 0.12))):
+        put(x, _iron(r, g, 0.7, 1.15 + 0.12 * k), at)
+    put(x, _hinge(r, 1.25, 230, 360, 0.42), 0.20), put(x, _hinge(r, 0.7, 330, 250, 0.22), 1.50)
+    put(x, _wood(r, 0.35, 0.8, 0.3), 2.10)
+    return np.stack([x, np.roll(x, 60)], 1) * 0.8 + room(x, 1.4, 1500, 0.25, 6918)[:len(x)] * 0.3
+
+
+def bike_set(secs=1.6):
+    """A bicycle put against a wall indoors: the handlebar knocks at 0.02, spokes and chain answer, the bell gives half a ring."""
+    r = np.random.default_rng(6919)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 0.8, 1.1, 0.3), 0.02), put(x, _iron(r, 0.35, 0.5, 1.5), 0.03)
+    for k in range(6):
+        put(x, _iron(r, 0.16 * 0.75 ** k, 0.25, r.uniform(1.8, 2.8)), 0.06 + 0.055 * k)
+    put(x, _bell(6920, 2350.0, 1.2, 1.0) * 0.10, 0.05)
+    return inside(x, 0.8, 3600, 0.40, 6921)
+
+
+def rink_air(secs=9.03):
+    """An ice rink at the end of practice: a big cold hall, blades that scratch, a puck against the boards. Loop."""
+    r = np.random.default_rng(6922)
+    n = int(SR * (secs + 1.5))
+    x = 0.30 * band(r.normal(size=n), 80, 260)
+    y = np.zeros(n)
+    for k in range(16):
+        m = int(SR * r.uniform(0.22, 0.46))
+        q = np.arange(m) / m
+        put(y, r.uniform(0.35, 1.0) * band(r.normal(size=m), 2300, 8200) * np.abs(np.sin(PI * q ** 0.7)) ** 1.4, 0.3 + 0.60 * k + r.uniform(-0.08, 0.08))
+    for at, g in ((1.9, 0.7), (4.8, 1.0), (4.98, 0.4), (7.7, 0.6)):
+        put(y, _wood(r, g * 1.6, 0.8, 0.4), at)
+    w = room(y, 2.6, 2600, 0.62, 6923)[:n]
+    return loop(np.stack([x, np.roll(x, 900)], 1) + w, 1.5)
+
+
+def skates_run(secs=4.2):
+    """I run through heather with two skates on my back: a step every 0.30 s from 0.02, dry stalks, steel on steel."""
+    r = np.random.default_rng(6924)
+    x = np.zeros(int(SR * (secs + 0.6)))
+    for i in range(int(secs / 0.30)):
+        at = 0.02 + 0.30 * i
+        put(x, 1.3 * _thud(r, 0.9, 0.22), at)
+        m = int(SR * 0.22)
+        put(x, 1.1 * band(r.normal(size=m), 1300, 7000) * np.exp(-np.arange(m) / SR * 15), at + 0.01)
+        put(x, _iron(r, 0.10 + 0.05 * (i % 2), 0.22, 2.0 + 0.3 * (i % 2)), at + 0.10)
+    x = x[:int(SR * secs)]
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+WITTESET = dict(dyn_ride=(dyn_ride, 0.60), dyn_stop=(dyn_stop, 0.65), dyn_start=(dyn_start, 0.62), dyn_spin=(dyn_spin, 0.80), fog_hum=(fog_hum, 0.60), fog_rise=(fog_rise, 0.65), heath_fog=(heath_fog, 0.45), gate_kick=(gate_kick, 0.88),
+                bike_set=(bike_set, 0.75), rink_air=(rink_air, 0.55), skates_run=(skates_run, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

@@ -929,3 +929,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** "Okay. You can take it off now." "Take what off?" The last picture is framed exactly like the first one: a red face. This one is not paper.
 - **Colour rule:** red belongs to Ollie and to him, to nobody and nothing else in the whole city.
 - **Comment question:** "When did you notice it wasn't my brother?"
+
+## 69 My Bike Light Only Works When I'm Moving (story card, decision)
+
+- **Folklore:** the witte wieven of the eastern Netherlands (Drenthe, Overijssel, Gelderland): women of mist who belong to old burial mounds and hollows. "Witte" is read both as "white" and as "wise"; many retellings see them as the spirits of wise women. They often come in threes. Near Barchem there is a hollow called the Wittewijvenkuil where three of them are said to live. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Witte_Wieven), [IamExpat](https://www.iamexpat.nl/lifestyle/lifestyle-news/dutch-folklore-witte-wieven), [Transparent Language](https://blogs.transparent.com/dutch/what-are-witte-wieven/), [Gods and Monsters](https://godsandmonsters.info/witte-wieven/). All of these were read as search summaries only; the pages themselves could not be opened from here.
+- **Ours:** the bike light with a dynamo, that the women stay behind a light, the boy with the flat tire, the gate, the coach's advice, and that they follow somebody home. In the tradition they are not simply evil: some tales have them help people.
+- **Handled with care:** the dead in the mound are shown at rest, with a bowl and a string of amber, nothing else. The women are calm; long braids, linen dresses, bare heads. No hoods and no veils.
+- **No gore:** they come closer, the picture goes black.
+- **Hook:** a boy rides towards us through the fog. He stops, the light dies, and three women stand behind him. "My bike light only works when I'm moving. So in the fog, you don't stop."
+- **Choice 1:** a boy next to the path has a flat tire. WHAT DO YOU DO? A "STOP", B "KEEP RIDING". B is right. After A my light goes out. His didn't.
+- **Choice 2:** THE GATE IS SHUT. A "RUN", B "SPIN THE WHEEL". B is right. After A I run in a circle in the fog, and there he is again: "Did you find a pump?"
+- **Fair clues:** the first sentence is the rule for both questions; the boy's light is on although his bike stands still, and one can see it before the question; his light is cold, mine is warm; "they'll stay behind it", said by the coach.
+- **The turn:** "He was standing still. And his light was on."
+- **The end:** the bike is in the hall, the door is locked, the light goes out. "And Coach was right. They stayed behind it. All the way home." In bed: "My bike light only works when it's moving." From the hall: "Don't stop." The last picture, three women behind a bike, is the end of the first shot.
+- **Colour rule:** the only warm light is my lamp. Everything that belongs to the fog is cold, except the amber.
+- **Comment question:** "When did you notice his light was on?"

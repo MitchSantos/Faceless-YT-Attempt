@@ -20,6 +20,7 @@ import detail as D
 import eire as E
 import gogae as GG
 import hag as H
+import hameln as HA
 import hunan as HU
 import khlong as KH
 import machi as MA
@@ -110,6 +111,34 @@ def soil():
     return m
 
 
+def strata():
+    """A cut through a hill: turf, grey bleached sand, a rusty band, yellow sand. The mesh carries `deep` in metres."""
+    m = D.mat("ht_strata", (0.30, 0.25, 0.18), 1.0, (0.21, 0.17, 0.12), 2.2, 0.8)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    src = p.inputs["Base Color"].links[0].from_socket
+    at, ns, ad, mr, rp, mx = (nt.nodes.new("ShaderNode" + k) for k in ("Attribute", "TexNoise", "Math", "MapRange", "ValToRGB", "MixRGB"))
+    at.attribute_name = "deep"
+    ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value = 2.6, 7
+    ad.operation = "MULTIPLY_ADD"
+    ad.inputs[1].default_value = 0.34
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.17, 1.77
+    e = rp.color_ramp.elements
+    e[0].position, e[0].color, e[1].position, e[1].color = 0.0, (0.022, 0.018, 0.014, 1), 1.0, (0.250, 0.180, 0.100, 1)
+    for q, c in ((0.085, (0.030, 0.024, 0.018, 1)), (0.115, (0.205, 0.195, 0.178, 1)), (0.215, (0.170, 0.158, 0.140, 1)), (0.245, (0.040, 0.026, 0.018, 1)), (0.300, (0.165, 0.080, 0.034, 1)), (0.42, (0.265, 0.185, 0.098, 1))):
+        k = e.new(q)
+        k.color = c
+    nt.links.new(nt.nodes["Texture Coordinate"].outputs["Object"], ns.inputs["Vector"]), nt.links.new(ns.outputs["Fac"], ad.inputs[0]), nt.links.new(at.outputs["Fac"], ad.inputs[2])
+    nt.links.new(ad.outputs[0], mr.inputs["Value"]), nt.links.new(mr.outputs["Result"], rp.inputs[0])
+    mx.blend_type = "MULTIPLY"
+    mx.inputs[0].default_value = 0.55
+    nt.links.new(rp.outputs[0], mx.inputs[1]), nt.links.new(src, mx.inputs[2])
+    g = nt.nodes.new("ShaderNodeGamma")
+    g.inputs[1].default_value = 0.72
+    nt.links.new(mx.outputs[0], g.inputs[0]), nt.links.new(g.outputs[0], p.inputs["Base Color"])
+    return m
+
+
 def ghost(name, col, e=0.10, z0=0.05, z1=0.95, edge=1.7, noisy=0.55):
     """Fog that has the shape of somebody: no hard edge, nothing below the knees. Returns (material, how much of it, z0, z1)."""
     m = bpy.data.materials.new(name)
@@ -178,9 +207,16 @@ def mats():
         chr_=BI._metal(n("ht_chr", (0.56, 0.58, 0.60), 0.22), 0.92), alu=BI._metal(n("ht_alu", (0.38, 0.40, 0.42), 0.42, (0.30, 0.31, 0.33), 30, 0.05), 0.8), sadl=g(n("ht_sadl", (0.036, 0.030, 0.026), 0.5, (0.050, 0.042, 0.036), 50, 0.1), 0.45, 0.4),
         redr=g(n("ht_redr", (0.42, 0.020, 0.016), 0.2), 0.18, 0.6), gatew=n("ht_gatew", (0.62, 0.63, 0.60), 0.72, (0.40, 0.41, 0.38), 3.2, 0.35), postw=n("ht_postw", (0.200, 0.180, 0.155), 0.95, (0.115, 0.102, 0.088), 5, 0.6),
         jackn=j("ht_jackn", (0.045, 0.085, 0.120), (0.034, 0.066, 0.094)), jackg=j("ht_jackg", (0.250, 0.262, 0.262), (0.200, 0.212, 0.212)), jackc=j("ht_jackc", (0.040, 0.046, 0.060), (0.030, 0.034, 0.046)),
-        capk=n("ht_capk", (0.105, 0.130, 0.150), 0.95, (0.070, 0.088, 0.104), 210, 0.3), capc=n("ht_capc", (0.052, 0.074, 0.110), 0.95, (0.036, 0.052, 0.080), 210, 0.3), blondh=n("ht_blond", (0.420, 0.320, 0.170), 0.6, (0.330, 0.245, 0.125), 420, 0.05),
+        capk=n("ht_capk", (0.105, 0.130, 0.150), 0.95, (0.070, 0.088, 0.104), 210, 0.3), capc=n("ht_capc", (0.052, 0.074, 0.110), 0.95, (0.036, 0.052, 0.080), 210, 0.3), blondh=n("ht_blond", (0.330, 0.250, 0.140), 0.6, (0.245, 0.180, 0.096), 420, 0.05),
         brownk=n("ht_brownk", (0.115, 0.068, 0.038), 0.6, (0.082, 0.048, 0.027), 420, 0.05), greyk=n("ht_greyk", (0.150, 0.145, 0.138), 0.7, (0.090, 0.086, 0.082), 420, 0.05), amberb=g(n("ht_amber", (0.62, 0.235, 0.030), 0.18, (0.44, 0.140, 0.016), 60, 0.02), 0.14, 0.7))
     m["myskin"] = n("ht_myskin", (0.640, 0.440, 0.335), 0.5, (0.560, 0.370, 0.275), 26, 0.06)
+    m["trailm"] = n("ht_trail", (0.330, 0.350, 0.340), 1.0, (0.240, 0.255, 0.250), 3, 0.2)
+    m.update(rkyard=n("ht_yard", (0.250, 0.262, 0.270), 0.9, (0.150, 0.158, 0.166), 1.3, 0.5), rkwood=n("ht_rkwood", (0.062, 0.100, 0.112), 0.75, (0.040, 0.068, 0.078), 6, 0.35), rkdoor=g(n("ht_rkdoor", (0.040, 0.066, 0.092), 0.5, (0.030, 0.050, 0.072), 7, 0.2), 0.45, 0.4), rkroof=n("ht_rkroof", (0.060, 0.062, 0.066), 0.95, (0.040, 0.041, 0.044), 9, 0.4),
+             rksnow=n("ht_rksnow", (0.60, 0.64, 0.68), 0.8, (0.50, 0.54, 0.58), 5, 0.3), mdsoil=strata(), mddark=n("ht_mddark", (0.050, 0.042, 0.034), 1.0, (0.030, 0.025, 0.020), 5, 0.6), mdstone=n("ht_mdstone", (0.270, 0.262, 0.250), 0.92, (0.160, 0.152, 0.142), 3.4, 0.6), mdpot=n("ht_mdpot", (0.300, 0.165, 0.092), 0.85, (0.200, 0.105, 0.060), 14, 0.35),
+             hsbrick=BZ.blocks("ht_hsbrick", (0.200, 0.090, 0.060), (0.130, 0.058, 0.042), (0.25, 0.235, 0.21), 0.22, 0.066, 0.4, False, 0.010), hsthat=n("ht_hsthat", (0.150, 0.132, 0.098), 1.0, (0.090, 0.078, 0.058), 16, 0.6), hdoor=g(n("ht_hdoor", (0.028, 0.088, 0.066), 0.35, (0.022, 0.070, 0.054), 5, 0.1), 0.32, 0.5),
+             hltile=Q.tiles("ht_hltile", (0.050, 0.052, 0.056), (0.50, 0.49, 0.45), 0.245, 0.24), hlceil=n("ht_hlceil", (0.42, 0.40, 0.36), 0.9), hlwall=n("ht_hlwall", (0.300, 0.310, 0.275), 0.9, (0.260, 0.270, 0.240), 2.2, 0.12), hlwain=g(n("ht_hlwain", (0.42, 0.42, 0.38), 0.5, (0.36, 0.36, 0.32), 3, 0.1), 0.45, 0.4), hlpane=n("ht_hlpane", (0.030, 0.045, 0.055), 0.15),
+             hlc0=n("ht_hlc0", (0.150, 0.110, 0.066), 0.95, (0.105, 0.076, 0.046), 210, 0.2), hlc1=n("ht_hlc1", (0.056, 0.070, 0.088), 0.9, (0.040, 0.050, 0.064), 210, 0.2), hlc2=n("ht_hlc2", (0.105, 0.045, 0.040), 0.95, (0.076, 0.032, 0.030), 210, 0.2), hlwood=n("ht_hlwood", (0.180, 0.110, 0.062), 0.55, (0.115, 0.068, 0.038), 7, 0.15), hlrun=n("ht_hlrun", (0.095, 0.050, 0.044), 1.0, (0.060, 0.034, 0.032), 260, 0.4), hlmat=n("ht_hlmat", (0.120, 0.092, 0.058), 1.0, (0.076, 0.058, 0.038), 300, 0.7),
+             rmwall=n("ht_rmwall", (0.150, 0.180, 0.200), 0.9, (0.130, 0.158, 0.176), 2.5, 0.1), rmsheet=n("ht_rmsheet", (0.52, 0.52, 0.50), 0.9), rmquilt=n("ht_rmquilt", (0.110, 0.140, 0.170), 0.95, (0.080, 0.104, 0.130), 260, 0.25))
     m["dnail"] = n("ht_nail", (0.700, 0.500, 0.420), 0.35)
     for q in m.values():
         if hasattr(q, "node_tree") and q.use_nodes and q.name.startswith("ht_"):
@@ -399,10 +435,11 @@ class Bike:
         d = (self.Sm.to_3x3() @ V3((0, 1, -0.085))).normalized()
         self.dir = d
         on = max(0.0, on)
-        self.lk.inputs["Emission Strength"].default_value = 11.0 * on * glow
+        self.lk.inputs["Emission Strength"].default_value = 5.5 * on * glow
         self.li.energy = e * on
         self.lo.matrix_world = tr(self.eye) @ d.to_track_quat("-Z", "Y").to_matrix().to_4x4()
-        self.halo(self.eye + d * 0.01, cam, 0.42, 1.5 * on * glow)
+        far = (V3(cam) - self.eye).length
+        self.halo(self.eye + d * 0.01, cam, 0.10 + 0.13 * min(far, 6.0) ** 0.8, (0.45 + 0.50 * min(1.0, far / 5.0)) * on * glow)
         for (o, k), q in zip(self.cones, (0.30, 0.50)):
             o.hide_render = o.hide_viewport = on * beam < 0.01
             k.default_value = q * on * beam
@@ -594,15 +631,30 @@ class Fog:
 
 
 # ---------------------------------------------------------------- people
+def youth(v, k=1.0):
+    """The clay head of a grown man, made fourteen: full cheeks, a short narrow jaw, a small nose, bigger eyes sockets left alone."""
+    z = v[:, 2].copy()
+    low = np.clip((-0.004 - z) / 0.075, 0, 1) * np.clip((z + 0.160) / 0.030, 0, 1)
+    v[:, 0] *= 1 - 0.150 * k * low * np.clip((0.050 - v[:, 1]) / 0.060, 0, 1)
+    v[:, 2] = np.where(z > -0.118, 0.007 + (z - 0.007) * np.where(z < 0.007, 1 - 0.105 * k, 1.0), z + 0.0131 * k)
+    for at, by, q in (((0.050, -0.052, -0.026), (0.0040, -0.0062, 0.0), 0.022), ((0.040, -0.066, -0.052), (0.0050, -0.0068, 0.0), 0.019), ((0.058, -0.022, -0.052), (0.0040, -0.0020, 0.0), 0.022), ((0.052, -0.066, 0.000), (-0.0010, 0.0030, 0.0), 0.014),
+                      ((0.0, -0.106, -0.018), (0.0, 0.0065, 0.0030), 0.013), ((0.012, -0.098, -0.022), (-0.0014, 0.0020, 0.001), 0.009), ((0.026, -0.074, -0.082), (-0.0010, 0.0010, 0.003), 0.018)):
+        v = SO.bump(v, at, tuple(k * c for c in by), q)
+    return v
+
+
 class Mens(BT.Homem):
     """Somebody in a padded jacket. cap: a knitted hat of that material, else his own short hair."""
 
-    def __init__(self, m, name, k, skin, jack, trous, hair, warp=(), cap=None, pack=None, beard=0, seed=21, shoe="shoe_"):
+    def __init__(self, m, name, k, skin, jack, trous, hair, warp=(), cap=None, pack=None, beard=0, seed=21, shoe="sadl", big=1.0, young=0.0):
+        self.big = big
         was, BT.Cabeca = BT.Cabeca, GG.NaHead
+        old = SO.warped
+        SO.warped = lambda fn, cls, *a: old(lambda v: youth(fn(v), young) if young else fn(v), cls, *a)
         try:
             super().__init__(dict(m, leath=m[shoe]), name, k, skin, jack, trous, hair, "deacon", warp, beard=beard, seed=seed)
         finally:
-            BT.Cabeca = was
+            BT.Cabeca, SO.warped = was, old
         g = self.g
         for o in list(fam(g.root)):
             if o.name.startswith(("l_coat", "l_button", "l_pocket", "l_collar", name + "_sh")):
@@ -615,8 +667,8 @@ class Mens(BT.Homem):
             rows.append((z, f(z, 1) * q, f(z, 2) * q, f(z, 3)))
         TI._loft(name + "_puff", rows, m[jack], g.root, 90, 0.9, 0.018, 5)
         for s in (-1, 1):
-            D.loft(name + "_shp", [[(s * 0.164 + 0.068 * S(PI * j / 12) * C(a), 0.004 + 0.070 * S(PI * j / 12) * S(a), g.zs - 0.066 - 0.060 * C(PI * j / 12)) for a in [2 * PI * i / 32 for i in range(32)]] for j in range(1, 12)], m[jack], g.root)
-        D.loft(name + "_col", [[(C(a) * q, 0.008 + S(a) * q * 0.98, z) for a in [2 * PI * i / 48 for i in range(48)]] for q, z in ((0.078, 1.262), (0.098, 1.285), (0.096, 1.318), (0.093, 1.350), (0.088, 1.364), (0.080, 1.364), (0.076, 1.300))], m[jack], g.root, cap=False)
+            D.loft(name + "_shp", [[(s * 0.158 + 0.066 * S(PI * j / 12) * C(a), 0.004 + 0.074 * S(PI * j / 12) * S(a), g.zs - 0.070 - 0.066 * C(PI * j / 12)) for a in [2 * PI * i / 32 for i in range(32)]] for j in range(1, 12)], m[jack], g.root)
+        D.loft(name + "_col", [[(C(a) * q, 0.008 + S(a) * q * 0.98, z) for a in [2 * PI * i / 48 for i in range(48)]] for q, z in ((0.078, 1.262), (0.097, 1.284), (0.100, 1.300), (0.094, 1.313), (0.098, 1.328), (0.092, 1.342), (0.084, 1.346), (0.076, 1.336), (0.074, 1.290))], m[jack], g.root, cap=False)
         D.tube(name + "_zip", [V3((0, f(z, 3) - f(z, 2) - 0.006, z)) for z in np.linspace(0.79, 1.27, 14)], 0.0035, m["alu"], g.root)
         self.bag = []
         if pack:
@@ -631,6 +683,7 @@ class Mens(BT.Homem):
                     D.tube(name + "_tubes", [V3((x, 0, 0.002)), V3((x, 0, -0.042))], 0.009, m["alu"], e)
                 self.bag += [o for o in fam(e) if o.type != "EMPTY"]
         self.capo = []
+        self.tt = [o for o in fam(self.h.root) if "_teeth" in o.name]
         if cap:
             hd = self.h.head
             on = lambda a, e_, q: tuple(self.h.on((S(a) * C(e_), -C(a) * C(e_), S(e_)), q))    # noqa: E731
@@ -655,23 +708,43 @@ class Mens(BT.Homem):
 
     def pose(self, M, face=None, **kw):
         super().pose(M, face, None, **kw)
+        for o in self.tt:
+            o.hide_render = (face or {}).get("jaw", 0.0) < 0.18
+        if self.big != 1.0:                                     # a boy's head is large for his body
+            self.h.root.matrix_world = self.g.T @ tr(self.at + V3((0, -0.004, 0.150 * (self.big - 1)))) @ Matrix.Scale(self.big, 4)
+            bpy.context.view_layer.update()
+            self.eye = self.h.head.matrix_world @ V3((0, -0.085, 0.007))
 
-    def ride(self, bk, t=0.0, lean=0.30, face=None, nod=0.0, turn=0.0):
-        """He sits on that bike and pedals: hands on the grips, feet on the pedals."""
+    def ride(self, bk, t=0.0, lean=0.30, face=None, nod=0.0, turn=0.0, down=0.0, tilt=0.0):
+        """He sits on that bike and pedals: hands on the grips, feet on the pedals. down 1: he has slid off the saddle and stands over it, both feet on the ground."""
         k = self.k
-        zh, ys = 0.905, -0.165                                  # his hips
+        zh, ys = 0.905 - 0.175 * down, -0.165 + 0.215 * down    # his hips
+        lean = lean * (1 - 0.45 * down)
         M = bk.M @ tr((0, ys, zh - 0.775 * k)) @ rot(PI, 4, "Z")
         Mi = M.inverted()
         ft = []
         for s in (-1, 1):                                       # his right foot (-x of his own frame) is on the bike's right pedal (+X)
             p = Mi @ bk.pedal(-s)
-            ft.append((p.x / k + 0.0, p.y / k - 0.01, p.z / k + 0.022, 0.10 + 0.22 * S(bk.a + (0 if s > 0 else PI))))
+            g_ = (s * 0.170, -0.030 + 0.05 * s, -(zh - 0.775 * k) / k + 0.004, 0.0)
+            q = (p.x / k + 0.0, p.y / k - 0.01, p.z / k + 0.022, 0.10 + 0.22 * S(bk.a + (0 if s > 0 else PI)))
+            ft.append(tuple(a + (b - a) * down for a, b in zip(q, g_)))
         hs = []
         for s in (-1, 1):
             p, d = bk.hand(-s)
             # s = -1: his right hand, at the bike's right grip
-            hs.append(clasp_(self.g.hands[0 if s < 0 else 1], p, d, bk.M.to_3x3() @ V3((-s * 0.12, 0.62, -0.10)), 1 if s > 0 else -1))
-        self.pose(M, face, lean=lean, feet=tuple(ft), hands=tuple(hs), hint=(0.80, 0.30, -0.75), nod=nod - lean * 0.55, turn=turn, drop=0.0, knees=(0.03, 0.03))
+            hs.append(hold_(self.g.hands[0 if s < 0 else 1], p, d, bk.M.to_3x3() @ V3((s * 0.20, 0.55, -0.80)), s < 0))
+        self.pose(M, face, lean=lean, feet=tuple(ft), hands=tuple(hs), hint=(0.80, 0.30, -0.75), nod=nod - lean * 0.55, turn=turn, tilt=tilt, drop=0.0, knees=(0.03, 0.03))
+
+
+def hold_(h, G, thumb, d, right, most=0.50, curl=(0.96, 1.0, 1.04, 1.08), th=0.80):
+    """A hand closed round something that runs along `thumb` (that is where its thumb points) through G; the forearm comes in along d."""
+    T_, d = V3(thumb).normalized(), V3(d).normalized()
+    c = d.dot(T_)
+    F0 = (d - T_ * c).normalized()
+    n = T_.cross(F0) * (1 if right else -1)
+    F = (F0 + T_ * max(-most, min(most, c / max(0.2, math.sqrt(max(0.0, 1 - c * c)))))).normalized()
+    h.set(curl, th)
+    return B.grip(V3(G) - F * 0.066 - n * 0.022, F, n)
 
 
 def clasp_(h, G, A_, out, s, k=1.0):
@@ -685,19 +758,19 @@ CO_W = (((0.0, -0.105, -0.030), (0, -0.002, 0.0), 0.016), ((0.045, -0.060, -0.08
 
 def ik(m):
     """Me, fourteen: a dark blue jacket, a grey hat with a bobble, skates on my backpack."""
-    return Mens(m, "ik", 0.93, (0.640, 0.440, 0.335), "jackn", "jeang", "brownk", ME_W, cap="capk", pack="jackc")
+    return Mens(m, "ik", 0.93, (0.640, 0.440, 0.335), "jackn", "jeang", "brownk", ME_W, cap="capk", pack="jackc", big=1.17, young=1.0)
 
 
 def coach(m):
     """He has been standing next to ice for thirty years."""
-    return Mens(m, "co", 1.10, (0.275, 0.158, 0.098), "jackc", "jackc", "greyk", CO_W, cap="capc", beard=2600, seed=8)
+    return Mens(m, "co", 1.10, (0.275, 0.158, 0.098), "jackc", "jackc", "greyk", CO_W, cap="capc", beard=1700, seed=8)
 
 
 class Lad(Mens):
     """The boy with the flat tire. gone(0..1, height): he goes to fog from the feet up."""
 
     def __init__(self, m):
-        super().__init__(m, "la", 0.95, (0.610, 0.430, 0.340), "jackg", "jeang", "blondh", LAD_W, seed=5)
+        super().__init__(m, "la", 0.95, (0.610, 0.430, 0.340), "jackg", "jeang", "blondh", LAD_W, seed=5, big=1.17, young=0.85)
         self.k_ = melt(self.objs())
 
     def gone(self, k=0.0, z=0.6):
@@ -730,7 +803,7 @@ class WiefHead(KH.NakHead):
         self.bun = V3(self.on((0, 0.80, 0.60), 0.012))
         self.hair = []
         rows = []
-        edge = lambda a: np.interp(abs(a), (0, 0.18, 0.55, 0.95, 1.30, 1.7, 3.15), (0.98, 0.86, 0.60, 0.22, -0.18, -0.50, -0.62))    # noqa: E731
+        edge = lambda a: np.interp(abs(a), (0, 0.18, 0.55, 0.95, 1.30, 1.7, 3.15), (0.80, 0.69, 0.47, 0.12, -0.24, -0.50, -0.62))    # noqa: E731
         az = np.linspace(-PI, PI, 150)[:-1]
         for j in range(26):
             u = j / 25
@@ -744,49 +817,57 @@ class WiefHead(KH.NakHead):
 
 
 class Wief(KH.Nak):
-    """One of the three: a long linen dress, amber round her neck, loose pale hair; below the knees she is only fog. be(k) how much of her there is; flow(t, wind)."""
-    HEAD = WiefHead
+    """One of the three: a long linen dress, amber round her neck, two long pale braids; below the knees she is only fog. be(k) how much of her there is; flow(t, wind)."""
+    HEAD, FACE = WiefHead, staticmethod(lambda v: v)
 
     def __init__(self, m, name, seed=1, amber=True):
         self.K, self.Z = [], []
-        col = dict(nskin=((0.50, 0.55, 0.55), 0.085, 2.6, 0.18), blouse=((0.46, 0.52, 0.52), 0.080, 1.9, 0.42), nhair=((0.60, 0.64, 0.62), 0.090, 1.5, 0.40), eyew=((0.42, 0.46, 0.46), 0.05, 6.0, 0.0), iris=((0.055, 0.075, 0.080), 0.0, 6.0, 0.0), pupil=((0.006, 0.008, 0.010), 0.0, 6.0, 0.0), lash=((0.10, 0.12, 0.12), 0.0, 6.0, 0.0))
+        col = dict(nskin=((0.34, 0.350, 0.320), 0.040, 7.0, 0.0), blouse=((0.235, 0.280, 0.285), 0.040, 1.9, 0.45), nhair=((0.250, 0.192, 0.112), 0.020, 3.0, 0.12), eyew=((0.42, 0.46, 0.46), 0.05, 6.0, 0.0), iris=((0.055, 0.075, 0.080), 0.0, 6.0, 0.0), pupil=((0.006, 0.008, 0.010), 0.0, 6.0, 0.0), lash=((0.10, 0.12, 0.12), 0.0, 6.0, 0.0))
         q = dict(m)
         for k, (c, e, ed, no) in col.items():
             mt, va, z0, z1 = ghost(f"{name}_{k}", c, e, 0.10, 1.05, ed, no)
             q[k] = mt
             self.K.append(va), self.Z.append((z0, z1))
         q.update(nnail=q["nskin"], sash=q["blouse"], skirt=q["blouse"], teeth=q["eyew"], gold=q["nskin"])
-        self.am = m["amberb"] if amber else None
+        self.am, self.lin = m["amberb"] if amber else None, q["blouse"]
         super().__init__(q, name)
         for a in self.arms:
-            for b in a.b:
+            for b in (*a.b, a.cap):
                 b.hide_render = True
+        self.sl = [E.solid(f"{name}_slv{i}", np.zeros((30 * 40, 3)), [(j * 40 + q, j * 40 + (q + 1) % 40, (j + 1) * 40 + (q + 1) % 40, (j + 1) * 40 + q) for j in range(29) for q in range(40)], self.lin) for i in (0, 1)]
         rng = np.random.default_rng(seed)
-        n, k = 1500, 26
-        a = rng.uniform(-PI, PI, n)
-        a = np.where(np.abs(a) < 0.55, np.sign(a) * (0.55 + 0.9 * np.abs(a)), a)
-        e = rng.uniform(-0.15, 0.9, n)
-        d = np.stack([np.sin(a) * np.cos(e), -np.cos(a) * np.cos(e), np.sin(e)], 1)
+        k, many, fly = 64, 100, 110                             # two braids of three strands each, and what has come loose
+        n = 6 * many + fly
         P, u = np.zeros((n, k, 3)), np.linspace(0, 1, k)
         hc = np.array(KH.HC)
-        for i in range(n):
-            p0 = np.array(self.h.on(tuple(d[i]), 0.012)) + hc
-            s, b = math.copysign(1, a[i]), abs(a[i])
-            front = np.clip((1.9 - b) / 1.2, 0, 1)
-            L1 = np.array((s * (0.100 + 0.030 * rng.random()) * (0.45 + 0.55 * S(min(b, 2.2))) + rng.normal() * 0.010, -0.055 - 0.050 * front + 0.170 * (1 - front), 1.30))
-            L2 = np.array((L1[0] * 1.20 + rng.normal() * 0.020, L1[1] - 0.040 * front + 0.020 * (1 - front), 1.08))
-            L3 = np.array((L2[0] * 1.20 + rng.normal() * 0.050, L2[1] + 0.02 + rng.normal() * 0.025, 0.74 + 0.16 * rng.random()))
-            K_ = np.array([p0, (p0 + L1) / 2 + np.array((d[i][0] * 0.022, d[i][1] * 0.016, 0.02)), L1, L2, L3])
-            for c in range(3):
-                P[i, :, c] = np.interp(u, (0, 0.14, 0.32, 0.62, 1.0), K_[:, c])
-            for _ in range(5):
-                P[i, 1:-1] = (P[i, :-2] + 2 * P[i, 1:-1] + P[i, 2:]) / 4
-        self.P0, self.u, self.ph, self.lock = P, u, rng.uniform(0, 6.28, n), np.round(a * 7) * 1.7
-        self.w = 0.0046 * (1 - 0.7 * u ** 1.5)
-        self.hr = E.ribbons(name + "_long", P, self.w, q["nhair"], None)
+        self.ph, self.lock = rng.uniform(0, 6.28, n), np.zeros(n)
+        i = 0
+        for sd in (-1, 1):
+            top = np.array(self.h.on((sd * 0.93, 0.10, 0.02), 0.010)) + hc
+            K_ = np.array([top, top + (sd * 0.004, -0.010, -0.075), (sd * 0.098, -0.080, 1.318), (sd * 0.108, -0.142, 1.200), (sd * 0.112, -0.150, 1.05), (sd * 0.122, -0.155, 0.80)])
+            c = np.stack([np.interp(u, (0, 0.11, 0.28, 0.46, 0.67, 1.0), K_[:, c_]) for c_ in range(3)], 1)
+            for _ in range(10):
+                c[1:-1] = (c[:-2] + 2 * c[1:-1] + c[2:]) / 4
+            th, g = 2 * PI * 7.5 * u, np.interp(u, (0, 0.10, 0.80, 0.88, 0.90, 0.94, 1.0), (0.6, 1.0, 0.72, 0.60, 0.34, 0.9, 0.45))
+            for j in range(3):
+                x, y = 0.0150 * np.sin(th + 2 * PI * j / 3), 0.0085 * np.sin(2 * (th + 2 * PI * j / 3))
+                f, w = rng.uniform(0, 2 * PI, many), 0.0088 * np.sqrt(rng.uniform(0.35, 1.0, many))
+                P[i:i + many] = c[None] + np.stack([(x + w[:, None] * np.cos(f)[:, None]) * g, (y + w[:, None] * np.sin(f)[:, None]) * g, 0 * g + 0.5 * w[:, None] * np.sin(2 * f)[:, None]], 2)
+                self.lock[i:i + many], self.ph[i:i + many] = 1.3 * sd, 1.3 * sd
+                i += many
+        for i in range(6 * many, n):                            # single hairs that drift
+            a, e = rng.choice((-1, 1)) * rng.uniform(0.95, 2.6), rng.uniform(-0.3, 0.5)
+            p0 = np.array(self.h.on((S(a) * C(e), -C(a) * C(e), S(e)), 0.012)) + hc
+            ln, dx = rng.uniform(0.08, 0.30), np.array((S(a) * rng.uniform(0.05, 0.40), -C(a) * 0.15 + rng.uniform(-0.05, 0.25), 0))
+            P[i] = p0[None] + dx[None] * (ln * 0.75 * u ** 1.3)[:, None] - np.array((0, 0, 1.0))[None] * (ln * (0.75 * u ** 1.6 - 0.18 * u))[:, None]
+            self.lock[i] = rng.uniform(0, 6.28)
+        self.P0, self.u = P, u
+        self.w = np.interp(u, (0, 1), (0.0021, 0.0009))[None] * np.r_[np.ones(6 * many), np.full(fly, 0.42)][:, None]
+        self.loose = np.r_[np.full(6 * many, 0.55), np.full(fly, 1.3)][:, None]
+        self.hr = E.ribbons(name + "_long", P, self.w[0], q["nhair"], None)
         t = np.gradient(P, axis=1)
         sd = np.cross(t, np.random.default_rng(3).normal(size=(n, 1, 3)))
-        self.sd = sd / (np.linalg.norm(sd, axis=2)[..., None] + 1e-9) * self.w[None, :, None]
+        self.sd = sd / (np.linalg.norm(sd, axis=2)[..., None] + 1e-9) * self.w[:, :, None]
         self.hr.matrix_world = FAR
         for o in self.objs():
             o.visible_shadow = False
@@ -799,7 +880,7 @@ class Wief(KH.Nak):
         if self.am:
             for i in range(17):
                 a = -PI / 2 + (i - 8) * 0.150
-                z = 1.262 - 0.052 * C((i - 8) * 0.19) ** 2
+                z = 1.272 - 0.046 * C((i - 8) * 0.19) ** 2
                 w, d, yc, _ = D.interp(self.TAB, z)
                 r = 0.0080 - 0.0004 * abs(i - 8)
                 o = lathe(self.name + "_amb", [(0.0001, -r), (r * 0.7, -r * 0.72), (r, 0), (r * 0.7, r * 0.72), (0.0001, r)], self.am, self.tors, (C(a) * (w + 0.010), yc + S(a) * (d + 0.012), z - KH.WAIST), 12)
@@ -818,12 +899,14 @@ class Wief(KH.Nak):
         self.feet = self.sfeet = []
 
     def objs(self):
-        return super().objs() + ([self.hr] if hasattr(self, "hr") else [])
+        return super().objs() + ([self.hr, *self.sl] if hasattr(self, "hr") else [])
 
     def hide(self):
         super().hide()
         if hasattr(self, "hr"):
             self.hr.matrix_world = FAR
+            for o in self.sl:
+                o.location = (0, -400, 0)
 
     def be(self, k=1.0, z0=0.10, z1=1.05):
         for q in self.K:
@@ -831,14 +914,330 @@ class Wief(KH.Nak):
         for a, b in self.Z:
             a.default_value, b.default_value = z0, z1
 
-    def stand_(self, M, t=0.0, k=1.0, wind=(0.0, 0.0), lean=0.0, turn=0.0, hands=(None, None), hint=((-0.7, 0.35, -0.6), (0.7, 0.35, -0.6)), z0=0.10, z1=1.05, **face):
+    def stand_(self, M, t=0.0, k=1.0, wind=(0.0, 0.0), lean=0.0, turn=0.0, hands=(None, None), hint=((-0.30, 0.65, -0.5), (0.30, 0.65, -0.5)), z0=0.10, z1=1.05, **face):
         self.pose(M, False, lean, turn, hands, hint, **dict(dict(lids=0.62, smile=0.10), **face))
         self.be(k, z0, z1)
+        for a_, o in zip(self.arms, self.sl):                   # wide linen sleeves
+            T_ = V3(a_.P[-1] - a_.P[0]).normalized()
+            X, sd = [], V3((1, 0, 0))
+            for j in range(30):
+                v = j / 29
+                i = int(np.argmin(np.abs(np.linspace(0, 1, a_.n) * a_.L - (0.0 + (a_.L - 0.065) * v))))
+                T_ = V3(a_.P[min(i + 6, a_.n - 1)] - a_.P[max(i - 6, 0)]).normalized()
+                sd = (sd - T_ * sd.dot(T_)).normalized()
+                b_ = T_.cross(sd)
+                g = 2 * PI * np.arange(40) / 40
+                rr = np.interp(v, (0, 0.06, 0.22, 0.55, 0.85, 1.0), (0.018, 0.043, 0.052, 0.050, 0.068, 0.080)) * (1 + 0.07 * v * np.sin(6 * g + 1.5 * v + a_.s))
+                X.append(np.array(a_.P[i])[None] + np.array((0, 0, -0.016 * v * v))[None] + rr[:, None] * (np.cos(g)[:, None] * np.array(sd)[None] + np.sin(g)[:, None] * np.array(b_)[None]))
+            a_.cap.location = (0, -400, 0)
+            o.location = (0, 0, 0)
+            o.data.vertices.foreach_set("co", np.concatenate(X).astype(np.float32).ravel())
+            o.data.update()
         u = self.u[None]
         P = self.P0.copy()
-        P[:, :, 0] += (0.014 * np.sin(5 * u + self.lock[:, None] + 1.1 * t) + 0.006 * np.sin(12 * u + self.ph[:, None] + 1.9 * t)) * u ** 1.2 + wind[0] * u ** 1.7
-        P[:, :, 1] += 0.012 * np.cos(6 * u + self.lock[:, None] + 0.9 * t) * u + wind[1] * u ** 1.7
-        P[:, :, 2] += 0.5 * (abs(wind[0]) + abs(wind[1])) * u ** 2
+        g = self.loose
+        P[:, :, 0] += g * ((0.014 * np.sin(3 * u + self.lock[:, None] + 1.1 * t) + 0.004 * np.sin(7 * u + self.ph[:, None] + 1.9 * t)) * u ** 1.2 + wind[0] * u ** 1.7)
+        P[:, :, 1] += g * (0.008 * np.cos(4 * u + self.lock[:, None] + 0.9 * t) * u - 0.006 * u + np.minimum(wind[1], 0.2 * g) * u ** 1.7)
+        P[:, :, 2] += g * 0.5 * (abs(wind[0]) + abs(wind[1])) * u ** 2
         self.hr.data.vertices.foreach_set("co", np.concatenate([P - self.sd, P + self.sd], 1).astype(np.float32).ravel())
         self.hr.data.update()
         self.hr.matrix_world = self.T @ tr((0, 0, -KH.WAIST))
+
+
+# ---------------------------------------------------------------- the rink, the hill cut open, home
+class Rink:
+    """The skating club: a wooden hut with one lit window and a lamp over the door, the ice behind it. My bike leans here."""
+    DOOR = V3((RX - 1.05, 1.62, 0))
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("rk")
+        X = RX
+        V.grid("rk_yard", 60, 60, lambda u, v: (X - 14 + 28 * u, -10 + 12.0 * v, 0.03 * V.nz(u * 28, v * 12, 0.7, 3)), m["rkyard"]).parent = r
+        L, b = [], random.Random(4)
+        for i in range(52):                                     # upright boards
+            x = X - 4.6 + 0.18 * i
+            if abs(x - self.DOOR.x) < 0.50 or abs(x - (X + 1.25)) < 0.72:
+                hs = ((2.12, 2.75),) if abs(x - self.DOOR.x) < 0.50 else ((0.0, 0.98), (2.02, 2.75))
+            else:
+                hs = ((0.0, 2.75),)
+            for a, c in hs:
+                L.append((tr((x, 1.80 + b.uniform(-0.004, 0.004), (a + c) / 2)), (0.172, 0.030, c - a)))
+        BZ.boxes("rk_wall", L, m["rkwood"], r)
+        BZ.boxes("rk_trim", [(tr((self.DOOR.x + s * 0.52, 1.775, 1.07)), (0.10, 0.05, 2.14)) for s in (-1, 1)] + [(tr((self.DOOR.x, 1.775, 2.17)), (1.14, 0.056, 0.11))]
+                 + [(tr((X + 1.25 + s * 0.73, 1.775, 1.50)), (0.09, 0.05, 1.12)) for s in (-1, 1)] + [(tr((X + 1.25, 1.775, z)), (1.55, 0.056, 0.09)) for z in (0.95, 2.05)] + [(tr((X + 1.25, 1.780, 1.50)), (0.04, 0.03, 1.0))], m["whit"], r)
+        bx("rk_door", (self.DOOR.x, 1.800, 1.05), (0.94, 0.045, 2.10), m["rkdoor"], r, 0.004)
+        lathe("rk_knob", [(0.0001, 0.05), (0.024, 0.045), (0.027, 0.03), (0.012, 0.02), (0.012, 0.0)], m["chr_"], r, (0, 0, 0), 20).matrix_local = tr((self.DOOR.x + 0.38, 1.776, 1.04)) @ rot(PI / 2, 4, "X")
+        wl, self.wk = V.emit("rk_win", (1.0, 0.72, 0.38), 1.0)
+        self.win = bx("rk_pane", (X + 1.25, 1.815, 1.50), (1.40, 0.01, 1.05), wl, r, 0.0)
+        bx("rk_roof", (X, 1.35, 2.92), (9.6, 1.9, 0.09), m["rkroof"], r, 0.0)
+        for i in range(9):
+            bx("rk_raft", (X - 4.4 + 1.1 * i, 1.10, 2.83), (0.07, 1.30, 0.10), m["rkwood"], r, 0.0)
+        CN.heap("rk_snow", m["rksnow"], r, (X - 3.2, 1.45, 0.02), (1.3, 0.55, 0.22), 5)
+        CN.heap("rk_snow", m["rksnow"], r, (X + 3.3, 1.40, 0.02), (1.5, 0.60, 0.26), 8)
+        bl, self.bk = V.emit("rk_bulb", (1.0, 0.76, 0.44), 9.0)
+        self.lamp = V3((self.DOOR.x, 1.52, 2.42))
+        lathe("rk_shade", [(0.030, 0.07), (0.040, 0.06), (0.135, -0.03), (0.140, -0.04)], m["rkdoor"], r, tuple(self.lamp), 36, False)
+        q = lathe("rk_bulbo", [(0.0001, -0.055), (0.024, -0.045), (0.030, -0.020), (0.018, 0.020), (0.0001, 0.03)], bl, r, tuple(self.lamp), 20)
+        q.visible_shadow = False
+        D.tube("rk_arm", [self.lamp + V3((0, 0, 0.07)), self.lamp + V3((0, 0, 0.16)), self.lamp + V3((0, 0.28, 0.16))], 0.010, m["rkdoor"], r)
+        # skates on nails, a bench, a sign
+        bx("rk_bench", (X - 2.75, 1.52, 0.44), (1.30, 0.34, 0.05), m["rkwood"], r, 0.004)
+        for s in (-1, 1):
+            bx("rk_bleg", (X - 2.75 + s * 0.55, 1.52, 0.21), (0.05, 0.30, 0.42), m["rkwood"], r, 0.004)
+        bx("rk_sign", (X + 1.25, 1.760, 2.36), (1.70, 0.03, 0.30), m["whit"], r, 0.004)
+        K.text("rk_txt", "IJSCLUB", 0.20, m["rkdoor"], (X + 1.25, 1.741, 2.36), (PI / 2, 0, 0), r, 0.002)
+        self.li = BZ.lamp("rk_li", "POINT", (1.0, 0.74, 0.42), 0.0, 0.05)
+        self.li.location = self.lamp + V3((0, -0.02, -0.10))
+        self.halo = HU.halo("rk_halo", (1.0, 0.74, 0.42))
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on, cam=(0, 0, 0), k=1.0):
+        show(self.obs, on)
+        self.li.data.energy = 60 * k if on else 0
+        self.halo(self.lamp + V3((0, 0, -0.03)) if on else (0, 0, -300), cam, 0.42, 0.5 * k if on else 0)
+
+
+class Mound:
+    """One of the hills, cut open like a cake: grass, sand, peat, and in the middle a small room of boulders where somebody has been asleep for a very long time."""
+    AT = V3((MX, 0.75, 0.62))
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("md")
+        X, R_, h = MX, 4.6, 2.55
+        top = lambda x: h * (0.5 + 0.5 * np.cos(PI * np.clip(np.abs(x) / R_, 0, 1))) ** 0.85    # noqa: E731
+        self.cx, self.cz, a_, b_ = 0.0, 0.66, 1.42, 0.60
+        inside = lambda x, z: ((np.abs(x - self.cx) / a_) ** 2.6 + (np.abs(z - self.cz) / b_) ** 2.6)    # noqa: E731
+        # the cut face: columns of soil from far below to the grass
+        nx, nz_ = 420, 470
+        u, v = np.meshgrid(np.linspace(-7.5, 7.5, nx), np.linspace(0, 1, nz_))
+        x = u.ravel()
+        z = -7.6 + (top(x) + 7.6 + 0.03 * V.nz(x, x * 0, 1.7, 4)) * v.ravel()
+        y = 0.035 * V.nz(x, z, 1.5, 3) + 0.014 * V.nz(x, z, 7.0, 5)
+        w = inside(x, z)
+        d = np.clip((1.10 - w) / 0.12, 0, 1)
+        k = np.arange(nx * nz_).reshape(nz_, nx)
+        f = np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 4)
+        keep = (w[f] > 1.0).any(1)
+        o = self.face = E.solid("md_face", np.stack([X + x, y - 0.05 * d, z], 1), f[keep], m["mdsoil"], r)
+        o.data.attributes.new("deep", "FLOAT", "POINT").data.foreach_set("value", (top(x) - z).astype(np.float32))
+        # the grass behind and on top
+        def back(u, v):
+            a, b = -7.5 + 15 * u, 9.0 * v
+            q = np.hypot(a, b * 0.94)
+            return X + a, b + 0.03, h * (0.5 + 0.5 * np.cos(PI * np.clip(q / R_, 0, 1))) ** 0.85 + 0.03 * V.nz(a, b, 1.7, 4)
+        V.grid("md_back", 180, 90, back, m["htsoil"]).parent = r
+        sp = []
+        while len(sp) < 900:
+            a, b = rng.uniform(-7.2, 7.2), 0.03 + 7.5 * rng.random() ** 1.8
+            z_ = float(back(np.array([(a + 7.5) / 15]), np.array([b / 9.0]))[2][0])
+            sp.append((X + a, b + 0.04, z_ - 0.02, rng.uniform(0.6, 1.1), rng.uniform(0, 6.28)))
+        W.scatter("md_tuft", D.tuft(random.Random(4), m["moor"], 46, 0.26, 0.60), sp[:520]).parent = r
+        W.scatter("md_heat", heather(random.Random(9), m), [(q[0], q[1] + 0.12, q[2], q[3], q[4]) for q in sp[520:]]).parent = r
+        # the room: a hollow behind the hole, lined with boulders
+        rows = []
+        for j in range(18):
+            q = j / 17
+            s = math.sqrt(max(0.0, 1 - q ** 2.4)) if j < 17 else 0.02
+            rows.append([(X + self.cx + math.copysign(abs(C(a)) ** (2 / 2.6), C(a)) * a_ * 1.02 * max(s, 0.02), 0.02 + 1.45 * q, self.cz + math.copysign(abs(S(a)) ** (2 / 2.6), S(a)) * b_ * 1.02 * max(s, 0.02)) for a in [2 * PI * i / 90 for i in range(90)]])
+        D.loft("md_room", rows, m["mddark"], r, cap=False)
+        bx("md_bed", (X, 0.62, 0.115), (2.30, 0.95, 0.10), m["mdstone"], r, 0.03)
+        for i in range(30):
+            a = 2 * PI * i / 30 + rng.uniform(-0.05, 0.05)
+            s = rng.uniform(0.13, 0.21)
+            q = bpy.data.objects.new("md_rock", D.rock_mesh(rng, m["mdstone"], 0.7))
+            bpy.context.scene.collection.objects.link(q)
+            q.parent, q.scale, q.rotation_euler = r, (s * 1.15, s, s * 0.95), (rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6))
+            q.location = (X + math.copysign(abs(C(a)) ** (2 / 2.6), C(a)) * (a_ + 0.06), 0.06 + rng.uniform(-0.05, 0.05), self.cz + math.copysign(abs(S(a)) ** (2 / 2.6), S(a)) * (b_ + 0.05))
+        for i in range(26):                                     # stones in the soil
+            a, b = rng.uniform(-5, 5), rng.uniform(-1.4, 1.9)
+            if b > float(top(np.array([a]))[0]) - 0.25 or float(inside(np.array([a]), np.array([b]))[0]) < 1.9:
+                continue
+            s = rng.uniform(0.035, 0.10)
+            q = bpy.data.objects.new("md_peb", D.rock_mesh(rng, m["mdstone"], 0.7))
+            bpy.context.scene.collection.objects.link(q)
+            q.parent, q.scale, q.location, q.rotation_euler = r, (s * 1.3, s, s * 0.8), (X + a, -0.01, b), (0, rng.uniform(0, 6), 0)
+        # a pot with a grooved neck, beside her
+        lathe("md_pot", [(0.0001, 0.0), (0.050, 0.004), (0.098, 0.060), (0.110, 0.110), (0.088, 0.160), (0.066, 0.182), (0.066, 0.200), (0.092, 0.262), (0.086, 0.262), (0.058, 0.204), (0.058, 0.18), (0.0001, 0.10)], m["mdpot"], r, (X - 1.06, 0.40, 0.165), 48, False)
+        for i in range(12):                                     # roots
+            a = rng.uniform(-3.6, 3.6)
+            z0 = float(top(np.array([a]))[0]) - 0.02
+            P = [V3((X + a, -0.03, z0))]
+            for j in range(7):
+                P.append(P[-1] + V3((rng.gauss(0, 0.05), rng.gauss(0, 0.012), -rng.uniform(0.04, 0.10))))
+            D.tube("md_root", P, rng.uniform(0.004, 0.009), m["barkh"], r)
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on):
+        show(self.obs, on)
+
+
+class House:
+    """Home, seen from the path: a long low farmhouse under a thatched roof, two windows with light in them."""
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("hs")
+        x0 = self.x = float(px(HY))
+        Y = HY
+        w, hh = 6.4, 2.35
+        q = []
+        for a, b in ((-w, -3.4), (-2.0, -0.50), (0.50, 1.9), (3.3, w)):
+            q.append((tr((x0 + (a + b) / 2, Y + 0.15, hh / 2)), (b - a, 0.30, hh)))
+        for a, b in ((-3.4, -2.0), (1.9, 3.3)):
+            q += [(tr((x0 + (a + b) / 2, Y + 0.15, 0.42)), (b - a, 0.30, 0.84)), (tr((x0 + (a + b) / 2, Y + 0.15, 2.22)), (b - a, 0.30, 0.26))]
+        q.append((tr((x0, Y + 0.15, 2.24)), (1.0, 0.30, 0.22)))
+        BZ.boxes("hs_wall", q, m["hsbrick"], r)
+        wl, self.wk = V.emit("hs_win", (1.0, 0.70, 0.36), 1.6)
+        F_ = []
+        for c in (-2.7, 2.6):
+            bx("hs_pane", (x0 + c, Y + 0.18, 1.47), (1.36, 0.01, 1.26), wl, r, 0.0)
+            F_ += [(tr((x0 + c + s * 0.67, Y + 0.02, 1.47)), (0.09, 0.08, 1.30)) for s in (-1, 0, 1)] + [(tr((x0 + c, Y + 0.02, z)), (1.42, 0.087, 0.08)) for z in (0.86, 1.62, 2.08)]
+        F_ += [(tr((x0 + s * 0.50, Y + 0.02, 1.07)), (0.10, 0.09, 2.14)) for s in (-1, 1)] + [(tr((x0, Y + 0.02, 2.13)), (1.10, 0.097, 0.10))]
+        BZ.boxes("hs_trim", F_, m["whit"], r)
+        bx("hs_door", (x0, Y + 0.10, 1.04), (0.92, 0.05, 2.08), m["hdoor"], r, 0.004)
+        e, rg = 0.55, 6.2
+        self.roof = KH.thatch("hs_roof", (x0 - w + 1.6, Y + 4.2, rg), (x0 + w - 1.6, Y + 4.2, rg), (x0 + w + 0.4, Y - e, 2.16), (x0 - w - 0.4, Y - e, 2.16), dict(m, thatch=m["hsthat"], thatchi=m["hsthat"]), r, 18, 3, 1500)
+        for s in (-1, 1):
+            KH.thatch("hs_roof2", (x0 + s * (w - 1.6), Y + 4.2, rg), (x0 + s * (w - 1.601), Y + 4.2, rg), (x0 + s * (w + 0.4), Y - e, 2.16), (x0 + s * (w + 0.4), Y + 8.8, 2.16), dict(m, thatch=m["hsthat"], thatchi=m["hsthat"]), r, 18, 4, 500)
+        bx("hs_chim", (x0 + 1.6, Y + 4.2, 6.5), (0.75, 0.75, 1.3), m["hsbrick"], r, 0.0)
+        self.lamp = V3((x0 + 0.78, Y - 0.16, 1.95))
+        bl, self.bk = V.emit("hs_bulb", (1.0, 0.76, 0.42), 7.0)
+        lathe("hs_lan", [(0.0001, -0.09), (0.05, -0.08), (0.062, 0.05), (0.0001, 0.06)], bl, r, tuple(self.lamp), 20), lathe("hs_lanc", [(0.085, 0.05), (0.03, 0.12), (0.0001, 0.13)], m["iron"], r, tuple(self.lamp), 20, False)
+        self.li = BZ.lamp("hs_li", "POINT", (1.0, 0.74, 0.42), 0.0, 0.06)
+        self.li.location = self.lamp + V3((0, -0.12, 0))
+        self.halo = [HU.halo(f"hs_h{i}", (1.0, 0.70, 0.36)) for i in range(3)]
+        for i in range(26):                                     # a low hedge
+            a = -8.5 + 0.68 * i
+            if abs(a) < 1.5:
+                continue
+            o = bpy.data.objects.new("hs_hedge", MA.bush(rng, dict(m, leaf=m["junip"]), 700, (0.50, 0.38, 0.52)))
+            bpy.context.scene.collection.objects.link(o)
+            o.parent, o.location = r, (x0 + a, Y - 5.6, 0.45)
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on, cam=(0, 0, 0), k=1.0):
+        show(self.obs, on)
+        self.li.data.energy = 34 * k if on else 0
+        for h, p, rr, q in zip(self.halo, (self.lamp, V3((self.x - 2.7, HY - 0.1, 1.47)), V3((self.x + 2.6, HY - 0.1, 1.47))), (0.7, 2.6, 2.6), (0.5, 0.30, 0.30)):
+            h(p if on else (0, 0, -300), cam, rr, q * k if on else 0)
+
+
+class Hall:
+    """The hall at home: black and white tiles, the front door at y = 0, coats on hooks, a staircase at the far end. lock 0..1."""
+    W_, L_ = 0.98, 5.4
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("hl")
+        X, w, L = HX, self.W_, self.L_
+        Q.plane("hl_floor", X - w - 0.1, X + w + 0.1, -0.1, L + 0.1, 0.0, m["hltile"], 2, 2, r), bx("hl_ceil", (X, L / 2, 2.66), (2 * w + 0.3, L + 0.4, 0.10), m["hlceil"], r, 0.0)
+        for s in (-1, 1):
+            bx("hl_side", (X + s * (w + 0.06), L / 2, 1.31), (0.12, L + 0.3, 2.64), m["hlwall"], r, 0.0)
+            BZ.boxes("hl_wain", [(tr((X + s * (w - 0.012), L / 2, 0.50)), (0.024, L, 1.00))], m["hlwain"], r)
+            BZ.boxes("hl_rail", [(tr((X + s * (w - 0.022), L / 2, 1.02)), (0.044, L, 0.055)), (tr((X + s * (w - 0.018), L / 2, 0.07)), (0.036, L, 0.14))] + [(tr((X + s * (w - 0.026), 0.30 + 0.62 * i, 0.55)), (0.012, 0.035, 0.84)) for i in range(9)], m["hlwain"], r)
+        # the end wall with the front door and a pane over it
+        t = 0.20
+        BZ.boxes("hl_front", [(tr((X + s * (w + 0.50) / 2 + s * 0.02, -t / 2, 1.31)), (w - 0.46, t, 2.64)) for s in (-1, 1)] + [(tr((X, -t / 2, 2.56)), (1.0, t, 0.16))], m["hlwall"], r)
+        BZ.boxes("hl_frame", [(tr((X + s * 0.50, 0.012, 1.22)), (0.09, 0.05, 2.44)) for s in (-1, 1)] + [(tr((X, 0.012, z)), (1.08, 0.057, 0.08)) for z in (2.14, 2.46)], m["hlwain"], r)
+        self.pane = bx("hl_pane", (X, -0.05, 2.30), (0.94, 0.008, 0.26), m["hlpane"], r, 0.0)
+        bx("hl_door", (X, -0.045, 1.05), (0.92, 0.05, 2.10), m["hdoor"], r, 0.004)
+        for z, h in ((0.52, 0.66), (1.50, 0.86)):
+            bx("hl_dpan", (X, -0.018, z), (0.62, 0.014, h), m["hdoor"], r, 0.008)
+        self.lock = H.empty("hl_lock", r, (X - 0.36, -0.010, 1.10))
+        bx("hl_plate", (X - 0.36, -0.016, 1.06), (0.060, 0.010, 0.26), m["brass"], r, 0.003)
+        lathe("hl_knob", [(0.0001, 0.062), (0.022, 0.058), (0.028, 0.044), (0.022, 0.030), (0.010, 0.022), (0.010, 0.0)], m["brass"], r, (0, 0, 0), 26).matrix_local = tr((X - 0.36, -0.012, 0.98)) @ rot(-PI / 2, 4, "X")
+        D.tube("hl_key", [V3((0, 0.0, 0)), V3((0, 0.040, 0))], 0.0040, m["iron"], self.lock)
+        D.tube("hl_bow", [V3((C(a) * 0.017, 0.040, S(a) * 0.021 + 0.0)) for a in np.linspace(0, 2 * PI, 25)], 0.0036, m["iron"], self.lock)
+        # hooks and coats on the left when one looks at the door (+X)
+        bx("hl_hookb", (X + w - 0.040, 3.05, 1.70), (0.026, 1.50, 0.10), m["hlwain"], r, 0.004)
+        self.coats = []
+        for i, k in enumerate(("hlc0", "hlc1", "hlc2")):
+            y = 2.52 + 0.52 * i
+            D.tube("hl_hook", [V3((X + w - 0.03, y, 1.71)), V3((X + w - 0.10, y, 1.69)), V3((X + w - 0.11, y, 1.73))], 0.006, m["brass"], r)
+            q = H.empty("hl_coate", r, (X + w - 0.118, y, 1.70))
+            q.rotation_euler = (0, 0, PI / 2 + (0.05, -0.04, 0.03)[i])
+            ln_ = (0.94, 0.72, 1.02)[i]
+            HA.cloth("hl_coat", [(-ln_, 0.205, 0.070, 0, 0), (-0.60, 0.182, 0.068, 0, 0), (-0.24, 0.172, 0.066, 0, 0), (-0.150, 0.160, 0.062, 0, 0), (-0.085, 0.112, 0.056, 0, 0), (-0.045, 0.066, 0.050, 0, 0), (0.010, 0.058, 0.044, 0, 0)], m[k], q, 0.007, 90, 60, 4)
+            for s in (-1, 1):
+                HA.cloth("hl_slv", [(-0.74, 0.056, 0.050, s * 0.222, -0.012), (-0.45, 0.056, 0.052, s * 0.205, 0.0), (-0.20, 0.056, 0.052, s * 0.168, 0.0), (-0.110, 0.030, 0.034, s * 0.128, 0.0)], m[k], q, 0.003, 40, 40, 3)
+            HA.cloth("hl_scol", [(-0.052, 0.070, 0.055, 0, 0), (-0.010, 0.078, 0.062, 0, 0), (0.018, 0.070, 0.056, 0, 0), (0.016, 0.060, 0.046, 0, 0)], m[k], q, 0.001, 40, 14, 3)
+            self.coats.append(q)
+        # stairs at the end
+        for i in range(9):
+            bx("hl_step", (X, L - 1.25 + 0.24 * i, 0.09 + 0.185 * i), (2 * w - 0.02, 0.28, 0.185), m["hlwood"], r, 0.006)
+        bx("hl_runner", (X, 2.4, 0.004), (0.70, 3.2, 0.007), m["hlrun"], r, 0.0)
+        bx("hl_mat", (X, 0.45, 0.006), (0.76, 0.46, 0.012), m["hlmat"], r, 0.004)
+        gl, self.gk = V.emit("hl_globe", (1.0, 0.80, 0.52), 1.4)
+        self.globe = lathe("hl_globe", [(max(0.0001, 0.130 * S(q)), -0.130 * C(q)) for q in np.linspace(0, 2.72, 30)], gl, r, (X, 2.3, 2.38), 40, False)
+        self.globe.visible_shadow = False
+        lathe("hl_gl", [(0.055, 0.09), (0.060, 0.12), (0.060, 0.24)], m["brass"], r, (X, 2.3, 2.38), 30, False)
+        self.li = BZ.lamp("hl_li", "POINT", (1.0, 0.78, 0.50), 0.0, 0.12)
+        self.li.location = (X, 2.3, 2.30)
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on, lamp=1.0, lock=0.0, e=26.0):
+        show(self.obs, on)
+        self.li.data.energy = e * lamp if on else 0
+        self.gk.inputs["Emission Strength"].default_value = 0.03 + 1.4 * lamp
+        self.lock.rotation_euler = (0, PI / 2 * lock, 0)
+
+
+class Room:
+    """My room: dark, a bed, a door with a gap under it. The hall lamp of my bike comes in there."""
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("rm")
+        X = BX_
+        bx("rm_floor", (X, 0, -0.03), (4.6, 5.0, 0.06), m["hlwood"], r, 0.0), bx("rm_ceil", (X, 0, 2.60), (4.6, 5.0, 0.06), m["hlceil"], r, 0.0)
+        dw, Y = 0.46, 2.0
+        BZ.boxes("rm_wall", [(tr((X + s * (2.2 + dw) / 2, Y + 0.10, 1.30)), (2.2 - dw, 0.20, 2.6)) for s in (-1, 1)] + [(tr((X, Y + 0.10, 2.36)), (2 * dw, 0.20, 0.52))] + [(tr((X + s * 2.25, 0, 1.30)), (0.10, 5.0, 2.6)) for s in (-1, 1)], m["rmwall"], r)
+        BZ.boxes("rm_frame", [(tr((X + s * (dw + 0.04), Y - 0.012, 1.07)), (0.10, 0.04, 2.14)) for s in (-1, 1)] + [(tr((X, Y - 0.012, 2.15)), (1.10, 0.047, 0.10))], m["hlwain"], r)
+        bx("rm_door", (X, Y + 0.06, 1.075), (2 * dw - 0.008, 0.045, 2.07), m["hlwain"], r, 0.003)
+        for z, h in ((0.60, 0.70), (1.52, 0.86)):
+            bx("rm_dpan", (X, Y + 0.036, z), (0.58, 0.012, h), m["hlwain"], r, 0.008)
+        lathe("rm_knob", [(0.0001, 0.055), (0.020, 0.052), (0.025, 0.040), (0.010, 0.020), (0.010, 0.0)], m["brass"], r, (0, 0, 0), 24).matrix_local = tr((X + 0.36, Y + 0.036, 1.02)) @ rot(PI / 2, 4, "X")
+        bx("rm_out", (X, Y + 1.6, -0.03), (2.4, 3.0, 0.06), m["hlwood"], r, 0.0)
+        sl, self.sk = V.emit("rm_slit", (1.0, 0.80, 0.50), 0.0)
+        self.slit = bx("rm_slit", (X, Y + 0.085, 0.020), (2 * dw, 0.004, 0.036), sl, r, 0.0)
+        self.slit.visible_shadow = False
+        # the bed: I look past my own feet
+        rows = []
+        bx("rm_foot", (X - 0.15, -0.38, 0.36), (1.06, 0.06, 0.72), m["hlwood"], r, 0.010), bx("rm_bedb", (X - 0.15, -1.45, 0.26), (1.00, 2.10, 0.20), m["hlwood"], r, 0.01), bx("rm_matt", (X - 0.15, -1.45, 0.44), (0.96, 2.04, 0.18), m["rmsheet"], r, 0.05)
+
+        def quilt(u, v):
+            a, b = -0.60 + 1.20 * u, -1.98 + 1.54 * v
+            z = 0.60 + 0.030 * V.nz(a, b, 3.0, 4) + 0.012 * V.nz(a, b, 9.0, 6)
+            z += 0.10 * np.exp(-((np.abs(a) - 0.13) / 0.10) ** 2) * np.clip((b + 2.3) / 0.5, 0, 1) * np.clip((-0.42 - b) / 0.12 + 0.2, 0, 1) + 0.09 * np.exp(-((b + 0.62) / 0.10) ** 2) * np.exp(-((np.abs(a) - 0.12) / 0.09) ** 2)
+            z -= 0.26 * np.clip((np.abs(a) - 0.47) / 0.13, 0, 1) ** 1.6
+            return X - 0.15 + a, b, z
+        self.quilt = V.grid("rm_quilt", 130, 160, quilt, m["rmquilt"])
+        self.quilt.parent = r
+        self.li = BZ.lamp("rm_li", "AREA", (1.0, 0.82, 0.54), 0.0, 0.9)
+        self.li.data.shape, self.li.data.size, self.li.data.size_y = "RECTANGLE", 0.90, 0.05
+        self.li.matrix_world = tr((X, Y - 0.02, 0.030)) @ V3((0, -1, 0.02)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on, k=0.0, e=16.0):
+        show(self.obs, on)
+        self.sk.inputs["Emission Strength"].default_value = 5.0 * k
+        self.li.data.energy = e * k if on else 0
+
+
+class Trail:
+    """Where I ran: a line trodden into the pale moor, seen from above. set(0..1)."""
+
+    def __init__(self, m, c, r, a0, a1):
+        cu = self.cu = bpy.data.curves.new("tr_line", "CURVE")
+        cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 0.13, 2
+        sp = cu.splines.new("POLY")
+        self.at, n = (lambda u: (c[0] + r * (1 + 0.10 * S(5 * PI * u)) * C(a0 + (a1 - a0) * u), c[1] + r * (1 + 0.10 * S(5 * PI * u)) * S(a0 + (a1 - a0) * u))), 160
+        sp.points.add(n)
+        for i in range(n + 1):
+            x, y = self.at(i / n)
+            sp.points[i].co = (x, y, lz(x, y) + 0.03, 1)
+        cu.materials.append(m["trailm"])
+        cu.bevel_factor_mapping_end = "SPLINE"
+        self.o = bpy.data.objects.new("tr_line", cu)
+        bpy.context.scene.collection.objects.link(self.o)
+
+    def set(self, k=0.0):
+        self.o.hide_render = k <= 0.001
+        self.cu.bevel_factor_end = min(1.0, max(0.0, k))
