@@ -502,6 +502,12 @@ class Gisa(BT.Homem):
                 if o.type == "MESH":
                     for k in range(len(o.data.materials)):
                         o.data.materials[k] = m["glove"]
+        for o in list(self.g.root.children_recursive):          # his shoulders slope: the caps go down into the sleeves
+            if o.name.startswith("gs_sh"):
+                for v in o.data.vertices:
+                    s_ = 1 if v.co.x > 0 else -1
+                    c_ = V3((s_ * 0.172, 0.004, self.g.zs - 0.050))
+                    v.co = c_ + (v.co - c_) * 0.83 + V3((-s_ * 0.014, 0, -0.012))
         for i in (0, 1):
             f_ = self.g.arms[i][1]
             D.loft("gs_cuff", [[(C(a) * q, S(a) * q, z) for a in [2 * PI * j / 32 for j in range(32)]] for z, q in ((-0.215, 0.036), (-0.222, 0.041), (-0.262, 0.040), (-0.268, 0.034))], m["glove"], f_)
@@ -986,6 +992,45 @@ class Chaff:
         sd /= np.linalg.norm(sd, axis=1)[:, None]
         v = np.stack([P - d * self.L - sd * 0.0016, P + d * self.L - sd * 0.0009, P + d * self.L + sd * 0.0009, P - d * self.L + sd * 0.0016], 1).reshape(-1, 3)
         self.o.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
+        self.o.data.update()
+
+
+class Leaves:
+    """Dry zelkova leaves: long ovals with a point, curled up at the edges. set(points now, points at rest): what moves, tumbles."""
+
+    def __init__(self, name, n, m, seed=1):
+        r = np.random.default_rng(seed)
+        self.n, self.s = n, r.uniform(0.020, 0.034, n)
+        self.turn, self.tip, self.roll = r.uniform(0, 2 * PI, n), r.normal(0, 0.22, n), r.normal(0, 0.22, n)
+        self.curl, self.way = r.uniform(0.25, 0.75, n), r.choice((-1.0, 1.0), n)
+        u = np.linspace(-1, 1, 9)
+        w = 0.44 * np.clip(1 - u ** 2, 0, 1) ** 0.62 * (1 - 0.32 * u)
+        self.u, self.w = u, w
+        i = np.arange(8)
+        one = np.concatenate([np.stack([i, i + 1, i + 10, i + 9], 1), np.stack([i + 1, i, i + 18, i + 19], 1)])
+        F = (one[None] + 27 * np.arange(n)[:, None, None]).reshape(-1, 4)
+        self.o = E.solid(name, [(0, 0, -300)] * (27 * n), F.tolist(), m, None, True)
+
+    def set(self, P=None, rest=None):
+        if P is None:
+            self.o.location = (0, 0, -300)
+            return
+        self.o.location = (0, 0, 0)
+        go = np.linalg.norm((P - rest)[:, :1], axis=1)              # how far it has been thrown: it rolls over on the way
+        up = np.clip((P[:, 2] - rest[:, 2]) / 0.06, 0, 1)
+        a, tip, roll = self.turn + 5.0 * go * self.way, self.tip * (1 + 2 * up), self.roll + self.way * 2 * PI * np.round(1 + self.curl) * np.clip(go / 0.55, 0, 1)
+        c, s = np.cos, np.sin
+        A = np.stack([c(a) * c(tip), s(a) * c(tip), s(tip)], 1)
+        B0 = np.stack([-s(a), c(a), 0 * a], 1)
+        W0 = np.cross(A, B0)
+        B1 = c(roll)[:, None] * B0 + s(roll)[:, None] * W0
+        W1 = -s(roll)[:, None] * B0 + c(roll)[:, None] * W0
+        k = self.s[:, None, None]
+        V = []
+        for y in (0.0, 1.0, -1.0):
+            z = 0.20 * (1 - self.u ** 2)[None] * 0 + 0.16 * self.u[None] ** 2 + abs(y) * self.w[None] * self.curl[:, None] * 0.9
+            V.append(P[:, None] + k * (self.u[None, :, None] * A[:, None] + y * self.w[None, :, None] * B1[:, None] + z[..., None] * W1[:, None]))
+        self.o.data.vertices.foreach_set("co", np.concatenate(V, 1).reshape(-1).astype(np.float32))
         self.o.data.update()
 
 
