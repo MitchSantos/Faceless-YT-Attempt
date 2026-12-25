@@ -59,7 +59,7 @@ EP = dict(
                "knew2": "everything she", "still": "still sitting", "talking": "Still talking", "messiah": "Messiah", "told": "And Jesus told", "iam": "I am he", "left": "left her", "ran": "ran back", "come": "Come and", "told2": "He told", "people": "people came", "one": "one jar", "forgot": "forgot", "what": "What would", "sat": "sat down"},
         hold=3.6),
     music=dict(sad="m:nohus", resolve="m:iam"),
-    endcard_at="b13-0.1",
+    card_y=150, endcard_at="b13-0.1",
     push=False, hands=False,
     mood=[("0", "firstlight", 0.04), ("b1-0.10", "story", 0.04), ("m:living-0.40", "morning", 0.04), ("b4-0.10", "story", 0.04), ("b8-0.10", "dusk", 0.04), ("m:still-0.35", "story", 1.2), ("m:told-0.10", "firstlight", 0.8), ("b10-0.10", "story", 0.04)],
     labels=[("m:five-0.05", "m:five+0.95", "FIVE")],
