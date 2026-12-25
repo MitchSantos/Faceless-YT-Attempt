@@ -4970,12 +4970,251 @@ GOGAESET = dict(pass_night=(pass_night, 0.55), pass_day=(pass_day, 0.50), bus_in
                 straw_fall=(straw_fall, 0.90), belt_tie=(belt_tie, 0.75), sweep_sand=(sweep_sand, 0.70), paper_slide=(paper_slide, 0.80), room_wood=(room_wood, 0.50), buk_beat=(buk_beat, 0.80))
 
 
+# ---------------------------------------------------------------- EP64: a sheep farm on the plain (PAMPASET)
+def _vane(r, secs, every=2.5, g=1.0):
+    """A wind pump that wants oil: once round, two notes that rub."""
+    x, at, k = np.zeros(int(SR * secs)), r.uniform(0.3, 0.9), 0
+    while at < secs - 0.9:
+        n = int(SR * 0.62)
+        v = np.arange(n) / n
+        f = (1180 if k % 2 else 1040) * (1 + 0.05 * np.sin(PI * v)) + 9 * np.sin(2 * PI * 27 * v)
+        ph = 2 * PI * np.cumsum(f) / SR
+        put(x, np.abs(np.sin(PI * v)) ** 1.4 * (0.6 * np.sin(ph) + 0.3 * np.sin(1.51 * ph) + 0.14 * np.sin(2.7 * ph)) * (0.7 + 0.3 * np.sin(2 * PI * 41 * v)), at, g * r.uniform(0.6, 1.0))
+        put(x, modes([(410, 1.0, 26), (930, 0.5, 34)], 0.3, 0.5, 0.2, int(r.integers(1 << 30))), at + 0.60, 0.7 * g)
+        at, k = at + every * r.uniform(0.46, 0.54), k + 1
+    return x
+
+
+def pampa_day(secs=13.03):
+    """Wind over the plain by day: dry grass, two birds a long way off, the pump going round. Loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        g = _gust(r, n, 0.35)
+        x = 0.75 * band(r.normal(size=n), 80, 380) * g + 0.55 * band(r.normal(size=n), 1900, 6800) * g ** 2 + 0.034 * _vane(r, secs + 2)[:n]
+        for _ in range(7):
+            m, f = int(SR * r.uniform(0.10, 0.17)), r.uniform(2900, 3900)
+            v = np.arange(m) / m
+            put(x, np.sin(PI * v) ** 2 * np.sin(2 * PI * np.cumsum(f * (1 - 0.22 * v)) / SR), r.uniform(0, secs), 0.022)
+        return x
+    return loop(wide(one, (6401, 6402)), 2.0)
+
+
+def pampa_dusk(secs=13.03):
+    """The same plain when the sun touches it: less wind, the first crickets, the pump. Loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        g = _gust(r, n, 0.30)
+        return 0.70 * band(r.normal(size=n), 70, 330) * g + 0.30 * band(r.normal(size=n), 1700, 5200) * g ** 2 + 0.034 * _vane(r, secs + 2, 3.1)[:n] + 0.022 * _chirr(r, secs + 2, 4350, 21, 0.55) + 0.014 * _chirr(r, secs + 2, 3720, 17, 0.40)
+    return loop(wide(one, (6403, 6404)), 2.0)
+
+
+def barn_night(secs=13.03):
+    """In the barn at night: the wind looks for gaps, now and then a beam settles, crickets through the wall. Loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        g = _gust(r, n, 0.20)
+        f = 330 + 90 * np.interp(np.arange(n), np.linspace(0, n, 12), r.uniform(-1, 1, 12))
+        x = 0.9 * band(r.normal(size=n), 60, 260) * g + 0.10 * g ** 2.5 * np.sin(2 * PI * np.cumsum(f) / SR) * (0.6 + 0.4 * np.interp(np.arange(n), np.linspace(0, n, 90), r.uniform(0, 1, 90))) + 0.24 * band(r.normal(size=n), 300, 900) * g ** 2 + 0.008 * _chirr(r, secs + 2, 3900, 19, 0.5)
+        for _ in range(3):
+            put(x, _wood(r, 0.16, r.uniform(0.5, 0.8), 0.4), r.uniform(0, secs))
+        return x
+    return loop(wide(one, (6405, 6406)), 2.0)
+
+
+def _hinge(r, secs, f0=210, f1=330, g=1.0):
+    """An iron hinge with rust in it: a groan made of small steps."""
+    n = int(SR * secs)
+    v = np.arange(n) / n
+    f = f0 + (f1 - f0) * v + 26 * np.interp(np.arange(n), np.linspace(0, n, 14), r.uniform(-1, 1, 14))
+    ph = 2 * PI * np.cumsum(f) / SR
+    saw = 2 * (ph / (2 * PI) % 1.0) - 1
+    e = np.clip(v / 0.10, 0, 1) * np.clip((1 - v) / 0.12, 0, 1) * np.interp(np.arange(n), np.linspace(0, n, 20), r.uniform(0.35, 1.0, 20))
+    return g * e * (0.9 * band(saw, 260, 2600) + 0.35 * band(saw, 2600, 6000))
+
+
+def barn_shut(secs=2.6):
+    """Two big leaves come together: hinges from 0.02, the clap at 1.00, planks and iron rattle after it."""
+    r = np.random.default_rng(6411)
+    x = np.zeros(int(SR * secs))
+    put(x, _hinge(r, 0.98, 170, 260, 0.55), 0.02), put(x, _hinge(r, 0.80, 240, 330, 0.35), 0.16)
+    for at, g in ((1.00, 1.0), (1.075, 0.55)):
+        put(x, modes([(62, 1.0, 9), (118, 0.9, 13), (236, 0.6, 20), (470, 0.35, 30)], 0.9, 1.0, 0.45, 6412), at, g)
+        m = int(SR * 0.2)
+        put(x, 2.2 * band(r.normal(size=m), 180, 1500) * np.exp(-np.arange(m) / SR * 26), at, g)
+    for k in range(6):
+        put(x, _wood(r, 0.45 * 0.72 ** k, r.uniform(0.7, 1.3), 0.3), 1.12 + 0.055 * k * (1 + 0.2 * k))
+    for k in range(3):
+        put(x, _iron(r, 0.20 * 0.6 ** k, 0.6, 1.4), 1.09 + 0.11 * k)
+    return inside(x, 0.9, 2600, 0.42, 6413)
+
+
+def _bolt(r, slide, dull):
+    x = np.zeros(int(SR * (slide + 0.75)))
+    n = int(SR * slide)
+    v = np.arange(n) / n
+    e = np.clip(v / 0.12, 0, 1) * np.clip((1 - v) / 0.06, 0, 1)
+    put(x, e * (1.0 * band(r.normal(size=n), 700, 3400) * (0.5 + 0.5 * np.abs(np.sin(2 * PI * 17 * v * slide))) + 0.30 * np.sin(2 * PI * np.cumsum(620 + 120 * v) / SR)), 0.02)
+    for k in range(5):
+        put(x, _iron(r, 0.22, 0.25, r.uniform(1.8, 2.6)), 0.03 + slide * (k + r.random() * 0.6) / 5.5)
+    put(x, _iron(r, 1.0, 0.6, 1.25), slide + 0.02), put(x, _wood(r, 0.9, 0.7), slide + 0.022), put(x, _iron(r, 0.28, 0.4, 1.9), slide + 0.075)
+    return band(x, 60, dull)
+
+
+def bolt_theirs(secs=1.0):
+    """The bolt on the other side of the door: slides 0.02 to 0.26, strikes at 0.26."""
+    return inside(_bolt(np.random.default_rng(6421), 0.24, 1500), 0.8, 1500, 0.55, 6422)
+
+
+def bolt_mine(secs=1.2):
+    """The bolt on my side: slides 0.02 to 0.42, strikes at 0.42."""
+    return inside(_bolt(np.random.default_rng(6423), 0.40, 9000), 0.8, 3200, 0.32, 6424)
+
+
+def row_walk(secs=5.03):
+    """Seven pairs of boots over dry earth, none of them in step. Loop."""
+    def one(r):
+        x = np.zeros(int(SR * (secs + 1)))
+        for k in range(7):
+            at, ev, g = r.uniform(0, 0.5), 0.62 * r.uniform(0.95, 1.06), r.uniform(0.5, 1.0)
+            while at < secs + 0.7:
+                m = int(SR * 0.16)
+                v = np.arange(m) / SR
+                y = 0.9 * band(r.normal(size=m), 160, 700) * np.exp(-v * 34) + 0.65 * band(r.normal(size=m), 1500, 6500) * np.exp(-v * 24) * (0.5 + 0.5 * np.abs(np.sin(2 * PI * 45 * v)))
+                put(x, y, at, g * r.uniform(0.7, 1.0)), put(x, y, at + 0.085, 0.35 * g)
+                at += ev * r.uniform(0.97, 1.03)
+        return x
+    return loop(wide(one, (6431, 6432)), 1.0)
+
+
+def neck_bell(secs=2.2):
+    """The little brass bell of a sheep, in the grass: it turns over once. Hits 0.02, 0.19, 0.31."""
+    r = np.random.default_rng(6441)
+    x = np.zeros(int(SR * secs))
+    for at, g, h in ((0.02, 1.0, 1.0), (0.19, 0.55, 1.012), (0.31, 0.30, 0.99)):
+        put(x, modes([(1290 * h, 1.0, 7), (2110 * h, 0.7, 9), (3475 * h, 0.45, 13), (4930 * h, 0.22, 19)], 1.6, 1.0, 0.30, int(r.integers(1 << 30))), at, g)
+    m = int(SR * 0.45)
+    put(x, 0.9 * band(r.normal(size=m), 1800, 7000) * np.sin(PI * np.arange(m) / m) ** 2, 0.02)
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+def medal_ting(secs=1.8):
+    """A medal is nudged and swings against its board: 0.02, then lighter."""
+    r = np.random.default_rng(6442)
+    x = np.zeros(int(SR * secs))
+    for k in range(6):
+        put(x, modes([(3180, 1.0, 9), (5230, 0.6, 13), (7410, 0.3, 19)], 0.9, 1.0, 0.18, 6443 + k), 0.02 + 0.33 * k * (1 - 0.02 * k), 0.62 ** k)
+        put(x, _wood(r, 0.30, 1.9, 0.15), 0.02 + 0.33 * k * (1 - 0.02 * k), 0.62 ** k)
+    return inside(x, 0.5, 4500, 0.25, 6444)
+
+
+def rec_beep(secs=0.7):
+    """A phone starts to film: tap 0.02, two short notes 0.05 and 0.16."""
+    r = np.random.default_rng(6445)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 0.5, 2.6, 0.1), 0.02)
+    for at, f in ((0.05, 1568), (0.16, 2093)):
+        m = int(SR * 0.09)
+        v = np.arange(m) / m
+        put(x, np.sin(PI * v) ** 0.6 * (np.sin(2 * PI * f * np.arange(m) / SR) + 0.2 * np.sin(4 * PI * f * np.arange(m) / SR)), at, 0.55)
+    return inside(x, 0.5, 4000, 0.25, 6446)
+
+
+def barn_open(secs=2.0):
+    """Both leaves are pushed open: planks knock 0.02, hinges, and the outside comes in."""
+    r = np.random.default_rng(6451)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    put(x, _wood(r, 1.0, 0.55, 0.4), 0.02), put(x, _iron(r, 0.4, 0.5, 1.5), 0.04), put(x, _hinge(r, 0.85, 260, 190, 0.55), 0.05), put(x, _hinge(r, 0.70, 340, 250, 0.35), 0.12)
+    t = np.arange(n) / SR
+    x += 0.8 * band(r.normal(size=n), 200, 2600) * np.interp(t, (0, 0.10, 0.55, 1.2, secs), (0, 0.15, 0.8, 0.35, 0.0))
+    put(x, modes([(74, 1.0, 11), (150, 0.8, 17), (330, 0.4, 28)], 0.7, 0.7, 0.35, 6452), 0.86)
+    return np.stack([x, np.roll(x, 90)], 1)
+
+
+def door_creep(secs=2.8):
+    """A leaf swings back by itself: one long slow creak from 0.02, it touches at 2.10."""
+    r = np.random.default_rng(6453)
+    x = np.zeros(int(SR * secs))
+    put(x, _hinge(r, 1.30, 190, 300, 0.55), 0.02), put(x, _hinge(r, 0.85, 300, 215, 0.50), 1.18)
+    put(x, 0.5 * _creak(r, 1.6, 150), 0.30)
+    put(x, modes([(70, 1.0, 11), (142, 0.8, 16), (310, 0.4, 26)], 0.7, 0.60, 0.30, 6454), 2.10), put(x, _iron(r, 0.22, 0.5, 1.6), 2.13)
+    return inside(x, 0.7, 2200, 0.30, 6457)
+
+
+def groove_hand(secs=1.6):
+    """Fingertips go down furrows in old wood: 0.02 to 1.05."""
+    r = np.random.default_rng(6455)
+    n = int(SR * 1.05)
+    v = np.arange(n) / n
+    x = np.zeros(int(SR * secs))
+    y = band(r.normal(size=n), 900, 5200) * np.sin(PI * v) ** 0.8 * (0.55 + 0.45 * np.interp(np.arange(n), np.linspace(0, n, 60), r.uniform(0, 1, 60)))
+    put(x, 1.1 * y, 0.02)
+    for k in range(9):
+        put(x, _wood(r, 0.30, r.uniform(1.6, 2.4), 0.08), 0.06 + 0.105 * k + r.uniform(0, 0.03), r.uniform(0.3, 0.8))
+    return inside(x, 0.3, 4500, 0.15, 6458)
+
+
+def corner_boots(secs=1.6):
+    """Somebody comes round the corner of the barn: steps at 0.02, 0.50 and 0.98, dry grass."""
+    r = np.random.default_rng(6456)
+    x = np.zeros(int(SR * secs))
+    for k, g in enumerate((0.55, 0.75, 1.0)):
+        m = int(SR * 0.22)
+        v = np.arange(m) / SR
+        put(x, 1.6 * band(r.normal(size=m), 90, 520) * np.exp(-v * 24) + 0.8 * band(r.normal(size=m), 1500, 6500) * np.exp(-v * 17), 0.02 + 0.48 * k, g)
+        put(x, 0.5 * band(r.normal(size=m), 2200, 7000) * np.exp(-v * 14), 0.11 + 0.48 * k, g)
+    return np.stack([x, np.roll(x, 110)], 1)
+
+
+def gap_breath(secs=4.2):
+    """Something with a very big chest breathes at a gap in the door: in 0.05 to 1.15, out 1.45 to 3.4."""
+    r = np.random.default_rng(6461)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    a = np.clip((t - 0.05) / 0.75, 0, 1) ** 1.5 * np.clip((1.15 - t) / 0.22, 0, 1)
+    b = np.clip((t - 1.45) / 0.16, 0, 1) * np.exp(-np.clip(t - 1.6, 0, None) * 1.25) * np.clip((3.6 - t) / 0.6, 0, 1)
+    x = 1.0 * band(r.normal(size=n), 420, 1900) * a + 0.4 * band(r.normal(size=n), 1900, 4200) * a + 1.35 * band(r.normal(size=n), 160, 900) * b + 0.45 * band(r.normal(size=n), 900, 2600) * b
+    q = np.zeros(n)                                             # and low down, a rattle that is not quite a growl
+    at = 1.55
+    while at < 3.2:
+        put(q, modes([(58, 1.0, 34), (116, 0.7, 42), (205, 0.4, 55)], 0.12, 1.0, 0.0, int(r.integers(1 << 30))), at, r.uniform(0.5, 1.0))
+        at += r.uniform(0.034, 0.050)
+    return inside(x + 0.75 * q * b, 0.6, 1500, 0.30, 6462)
+
+
+def _nylon(midi, secs, force, seed):
+    """A gut string of a guitar, plucked with the thumb."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    t = np.arange(int(SR * secs)) / SR
+    r = np.random.default_rng(seed)
+    x = sum(np.sin(2 * PI * f * k * (1 + 0.00006 * k * k) * t + r.uniform(0, 6)) * abs(math_sin(0.21 * k)) / k ** 1.15 * np.exp(-t * (1.1 + 0.55 * k) * (f / 180) ** 0.4) for k in range(1, 15) if f * k < 9000)
+    x += 0.10 * band(r.normal(size=len(t)), 300, 2400) * np.exp(-t * 70)
+    x += 0.20 * modes([(104, 1.0, 14), (208, 0.6, 20)], secs, 1.0, 0.0, seed)[: len(t)]
+    return force * x * np.minimum(1, t / 0.003) * np.clip((secs - t) / 0.08, 0, 1)
+
+
+def milonga(secs=15.6):
+    """A few bars on an old guitar, three-three-two: one bar is 1.84 s from 0.02."""
+    e = 0.23
+    ch = [(40, 55, 59, 64), (40, 55, 59, 66), (45, 57, 60, 64), (47, 57, 63, 66), (40, 55, 59, 64), (45, 57, 60, 64), (47, 57, 63, 66), (40, 55, 59, 64)]
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(6471)
+    for b, c in enumerate(ch):
+        for k, (i, g) in enumerate(((0, 1.0), (2, 0.55), (3, 0.60), (1, 0.80), (2, 0.50), (3, 0.62), (0, 0.85), (2, 0.50))):
+            put(x, _nylon(c[i] + (7 if i == 0 and k == 6 else 0), 1.5 if i else 2.2, g * r.uniform(0.85, 1.0), 6472 + 8 * b + k), 0.02 + e * (8 * b + k) + r.uniform(0, 0.012))
+    return inside(x, 0.9, 3200, 0.30, 6473)
+
+
+PAMPASET = dict(pampa_day=(pampa_day, 0.50), pampa_dusk=(pampa_dusk, 0.50), barn_night=(barn_night, 0.50), barn_shut=(barn_shut, 0.90), bolt_theirs=(bolt_theirs, 0.80), bolt_mine=(bolt_mine, 0.85), row_walk=(row_walk, 0.65), neck_bell=(neck_bell, 0.70),
+                medal_ting=(medal_ting, 0.65), rec_beep=(rec_beep, 0.65), barn_open=(barn_open, 0.80), door_creep=(door_creep, 0.75), groove_hand=(groove_hand, 0.60), corner_boots=(corner_boots, 0.80), gap_breath=(gap_breath, 0.85), milonga=(milonga, 0.70))
+
+
 
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

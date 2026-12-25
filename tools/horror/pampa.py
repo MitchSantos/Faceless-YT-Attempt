@@ -20,6 +20,7 @@ import detail as D
 import eire as E
 import gogae as GO
 import hag as H
+import hunan as HU
 import khlong as KH
 import ruban as RU
 import soot as SO
@@ -59,7 +60,21 @@ def dirt():
     rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = 0.35, 0.68
     rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (0.085, 0.080, 0.035, 1), (0.200, 0.165, 0.075, 1)
     nt.links.new(nt.nodes["Texture Coordinate"].outputs["Object"], ns.inputs["Vector"]), nt.links.new(ns.outputs["Fac"], rp.inputs[0])
-    nt.links.new(at.outputs["Fac"], mx.inputs[0]), nt.links.new(rp.outputs[0], mx.inputs[1]), nt.links.new(src, mx.inputs[2]), nt.links.new(mx.outputs[0], p.inputs["Base Color"])
+    nt.links.new(at.outputs["Fac"], mx.inputs[0]), nt.links.new(rp.outputs[0], mx.inputs[1]), nt.links.new(src, mx.inputs[2])
+    f1, f2, mu, m2, bp = (nt.nodes.new("ShaderNode" + k) for k in ("TexNoise", "ValToRGB", "MixRGB", "TexNoise", "Bump"))      # grit
+    tc = nt.nodes["Texture Coordinate"].outputs["Object"]
+    f1.inputs["Scale"].default_value, f1.inputs["Detail"].default_value = 21, 12
+    f2.color_ramp.elements[0].position, f2.color_ramp.elements[1].position = 0.36, 0.66
+    f2.color_ramp.elements[0].color, f2.color_ramp.elements[1].color = (0.50, 0.48, 0.46, 1), (1.28, 1.25, 1.20, 1)
+    mu.blend_type, mu.inputs[0].default_value = "MULTIPLY", 1.0
+    nt.links.new(tc, f1.inputs["Vector"]), nt.links.new(f1.outputs["Fac"], f2.inputs[0])
+    nt.links.new(mx.outputs[0], mu.inputs[1]), nt.links.new(f2.outputs[0], mu.inputs[2]), nt.links.new(mu.outputs[0], p.inputs["Base Color"])
+    m2.inputs["Scale"].default_value, m2.inputs["Detail"].default_value = 34, 10
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.75, 0.02
+    nt.links.new(tc, m2.inputs["Vector"]), nt.links.new(m2.outputs["Fac"], bp.inputs["Height"])
+    if p.inputs["Normal"].links:
+        nt.links.new(p.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+    nt.links.new(bp.outputs[0], p.inputs["Normal"])
     return m
 
 
@@ -93,24 +108,46 @@ def mats():
         wool=_a(n("mp_wool", (0.560, 0.510, 0.430), 1.0, (0.400, 0.355, 0.290), 46, 1.2)), sface=_a(n("mp_sface", (0.060, 0.050, 0.044), 0.85, (0.038, 0.032, 0.029), 40, 0.2)), seye=g(n("mp_seye", (0.200, 0.120, 0.030), 0.2), 0.12, 0.8),
         s_crm=_a(cloth("mp_crm", (0.440, 0.385, 0.290), (0.365, 0.318, 0.238))), s_den=_a(cloth("mp_den", (0.085, 0.130, 0.190), (0.062, 0.098, 0.146), 380)), s_och=_a(cloth("mp_och", (0.330, 0.190, 0.065), (0.260, 0.146, 0.050))), s_gry=_a(cloth("mp_gry", (0.170, 0.168, 0.160), (0.125, 0.124, 0.118))),
         t_brn=_a(cloth("mp_tbrn", (0.105, 0.068, 0.042), (0.078, 0.050, 0.031), 380)), t_blk=_a(cloth("mp_tblk", (0.034, 0.032, 0.032), (0.023, 0.022, 0.022), 380)), t_olv=_a(cloth("mp_tolv", (0.100, 0.098, 0.060), (0.074, 0.073, 0.045), 380)),
-        cel=_a(cloth("mp_cel", (0.130, 0.330, 0.520), (0.092, 0.250, 0.410), 150, 0.8)), celb=_a(cloth("mp_celb", (0.110, 0.300, 0.490), (0.080, 0.225, 0.385), 90, 0.9)), blank=_a(cloth("mp_blank", (0.230, 0.200, 0.160), (0.165, 0.142, 0.112), 120, 0.9)), dogb=_a(cloth("mp_dogb", (0.300, 0.052, 0.040), (0.220, 0.036, 0.028), 120, 0.9)),
+        cel=_a(cloth("mp_cel", (0.130, 0.330, 0.520), (0.092, 0.250, 0.410), 330, 0.55)), celb=_a(cloth("mp_celb", (0.110, 0.300, 0.490), (0.080, 0.225, 0.385), 240, 0.6)), blank=_a(cloth("mp_blank", (0.230, 0.200, 0.160), (0.165, 0.142, 0.112), 300, 0.5)), dogb=_a(cloth("mp_dogb", (0.300, 0.052, 0.040), (0.220, 0.036, 0.028), 300, 0.5)),
         feltk=_a(cloth("mp_feltk", (0.022, 0.021, 0.022), (0.015, 0.014, 0.015), 300, 0.4)), feltr=_a(cloth("mp_feltr", (0.300, 0.030, 0.026), (0.225, 0.021, 0.019), 300, 0.4)), feltn=_a(cloth("mp_feltn", (0.030, 0.040, 0.070), (0.021, 0.029, 0.052), 300, 0.4)), feltb=_a(cloth("mp_feltb", (0.130, 0.090, 0.055), (0.096, 0.066, 0.040), 300, 0.4)),
         ker_r=_a(cloth("mp_kerr", (0.330, 0.030, 0.026), (0.250, 0.022, 0.019), 300, 0.2)), ker_w=_a(cloth("mp_kerw", (0.580, 0.560, 0.510), (0.500, 0.480, 0.435), 300, 0.2)), ker_n=_a(cloth("mp_kern", (0.028, 0.038, 0.066), (0.020, 0.028, 0.049), 300, 0.2)),
         hairb=g(n("mp_hairb", (0.028, 0.019, 0.013), 0.6, (0.016, 0.011, 0.008), 900), 0.50, 0.4), hairm=g(n("mp_hairm", (0.085, 0.048, 0.026), 0.6, (0.055, 0.031, 0.017), 900), 0.50, 0.4),
         meskin=n("mp_meskin", (0.470, 0.290, 0.198), 0.5, (0.395, 0.240, 0.162), 26, 0.06), menail_=g(n("mp_menail", (0.560, 0.385, 0.300), 0.4), 0.35, 0.5),
         wallk=n("mp_wallk", (0.400, 0.455, 0.385), 0.95, (0.345, 0.396, 0.334), 3.0, 0.25), dado=n("mp_dado", (0.180, 0.245, 0.195), 0.7, (0.150, 0.208, 0.165), 5, 0.15), floork=wood("mp_floork", (0.215, 0.115, 0.062), (0.130, 0.068, 0.037), "y"), tablew=wood("mp_tablew", (0.265, 0.160, 0.088), (0.160, 0.092, 0.050), "y"), benchw=wood("mp_benchw", (0.230, 0.140, 0.078), (0.140, 0.082, 0.045), "y"), benchz=wood("mp_benchz", (0.230, 0.140, 0.078), (0.140, 0.082, 0.045), "z"),
-        enam=g(n("mp_enam", (0.640, 0.630, 0.590), 0.25, (0.590, 0.580, 0.540), 8), 0.20, 0.6), rimb=g(n("mp_rimb", (0.030, 0.055, 0.130), 0.3), 0.25, 0.6), crust=n("mp_crust", (0.400, 0.190, 0.060), 0.55, (0.270, 0.115, 0.036), 22, 0.5), crumb=n("mp_crumb", (0.660, 0.540, 0.350), 0.95, (0.560, 0.440, 0.270), 40, 0.8),
+        enam=g(n("mp_enam", (0.640, 0.630, 0.590), 0.25, (0.590, 0.580, 0.540), 8), 0.20, 0.6), rimb=g(n("mp_rimb", (0.030, 0.055, 0.130), 0.3), 0.25, 0.6), crust=n("mp_crust", (0.340, 0.165, 0.066), 0.55, (0.225, 0.100, 0.040), 22, 0.5), crumb=n("mp_crumb", (0.660, 0.540, 0.350), 0.95, (0.560, 0.440, 0.270), 40, 0.8),
         gourd=g(n("mp_gourd", (0.150, 0.075, 0.035), 0.4, (0.095, 0.046, 0.022), 12, 0.2), 0.34, 0.5), yerba=n("mp_yerba", (0.110, 0.135, 0.040), 1.0, (0.065, 0.082, 0.024), 200, 1.0), framew=g(wood("mp_framew", (0.145, 0.078, 0.040), (0.085, 0.045, 0.024), "z"), 0.4, 0.4), mount_=n("mp_mount", (0.590, 0.560, 0.480), 0.9, (0.550, 0.520, 0.445), 9),
         ribc=cloth("mp_ribc", (0.170, 0.390, 0.600), (0.140, 0.340, 0.540), 300, 0.1), ribw=cloth("mp_ribw", (0.680, 0.670, 0.640), (0.620, 0.610, 0.585), 300, 0.1), tongue_=n("mp_tongue", (0.420, 0.160, 0.140), 0.5),
         winp=_a(g(n("mp_winp", (0.030, 0.040, 0.050), 0.15), 0.10, 0.9)), phoneb_=g(n("mp_phoneb", (0.018, 0.018, 0.020), 0.35), 0.22, 0.6),
     )
-    m["gold"], m["goldk"] = V.emit("mp_gold", (1.0, 0.50, 0.06), 1.6)
+    m["gold"], m["goldk"] = V.emit("mp_gold", (1.0, 0.40, 0.025), 1.6)
+    q = m["brassy"].node_tree.nodes["Principled BSDF"].inputs
+    q["Emission Color"].default_value, q["Emission Strength"].default_value = (1.0, 0.60, 0.14, 1), 0.10
+    t_ = m["gold"].node_tree
+    p_ = t_.nodes["Principled BSDF"]
+    at_, ra_ = t_.nodes.new("ShaderNodeAttribute"), t_.nodes.new("ShaderNodeValToRGB")
+    at_.attribute_name = "tone"
+    e_ = ra_.color_ramp.elements
+    e_[0].color, e_[1].color = (0.020, 0.006, 0.001, 1), (1.0, 0.56, 0.08, 1)
+    e_.new(0.45).color = (0.62, 0.20, 0.012, 1)
+    t_.links.new(at_.outputs["Fac"], ra_.inputs[0]), t_.links.new(ra_.outputs[0], p_.inputs["Emission Color"])
+    m["white_e"], m["glint"] = n("mp_whe", (0.070, 0.040, 0.024), 0.25), V.emit("mp_glint", (0.85, 0.93, 1.0), 0.9)[0]
     m["pup"] = n("mp_pup", (0.004, 0.003, 0.002), 0.2)
+    m["irisb"] = m["iris"].copy()                               # my brothers' eyes; in the evening there is something in them
+    m["irisk"] = next(q for q in m["irisb"].node_tree.nodes if q.type == "BSDF_PRINCIPLED")
+    m["irisk"].inputs["Emission Color"].default_value, m["irisk"].inputs["Emission Strength"].default_value = (1.0, 0.46, 0.05, 1), 0.0
     m["osd"], m["osdr"] = V.emit("mp_osd", (0.86, 0.92, 0.88), 1.1)[0], V.emit("mp_osdr", (1.0, 0.05, 0.03), 2.0)[0]
     m["scr"], m["scrk"] = V.emit("mp_scr", (0.030, 0.045, 0.075), 1.0)
     m["dig"], m["digk"] = V.emit("mp_dig", (0.90, 0.95, 1.0), 2.4)
     m["wing"], m["wingk"] = V.emit("mp_wing", (1.0, 0.56, 0.22), 0.0)
-    m["disc"], m["disck"] = V.emit("mp_disc", (1.0, 0.36, 0.10), 5.0)
+    m["disc"], m["disck"] = V.emit("mp_disc", (1.0, 0.27, 0.055), 1.9)
+    m["flam"], m["flamk"] = V.emit("mp_flam", (1.0, 0.52, 0.14), 6.0)
+    q = bpy.data.materials.new("mp_lglass")                     # the lantern's glass: clear, a little shine
+    q.use_nodes = True
+    nt = q.node_tree
+    a, b, x = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeBsdfGlossy"), nt.nodes.new("ShaderNodeMixShader")
+    a.inputs[0].default_value, b.inputs["Roughness"].default_value, x.inputs[0].default_value = (1.0, 0.93, 0.82, 1), 0.08, 0.07
+    nt.links.new(a.outputs[0], x.inputs[1]), nt.links.new(b.outputs[0], x.inputs[2]), nt.links.new(x.outputs[0], nt.nodes["Material Output"].inputs[0])
+    m["lglass"] = q
     m["farl"] = [_a(n(f"mp_far{k}", (0.050, 0.060, 0.036), 1.0, (0.026, 0.033, 0.020), 0.3, 0.0), q) for k, q in enumerate((0.0070, 0.0050))]
     return m
 
@@ -185,7 +222,14 @@ def clawpanel(name, x0, x1, z0, z1, cuts, m, par, y=0.0, seed=1, step=0.0045, se
         hx, hz, hw, hh = hole
         ang = np.arctan2((zc[:, None] - hz) / hh, (xc[None] - hx) / hw)
         rad = np.hypot((zc[:, None] - hz) / hh, (xc[None] - hx) / hw)
-        keep &= rad > 1 + 0.16 * np.sin(5 * ang + 1) + 0.09 * np.sin(11 * ang)
+        rim = lambda a: 1 + 0.10 * np.sin(5 * a + 1) + 0.05 * np.sin(11 * a) + 0.46 * np.sin(a) ** 2 * (np.abs(((np.cos(a) * 2.7 + 0.2 * np.sin(a)) % 1.0) - 0.42) - 0.27)    # noqa: E731  (long splinters along the grain)
+        keep &= rad > rim(ang)
+        rv, av = np.hypot((Z - hz) / hh, (X - hx) / hw), np.arctan2((Z - hz) / hh, (X - hx) / hw)
+        pad = np.pad(keep, 1, constant_values=True)
+        n_ = pad[:-1, :-1].astype(int) + pad[:-1, 1:] + pad[1:, :-1] + pad[1:, 1:]
+        edge = (n_ < 4) & (n_ > 0) & (rv < 1.9)                 # the rim of the hole lies on its line, not on the grid
+        f_ = np.where(edge, rim(av) / np.maximum(rv, 1e-3), 1.0)
+        X, Z = hx + (X - hx) * f_, hz + (Z - hz) * f_
         rr = np.hypot((Z - hz) / hh, (X - hx) / hw)
         raw = np.maximum(raw, np.clip(1.7 - rr, 0, 1) * 0.9)
         dep += 0.012 * np.clip(1.9 - rr, 0, 1)
@@ -346,7 +390,7 @@ class Barn:
             for k in range(7):
                 x_ = a + pw * (k + 0.5)
                 if hole and k == 6:                             # the plank with the slot in it: two halves
-                    it += [(tr((x_, -0.004, (0.045 + 2.072) / 2)), (pw - 0.006, 0.026, 2.027)), (tr((x_, -0.004, (2.228 + DH - 0.02) / 2)), (pw - 0.006, 0.026, DH - 0.02 - 2.228))]
+                    it += [(tr((x_, -0.004, (0.045 + 2.050) / 2)), (pw - 0.006, 0.026, 2.005)), (tr((x_, -0.004, (2.228 + DH - 0.02) / 2)), (pw - 0.006, 0.026, DH - 0.02 - 2.228))]
                 else:
                     it.append((tr((x_, -0.004, DH / 2 + 0.012)), (pw - 0.006, 0.026, DH - 0.066)))
             BZ.boxes("bn_in", it, m["plz"], h)
@@ -357,7 +401,7 @@ class Barn:
                 o = bx("bn_br", (0, 0, 0), (L, 0.028, 0.115), m["plx"], h, 0.004)
                 o.matrix_local = tr(((a + b) / 2, 0.026, (z0 + z1) / 2)) @ rot(-s * math.atan2(z1 - z0, wd - 0.20) * 1.0, 4, "Y")
             for z in (0.34, 2.42):
-                bx("bn_strap", ((a + b) / 2 - s * -0.10 * -1, -0.040, z), (wd * 0.72, 0.008, 0.052), m["iron_"], h, 0.003)
+                bx("bn_strap", (-s * wd * 0.375, -0.040, z), (wd * 0.74, 0.008, 0.052), m["iron_"], h, 0.003)
                 lathe("bn_pin", [(0.014, -0.045), (0.014, 0.045)], m["iron_"], h, (0, -0.030, z), n=16)
             self.leaf.append((h, s))
         # the bolt on their side, the bolt on mine
@@ -370,7 +414,7 @@ class Barn:
                 bx("bn_stp", (x, y + side * 0.012, z), (0.030, 0.008, 0.058), m["iron_"], h, 0.002)
                 bx("bn_plate", (x, y - side * 0.028, z), (0.060, 0.006, 0.100), m["iron_"], h, 0.002)
             b_ = H.empty("bn_bolt", self.leaf[0][0], (DW - 0.36, y - side * 0.002, z))
-            o = lathe("bn_rod", [(0.0, -0.20), (0.0125, -0.196), (0.0125, 0.216), (0.0, 0.222)], m["steel"], b_, n=20)
+            o = lathe("bn_rod", [(0.0, -0.20), (0.0125, -0.196), (0.0125, 0.294), (0.0, 0.300)], m["steel"], b_, n=20)
             o.matrix_local = rot(PI / 2, 4, "Y")
             k_ = lathe("bn_knob", [(0.0085, 0.0), (0.0085, 0.045), (0.017, 0.052), (0.019, 0.064), (0.013, 0.074), (0.0, 0.076)], m["steel"], b_, n=20)
             k_.matrix_local = tr((-0.075, 0, 0)) @ rot(-side * PI / 2, 4, "X")
@@ -393,9 +437,9 @@ class Barn:
         D.tube("bn_shkt", [V3((-0.021, 0, -0.024))] + [V3((0.021 * -C(a), 0, 0.012 + 0.021 * S(a))) for a in np.linspace(0, PI, 14)] + [V3((0.021, 0, -0.024))], 0.0046, m["steel"], self.shk)
         lathe("bn_keyh", [(0.0, 0.0), (0.0052, 0.0)], m["pup"], p, n=14).matrix_local = tr((0, 0.0135, -0.050)) @ rot(-PI / 2, 4, "X")
         # a lantern on a nail, a saddle rack, a fork
-        self.lant = H.empty("bn_lant", e, (0.92, 0.40, 1.90))
+        self.lant = H.empty("bn_lant", e, (-1.72, 0.20, 1.98))
         lathe("bn_lb", [(0.0, 0.0), (0.062, 0.0), (0.066, 0.012), (0.062, 0.055), (0.030, 0.068), (0.030, 0.080)], m["tin"], self.lant, (0, 0, -0.30), n=30)
-        lathe("bn_lg", [(0.030, 0.080), (0.050, 0.110), (0.052, 0.150), (0.034, 0.195)], m["glass_l"] if "glass_l" in m else m["winp"], self.lant, (0, 0, -0.30), n=30, cap=False).visible_shadow = False
+        lathe("bn_lg", [(0.030, 0.080), (0.050, 0.110), (0.052, 0.150), (0.034, 0.195)], m["lglass"], self.lant, (0, 0, -0.30), n=30, cap=False).visible_shadow = False
         lathe("bn_lt", [(0.034, 0.195), (0.046, 0.200), (0.030, 0.232), (0.012, 0.240), (0.0, 0.241)], m["tin"], self.lant, (0, 0, -0.30), n=30)
         D.tube("bn_lh", [V3((0.055 * -C(a), 0, -0.20 + 0.16 * S(a) ** 0.7)) for a in np.linspace(0.05, PI - 0.05, 20)], 0.0025, m["iron_"], self.lant)
         lathe("bn_lf", [(0.0, 0.0), (0.008, 0.008), (0.0085, 0.018), (0.004, 0.034), (0.0, 0.042)], m["wing"], self.lant, (0, 0, -0.205), n=14).visible_shadow = False
@@ -537,8 +581,8 @@ def sheep_obs(m, name="yd_sheep"):
     CN.heap(name + "_tf", m["wool"], neck, (0, -0.085, 0.262), (0.070, 0.070, 0.050), 3.0)
     for s in (-1, 1):
         D.loft(name + "_er", [[(s * (0.060 + 0.105 * u) , -0.105 + C(a) * w, 0.222 - 0.045 * u + S(a) * 0.010) for a in [2 * PI * i / 14 for i in range(14)]] for u, w in ((0, 0.016), (0.35, 0.030), (0.75, 0.026), (1.0, 0.006))], m["sface"], neck)
-        lathe(name + "_ey", [(0.013 * S(q), 0.013 * C(q)) for q in np.linspace(0.02, PI - 0.02, 12)], m["seye"], neck, (s * 0.064, -0.168, 0.212), n=16)
-        bx(name + "_pu", (s * 0.0765, -0.172, 0.212), (0.003, 0.012, 0.005), m["pup"], neck, 0.001)
+        lathe(name + "_ey", [(0.013 * S(q), 0.013 * C(q)) for q in np.linspace(0.02, PI - 0.02, 12)], m["seye"], neck, (s * 0.0585, -0.170, 0.210), n=16)
+        bx(name + "_pu", (s * 0.0710, -0.174, 0.210), (0.003, 0.012, 0.005), m["pup"], neck, 0.001)
     for x, y in ((-0.13, -0.20), (0.13, -0.20), (-0.13, 0.40), (0.13, 0.40)):
         D.loft(name + "_lg", [[(x + C(a) * w, y + S(a) * w, z) for a in [2 * PI * i / 14 for i in range(14)]] for z, w in ((0.50, 0.050), (0.30, 0.032), (0.24, 0.036), (0.08, 0.025), (0.045, 0.034), (0.0, 0.036))], m["sface"], e)
     return e, neck
@@ -582,30 +626,33 @@ class Yard:
             a = rng.uniform(-30, 30) if rng.random() < 0.6 else rng.uniform(-13, 13)
             b = rng.uniform(-48, 24) if rng.random() < 0.6 else rng.uniform(-22, 1)
             q = bare(a, b)
-            if inside(a, b) or q < 0.5 + 1.6 * rng.random():
+            if inside(a, b) or q < 0.5 + 1.6 * rng.random() or math.hypot(a + 7.95, b + 4.75) < 0.30:
                 continue
             sp.append((a, b, gz(a, b) - 0.01, rng.uniform(0.6, 1.5), rng.uniform(0, 6.28)))
         W.scatter("yd_low", low, sp).parent = e
-        for k, (R, h0) in enumerate(((150, 5.5), (260, 8.0))):  # rows of far trees where the plain ends
+        peb = D.rock_mesh(random.Random(8), D.mat("mp_peb", (0.215, 0.170, 0.125), 1.0, (0.140, 0.108, 0.080), 9, 0.4), 0.7)
+        sp = [(rng.uniform(-8, 8), rng.uniform(-22, -0.4), 0.004, rng.uniform(0.006, 0.026) * (1 if rng.random() < 0.93 else 1.8), rng.uniform(0, 6.28)) for _ in range(5200)]
+        W.scatter("yd_peb", peb, sp).parent = e
+        for k, (R, h0) in enumerate(((150, 2.9), (260, 3.8))):  # rows of far trees where the plain ends
             rr = random.Random(5 + k)
             rows, n = [[], [], [], []], 520
             for j in range(n):
                 a = 2 * PI * j / n
-                g_ = max(0.0, noise.noise(V3((C(a) * 3.1, S(a) * 3.1, k * 9.0))) + 0.18)
-                h = 0.25 + h0 * min(1, g_ * 3.0) * (0.72 + 0.28 * noise.noise(V3((C(a) * 55, S(a) * 55, 3)))) * (0.9 + 0.2 * rr.random())
+                g_ = min(1.0, max(0.0, 2.6 * noise.noise(V3((C(a) * 7.3, S(a) * 7.3, k * 9.0))) - 0.25)) ** 0.7
+                h = 0.25 + h0 * g_ * (0.62 + 0.55 * noise.noise(V3((C(a) * 95, S(a) * 95, 3))) + 0.30 * rr.random())
                 for l_, u in enumerate((0, 0.5, 0.85, 1.0)):
                     rows[l_].append((C(a) * (R + 0.6 * l_), S(a) * (R + 0.6 * l_) - 8, -0.5 + (h + 0.5) * u))
             D.loft("yd_far", rows, m["farl"][k], e, cap=False).visible_shadow = False
         self.pump = Pump(m, e, (-6.9, -15.8, 0))
         rows = [[(-5.0 + C(a) * q, -14.6 + S(a) * q, z_) for a in [2 * PI * j / 48 for j in range(48)]] for z_, q in ((0.0, 0.95), (0.62, 0.95), (0.62, 0.88), (0.10, 0.88))]
         D.loft("yd_tank", rows, m["tinr"], e, cap=False)
-        ombu(m, e, (9.6, -9.5, 0.0), 3, 0.95)
+        self.tree = ombu(m, e, (9.6, -9.5, 0.0), 3, 0.95)
         self.house(m, e)
         self.fold(m, e, rng)
 
     # the house, low and white
     def house(self, m, par):
-        e = H.empty("yd_house", par, (7.2, HY, 0))
+        e = self.hs = H.empty("yd_house", par, (7.2, HY, 0))
         BZ.boxes("yd_walls", [(tr((0, -2.6, 1.45)), (7.6, 5.0, 2.9))], m["lime"], e)
         bx("yd_base", (0, -0.085, 0.14), (7.64, 0.06, 0.28), m["roofc"], e, 0.01)
         for s in (-1, 1):
@@ -655,8 +702,9 @@ class Yard:
         lathe("yd_bl", [(0.012, 0.030), (0.020, 0.026), (0.026, 0.0), (0.034, -0.036), (0.037, -0.042), (0.033, -0.040), (0.024, 0.0), (0.010, 0.022)], m["brassy"], b, n=36, cap=False)
         lathe("yd_cl", [(0.0, -0.046), (0.0075, -0.040), (0.0075, -0.034), (0.002, -0.028), (0.002, 0.02)], m["iron_"], b, n=14)
 
-    def set(self, on=True, wheel=0.0, t=0.0, win=0.0, collar=True, stare=None):
+    def set(self, on=True, wheel=0.0, t=0.0, win=0.0, collar=True, stare=None, bare=False):
         self.root.location = (0, 0, 0) if on else (0, 0, -500)
+        self.hs.location.z = self.tree.location.z = self.pump.root.location.z = -90 if bare else 0      # nothing between the low sun and the barn
         self.pump.set(wheel)
         self.m_k = win
         for k, o in enumerate(self.tall):
@@ -719,7 +767,7 @@ class Bro(BT.Homem):
 
     def __init__(self, m, i):
         nm, k, skin, shirt, trous, hair, warp, hat, ker, seed, beard, head = SIX[i]
-        mm = dict(m, menail=m["menail_"], ivory=m["ivory"], straw_=m["feltk"], bhair=m[hair])
+        mm = dict(m, menail=m["menail_"], straw_=m["feltk"], bhair=m[hair], iris=m["irisb"])
         real = BT.Cabeca
         try:
             if head == "beard":
@@ -733,6 +781,12 @@ class Bro(BT.Homem):
         if hat:
             boina(m, self.hat, hat[1], 1.0, (0.10, 0.22 if i % 2 else -0.20)) if hat[0] == "boina" else chambergo(m, self.hat, hat[1])
         self.ear = ears(self.h.head, m)
+        self.fang = []
+        for s in (-1, 1):                                       # two of his teeth
+            e = H.empty(nm + "_fg", self.h.head, (s * 0.0100, -0.0898, -0.0690))
+            lathe(nm + "_fang", [(0.0, -0.0122), (0.0008, -0.0104), (0.0020, -0.0050), (0.0026, 0.0), (0.0, 0.0010)], m["ivory"], e, n=14)
+            self.fang.append(e)
+        self.teeth(0.0)
         for o in fam(self.g.root):                              # the shoulders slope
             if o.name.startswith(nm + "_sh"):
                 for v in o.data.vertices:
@@ -747,10 +801,21 @@ class Bro(BT.Homem):
             for s in (-1, 1):
                 GO._strip(nm + "_kt", [(s * (0.004 + 0.026 * u), -0.100 - 0.022 * S(PI * u * 0.6), z0 + 0.008 - 0.085 * u) for u in np.linspace(0, 1, 9)], [(0.006 + 0.014 * u, 0.0, 0.0) for u in np.linspace(0, 1, 9)], m[ker], self.g.root, 0.003)
         self.tufts = None
+        self.wolfish(False)
+
+    def teeth(self, k):
+        for e in self.fang:
+            e.scale = (1.0, 1.0, max(0.001, k))
+            for o in e.children:
+                o.hide_render = k <= 0.01
+
+    def wolfish(self, on):
+        for o in self.ear:
+            o.hide_render = not on
 
     def wool(self, m, spots):
         """Bits of wool that have caught somewhere (points in the torso's own frame)."""
-        self.tufts = [CN.heap("bo_wl", m["wool"], self.g.root, p, (0.013 * k, 0.010 * k, 0.012 * k), 3.0 + j) for j, (p, k) in enumerate(spots)]
+        self.tufts = [CN.heap("bo_wl", m["wool"], self.g.root, p, (0.013 * k, 0.010 * k, 0.012 * k), 3.0 + j) for j, (*p, k) in enumerate(spots)]
 
     def pose(self, M, face=None, hat=True, **kw):
         super().pose(M, face, hat if self.has else None, **kw)
@@ -764,7 +829,7 @@ class Me(BT.Homem):
         real = BT.Cabeca
         try:
             BT.Cabeca = GO.NaHead
-            super().__init__(mm, "yo", 0.98, (0.490, 0.315, 0.225), "cel_", "jean", "hairm", "deacon", (((0.055, -0.045, -0.055), (0.004, 0.003, 0.004), 0.030), ((0.0, -0.105, -0.028), (0, 0.004, 0.003), 0.018), ((0.0, -0.075, -0.100), (0, 0.006, 0.006), 0.034)), "straw_", 41, 0)
+            super().__init__(mm, "yo", 0.98, (0.490, 0.315, 0.225), "cel_", "jean", "hairm", "deacon", (((0.055, -0.045, -0.055), (0.004, 0.003, 0.004), 0.030), ((0.0, -0.105, -0.028), (0, 0.004, 0.003), 0.018), ((0.0, -0.075, -0.100), (0, 0.003, 0.004), 0.034)), "straw_", 41, 0)
         finally:
             BT.Cabeca = real
         for o in list(fam(self.g.root)):
@@ -778,8 +843,12 @@ class Me(BT.Homem):
         z0 = self.g.zs                                          # the rolled neck of the jersey
         D.loft("yo_nk", [[(C(a) * q, 0.002 + S(a) * q * 0.96, z0 + z + 0.006 * S(a)) for a in [2 * PI * j / 60 for j in range(60)]] for z, q in ((-0.030, 0.092), (-0.006, 0.090), (0.012, 0.079), (0.034, 0.071), (0.046, 0.068), (0.050, 0.063), (0.040, 0.058))], m["celb"], self.g.root, cap=False)
 
+        self.gums = [o for o in fam(self.h.root) if "_teeth" in o.name]
+
     def pose(self, M, face=None, hat=None, **kw):
         super().pose(M, face, None, **kw)
+        for o in self.gums:
+            o.hide_render = (face or {}).get("jaw", 0.0) < 0.2
 
 
 def dog(sc, fur=30000):
@@ -830,7 +899,7 @@ class Bed:
         e = self.root = H.empty("be_root")
         nx, ny = 150, 100
         x, y = (q.ravel() for q in np.meshgrid(np.linspace(-1.55, 1.55, nx), np.linspace(-0.95, 1.00, ny)))
-        self.top = lambda a, b: BED[2] * np.clip(1.18 - (np.abs(a) / 1.42) ** 3.2 - (np.abs(b) / 0.84) ** 3.0, 0, 1) ** 0.75
+        self.top = lambda a, b: BED[2] * np.clip(1.16 - (np.abs(a) / 1.42) ** 3.2 - (np.abs(b) / 0.84) ** 2.5, 0, 1) ** 1.15
         z = self.top(x, y) + 0.016 * V.nz(x, y, 5.0, 3) + 0.010 * V.nz(x, y, 15.0, 5)
         z = np.where(self.top(x, y) < 0.004, -0.05, z)
         i = np.arange(nx * ny).reshape(ny, nx)
@@ -850,12 +919,12 @@ class Bed:
             up = (0.36, 0.30, 0.40)[q]
             x = -0.98 + (0.98 + up) * u + 0.05 * V.nz(v * 2, u, 1.3, 4 + q) * u
             y = v * (0.60 + 0.05 * np.sin(5 * u + q))
-            body = np.interp(x, (-0.95, -0.84, -0.70, -0.30, 0.10, 0.45), (0.10, 0.245, 0.190, 0.215, 0.250, 0.255))
-            wide = np.interp(x, (-0.95, -0.30, 0.10, 0.45), (0.19, 0.20, 0.235, 0.250))
+            body = np.interp(x, (-0.95, -0.84, -0.70, -0.30, -0.05, 0.12, 0.45), ((0.12, 0.345, 0.285, 0.310, 0.325, 0.326, 0.320), (0.10, 0.260, 0.300, 0.360, 0.385, 0.400, 0.410), (0.12, 0.345, 0.285, 0.310, 0.325, 0.326, 0.320))[q])
+            wide = np.interp(x, (-0.95, -0.30, 0.10, 0.45), (0.21, 0.235, 0.275, 0.270))
             z = BED[2] + 0.014 + body * np.clip(1 - (np.abs(y) / (wide * 1.22)) ** 2.6, 0, 1) ** 0.62
             low = self.top(x, y) + 0.022
             z = np.where(np.abs(y) > wide * 1.05, np.maximum(low, z - 0.02), np.maximum(z, low))
-            z += 0.017 * V.nz(x, y * 0.6, 7.0, 11 + q) * np.clip(1.3 - np.abs(v), 0, 1) + 0.006 * V.nz(x, y, 17.0, 3 + q)
+            z += 0.024 * V.nz(x * 0.7, y * 0.45, 5.0, 11 + q) * np.clip(1.3 - np.abs(v), 0, 1) + 0.006 * V.nz(x, y, 17.0, 3 + q)
             o = E.solid(f"be_mine{q}", np.stack([x + BED[0], y + BED[1], z], 1), F, m["blank"], e)
             t = o.modifiers.new("t", "SOLIDIFY")
             t.thickness, t.offset = 0.008, 1.0
@@ -874,11 +943,11 @@ class Bed:
         u, v = self.uv
         fold = 0.012 * V.nz(u * 2, v * 2, 1.7, 8) + 0.005 * V.nz(u * 2, v * 2, 5.0, 2)
         ax, ay = at[0] + 0.36 * u, at[1] + 0.40 * v + 0.02 * u
-        az = 0.030 + 0.305 * np.clip(1 - (np.abs(ay - at[1]) / 0.255) ** 2.8, 0, 1) ** 0.55 * np.clip(1.2 - np.abs(ax - at[0]) ** 3 * 8, 0, 1) + fold
-        A = np.stack([ax, ay, np.maximum(az, 0.030)], 1)
-        bx_, by = BED[0] + 0.30 + 0.33 * v * -1, BED[1] + 0.08 + 0.42 * u
+        az = 0.030 + 0.290 * np.clip(1 - (np.abs(ay - at[1]) / 0.285) ** 2.1, 0, 1) ** 0.72 * np.clip(1.15 - np.abs(ax - at[0]) ** 2 * 3.2, 0, 1) + 1.6 * fold
+        A = np.stack([ax, ay, np.maximum(np.maximum(az, 0.030), self.top(ax - BED[0], ay - BED[1]) + 0.032 + 0.5 * fold)], 1)
+        bx_, by = BED[0] + 0.10 - 0.33 * v, BED[1] + 0.08 + 0.42 * u
         d = np.abs(by - BED[1])
-        bz = np.maximum(BED[2] + 0.020 + 0.300 * np.clip(1 - (d / 0.31) ** 2.6, 0, 1) ** 0.6, self.top(bx_ - BED[0], by - BED[1]) + 0.035) + 1.5 * fold
+        bz = np.maximum(BED[2] + 0.030 + 0.335 * np.clip(1 - (d / 0.355) ** 2.6, 0, 1) ** 0.62, self.top(bx_ - BED[0], by - BED[1]) + 0.035) + 1.5 * fold
         Bp = np.stack([bx_, by, bz], 1)
         lead = np.clip(k * 1.55 - 0.55 * (0.5 + 0.5 * v), 0, 1)     # the corner in my hand goes first
         q = (lead * lead * (3 - 2 * lead))[:, None]
@@ -886,7 +955,7 @@ class Bed:
         P[:, 2] += 0.20 * np.sin(PI * q[:, 0]) + 0.02 * np.sin(PI * q[:, 0]) * np.sin(9 * u + 4 * v)
         return P
 
-    def set(self, on=True, which=0, steal=0.0, br=0.0, at=(-0.30, 4.10), red=True):
+    def set(self, on=True, which=0, steal=0.0, br=0.0, at=(0.10, 4.02), red=True):
         self.root.location = (0, 0, 0) if on else (0, 0, -500)
         for q, (o, P, u) in enumerate(self.mine):
             o.hide_render = q != which
@@ -953,7 +1022,7 @@ class Kitchen:
             for k in range(2):
                 self.croissant(m, e, (x - 0.030 + 0.055 * k, y + 0.012 * (-1) ** k, 0.7925 + 0.004 * k), 0.8 + 1.9 * k + j)
             self.mug(m, e, (x + (0.150 if x <= 0 else -0.150), y + 0.055, 0.765), 0.7 * j)
-        self.croissant(m, e, (0.030, 0.150, 0.793), 0.5)
+        self.mine = self.croissant(m, e, (0.030, 0.150, 0.793), 0.5)
         self.mug(m, e, (0.185, 0.215, 0.765), 0.4)
         self.crumbs = straws("kt_crumb", np.stack([np.random.default_rng(3).normal(0, 0.045, 60), np.random.default_rng(4).normal(0.10, 0.030, 60), np.full(60, 0.7775)], 1), m["crust"], e, 5, (0.003, 0.008), 0.0006, 0.0016)
         # mate, a kettle, a loaf
@@ -967,7 +1036,7 @@ class Kitchen:
         q = self.fr = H.empty("kt_frame", e)
         q.matrix_local = tr((x0 + 0.03, 1.35, 1.56)) @ rot(PI / 2, 4, "Z")      # hangs on the left wall, looks along +X
         w, h = 0.46, 0.60
-        for c, s in (((0, 0, h / 2 + 0.022), (w + 0.09, 0.034, 0.046)), ((0, 0, -h / 2 - 0.022), (w + 0.09, 0.034, 0.046)), ((-w / 2 - 0.022, 0, 0), (0.046, 0.034, h + 0.04)), ((w / 2 + 0.022, 0, 0), (0.046, 0.034, h + 0.04))):
+        for c, s in (((0, 0, h / 2 + 0.022), (w + 0.09, 0.034, 0.046)), ((0, 0, -h / 2 - 0.022), (w + 0.09, 0.034, 0.046)), ((-w / 2 - 0.022, 0.0012, 0), (0.046, 0.033, h - 0.002)), ((w / 2 + 0.022, 0.0012, 0), (0.046, 0.033, h - 0.002))):
             bx("kt_fr", c, s, m["framew"], q, 0.006)
         bx("kt_frb", (0, 0.012, 0), (w, 0.004, h), m["mount_"], q, 0)
         pm = BL.paper("mp_letter", "padrino")
@@ -984,14 +1053,14 @@ class Kitchen:
             a = 2 * PI * k / 16
             it.append((tr((S(a) * 0.027, -0.0036, C(a) * 0.027)) @ rot(a, 4, "Y"), (0.0030 if k % 2 else 0.0046, 0.0022, 0.012 if k % 2 else 0.015)))
         BZ.boxes("kt_rays", it, m["brassy"], d)
-        lathe("kt_sun", [(0.0, 0.0052), (0.010, 0.0045), (0.016, 0.0030)], m["brassy"], d, n=40).matrix_local = rot(PI / 2, 4, "X")
-        K.text("kt_7", "7", 0.026, m["framew"], (0, -0.0056, 0.0), (PI / 2, 0, 0), d, 0.0008)
+        lathe("kt_sun", [(0.0, 0.0048), (0.014, 0.0044), (0.0185, 0.0030)], m["brassy"], d, n=40).matrix_local = rot(PI / 2, 4, "X")
+        K.text("kt_7", "7", 0.030, m["pup"], (0, -0.0053, 0.0), (PI / 2, 0, 0), d, 0.0008)
         B.torus("kt_loop", 0.0075, 0.0016, 0, m["brassy"], d, 1.0).matrix_local = tr((0, 0, 0.0475)) @ rot(PI / 2, 4, "X")
         D.tube("kt_glass", [V3((0, 0, 0)), V3((0, 0.001, 0))], 0.0001, m["steel"], q)
 
     def plate(self, m, par, at):
         lathe("kt_pl", [(0.0, 0.004), (0.062, 0.004), (0.080, 0.010), (0.104, 0.016), (0.106, 0.0175), (0.102, 0.0185), (0.078, 0.0135), (0.060, 0.0085), (0.0, 0.0080)], m["enam"], par, at, n=56)
-        lathe("kt_plr", [(0.1035, 0.0160), (0.1065, 0.0172), (0.1035, 0.0192)], m["rimb"], par, at, n=56)
+        lathe("kt_plr", [(0.1035, 0.0160), (0.1065, 0.0172), (0.1035, 0.0192)], m["rimb"], par, at, n=56, cap=False)
 
     def croissant(self, m, par, at, turn, k=1.0, bite=False):
         """A medialuna: seven rolls on a half circle."""
@@ -1013,7 +1082,7 @@ class Kitchen:
         e = H.empty("kt_mug", par, at)
         e.rotation_euler = (0, 0, turn)
         lathe("kt_mg", [(0.0, 0.0), (0.037, 0.0), (0.039, 0.004), (0.039, 0.074), (0.040, 0.076), (0.037, 0.076), (0.036, 0.070), (0.036, 0.008), (0.0, 0.006)], m["enam"], e, n=40)
-        lathe("kt_mgr", [(0.0372, 0.0745), (0.0408, 0.0765), (0.0372, 0.0780)], m["rimb"], e, n=40)
+        lathe("kt_mgr", [(0.0372, 0.0745), (0.0408, 0.0765), (0.0372, 0.0780)], m["rimb"], e, n=40, cap=False)
         lathe("kt_mgc", [(0.0, 0.0), (0.0362, 0.0)], m["char"], e, (0, 0, 0.060), n=30)
         D.tube("kt_mgh", [V3((0.038 + 0.026 * S(a), 0, 0.040 + 0.024 * C(a))) for a in np.linspace(0.2, PI - 0.2, 16)], 0.0036, m["enam"], e)
 
@@ -1052,7 +1121,7 @@ class Phone:
         self.film = H.empty("ph_film", r)
         self.clock = H.empty("ph_clock", r)
         K.text("ph_t", "3:07", 0.0235, m["dig"], (0, -0.0052, 0.098), (PI / 2, 0, 0), self.clock, 0, GO_FONT)
-        K.text("ph_d", "SATURDAY", 0.0056, m["dig"], (0, -0.0052, 0.1235), (PI / 2, 0, 0), self.clock, 0, GO_FONT)
+        K.text("ph_d", "SATURDAY", 0.0074, m["dig"], (0, -0.0052, 0.1235), (PI / 2, 0, 0), self.clock, 0, LORA)
         q = K.disc("ph_dot", 0.0034, m["osdr"], self.film, 0, 0.0003, 24)
         q.matrix_local = tr((-0.0085, -0.0052, 0.131)) @ rot(PI / 2, 4, "X")
         K.text("ph_rec", "REC", 0.0062, m["dig"], (0.0065, -0.0052, 0.1290), (PI / 2, 0, 0), self.film, 0, GO_FONT)
@@ -1072,6 +1141,7 @@ class Phone:
 import aldea as AL                                              # noqa: E402
 
 GO_FONT = AL.INTER
+LORA = AL.INTER.replace("Inter-Black.otf", "Lora-Bold.ttf") if isinstance(AL.INTER, str) else AL.INTER.with_name("Lora-Bold.ttf")
 
 
 # ---------------------------------------------------------------- what waits outside
@@ -1082,10 +1152,23 @@ class Eye:
         e = self.root = H.empty("ey_root")
         self.ball = H.empty("ey_ball", e)
         n = 40
-        lathe("ey_b", [(r * S(a), r * C(a)) for a in np.linspace(0.02, PI - 0.02, n)], m["gold"], self.ball, n=48).matrix_local = rot(PI / 2, 4, "X")
+        lathe("ey_b", [(r * S(a), r * C(a)) for a in np.linspace(0.02, PI - 0.02, n)], m["white_e"], self.ball, n=48).matrix_local = rot(PI / 2, 4, "X")
+        rng, na, nr = np.random.default_rng(64), 180, 9          # the iris: streaks, a pale ring round the pupil, a dark rim
+        ray = np.convolve(rng.uniform(0, 1, na + 4), np.ones(3) / 3, "same")[2:-2]
+        P, tone = [], []
+        for j in range(nr):
+            q = j / (nr - 1)
+            b = 0.30 + 0.70 * q
+            for i in range(na):
+                a = 2 * PI * i / na
+                P.append((r * 1.008 * S(b) * C(a), r * 1.008 * C(b), r * 1.008 * S(b) * S(a)))
+                tone.append(float(np.clip((0.95 - 0.45 * q) * (0.35 + 0.95 * ray[i]) * (1 - ease(q, 0.72, 0.98)), 0, 1)))
+        o = E.solid("ey_i", P, [(j * na + i, j * na + (i + 1) % na, (j + 1) * na + (i + 1) % na, (j + 1) * na + i) for j in range(nr - 1) for i in range(na)], m["gold"], self.ball)
+        o.data.attributes.new("tone", "FLOAT", "POINT").data.foreach_set("value", tone)
+        o = lathe("ey_w", [(0.0, 0.0008), (0.0026, 0.0004), (0.0030, 0.0)], m["glint"], self.ball, n=20)
+        o.matrix_local = tr((0.0072, r * 0.985, 0.0088)) @ rot(-PI / 2, 4, "X")
         o = lathe("ey_p", [(r * 1.012 * S(a), r * 1.012 * C(a)) for a in np.linspace(0.0, 0.34, 10)], m["pup"], self.ball, n=36, cap=False)
         o.matrix_local = rot(-PI / 2, 4, "X")
-        lathe("ey_g", [(0.0, 0.0005), (0.0022, 0.0)], m["dig"], e, (0.007, r * 1.03, 0.009), n=14).matrix_local = rot(-PI / 2, 4, "X")
         self.lids = []
         for s in (-1, 1):
             rows = [[(r * 1.10 * S(b) * C(a) * 1.05, r * 1.10 * S(b) * S(a) * s * 0 + r * 1.12 * C(a - PI / 2) * S(b) * 0 + 0, 0) for a in np.linspace(0, PI, 24)] for b in np.linspace(0, 1, 2)]
@@ -1098,6 +1181,128 @@ class Eye:
 
     def set(self, at=None, look=(0, 0), lid=0.0):
         self.root.location = (0, -400, -90) if at is None else at
-        self.ball.rotation_euler = (look[1], 0, look[0])
+        self.root.rotation_euler = (look[1], 0, look[0])        # the whole eye turns, lids and all
         for h, s in self.lids:
             h.rotation_euler = (s * (0.62 - 0.62 * lid), 0, 0)
+
+
+class Treats:
+    """What my brothers leave for me: on a bale a folded blanket, a flask, a plate of empanadas; next to it a lantern. set(on, lantern 0..1)"""
+
+    def __init__(self, m, one):
+        e = self.root = H.empty("tr_root", None, (-0.42, 1.62, 0))
+        e.rotation_euler = (0, 0, 0.16)
+        for z, a in ((0.20, 0.0), ):
+            o = bpy.data.objects.new("tr_bale", one)
+            bpy.context.scene.collection.objects.link(o)
+            o.parent, o.location, o.rotation_euler = e, (0, 0, z), (0, 0, a)
+        r = np.random.default_rng(3)
+        for k in range(4):                                      # my blanket, folded in four
+            n = 34
+            u, v = (q.ravel() for q in np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n)))
+            q = np.clip((np.maximum(np.abs(u), np.abs(v)) - 0.86) / 0.14, 0, 1) ** 2
+            z = 0.398 + 0.030 * (k + 1) - 0.013 * q + 0.004 * V.nz(u, v, 2.1, 4 + k) - 0.004 * k * np.abs(u)
+            x, y = -0.245 + u * (0.158 + 0.003 * r.random()), 0.01 + v * (0.170 + 0.004 * r.random())
+            i = np.arange(n * n).reshape(n, n)
+            o = E.solid("tr_bl", np.stack([x, y, z], 1), np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4), m["blank"], e)
+            s = o.modifiers.new("t", "SOLIDIFY")
+            s.thickness, s.offset = 0.026, -1.0
+        lathe("tr_fl", [(0.0, 0.0), (0.040, 0.0), (0.043, 0.006), (0.043, 0.176), (0.040, 0.190), (0.030, 0.200)], m["green_"], e, (0.315, 0.075, 0.392), n=44)
+        lathe("tr_fc", [(0.0335, 0.196), (0.0350, 0.200), (0.0350, 0.244), (0.031, 0.250), (0.0, 0.251)], m["steel"], e, (0.315, 0.075, 0.392), n=44)
+        lathe("tr_fb", [(0.0436, 0.150), (0.0440, 0.153), (0.0440, 0.166), (0.0436, 0.169)], m["steel"], e, (0.315, 0.075, 0.392), n=44, cap=False)
+        at = V3((0.075, -0.045, 0.392))
+        lathe("tr_pl", [(0.0, 0.004), (0.062, 0.004), (0.080, 0.010), (0.104, 0.016), (0.106, 0.0175), (0.102, 0.0185), (0.078, 0.0135), (0.060, 0.0085), (0.0, 0.0080)], m["enam"], e, at, n=56)
+        lathe("tr_plr", [(0.1035, 0.0160), (0.1065, 0.0172), (0.1035, 0.0192)], m["rimb"], e, at, n=56, cap=False)
+        for k, (x, y, z, a, b) in enumerate(((-0.030, 0.022, 0.012, 0.4, 0.0), (0.038, -0.020, 0.012, 2.4, 0.0), (0.004, 0.006, 0.047, 1.3, 0.10))):
+            self.empanada(m, e, at + V3((x, y, z)), a, b, k)
+        self.l = H.empty("tr_lant", e, (0.62, -0.28, 0.0))
+        lathe("tr_lb", [(0.0, 0.0), (0.070, 0.0), (0.075, 0.014), (0.070, 0.062), (0.034, 0.076), (0.034, 0.090)], m["iron_"], self.l, n=36)
+        g = lathe("tr_lg", [(0.034, 0.090), (0.056, 0.124), (0.059, 0.168), (0.038, 0.220)], m["lglass"], self.l, n=36, cap=False)
+        g.visible_shadow = False
+        lathe("tr_lt", [(0.038, 0.218), (0.052, 0.224), (0.034, 0.262), (0.014, 0.272), (0.0, 0.273)], m["iron_"], self.l, n=36)
+        for s in (-1, 1):
+            D.tube("tr_lw", [V3((s * 0.074, 0, 0.03)), V3((s * 0.080, 0, 0.13)), V3((s * 0.060, 0, 0.235))], 0.0036, m["iron_"], self.l)
+        D.tube("tr_lh", [V3((0.066 * -C(a), 0.03 * S(a), 0.220 + 0.155 * S(a) ** 0.7)) for a in np.linspace(0.05, PI - 0.05, 24)], 0.0028, m["iron_"], self.l)
+        lathe("tr_lf", [(0.0, 0.0), (0.0085, 0.010), (0.0095, 0.022), (0.005, 0.042), (0.0, 0.054)], m["flam"], self.l, (0, 0, 0.098), n=16).visible_shadow = False
+        self.set(False)
+
+    def empanada(self, m, par, at, turn, tip, k):
+        nu, nv, rows = 40, 13, []
+        for j in range(nv):
+            v = j / (nv - 1)                                    # 0 the straight side .. 1 the crimped edge
+            row = []
+            for i in range(nu):
+                a = PI * i / (nu - 1)
+                q = 0.066 * v
+                z = 0.024 * max(0.0, 1 - (v / 0.84) ** 2.2) ** 0.5 * (0.55 + 0.45 * S(a)) if v < 0.84 else 0.0045 + 0.0028 * S(i * 1.35 + 9 * v)
+                row.append((C(a) * q, S(a) * q * 0.92 - 0.028, max(0.004, z + 0.004)))
+            rows.append(row)
+        P = [p for row in rows for p in row]
+        o = E.solid("tr_em", P, [(j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i) for j in range(nv - 1) for i in range(nu - 1)], m["crust"], par)
+        s = o.modifiers.new("t", "SOLIDIFY")
+        s.thickness, s.offset = 0.004, -1.0
+        o.matrix_local = tr(at) @ rot(turn, 4, "Z") @ rot(tip, 4, "X")
+
+    def set(self, on=True):
+        self.root.location = (-0.42, 1.62, 0) if on else (-0.42, 1.62, -500)
+
+
+class Shades:
+    """Tall shapes that stand or walk outside the barn; one only sees them where they darken the gaps. set([(x, y, height)] or None)"""
+
+    def __init__(self, m, n=6):
+        self.o = []
+        for i in range(n):
+            e = H.empty("sd_")
+            for s in (-1, 1):
+                D.loft("sd_l", [[(s * 0.13 + C(a) * w, S(a) * w * 1.1, z) for a in [2 * PI * j / 16 for j in range(16)]] for z, w in ((0.0, 0.085), (0.05, 0.080), (0.12, 0.050), (0.40, 0.055), (0.62, 0.095), (0.90, 0.130))], m["sface"], e)
+            D.loft("sd_b", [[(C(a) * w, S(a) * w * 0.7, z) for a in [2 * PI * j / 20 for j in range(20)]] for z, w in ((0.78, 0.15), (0.95, 0.24), (1.45, 0.33), (1.75, 0.34), (1.92, 0.20), (2.00, 0.13), (2.20, 0.13), (2.34, 0.10), (2.38, 0.02))], m["sface"], e)
+            self.o.append(e)
+        self.set()
+
+    def set(self, at=None):
+        for i, e in enumerate(self.o):
+            q = at[i] if at and i < len(at) else None
+            e.matrix_world = FAR if q is None else tr((q[0], q[1], 0)) @ Matrix.Scale(q[2] / 2.38, 4)
+
+
+class Lids:
+    """My own eyelids, right in front of the lens. set(camera matrix, closed 0..1)"""
+
+    def __init__(self, m):
+        self.o = []
+        mt = D.mat("ld_", (0.012, 0.007, 0.005), 1.0)
+        for s in (-1, 1):
+            n = 40
+            P = [(0.10 * (2 * i / (n - 1) - 1), s * (0.006 * (1 - (2 * i / (n - 1) - 1) ** 2) * 0 + (0.0 if j == 0 else 0.20)) + (s * -0.010 * (1 - (2 * i / (n - 1) - 1) ** 2) if j == 0 else 0), 0) for j in range(2) for i in range(n)]
+            o = E.solid("ld_o", P, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], mt)
+            o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+            self.o.append((o, s))
+        self.set()
+
+    def set(self, M=None, k=0.0):
+        for o, s in self.o:
+            o.matrix_world = FAR if M is None or k <= 0.0 else M @ tr((0, s * (0.052 * (1 - k) + 0.004 * k) , -0.05))
+
+
+def sun_disc(m):
+    """The evening sun as a thing one can look at (a canot.Moon in another colour)."""
+    o = CN.Moon(dict(m, moon=m["disc"]))
+    o.set((0, 0, 0))
+    o.h = HU.halo("pa_sunh", (1.0, 0.42, 0.13))
+    return o
+
+
+def strawhair(m, head, seed=4, n=16):
+    """Straw in my hair."""
+    r, P = np.random.default_rng(seed), []
+    for _ in range(n):
+        a, e = r.uniform(-1.9, 1.9), r.uniform(0.62, 1.25)
+        p = np.array(head.on((S(a) * C(e), -C(a) * C(e), S(e)), 0.010))
+        d = r.normal(size=3)
+        d /= np.linalg.norm(d)
+        n_ = p - np.array(RU.SKULL)
+        n_ /= np.linalg.norm(n_)
+        d = d - n_ * d.dot(n_) * 0.75
+        P.append(p + d * np.linspace(-0.5, 0.5, 5)[:, None] * r.uniform(0.03, 0.075) + n_ * 0.006)
+    return E.ribbons("yo_strw", np.array(P), np.full(5, 0.0013), m["hays"], head.head)
