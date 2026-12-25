@@ -1828,11 +1828,109 @@ def felt_hill(secs=7.0):
 HAMELNSET = dict(piper_song=(piper_song, 0.80), felt_crowd=(felt_crowd, 0.80), felt_rats=(felt_rats, 0.70), felt_bell=(felt_bell, 0.80), felt_hill=(felt_hill, 0.85))
 
 
+# ---------------------------------------------------------------- EP47: pennies on a window sill
+CENT = [(2350, 0.35, 26), (4180, 1.0, 20), (6120, 0.75, 24), (8900, 0.45, 32), (11800, 0.22, 44)]
+
+
+def _cent(seed, force=1.0, secs=0.5, soft=1.0):
+    """A copper penny touches wood."""
+    r = np.random.default_rng(seed)
+    y = modes([(f * r.uniform(0.96, 1.04), g, d * soft) for f, g, d in CENT], secs, 0.30 * force, 0.5, seed)
+    return y + modes([(410 * r.uniform(0.9, 1.1), 0.9, 60), (930, 0.5, 80)], secs, 0.45 * force, 0.3, seed + 1)
+
+
+def coin_slide(secs=0.80):
+    """A claw drags a penny over old wood."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.interp(t, (0, 0.03, 0.10, 0.34, 0.42, secs), (0, 0.5, 1.0, 0.8, 0.0, 0.0))
+        x = (band(r.normal(size=n), 1500, 7200) * 0.8 + band(r.normal(size=n), 260, 900) * 1.3) * e * (1 + 0.8 * np.abs(band(r.normal(size=n), 20, 60)) * 7) * 0.30
+        put(x, _cent(int(r.integers(1, 999)), 0.55, 0.3), 0.004)
+        put(x, _cent(int(r.integers(1, 999)), 0.30, 0.3), 0.40)
+        return x
+    return inside(one(np.random.default_rng(4701)), secs, 5200, 0.10, 4701)
+
+
+def coin_set(secs=0.60):
+    x = np.zeros(int(SR * secs))
+    put(x, _cent(4711, 1.0, 0.4), 0.004), put(x, _cent(4712, 0.35, 0.3), 0.075)
+    return inside(x, secs, 5200, 0.12, 4702)
+
+
+def coins_hop(secs=1.2):
+    """Somebody walks into the window sill and thirteen small things jump."""
+    r = np.random.default_rng(4720)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(92, 1.0, 16), (171, 0.7, 22), (330, 0.4, 34)], 0.7, 1.4, 0.4, 4721), 0.004)
+    for k in range(22):
+        put(x, _cent(4722 + k, r.uniform(0.25, 0.8), 0.4), 0.05 + 0.50 * r.random() ** 1.5)
+    return inside(x, secs, 4800, 0.14, 4703)
+
+
+def coin_fall(secs=2.9):
+    """Off the edge, on the boards, round in a curve, through the gap, and into the mud."""
+    r = np.random.default_rng(4730)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    at, dt, g = 0.42, 0.26, 1.0
+    while dt > 0.05:
+        put(x, _cent(int(at * 1000), g, 0.45), at)
+        at, dt, g = at + dt, dt * 0.62, g * 0.66
+    t = np.arange(n) / SR
+    roll = band(r.normal(size=n), 900, 6200) * (0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(np.interp(t, (1.0, 1.85), (17, 8))) / SR)) * np.interp(t, (0.95, 1.10, 1.70, 1.86, 1.88), (0, 0.32, 0.22, 0.12, 0))
+    x = x + 0.55 * roll
+    put(x, _cent(4741, 0.55, 0.3), 1.87)
+    m = int(SR * 0.35)
+    u = np.arange(m) / SR
+    plop = np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.05, 0.16), (150, 95, 190))) / SR) * np.exp(-u * 17) + 0.5 * band(r.normal(size=m), 300, 1500) * np.exp(-u * 42)
+    put(x, plop, 2.34, 0.55)
+    return inside(x, secs, 4600, 0.13, 4704)
+
+
+def button_rip(secs=0.90):
+    """Three threads give, one after the other."""
+    r = np.random.default_rng(4750)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    t = np.arange(n) / SR
+    x += band(r.normal(size=n), 500, 3800) * np.interp(t, (0, 0.10, 0.40, 0.46, 0.5), (0, 0.10, 0.26, 0.05, 0)) * (1 + 0.9 * np.sin(2 * np.pi * 31 * t))
+    for at, g in ((0.27, 0.5), (0.36, 0.7), (0.45, 1.2)):
+        m = int(SR * 0.10)
+        u = np.arange(m) / SR
+        put(x, band(r.normal(size=m), 700, 7600) * np.exp(-u * 70) + 0.5 * np.sin(2 * np.pi * 240 * u) * np.exp(-u * 60), at, g)
+    return inside(x, secs, 5200, 0.08, 4705)
+
+
+def egg_tap(secs=0.70):
+    """An egg is put down on a kitchen table."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(760, 0.8, 62), (1430, 0.6, 75), (2520, 0.35, 95), (170, 0.9, 40)], 0.4, 0.8, 0.25, 4761), 0.004)
+    put(x, modes([(820, 0.6, 70), (1510, 0.4, 85)], 0.3, 0.25, 0.15, 4762), 0.070)
+    return inside(x, secs, 4200, 0.16, 4706)
+
+
+def clock_run(secs=3.0):
+    """A wall clock whose hands are in a hurry: the ticks run into each other."""
+    def one(r):
+        n = int(SR * secs)
+        x, at, k = np.zeros(n), 0.02, 0
+        while at < secs - 0.1:
+            put(x, modes([(1900 if k % 2 else 2350, 1.0, 95), (3600, 0.5, 130), (640, 0.5, 60)], 0.12, 0.5, 0.4, 4770 + k % 7), at)
+            at += float(np.interp(at, (0, 0.5, 2.4, 3.0), (0.20, 0.055, 0.055, 0.22)))
+            k += 1
+        return x
+    return inside(one(np.random.default_rng(4707)), secs, 4800, 0.14, 4707)
+
+
+BAYOUSET = dict(coin_slide=(coin_slide, 0.70), coin_set=(coin_set, 0.75), coins_hop=(coins_hop, 0.82), coin_fall=(coin_fall, 0.78), button_rip=(button_rip, 0.72), egg_tap=(egg_tap, 0.72), clock_run=(clock_run, 0.62))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

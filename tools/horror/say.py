@@ -67,6 +67,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "abuela": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.42, "speed": 0.82}),      # a grandmother in Guatemala: glad to see you
           "abuelo": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.46, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),      # the same words from something that only looks like her
           "muhme": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.34, "speed": 0.84}),       # the old woman next door: kind, and sure of herself
+          "mawmaw": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.36, "similarity_boost": 0.8, "style": 0.44, "speed": 0.86}),      # a grandmother on the bayou, on the telephone from the hospital
+          "remy": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.48, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),        # uncle Remy, slow and friendly
+          "rouga": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.40, "speed": 0.74}),       # the same voice, from a longer throat
           "wechsel": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.30, "similarity_boost": 0.8, "style": 0.62, "speed": 0.86}),     # very old, very amused, in a cradle
           "notgran": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.34, "speed": 0.76}),    # the same voice through a door, from something else
           "yaga": ("Xb7hH8MSUJpSbSDYk0k2", {"stability": 0.34, "similarity_boost": 0.75, "style": 0.45, "speed": 0.88})}     # say entries: voice="lily"
@@ -116,6 +119,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "abuela": "asetrate=44100*0.95,aresample=44100,atempo=1.052632,highpass=f=110,acompressor=threshold=0.1:ratio=3,volume=1.55",
       "abuelo": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=100,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=2.40",
       "muhme": "asetrate=44100*0.94,aresample=44100,atempo=1.063830,highpass=f=110,acompressor=threshold=0.1:ratio=3,volume=1.6",
+      "mawmaw": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=380,lowpass=f=3300,acompressor=threshold=0.06:ratio=5,acrusher=bits=11:mode=log:mix=0.18,volume=2.1",
+      "remy": "asetrate=44100*0.94,aresample=44100,atempo=1.063830,highpass=f=75,bass=g=2:f=150,treble=g=1.5:f=3600,aecho=0.9:0.22:31|61:0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=4.2",
+      "rouga": "asetrate=44100*0.74,aresample=44100,atempo=1.25,highpass=f=55,bass=g=4:f=110,treble=g=3:f=3000,vibrato=f=17:d=0.10,aecho=0.9:0.30:23|47:0.16|0.10,acompressor=threshold=0.1:ratio=4,volume=3.4",
       "wechsel": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=80,bass=g=2:f=170,treble=g=2:f=3600,aecho=0.9:0.28:37|71:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=3.2",
       "notgran": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=140,lowpass=f=3400,vibrato=f=4.2:d=0.045,aecho=0.9:0.40:31|67:0.24|0.14,acompressor=threshold=0.1:ratio=3,volume=1.75",
       "yaga": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=95,treble=g=2:f=4000,aecho=0.9:0.4:17|33:0.20|0.10,acompressor=threshold=0.1:ratio=3,volume=1.45",

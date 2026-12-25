@@ -623,3 +623,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: his sister holds out her hand for her shoe. She is still nine. Back to the child with the whistle, and the old hand that stops it.
 - **Colour rule**: a wall painting that has faded to chalk, sage and grey. Red and yellow belong to the piper alone.
 - **Comment question**: did you notice that you never heard the flute?
+
+## 47 It Can Only Count to Twelve. Leave Thirteen. (story card, decision)
+
+- **Folklore**: the Rougarou, the swamp werewolf of Cajun Louisiana. French settlers brought it along as the loup-garou, and grown-ups told children about it so they would behave. It can't count past twelve: leave thirteen small things (pennies, pebbles, beans) on the doorstep or the window sill, and it has to count them, loses its place at twelve and starts over until the sun comes up and it must go. In other versions a mirror stops it. Sources, read as search summaries only (the pages themselves could not be opened from here): [64 Parishes](https://64parishes.org/entry/rougarou), [Atlas Obscura](https://www.atlasobscura.com/articles/rougarou-louisiana), [The Collector](https://www.thecollector.com/monsters-louisiana/), [The Daily Iberian](https://thedailyiberian.com/?p=149320), [Where Y'at](https://whereyat.com/the-rougarou-is-gonna-get-you-cajun-folklore). The colander on the door that some people mention could not be confirmed and is not used.
+- **Ours**: the button, the question it asks through the glass, and uncle Remy, who can bring you thirteen eggs but can't tell you how many they are.
+- **Handled with care**: Maw-Maw is quick, warm and right about everything. Nobody's way of speaking is the joke. Remy is not a monster in the daytime, he is an uncle who brings eggs. No real town is named.
+- **No gore**: a leap at the lens and a black screen, twice. Nobody is hurt.
+- **Hook**: a claw drags pennies along a window sill, one by one, and two amber eyes watch you do nothing about it. "It can only count to twelve. That's the only reason you're still alive."
+- **Choice 1**: "You're one short." Get the penny back (wrong: something under the porch already has it) or use a button. Maw-Maw said buttons count.
+- **Choice 2**: "What do you say?" Thirteen (wrong: now it knows, and it can finish) or one.
+- **Fair clues**: "That's a dozen. And one more." He never says the number. He is the one who knocks the thirteenth penny off the sill. He knows what is on that sill, and he looks at it on his way past. In the morning there is mud on the porch and mud on his boots, and moss on his hat.
+- **The loop**: "Say, cher. What comes after twelve?" His eyes are amber. Back to the window, and the claw on the pennies.
+- **Colour rule**: moss green and black water. Copper, brown eggs and two eyes are the only warm things at night.
+- **Comment question**: did you catch it when he brought the eggs?

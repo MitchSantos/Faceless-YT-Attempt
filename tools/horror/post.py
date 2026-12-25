@@ -562,6 +562,26 @@ def yatai(a):
     return grain(vignette(a + np.array([0.001, 0.007, 0.007]), 0.42), 0.028, 9)
 
 
+def bayou(a):
+    """Still black water: everything goes the green of moss and old glass, and only copper, brown eggs and two eyes stay warm."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * np.clip(glow - 0.36, 0, 1) * np.array([1.00, 0.84, 0.58])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    warm = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.05) * 2.2 - 0.85, 0, 1) * np.clip(hi * 4 - 0.5, 0, 1)
+    m = np.clip(lum * 1.4, 0, 1)
+    tone = np.array([0.80, 1.05, 0.92]) * (1 - m) + np.array([1.05, 1.02, 0.86]) * m
+    a = (lum + (a - lum) * (0.66 + 0.44 * warm)) * (tone * (1 - 0.8 * warm) + 0.8 * warm)
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.006, 0.011, 0.009]), 0.42), 0.028, 9)
+
+
 def hameln(a):
     """An old wall painting of a day in June: chalk, sage and grey, and the only two colours that have not faded are red and yellow. At night it is all pewter."""
     small = a[::8, ::8]
