@@ -499,14 +499,13 @@ def animate(st, f):
         hs = {}
         for s, n_ in ((1, "hr"), (-1, "hl")):
             h = need(n_)
-            at = k_.g.T @ V3((s * 0.186, -0.168, 0.872))
+            at, outw = _girth(st, k_, s * 0.52)                 # where the belt really is
+            at += outw * 0.016
             hs[s] = at
             h.set((0.98, 1.0, 1.03, 1.08), 0.75)
-            ax = (k_.g.T.to_3x3() @ V3((1.0, -s * 0.9, 0))).normalized()
-            F = V3((-s * 0.10, 0.62, -0.78))
-            n = ax.cross(F) * (1 if s > 0 else -1)
-            n = -n if n.y > 0.2 else n
-            h.place(M.clench(h, at + V3((0, -0.02, 0)), ax * s, V3((0, 0.55, -0.80)), s, 1.0), M4 @ V3((s * 0.34, -0.42, 0.06)))
+            ax = outw.cross(k_.g.T.to_3x3() @ V3((0, 0, 1))).normalized() * -1
+            ax = ax if ax.x > 0 else -ax
+            h.place(M.clench(h, at, ax * s, V3((0, 0.55, -0.80)), s, 1.0), M4 @ V3((s * 0.34, -0.42, 0.06)))
         st.hero = V3((0, DY - 0.05, 0.40))
         if w == "hook2" and pull > 0.05:
             need("chaff").set((-0.28, DY - 0.45, 0.14), t - a - 0.45, 1.5, 0.55, (0.08, 0.10, 0.05))
@@ -592,6 +591,24 @@ def animate(st, f):
     d.aperture_fstop = st.f0 * {"hook": 1.6, "ask1": 2.0, "path": 2.4, "ask2": 3.0, "wrong": 3.0, "hook2": 3.0, "bus": 2.4, "mount": 2.4, "doors": 2.4, "hug": 2.4, "fall": 2.4, "glee": 2.4, "shade": 2.4, "home": 2.0, "rock": 2.0, "sweep": 2.6, "red": 2.4, "blue": 2.4, "match": 2.0, "tied": 2.0, "morn": 2.2, "broom": 1.6, "close": 2.2, "run": 2.6}.get(w, 1.8)
     bpy.context.view_layer.update()
     st.cam_o.data.dof.focus_distance = focus(st, f)
+
+
+def _girth(st, k_, a):
+    """A point on the outside of his blue belt, at the angle a from the middle of his belly (+ = image-right when he faces us), and the way out from there."""
+    import numpy as np
+    from mathutils import Vector as V3
+    if not hasattr(st, "ring_"):
+        T_ = k_.g.T.inverted()
+        P = np.array([T_ @ (o.matrix_world @ v.co) for o in k_.sat if o.type == "MESH" for v in o.data.vertices])
+        z = np.median(P[:, 2])
+        st.ring_ = P[np.abs(P[:, 2] - z) < 0.05]
+    P = st.ring_
+    th = np.arctan2(P[:, 0], -P[:, 1])
+    j = np.nonzero(np.abs(th - a) < 0.09)[0]
+    r = np.hypot(P[j, 0], P[j, 1])
+    c = P[j][r > np.quantile(r, 0.7)].mean(0)
+    p, q = k_.g.T @ V3(c), k_.g.T @ V3(c * (1.10, 1.10, 1.0))
+    return p, (q - p).normalized()
 
 
 def _belt(M, h, at, T, i, k):
@@ -680,7 +697,7 @@ def _camera():
         wrong=[(0, (0.0, DY - 0.96, 1.58), (0.02, DY - 0.12, 0.40), 23), (1, (0.02, DY - 0.94, 1.50), (0.06, DY - 0.14, 0.34), 24)],
         your=[(0, (0.0, DY - 1.42, 1.46), (0.0, DY - 0.30, 1.72), 26), (0.42, (0.0, DY - 1.36, 1.50), (0.0, DY - 0.34, 1.78), 27), (0.58, (0.0, DY - 1.34, 1.62), (0.0, DY - 0.34, 1.86), 27), (1, (0.02, DY - 1.10, 2.85), (0.8, DY + 4.0, 7.2), 25)],
         hook2=[(0, (0.0, DY - 0.96, 1.58), (-0.02, DY - 0.12, 0.40), 23), (1, (-0.02, DY - 0.94, 1.48), (-0.08, DY - 0.18, 0.32), 24)],
-        fall=[(0, (4.6, DY + 0.25, 1.12), (0.0, DY + 0.35, 1.14), 29), (0.45, (4.6, DY + 0.35, 1.10), (0.0, DY + 0.60, 1.02), 29), (1, (4.5, DY + 0.75, 1.02), (0.0, DY + 1.15, 0.72), 29)],
+        fall=[(0, (4.6, DY + 0.25, 1.12), (0.0, DY + 0.35, 1.14), 28), (0.45, (4.6, DY + 0.55, 1.10), (0.0, DY + 0.90, 1.00), 26), (1, (4.6, DY + 1.05, 1.02), (0.0, DY + 1.34, 0.80), 25)],
         match=[(0, (0.62, DY + 1.55, 1.52), (0.0, DY + 2.32, 0.26), 27), (1, (0.55, DY + 1.60, 1.40), (0.0, DY + 2.32, 0.28), 29)],
         tied=[(0, (-1.85, 1.95, 1.62), (-2.98, 5.35, 1.78), 28), (1, (-1.35, 0.85, 1.62), (-2.90, 5.4, 1.90), 28)],
         morn=[(0, (0.35, -1.25, 1.42), (-0.45, 1.55, 0.05), 25), (0.45, (0.30, -0.85, 1.45), (-0.95, 2.6, 0.30), 25), (1, (0.10, 0.10, 1.52), (-3.0, 6.0, 1.45), 27)],
@@ -729,8 +746,60 @@ def _timed(K):
     return out
 
 
-CAPS, MIX = [], []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+CAPS = []
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    """One sound; `hit` is where in the file its first strike lies, so that `at` is what the eye sees."""
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+OUT = 0.26
+MIX = [
+    # hook: the pass, the cold flames, two belts
+    ("pass_night", "0", "b1-0.15", OUT, LOOP), ("fire_wisp", "0", "b1-0.15", 0.15, LOOP), one("belt_take", "want-0.05", 1.0, 0.30, 0.55, start=0.30),
+    # the last stop
+    ("bus_in", "b1-0.15", "house-0.15", 0.46, dict(loop=False, fade=0.05, fadein=0.03)),
+    ("pass_night", "house-0.15", "p1-0.20", 0.22, LOOP), ("bus_idle", "house-0.15", "p1-0.20", 0.16, dict(fade=0.05, fadein=0.03, lp=700)),
+    ("bus_idle", "p1-0.20", "p2_e+0.10", 0.22, LOOP), one("hand_pats2", "leg+0.02", 0.30, 0.18, 0.02),
+    ("pass_night", "p2_e+0.10", "b3-0.12", 0.18, LOOP), ("bus_idle", "p2_e+0.10", "didnt-0.10", 0.16, dict(fade=0.3, fadein=0.03, lp=900)), one("bus_out", "didnt-0.62", 2.9, 0.56, 0.02, fade=0.10),
+    # halfway up
+    ("pass_night", "b3-0.12", "q1-0.25", 0.30, LOOP), ("bus_out", "b3-0.12", "lanterns-0.10", 0.20, dict(loop=False, fade=0.8, fadein=0.05, start=3.55, lp=600)),
+    ("fire_wisp", "b3-0.12", "werent-0.30", 0.07, dict(fade=0.05, fadein=0.03, lp=1200)), ("fire_wisp", "werent-0.30", "q1-0.25", 0.24, LOOP), one("fire_pop", "werent+0.20", 1.4, 0.40, 0.02),
+    # question one
+    ("pass_night", "q1-0.25", "w1-0.10", 0.24, LOOP), ("fire_wisp", "q1-0.25", "w1-0.10", 0.17, LOOP), one("big_stomps", "hey-0.02", 0.50, 0.48, 0.03, fade=0.15), one("belt_take", "q1_e+0.05", 0.60, 0.26, 0.55, start=0.40),
+    # no thank you
+    ("pass_night", "w1-0.10", "got1+1.60", 0.22, LOOP), ("pass_run", "w1-0.02", "q2-0.10", 0.44, dict(loop=False, fade=0.10, fadein=0.002)), one("breath_in", "q2-0.20", 1.2, 0.0),
+    ("fire_wisp", "q2-0.22", "got1+1.60", 0.16, LOOP), one("big_grab", "got1+0.30", 1.35, 0.74, 0.02, fade=0.05),
+    ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
+    ("pass_night", "rw1", "d1-0.15", 0.24, LOOP), ("fire_wisp", "rw1", "d1-0.15", 0.17, LOOP),
+    # he is so happy. Two belts
+    ("pass_night", "d1-0.15", "d4-0.15", 0.17, LOOP), ("buk_beat", "d1+0.62", "c2-0.10", 0.30, dict(loop=False, fade=0.5, fadein=0.002)), one("big_stomps", "d1+0.62", 2.1, 0.44, 0.03, fade=0.1),
+    one("belt_take", "red-0.02", 1.0, 0.44, 0.02), one("belt_snap", "blue+0.42", 1.1, 0.56, 0.05),
+    # hold
+    ("hold_strain", "d3-0.15", "w2-0.10", 0.26, LOOP), ("pass_night", "d4-0.15", "w2-0.10", 0.17, LOOP),
+    # question two: his good leg; up we go again
+    ("pass_night", "w2-0.10", "got2+1.60", 0.20, LOOP), one("hook_dull", "w2+0.42", 0.95, 0.66, 0.02), one("hold_strain", "w2+0.55", 0.9, 0.30, fade=0.1), ("fire_wisp", "q3-0.20", "got2+1.60", 0.16, LOOP),
+    one("big_grab", "got2+0.12", 1.38, 0.74, 0.02, fade=0.05),
+    ("vhs_rewind", "rw2", "rw2+1.6", 0.5, ONE),
+    ("pass_night", "rw2", "e1-0.15", 0.20, LOOP), ("hold_strain", "rw2", "left+0.10", 0.22, LOOP),
+    # his right, my left
+    ("pass_night", "e1-0.15", "f1-0.15", 0.20, LOOP), one("hook_straw", "left+0.12", 1.5, 0.58, 0.02, fade=0.1), ("straw_fall", "fall+0.44", "q4+0.90", 0.70, dict(loop=False, fade=0.6, fadein=0.05)),
+    ("fire_wisp", "fall-0.05", "f1-0.15", 0.13, LOOP), one("belt_tie", "tied+0.55", 2.1, 0.40, 0.05),
+    # morning
+    ("pass_day", "f1-0.15", "g2-0.15", 0.26, LOOP), ("sweep_sand", "g1-0.15", "g2-0.15", 0.32, dict(loop=False, fade=0.05, fadein=0.03)),
+    # home
+    ("room_wood", "g2-0.15", "tip+0.30", 0.26, LOOP), ("fire_wisp", "q5-0.35", "end", 0.17, dict(fade=0.05, fadein=0.35)), one("fire_pop", "q5-0.30", 1.4, 0.24, 0.02),
+    one("paper_slide", "tip+0.22", 1.55, 0.56, 0.033, rate=1.5), ("pass_night", "tip+0.25", "end", OUT, dict(fade=0.05, fadein=0.5)),
+]
+MIX = [q for q in MIX if q[3] > 0]
+SOUND = dict(drone=[("0", 0.32), ("want", 0.36), ("b1-0.15", 0.06), ("p1-0.20", 0.10), ("p2-0.22", 0.30), ("leg-0.20", 0.14), ("tie-0.15", 0.30), ("didnt", 0.22), ("b3-0.12", 0.18), ("lanterns", 0.36), ("werent", 0.52), ("q1-0.25", 0.30),
+                    ("c1", 0.42), ("w1", 0.22), ("q2-0.20", 0.34), ("got1", 0.48), ("rw1", 0.12), ("d1-0.15", 0.05), ("d4-0.15", 0.20), ("c2", 0.42), ("w2", 0.24), ("q3-0.20", 0.38), ("got2", 0.48), ("rw2", 0.12), ("e1-0.15", 0.24),
+                    ("fall", 0.05), ("f1-0.15", 0.02), ("g2-0.15", 0.05), ("q5-0.35", 0.36), ("tip", 0.42)],
+             booms=[("werent+0.10", 0.36), ("hey-0.05", 0.42), ("q2-0.18", 0.40), ("got1+0.34", 0.45), ("q3-0.18", 0.34), ("got2+0.16", 0.45), ("fall+1.0", 0.45), ("q5-0.30", 0.22)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
 
 SAY = [
     dict(id="a1", text="Hey! ... You want to wrestle?", voice="dok", pre=0.35, post=0.50, marks={"want": "You"}),

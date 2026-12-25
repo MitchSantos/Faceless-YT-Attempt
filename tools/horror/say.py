@@ -55,6 +55,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "donna": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.48, similarity_boost=0.8, style=0.34, speed=0.86)),   # EP62: the landlady, she has said this many times
     "dok": ("pNInz6obpgDQGcFmaJgB", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=0.96)),     # EP63: very big, very cheerful, hasn't had a match in weeks
     "dok2": ("pNInz6obpgDQGcFmaJgB", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.88)),    # the same, right behind you
+    "juan": ("nPczCjzI2devNBz1zQrb", dict(stability=0.50, similarity_boost=0.8, style=0.28, speed=0.90)),     # EP64: the eldest of seven brothers, gentle, has worked since four
+    "juan2": ("nPczCjzI2devNBz1zQrb", dict(stability=0.58, similarity_boost=0.8, style=0.22, speed=0.82)),    # the same through an inch of wood, very close to it
     "driver": ("cjVigY5qzO86Huf0OWal", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.93)),  # the man who drives the last bus, and isn't joking
     "monk": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.46, similarity_boost=0.8, style=0.22, speed=0.80)),    # the little one from the well: kind, and very old
     "edad": ("bIHbv24MWmeRgasZH58o", dict(stability=0.40, similarity_boost=0.8, style=0.30, speed=0.92)),    # EP61: Dad behind the front door
@@ -117,6 +119,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "donna": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=100,aecho=0.9:0.35:29|67:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.15,alimiter=limit=0.8:level=0",
     "dok": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=65,equalizer=f=165:t=q:w=1.1:g=4,aecho=0.9:0.30:83|167:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=1.95,alimiter=limit=0.8:level=0",
     "dok2": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=65,equalizer=f=165:t=q:w=1.1:g=4,aecho=0.9:0.25:19|43:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=2.4,alimiter=limit=0.8:level=0",
+    "juan": "highpass=f=75,aecho=0.9:0.25:23|61:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.7,alimiter=limit=0.8:level=0",
+    "juan2": "lowpass=f=2100,equalizer=f=190:t=q:w=1.0:g=4,aecho=0.9:0.30:17|39:0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=3.0,alimiter=limit=0.8:level=0",
     "driver": "highpass=f=95,treble=g=1.5:f=4000,aecho=0.9:0.25:11|23:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.9,alimiter=limit=0.8:level=0",
     "monk": "asetrate=44100*1.09,aresample=44100,atempo=0.917431,highpass=f=150,aecho=0.9:0.55:31|73|131|211:0.30|0.22|0.15|0.09,acompressor=threshold=0.1:ratio=3,volume=2.0,alimiter=limit=0.8:level=0",
     "edad": "highpass=f=110,lowpass=f=1500,equalizer=f=320:t=q:w=1.1:g=4,aecho=0.9:0.35:17|41:0.18|0.10,acompressor=threshold=0.1:ratio=3,volume=3.0,alimiter=limit=0.8:level=0",

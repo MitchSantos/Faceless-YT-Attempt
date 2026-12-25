@@ -844,3 +844,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **Also in the pictures:** when he says "I've always lived alone", the camera passes five hooks with everybody's things. In the hood there is no face: you look down a well, with light on the water at the end. A small mandolin tune loses a few notes with every coin.
 - **Comment question:** "What was the first thing that disappeared?"
 - **The answer:** the boy.
+
+## 63 If He Asks You to Wrestle, Don't Say No (story card, decision)
+
+- **Folklore:** the dokkaebi of Korea. Many tales begin with a traveler who meets one at night on a mountain road. It loves games and tricks and challenges him to wrestle (ssireum); it is very strong, but it has a weak side, and whoever knows that can win. The winner ties it to a tree, and at daybreak there is only an old broom: household things that were used for a long time can turn into dokkaebi. It is more a prankster than a monster, and is fond of buckwheat jelly and good company. (Sources: https://www.koreatimes.co.kr/lifestyle/koreanheritage/20261024/5-creepy-korean-creatures-both-famed-and-obscure, https://en.wikipedia.org/wiki/Dokkaebi, https://mythlok.com/dokkaebi/, https://www.pbs.org/video/why-koreas-monsters-arent-meant-to-scare-you-7kjfrj, ssireum: https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssirum-ssireum-01533; read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** the bus driver and his advice, that the straw leg is his right one, the four blue flames, "that's YOUR right", taking the broom home, "best of three".
+- **Handled with care:** no horns, no club, no demon: a big cheerful man in white work clothes who wants a match so badly that he stamps for joy. He never hurts anybody; losing means being lifted up. The wrestling hold is the real one (a cloth belt round waist and thigh). Nobody is made fun of. The driver is a serious, helpful man.
+- **No gore:** two belts, a somersault into the dark, a fall into a cloud of straw.
+- **Hook:** a full moon, blue flames, a huge man with hair like a broom who holds out a red belt and a blue one. "Hey! You want to wrestle?" "If he ever asks you that, don't say no."
+- **Choice 1:** he asks. WHAT DO YOU DO? A "RUN", B "WRESTLE". B is right, the driver has just said so. Whoever runs finds him sitting on the next rock: "Back already?"
+- **Choice 2:** "His right leg is no good." We look down at his two feet. WHICH LEG DO YOU HOOK? A "THE ONE ON MY LEFT", B "THE ONE ON MY RIGHT". A is right: he is facing us, so his right is on our left. "That's YOUR right."
+- **Fair clues:** the driver says "his right leg"; there is straw sticking out of one trouser leg in every shot in which he stands; the marks in the sand are a row of shoes and a row of broom strokes.
+- **The turn:** in the morning only an old broom hangs in the blue belt. "And honestly, it was a good broom. So I took it home."
+- **The broken rule:** the driver said: "Tie him to the tree. And leave him there."
+- **The loop:** the shadow on the paper door: "Best of three?" It slides open, four blue flames, and he asks again.
+- **Colour rule:** blue belongs to him (flames, belt, eyes), red is my belt alone, everything else is moonlight and straw.
+- **Comment question:** "Would you have taken the broom?"
