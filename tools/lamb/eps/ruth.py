@@ -51,7 +51,7 @@ EP = dict(
                "noticed": "noticed", "boaz": "Boaz", "drop": "Drop some", "purpose": "On purpose", "carried": "carried home", "much": "so much", "believe": "believe", "married": "married", "boy": "a little boy", "grandson": "grandson", "david": "King David", "leftovers": "leftovers", "building": "But God", "kings": "of kings", "follow": "follow"},
         hold=3.6),
     music=dict(sad="b0", resolve="m:held"),
-    endcard_at="b11-0.1",
+    endcard_at="b11-0.1", card_y=160,
     push=False, hands=False,
     near={("ruth", "naomi"): 0.46},
     mood=[("0", "dusk", 0.04), ("m:where-0.35", "story", 1.4), ("b4-0.10", "firstlight", 0.04), ("b5-0.10", "story", 0.04), ("m:allday-0.10", "firstlight", 0.6), ("b6-0.10", "story", 0.04), ("b7-0.10", "dusk", 0.04), ("b8-0.10", "story", 0.04), ("b10-0.10", "firstlight", 0.04), ("b11-0.10", "story", 0.04)],
