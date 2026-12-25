@@ -1746,11 +1746,93 @@ def hoof_rush():
 CADEJOSET = dict(hoof_click=(hoof_click, 0.80), hoof_walk=(hoof_walk, 0.70), hoof_one=(hoof_one, 0.70), hoof_rush=(hoof_rush, 0.80))
 
 
+# ---------------------------------------------------------------- Hamelin: what a deaf boy feels through a step, and the one thing he ever hears
+def _pipe(notes, secs, breath=0.10, seed=3):
+    """A wooden pipe. notes: (at, length, Hz). It breathes, it bends into every tone a little from below."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for i, (at, ln, f) in enumerate(notes):
+        k = int(SR * (ln + 0.09))
+        t = np.arange(k) / SR
+        env = np.minimum(1, t / 0.045) * np.clip((ln + 0.09 - t) / 0.09, 0, 1)
+        vib = 0.0055 * np.clip((t - 0.22) / 0.35, 0, 1) * np.sin(2 * np.pi * 5.1 * t + i)
+        fr = f * (1 - 0.022 * np.exp(-t * 30) + vib)
+        ph = 2 * np.pi * np.cumsum(fr) / SR
+        y = np.sin(ph) + 0.30 * np.sin(2 * ph + 0.4) + 0.13 * np.sin(3 * ph + 1.1) + 0.035 * np.sin(4 * ph)
+        ch = band(r.normal(size=k), 900, 2600) * np.exp(-t * 55) * 0.55
+        w = band(r.normal(size=k), f * 0.96, min(9000, f * 2.2)) * breath
+        put(x, (y * (0.9 + 0.1 * np.sin(2 * np.pi * 5.1 * t + i)) + w + ch) * env, at)
+    return x
+
+
+def piper_song(secs=13.0):
+    """A little dance in D dorian, six beats to the bar; the last tone is not the one you wait for."""
+    D4 = 587.33
+    s = lambda k: D4 * 2 ** (k / 12)                             # noqa: E731
+    q = 0.235
+    tune = [(0, 2), (3, 1), (7, 2), (5, 1), (3, 2), (2, 1), (3, 2), (0, 1), (-2, 2), (2, 1), (0, 3), (7, 2), (9, 1), (10, 2), (9, 1), (7, 2), (5, 1), (7, 3), (3, 2), (5, 1), (7, 1), (5, 1), (3, 1), (2, 2), (-2, 1), (0, 3), (12, 2), (10, 1), (9, 2), (7, 1), (2, 6)]
+    at, N = 0.02, []
+    for k, b in tune:
+        N.append((at, b * q * 0.93, s(k)))
+        at += b * q
+    x = _pipe(N, secs)
+    return room(x[:int(SR * (secs - 0.1))], 2.4, 2600, 0.42, 5)[:int(SR * secs)]
+
+
+def felt_crowd(secs=10.0):
+    """A hundred and thirty children skipping past: no sound, only the stone under him."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n)
+        for k in range(int(secs * 26)):
+            t = np.arange(int(SR * 0.22)) / SR
+            f = r.uniform(38, 74)
+            put(x, np.sin(2 * np.pi * f * t * (1 - 0.6 * t)) * np.exp(-t * 26) * np.minimum(1, t / 0.006), (round(r.uniform(0, secs) * 3.1) / 3.1 + r.normal() * 0.035) % (secs - 0.3), r.uniform(0.25, 1.0))
+        return band(x, 28, 150)
+    return loop(wide(one), 0.8)
+
+
+def felt_rats(secs=9.0):
+    """Ten thousand small feet, felt with the palm of a hand."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 55, 170) * (0.55 + 0.45 * np.abs(band(r.normal(size=n), 5, 13)) * 9)
+        return x * (1 + 0.25 * np.sin(2 * np.pi * 0.31 * t))
+    return loop(wide(one), 0.9)
+
+
+def felt_bell(secs=7.0):
+    """A bell nobody has to hear: it comes up through the wall, once every swing."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n)
+        for k in range(7):
+            t = np.arange(int(SR * 2.4)) / SR
+            put(x, (np.sin(2 * np.pi * 58.0 * t) + 0.6 * np.sin(2 * np.pi * 58.7 * t + 1) + 0.25 * np.sin(2 * np.pi * 116.4 * t)) * np.exp(-t * 1.7) * np.minimum(1, t / 0.05), 0.12 + 0.95 * k, 1.0 if k % 2 == 0 else 0.7)
+        return band(x, 30, 190)
+    return wide(one)
+
+
+def felt_hill(secs=7.0):
+    """The hill moves: the ground does not stop shaking."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 24, 95) + 0.7 * band(r.normal(size=n), 60, 240) * (np.abs(band(r.normal(size=n), 2, 9)) * 7)
+        return x * np.minimum(1, t / 0.4) * np.clip((secs - t) / 1.2, 0, 1)
+    return wide(one)
+
+
+HAMELNSET = dict(piper_song=(piper_song, 0.80), felt_crowd=(felt_crowd, 0.80), felt_rats=(felt_rats, 0.70), felt_bell=(felt_bell, 0.80), felt_hill=(felt_hill, 0.85))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

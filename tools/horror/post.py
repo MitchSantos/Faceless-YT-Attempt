@@ -562,6 +562,26 @@ def yatai(a):
     return grain(vignette(a + np.array([0.001, 0.007, 0.007]), 0.42), 0.028, 9)
 
 
+def hameln(a):
+    """An old wall painting of a day in June: chalk, sage and grey, and the only two colours that have not faded are red and yellow. At night it is all pewter."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.26 * np.clip(glow - 0.44, 0, 1) * np.array([1.00, 0.95, 0.82])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    hi, lo = a.max(2, keepdims=True), a.min(2, keepdims=True)
+    keep = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.05) * 2.6 - 1.15, 0, 1) * np.clip(hi * 5 - 0.7, 0, 1)
+    m = np.clip(lum * 1.5, 0, 1)
+    tone = np.array([0.93, 0.99, 1.05]) * (1 - m) + np.array([1.04, 1.01, 0.93]) * m
+    a = (lum + (a - lum) * (0.72 + 0.44 * keep)) * (tone * (1 - keep) + keep)
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.40) * np.clip(1 - np.abs(a - 0.42) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.008, 0.008, 0.009]), 0.40), 0.030, 9)
+
+
 def farol(a):
     """One iron lantern in an indigo street: ochre where its light falls, teal where it does not, and the rain between them."""
     small = a[::8, ::8]

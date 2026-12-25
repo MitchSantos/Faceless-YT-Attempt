@@ -610,3 +610,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: click, click, click behind the back door, four hooves in the gap. "Two dogs are following you home."
 - **Colour rule**: ochre lamplight against an indigo street. White and black are the only two colors that lie.
 - **Comment question**: did you see the paint before the rain did?
+
+## 46 130 Kids Followed Him. I Didn't. (story card, told)
+
+- **Folklore**: the Pied Piper of Hamelin. The Lüneburg manuscript (about 1440 to 1450) says that on June 26, 1284, the day of John and Paul, a piper dressed in many colors led 130 children born in Hamelin out of the town to a place near the Koppen, a hill, where they were lost. The oldest accounts have no rats in them; the rats and the unpaid fee were added later. In some versions a few children stayed behind: a lame one, a blind one, and a deaf one who had only followed out of curiosity or never heard the music. Hamelin still has a "drumless street", the Bungelosenstrasse, first mentioned in 1475, where by tradition nobody plays music or dances. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Pied_Piper_of_Hamelin), [Medievalists.net](https://www.medievalists.net/2014/12/pied-piper-hamelin-medieval-mass-abduction/), [Wikivoyage](https://de.wikivoyage.org/wiki/Hameln), [Far Out](https://faroutmagazine.co.uk/bizarre-reason-music-banned-one-street-germany/), [Mental Floss](https://www.mentalfloss.com/article/63386/enduring-legacy-pied-piper-hamelin), [University of Pittsburgh](https://sites.pitt.edu/~dash/hameln.html). Read as search summaries only; the pages themselves could not be opened from here.
+- **Ours**: the deaf child tells it, seventy years later, on the same step. The sister, her shoe, the piper who stops in front of him and plays for him alone, and last night.
+- **Handled with care**: he is not a victim and not a miracle. Being deaf is what saved him, and he says so in one plain sentence. No theory about what really happened to the children is offered.
+- **No gore**: rats walk into a river, children walk into a hill. Nobody is hurt on screen.
+- **Hook**: a child plays a wooden whistle at night, and an old hand closes over it. "There's one street where nobody is allowed to play music."
+- **Fair clues**: the whole film has no sound but his voice. The whistle, the pipe, the bell that swings in the church tower: all of them are seen and none of them is heard. What you hear is what comes up through the stone.
+- **The turn**: "I've been deaf since the day I was born. I never heard a single note. Not in seventy years. Until last night." The pipe is the first sound in the film.
+- **The loop**: his sister holds out her hand for her shoe. She is still nine. Back to the child with the whistle, and the old hand that stops it.
+- **Colour rule**: a wall painting that has faded to chalk, sage and grey. Red and yellow belong to the piper alone.
+- **Comment question**: did you notice that you never heard the flute?
