@@ -53,6 +53,11 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
     "donna": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.48, similarity_boost=0.8, style=0.34, speed=0.86)),   # EP62: the landlady, she has said this many times
+    "tala": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.44, similarity_boost=0.8, style=0.30, speed=0.93)),    # EP67: sixteen, says it as if it were nothing
+    "tala2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.50, similarity_boost=0.8, style=0.25, speed=0.86)),   # the same cousin, looking for me from very high up
+    "nuno": ("pqHfZKP75CvOlQylNhV4", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=1.00)),    # EP67: twelve centimetres tall and delighted
+    "nuno2": ("pqHfZKP75CvOlQylNhV4", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),   # the same old man, if you were the small one
+    "tall": ("nPczCjzI2devNBz1zQrb", dict(stability=0.60, similarity_boost=0.8, style=0.15, speed=0.84)),    # somebody on the way home, taller than the clouds, and polite
     "lena": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.38, similarity_boost=0.8, style=0.42, speed=0.98)),    # EP66: eleven, has an opinion on everything, and a goat
     "green": ("onwK4e9ZLuTAKqWW03F9", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),   # EP66: the man in green. He is very polite and has all the time in the world
     "huck": ("N2lVS1w4EtoT3dr4eOWO", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.84)),    # EP65: a small old man right behind your ear, very pleased with you
@@ -121,6 +126,11 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",
     "donna": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=100,aecho=0.9:0.35:29|67:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.15,alimiter=limit=0.8:level=0",
+    "tala": "highpass=f=130,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.50,alimiter=limit=0.8:level=0",
+    "tala2": "asetrate=44100*0.70,aresample=44100,atempo=1.25,highpass=f=50,bass=g=5:f=130,aecho=0.9:0.45:90|210|380:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
+    "nuno": "asetrate=44100*1.30,aresample=44100,atempo=0.80,highpass=f=240,equalizer=f=2400:t=q:w=1.2:g=4,aecho=0.9:0.2:7|13:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=4.6,alimiter=limit=0.8:level=0",
+    "nuno2": "asetrate=44100*0.66,aresample=44100,atempo=1.32,highpass=f=42,bass=g=6:f=110,aecho=0.9:0.45:110|240|430:0.30|0.22|0.14,acompressor=threshold=0.1:ratio=3,volume=2.50,alimiter=limit=0.8:level=0",
+    "tall": "asetrate=44100*0.74,aresample=44100,atempo=1.20,highpass=f=42,bass=g=5:f=110,aecho=0.9:0.5:130|290|520:0.32|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=2.70,alimiter=limit=0.8:level=0",
     "lena": "asetrate=44100*1.035,aresample=44100,atempo=0.966184,highpass=f=110,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.42,alimiter=limit=0.8:level=0",
     "green": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=55,bass=g=5:f=120,aecho=0.9:0.3:31|67|110:0.16|0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=4.2,alimiter=limit=0.8:level=0",
     "huck": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=75,bass=g=4:f=170,treble=g=3:f=4800,aecho=0.9:0.18:11|19:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=5.5,alimiter=limit=0.8:level=0",

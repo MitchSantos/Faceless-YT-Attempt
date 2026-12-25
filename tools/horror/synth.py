@@ -5692,11 +5692,205 @@ GOTTSET = dict(gorge_day=(gorge_day, 0.50), snow_hush=(snow_hush, 0.45), toni_be
                card_goat=(card_goat, 0.62), card_town=(card_town, 0.70), hackbrett=(hackbrett, 0.62), goat_chew=(goat_chew, 0.60), print_shoe=(print_shoe, 0.80), print_hoof=(print_hoof, 0.80), odd_walk=(odd_walk, 0.75), felt_off=(felt_off, 0.62))
 
 
+# ---------------------------------------------------------------- EP67: a path in the grass, a small house and big feet (PUNSOSET)
+def path_night(secs=13.03):
+    """A warm night: crickets left and right, a few frogs a field away, palm leaves that rub. Loop."""
+    n = int(SR * (secs + 1.0))
+
+    def one(r):
+        x = 0.10 * _chirr(r, n / SR, 4300, 17, 0.55)[:n] + 0.07 * _chirr(r, n / SR, 5150, 23, 0.45)[:n] + 0.05 * _chirr(r, n / SR, 3480, 11, 0.40)[:n]
+        x = x + 0.30 * _leaves_(r, n, 900, 5200) + 0.35 * band(r.normal(size=n), 60, 260) * _gust(r, n, 0.3)
+        for _ in range(9):
+            t0, f = r.uniform(0.3, secs - 1.0), r.uniform(330, 520)
+            for k in range(int(r.integers(2, 5))):
+                put(x, modes([(f, 1.0, 30), (f * 2.1, 0.5, 40), (f * 3.3, 0.2, 60)], 0.16, 1.0, 0.05, int(r.integers(1 << 30))), t0 + 0.21 * k, 0.045)
+        return x
+    return loop(wide(one, (6701, 6702)), 1.0)
+
+
+def barrio_day(secs=13.03):
+    """Noon heat: cicadas that swell, two birds, dry palm leaves, a pot lid somewhere. Loop."""
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+
+    def one(r):
+        sw = 0.45 + 0.55 * np.abs(np.sin(2 * PI * t / 6.5 + r.uniform(0, 3)))
+        x = 0.16 * band(r.normal(size=n), 5200, 8200) * (0.6 + 0.4 * np.sin(2 * PI * 41 * t)) * sw
+        x = x + 0.34 * _leaves_(r, n, 1200, 6500) + 0.25 * band(r.normal(size=n), 80, 320)
+        for _ in range(7):
+            t0, f = r.uniform(0.3, secs - 1.2), r.uniform(2100, 3100)
+            for k in range(int(r.integers(2, 4))):
+                m = int(SR * 0.11)
+                v = np.arange(m) / m
+                put(x, np.sin(2 * PI * np.cumsum(f * (1 + 0.25 * np.sin(PI * v))) / SR) * np.abs(np.sin(PI * v)) ** 1.5, t0 + 0.16 * k, 0.10)
+        put(x, modes([(1240, 1.0, 9), (2310, 0.6, 12), (3720, 0.3, 18)], 0.5, 1.0, 0.1, 6705), 8.4, 0.03)
+        return x
+    return loop(wide(one, (6703, 6704)), 1.0)
+
+
+def _bam(midi, secs, force, seed):
+    """A bamboo tube is tapped on its end: hollow, warm, soon over."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    y = modes([(f, 1.0, 7.5), (f * 2.02, 0.16, 14), (f * 2.76, 0.34, 22), (f * 5.4, 0.16, 42), (f * 8.1, 0.06, 70)], secs, force, 0.16, seed)
+    n = min(len(y), int(SR * 0.10))
+    y[:n] += force * 0.8 * band(np.random.default_rng(seed + 1).normal(size=n), max(60, f * 0.6), min(9000, f * 2.4)) * np.exp(-np.arange(n) / SR * 60)
+    return y
+
+
+_HOME = ((0, 0), (2, 1), (4, 2), (5, 4), (7, 2), (9, 1), (10, 2), (12, 4), (14, 5), (16, 4), (18, 2), (20, 1), (22, 0), (24, 1), (26, 2), (28, 4), (29, 2), (31, 1), (33, 2), (34, 0), (36, -1), (38, 0), (40, 2), (42, 4), (44, 5), (46, 7), (48, 5), (50, 4), (52, 2), (53, 4), (55, 2), (57, 1), (58, 0), (60, -1), (62, 0))
+_FIVE = (0, 2, 4, 7, 9)
+
+
+def _tune67(root, beat, secs, low, seed):
+    """The same little tune for both houses: only the size of the tubes changes."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * secs))
+    for k, d in _HOME:
+        put(x, _bam(root + 12 * (d // 5) + _FIVE[d % 5], low, 1.0 if k % 8 == 0 else 0.72, seed + k), 0.02 + beat * k + r.uniform(0, 0.006))
+    for k in range(0, 64, 4):
+        put(x, _bam(root - 12 + (0, 7, 0, 9)[(k // 4) % 4], low * 1.2, 0.62, seed + 100 + k), 0.02 + beat * k + 0.004)
+    return x
+
+
+def tiny_tune(secs=10.6):
+    """Somebody very small plays on straws: quick and high, beat 0.155 s from 0.02."""
+    return inside(_tune67(79, 0.155, secs, 0.30, 6710), 0.4, 6500, 0.18, 6711)
+
+
+def big_tune(secs=14.4):
+    """The same tune on tubes as thick as trees: beat 0.42 s from 0.02 (its first half)."""
+    return inside(_tune67(43, 0.42, secs, 1.60, 6712), 2.0, 1500, 0.34, 6713)
+
+
+def tiny_door(secs=1.5):
+    """A door as high as a thumb: latch at 0.04, hinges 0.12 to 0.75, it knocks against the wall at 0.80."""
+    r = np.random.default_rng(6714)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(2600, 1.0, 60), (4100, 0.5, 80)], 0.12, 1.0, 0.4, 6715), 0.04, 0.8)
+    put(x, _creak(r, 0.60, 620), 0.12, 0.55), put(x, _wood(r, 1.0, 1.5, 0.16), 0.80, 0.9)
+    return inside(x, 0.35, 6500, 0.16, 6716)
+
+
+def over_air(secs=3.0):
+    """Something as big as a church goes over the roof: the air is pushed ahead (loudest at 1.35), leaves fly, the walls tick."""
+    r = np.random.default_rng(6717)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    g = np.exp(-((v - 1.35) / 0.62) ** 2)
+    x = (4.2 * band(r.normal(size=n), 38, 170) + 1.3 * band(r.normal(size=n), 170, 700) + 0.45 * _leaves_(r, n, 1500, 6000)) * g
+    for q in (0.75, 1.02, 1.30, 1.62, 1.95):
+        put(x, _wood(r, 0.8, r.uniform(0.7, 1.2), 0.16), q, 0.55)
+    return inside(x, 0.9, 2600, 0.22, 6718)
+
+
+def giant_down(secs=3.4):
+    """And there it stands: a soft rubber sole of eight metres at 0.05; the house jumps, cups ring, the heel slaps after it at 0.62."""
+    r = np.random.default_rng(6719)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(31, 1.0, 3.6), (47, 0.9, 5.0), (72, 0.55, 8.0), (118, 0.25, 13)], 2.4, 1.0, 0.0, 6720), 0.05, 1.5)
+    n = int(SR * 1.2)
+    put(x, band(r.normal(size=n), 45, 420) * np.exp(-np.arange(n) / SR * 5.5) * 3.2, 0.05)
+    put(x, band(r.normal(size=n), 900, 4200) * np.exp(-np.arange(n) / SR * 4.0) * 0.18, 0.12)
+    for q in (0.11, 0.17, 0.26, 0.38):
+        put(x, _wood(r, 0.8, r.uniform(0.7, 1.3), 0.18), q, 0.6)
+    for q in (0.14, 0.22, 0.31, 0.45, 0.60):
+        put(x, modes([(r.uniform(2100, 3300), 1.0, 13), (r.uniform(4200, 5600), 0.5, 18)], 0.5, 1.0, 0.1, int(r.integers(1 << 30))), q, 0.07)
+    m = int(SR * 0.5)
+    put(x, band(r.normal(size=m), 130, 900) * np.exp(-np.arange(m) / SR * 15) * 2.0, 0.62)
+    return inside(x, 1.2, 1900, 0.24, 6721)
+
+
+def _flop(r, force=1.0):
+    """A flip-flop: the foot comes down in the dust, then the sole claps against the heel."""
+    x = np.zeros(int(SR * 0.42))
+    n = int(SR * 0.09)
+    put(x, band(r.normal(size=n), 220, 1700) * np.exp(-np.arange(n) / SR * 48) * 1.6, 0.0)
+    put(x, band(r.normal(size=n), 700, 3800) * np.exp(-np.arange(n) / SR * 80) * 1.9, 0.21), put(x, modes([(410, 1.0, 60), (760, 0.6, 80)], 0.09, 0.8, 0.2, int(r.integers(1 << 30))), 0.21)
+    return force * x
+
+
+def flop_walk(secs=4.48):
+    """My flip-flops on the dusty path: a step every 0.56 s from 0.02. Loop."""
+    r = np.random.default_rng(6722)
+    n = int(SR * secs)
+    x = np.zeros(2 * n)
+    for k in range(8):
+        put(x, _flop(r, r.uniform(0.8, 1.0)), 0.02 + 0.56 * k)
+    y = _round(x, n)
+    return np.stack([y, np.roll(y, 70)], 1)
+
+
+def rice_bite(secs=0.9):
+    """One bite: dry grains between the teeth at 0.05, again at 0.36."""
+    r = np.random.default_rng(6723)
+    x = np.zeros(int(SR * secs))
+    for t0, g in ((0.05, 1.0), (0.36, 0.7)):
+        put(x, _crust(r, 0.6, 0.20), t0, g), put(x, _eyewet(r), t0 + 0.12, 0.4 * g)
+    return inside(x, 0.2, 5200, 0.08, 6724)
+
+
+def grass_up(secs=2.8):
+    """The grass grows, or I shrink: rustling that gets deeper and closer until 2.1, joints of bamboo that stretch."""
+    r = np.random.default_rng(6725)
+    n = int(SR * secs)
+    u = np.clip(np.arange(n) / SR / 2.1, 0, 1)
+    g = u ** 1.3 * np.clip((secs - np.arange(n) / SR) / 0.6, 0, 1)
+    x = (band(r.normal(size=n), 2600, 8000) * (1 - u) + 1.5 * band(r.normal(size=n), 500, 2400) * u) * g * (0.6 + 0.4 * np.abs(np.sin(2 * PI * np.cumsum(13 - 8 * u) / SR)))
+    x = x + 0.55 * np.sin(2 * PI * np.cumsum(210 * 2 ** (-1.6 * u)) / SR) * g
+    for k in range(7):
+        put(x, _creak(r, 0.22, 430 - 45 * k), 0.25 + 0.27 * k, 0.30 + 0.05 * k)
+    return inside(x, 0.7, 3600, 0.20, 6726)
+
+
+def ice_down(secs=2.0):
+    """A block of ice as high as his chest is set down in front of the door: 0.05, and it sings."""
+    r = np.random.default_rng(6727)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(96, 1.0, 18), (171, 0.7, 24), (290, 0.4, 34)], 0.5, 1.0, 0.2, 6728), 0.05, 1.3)
+    put(x, modes([(1318, 1.0, 5.0), (1975, 0.6, 6.5), (3950, 0.35, 9.0), (5274, 0.16, 13)], 1.6, 1.0, 0.0, 6729), 0.055, 0.34)
+    for q in (0.09, 0.16, 0.30):
+        put(x, modes([(r.uniform(2600, 4200), 1.0, 40)], 0.1, 1.0, 0.5, int(r.integers(1 << 30))), q, 0.15)
+    return inside(x, 0.7, 5200, 0.20, 6730)
+
+
+def fan_leaf(secs=4.8):
+    """A fan of plaited leaf: to and fro, one stroke every 0.40 s from 0.02. Loop."""
+    r = np.random.default_rng(6731)
+    n = int(SR * secs)
+    x = np.zeros(2 * n)
+    m = int(SR * 0.36)
+    v = np.arange(m) / m
+    for k in range(12):
+        put(x, band(r.normal(size=m), 180, 1500) * np.abs(np.sin(PI * v)) ** 2 * r.uniform(0.8, 1.0) + 0.25 * band(r.normal(size=m), 2200, 6000) * np.abs(np.sin(PI * v)) ** 5, 0.02 + 0.40 * k)
+    return np.stack([_round(x, n), np.roll(_round(x, n), 80)], 1)
+
+
+def moon_out(secs=2.6):
+    """The moon goes out: the night holds its breath, a deep breath of air from above, 0.1 to 1.9."""
+    r = np.random.default_rng(6732)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    g = np.clip(v / 0.9, 0, 1) ** 1.6 * np.clip((secs - v) / 0.9, 0, 1)
+    x = (3.4 * band(r.normal(size=n), 34, 130) + 0.7 * band(r.normal(size=n), 130, 520)) * g + 0.5 * np.sin(2 * PI * np.cumsum(66 - 14 * np.clip(v / 1.6, 0, 1)) / SR) * g
+    return inside(x, 1.4, 1200, 0.25, 6733)
+
+
+def cap_ring(secs=1.0):
+    """A bottle cap full of rice is set on stone: a tiny bell with a full belly, 0.02."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(3150, 1.0, 22), (5230, 0.6, 30), (7900, 0.3, 44)], 0.4, 1.0, 0.3, 6740), 0.02), put(x, modes([(640, 1.0, 60), (980, 0.5, 70)], 0.1, 1.0, 0.3, 6741), 0.02, 0.7)
+    return inside(x, 0.35, 7000, 0.16, 6742)
+
+
+PUNSOSET = dict(path_night=(path_night, 0.50), barrio_day=(barrio_day, 0.45), tiny_tune=(tiny_tune, 0.62), big_tune=(big_tune, 0.80), tiny_door=(tiny_door, 0.70), over_air=(over_air, 0.90), giant_down=(giant_down, 0.95), flop_walk=(flop_walk, 0.70),
+                rice_bite=(rice_bite, 0.70), grass_up=(grass_up, 0.75), ice_down=(ice_down, 0.80), fan_leaf=(fan_leaf, 0.55), moon_out=(moon_out, 0.85), cap_ring=(cap_ring, 0.55))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
