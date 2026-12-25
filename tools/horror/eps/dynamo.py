@@ -512,7 +512,7 @@ def animate(st, f):
         a, q = lad(dict(lids=blink if t < up - 0.2 else 1.0, smile=0.50, jaw=jaw, gaze=(0, 1)), gone=ease(t, up - 0.10, up + 1.1), z=0.35 + 1.35 * ease(t, up - 0.10, up + 1.2))
         k = ease(t, T("s2") + 0.55, up + 0.55)
         X_ = px(LY)
-        three([(X_ + 0.22, LY + 0.45 - 0.75 * k, -0.10, 0.95 * k, (0.05, 0.03)), (X_ + 0.98, LY + 1.15 - 0.85 * k, -0.35, k, (0.05, 0.03)), (X_ + 2.35, LY + 0.75 - 0.75 * k, -0.60, 0.95 * k, (-0.05, 0.03))], lids=0.85, smile=0.22)
+        three([(X_ + 0.13, LY + 0.55 - 0.65 * k, -0.10, 0.95 * k, (0.05, 0.03)), (X_ + 0.92, LY + 1.25 - 0.65 * k, -0.35, k, (0.05, 0.03)), (X_ + 2.48, LY + 0.80 - 0.65 * k, -0.60, 0.95 * k, (-0.05, 0.03))], lids=0.85, smile=0.22)
         puffs([(X_ + 1.3 + 0.45 * C(1.9 * i), LY - 0.05 + 0.3 * S(1.9 * i), 0.15 + 0.16 * i * ease(t, up - 0.1, up + 1.1), 0.50, 0.60 * ease(t, up - 0.1, up + 0.6)) for i in range(7)])
         fill(st, 1, P_(X_ + 0.3, LY - 1.6, 1.8), a.eye, 0.5, 9.0, pale)
     if w == "still":                                            # what I had seen, and not understood
