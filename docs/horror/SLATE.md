@@ -873,3 +873,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** a second lock, on his side. "It's morning, little brother. You can open up now." The phone says SATURDAY 3:07. The board behind the hole slides away and there is an eye.
 - **Colour rule:** light blue is his jersey (and the ribbon of the medal), gold is theirs: sunset, bell, eyes.
 - **Comment question:** "Would you have opened the door?"
+
+## 65 There's a Man on My Back. He Keeps Getting Heavier (story card, decision)
+
+- **Folklore:** the Aufhocker of German legend, called Huckup in the north: a spirit that leaps on people's backs at night, often on thieves, and gets heavier with every step. Hildesheim has a Huckup monument: he sits on the back of a boy who has stolen apples, and the inscription in the local dialect tells the boy to leave the apples alone or the Huckup will catch him. A collection of Lower Saxon legends from 1925 has a tale of him. (Sources: https://en.wikipedia.org/wiki/Aufhocker, https://www.wikiwand.com/en/articles/Aufhocker, https://moonmausoleum.com/the-aufhocker-the-heavy-vampiric-spirit-of-germany/, https://mythlok.com/aufhocker/, https://www.hildesheim-tourismus.de/en/Tourist-Attractions/Huckup-monument-Hildesheim; read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** that a lie makes him heavier and the truth lighter, his apple face, his questions, the wording on the sign, the cake, and that Mom knows him.
+- **Handled with care:** the monument is not copied. He is plainly an old apple (yellow and russet skin, stem and leaf), not a caricature of anybody. He never hurts the boy; he only weighs something. The boy's mother does not shout.
+- **No gore:** a thud, two hands on a jumper, a doorstep that cracks.
+- **Hook:** cobbles, a shadow with one head too many, two long yellow hands hanging over my shoulders. "There's a man on my back. And he's getting heavier."
+- **Choice 1:** "Evening, boy. What's in your pocket?" WHAT DO YOU SAY? A "NOTHING", B "AN APPLE". B is right: "Nothing? Oh, that's a heavy one."
+- **Choice 2:** Mom opens. "There you are! Is everything all right?" WHAT DO YOU TELL HER? A "I'M FINE", B "THE TRUTH". B is right. After "I'm fine" the doorstep gives way.
+- **Fair clues:** the first choice gives the rule and the shadow on the wall shows it twice more (he shrinks with every honest answer). In Mom's kitchen there is a basket of the same red apples, and jars on the shelf.
+- **The turn:** "There's a man on my back." "I know. He used to sit on mine."
+- **The end:** the apple goes back, he gets off. At home there is apple cake, still warm. "Mom? Where did you get the apples?" "The apples? I bought them." And over her shoulders come two long yellow hands. "Evening, Anna."
+- **Colour rule:** red belongs to the apples (and to his cheeks), everything else is blue night and yellow lamplight.
+- **Comment question:** "Would you have told your mom?"

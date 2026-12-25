@@ -1290,3 +1290,26 @@ def dal(a):
     a = np.clip(calm * (1 - k) + full * k, 0, None)
     a = a + 0.28 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.004, 0.007, 0.011]), 0.34), 0.026, 9)
+
+
+def boskop(a):
+    """EP65: an autumn night in an old German town. Moss and slate; lamp gold and the red of the apples keep their full colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.28 * np.clip(glow - 0.40, 0, 1) * np.array([1.08, 0.98, 0.82])
+    a = np.clip(a, 0, None) ** 0.84
+    lum = a.mean(2, keepdims=True)
+    hi, lo = a.max(2, keepdims=True), a.min(2, keepdims=True)
+    sat = (hi - lo) / np.maximum(hi, 0.04)
+    warm = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.04) * 2.2 - 0.62, 0, 1) * np.clip(hi * 3 - 0.4, 0, 1)
+    k = warm * np.clip(sat * 2 - 0.4, 0, 1)
+    m = np.clip(lum * 1.30, 0, 1)
+    tone = np.array([0.88, 1.01, 1.03]) * (1 - m) + np.array([1.04, 1.0, 0.93]) * m
+    calm = (lum + (a - lum) * 0.76) * tone
+    full = lum + (a - lum) * 1.10
+    a = np.clip(calm * (1 - k) + full * k, 0, None)
+    a = a + 0.28 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.008, 0.009]), 0.34), 0.026, 9)

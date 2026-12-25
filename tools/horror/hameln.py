@@ -136,14 +136,17 @@ def gable(par, m, M, wd=4.6, floors=2, plas="pl0", tim="tb0", seed=1, door=0, li
                 T.append(beam((a, z0 + 0.2), (b, zm - 0.06), 0.10, d - 0.015, y0))
                 if q.random() < 0.6:
                     T.append(beam((b, z0 + 0.2), (a, zm - 0.06), 0.10, d - 0.02, y0))
-    a, b = xs[door] + 0.09, xs[door + 1] - 0.09                 # the door
-    for k in range(5):
-        DR.append((tr((a + (b - a) * (k + 0.5) / 5, 0.03, 1.28)), ((b - a) / 5 - 0.006, 0.05, 1.86)))
-    T.append(beam((a - 0.06, 2.26), (b + 0.06, 2.26), 0.13, 0.12, 0))
-    for zz in (0.75, 1.75):
-        SL.append((tr((c0 := (a + b) / 2, -0.002, zz)), (b - a - 0.06, 0.012, 0.045)))
-    bx("s_step", (c0, -0.30, 0.075), (b - a + 0.34, 0.56, 0.17), m["sill"], r, 0.025), bx("s_step", (c0, -0.10, 0.24), (b - a + 0.10, 0.36, 0.18), m["sill"], r, 0.025)
-    r["doorx"] = c0
+    if door >= 0:
+        a, b = xs[door] + 0.09, xs[door + 1] - 0.09                 # the door
+        for k in range(5):
+            DR.append((tr((a + (b - a) * (k + 0.5) / 5, 0.03, 1.28)), ((b - a) / 5 - 0.006, 0.05, 1.86)))
+        T.append(beam((a - 0.06, 2.26), (b + 0.06, 2.26), 0.13, 0.12, 0))
+        for zz in (0.75, 1.75):
+            SL.append((tr((c0 := (a + b) / 2, -0.002, zz)), (b - a - 0.06, 0.012, 0.045)))
+        bx("s_step", (c0, -0.30, 0.075), (b - a + 0.34, 0.56, 0.17), m["sill"], r, 0.025), bx("s_step", (c0, -0.10, 0.24), (b - a + 0.10, 0.36, 0.18), m["sill"], r, 0.025)
+        r["doorx"] = c0
+    else:                                                       # a side without a door: a sliver of wood inside the wall
+        DR.append((tr((wd / 2, 0.30, 1.28)), (0.01, 0.01, 0.01))), SL.append((tr((wd / 2, 0.30, 1.0)), (0.01, 0.01, 0.01)))
     zt, y0, rise = h0 + floors * hf, -jt * floors, wd * 0.72     # the gable
     ap = zt + rise
     E.solid("s_gab", [(0.02, y0 + 0.02, zt), (wd - 0.02, y0 + 0.02, zt), (wd / 2, y0 + 0.02, ap - 0.03)], [(0, 1, 2)], m[plas], r, False)

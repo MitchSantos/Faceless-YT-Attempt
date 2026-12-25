@@ -23,6 +23,7 @@ import gogae as GO
 import hag as H
 import hameln as HA
 import khlong as KH
+import mere as ME
 import rails as RA
 import ruban as RU
 import soot as SO
@@ -52,14 +53,14 @@ def mats():
         apskin=skin, pip=Q.gloss(n("bk_pip", (0.030, 0.012, 0.006), 0.3, (0.016, 0.007, 0.004), 60, 0.05), 0.16, 0.6), apeye=n("bk_eye", (0.62, 0.52, 0.32), 0.3, (0.52, 0.40, 0.22), 40), stalk=n("bk_stalk", (0.070, 0.042, 0.022), 0.8, (0.040, 0.024, 0.013), 120, 0.5),
         apleaf=n("bk_leaf", (0.110, 0.150, 0.030), 0.55, (0.190, 0.130, 0.026), 34, 0.2), apiris=n("bk_iris", (0.050, 0.020, 0.008), 0.2, (0.030, 0.012, 0.005), 90),
         rag=n("bk_rag", (0.100, 0.066, 0.040), 1.0, (0.066, 0.043, 0.027), 260, 0.55), ragd=n("bk_ragd", (0.052, 0.040, 0.030), 1.0, (0.034, 0.026, 0.020), 260, 0.5), patch=n("bk_patch", (0.115, 0.108, 0.070), 1.0, (0.080, 0.075, 0.048), 330, 0.5), thread=n("bk_thr", (0.42, 0.38, 0.28), 0.9),
-        jum=n("bk_jum", (0.150, 0.215, 0.080), 1.0, (0.105, 0.155, 0.056), 330, 0.55), kidskin=n("bk_kid", (0.560, 0.370, 0.270), 0.5, (0.490, 0.300, 0.212), 26, 0.06),
+        cloth_=n("bk_cloth", (0.210, 0.225, 0.150), 1.0, (0.140, 0.152, 0.098), 300, 0.45), jum=n("bk_jum", (0.150, 0.215, 0.080), 1.0, (0.105, 0.155, 0.056), 330, 0.55), kidskin=n("bk_kid", (0.560, 0.370, 0.270), 0.5, (0.490, 0.300, 0.212), 26, 0.06),
         bars=BI._metal(n("bk_bars", (0.036, 0.034, 0.034), 0.5, (0.022, 0.020, 0.020), 30, 0.3), 0.4), dimw=V.emit("bk_dimw", (1.0, 0.62, 0.28), 0.55)[0], gas=V.emit("bk_gas", (1.0, 0.70, 0.34), 9.0)[0],
         grass_=n("bk_grass", (0.070, 0.094, 0.034), 1.0, (0.042, 0.060, 0.022), 5.0, 0.7), blade_=n("bk_blade", (0.105, 0.135, 0.046), 0.9, (0.066, 0.090, 0.030), 9), bark=n("bk_bark", (0.105, 0.084, 0.064), 1.0, (0.050, 0.040, 0.031), 22, 1.0),
         leafx=n("bk_leafx", (0.150, 0.160, 0.036), 0.8, (0.215, 0.120, 0.024), 1.6), boardd=U._wood("bk_board", (0.120, 0.084, 0.052), (0.062, 0.043, 0.028), "x", 1.6, 0.5), chalk=n("bk_chalk", (0.640, 0.600, 0.500), 0.95, (0.500, 0.460, 0.370), 60),
         stable=U._wood("bk_table", (0.300, 0.180, 0.092), (0.190, 0.108, 0.054), "x", 1.2, 0.25), boardk=U._wood("bk_floor", (0.215, 0.135, 0.076), (0.140, 0.086, 0.048), "y", 1.0, 0.25), doorg=n("bk_door", (0.060, 0.120, 0.098), 0.6, (0.042, 0.088, 0.072), 40, 0.15),
         lime=BS.old_plaster("bk_lime", (0.560, 0.500, 0.380), (0.480, 0.415, 0.300), (0.400, 0.330, 0.230)), render=BS.old_plaster("bk_rend", (0.440, 0.400, 0.315), (0.350, 0.315, 0.245), (0.290, 0.255, 0.195)), wick=n("bk_wick", (0.300, 0.190, 0.090), 0.85, (0.180, 0.110, 0.050), 60, 0.6),
-        crust=n("bk_crust", (0.430, 0.225, 0.070), 0.7, (0.300, 0.140, 0.040), 60, 0.5), custard=n("bk_cust", (0.620, 0.420, 0.140), 0.55, (0.520, 0.310, 0.090), 30, 0.2), flesh=Q.gloss(n("bk_flesh", (0.700, 0.520, 0.230), 0.4, (0.600, 0.400, 0.150), 40, 0.1), 0.3, 0.5), sugar=n("bk_sugar", (0.80, 0.78, 0.74), 1.0),
-        plate_=Q.gloss(n("bk_plate", (0.70, 0.69, 0.64), 0.3), 0.22, 0.5), knitm=n("bk_knitm", (0.125, 0.215, 0.250), 1.0, (0.088, 0.158, 0.186), 330, 0.55), aprn=n("bk_apron", (0.600, 0.560, 0.470), 0.95, (0.510, 0.470, 0.385), 240, 0.25), hairc=n("bk_hairc", (0.225, 0.110, 0.050), 0.5, (0.140, 0.064, 0.030), 90),
+        crust=n("bk_crust", (0.430, 0.225, 0.070), 0.7, (0.300, 0.140, 0.040), 60, 0.5), custard=n("bk_cust", (0.460, 0.270, 0.075), 0.55, (0.370, 0.190, 0.048), 30, 0.2), flesh=Q.gloss(n("bk_flesh", (0.520, 0.330, 0.105), 0.4, (0.430, 0.240, 0.066), 40, 0.1), 0.3, 0.5), sugar=n("bk_sugar", (0.80, 0.78, 0.74), 1.0),
+        plate_=Q.gloss(n("bk_plate", (0.70, 0.69, 0.64), 0.3), 0.22, 0.5), knitm=n("bk_knitm", (0.125, 0.215, 0.250), 1.0, (0.088, 0.158, 0.186), 330, 0.55), aprn=n("bk_apron", (0.396, 0.370, 0.310), 0.95, (0.337, 0.310, 0.254), 240, 0.25), hairc=n("bk_hairc", (0.225, 0.110, 0.050), 0.5, (0.140, 0.064, 0.030), 90),
         apred=Q.gloss(n("bk_red", (0.360, 0.014, 0.010), 0.3, (0.215, 0.008, 0.007), 13, 0.02), 0.24, 0.45),
     )
     return m
@@ -111,7 +112,7 @@ class Griff(GO.Arm):
         self.root = self.h.root
         self.place()
 
-    def place(self, M=None, sh=None, hint=(0.4, 0.3, -0.8), L=0.33):
+    def place(self, M=None, sh=None, hint=(0.4, 0.3, -0.8), L=0.33, thick=1.0):
         self.h.place(M) if M is not None else self.h.place()
         self.o.hide_render = self.o.hide_viewport = M is None
         if M is None:
@@ -127,7 +128,7 @@ class Griff(GO.Arm):
             t = (f[min(j + 1, self.N_ - 1)] - f[max(j - 1, 0)]).normalized()
             side = (side - t * side.dot(t)).normalized() if side else (V3((0, 0, 1)) - t * t.z).normalized()
             b, u = t.cross(side), j / (self.N_ - 1)
-            r = np.interp(u, (0, 0.5, 0.80, 1), (0.056, 0.047, 0.044, 0.0405))
+            r = np.interp(u, (0, 0.5, 0.80, 1), (0.056, 0.047, 0.044, 0.0405)) * thick
             r = r * (1 + 0.075 * np.sin(u * 37 + 2.4 * np.cos(a + u * 3)) * min(1, (1 - u) * 6) + 0.03 * np.sin(3 * a + 9 * u))
             P.append(np.array(p)[None] + r[:, None] * (np.cos(a)[:, None] * np.array(side)[None] + np.sin(a)[:, None] * np.array(b)[None]))
         self.o.data.vertices.foreach_set("co", np.concatenate(P).astype(np.float32).ravel())
@@ -165,6 +166,19 @@ class Huckup:
         lf.location = top
         lf.rotation_euler = (0, 0, 0.7)
         lf.modifiers.new("t", "SOLIDIFY").thickness = 0.0008
+        for s in (-1, 1):                                       # round shoulders where the sleeves begin
+            D.loft("hk_sh", [[(s * 0.168 + 0.090 * S(PI * j / 12) * C(a), 0.004 + 0.088 * S(PI * j / 12) * S(a), g.zs - 0.056 - 0.086 * C(PI * j / 12)) for a in [2 * PI * i / 36 for i in range(36)]] for j in range(1, 12)], m["rag"], g.root)
+        rows = []
+        for j in range(22):                                     # a neckcloth, wound twice
+            u = j / 21
+            q = 0.118 - 0.028 * u + 0.012 * abs(S(2 * PI * u))
+            rows.append([(C(a) * q * 1.06 + 0.004 * S(5 * a + 9 * u), 0.000 + S(a) * q + 0.004 * S(7 * a - 8 * u), g.zs - 0.030 + 0.155 * u + 0.012 * S(a + 0.6) + 0.004 * S(9 * a + 5 * u)) for a in [2 * PI * i / 64 for i in range(64)]])
+        D.loft("hk_scarf", rows, m["cloth_"], g.root, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.008
+        for x, l, t in ((-0.030, 0.150, 0.16), (0.012, 0.115, -0.22)):
+            E_ = [[(x + (0.022 + 0.020 * u) * w + t * 0.12 * u + 0.004 * S(6 * u + w), -0.128 - 0.018 * S(PI * u) + 0.006 * S(4 * w + 3 * u), g.zs + 0.010 - l * u) for w in np.linspace(-1, 1, 9)] for u in np.linspace(0, 1, 12)]
+            D.loft("hk_scarft", E_, m["cloth_"], g.root, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.007
+        kn = lathe("hk_knot", [(0.0, -0.026), (0.018, -0.021), (0.028, 0.0), (0.018, 0.021), (0.0, 0.026)], m["cloth_"], g.root, n=20)
+        kn.matrix_local = tr((-0.008, -0.134, g.zs + 0.010)) @ rot(PI / 2, 4, "Y")
         self.arm = [Griff("hk_a0", m, 1), Griff("hk_a1", m, -1)]        # [0] his right, [1] his left
         self.eye = V3((0, 0, 1))
         self.hide()
@@ -178,8 +192,9 @@ class Huckup:
     def objs(self):
         return [o for o in self.g.parts() if not o.hide_render] + [o for o in fam(self.h.root) if o.type != "EMPTY"] + [o for a in self.arm for o in a.objs()]
 
-    def pose(self, M, face=None, hands=(None, None), hint=((-0.6, 0.3, -0.7), (0.6, 0.3, -0.7)), L=0.33, **kw):
-        g = self.g
+    def pose(self, M, face=None, hands=(None, None), hint=((-0.6, 0.3, -0.7), (0.6, 0.3, -0.7)), L=0.33, s=1.0, **kw):
+        """s: he grows and shrinks (M without a scale)."""
+        g, M = self.g, M @ Matrix.Scale(s, 4)
         g.pose(M, **kw)
         self.h.root.matrix_world = g.T @ tr(self.at) @ self.WIDE
         self.h.set(**dict(dict(nod=0.0, lids=0.92, smile=0.35), **(face or {})))
@@ -188,23 +203,56 @@ class Huckup:
             if hands[i] is None:
                 a.place()
             else:
-                a.place(hands[i], g.shoulder(g.T, i), hint[i], L)
+                a.place(hands[i] @ Matrix.Scale(s, 4), g.shoulder(g.T, i), hint[i], L * s, s)
         self.eye = self.h.head.matrix_world @ V3((0, -0.085, 0.007))
 
 
 # ---------------------------------------------------------------- the people
+class HeadA(VD.HeadM):
+    """Mom's hair: the bob, fuller, with a long fringe that falls open over the forehead."""
+
+    def _hair(self, r, m, grey):
+        super()._hair(r, m, grey)
+        for o in self.hair:                                     # more body from the temples down
+            for v in o.data.vertices:
+                k = float(np.interp(v.co.z, (-0.12, -0.02, 0.06, 0.12), (1.10, 1.15, 1.08, 1.0)))
+                v.co.x *= k
+        n, st, L, W_ = 3400, 22, [], []
+        for i in range(n):
+            s, u, h = (-1 if i % 2 else 1), r.random(), r.random()
+            f = 0.98 + 0.42 * u + 0.05 * r.normal()             # where it leaves the parting
+            a, e = 0.30 + 0.86 * u + 0.05 * r.normal(), 0.36 - 0.52 * u ** 1.3 + 0.03 * r.normal()
+            d0, d1 = np.array((s * 0.02, -C(f), S(f))), np.array((s * S(a) * C(e), -C(a) * C(e), S(e)))
+            d0 /= np.linalg.norm(d0)
+            om = math.acos(float(np.clip(d0 @ d1, -1, 1)))
+            P = np.zeros((st, 3))
+            for j in range(st):
+                w = j / (st - 1)
+                d = (d0 * S((1 - w) * om) + d1 * S(w * om)) / S(om)
+                P[j] = self.on(d, 0.0030 + 0.0125 * S(PI * min(1.0, w * 0.86 + 0.06)) + 0.0035 * h)
+            w = np.linspace(0, 1, st)
+            P[:, 0] += s * (0.010 * w ** 2.2) * np.interp(np.abs(P[:, 0]), (0.0, 0.075), (0.4, 1.0))
+            P[:, 2] += 0.0016 * np.sin(9 * w + 40 * u)
+            L.append(P), W_.append(r.uniform(0.00055, 0.00100))
+        self.hair.append(RU.strands(self.name + "_fringe", np.array(L), W_, m, self.head, 0.35))
+
+
 class Mama(VD.Mor):
     """Mom: chestnut hair to the collar, a petrol blue jumper, an apron with flour on it."""
 
     def __init__(self, m):
-        super().__init__(dict(m, sweat=m["knitm"], hairm=m["hairc"]), 1.0)
+        was, VD.HeadM = VD.HeadM, HeadA
+        try:
+            super().__init__(dict(m, sweat=m["knitm"], hairm=m["hairc"]), 1.0)
+        finally:
+            VD.HeadM = was
         g = self.g
         for o in fam(g.root):                                   # the shoulders slope
             if o.name.startswith("mom_sh"):
                 for v in o.data.vertices:
                     s_ = 1 if v.co.x > 0 else -1
                     c_ = V3((s_ * 0.172, 0.004, g.zs - 0.050))
-                    v.co = c_ + (v.co - c_) * 0.82 + V3((-s_ * 0.014, 0, -0.012))
+                    v.co = c_ + (v.co - c_) * 0.94 + V3((-s_ * 0.004, 0, -0.006))
         rows = []
         for z in np.linspace(0.50, 1.02, 30):                   # the skirt of the apron
             w, d = np.interp(z, (0.50, 0.80, 1.02), (0.255, 0.232, 0.214)), np.interp(z, (0.50, 0.80, 1.02), (0.205, 0.182, 0.158))
@@ -218,11 +266,108 @@ class Mama(VD.Mor):
         for s in (-1, 1):                                       # the straps go over the shoulders
             GO._strip("mom_strap", [(s * (0.098 - 0.014 * u), -0.136 + 0.105 * u - 0.010 * S(PI * u), 1.205 + 0.098 * S(u * PI / 2)) for u in np.linspace(0, 1, 9)], [(0.013, 0, 0)] * 9, m["aprn"], g.root, 0.003)
 
+    def pose(self, M, face=None, **kw):
+        super().pose(M, face, **kw)
+        self.h.root.matrix_world = self.g.T @ tr(self.at) @ Matrix.Diagonal((1.09, 1.03, 0.955, 1))     # a rounder face
+        bpy.context.view_layer.update()
+        self.eye = self.h.head.matrix_world @ V3((0, -0.085, 0.007))
+
 
 def bub(m, k=0.80):
-    """Me as others see me: ten years old, a moss green jumper."""
-    p = BS.child(dict(m, olivek=m["kidskin"]), "bub", k, "jum", "mid", "boy", m["leather"])
+    """Me as others see me: ten years old, a moss green jumper with a pouch in front. headless(True): what I see when I look down."""
+    real = HA.KidHead
+    HA.KidHead = lambda nm, mm, par, *_: real(nm, dict(mm, sky=m["kidskin"]), par, "mid", "boy", "biris")
+    try:
+        p = ME.Sam(dict(m, hood2=m["jum"], bskin=m["kidskin"], sky=m["kidskin"], q_nail=m["nnail"], q_snk=m["leather"], q_sole=m["leather"], q_jean=m["trous"]), "bub", k)
+    finally:
+        HA.KidHead = real
+    for o in fam(p.g.root):
+        if o.name.startswith(("h_string", "h_cord", "h_knot")):
+            bpy.data.objects.remove(o)
+
+    def headless(on):
+        for o in [*fam(p.g.head), *fam(p.neck), *fam(p.h.root), p.hd]:
+            if o.type != "EMPTY":
+                o.hide_render = on
+        for h in p.g.hands:
+            for o in fam(h.root):
+                if o.type != "EMPTY":
+                    o.hide_render = on
+        for a in p.g.arms:
+            for o in {q for e in a for q in fam(e)}:
+                if o.type != "EMPTY":
+                    o.hide_render = on
+    p.headless = headless
     return p
+
+
+class Puppet:
+    """Our shadow, cut out of card. side=True: he rides to the right (+Y in the lane), seen from the side; else from behind. set(M, s): M stands where I stand."""
+
+    def __init__(self, m, name, side):
+        self.root = H.empty(name)
+        self.him = H.empty(name + "_him", self.root)
+        self.side = side
+
+        def flat(pts, w=None):                                  # a filled outline, or a limb along pts with half widths w
+            if w is not None:
+                P = [V3((x, 0, z)) for x, z in pts]
+                N = len(P)
+                l_, r_ = [], []
+                for i in range(N):
+                    d = (P[min(i + 1, N - 1)] - P[max(i - 1, 0)]).normalized()
+                    n = V3((-d.z, 0, d.x)) * float(np.interp(i / (N - 1), np.linspace(0, 1, len(w)), w))
+                    l_.append(P[i] + n), r_.append(P[i] - n)
+                v, f = l_ + r_, [(i, i + 1, N + i + 1, N + i) for i in range(N - 1)]
+            else:
+                c = V3((sum(p[0] for p in pts) / len(pts), 0, sum(p[1] for p in pts) / len(pts)))
+                v = [c] + [V3((x, 0, z)) for x, z in pts]
+                f = [(0, i + 1, (i + 1) % len(pts) + 1) for i in range(len(pts))]
+            o = E.solid(name + "_p", [tuple(q) for q in v], f, m["rag"], self.him, False)
+            o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+            return o
+        bz = lambda *p: [(q.x, q.z) for q in D.bez([V3((x, 0, z)) for x, z in p], 24)]    # noqa: E731
+        ring_ = lambda x, z, a, b, k=0.0, n=48: [(x + a * C(2 * PI * i / n) * (1 + k * S(4 * PI * i / n)), z + b * S(2 * PI * i / n)) for i in range(n)]    # noqa: E731
+        if side:
+            h = (0.02, 1.56)                                    # a hooked nose, a chin that wants to meet it
+            prof = [(-0.150, 0.02), (-0.148, 0.08), (-0.120, 0.135), (-0.070, 0.165), (-0.015, 0.160), (0.010, 0.148), (0.050, 0.158), (0.098, 0.128), (0.122, 0.080), (0.128, 0.045), (0.120, 0.028), (0.150, 0.008), (0.205, -0.030), (0.222, -0.058),
+                    (0.200, -0.066), (0.150, -0.055), (0.128, -0.060), (0.140, -0.078), (0.120, -0.090), (0.142, -0.104), (0.128, -0.118), (0.150, -0.140), (0.168, -0.165), (0.140, -0.186), (0.090, -0.182), (0.030, -0.158), (-0.030, -0.150), (-0.100, -0.120), (-0.138, -0.060)]
+            flat([(h[0] + x, h[1] + z) for x, z in prof])
+            flat(ring_(h[0] - 0.045, h[1] - 0.02, 0.034, 0.055))
+            flat(bz((0.022, 1.68), (0.030, 1.76), (0.012, 1.82)), (0.007, 0.006, 0.011))
+            flat(bz((0.022, 1.74), (0.080, 1.83), (0.160, 1.80), (0.205, 1.74)), (0.001, 0.026, 0.034, 0.026, 0.0))
+            flat(bz((-0.06, 1.44), (-0.13, 1.30), (-0.20, 1.05), (-0.13, 0.78)), (0.07, 0.15, 0.17, 0.15, 0.09))
+            flat(bz((-0.10, 1.32), (0.06, 1.40), (0.24, 1.36), (0.33, 1.20), (0.36, 1.00)), (0.075, 0.062, 0.052, 0.046, 0.040))
+            for i in range(4):                                  # and the fingers
+                x = 0.325 + 0.026 * i
+                flat(bz((0.355 + 0.006 * (i - 1.5), 1.02), (x, 0.90), (x + 0.020 * (i - 1), 0.80), (x + 0.016 * i - 0.040, 0.68 + 0.018 * abs(i - 1.5))), (0.017, 0.014, 0.012, 0.004))
+            flat(bz((-0.14, 0.84), (0.05, 0.90), (0.21, 0.84), (0.20, 0.66), (0.22, 0.56)), (0.09, 0.070, 0.055, 0.045, 0.036))
+            flat(bz((0.20, 0.57), (0.26, 0.55), (0.32, 0.56)), (0.030, 0.030, 0.012))
+        else:
+            q = [(0.150 * C(a) * (1 + 0.07 * C(3 * a)), 1.58 + 0.165 * S(a) - 0.020 * math.exp(-((a - PI / 2) / 0.22) ** 2)) for a in [2 * PI * i / 64 for i in range(64)]]
+            flat(q)
+            for s in (-1, 1):
+                flat(ring_(s * 0.165, 1.575, 0.036, 0.062))
+                flat(bz((s * 0.05, 1.34), (s * 0.20, 1.44), (s * 0.34, 1.30), (s * 0.31, 1.10), (s * 0.22, 0.92)), (0.09, 0.085, 0.062, 0.050, 0.042))
+                flat(bz((s * 0.14, 0.86), (s * 0.30, 0.86), (s * 0.27, 0.66), (s * 0.24, 0.52)), (0.075, 0.062, 0.046, 0.036))
+            flat(bz((0.0, 1.72), (0.010, 1.80), (-0.008, 1.88)), (0.008, 0.007, 0.012))
+            flat(bz((0.004, 1.78), (0.070, 1.88), (0.150, 1.86), (0.200, 1.79)), (0.001, 0.028, 0.037, 0.028, 0.0))
+            flat(ring_(0, 1.16, 0.185, 0.36))
+        self.set()
+
+    def set(self, M=None, s=1.0, nod=0.0):
+        if M is None:
+            self.root.matrix_world = FAR
+            return
+        self.root.matrix_world = M @ (rot(PI / 2, 4, "Z") if self.side else Matrix())
+        c = V3((-0.05 * (1 - s), 0, 0.96))
+        self.him.matrix_world = self.root.matrix_world @ tr(c + V3((0, 0, 0.56 * (1 - s)))) @ rot(nod, 4, "Y") @ Matrix.Scale(s, 4) @ tr((0, 0, -0.96))
+
+
+def ghostly(obs, on):
+    """Things that are there only as a shadow, or things as they are."""
+    for o in obs:
+        o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = not on
 
 
 class Arm(VD.Arm):
@@ -290,8 +435,8 @@ def kuchen(m, par, at, r=0.135, a0=0.0, a1=2 * PI, name="ku"):
             a = a0 + (2 * PI * (i + 0.5) / num if a1 - a0 > 1.5 else 2 * PI / num * (i + 0.5))
             if a > a1 - (0.10 if full else 0.13):
                 continue
-            c = H.empty(name + "_se", e, (C(a) * r * ring_, S(a) * r * ring_, 0.038))
-            c.rotation_euler = (0.42, 0, a + PI / 2)
+            c = H.empty(name + "_se", e, (C(a) * r * ring_, S(a) * r * ring_, 0.041))
+            c.rotation_euler = (-0.75, 0, a + PI / 2)
             U_ = np.linspace(-1, 1, 11)
             out = [(L * 0.62 * u, -0.012 + 0.017 * u * u, 0.0) for u in U_]
             inn = [(L * 0.60 * u, 0.013 + 0.004 * u * u, 0.0) for u in U_]
@@ -398,7 +543,7 @@ class Lane:
             while y < 40:
                 wd = q.choice((3.9, 4.4, 4.7))
                 M = tr((-2.95, y, 0)) @ rot(PI / 2, 4, "Z") if s < 0 else tr((2.95, y + wd, 0)) @ rot(-PI / 2, 4, "Z")
-                HA.gable(r, m, M, wd, 1 + (k + (s > 0)) % 2, pls[(k * 2 + (s > 0)) % 5], tbs[(k + (s > 0)) % 3], 21 + k * 7 + (s > 0) * 3, k % 2, ((1, 1),) if (k + (s > 0)) % 4 == 1 else (), 5.0)
+                HA.gable(r, m, M, wd, 1 + (k + (s > 0)) % 2, pls[(k * 2 + (s > 0)) % 5], tbs[(k + (s > 0)) % 3], 21 + k * 7 + (s > 0) * 3, -9 if s < 0 and 1.0 < y + wd and y < 10.5 else k % 2, ((1, 1),) if (k + (s > 0)) % 4 == 1 else (), 5.0)
                 y += wd + 0.12
                 k += 1
         self.lit = [SO.lamppost(r, m, p) for p in self.LAMPS]
@@ -435,6 +580,10 @@ class Haus:
         for k in range(2):                                      # two steps of stone
             bx("hs_step", (0, -0.24 - 0.30 * k, F - 0.08 - 0.16 * k), (1.36 + 0.24 * k, 0.60 + 0.0 * k, 0.16), m["sill"], e, 0.018)
         V.grid("hs_gr", 50, 60, lambda u, v: (-6 + 12 * u, -9 + 9.0 * v, 0.018 * V.nz((-6 + 12 * u) * 0.7, (-9 + 9 * v) * 0.7, 1.0)), BZ.cobble("hs_cob")).parent = e
+        self.vis = H.empty("hs_vis", e)                         # the other side of the street, for when Mom looks out
+        for k, (x, pl, tb) in enumerate(((-8.6, "pl2", "tb0"), (-4.1, "pl0", "tb1"), (0.55, "pl4", "tb0"), (5.1, "pl1", "tb1"))):
+            HA.gable(self.vis, m, tr((x + 4.4, -7.4, 0)) @ rot(PI, 4, "Z"), 4.4, 1 + k % 2, pl, tb, 40 + 3 * k, k % 2, ((1, 1),) if k == 1 else ((1, 2),) if k == 3 else (), 5.0)
+        self.street = V3((HX, 0, 0)) + SO.lamppost(self.vis, m, (-1.55, -6.2, 0))
         bx("hs_eave", (0, -0.35, 3.34), (8.8, 1.0, 0.10), m["tile"], e, 0.01)
         # the door leaf, opened inwards against the left wall
         self.leaf = H.empty("hs_leaf", e, (-X_ + 0.01, 0.20, F))
@@ -503,6 +652,7 @@ class Haus:
         self.set(False)
 
     def set(self, on, cake="whole", door=1.0):
+        self.korb.location = (0.66, 2.66, self.TAB.z) if cake == "cut" else (self.TAB.x + 0.50, self.TAB.y + 0.10, self.TAB.z)
         self.root.location = (HX, 0, 0) if on else (HX, 0, -500)
         self.leaf.rotation_euler.z = 1.60 * door
         for q, k in ((self.cake, "whole"), (self.cut, "cut"), (self.mine, "cut")):

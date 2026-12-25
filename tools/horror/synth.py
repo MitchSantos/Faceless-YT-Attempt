@@ -5210,11 +5210,278 @@ PAMPASET = dict(pampa_day=(pampa_day, 0.50), pampa_dusk=(pampa_dusk, 0.50), barn
 
 
 
+# ---------------------------------------------------------------- EP65: an old German town on an autumn night (KNOLLSET)
+def _shoe(seed, force=1.0, low=0.0):
+    """A child's leather shoe on a cobble; low: how much weight comes down with it."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * 0.62))
+    put(x, modes([(310 * r.uniform(0.94, 1.06), 1.0, 60), (780, 0.6, 80), (1650, 0.35, 110)], 0.25, 0.9, 0.5, seed + 1), 0.0, 0.55 * force)
+    n = int(SR * 0.10)
+    put(x, band(r.normal(size=n), 900, 5200) * np.exp(-np.arange(n) / SR * 46) * 2.2, 0.006, 0.40 * force)
+    if low:
+        n = int(SR * 0.42)
+        v = np.arange(n) / SR
+        put(x, np.sin(2 * PI * (62 * v - 26 * v * v)) * np.exp(-v * 11) * 1.4, 0.004, low)
+        put(x, band(r.normal(size=n), 60, 240) * np.exp(-v * 13) * 7, 0.004, 0.5 * low)
+        n = int(SR * 0.30)
+        w = np.arange(n) / n
+        f = 170 + 60 * np.sin(PI * w) + 12 * np.sin(2 * PI * 23 * w)
+        put(x, np.abs(np.sin(PI * w)) ** 1.6 * band(np.sign(np.sin(2 * PI * np.cumsum(f) / SR)), 200, 2400) * 0.30, 0.16, 0.45 * low)
+    return x
+
+
+def _walk(times, secs, force, low, seed):
+    x = np.zeros(int(SR * (secs + 0.8)))
+    for i, t in enumerate(times):
+        put(x, _shoe(seed + 7 * i, force * (0.9 + 0.2 * ((i * 5) % 3) / 2), low), t, 1.0)
+    k = int(SR * secs)
+    x[:len(x) - k] += x[k:]
+    y = x[:k]
+    return np.stack([y, np.roll(y, 90)], 1)
+
+
+def heavy_walk():
+    """Seven steps, one every 0.64 s from 0.02, with something heavy on them. Loop."""
+    return _walk([0.02 + 0.64 * i for i in range(7)], 4.48, 1.0, 1.0, 3)
+
+
+def light_walk():
+    """The same shoes with next to nothing on them: every 0.46 s from 0.02. Loop."""
+    return _walk([0.02 + 0.46 * i for i in range(8)], 3.68, 0.8, 0.0, 91)
+
+
+def _leaves_(r, n, lo=2200, hi=9000):
+    g = _gust(r, n, 0.25)
+    x = band(r.normal(size=n), lo, hi) * g
+    return x * (0.75 + 0.25 * np.abs(band(r.normal(size=n), 3, 14)) * 4)
+
+
+def orchard_night(secs=13.03):
+    """Wind in the last dry leaves of an apple tree, a branch that rubs, an owl a long way off. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.5))
+        x = _leaves_(r, n) * 0.55 + band(r.normal(size=n), 90, 520) * _gust(r, n, 0.35) * 0.75
+        for t in (2.4, 7.9):
+            put(x, _creak(r, 0.9, 190), t, 0.16)
+        for t in (5.2, 5.75, 6.05, 11.0):
+            q = int(SR * 0.42)
+            v = np.arange(q) / SR
+            put(x, np.sin(2 * PI * (372 - 20 * v) * v) * np.abs(np.sin(PI * np.arange(q) / q)) ** 1.5, t, 0.085)
+        return x
+    return loop(wide(one, (5, 6)), 1.5)
+
+
+def lane_night(secs=12.03):
+    """A street of old houses: air between the gables, gas in the lamps, an iron sign that swings. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.5))
+        x = band(r.normal(size=n), 120, 700) * _gust(r, n, 0.30) * 0.85 + band(r.normal(size=n), 3000, 7000) * 0.035
+        for t in (1.7, 4.6, 7.4, 10.2):
+            q = int(SR * 0.7)
+            v = np.arange(q) / q
+            f = 640 + 130 * np.sin(PI * v)
+            put(x, np.abs(np.sin(PI * v)) ** 2 * (np.sin(2 * PI * np.cumsum(f) / SR) + 0.4 * np.sin(4.1 * PI * np.cumsum(f) / SR)), t, 0.045)
+        return x
+    return loop(wide(one, (15, 16)), 1.5)
+
+
+def apple_pick():
+    """Leaves, the stem gives at 0.35, the twig swings back."""
+    r = np.random.default_rng(8)
+    x = np.zeros(int(SR * 1.5))
+    n = int(SR * 0.42)
+    put(x, band(r.normal(size=n), 2600, 9000) * np.linspace(0, 1, n) ** 1.5 * (0.5 + 0.5 * np.abs(band(r.normal(size=n), 8, 30)) * 5), 0.0, 0.34)
+    put(x, modes([(1450, 1.0, 70), (2700, 0.8, 90), (4900, 0.4, 130)], 0.2, 1.0, 0.8, 9), 0.35, 0.75)
+    put(x, modes([(420, 1.0, 34), (880, 0.4, 50)], 0.3, 0.8, 0.3, 10), 0.36, 0.45)
+    for i in range(5):
+        n = int(SR * 0.12)
+        put(x, band(r.normal(size=n), 2400, 8000) * np.sin(PI * np.arange(n) / n) ** 2, 0.42 + 0.15 * i, 0.50 * 0.7 ** i)
+    return inside(x, 0.3, 0.3, 0.08, 4)
+
+
+def pouch_in():
+    """An apple goes into a woollen pouch: wool, and a soft knock at 0.42."""
+    r = np.random.default_rng(12)
+    x = np.zeros(int(SR * 1.0))
+    n = int(SR * 0.55)
+    put(x, band(r.normal(size=n), 500, 3600) * np.abs(np.sin(PI * np.arange(n) / n)) ** 1.2 * (0.6 + 0.4 * np.abs(band(r.normal(size=n), 10, 40)) * 4), 0.02, 0.55)
+    put(x, modes([(150, 1.0, 22), (260, 0.5, 30)], 0.3, 0.9, 0.2, 13), 0.42, 0.8)
+    return inside(x, 0.2, 0.2, 0.04, 5)
+
+
+def back_thud():
+    """Something lands on my back at 0.02: a body, cloth, the air goes out of me."""
+    r = np.random.default_rng(21)
+    x = np.zeros(int(SR * 1.7))
+    n = int(SR * 0.7)
+    v = np.arange(n) / SR
+    put(x, np.sin(2 * PI * (74 * v - 30 * v * v)) * np.exp(-v * 7.5), 0.02, 1.5)
+    put(x, band(r.normal(size=n), 70, 420) * np.exp(-v * 12), 0.02, 7.0)
+    put(x, band(r.normal(size=n), 600, 3200) * np.exp(-v * 26), 0.02, 3.0)
+    put(x, _flap(r, 1.0, 0.3), 0.10, 0.5)
+    n = int(SR * 0.42)
+    v = np.arange(n) / n
+    put(x, (band(r.normal(size=n), 700, 1500) + 0.5 * band(r.normal(size=n), 2400, 3300)) * np.sin(PI * v) ** 0.7 * (1 - v) ** 0.8, 0.09, 1.5)
+    put(x, band(r.normal(size=n), 900, 4200) * (0.4 + np.abs(band(r.normal(size=n), 20, 60)) * 4) * (1 - v), 0.24, 0.45)
+    return inside(x, 0.3, 0.2, 0.06, 6)
+
+
+def wool_pats():
+    """Two pats on a woollen chest: 0.02 and 0.42."""
+    r = np.random.default_rng(31)
+    x = np.zeros(int(SR * 1.0))
+    for t, g in ((0.02, 1.0), (0.42, 0.85)):
+        put(x, modes([(118, 1.0, 20), (205, 0.6, 28)], 0.3, 1.0, 0.1, 32), t, 0.9 * g)
+        n = int(SR * 0.10)
+        put(x, band(r.normal(size=n), 400, 2600) * np.exp(-np.arange(n) / SR * 40), t, 2.2 * g)
+    return inside(x, 0.2, 0.2, 0.05, 7)
+
+
+def knees_down():
+    """Knees in the grass at 0.15, two hands at 0.50, then the weight presses on: roots, wool, earth."""
+    r = np.random.default_rng(41)
+    secs = 3.9
+    x = np.zeros(int(SR * secs))
+    for t, g in ((0.15, 1.0), (0.21, 0.8), (0.50, 0.55), (0.55, 0.5)):
+        n = int(SR * 0.4)
+        v = np.arange(n) / SR
+        put(x, np.sin(2 * PI * (68 * v - 20 * v * v)) * np.exp(-v * 12), t, 1.2 * g)
+        put(x, band(r.normal(size=n), 150, 1300) * np.exp(-v * 18), t, 4.0 * g)
+        put(x, band(r.normal(size=n), 2500, 8000) * np.exp(-v * 15), t, 0.9 * g)
+    n = int(SR * 2.9)
+    v = np.arange(n) / n
+    f = 46 + 20 * v
+    put(x, np.sin(2 * PI * np.cumsum(f) / SR) * np.sin(PI * v) ** 0.8, 0.9, 0.55)
+    put(x, band(r.normal(size=n), 60, 300) * v ** 1.2 * np.minimum(1, (1 - v) * 8), 0.9, 3.4)
+    for i in range(16):
+        t = 1.0 + 2.7 * (i / 16) ** 0.8 + r.uniform(0, 0.06)
+        put(x, _wood(r, 0.5 + 0.5 * i / 16, r.uniform(0.6, 1.5), 0.16), t, 0.30)
+    return inside(x, 0.3, 0.2, 0.05, 8)
+
+
+def hop_two():
+    """Two hops on cobbles: up at 0.0 and 0.50, down at 0.42 and 0.92."""
+    r = np.random.default_rng(51)
+    x = np.zeros(int(SR * 1.7))
+    for t in (0.42, 0.92):
+        put(x, _shoe(int(t * 100), 1.0, 0.55), t, 1.0), put(x, _shoe(int(t * 100) + 5, 0.9, 0.0), t + 0.025, 0.9)
+    for t in (0.03, 0.53):
+        put(x, _flap(r, 0.6, 0.2), t, 0.35)
+    return inside(x, 0.5, 0.35, 0.16, 9)
+
+
+def shrink():
+    """An apple in autumn, in half a second: skin that draws together, and a cork at 0.42."""
+    r = np.random.default_rng(61)
+    x = np.zeros(int(SR * 1.2))
+    n = int(SR * 0.42)
+    v = np.arange(n) / n
+    f = 520 + 900 * v ** 2 + 34 * np.sin(2 * PI * 31 * v)
+    ph = 2 * PI * np.cumsum(f) / SR
+    put(x, (np.sin(ph) + 0.5 * np.sin(2.02 * ph)) * np.sin(PI * v) ** 0.8 * (0.5 + 0.5 * np.abs(np.sin(2 * PI * 24 * v))), 0.02, 0.45)
+    put(x, band(r.normal(size=n), 1400, 5200) * np.abs(np.sin(2 * PI * 17 * v)) ** 3 * np.sin(PI * v), 0.02, 0.9)
+    put(x, modes([(640, 1.0, 30), (1290, 0.5, 40)], 0.3, 0.9, 0.2, 62), 0.42, 0.8)
+    return inside(x, 0.4, 0.3, 0.12, 10)
+
+
+def grow(secs=2.6):
+    """And the other way round: leather that is pulled wider and wider, a low moan under it."""
+    r = np.random.default_rng(71)
+    n = int(SR * secs)
+    v = np.arange(n) / n
+    f = 150 - 72 * v + 5 * np.sin(2 * PI * 9 * v)
+    ph = 2 * PI * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.35 * np.sin(3.01 * ph)) * np.abs(np.sin(PI * v)) ** 0.6 * 0.5
+    x += band(r.normal(size=n), 60, 220) * v * 3.0
+    at = 0.05
+    while at < secs - 0.3:
+        put(x, _creak(r, 0.24, 210 - 90 * at / secs), at, 0.45)
+        at += r.uniform(0.16, 0.30)
+    x *= np.minimum(1, (1 - v) * 12)
+    return inside(x, 0.3, 0.2, 0.06, 11)
+
+
+def step_crack():
+    """The doorstep gives way: 0.02, and again at 0.55, then stones go down."""
+    r = np.random.default_rng(81)
+    x = np.zeros(int(SR * 2.3))
+    for t, g in ((0.02, 1.0), (0.55, 1.1)):
+        put(x, modes([(210, 1.0, 14), (470, 0.8, 22), (1150, 0.7, 40), (2900, 0.5, 70)], 0.5, 1.0, 0.6, int(t * 100) + 82), t, 1.0 * g)
+        n = int(SR * 0.5)
+        w = np.arange(n) / SR
+        put(x, np.sin(2 * PI * (58 * w - 20 * w * w)) * np.exp(-w * 8), t, 1.4 * g)
+        put(x, band(r.normal(size=n), 300, 5000) * np.exp(-w * 16), t, 2.0 * g)
+    for i in range(26):
+        t = 0.62 + 1.2 * (i / 26) ** 1.2
+        put(x, modes([(r.uniform(500, 1500), 1.0, 60), (r.uniform(1800, 3600), 0.5, 90)], 0.12, 0.9, 0.5, 200 + i), t, 0.34 * (1 - i / 30) * r.uniform(0.5, 1))
+    return inside(x, 0.5, 0.25, 0.14, 12)
+
+
+def hands_off():
+    """Two hands let go of a jumper, 0.10 and 0.26, and slide back over the shoulders; then only air and a leaf."""
+    r = np.random.default_rng(101)
+    x = np.zeros(int(SR * 1.8))
+    for t in (0.10, 0.26):
+        n = int(SR * 0.48)
+        v = np.arange(n) / n
+        put(x, band(r.normal(size=n), 700, 4200) * np.sin(PI * v) ** 0.8 * (0.6 + 0.4 * np.abs(band(r.normal(size=n), 12, 40)) * 4), t, 0.75)
+    n = int(SR * 0.9)
+    v = np.arange(n) / n
+    put(x, (np.sin(2 * PI * np.cumsum(300 + 260 * v) / SR) * 0.22 + band(r.normal(size=n), 500, 1800) * 0.7) * np.sin(PI * v) ** 1.4, 0.62, 0.55)
+    return inside(x, 0.4, 0.3, 0.10, 13)
+
+
+def apple_set():
+    """Down in the grass at 0.02."""
+    r = np.random.default_rng(111)
+    x = np.zeros(int(SR * 0.7))
+    put(x, modes([(170, 1.0, 24), (330, 0.5, 34)], 0.3, 0.9, 0.2, 112), 0.02, 0.9)
+    n = int(SR * 0.35)
+    put(x, band(r.normal(size=n), 2200, 8000) * np.exp(-np.arange(n) / SR * 12), 0.0, 0.9)
+    return inside(x, 0.2, 0.3, 0.05, 14)
+
+
+def chair_load():
+    """A kitchen chair takes more than it should: 0.10 and 0.80."""
+    r = np.random.default_rng(121)
+    x = np.zeros(int(SR * 1.8))
+    for t, g, hz in ((0.10, 1.0, 230), (0.80, 0.85, 180)):
+        put(x, _creak(r, 0.42, hz), t, 1.0 * g)
+        put(x, _wood(r, 1.0, 0.8, 0.3), t + 0.02, 0.7 * g)
+        n = int(SR * 0.4)
+        w = np.arange(n) / SR
+        put(x, np.sin(2 * PI * 60 * w) * np.exp(-w * 11), t, 0.9 * g)
+    return inside(x, 0.4, 0.3, 0.12, 15)
+
+
+def leier():
+    """A small barrel organ, an own little waltz in A minor, a bar every 1.50 s from 0.02; the last note stays open. 15 s."""
+    beat = 0.50
+    tune = [(0, 76, 1), (1, 72, 1), (2, 69, 1), (3, 71, 2), (5, 72, 1), (6, 74, 1), (7, 72, 1), (8, 71, 1), (9, 69, 3), (12, 69, 1), (13, 72, 1), (14, 76, 1), (15, 77, 2), (17, 76, 1), (18, 74, 1), (19, 71, 1), (20, 68, 1), (21, 71, 3), (24, 76, 1), (25, 72, 1), (26, 69, 1), (27, 68, 3)]
+    bass = [(45, 60, 64), (40, 59, 64), (40, 59, 62), (45, 60, 64), (45, 60, 64), (50, 62, 65), (40, 56, 62), (40, 59, 64), (45, 60, 64), (40, 56, 62)]
+    x = np.zeros(int(SR * 17.5))
+    for b, p, d in tune:
+        put(x, _reed(p, d * beat * 0.94, 1.0, 0.7, p + b), 0.02 + b * beat, 0.62)
+        put(x, _reed(p + 12, d * beat * 0.90, 0.6, 0.5, p + b + 300), 0.02 + b * beat, 0.16)
+    for i, (lo, a, c) in enumerate(bass):
+        put(x, _reed(lo, beat * 0.8, 1.0, 0.35, 500 + i), 0.02 + 3 * i * beat, 0.42)
+        for k in (1, 2):
+            put(x, _reed(a, beat * 0.45, 0.7, 0.4, 600 + 9 * i + k) + _reed(c, beat * 0.45, 0.7, 0.4, 700 + 9 * i + k), 0.02 + (3 * i + k) * beat, 0.16)
+    x = x[:int(SR * 15.0)]
+    n = len(x)
+    x = x * (1 - 0.10 * (0.5 + 0.5 * np.sin(2 * PI * 1.9 * np.arange(n) / SR)))     # the crank
+    return inside(x, 0.6, 0.35, 0.16, 16)
+
+
+KNOLLSET = dict(heavy_walk=(heavy_walk, 0.85), light_walk=(light_walk, 0.70), orchard_night=(orchard_night, 0.50), lane_night=(lane_night, 0.50), apple_pick=(apple_pick, 0.75), pouch_in=(pouch_in, 0.65), back_thud=(back_thud, 0.92), wool_pats=(wool_pats, 0.75),
+                knees_down=(knees_down, 0.90), hop_two=(hop_two, 0.80), shrink=(shrink, 0.75), grow=(grow, 0.85), step_crack=(step_crack, 0.92), hands_off=(hands_off, 0.65), apple_set=(apple_set, 0.70), chair_load=(chair_load, 0.85), leier=(leier, 0.70))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
