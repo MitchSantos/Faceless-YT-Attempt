@@ -343,6 +343,7 @@ class Wolf:
                 m[:3, :3] = ry(a1 - a0)
                 m[:3, 3] = p0 - m[:3, :3] @ r0
                 M[bn] = m
+        self.M = M                                            # where every bone is, for things worn on them
         A = np.stack([M[n][:3] for n in NAMES])               # bones x 3 x 4
         P = np.concatenate([self.rest, np.ones((len(self.rest), 1))], 1)
         out = np.einsum("vb,bij,vj->vi", self.w, A, P, optimize=True)

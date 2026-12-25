@@ -596,3 +596,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the boy at the door is Mom's own. The teller has to go home now, and the story starts again with "My baby brother".
 - **Colour rule**: umber, honey and firelight indoors. Blue exists only outside the window, until the door opens. The eggshells are the whitest thing in the house.
 - **Comment question**: when did you know there were two of them?
+
+## 45 Two Dogs Follow You Home. Only One Is Good (story card, decision)
+
+- **Folklore**: El Cadejo, told in Guatemala, El Salvador and their neighbors. Two big dogs with the hooves of a goat: a white one that goes along with people who are out late and keeps them safe, and a black one that wants to kill them. The black one has burning red eyes; in one telling the eyes are blue when it is calm and red when it is not. In some accounts from El Salvador it is the black one that keeps people awake and steers them the right way, so which color to trust is not settled in the tradition either. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Cadejo), [USC folklore archive 1](https://folklore.usc.edu/?p=40476), [2](https://folklore.usc.edu/legend-el-salvadorean-2/), [3](https://folklore.usc.edu/?p=902), [Reach the World](https://www.reachtheworld.org/jeffreys-journey-el-salvador/traditions/mysterious-legend-dog-red-eyes/1000?page=2), [Gods and Monsters](https://godsandmonsters.info/cadejo/) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: each dog wears the other one's color (coal from the stove, whitewash from the church), the two plates, and the grandmother at the door who has hooves too.
+- **Handled with care**: no real town is named. The church is only a building that got a new coat of paint. The real grandmother is warm, quick and not afraid; what stood in her door is not her.
+- **No gore**: a leap at the lens and a black screen, twice. Nobody is hurt.
+- **Hook**: two dogs with hooves walk toward you, one black, one white. "One of them wants to keep you alive."
+- **Choice 1**: "Who do you follow?" The white dog (wrong) or the black dog. Then it rains, and the color comes off.
+- **Choice 2**: "What do you do?" Go inside (wrong) or stay behind the dog. Her feet are in the picture the whole time.
+- **Fair clues**: a trail of white hoof prints leads out of the spilled bucket and follows the white dog. Black prints lead away from the soot by the stove, next to the plate that has been eaten from. The black dog's eyes are a calm blue; the white one's are red if you look closely. She calls you "soaked" but never steps out under the light.
+- **The loop**: click, click, click behind the back door, four hooves in the gap. "Two dogs are following you home."
+- **Colour rule**: ochre lamplight against an indigo street. White and black are the only two colors that lie.
+- **Comment question**: did you see the paint before the rain did?

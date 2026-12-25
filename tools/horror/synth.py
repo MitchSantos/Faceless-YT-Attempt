@@ -1681,11 +1681,76 @@ PAPERSET = dict(steel_three=(steel_three, 0.85), env_slide=(env_slide, 0.62), pa
 HOOKSET = dict(keys_jingle=(keys_jingle, 0.62), keys_small=(lambda: keys_jingle(0.9, 37, 9), 0.50), key_lock=(key_lock, 0.72), door_three=(door_three, 0.85), clock_room=(clock_room, 0.55), pool_vault=(pool_vault, 0.60), sponge_rub=(sponge_rub, 0.50))
 LIFTSET = dict(lift_ride=(lift_ride, 0.60), lift_ding=(lift_ding, 0.62), lift_btn=(lift_btn, 0.72), btn_many=(btn_many, 0.72), orange_roll=(orange_roll, 0.72))
 
+
+# ---------------------------------------------------------------- El Cadejo: a goat's hoof on wet stone
+def _hoof(seed, hard=1.0):
+    """Two small toes of horn that land a few milliseconds apart: dry, bright, short."""
+    r = np.random.default_rng(seed)
+    n = int(0.30 * SR)
+    x = np.zeros(n)
+    for k, (dt, g) in enumerate(((0.0, 1.0), (r.uniform(0.009, 0.017), 0.72))):
+        f = r.uniform(0.94, 1.07)
+        q = modes([(1180 * f, 1.0, 0.016), (1930 * f, 0.75, 0.012), (3150 * f, 0.55, 0.008), (4700 * f, 0.30, 0.005), (410 * f, 0.55, 0.022)], 0.26, 1.0, 0.55, seed * 7 + k)
+        put(x, q / np.abs(q).max(), dt, g * hard)
+    return x / np.abs(x).max()
+
+
+def hoof_click(seed=451):
+    n = int(1.0 * SR)
+    y = np.zeros((n, 2))
+    for k in (0, 1):
+        x = np.zeros(n)
+        put(x, _hoof(seed), 0.02, 1.0)
+        w = room(x, 0.9, 3600, 0.30, seed + k)[:n]
+        y[:, k] = (w if w.ndim == 1 else w[:, k])
+    return y
+
+
+def _hooves(secs, beats, seed, wet):
+    """beats: (time, strength) of every foot."""
+    n = int(secs * SR)
+    x = np.zeros(n)
+    for i, (t, g) in enumerate(beats):
+        if t < secs - 0.35:
+            put(x, _hoof(seed + i % 9), t, g)
+    y = np.zeros((n, 2))
+    for k in (0, 1):
+        w = room(x, 0.9, 3200, wet, seed + k)[:n]
+        y[:, k] = (w if w.ndim == 1 else w[:, k])
+    return y
+
+
+def hoof_walk():
+    """Two animals with hooves, walking; not quite in step with each other."""
+    r = np.random.default_rng(45)
+    b = [(0.05 + 0.315 * i + r.uniform(-0.018, 0.018), r.uniform(0.55, 1.0)) for i in range(26)] + [(0.17 + 0.342 * i + r.uniform(-0.02, 0.02), r.uniform(0.30, 0.62)) for i in range(24)]
+    return _hooves(8.0, sorted(b), 460, 0.34)
+
+
+def hoof_one():
+    """One of them, slower."""
+    r = np.random.default_rng(46)
+    return _hooves(8.0, [(0.05 + 0.36 * i + r.uniform(-0.02, 0.02), r.uniform(0.6, 1.0)) for i in range(22)], 480, 0.34)
+
+
+def hoof_rush():
+    r = np.random.default_rng(47)
+    b, t = [], 0.04
+    while t < 1.5:
+        for d in (0.0, 0.055, 0.15, 0.20):
+            b.append((t + d + r.uniform(-0.006, 0.006), (0.55 + 0.45 * t / 1.5) * r.uniform(0.8, 1.0)))
+        t += 0.33
+    return _hooves(2.0, b, 500, 0.26)
+
+
+CADEJOSET = dict(hoof_click=(hoof_click, 0.80), hoof_walk=(hoof_walk, 0.70), hoof_one=(hoof_one, 0.70), hoof_rush=(hoof_rush, 0.80))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

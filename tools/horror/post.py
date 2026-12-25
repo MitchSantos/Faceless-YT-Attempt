@@ -562,6 +562,26 @@ def yatai(a):
     return grain(vignette(a + np.array([0.001, 0.007, 0.007]), 0.42), 0.028, 9)
 
 
+def farol(a):
+    """One iron lantern in an indigo street: ochre where its light falls, teal where it does not, and the rain between them."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.36 * np.clip(glow - 0.34, 0, 1) * np.array([1.00, 0.80, 0.50])
+    a = np.clip(a, 0, None) ** 0.92
+    lum = a.mean(2, keepdims=True)
+    m = np.clip(lum * 1.6, 0, 1)
+    cold = np.clip((a[..., 2:3] - 1.02 * a[..., :1]) * 6, 0, 1)
+    tone = np.array([0.88, 1.00, 1.10]) * (1 - m) + np.array([1.05, 1.00, 0.92]) * m
+    tone = tone * (1 - cold) + np.array([0.80, 1.02, 1.10]) * cold
+    a = (lum + (a - lum) * 1.10) * tone
+    a = np.clip(a, 0, None)
+    a = a + 0.22 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.006, 0.012]), 0.42), 0.028, 9)
+
+
 def tenebris(a):
     """One fire in a dark kitchen, as in the old Dutch paintings: umber shadows, honey where the light falls, and the night outside the window green-blue."""
     small = a[::8, ::8]
