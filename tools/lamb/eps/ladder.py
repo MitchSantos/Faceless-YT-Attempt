@@ -57,7 +57,7 @@ EP = dict(
                "woke": "woke", "lord": "The Lord", "didnt": "didn't", "took": "took his", "stood": "stood it", "called": "called that", "house": "house of God", "lonely": "loneliest", "never": "never alone", "find": "find out"},
         hold=3.6),
     music=dict(sad="b1", resolve="m:stairway"),
-    endcard_at="b10-0.1",
+    card_y=165, endcard_at="b10-0.1",
     push=False, hands=False,
     mood=[("0", "dusk", 0.04), ("m:open-0.45", "night", 0.04), ("b1-0.10", "story", 0.04), ("m:bed-0.40", "dusk", 0.04), ("m:lay-0.40", "night", 0.9), ("b7-0.10", "firstlight", 0.04), ("b9-0.10", "night", 0.04), ("b10-0.10", "story", 0.04)],
     labels=[("m:pillow-0.30", "m:pillow+0.45", "BONK"), ("m:just+0.0", "m:with2-0.10", "...")],

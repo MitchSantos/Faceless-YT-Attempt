@@ -780,7 +780,7 @@ class Stage:
                 a = int(255 * k)
                 lines = ep["verse"]
                 hgt = 130 + 78 * len(lines) + 90
-                x0, y0, x1 = 90, 250 + int(30 * (1 - k)), Wd - 90
+                x0, y0, x1 = 90, ep.get("card_y", 250) + int(30 * (1 - k)), Wd - 90
                 d.rounded_rectangle((x0, y0, x1, y0 + hgt), 34, fill=(250, 240, 220, int(235 * k)), outline=GOLD + (a,),
                                     width=5)
                 size = 50
