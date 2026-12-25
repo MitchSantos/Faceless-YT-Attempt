@@ -828,3 +828,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** engine, keys, two stomps, and now the orange light sweeps over the ceiling. Back to the first line.
 - **Colour rule:** blue snow light and blue television light. Orange belongs to the plow alone.
 - **Comment question:** "How many times did you see the orange light?"
+
+## 62 Every Morning There's a Gold Coin Under My Pillow (story card, told)
+
+- **Folklore:** the munaciello of Naples, the "little monk" with silver buckles on his shoes. He comes into houses at night, is generous or spiteful as he pleases, hides coins (some tell it as gold coins under the pillow) and makes things disappear. The click of metal on the floor is the first sign of him, and you are told never to mock him and never to reveal his visit. One explanation: he was the pozzaro, the well worker, who could climb from the old cisterns under the city into every house through its well. Matilde Serao wrote down the best known version in 1881. (Sources: https://en.wikipedia.org/wiki/Monaciello, https://www.immobiliare.it/news/en/living-in/naples/the-origin-of-the-legend-of-the-monaciello-one-of-naples-most-iconic-traditions-342749/, https://visitnaples.eu/en/neapolitanity/tales-of-naples/the-story-of-o-munaciello-the-spirit-of-charity-in-naples-, https://www.fanpage.it/napoli/la-leggenda-del-munaciello-storia-del-piccolo-monaco/, https://www.napolike.it/munaciello-spiritello-vicoli-napoletani, https://lanapolisotterranea.it/?p=119176; read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** that every coin is a payment, that what he buys is forgotten by everybody who loved it, the photograph, the last tenant.
+- **Handled with care:** the old story of the disabled orphan boy is left out completely, his body is never a joke or a threat; only a small hood, two buckles, an open hand. No order of monks is meant. The landlady is a dignified woman, no caricature. Naples is beautiful.
+- **No gore:** a bowl of dog food, a small red shoe, a second plate, a photograph with less and less in it.
+- **Hook:** a hand lifts a pillow, a gold coin. Behind it on the wall a photograph: a man, a woman, a little girl, a dog, on a beach. "Every morning, there's a gold coin under my pillow. And every morning, my house gets a little quieter."
+- **Fair clues:** the photograph hangs in almost every shot and loses somebody with every coin, before he notices anything; four hooks, four chairs, the lead on the door; he says "we", later "I".
+- **The turn:** first the dog ("I was standing in the kitchen with a bowl of dog food. We don't have a dog."), then the girl (a red shoe, "I don't know whose it is"), then his wife (two plates, "I've always lived alone"). Then he sees the photograph: himself, his arm around nobody. He waits for the little monk and asks what he is paying for. He gets the fourth coin.
+- **The loop:** the landlady shows us the room. The photograph on the wall shows only a beach. "The last tenant? ... There was no last tenant. ... If he likes you, he leaves you a little something." Back to the coin under the pillow.
+- **Colour rule:** gold belongs to the coins alone; the well breathes blue green; the red shoe is the only red.
+- **Comment question:** "What was the first thing that disappeared?"
