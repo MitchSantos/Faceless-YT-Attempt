@@ -944,3 +944,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** the bike is in the hall, the door is locked, the light goes out. "And Coach was right. They stayed behind it. All the way home." In bed: "My bike light only works when it's moving." From the hall: "Don't stop." The last picture, three women behind a bike, is the end of the first shot.
 - **Colour rule:** the only warm light is my lamp. Everything that belongs to the fog is cold, except the amber.
 - **Comment question:** "When did you notice his light was on?"
+
+## 70 Put Your Back to the Door (story card, told)
+
+- **Folklore:** the bannik of East Slavic folklore, the spirit of the bathhouse, usually told as a small old man with a long beard. The bathhouse was a place for births and for fortune telling: people stood in the half-open door with their back to it and waited. A gentle touch meant good luck, claws meant trouble. He was left the last round of steam, warm water and a birch broom. The question "a warm hand or a cold one" is told of the spirit of the threshing barn, the ovinnik, on New Year's Eve. Sources: [Wikipedia, Bannik](https://en.wikipedia.org/wiki/Bannik), [Wikipedia, Ovinnik](https://en.wikipedia.org/wiki/Ovinnik), [Gods and Monsters](https://godsandmonstersinfo.substack.com/p/myth-of-the-day-bannik), [Folklorica](https://journals.ku.edu/folklorica/article/download/3761/3600), [Godchecker](https://www.godchecker.com/slavic-mythology/BANNIK). All of these were read as search summaries only; the pages themselves could not be opened from here.
+- **Ours:** the family, that everybody does it in their shirts and once a year, the print of soot one gets to keep, the thread round the wrist, and above all that he can move from the bathhouse into a person.
+- **Handled with care:** everybody is dressed. The video names no country and nobody speaks with an accent. The family is ordinary, warm and well kept. Of the spirit one sees a grey hairy arm and a hand black with soot, never a face and no eyes in the dark. Soot is only on hands and shirts.
+- **No gore:** nobody is hurt.
+- **Hook:** from inside a dark bathhouse we look at a girl's back in the open door, snow and a house with lit windows behind her. A small black hand with a red thread round its wrist comes from where we are and lies down between her shoulders. "You put your back to this door. And you wait for a hand."
+- **Fair clues:** the red thread is mine from the first second on; when I stand there, the steam goes out of the door into my back, and the door shuts by itself; when I lie and say "Warm", everybody in the picture has a cloud in front of their mouth, only I don't; the bathhouse freezes, and I stand barefoot in the snow in a ring of grass; on the wall with the shirts one peg stays empty, the one with the red thread.
+- **The turn:** Mom hangs my shirt in the sun. There is no hand on it. Then the light comes through from behind. "Not on the outside."
+- **The end:** "He didn't touch me that night. He moved." My hand thaws a print into the ice on our window, and the print grows until it is his. A year later they stand in front of the door again. "Somebody has to be the hand." I rub mine with soot. "Warm!" The last picture is the first one.
+- **Colour rule:** red is the thread and nothing else.
+- **Comment question:** "Would you have told them?"

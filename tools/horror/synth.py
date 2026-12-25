@@ -6267,11 +6267,234 @@ WITTESET = dict(dyn_ride=(dyn_ride, 0.60), dyn_stop=(dyn_stop, 0.65), dyn_start=
                 bike_set=(bike_set, 0.75), rink_air=(rink_air, 0.55), skates_run=(skates_run, 0.75))
 
 
+# ---------------------------------------------------------------- EP70: the bathhouse
+def bath_night(secs=13.03):
+    """A winter night by the woods: hardly any wind, snow that takes every sound, a fire somewhere inside logs, one branch that lets its snow go. Loop."""
+    r = np.random.default_rng(7001)
+    n = int(SR * (secs + 1.5))
+    x = 0.55 * band(r.normal(size=n), 90, 420) * _gust(r, n, 0.35) + 0.16 * band(r.normal(size=n), 900, 3200) * _gust(r, n, 0.2)
+    y = np.zeros(n)
+    for _ in range(26):                                         # the fire, through a wall
+        put(y, _wood(r, r.uniform(0.05, 0.22), r.uniform(1.2, 2.4), 0.12), r.uniform(0.1, secs))
+    m = int(SR * 0.9)
+    put(y, 1.5 * band(r.normal(size=m), 200, 1500) * np.exp(-np.arange(m) / SR * 5) * np.minimum(1, np.arange(m) / SR / 0.12), 8.2)
+    w = room(y, 1.4, 1700, 0.5, 7002)[:n]
+    return loop(np.stack([x, np.roll(x, 700)], 1) + 1.3 * w, 1.5)
+
+
+def bath_dark(secs=10.03):
+    """Inside, in the dark: warm wet wood, a drop on hot stones, and something large that breathes through hair. Loop."""
+    r = np.random.default_rng(7003)
+    n = int(SR * (secs + 1.0))
+    t = np.arange(n) / SR
+    ph = (t % 5.015) / 5.015
+    g = np.where(ph < 0.40, np.sin(PI * np.clip(ph / 0.40, 0, 1)) ** 1.6, 0.8 * np.sin(PI * np.clip((ph - 0.48) / 0.46, 0, 1)) ** 1.3)
+    lo = np.where(ph < 0.44, 1.0, 0.0)
+    b = 1.5 * band(r.normal(size=n), 150, 620) * g * (0.6 + 0.4 * lo) + 0.7 * band(r.normal(size=n), 700, 1900) * g * lo + 0.9 * band(r.normal(size=n), 55, 140) * g
+    x = 0.20 * band(r.normal(size=n), 60, 240) + b
+    y = np.zeros(n)
+    for at in (2.2, 6.1, 8.9):                                  # a drop, and the stones hiss
+        put(y, _drop(int(at * 10), 900, 0.5) * 0.35, at)
+        m = int(SR * 0.7)
+        put(y, 0.5 * band(r.normal(size=m), 2600, 8000) * np.exp(-np.arange(m) / SR * 6), at + 0.05)
+    w = room(y, 1.1, 2600, 0.5, 7004)[:n]
+    return loop(np.stack([x, np.roll(x, 500)], 1) + w, 1.0)
+
+
+def bath_open(secs=2.8):
+    """The low door gives way inwards: wood on wood, no iron, then warm air."""
+    r = np.random.default_rng(7005)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    put(x, _wood(r, 0.9, 0.62, 0.4), 0.02)
+    put(x, _creak(r, 1.5, 128) * 1.5, 0.12)
+    put(x, _creak(r, 1.0, 172) * 0.7, 0.75)
+    v = np.arange(n) / SR
+    x += 0.35 * band(r.normal(size=n), 220, 900) * np.clip((v - 0.3) / 0.9, 0, 1) * np.clip((secs - v) / 1.0, 0, 1)
+    return inside(x, 0.9, 2300, 0.32, 7006)
+
+
+def bath_shut(secs=2.8):
+    """The same door, by itself: a slow creak that stops just before, and a soft knock at 1.70 s."""
+    r = np.random.default_rng(7007)
+    x = np.zeros(int(SR * secs))
+    put(x, _creak(r, 1.35, 150) * 1.2, 0.02)
+    put(x, _wood(r, 1.5, 0.58, 0.5), 1.70), put(x, 2.2 * _thud(r, 0.8, 0.3), 1.70), put(x, _wood(r, 0.35, 1.3, 0.2), 1.79)
+    return inside(x, 0.9, 2300, 0.34, 7008)
+
+
+def palm_big(secs=1.7):
+    """A hand as wide as a plate is laid on somebody's back: linen, a chest that answers, long hair that settles. Contact at 0.10."""
+    r = np.random.default_rng(7009)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    put(x, 6.0 * _thud(r, 1.0, 0.45), 0.10), put(x, modes([(74, 1.0, 16), (121, 0.7, 20), (188, 0.3, 30)], 0.5, 1.0, 0.1, 7010) * 0.9, 0.10)
+    m = int(SR * 0.9)
+    v = np.arange(m) / SR
+    put(x, 1.1 * band(r.normal(size=m), 1100, 5200) * (np.exp(-v * 9) + 0.30 * np.sin(PI * np.clip(v / 0.9, 0, 1)) ** 2 * (0.6 + 0.4 * np.sin(2 * PI * 7 * v))), 0.09)
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+def palm_kid(secs=1.0):
+    """The same with a small hand. Contact at 0.08."""
+    r = np.random.default_rng(7011)
+    x = np.zeros(int(SR * secs))
+    put(x, 4.2 * _thud(r, 0.6, 0.25), 0.08), put(x, modes([(142, 1.0, 26), (230, 0.6, 34)], 0.3, 0.7, 0.1, 7012) * 0.5, 0.08)
+    m = int(SR * 0.5)
+    v = np.arange(m) / SR
+    put(x, 0.9 * band(r.normal(size=m), 1800, 6800) * (np.exp(-v * 13) + 0.18 * np.sin(PI * v / 0.5) ** 2), 0.07)
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+def broom_gone(secs=2.4):
+    """A birch broom is picked up (0.05) and drawn over boards into the dark."""
+    r = np.random.default_rng(7013)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, _clatter(r, 0.45, 0.05, 0.25), 0.04)
+    k = np.clip((v - 0.35) / 0.25, 0, 1) * np.clip((2.0 - v) / 0.9, 0, 1)
+    x += (1.4 * band(r.normal(size=n), 1500, 7600) * (0.45 + 0.55 * np.abs(band(r.normal(size=n), 5, 22)) * 5) + 0.7 * band(r.normal(size=n), 300, 1100)) * k
+    return inside(x, 0.7, 3600, 0.22, 7014)
+
+
+def sew_run(secs=6.0):
+    """Wool goes through linen, again and again, quicker and quicker."""
+    r = np.random.default_rng(7015)
+    x = np.zeros(int(SR * (secs + 0.5)))
+    at, k = 0.02, 0
+    while at < secs - 0.2:
+        m = int(SR * r.uniform(0.085, 0.14))
+        u = np.arange(m) / m
+        f = 900 + 1500 * u
+        put(x, (band(r.normal(size=m), 1200, 6500) * 0.9 + 0.28 * np.sin(2 * PI * np.cumsum(f) / SR) * band(r.normal(size=m), 20, 200) * 3) * np.sin(PI * u) ** 1.2, at, r.uniform(0.7, 1.0))
+        put(x, _wood(r, 0.13, 2.6, 0.05), at - 0.01 if at > 0.01 else at)
+        at += max(0.085, 0.26 * 0.955 ** k)
+        k += 1
+    x = x[:int(SR * secs)]
+    return np.stack([x, np.roll(x, 240)], 1)
+
+
+def steam_in(secs=3.4):
+    """Warm air that leaves a room and goes into somebody: a breath that only goes in. Ends at 2.7 with nothing."""
+    r = np.random.default_rng(7017)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    g = np.clip(v / 2.6, 0, 1) ** 2.2 * (v < 2.72) * np.minimum(1, np.maximum(0, 2.72 - v) / 0.03)
+    c = 0.5 + 0.5 * np.clip(v / 2.7, 0, 1)
+    x = (1.2 * band(r.normal(size=n), 240, 1100) + 0.9 * band(r.normal(size=n), 1100, 4200) * c + 0.6 * band(r.normal(size=n), 60, 160)) * g
+    put(x, 2.0 * _thud(r, 0.7, 0.4), 2.70)
+    return inside(x, 1.2, 2600, 0.30, 7018)
+
+
+def logs_gone(secs=2.6):
+    """A wall of firewood, taken away armful after armful, a winter in two seconds."""
+    r = np.random.default_rng(7019)
+    x = np.zeros(int(SR * (secs + 0.5)))
+    at, k = 0.02, 0
+    while at < 2.15:
+        put(x, _wood(r, r.uniform(0.5, 1.0), r.uniform(0.75, 1.5), 0.16), at)
+        if k % 3 == 0:
+            put(x, 1.6 * _thud(r, 0.7, 0.2), at)
+        at += r.uniform(0.045, 0.10)
+        k += 1
+    x = x[:int(SR * secs)]
+    return inside(x, 0.5, 4200, 0.18, 7020)
+
+
+def frost_walk(secs=4.2):
+    """Hoarfrost creeps over black logs: hundreds of dry little ticks, a log that cracks at 2.3."""
+    r = np.random.default_rng(7021)
+    x = np.zeros(int(SR * secs))
+    for _ in range(420):
+        at = r.uniform(0.02, secs - 0.3)
+        put(x, _glassy(int(r.integers(1 << 20)), 0.07, 0.3) * r.uniform(0.02, 0.13), at)
+    put(x, _wood(r, 1.5, 0.9, 0.35), 2.30), put(x, 1.6 * _thud(r, 0.9, 0.3), 2.30)
+    return inside(x, 1.3, 5200, 0.34, 7022)
+
+
+def spring_day(secs=12.03):
+    """Grass, birch leaves, small birds, linen that moves on a line. Loop."""
+    r = np.random.default_rng(7023)
+    n = int(SR * (secs + 1.5))
+    x = 0.50 * _leaves_(r, n, 1800, 7600) + 0.35 * band(r.normal(size=n), 160, 600) * _gust(r, n, 0.3)
+    y = _sparrows(r, n, 9, 0.8)
+    for at in (1.2, 4.4, 7.1, 9.6):
+        m = int(SR * 0.42)
+        v = np.arange(m) / m
+        put(x, 1.1 * band(r.normal(size=m), 260, 2200) * np.sin(PI * v) ** 0.8 * (0.4 + 0.6 * np.abs(np.sin(2 * PI * 5 * v))), at, r.uniform(0.5, 0.9))
+    w = room(y, 0.9, 6000, 0.35, 7024)[:n]
+    return loop(np.stack([x, np.roll(x, 900)], 1) + 0.8 * w, 1.5)
+
+
+def pane_palm(secs=1.6):
+    """A palm on a frozen window: the ice gives a little under it (0.04), and cracks finely."""
+    r = np.random.default_rng(7025)
+    x = np.zeros(int(SR * secs))
+    put(x, 2.4 * _thud(r, 0.5, 0.2), 0.04), put(x, _crust(r, 0.5, 0.35), 0.05)
+    for _ in range(60):
+        put(x, _glassy(int(r.integers(1 << 20)), 0.06, 0.3) * r.uniform(0.02, 0.12), 0.06 + 1.2 * r.random() ** 2)
+    return inside(x, 0.5, 5200, 0.22, 7026)
+
+
+def pane_thaw(secs=2.4):
+    """The hole in the ice grows: a crackle that runs outwards along five fingers, and drops."""
+    r = np.random.default_rng(7027)
+    x = np.zeros(int(SR * secs))
+    for k in range(300):
+        u = r.random()
+        put(x, _glassy(int(r.integers(1 << 20)), 0.08, 0.35) * r.uniform(0.04, 0.20) * (1 - 0.6 * u), 0.03 + 1.25 * u)
+    m = int(SR * 1.3)
+    v = np.arange(m) / m
+    put(x, 0.8 * band(r.normal(size=m), 1800, 7000) * np.sin(PI * v ** 0.6) ** 1.2, 0.02)
+    for at in (1.35, 1.72, 1.98):
+        put(x, _drop(int(at * 100), 1250, 0.4) * 0.35, at)
+    return inside(x, 0.6, 5200, 0.25, 7028)
+
+
+def ash_rub(secs=2.0):
+    """Two hands rub themselves with cold ash: 0.05, 0.45, 0.85, 1.25."""
+    r = np.random.default_rng(7029)
+    x = np.zeros(int(SR * secs))
+    for k in range(4):
+        m = int(SR * 0.34)
+        v = np.arange(m) / m
+        put(x, (band(r.normal(size=m), 900, 5200) + 0.6 * band(r.normal(size=m), 250, 900)) * np.sin(PI * v) ** 1.1 * (0.7 + 0.3 * np.abs(np.sin(2 * PI * 9 * v))), 0.05 + 0.40 * k)
+    return inside(x, 0.6, 3200, 0.22, 7030)
+
+
+def _gusli(midi, secs, force, seed):
+    """One string of a small wing-shaped harp: bright at the finger, then a long soft ring with the neighbours humming along."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    y = modes([(f, 1.0, 1.7), (f * 2.003, 0.55, 2.6), (f * 3.01, 0.34, 3.8), (f * 4.03, 0.18, 5.5), (f * 5.06, 0.10, 8), (f * 0.5, 0.10, 1.4)], secs, force, 0.10, seed)
+    return y
+
+
+def bath_song(secs=18.0):
+    """Ours: a slow round for a small harp, in A minor, like something hummed while one waits. A bar is 2.4 s; it ends open."""
+    x = np.zeros(int(SR * (secs + 3.0)))
+    q = 0.60
+    tune = [(0, 69, 0.9), (2, 72, 0.7), (3, 71, 0.6), (4, 69, 0.8), (6, 64, 0.7), (8, 67, 0.8), (10, 69, 0.6), (11, 67, 0.6), (12, 64, 0.8), (16, 69, 0.8), (18, 72, 0.7), (19, 74, 0.6), (20, 72, 0.7), (21, 71, 0.6), (22, 69, 0.7), (24, 68, 0.8), (26, 64, 0.6)]
+    low = [(0, 45), (4, 41), (8, 43), (12, 40), (16, 45), (20, 41), (24, 40)]
+    for k, (b, m, g) in enumerate(tune):
+        put(x, _gusli(m, 3.4, g, 7040 + k), 0.02 + b * q)
+    for k, (b, m) in enumerate(low):
+        put(x, _gusli(m + 12, 4.0, 0.55, 7070 + k), 0.02 + b * q), put(x, _gusli(m, 4.0, 0.40, 7080 + k), 0.05 + b * q)
+        put(x, _gusli(m + 19, 3.0, 0.22, 7090 + k), 0.02 + (b + 2) * q)
+    x = x[:int(SR * secs)]
+    x *= np.minimum(1, (len(x) - np.arange(len(x))) / (SR * 0.8))
+    return inside(x, 1.8, 3400, 0.36, 7099)
+
+
+BANYASET = dict(bath_night=(bath_night, 0.45), bath_dark=(bath_dark, 0.55), bath_open=(bath_open, 0.75), bath_shut=(bath_shut, 0.78), palm_big=(palm_big, 0.88), palm_kid=(palm_kid, 0.80), broom_gone=(broom_gone, 0.65), sew_run=(sew_run, 0.55),
+                steam_in=(steam_in, 0.72), logs_gone=(logs_gone, 0.75), frost_walk=(frost_walk, 0.62), spring_day=(spring_day, 0.50), pane_palm=(pane_palm, 0.65), pane_thaw=(pane_thaw, 0.65), ash_rub=(ash_rub, 0.60), bath_song=(bath_song, 0.80))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
