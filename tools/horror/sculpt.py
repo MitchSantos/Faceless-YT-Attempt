@@ -586,6 +586,103 @@ def deacon():
     lady(0, 1)
 
 
+def baby(old=0):
+    """EP44: six months old, round, a big forehead, a button nose. baby(1) is what sits in his cradle when it laughs: the same head, a few hundred years on it.
+    Same size and the same eyes as lady(), so that ruban.Head can move it; the figure scales it down."""
+    H_ = float(os.environ.get("LADY_H", 0.00135))
+    F = Field((-0.105, -0.118, -0.182), (0.105, 0.140, 0.146), H_)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    LZ, MW = -0.0425, 0.0175                                    # the mouth: height, half width
+    F.add(F.ell((0, 0.026, 0.036), (0.0850, 0.1020, 0.0820)))
+    F.add(F.ell((0, -0.034, 0.038), (0.0640, 0.0520, 0.0480)), 0.020)                         # forehead
+    F.add(F.ell((0, -0.020, -0.022), (0.0640, 0.0570, 0.0500)), 0.024)
+    both(lambda s: F.add(F.ell((s * 0.0380, -0.0545, -0.0265), (0.0265, 0.0235, 0.0220)), 0.026))   # cheeks, full
+    F.add(F.ell((0, -0.0720, -0.0645), (0.0130, 0.0115, 0.0092)), 0.014)                      # chin
+    F.add(F.ell((0, -0.0400, -0.0730), (0.0340, 0.0300, 0.0150)), 0.020)                      # and the one below it
+    F.add(F.ell((0, -0.0660, -0.0425), (0.0280, 0.0235, 0.0205)), 0.016)
+    F.add(F.cap((0, 0.012, -0.060), (0, 0.022, -0.180), 0.0360, 0.0400), 0.022)
+    both(lambda s: F.cut(F.ell((s * 0.0300, -0.1040, 0.0075), (0.0190, 0.0165, 0.0135)), 0.016))
+    F.add(F.cap((0, -0.0790, 0.0120), (0, -0.0880, -0.0110), 0.0040, 0.0052), 0.013)
+    F.add(F.ell((0, -0.0930, -0.0165), (0.0082, 0.0074, 0.0066)), 0.009)
+    both(lambda s: F.add(F.ell((s * 0.0082, -0.0860, -0.0172), (0.0040, 0.0060, 0.0040)), 0.007))
+    both(lambda s: F.cut(F.ell((s * 0.0044, -0.0890, -0.0232), (0.0018, 0.0036, 0.0019)), 0.0024))
+    for s in (-1, 1):
+        F.add(F.ell((s * 0.0810, 0.0160, -0.0080), (0.0070, 0.0160, 0.0240)), 0.006)
+        F.cut(F.ell((s * 0.0890, 0.0100, -0.0050), (0.0070, 0.0090, 0.0140)), 0.004)
+        e = (s * 0.0300, -0.0715, 0.0070)
+        F.add(F.ell(e, (0.0162,) * 3), 0.0060)
+        F.cut(F.cap((s * 0.0180, -0.0915, 0.0040), (s * 0.0425, -0.0820, 0.0058), 0.0024, 0.0022), 0.0014)
+        F.cut(F.ell((s * 0.0302, -0.0885, 0.0066), (0.0132, 0.0150, 0.0058 if old else 0.0074)), 0.0018)
+        F.cut(F.ell(e, (0.0139,) * 3), 0.0008)
+        fold = lambda a: (s * (0.0300 + 0.0150 * a), -0.0880 + 0.0105 * a * a + 0.0025 * a, 0.0182 - 0.0066 * a * a)    # noqa: B023, E731
+
+        def clear(p):
+            d = np.array(p) - np.array(e)                       # noqa: B023
+            return tuple(np.array(e) + d * max(1.0, 0.0188 / np.linalg.norm(d)))    # noqa: B023
+        for k in range(8):
+            a0, a1 = -1 + k / 4, -1 + (k + 1) / 4
+            F.cut(F.cap(clear(fold(a0)), clear(fold(a1)), 0.0006), 0.0026)
+        if old:
+            for r, dz in ((0.0030, -0.0135), (0.0025, -0.0190)):                              # bags
+                for k in range(6):
+                    a0, a1 = -1 + k / 3, -1 + (k + 1) / 3
+                    q = lambda a: (s * (0.0305 + 0.0150 * a), -0.0850 + 0.010 * a * a + (0.004 if dz < -0.015 else 0.0) + 0.0030 * a, 0.007 + dz + 0.0055 * a * a)    # noqa: B023, E731
+                    F.add(F.cap(q(a0), q(a1), r * (1 - 0.4 * a0 * a0), r * (1 - 0.4 * a1 * a1)), 0.0040)
+            for k in range(6):                                  # crow's feet
+                a = -0.90 + 0.34 * k
+                F.cut(F.cap((s * 0.0490, -0.0690, 0.006 + 0.004 * a), (s * 0.0690, -0.0440, 0.006 + 0.024 * a), 0.0009, 0.0004), 0.0030)
+            F.cut(F.cap((s * 0.0165, -0.0900, -0.0205), (s * 0.0275, -0.0835, -0.0425), 0.0014, 0.0018), 0.006)
+            F.cut(F.cap((s * 0.0275, -0.0835, -0.0425), (s * 0.0240, -0.0760, -0.0620), 0.0018, 0.0008), 0.006)
+            F.cut(F.cap((s * 0.0045, -0.0880, 0.0180), (s * 0.0075, -0.0870, 0.0330), 0.0009, 0.0004), 0.004)
+    lip = lambda X: LZ + 0.0014 * np.cos(X * 215) - 0.9 * X * X    # noqa: E731
+    w = np.exp(-(x / MW) ** 4)
+    k_ = 0.80 if old else 1.0
+    bow = 0.0010 * np.exp(-((ax - 0.0056) / 0.0032) ** 2) - 0.0008 * np.exp(-(x / 0.0024) ** 2)
+    for dz, r in ((0.0038, 0.0044 * k_), (-0.0044, 0.0050 * k_)):
+        cy = -0.0875 + 13.0 * x * x + (0.0012 if dz > 0 else 0.0004)
+        rr = (r + (bow if dz > 0 else 0)) * w
+        F.add(np.sqrt((y - cy) ** 2 * 0.60 + (z - lip(x) - dz * (0.35 + 0.65 * w)) ** 2) - rr * 0.95 + 0.004 * (1 - w), 0.0030)
+    F.cut(np.maximum(np.maximum(np.abs(z - lip(x)) - 0.0010, ax - MW), np.maximum(y + 0.040, -(y + 0.115))), 0.0009)
+    F.cut(F.ell((0, -0.061, LZ), (0.0165, 0.0180, 0.0105)), 0.002)
+    F.cut(F.cap((0, -0.0900, -0.0255), (0, -0.0900, -0.0335), 0.0012, 0.0016), 0.0042)
+    F.cut(F.ell((0, -0.0850, -0.0555), (0.0105, 0.0050, 0.0032)), 0.008)
+    near = lambda c, r: np.exp(-(((F.P - V(*c)) / V(*r)) ** 2).sum(-1))    # noqa: E731
+    front = 1 / (1 + np.exp((y + 0.030) / 0.010))
+    if old:
+        F.d += front * (0.00036 * np.sin(x * 1450 + 1.5 * np.sin(z * 200)) * (near((0, -0.092, LZ + 0.0105), (0.018, 0.03, 0.0060)) + near((0, -0.092, LZ - 0.0110), (0.018, 0.03, 0.0055)))
+                        + 0.00085 * np.sin((z - 0.9 * x * x * 6) * 720 + 1.3 * np.sin(x * 70)) * near((0, -0.08, 0.056), (0.050, 0.05, 0.022))
+                        + 0.00030 * np.sin((ax * 0.75 + z * 0.66) * 760 + 1.2 * np.sin(z * 150)) * (near((0.047, -0.053, -0.038), (0.016, 0.04, 0.026)) + near((-0.047, -0.053, -0.038), (0.016, 0.04, 0.026))))
+    v, f, n = F.mesh()
+    v, f = weld(v, f, n, H_ * 0.30)
+    x, y, z = v.T
+    ax = np.abs(x)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))    # noqa: E731
+    infront = sm((-0.005 - y) / 0.045)
+    side = sm((ax - 0.0180) / 0.016)
+    j = np.where(z < lip(x), 1.0 - 0.75 * np.clip(ax / (MW * 0.945), 0, 1) ** 2.2 * np.exp(-((z - lip(x)) / 0.012) ** 2), 0.0) * (1 - side) + side * sm((lip(np.minimum(ax, 0.028)) + 0.016 - z) / 0.045)
+    j *= infront * sm((z + 0.112) / 0.034)
+    j *= 1 - 0.80 * sm((-0.072 - z) / 0.020) * sm((y + 0.070) / 0.035)
+    g = lambda cx, cy, cz, r: np.exp(-(((ax - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / r ** 2))    # noqa: E731
+    sg = np.sign(x)
+    c, ch = g(MW + 0.0012, -0.081, LZ, 0.0145), g(0.040, -0.072, -0.022, 0.021)
+    sv = np.stack([sg * (0.0100 * c + 0.0020 * ch), 0.0058 * c - 0.0045 * ch, 0.0095 * c + 0.0056 * ch], 1)
+    e = np.stack([ax - 0.0300, y + 0.0715, z - 0.0070], 1)
+    r = np.sqrt((e ** 2).sum(1))
+    l = (r < 0.0180) * (r > 0.0132) * (e[:, 1] < 0.0) * sm((e[:, 2] + 0.0002) / 0.0030) * sm((0.0190 - np.abs(e[:, 0])) / 0.006) * sm((0.0150 - e[:, 2]) / 0.006)
+    inner = (y > -0.086) * (np.abs(z - LZ) < 0.0125) * (ax < MW - 0.0010) * (y > -0.0835 + 13 * x * x + 0.004) * (y < -0.03)
+    sock = np.exp(-((ax - 0.0305) / 0.021) ** 2 - ((z - 0.010) / 0.015) ** 2) * (y < -0.03)
+    lips = np.exp(-((z - lip(np.minimum(ax, MW)) + 0.0004) / (0.0072 * k_ + 0.0008)) ** 4) * np.exp(-(ax / (MW * 0.95)) ** 6) * (y < -0.066)
+    blush = 0.22 * g(0.0, -0.096, -0.016, 0.013) + 0.52 * g(0.041, -0.074, -0.024, 0.020) + 0.22 * g(0.083, 0.012, -0.010, 0.026)
+    col = np.stack([np.clip((0.34 if old else 0.06) * sock + 1.0 * inner, 0, 1), np.clip(blush * (0.5 if old else 1.0) + (0.55 if old else 0.62) * lips, 0, 1), inner * 1.0], 1)
+    save("babyold" if old else "baby", v, f, dict(j=j, sm=sv, l=l, c=col))
+    print("baby", old, len(v))
+
+
+def babyold():
+    baby(1)
+
+
 def save(name, v, f, extra):
     np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
     print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")

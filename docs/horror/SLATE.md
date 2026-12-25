@@ -584,3 +584,15 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the last knock is on the door that stands open in the first picture.
 - **Colour rule**: silver-blue night and blacks; your coat is the only red thing on the ride; lamp light only at the farm.
 - **Comment question**: both sleeves or one? Be honest.
+
+## 44 My Baby Brother Laughed Like an Old Man (story card, told)
+
+- **Folklore**: the changeling and the eggshells. The Grimms printed it as the third of three short tales about "Die Wichtelmänner" (KHM 39): the elves take a mother's child and leave another one. A neighbour tells her to put it on the hearth, light a fire and boil water in two eggshells. That will make it laugh, and when it laughs it is all over. It says it is as old as the Westerwald and has never seen anyone cook in shells, laughs, and the elves bring the right child back. The same trick is told in Wales, Ireland ("Brewery of Eggshells") and northern Germany. Iron near the cradle, often open scissors, was said to keep the fair folk away. Sources: https://sites.pitt.edu/~dash/grimm039.html, https://sites.pitt.edu/~dash/gerchange.html, https://sites.pitt.edu/~dash/britchange.html, https://en.wikipedia.org/wiki/Changeling (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the older brother who tells it, the bread, the footprints, the wink, the marks on the door frame and the boy who comes home.
+- **Handled with care**: the old belief was used against children who were ill or different. So nothing a real baby might do or look like is a sign here: the signs are bread, footprints and a wink. The neighbour says it out loud: nobody may hurt him or even raise a voice. The baby who is not hers is never touched. The one line in the description says what the belief did to real families.
+- **No gore**: nothing at all.
+- **Hook**: a sweet baby in the firelight. The fire ducks, and an old man laughs out of the same cap.
+- **Fair clues**: he tells Mom it was mice, though nobody asked him. The baby winks at him, not at her. He won't take the iron scissors ("I told her I couldn't reach"). The marks on the door frame, ages five to ten, are all at the same height. "If they laugh, they have to go home."
+- **The loop**: the boy at the door is Mom's own. The teller has to go home now, and the story starts again with "My baby brother".
+- **Colour rule**: umber, honey and firelight indoors. Blue exists only outside the window, until the door opens. The eggshells are the whitest thing in the house.
+- **Comment question**: when did you know there were two of them?
