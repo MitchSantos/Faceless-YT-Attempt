@@ -813,3 +813,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** six men in white on the stage, six hats, the whole village dancing. One of them politely touches his brim. Back to the first line.
 - **Colour rule:** the party is orange and paper colours, the river is black green, and only they are white. Pink is seen for one second.
 - **Comment question:** would you have pulled it off?
+
+## 61 My Dad Is Sitting Next to Me. I Can Hear Him Coming Home (story card, decision)
+
+- **Folklore:** the vardøger of Norway. You hear somebody come home (steps, the door, the noises they always make), you look, and nobody is there; some time later the person really arrives and every sound comes again. Tradition is mostly about hearing, only now and then about seeing; it is known all over the country, some people still believe in it, and it is related to the old idea of a following spirit (fylgje). It is not a bad omen. (Sources: https://snl.no/vard%C3%B8ger, https://en.wikipedia.org/wiki/Vard%C3%B8ger, https://godsandmonsters.info/vardoger/, https://claramacgauffin.substack.com/p/the-soul-in-scandinavian-mythology; read as search summaries only, the pages themselves could not be opened from here. One of them gives fifteen to thirty minutes between the two arrivals.)
+- **Ours:** the ten minutes, "the early one" as the family's name for it, the rule about the door, that it cannot bring in the snow, that its voice comes a moment before its lips move, the snowplow.
+- **Handled with care:** in the real tradition it is harmless, and the description says so. A warm ordinary home; it never touches the boy. Nobody is hurt.
+- **No gore:** an empty porch, a dent in a cushion, a face whose lips are late.
+- **Hook:** the couch in the light of the television, Dad beside me in his work jacket, and outside an engine, keys, two stomps. "My dad is sitting right next to me. And I can hear him coming home."
+- **Choice 1:** nine fifty, Dad's voice behind the door: "It's freezing, buddy. I lost my key. Open up." DO YOU OPEN THE DOOR? A "OPEN", B "WAIT TEN MINUTES". B is right.
+- **Choice 2:** the next night he is home at nine fifty. At ten there is an engine, keys, two stomps. WHO IS YOUR DAD? A "THE ONE NEXT TO ME", B "THE ONE OUTSIDE". B is right: the early one always comes first.
+- **Fair clues:** nine fifty; his boots are dry; he keeps his coat on; the voice next to me comes before his lips move; the reflecting stripes on his jacket stay dark. And the plow has an orange light that sweeps through the whole house, but only when it is really there: it comes on the first night at ten, and it does NOT come at the second question.
+- **The turn:** I open the door for the right one, he has snow on his shoulders, he laughs and sits down next to me. That was ten minutes ago. The snow on the mat still hasn't melted.
+- **The loop:** engine, keys, two stomps, and now the orange light sweeps over the ceiling. Back to the first line.
+- **Colour rule:** blue snow light and blue television light. Orange belongs to the plow alone.
+- **Comment question:** "How many times did you see the orange light?"

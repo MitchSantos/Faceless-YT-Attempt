@@ -3952,11 +3952,281 @@ KARASET = dict(brass_sway=(brass_sway, 0.60), brass_step=(brass_step, 0.85), com
                snow_offer=(snow_offer, 0.65), snow_press=(snow_press, 0.90), snow_fist=(snow_fist, 0.75), lamp_catch=(lamp_catch, 0.75), sign_out=(sign_out, 0.85), fleece_breath=(fleece_breath, 0.60))
 
 
+# ---------------------------------------------------------------- EP60: a June party on the river, and a tune that never stops
+STEP = 0.13                                                     # a sixteenth of the dance; the tune is 128 of them (16.64 s)
+FOLE = [(0, 69, 2), (3, 69, 2), (6, 71, 1), (7, 72, 1), (8, 74, 2), (11, 72, 2), (14, 71, 1), (15, 69, 1), (16, 68, 2), (19, 69, 2), (22, 71, 1), (23, 69, 1), (24, 66, 3), (28, 64, 2), (30, 66, 2)]
+FOLE += [(32 + a, b, c) for a, b, c in FOLE[:12]] + [(56, 66, 2), (59, 64, 2), (62, 62, 2)]
+FOLE += [(64 + a, b, c) for a, b, c in ((0, 74, 3), (4, 76, 1), (5, 74, 1), (6, 72, 2), (8, 71, 3), (12, 72, 1), (13, 71, 1), (14, 69, 2), (16, 68, 1), (17, 69, 1), (18, 71, 1), (19, 72, 2), (22, 71, 2), (24, 69, 5), (30, 68, 1), (31, 69, 1))]
+FOLE += [(96 + a, b, c) for a, b, c in ((0, 69, 2), (3, 69, 2), (6, 71, 1), (7, 72, 1), (8, 74, 2), (11, 76, 2), (14, 74, 1), (15, 72, 1), (16, 71, 2), (19, 69, 2), (22, 68, 1), (23, 66, 1), (24, 64, 3), (27, 62, 4))]
+CHORD = (62, 62, 64, 62, 62, 62, 64, 62, 67, 67, 64, 62, 62, 62, 64, 62)     # the bass of every bar
+HANDS = {62: (57, 60, 66), 64: (56, 59, 62), 67: (59, 62, 67)}  # and what the left hand plays above it
+
+
+def _reed(m, secs, force=1.0, bright=1.0, seed=1):
+    """Two metal tongues that are not quite in tune, on a leather lung."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = 440 * 2 ** ((m - 69) / 12)
+    x = np.zeros(n)
+    for c, g in ((-0.0024, 0.8), (0.0026, 0.8), (0.0, 0.5)):
+        ph = r.uniform(0, 6.28)
+        for k in range(1, 20):
+            hz = f * k * (1 + c)
+            if hz > 9000:
+                break
+            a = k ** -0.80 * (1 + 1.6 * np.exp(-((hz - 1250) / 520) ** 2) + 0.9 * np.exp(-((hz - 2700) / 700) ** 2)) * np.exp(-hz / (4200 * bright))
+            x += g * a * np.sin(2 * np.pi * hz * t + ph * k)
+    e = np.clip(t / 0.016, 0, 1) * np.clip((secs - t) / 0.030, 0, 1) * (1 + 0.45 * np.exp(-t * 14))
+    return x * e * force * 0.10
+
+
+def _round(x, n):
+    """What rings on after the end is heard again at the beginning."""
+    y = x[:n].copy()
+    q = x[n:2 * n]
+    y[: len(q)] += q
+    return y
+
+
+def fole():
+    """The accordion alone. A loop of 16.64 s."""
+    n = int(round(SR * STEP * 128))
+    x, r = np.zeros(2 * n), np.random.default_rng(60)
+    for i, (a, m, k) in enumerate(FOLE):
+        put(x, _reed(m, STEP * k * 0.94, 1.0 if a % 8 in (0, 3) else 0.80, 1.0, 100 + i), STEP * a, 1.0)
+        if a % 16 == 8 or a >= 96:                              # a second voice, a third or a fourth below
+            put(x, _reed(m - (4 if (m - 62) % 12 in (0, 4, 7, 9) else 3), STEP * k * 0.92, 0.55, 0.9, 200 + i), STEP * a, 1.0)
+    for b, root in enumerate(CHORD):
+        for s, notes, g in ((0, (root - 24,), 0.9), (3, (root - 17,), 0.7), (2, HANDS[root], 0.30), (6, HANDS[root], 0.34)):
+            for q in notes:
+                put(x, _reed(q, STEP * (1.6 if s in (0, 3) else 0.9), g, 0.55, 300 + 9 * b + s), STEP * (8 * b + s), 1.0)
+    air = band(r.normal(size=2 * n), 500, 3000) * 0.012 * (0.6 + 0.4 * np.sin(2 * np.pi * np.arange(2 * n) / SR / 2.08))
+    air[n:] = 0
+    y = _round(x, n) + air[:n]
+    k = np.concatenate([y, y])                                  # the room of the night round it, without a seam
+    return inside(k, 0.8, 3200, 0.24, 601)[n:]
+
+
+def forro():
+    """The others: a big drum with two voices, a triangle, a guitar, a shaker of small tins. A loop of 16.64 s, in step with fole."""
+    n = int(round(SR * STEP * 128))
+    x, r = np.zeros(2 * n), np.random.default_rng(61)
+    low = lambda g: modes([(64, 1.0, 9), (97, 0.55, 14), (150, 0.20, 24)], 0.5, g, 0.10, 7) * 1.5    # noqa: E731
+    stick = lambda g: modes([(410, 0.4, 60), (780, 0.3, 80)], 0.12, g, 0.9, 8)    # noqa: E731
+    tri = lambda g, d: modes([(3920, 0.5, d), (6240, 0.55, d * 1.2), (9100, 0.30, d * 1.6), (5130, 0.22, d)], 0.5, g, 0.05, 9)    # noqa: E731
+    for b in range(16):
+        for s, g in ((0, 1.0), (3, 0.82)) + (((6, 0.35),) if b % 4 == 3 else ()):
+            put(x, low(g * r.uniform(0.93, 1.05)), STEP * (8 * b + s) + r.uniform(0, 0.006), 0.95)
+        for s, g in ((2, 0.5), (4, 0.35), (6, 0.6), (7, 0.25)):
+            put(x, stick(g), STEP * (8 * b + s) + r.uniform(0, 0.008), 0.42)
+        for s in range(8):
+            o = s % 4 == 2
+            put(x, tri((0.30 if o else 0.15) * r.uniform(0.85, 1.1), 7 if o else 60), STEP * (8 * b + s) + r.uniform(0, 0.005), 0.62)
+            if s % 2:
+                put(x, sum(modes([(f * r.uniform(0.97, 1.03), 0.3, 45) for f in (4700, 5900, 7600)], 0.16, 0.10 * r.uniform(0.6, 1), 0.4, int(r.integers(999))) for _ in range(2)), STEP * (8 * b + s), 0.5)
+        root = CHORD[b]
+        for s, up in ((2, 0), (3, 1), (6, 0)):                  # nylon strings
+            for j, q in enumerate((root - 12, root - 5, root, root + 4, root + (10 if root == 62 else 7))):
+                f = 440 * 2 ** ((q - 69) / 12)
+                put(x, modes([(f, 0.5, 9), (2 * f, 0.28, 13), (3 * f, 0.16, 18), (4 * f, 0.07, 26)], 0.45, 0.17, 0.02, 40 + j), STEP * (8 * b + s) + 0.009 * (4 - j if up else j), 0.8)
+    y = _round(x, n)
+    return inside(np.concatenate([y, y]), 0.7, 3600, 0.22, 611)[n:]
+
+
+def party_feet(secs=8.32):
+    """Many bare feet and sandals on boards, two steps and a drag. A loop."""
+    def one(r):
+        n = int(round(SR * secs))
+        x = np.zeros(2 * n)
+        for b in range(16):
+            for k in range(7):
+                at = 0.52 * b + r.normal(0, 0.030) + 0.05
+                put(x, modes([(r.uniform(85, 130), 0.8, 30), (r.uniform(200, 320), 0.35, 45)], 0.2, r.uniform(0.3, 0.9), 0.05, int(r.integers(9999))), max(0, at), 0.5)
+                m = int(SR * r.uniform(0.10, 0.24))
+                put(x, band(r.normal(size=m), 700, 3600) * np.sin(np.pi * np.linspace(0, 1, m)) ** 1.4, max(0, at + r.uniform(0.10, 0.22)), 0.34 * r.uniform(0.3, 1))
+        return _round(x, n)
+    return wide(one, (620, 621))
+
+
+def brim_wave(secs=2.4):
+    """The edge of a hat moves like a fish: soft, wet, slow."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.abs(np.sin(np.pi * t / 0.8)) ** 2 * np.clip((secs - t) / 0.4, 0, 1)
+        return band(r.normal(size=n), 160, 700) * e * 1.6 + 0.5 * _bubbles(r, secs, 5, 220, 520) * e + band(r.normal(size=n), 900, 2600) * e * 0.18
+    return wide(one, (630, 631))
+
+
+def eye_wet(secs=0.7):
+    """Lids that were stuck together come apart: a small wet click, a slip (0.02 and 0.13)."""
+    r = np.random.default_rng(632)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(1250, 0.5, 60), (2300, 0.4, 85), (640, 0.4, 50)], 0.12, 0.9, 0.5, 633), 0.02)
+    put(x, _drop(634, 620, 0.5), 0.05, 0.6)
+    put(x, modes([(1500, 0.4, 70), (2700, 0.3, 95)], 0.10, 0.7, 0.4, 635), 0.13)
+    m = int(SR * 0.34)
+    put(x, band(r.normal(size=m), 500, 2400) * np.sin(np.pi * np.linspace(0, 1, m)) ** 2, 0.10, 0.5)
+    return inside(x, 0.4, 3400, 0.18, 636)
+
+
+def gill_breath(secs=5.0):
+    """Two shoes breathe through the mouth of a fish: every 1.25 s the covers open and shut again (first opening at 0.02)."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n)
+        for k in range(4):
+            at = 0.02 + 1.25 * k
+            m = int(SR * 0.62)
+            v = np.linspace(0, 1, m)
+            put(x, band(r.normal(size=m), 260, 1500) * np.abs(np.sin(np.pi * v)) ** 1.3 * 1.5, at, 1.0)
+            put(x, modes([(330, 0.6, 34), (760, 0.4, 55), (1500, 0.2, 70)], 0.2, 0.7, 0.25, 640 + k), at + 0.03, 0.55)
+            put(x, modes([(240, 0.8, 30), (610, 0.5, 50)], 0.2, 0.9, 0.35, 650 + k), at + 0.66, 0.75)
+            put(x, 0.7 * _bubbles(r, 0.5, 16, 300, 900), at + 0.60, 1.0)
+        return x
+    return wide(one, (637, 638))
+
+
+def hat_peel(secs=2.0):
+    """It holds on with everything it has, then lets go (pulls from 0.02, gives at 0.40)."""
+    r = np.random.default_rng(640)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    v = np.clip(t / 0.40, 0, 1)
+    ph = 2 * np.pi * np.cumsum(np.interp(t, (0, 0.40, secs), (150, 330, 330))) / SR
+    x = np.clip(np.sin(ph), 0, 1) ** 6 * np.where(t < 0.40, v ** 1.5, 0) * 0.55
+    x += band(r.normal(size=n), 300, 1900) * np.where(t < 0.40, v ** 2, 0) * 0.9
+    pop = np.sin(2 * np.pi * np.cumsum(np.interp(np.arange(int(SR * 0.16)) / SR, (0, 0.03, 0.16), (170, 520, 700))) / SR) * np.exp(-np.arange(int(SR * 0.16)) / SR * 32)
+    put(x, pop, 0.40, 1.5)
+    for k in range(9):
+        put(x, _drop(660 + k, r.uniform(500, 1300), 0.6), 0.46 + 0.13 * k + r.uniform(0, 0.06), 0.42 * r.uniform(0.4, 1))
+    m = int(SR * 0.5)
+    put(x, band(r.normal(size=m), 350, 2600) * np.exp(-np.arange(m) / SR * 9), 0.41, 1.1)
+    return inside(x, 0.5, 3200, 0.18, 641)
+
+
+def hat_drip(secs=6.23):
+    """Water runs out of a hat onto boards. A loop."""
+    def one(r):
+        n = int(SR * secs)
+        x, at = np.zeros(n), 0.02
+        while at < secs - 0.3:
+            put(x, modes([(r.uniform(380, 700), 0.5, 60), (r.uniform(1100, 1900), 0.4, 90)], 0.1, 0.7, 0.8, int(r.integers(9999))), at, r.uniform(0.3, 1.0))
+            at += r.exponential(0.13) + 0.02
+        return x
+    return loop(wide(one, (642, 643)), 0.2)
+
+
+def hat_alive(secs=2.6):
+    """A muscle as wide as two hands turns over (0.02), then wet slaps, faster (0.42 on)."""
+    r = np.random.default_rng(644)
+    x = np.zeros(int(SR * secs))
+    slap = lambda g, k: modes([(150, 0.9, 26), (290, 0.6, 38), (720, 0.3, 60)], 0.24, g, 0.7, k) + np.pad(band(r.normal(size=int(SR * 0.10)), 700, 4200) * np.exp(-np.arange(int(SR * 0.10)) / SR * 40), (0, int(SR * 0.24) - int(SR * 0.10))) * 0.7 * g    # noqa: E731
+    m = int(SR * 0.42)
+    put(x, band(r.normal(size=m), 120, 900) * np.sin(np.pi * np.linspace(0, 1, m)) ** 1.4, 0.02, 2.0)
+    at = 0.42
+    for k in range(9):
+        put(x, slap(0.55 + 0.05 * k, 645 + k), at, 1.0)
+        at += max(0.13, 0.36 - 0.03 * k)
+    return inside(x, 0.4, 3000, 0.16, 655)
+
+
+def ray_leap(secs=3.0):
+    """Two beats of two wet wings (0.02, 0.30), a second of air, and the river takes it (1.02)."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for at, g in ((0.02, 1.0), (0.30, 0.8), (0.56, 0.45)):
+            m = int(SR * 0.24)
+            v = np.linspace(0, 1, m)
+            put(x, band(r.normal(size=m), 110, 1100) * np.abs(np.sin(np.pi * v)) ** 1.2, at, 2.2 * g)
+            put(x, modes([(170, 0.9, 30), (420, 0.4, 45)], 0.2, g, 0.6, 656), at + 0.02, 0.7)
+        m = int(SR * 0.9)
+        q = np.arange(m) / SR
+        put(x, band(r.normal(size=m), 200, 3800) * np.clip(q / 0.012, 0, 1) * np.exp(-q * 6.5), 1.02, 2.0)
+        put(x, np.sin(2 * np.pi * np.cumsum(np.interp(q, (0, 0.10, 0.9), (70, 150, 210))) / SR) * np.exp(-q * 9), 1.04, 1.3)
+        put(x, 0.9 * _bubbles(r, 1.4, 22, 240, 1200) * np.interp(np.arange(int(SR * 1.4)) / SR, (0, 0.1, 1.4), (0, 1, 0)), 1.16)
+        for k in range(10):
+            put(x, _drop(int(r.integers(9999)), r.uniform(600, 1500), 0.6), 1.35 + r.exponential(0.35), 0.30)
+        return x
+    return wide(one, (657, 658))
+
+
+def hole_blow(secs=2.2):
+    """It opens (0.02) and breathes out, short and strong, the way big things do that live under water; then in, quickly (0.62)."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.clip((t - 0.06) / 0.03, 0, 1) * np.where(t < 0.52, 1, np.exp(-np.clip(t - 0.52, 0, None) * 18)) * np.interp(t, (0, 0.06, 0.20, 0.52, secs), (0, 1, 0.8, 0.45, 0))
+        x = band(r.normal(size=n), 260, 5200) * e * 1.6 + band(r.normal(size=n), 90, 330) * e * 1.4
+        i = np.abs(np.sin(np.pi * np.clip((t - 0.62) / 0.42, 0, 1))) ** 1.2
+        x += band(r.normal(size=n), 600, 2600) * i * 0.75
+        put(x, modes([(420, 0.8, 40), (900, 0.5, 60)], 0.15, 1.0, 0.5, 660), 0.02, 0.9)
+        return x + 0.25 * _bubbles(r, secs, 14, 500, 1500) * e
+    return wide(one, (661, 662))
+
+
+def hole_shut(secs=0.6):
+    """And closes: one soft wet lip (0.02)."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(260, 1.0, 34), (560, 0.6, 50), (1200, 0.25, 70)], 0.2, 1.0, 0.45, 663), 0.02)
+    put(x, _drop(664, 480, 0.3), 0.05, 0.5)
+    return inside(x, 0.4, 2800, 0.16, 665)
+
+
+def pier_step(secs=3.0):
+    """A heel leaves the last board (0.02). The river closes over him almost without a sound (0.62)."""
+    def one(r):
+        x = np.zeros(int(SR * secs))
+        put(x, modes([(120, 0.9, 24), (260, 0.4, 40)], 0.25, 0.9, 0.12, 666), 0.02, 0.9)
+        m = int(SR * 1.1)
+        q = np.arange(m) / SR
+        put(x, np.sin(2 * np.pi * np.cumsum(np.interp(q, (0, 0.16, 1.1), (62, 118, 190))) / SR) * np.exp(-q * 5.5) * np.clip(q / 0.02, 0, 1), 0.62, 1.7)
+        put(x, band(r.normal(size=m), 160, 1100) * np.clip(q / 0.05, 0, 1) * np.exp(-q * 4.5), 0.62, 0.95)
+        put(x, 0.7 * _bubbles(r, 1.5, 13, 200, 760) * np.linspace(1, 0, int(SR * 1.5)), 0.86)
+        return x
+    return wide(one, (667, 668))
+
+
+def dorso_roll(secs=2.8):
+    """A long smooth back comes up, breathes once (0.55) and slides under again."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 220, 1300) * np.interp(t, (0, 0.35, 0.9, 1.7, secs), (0, 0.9, 0.35, 0.75, 0)) * 0.9
+        e = np.clip((t - 0.55) / 0.03, 0, 1) * np.exp(-np.clip(t - 0.62, 0, None) * 8)
+        x += band(r.normal(size=n), 350, 4600) * e * 1.5 + band(r.normal(size=n), 90, 320) * e
+        return x + 0.5 * _bubbles(r, secs, 10, 260, 900) * np.interp(t, (0, 1.3, 1.9, secs), (0, 0.2, 1, 0))
+    return wide(one, (669, 670))
+
+
+def box_run(secs=2.2):
+    """An old man runs down a pier with an accordion on his back: sandals on boards, and the box knocks and sighs on every step."""
+    def one(r):
+        x = np.zeros(int(SR * secs))
+        for k in range(8):
+            at = 0.03 + 0.241 * k
+            if at > 1.5:
+                break
+            g = 1.0 if at < 1.15 else 0.6
+            put(x, modes([(105, 1.0, 26), (230, 0.6, 38), (510, 0.25, 60)], 0.22, g, 0.35, 671 + k), at)
+            put(x, modes([(330, 0.4, 40), (870, 0.3, 65)], 0.14, 0.6 * g, 0.4, 680 + k), at + 0.07, 0.6)
+            put(x, sum(_reed(q, 0.16, 0.35, 0.5, 690 + k) for q in (57, 60, 63)), at + 0.08, 0.35 * g)
+        return x
+    return wide(one, (672, 673))
+
+
+BOTOSET = dict(fole=(fole, 0.75), forro=(forro, 0.80), party_feet=(party_feet, 0.70), brim_wave=(brim_wave, 0.60), eye_wet=(eye_wet, 0.70), gill_breath=(gill_breath, 0.70), hat_peel=(hat_peel, 0.85), hat_drip=(hat_drip, 0.55),
+               hat_alive=(hat_alive, 0.80), ray_leap=(ray_leap, 0.90), hole_blow=(hole_blow, 0.85), hole_shut=(hole_shut, 0.60), pier_step=(pier_step, 0.80), dorso_roll=(dorso_roll, 0.75), box_run=(box_run, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

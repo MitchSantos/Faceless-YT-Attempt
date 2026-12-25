@@ -52,6 +52,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "ozdad": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.90}),        # an Australian who has an answer to everything
     "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
+    "edad": ("bIHbv24MWmeRgasZH58o", dict(stability=0.40, similarity_boost=0.8, style=0.30, speed=0.92)),    # EP61: Dad behind the front door
+    "edad2": ("bIHbv24MWmeRgasZH58o", dict(stability=0.55, similarity_boost=0.8, style=0.12, speed=0.84)),   # the one next to me on the couch
+    "edad3": ("bIHbv24MWmeRgasZH58o", dict(stability=0.38, similarity_boost=0.8, style=0.40, speed=0.96)),   # Dad in the hall
     "tio": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.36, similarity_boost=0.8, style=0.45, speed=0.98)),   # EP60: my uncle, out of breath, on the pier
     "boss": ("CwhRBWXzGAHq8TQ4Fs17", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.42, "speed": 0.92}),         # EP56: a man who has never been told no
     "boss2": ("CwhRBWXzGAHq8TQ4Fs17", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.10, "speed": 0.80}),        # the same man, much later, from the other side of the door
@@ -106,6 +109,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "ozdad": "highpass=f=100,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.28:9|17:0.10|0.06,volume=5.40",
     "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",
+    "edad": "highpass=f=110,lowpass=f=1500,equalizer=f=320:t=q:w=1.1:g=4,aecho=0.9:0.35:17|41:0.18|0.10,acompressor=threshold=0.1:ratio=3,volume=3.0,alimiter=limit=0.8:level=0",
+    "edad2": "highpass=f=80,equalizer=f=160:t=q:w=1:g=3,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
+    "edad3": "highpass=f=90,treble=g=1.5:f=4000,aecho=0.9:0.25:19|43:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
     "tio": "highpass=f=95,equalizer=f=220:t=q:w=1:g=2,aecho=0.9:0.4:70|140:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=2.60,alimiter=limit=0.8:level=0",
     "boss": "highpass=f=85,treble=g=1.5:f=4000,acompressor=threshold=0.1:ratio=3,volume=2.20,alimiter=limit=0.8:level=0",
     "boss2": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,vibrato=f=4.6:d=0.22,lowpass=f=1250,equalizer=f=420:t=q:w=1.2:g=6,aecho=0.9:0.6:31|67|113|190:0.36|0.28|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=3.4,alimiter=limit=0.8:level=0",
