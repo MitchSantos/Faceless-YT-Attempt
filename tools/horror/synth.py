@@ -2268,11 +2268,175 @@ KOISET = dict(heel_one=(heel_one, 0.85), heel_two=(heel_two, 0.82), heel_dust=(h
               net_press=(net_press, 0.70), shoe_slide=(shoe_slide, 0.80), shoes_off=(shoes_off, 0.80), bare_pats=(bare_pats, 0.80))
 
 
+# ---------------------------------------------------------------- EP50: an old ute in the outback, and a light behind it
+def _diesel(r, n, hz, rough):
+    """A worn four-cylinder: hz firing strokes a second, no two alike, through a body of loose tin."""
+    x, k = np.zeros(n), 0.0
+    i = 0
+    while k < n / SR - 0.05:
+        g = (1.0, 0.72, 0.90, 0.66)[i % 4] * r.uniform(0.85, 1.1)
+        m = int(SR * 0.045)
+        u = np.arange(m) / SR
+        q = np.sin(2 * np.pi * (74 - 260 * u) * u) * np.exp(-u * 70) + 0.35 * r.normal(size=m) * np.exp(-u * 190) + 0.22 * np.sin(2 * np.pi * 212 * u) * np.exp(-u * 85)
+        a = int(k * SR)
+        x[a:a + m] += (g * q)[:n - a]
+        k += (1 / hz) * r.uniform(0.985, 1.015)
+        i += 1
+    return x + 0.0 * rough
+
+
+def ute_drive(secs=12.03, hz=31.0, rough=1.0, seeds=(5001, 5002)):
+    """From the seat: the engine under the floor, dirt under the wheels, something loose in the tray."""
+    q0 = np.random.default_rng(5000)
+    n = int(SR * (secs + 1))
+    t = np.arange(n) / SR
+    eng = band(_diesel(q0, n, hz, rough), 38, 900)
+    knocks = [(q0.uniform(0, secs), q0.uniform(0.3, 1.0), q0.integers(1, 9999)) for _ in range(int(15 * rough))]
+
+    def one(r):
+        gr = band(r.normal(size=n), 260, 2600) * (0.60 + 0.40 * np.abs(band(r.normal(size=n), 2, 11)) / 0.02).clip(0, 2.2)
+        lo = band(r.normal(size=n), 32, 130) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.31 * t + r.uniform(0, 6)))
+        x = 1.0 * eng / np.abs(eng).max() + 0.060 * rough * gr + 0.55 * rough ** 0.5 * lo
+        for at, g, sd in knocks:
+            y = modes([(188, 1.0, 26), (331, 0.6, 34), (742, 0.28, 52), (1480, 0.12, 80)], 0.25, 0.16 * g * rough, 0.5, int(sd))
+            put(x, y, at)
+            put(x, y, at + 0.085, 0.45)
+        return loop(x, 1.0)
+    return wide(one, seeds)
+
+
+def ute_rough(secs=8.03):
+    """The same car off the road."""
+    return ute_drive(secs, 27.0, 2.6, (5011, 5012))
+
+
+def ute_idle(secs=8.03):
+    return ute_drive(secs, 14.5, 0.12, (5021, 5022))
+
+
+def _squeal(secs=1.15):
+    """Old drums: two tones that rub against each other, and the car settles back."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.clip(t / 0.05, 0, 1) * np.clip((0.86 - t) / 0.10, 0, 1)
+    f = 1480 - 330 * (t / 0.86).clip(0, 1) ** 2 + 14 * np.sin(2 * np.pi * 31 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    r = np.random.default_rng(5031)
+    x = e * (0.60 * np.sin(ph) + 0.34 * np.sin(ph * 1.503 + 1) + 0.20 * np.sin(ph * 2.01)) * (0.72 + 0.28 * np.sin(2 * np.pi * 47 * t))
+    x += 0.55 * e * band(r.normal(size=n), 500, 3600)
+    put(x, modes([(96, 1.0, 16), (170, 0.5, 24), (420, 0.2, 40)], 0.28, 0.9, 0.3, 5032), 0.86)
+    return x
+
+
+def ute_brake(secs=2.0):
+    x = np.zeros(int(SR * secs))
+    put(x, _squeal(), 0.0)
+    return inside(x, secs, 4200, 0.10, 5033)
+
+
+def _far_off(x, secs, seed, top=1500):
+    """The same sound from a hundred yards behind: no edges left, and the plain gives a little of it back."""
+    y = np.zeros(int(SR * secs))
+    y[:len(x)] = band(x, 140, top)[:len(y)]
+    return room(y, secs, 900, 0.55, seed)
+
+
+def far_brake(secs=2.6):
+    return _far_off(_squeal(), secs, 5034)
+
+
+def _slam(seed, q=1.0):
+    r = np.random.default_rng(seed)
+    x = modes([(68 * q, 1.0, 17), (124 * q, 0.9, 22), (236 * q, 0.55, 30), (505 * q, 0.35, 34), (910 * q, 0.22, 42), (1720 * q, 0.10, 60)], 0.75, 1.0, 0.9, seed)
+    n = int(SR * 0.30)
+    k = band(r.normal(size=n), 700, 4600) * np.exp(-np.arange(n) / SR * 40)
+    x[:n] += 0.35 * k
+    put(x, modes([(1240 * q, 1.0, 60), (2210 * q, 0.6, 90)], 0.15, 0.30, 0.3, seed + 1), 0.045)       # the latch
+    put(x, 0.30 * x[:int(SR * 0.4)].copy(), 0.070)                                                      # the window rattles in the door
+    return x
+
+
+def ute_door(secs=1.4):
+    x = np.zeros(int(SR * secs))
+    put(x, _slam(5041), 0.004)
+    return inside(x, secs, 3600, 0.12, 5042)
+
+
+def far_doors(secs=2.8):
+    """Two doors, a third of a second apart, behind us."""
+    x = np.zeros(int(SR * 1.3))
+    put(x, _slam(5043), 0.004), put(x, _slam(5045, 1.07), 0.344, 0.92)
+    return _far_off(x, secs, 5047, 1900)
+
+
+def far_ute(secs=8.03):
+    """An engine that could be miles away, or ours."""
+    def one(r):
+        n = int(SR * (secs + 1))
+        t = np.arange(n) / SR
+        return loop(band(_diesel(np.random.default_rng(5050), n, 31.0, 1), 45, 210) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.23 * t + r.uniform(0, 1))) + 0.02 * band(r.normal(size=n), 90, 300), 1.0)
+    return wide(one, (5051, 5052))
+
+
+def dog_nod(secs=6.03):
+    """The spring in a little dog's neck."""
+    x = np.zeros(int(SR * secs))
+    k = 0
+    while k * 0.4363 < secs - 0.15:                             # twice in every nod
+        put(x, modes([(2310 + 60 * (k % 2), 1.0, 70), (3890, 0.4, 95), (1220, 0.35, 60)], 0.12, 0.8 if k % 2 else 1.0, 0.25, 5060 + k), 0.01 + k * 0.4363)
+        k += 1
+    return inside(x, secs, 4200, 0.16, 5069)
+
+
+def tin_tick(secs=8.03):
+    """An engine that was running a moment ago."""
+    r = np.random.default_rng(5071)
+    x = np.zeros(int(SR * secs))
+    k = 0.1
+    while k < secs - 0.2:
+        q = r.uniform(0.94, 1.07)
+        put(x, modes([(2650 * q, 1.0, 75), (4180 * q, 0.6, 110), (1390 * q, 0.3, 70)], 0.12, r.uniform(0.35, 1.0), 0.35, int(r.integers(1, 9999))), k)
+        k += r.uniform(0.28, 0.75)
+    return inside(x, secs, 4600, 0.12, 5072)
+
+
+def light_rush(secs=2.4):
+    """It comes: a breath of hot wire that swells and stops dead at 2.0."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        u = (t / 2.0).clip(0, 1)
+        e = u ** 2.6 * (t < 2.0) + np.exp(-(t - 2.0).clip(0) * 26) * (t >= 2.0)
+        ph = 2 * np.pi * np.cumsum(92 + 150 * u ** 3) / SR
+        x = 0.7 * np.sin(ph) + 0.4 * np.sin(2.003 * ph + r.uniform(0, 1)) + 0.22 * np.sin(5.01 * ph)
+        w = band(r.normal(size=n), 500, 5200)
+        return e * (x + 0.9 * u * w)
+    return wide(one, (5081, 5082))
+
+
+def pump_bell(secs=2.2):
+    """Ding: one gallon."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(1865, 1.0, 3.2), (3730, 0.40, 5.0), (5120, 0.22, 8), (930, 0.12, 6)], 2.0, 1.0, 0.10, 5091), 0.004)
+    return inside(x, secs, 5200, 0.10, 5092)
+
+
+def hand_glass(secs=0.9):
+    """A palm on a cold window."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(142, 1.0, 34), (318, 0.5, 48), (890, 0.14, 80)], 0.3, 0.9, 0.35, 5095), 0.004)
+    return inside(x, secs, 2400, 0.18, 5096)
+
+
+UTESET = dict(ute_drive=(ute_drive, 0.62), ute_rough=(ute_rough, 0.72), ute_idle=(ute_idle, 0.55), ute_brake=(ute_brake, 0.78), far_brake=(far_brake, 0.72), ute_door=(ute_door, 0.85), far_doors=(far_doors, 0.80), far_ute=(far_ute, 0.50),
+              dog_nod=(dog_nod, 0.55), tin_tick=(tin_tick, 0.55), light_rush=(light_rush, 0.80), pump_bell=(pump_bell, 0.70), hand_glass=(hand_glass, 0.65))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

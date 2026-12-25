@@ -664,3 +664,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: the next night there are no heels. The shoes stand under your bunk, and two bare feet are on the ladder. "She took them off." Back to: as long as you can hear her heels, you're safe.
 - **Colour rule**: cement, moonlight and khaki. Only the shoes and her nails are red.
 - **Comment question**: hide, or say good evening?
+
+## 50 There's a Light Behind Our Car. There's No Car Under It. (story card, told)
+
+- **Folklore**: the Min Min light of the outback around Boulia in Queensland, Australia. A bright light near the horizon that keeps its distance, follows travelers for miles, stops when they stop, and vanishes. The name comes from the old Min Min Hotel east of Boulia, which burned down early last century; a stockman is said to have been followed by the light nearly all the way into town. People there say that whoever chases it and catches it never comes back to tell. In 2003 Professor Jack Pettigrew of the University of Queensland explained it as light from far beyond the horizon, bent by layers of cold and warm air: he drove his car about 10 km (6 miles) away, switched the headlights on, and watchers saw a light floating above the horizon. Sources: [Wikipedia, Min Min light](https://en.wikipedia.org/wiki/Min_Min_light), [University of Queensland](https://news.uq.edu.au/2003-03-27-uq-scientist-unlocks-secret-min-min-lights), [Boulia Shire, Min Min Hotel site](https://www.boulia.qld.gov.au/tourism/min-min-hotel-site), [Outback Queensland, Boulia](https://www.outbackqueensland.com.au/town/boulia/), [Skeptoid](https://skeptoid.com/episodes/4133), [NZ Herald](https://nzherald.co.nz/travel/queenslands-mysterious-min-min-explained/5KBGC4L4D6CDBHQAQHF5C3HLME) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the father and the boy, the clock, the nodding dog, the yellow jacket, and who is sitting in the other car.
+- **Handled with care**: stories about lights out there are much older than the hotel, and some belong to Aboriginal people. We don't retell those and don't speak for them. The scientist is right, and the film says so; he just isn't the whole story.
+- **No gore**: an empty car, two sets of footprints, two doors that slam. Nobody is hurt.
+- **Hook**: out of the back window of an old ute, one light hangs over an empty road. "That light has been behind us since sunset. And there's no car under it."
+- **Fair clues**: the clock on the dashboard says 6:52 in every single picture from inside the car, from the first night shot to the last. The dent in the door is there at the fuel pump. The dog nods, the jacket has a star on the sleeve. And the explanation is true: the light really is the headlights of a car.
+- **The turn**: they follow the light, and it is their own car. Same dent, same dog, same jacket on the seat. "I was wearing my jacket."
+- **The loop**: "What if we're the light?" Ahead of them, two red tail lights. "It's been 6:52 since sunset." Back to the rear window: that light has been behind us since sunset.
+- **Colour rule**: red earth under a petrol-blue sky. Only the light, the clock and the jacket are allowed to be yellow.
+- **Comment question**: when did you notice the clock?
