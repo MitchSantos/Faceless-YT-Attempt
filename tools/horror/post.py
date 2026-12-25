@@ -1359,3 +1359,24 @@ def bukid(a):
     a = np.clip(calm * (1 - k) + full * k, 0, None)
     a = a + 0.28 * (a - 0.34) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.003, 0.008, 0.010]), 0.36), 0.026, 9)
+
+
+def marche(a):
+    """EP68: the last cold day before spring. Bone-pale sky, teal and mustard a little faded, brown brick; red is the only colour that shouts."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.22 * np.clip(glow - 0.44, 0, 1) * np.array([1.06, 0.98, 0.86])
+    a = np.clip(a, 0, None) ** 0.86
+    lum = a.mean(2, keepdims=True)
+    hi, lo = a.max(2, keepdims=True), a.min(2, keepdims=True)
+    red = np.clip((a[..., :1] - np.maximum(a[..., 1:2] * 1.25, a[..., 2:3])) / np.maximum(hi, 0.04) * 3.0 - 0.95, 0, 1)
+    m = np.clip(lum * 1.30, 0, 1)
+    tone = np.array([0.90, 0.99, 1.06]) * (1 - m) + np.array([1.045, 1.0, 0.925]) * m
+    calm = (lum + (a - lum) * 0.84) * tone
+    full = lum + (a - lum) * 1.12
+    a = np.clip(calm * (1 - red) + full * red, 0, None)
+    a = a + 0.32 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.007, 0.011]), 0.34), 0.026, 9)

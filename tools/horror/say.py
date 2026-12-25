@@ -55,6 +55,15 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "donna": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.48, similarity_boost=0.8, style=0.34, speed=0.86)),   # EP62: the landlady, she has said this many times
     "tala": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.44, similarity_boost=0.8, style=0.30, speed=0.93)),    # EP67: sixteen, says it as if it were nothing
     "tala2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.50, similarity_boost=0.8, style=0.25, speed=0.86)),   # the same cousin, looking for me from very high up
+    "coach": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.45, similarity_boost=0.8, style=0.30, speed=0.92)),   # EP69: skating coach, a thermos, no doubts
+    "lad": ("bIHbv24MWmeRgasZH58o", dict(stability=0.35, similarity_boost=0.8, style=0.45, speed=0.96)),     # a boy with a flat tire, very friendly
+    "lad2": ("bIHbv24MWmeRgasZH58o", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),    # the same boy, who has all the time in the world
+    "fogs": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.60, similarity_boost=0.8, style=0.15, speed=0.80)),    # three women, one breath
+    "june": ("EXAVITQu4vr4xnSDxMaL", dict(stability=0.40, similarity_boost=0.8, style=0.38, speed=0.97)),    # EP68: thirteen, had one job that day
+    "ollie": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.28, similarity_boost=0.8, style=0.62, speed=1.02)),   # EP68: five, and the loudest thing in the parade
+    "walter": ("nPczCjzI2devNBz1zQrb", dict(stability=0.38, similarity_boost=0.8, style=0.50, speed=1.00)),  # EP68: a man in a fish mask
+    "agnes": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.36, similarity_boost=0.8, style=0.52, speed=1.00)),   # EP68: a lady across the street
+    "rouge": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.48, similarity_boost=0.8, style=0.30, speed=0.84)),   # EP68: older than the streets, and honestly curious
     "nuno": ("pqHfZKP75CvOlQylNhV4", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=1.00)),    # EP67: twelve centimetres tall and delighted
     "nuno2": ("pqHfZKP75CvOlQylNhV4", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),   # the same old man, if you were the small one
     "tall": ("nPczCjzI2devNBz1zQrb", dict(stability=0.60, similarity_boost=0.8, style=0.15, speed=0.84)),    # somebody on the way home, taller than the clouds, and polite
@@ -128,6 +137,15 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "donna": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=100,aecho=0.9:0.35:29|67:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.15,alimiter=limit=0.8:level=0",
     "tala": "highpass=f=130,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.50,alimiter=limit=0.8:level=0",
     "tala2": "asetrate=44100*0.70,aresample=44100,atempo=1.25,highpass=f=50,bass=g=5:f=130,aecho=0.9:0.45:90|210|380:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
+    "coach": "highpass=f=85,treble=g=1.0:f=4000,aecho=0.9:0.2:61|113:0.07|0.05,acompressor=threshold=0.1:ratio=3,volume=5.4,alimiter=limit=0.8:level=0",
+    "lad": "asetrate=44100*1.16,aresample=44100,atempo=0.862069,highpass=f=130,aecho=0.9:0.3:83|171:0.12|0.08,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
+    "lad2": "asetrate=44100*1.16,aresample=44100,atempo=0.862069,highpass=f=130,aecho=0.9:0.5:110|230|390:0.26|0.18|0.12,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
+    "fogs": "chorus=0.6:0.9:43|61|79:0.42|0.36|0.30:0.30|0.42|0.24:2.0|2.4|1.7,highpass=f=170,treble=g=4:f=5000,aecho=0.9:0.55:70|160|310:0.32|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
+    "june": "asetrate=44100*1.05,aresample=44100,atempo=0.952381,highpass=f=110,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=0.92,alimiter=limit=0.8:level=0",
+    "ollie": "asetrate=44100*1.24,aresample=44100,atempo=0.86,highpass=f=190,treble=g=2:f=4200,aecho=0.9:0.2:37|83:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=3.1,alimiter=limit=0.8:level=0",
+    "walter": "highpass=f=140,lowpass=f=4200,aecho=0.9:0.45:11|23|71:0.26|0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=2.8,alimiter=limit=0.8:level=0",
+    "agnes": "highpass=f=190,lowpass=f=5200,aecho=0.9:0.40:47|113|190:0.20|0.13|0.07,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
+    "rouge": "asetrate=44100*0.82,aresample=44100,atempo=1.219512,highpass=f=55,bass=g=4:f=130,aecho=0.9:0.3:13|29|47:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=3.6,alimiter=limit=0.8:level=0",
     "nuno": "asetrate=44100*1.30,aresample=44100,atempo=0.80,highpass=f=240,equalizer=f=2400:t=q:w=1.2:g=4,aecho=0.9:0.2:7|13:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=4.6,alimiter=limit=0.8:level=0",
     "nuno2": "asetrate=44100*0.66,aresample=44100,atempo=1.32,highpass=f=42,bass=g=6:f=110,aecho=0.9:0.45:110|240|430:0.30|0.22|0.14,acompressor=threshold=0.1:ratio=3,volume=2.50,alimiter=limit=0.8:level=0",
     "tall": "asetrate=44100*0.74,aresample=44100,atempo=1.20,highpass=f=42,bass=g=5:f=110,aecho=0.9:0.5:130|290|520:0.32|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=2.70,alimiter=limit=0.8:level=0",

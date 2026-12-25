@@ -5886,11 +5886,217 @@ PUNSOSET = dict(path_night=(path_night, 0.50), barrio_day=(barrio_day, 0.45), ti
                 rice_bite=(rice_bite, 0.70), grass_up=(grass_up, 0.75), ice_down=(ice_down, 0.80), fan_leaf=(fan_leaf, 0.55), moon_out=(moon_out, 0.85), cap_ring=(cap_ring, 0.55))
 
 
+# ---------------------------------------------------------------- EP68, the parade
+BEAT68, L68 = 0.537, 32 * 0.537                                 # the drums: 32 beats, then again
+
+
+def _sparrows(r, n, many, force=1.0):
+    x = np.zeros(n)
+    for _ in range(many):
+        t0 = r.uniform(0.2, n / SR - 0.8)
+        for k in range(int(r.integers(2, 6))):
+            m = int(SR * r.uniform(0.035, 0.070))
+            u = np.arange(m) / m
+            f = r.uniform(3300, 4600) * (1 + 0.22 * np.sin(PI * u) - 0.16 * u)
+            put(x, np.sin(2 * PI * np.cumsum(f) / SR) * np.abs(np.sin(PI * u)), t0 + 0.13 * k + 0.02 * r.random(), 0.05 * force)
+    return x
+
+
+def street_day(secs=13.03):
+    """A cold bright afternoon between brick houses: air, sparrows in a gutter, a city a long way off. Loop."""
+    n = int(SR * (secs + 1.0))
+
+    def one(r):
+        return 0.55 * band(r.normal(size=n), 70, 420) * _gust(r, n, 0.45) + 0.10 * band(r.normal(size=n), 900, 3600) * _gust(r, n, 0.2) + _sparrows(r, n, 7)
+    return loop(wide(one, (6801, 6802)), 1.0)
+
+
+def bare_field(secs=11.03):
+    """The same air with no walls round it: wind in dead grass, one bird far up. Loop."""
+    n = int(SR * (secs + 1.0))
+
+    def one(r):
+        x = 0.40 * band(r.normal(size=n), 90, 500) * _gust(r, n, 0.25) + 0.42 * _leaves_(r, n, 1500, 7500) * _gust(r, n, 0.15)
+        for t0 in (2.2, 2.9, 7.4):
+            m = int(SR * 0.5)
+            u = np.arange(m) / m
+            put(x, np.sin(2 * PI * np.cumsum(1900 + 500 * np.sin(PI * u) - 350 * u) / SR) * np.abs(np.sin(PI * u)) ** 2, t0, 0.018)
+        return x
+    return loop(wide(one, (6811, 6812)), 1.0)
+
+
+def _bassdrum(r, force=1.0, hz=1.0):
+    """A big calfskin drum, hit with a ball of felt."""
+    n = int(SR * 0.85)
+    v = np.arange(n) / SR
+    f = 74 * hz * (1 + 0.55 * np.exp(-v * 34))
+    x = np.sin(2 * PI * np.cumsum(f) / SR) * np.exp(-v * 6.8) * 1.5
+    x += modes([(118 * hz, 0.55, 12), (171 * hz, 0.34, 17), (236 * hz, 0.20, 24), (322 * hz, 0.12, 30)], 0.85, 1.0, 0.0, int(r.integers(1 << 30)))[:n]
+    x += band(r.normal(size=n), 180, 1300) * np.exp(-v * 55) * 2.4
+    return x * force
+
+
+def _bars(put_one, tail=1.0):
+    """32 beats that run into each other, and one second more, so that a cut anywhere stays in step."""
+    n = int(SR * L68)
+    x = np.zeros(n + int(SR * 2.0))
+    put_one(x)
+    x[: int(SR * 2.0)] += x[n:]
+    return np.concatenate([x[:n], x[: int(SR * tail)]])
+
+
+def march_drums():
+    """Three big drums and the rims of three more: 32 beats of 0.537 s, the first one at 0."""
+    r = np.random.default_rng(6820)
+
+    def go(x):
+        for b in range(32):
+            q = b % 8
+            f = (1.0, 0.55, 0.85, 0.55, 1.0, 0.80, 0.90, 0.0)[q]
+            for k, hz in enumerate((1.0, 0.90, 1.14)):
+                if f:
+                    put(x, _bassdrum(r, f * (0.9 + 0.2 * r.random()), hz), max(0.0, b * BEAT68 + 0.012 * k * r.random()), 0.42)
+            for h in ((0.5,) if q in (4, 5) else ()):           # one that runs to catch up
+                put(x, _bassdrum(r, 0.60, 1.0), (b + h) * BEAT68, 0.5)
+            for h in (0.0, 0.5, 0.75) if q % 2 else (0.5,):     # sticks on the hoops
+                put(x, modes([(820, 1.0, 60), (1490, 0.7, 75), (2380, 0.4, 95)], 0.2, 1.0, 0.35, int(r.integers(1 << 30))), (b + h) * BEAT68 + 0.008 * r.random(), 0.085 * (1.0 if h == 0 else 0.7))
+    x = _bars(go)
+    y = inside(x, 1.3, 1700, 0.42, 6821)
+    return y
+
+
+def march_pipe():
+    """A tune for wooden pipes, over the same 32 beats. Everybody knows it, nobody knows the words."""
+    E, F, G, A, B_, D, Ds, B0 = 659.3, 740.0, 784.0, 880.0, 987.8, 587.3, 622.3, 493.9
+    tune = ((B0, 1), (E, 1), (E, .5), (F, .5), (G, 1), (F, 1), (E, 1), (D, 1), (B0, 1), (B0, 1), (E, 1), (E, .5), (F, .5), (G, 1), (A, 1.5), (G, .5), (F, 2),
+            (G, 1), (G, .5), (A, .5), (B_, 1), (A, 1), (G, 1), (E, 1), (F, 1), (D, 1), (E, .5), (F, .5), (G, 1), (F, .5), (E, .5), (Ds, 1), (E, 3), (0, 1))
+    at, a, b = 0.0, [], []
+    for f, k in tune:
+        if f:
+            a.append((at * BEAT68, k * BEAT68 * 0.86, f)), b.append((at * BEAT68 + 0.016, k * BEAT68 * 0.82, f * 1.0045))
+        at += k
+    out = []
+    for q, sd in ((a, 6831), (b, 6832)):
+        z = _pipe(q, L68 + 2.0, 0.10, sd)
+        out.append(_bars(lambda x, z=z: put(x, z[: len(x)], 0.0, 1.0)))
+    l, r = inside(out[0], 1.4, 3600, 0.34, 6833), inside(out[1], 1.4, 3600, 0.34, 6834)
+    return l * np.array([0.8, 0.5]) + r * np.array([0.5, 0.8])
+
+
+def streets_down(secs=2.6):
+    """A street goes back into the ground: house after house, and then the grass stands up."""
+    r = np.random.default_rng(6840)
+    x = np.zeros(int(SR * (secs + 0.6)))
+    n = int(SR * 1.5)
+    u = np.arange(n) / n
+    put(x, (band(r.normal(size=n), 40, 170) * 7 + band(r.normal(size=n), 240, 1500) * 1.3) * np.abs(np.sin(PI * u)) ** 0.6, 0.0, 0.50)
+    for i, t0 in enumerate((0.05, 0.22, 0.36, 0.55, 0.70, 0.88, 1.12)):
+        put(x, _thud(r, 1.0, 0.6), t0, 0.62 - 0.03 * i)
+        put(x, _iron(r, 0.5, 0.5, 0.7 + 0.1 * i), t0 + 0.03, 0.10)
+    m = int(SR * 1.0)
+    w = np.arange(m) / m
+    put(x, band(r.normal(size=m), 1400, 8000) * np.abs(np.sin(PI * w)) ** 1.4, 1.20, 0.9)
+    return inside(x[: int(SR * secs)], 1.0, 2200, 0.25, 6841)
+
+
+def globe_out(secs=1.1):
+    """A street lamp gives up: a relay, the glass ticks, the hum runs down."""
+    r = np.random.default_rng(6845)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = _iron(r, 0.9, secs, 0.55)[:n] * 0.8
+    x = x + modes([(96, 1.0, 11), (150, 0.6, 16)], secs, 1.0, 0.2, 6846)[:n] * 0.9
+    x += np.sign(np.sin(2 * PI * np.cumsum(120 * np.exp(-t * 1.6)) / SR)) * 0.10 * np.exp(-t * 4.5)
+    for t0 in (0.16, 0.30, 0.55):
+        put(x, _clink(r, 0.5), t0, 0.16)
+    return inside(x, 1.0, 2600, 0.40, 6847)
+
+
+def ice_tick(secs=3.4):
+    """Ice that is still growing: it ticks, it sings a little, the iron under it groans."""
+    r = np.random.default_rng(6850)
+    n = int(SR * secs)
+    x = 0.35 * _creak(r, secs, 210)[:n]
+    for t0 in np.sort(r.uniform(0.0, secs - 0.5, 16)):
+        put(x, modes([(r.uniform(2600, 5200), 1.0, 34), (r.uniform(5400, 7600), 0.6, 46)], 0.4, 1.0, 0.25, int(r.integers(1 << 30))), t0, r.uniform(0.10, 0.30))
+    return inside(x, 1.2, 5200, 0.35, 6851)
+
+
+def hop_down(secs=0.7):
+    """Two rubber boots, a size too big, come down together."""
+    r = np.random.default_rng(6855)
+    x = np.zeros(int(SR * secs))
+    for t0 in (0.004, 0.030):
+        put(x, _thud(r, 0.7, 0.4), t0, 0.6)
+        put(x, modes([(240, 1.0, 40), (520, 0.6, 55)], 0.25, 1.0, 0.4, int(r.integers(1 << 30))), t0, 0.5)
+    m = int(SR * 0.10)
+    u = np.arange(m) / m
+    put(x, np.sin(2 * PI * np.cumsum(900 + 700 * u) / SR) * np.abs(np.sin(PI * u)), 0.05, 0.10)
+    return inside(x, 0.5, 2600, 0.20, 6856)
+
+
+def coat_by(secs=1.3):
+    """A long wool coat goes past very close, and the boots under it."""
+    r = np.random.default_rng(6860)
+    n = int(SR * secs)
+    u = np.arange(n) / n
+    x = band(r.normal(size=n), 260, 2600) * np.abs(np.sin(PI * u)) ** 2.2 * (0.8 + 0.2 * np.sin(2 * PI * 9 * u)) * 1.6
+    for t0 in (0.22, 0.72):
+        put(x, _shoe(6861 + int(100 * t0), 0.8, 0.5), t0, 0.6)
+    return np.stack([x * (1 - 0.7 * u), x * (0.3 + 0.7 * u)], 1)
+
+
+def mitt_out(secs=0.9):
+    """A wool mitten slides out of a hand."""
+    r = np.random.default_rng(6865)
+    n = int(SR * secs)
+    u = np.arange(n) / n
+    x = band(r.normal(size=n), 700, 4200) * np.interp(u, [0, 0.10, 0.45, 0.60, 1], [0, 0.5, 1.0, 0.1, 0]) * (0.7 + 0.3 * np.sin(2 * PI * 38 * u * (1 + u)))
+    put(x, _thud(r, 0.25, 0.3), 0.50, 0.5)
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+def hand_in(secs=0.8):
+    """And something small and warm slides into it."""
+    r = np.random.default_rng(6870)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    m = int(SR * 0.16)
+    u = np.arange(m) / m
+    put(x, band(r.normal(size=m), 500, 2600) * np.abs(np.sin(PI * u)), 0.0, 0.55)
+    put(x, _squash(r, 0.22, 0.8), 0.13, 0.9), put(x, _thud(r, 0.5, 0.35), 0.13, 0.8)
+    m = int(SR * 0.30)
+    u = np.arange(m) / m
+    put(x, band(r.normal(size=m), 300, 1400) * np.abs(np.sin(PI * u)) ** 2, 0.30, 0.28)     # it closes
+    return np.stack([x, np.roll(x, 60)], 1)
+
+
+def two_home(step=0.463):
+    """Two pairs of boots walk home over cold asphalt. One pair has something in it that taps. Loop."""
+    r = np.random.default_rng(6875)
+    n = int(SR * step * 16)
+    x = np.zeros(2 * n)
+    for i in range(16):
+        t0 = i * step + 0.008 * r.random()
+        put(x, _shoe(6880 + i, 0.9, 0.42), t0, 0.75)
+        m = int(SR * 0.12)
+        u = np.arange(m) / m
+        put(x, band(r.normal(size=m), 1200, 5200) * (1 - u) * np.minimum(1, u * 9), t0 + 0.05 + 0.02 * r.random(), 0.22)
+        put(x, modes([(1850, 1.0, 95), (3100, 0.7, 120), (690, 0.5, 70)], 0.12, 1.0, 0.3, int(r.integers(1 << 30))), t0 + 0.030, 0.20)
+        put(x, modes([(2050, 1.0, 105), (3400, 0.6, 130)], 0.10, 1.0, 0.3, int(r.integers(1 << 30))), t0 + 0.085, 0.13)
+    y = _round(x, n)
+    return inside(np.concatenate([y, y]), 1.1, 2400, 0.30, 6876)[n:]
+
+
+MARCHESET = dict(street_day=(street_day, 0.45), bare_field=(bare_field, 0.45), march_drums=(march_drums, 0.92), march_pipe=(march_pipe, 0.62), streets_down=(streets_down, 0.90), globe_out=(globe_out, 0.75), ice_tick=(ice_tick, 0.60), hop_down=(hop_down, 0.80),
+                 coat_by=(coat_by, 0.70), mitt_out=(mitt_out, 0.55), hand_in=(hand_in, 0.70), two_home=(two_home, 0.70))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
