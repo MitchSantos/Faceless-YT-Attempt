@@ -704,3 +704,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "And that's my cloak." Back to the pub, where I am telling everybody that I am him.
 - **Colour rule**: London is brown: smoke, brick, lamp oil. Blue belongs to him: his fire and the lining of his cloak. In the last shot my own candle burns blue.
 - **Comment question**: who wasn't laughing?
+
+## 53 My Wife Dropped a Lime. She Didn't Get Up. (story card, decision)
+
+- **Folklore**: Mae Nak of Phra Khanong, Bangkok, the best-loved ghost story of Thailand. Her husband is away at war. When he comes home she is waiting for him, and only the neighbours know that she has died. One evening she drops a lime through the floor of the porch and stretches her arm down to the ground to pick it up, and he sees it. He runs, hides behind a Blumea bush, because ghosts can't bear its sticky leaves, and then reaches the temple, where she can't follow. She has a shrine at Wat Mahabut today; people bring her dresses and garlands and ask her for help. Sources: https://en.wikipedia.org/wiki/Mae_Nak_Phra_Khanong, https://www.khaosodenglish.com/life/2024/10/31/mae-nak-how-a-thai-ghost-story-became-a-cultural-phenomenon/, https://thailandfoundation.or.th/?p=1108, https://folklore.usc.edu/ghost-legend-of-mae-nak-thailand-buddhist/, https://atlasobscura.com/places/wat-mahabut (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the ferryman, the leaves on the sleeve, the water jar as a trick, that she has no reflection, the arms that stop the boat, and the second lime.
+- **Handled with care**: she is honoured by many people, so she is never a monster: she is calm, neat and loving, and she only wants him home. How she died is not told. No child, no Buddha image, no monk. The temple is a gate, a wall and a hut.
+- **No gore**: an arm that is too long.
+- **Hook**: from under the house: an arm comes down through the floor, metre after metre, and feels for a lime in the dust. "My wife dropped a lime through the floor. She didn't get up to fetch it."
+- **Choice 1**: "What are you looking at?" I saw your arm (wrong: "Oh. Then you know.") or Nothing, I'm hungry.
+- **Choice 2**: the jar has run dry. In the boat (wrong: "It's a wide canal." Not for her arms) or in the bush. She wouldn't touch him with the leaves on.
+- **Fair clues**: the neighbours close their shutters. In the still water you see the house, the lamp and the ladder, but nobody on the porch. She won't hug him until the leaves are off. She never stands up.
+- **The loop**: he lives at the temple across the water now, and tonight he dropped a lime through the floor. Somebody handed it back. "She still hasn't gotten up." Back to: My wife dropped a lime through the floor.
+- **Colour rule**: teal night and amber lamp. Green belongs to the lime and the leaves.
+- **Comment question**: when did you notice the water?

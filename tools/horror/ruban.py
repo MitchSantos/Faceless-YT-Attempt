@@ -72,6 +72,7 @@ class Head:
     """A sculpted head on a neck that belongs to the body: the skull turns, the neck follows a little, the shoulders stay.
     Everything on the skull hangs from .head. Coordinates are those of the sculpt (metres, between the ears, front -Y)."""
     PIV = Vector((0, 0.022, -0.085))
+    WAY = ((0.012, 0.61), (0.35, 0.50), (0.70, 0.29), (1.05, 0.08), (1.40, -0.05), (1.75, -0.06), (2.15, 0.04), (2.60, 0.28))    # the lower edge of the parted hair: (angle from the front, height)
 
     def __init__(self, name, art, m, sk, par, iris, hair, seed=1, grey=False, man=False):
         self.name, self.man = name, man
@@ -192,7 +193,7 @@ class Head:
             unit = lambda a, e: np.array((S(a) * C(e), -C(a) * C(e), S(e)))    # noqa: E731
             lk = np.sort(r.uniform(0, 1, 30)) ** 0.75
             up = r.uniform(-0.0006, 0.0014, 30) if grey else r.uniform(-0.0012, 0.0026, 30)
-            way = np.array([unit(q_, e_) for q_, e_ in ((0.012, 0.61), (0.35, 0.50), (0.70, 0.29), (1.05, 0.08), (1.40, -0.05), (1.75, -0.06), (2.15, 0.04), (2.60, 0.28))] + [bun])
+            way = np.array([unit(q_, e_) for q_, e_ in self.WAY] + [bun])
             v = np.linspace(0, 1, st)
             q_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
             F_ = soft(np.stack([np.interp(v * 0.93, q_ / q_[-1], way[:, i]) for i in range(3)], 1), 5, 2)
