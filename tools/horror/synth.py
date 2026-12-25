@@ -3759,11 +3759,204 @@ WAXSET = dict(wax_crack=(wax_crack, 0.70), wax_drops=(wax_drops, 0.60), boots_do
               spoons_cross=(spoons_cross, 0.80), pen_arm=(pen_arm, 0.60), coins_back=(coins_back, 0.70), loaf_slide=(loaf_slide, 0.70), phone_shelf=(phone_shelf, 0.75), stone_lane=(stone_lane, 0.55), door_alone=(door_alone, 0.85))
 
 
+# ---------------------------------------------------------------- EP59: brass bells, an iron comb, frost, tea glasses
+def _brass(r, force=1.0, hz=None, secs=0.9):
+    """One of the small cast bells on its rope: cracked with cold, short."""
+    f = hz or r.choice([612, 655, 702, 748, 801, 866])
+    return modes([(f, 1.0, 9), (f * 1.71, 0.8, 12), (f * 2.63, 0.62, 15), (f * 3.92, 0.34, 21), (f * 5.31, 0.18, 30)], secs, force, 0.22, int(r.integers(1 << 30)))
+
+
+def brass_sway(secs=9.03):
+    """It stands and breathes: now and then a bell touches the next. A loop."""
+    def one(r):
+        x, at = np.zeros(int(SR * secs)), 0.05
+        while at < secs - 1.0:
+            put(x, _brass(r, r.uniform(0.25, 0.8)), at, r.uniform(0.3, 1.0))
+            if r.random() < 0.5:
+                put(x, _brass(r, 0.4), at + r.uniform(0.05, 0.16), r.uniform(0.2, 0.5))
+            at += r.uniform(0.30, 1.05)
+        return x
+    return loop(wide(one, (600, 601)), 0.8)
+
+
+def brass_step(secs=2.2):
+    """One heavy foot in the snow and all nine bells at once. The foot is at 0.02."""
+    r = np.random.default_rng(602)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(52, 1.6, 15), (88, 1.0, 22), (150, 0.5, 34)], 0.7, 1.3, 0.35, 15), 0.02, 1.1)
+    n = int(SR * 0.42)
+    put(x, band(r.normal(size=n), 500, 3200) * np.linspace(1, 0, n) ** 1.6 * 5, 0.03, 0.8)
+    for k in range(16):
+        put(x, _brass(r, 0.8), 0.04 + 0.9 * r.random() ** 2.0, r.uniform(0.25, 0.8) * (1 - k / 22))
+    return room(x[:int(SR * 1.1)], 1.1, 2600, 0.30, 603)
+
+
+def comb_up(secs=1.6):
+    """The iron comb is lifted: a long scrape along frozen wool, the teeth sing."""
+    r = np.random.default_rng(604)
+    n = int(SR * 1.1)
+    v = np.arange(n) / SR
+    x = np.zeros(int(SR * secs))
+    e = np.abs(np.sin(np.pi * np.clip(v / 1.1, 0, 1))) ** 0.8
+    put(x, (band(r.normal(size=n), 900, 5200) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * (26 + 30 * v) * v)))) * e * 1.5, 0.02)
+    for k in range(18):
+        f = 1900 + 95 * k
+        put(x, modes([(f, 1.0, 7), (f * 2.03, 0.4, 12)], 0.7, 0.35, 0.05, 605 + k), 0.10 + 0.048 * k, 0.32)
+    return inside(x, 1.0, 5200, 0.30, 606)
+
+
+def comb_down(secs=1.8):
+    """It comes down: air, then iron teeth on ice at 0.40."""
+    r = np.random.default_rng(607)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.42)
+    v = np.arange(n) / SR
+    put(x, band(r.normal(size=n), 160, 1500) * (v / 0.42) ** 2.4 * 5.0, 0.0)
+    put(x, modes([(48, 1.8, 9), (77, 1.2, 13), (131, 0.7, 20)], 1.0, 1.5, 0.3, 18), 0.40, 1.5)
+    for k in range(9):
+        put(x, modes([(2300 + 170 * k, 1.0, 16), (4100 + 230 * k, 0.5, 26)], 0.4, 0.8, 0.3, 620 + k), 0.40 + 0.004 * k, 0.40)
+    for _ in range(38):
+        m = int(SR * r.uniform(0.003, 0.014))
+        put(x, band(r.normal(size=m), 1500, 9000) * np.linspace(1, 0, m), 0.41 + 0.9 * r.random() ** 2.2, r.uniform(0.6, 2.4))
+    return inside(x, 1.2, 4200, 0.28, 608)
+
+
+def frost_creep(secs=2.6):
+    """Ice grows over glass from the edges, faster and faster."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        x = band(r.normal(size=n), 2600, 9000) * (v / secs) ** 1.4 * 0.9
+        for _ in range(230):
+            m = int(SR * r.uniform(0.002, 0.010))
+            put(x, band(r.normal(size=m), 1800, 9500) * np.linspace(1, 0, m), r.random() ** 0.55 * (secs - 0.05), r.uniform(0.5, 2.6))
+        for k in range(26):
+            f = r.uniform(2400, 6200)
+            put(x, modes([(f, 1.0, 14), (f * 1.47, 0.5, 20)], 0.35, 0.3, 0.05, int(r.integers(1 << 30))), r.random() ** 0.6 * (secs - 0.4), r.uniform(0.2, 0.7))
+        return x * np.clip((secs - v) / 0.35, 0, 1) ** 0.7
+    return wide(one, (609, 610))
+
+
+def _clink(r, force=1.0):
+    """A tulip glass touches its saucer."""
+    f = r.uniform(2550, 3300)
+    return modes([(f, 1.0, 22), (f * 1.62, 0.6, 30), (f * 2.31, 0.35, 42), (f * 0.52, 0.25, 40)], 0.35, force, 0.12, int(r.integers(1 << 30)))
+
+
+def tray_walk(secs=8.58):
+    """Six full glasses on a hanging tray, somebody walks (one step every 0.52 s). A loop."""
+    def one(r):
+        x = np.zeros(int(SR * secs))
+        for k in range(int(round(secs / 0.52))):
+            for _ in range(int(r.integers(1, 4))):
+                put(x, _clink(r, r.uniform(0.2, 0.7)), 0.02 + 0.52 * k + r.uniform(0, 0.10), r.uniform(0.25, 1.0))
+            if r.random() < 0.25:
+                put(x, _iron(r, 0.25, 0.4, 2.4), 0.05 + 0.52 * k, 0.25)
+        return x
+    return loop(wide(one, (611, 612)), 0.26)
+
+
+def tray_shake(secs=1.6):
+    """My hand is not steady: a short rattle of glasses."""
+    r = np.random.default_rng(613)
+    x = np.zeros(int(SR * secs))
+    for k in range(15):
+        put(x, _clink(r, 0.6), 0.02 + 0.075 * k + r.uniform(0, 0.02), (1 - k / 17) * r.uniform(0.5, 1.0))
+    return inside(x, 0.6, 5600, 0.20, 614)
+
+
+def glass_six(secs=0.9):
+    """The sixth glass is set down on its saucer, 0.02."""
+    r = np.random.default_rng(615)
+    x = np.zeros(int(SR * secs))
+    put(x, _clink(r, 1.0), 0.02), put(x, modes([(410, 1.0, 40), (930, 0.5, 60)], 0.2, 0.7, 0.3, 16), 0.022, 0.7), put(x, _clink(r, 0.4), 0.13, 0.4)
+    return inside(x, 0.6, 4600, 0.22, 616)
+
+
+def _squash(r, secs, force=1.0):
+    """Dry snow is pressed: it squeaks and gives."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR / secs
+    g = np.abs(np.sin(np.pi * v)) ** 0.7
+    grain = np.interp(np.arange(n), np.arange(0, n + 220, 220), r.random(len(np.arange(0, n + 220, 220))) ** 2)
+    return (band(r.normal(size=n), 420, 2600) * 3.0 * grain + band(r.normal(size=n), 90, 380) * 2.4) * g * force + 0.10 * np.sin(2 * np.pi * (620 + 240 * v) * np.arange(n) / SR) * g * grain
+
+
+def snow_offer(secs=1.0):
+    """A big paw full of snow is held out."""
+    r = np.random.default_rng(617)
+    x = np.zeros(int(SR * secs))
+    put(x, _squash(r, 0.55), 0.02)
+    return inside(x, 0.5, 3000, 0.16, 618)
+
+
+def snow_press(secs=1.9):
+    """A handful of snow is pressed on a face: hit at 0.02, then it is packed."""
+    r = np.random.default_rng(619)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(63, 1.6, 14), (118, 1.0, 22), (240, 0.5, 34)], 0.6, 1.3, 0.4, 17), 0.02, 1.3)
+    put(x, _squash(r, 0.35, 1.5), 0.02), put(x, _squash(r, 0.8, 0.9), 0.34), put(x, _squash(r, 0.5, 0.6), 1.05)
+    return inside(x, 0.6, 1500, 0.20, 621)
+
+
+def snow_fist(secs=2.0):
+    """The paw closes and the snow in it breaks and runs out."""
+    r = np.random.default_rng(622)
+    x = np.zeros(int(SR * secs))
+    put(x, _squash(r, 0.95, 1.2), 0.02)
+    for _ in range(60):
+        m = int(SR * r.uniform(0.003, 0.010))
+        put(x, band(r.normal(size=m), 1400, 6500) * np.linspace(1, 0, m), 0.35 + 1.2 * r.random(), r.uniform(0.2, 0.9))
+    return inside(x, 0.6, 3000, 0.18, 623)
+
+
+def lamp_catch(secs=2.4):
+    """A street lamp that was dead: a relay at 0.02, a stutter, then it hums."""
+    r = np.random.default_rng(624)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 0.02, 0.05, 0.12, 0.18, 0.26, 0.34, 0.50, secs - 0.5, secs), (0, 0, 1.2, 1.0, 0.25, 0.2, 0.9, 1.0, 0.7, 0))
+    hum = sum(a * np.sin(2 * np.pi * f * t + k) for k, (f, a) in enumerate(((100, 1.0), (200, 0.7), (300, 0.5), (500, 0.3), (700, 0.22), (1100, 0.12))))
+    x = np.tanh(hum * 1.4) * 0.30 * g + band(r.normal(size=n), 1500, 6000) * 0.5 * g ** 2 * np.exp(-t * 3)
+    put(x, modes([(900, 1.0, 50), (2100, 0.8, 60), (150, 1.2, 40)], 0.2, 1.0, 0.5, 18), 0.02, 1.0), put(x, modes([(940, 1.0, 55), (2300, 0.7, 60)], 0.2, 1.0, 0.5, 19), 0.31, 0.7)
+    return inside(x, 0.8, 3200, 0.22, 625)
+
+
+def sign_out(secs=1.8):
+    """The tube over the door dies: buzz, a sink in pitch, a relay at 0.26."""
+    r = np.random.default_rng(626)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = np.interp(t, (0, 0.10, 0.30, secs), (120, 120, 62, 40))
+    g = np.interp(t, (0, 0.02, 0.10, 0.28, 0.9, secs), (0, 1, 0.9, 0.35, 0.05, 0))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.tanh(2.2 * (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.5 * np.sin(5 * ph))) * 0.40 * g + band(r.normal(size=n), 2000, 7000) * 0.4 * g ** 2
+    put(x, modes([(70, 1.6, 9), (145, 1.0, 16), (900, 0.7, 50), (2000, 0.4, 60)], 0.9, 1.2, 0.35, 20), 0.26, 1.2)
+    return inside(x, 1.0, 2800, 0.30, 627)
+
+
+def fleece_breath(secs=7.03):
+    """Something very large breathes behind a lot of frozen wool. A loop: out 0.4 to 2.2, in 3.6 to 5.2."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        o = np.clip(np.sin(np.pi * np.clip((t - 0.4) / 1.8, 0, 1)), 0, 1) ** 1.2
+        i = np.clip(np.sin(np.pi * np.clip((t - 3.6) / 1.6, 0, 1)), 0, 1) ** 1.5
+        x = band(r.normal(size=n), 70, 420) * (2.6 * o + 1.4 * i) + band(r.normal(size=n), 500, 1300) * (0.9 * o + 0.8 * i)
+        rattle = np.clip(np.sin(2 * np.pi * (17 + 3 * np.sin(t)) * t), 0, 1) ** 3
+        return x * (0.75 + 0.5 * rattle * o)
+    return loop(wide(one, (628, 629)), 0.3)
+
+
+KARASET = dict(brass_sway=(brass_sway, 0.60), brass_step=(brass_step, 0.85), comb_up=(comb_up, 0.70), comb_down=(comb_down, 0.90), frost_creep=(frost_creep, 0.75), tray_walk=(tray_walk, 0.60), tray_shake=(tray_shake, 0.65), glass_six=(glass_six, 0.75),
+               snow_offer=(snow_offer, 0.65), snow_press=(snow_press, 0.90), snow_fist=(snow_fist, 0.75), lamp_catch=(lamp_catch, 0.75), sign_out=(sign_out, 0.85), fleece_breath=(fleece_breath, 0.60))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

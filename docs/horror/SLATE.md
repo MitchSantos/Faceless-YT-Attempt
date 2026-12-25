@@ -800,3 +800,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** it leans down to us. "And you? What are you watching?" Back to the first line.
 - **Colour rule:** the night is blue grey, only the tea is red. When the glasses go dark, it is over.
 - **Comment question:** "It asks you: what are you watching? Answer it. Don't forget the word."
+
+## 60 He Won't Take Off His Hat. It Isn't a Hat (story card, told)
+
+- **Folklore:** the boto of the Amazon in Brazil: on the nights of the June festivals the pink river dolphin comes out of the water as a handsome stranger in a white suit, dances better than anybody and goes back to the river before morning. He keeps his hat on, because it hides the hole in the top of his head that he breathes through. In one version the hat is really a stingray and his belt and shoes are other fish. So at parties men lift their hats to show the top of their head. (Sources: https://www.todamateria.com.br/lenda-do-boto/, https://www.infoescola.com/folclore/a-lenda-do-boto/, https://portalamazonia.com/amazonia/voce-conhece-a-lenda-do-boto-confira-os-causos-que-envolvem-esse-animal-amazonico-misterioso, https://www.nationalgeographicbrasil.com/animais/2023/07/boto-cor-de-rosa-a-lenda-do-animal-que-se-transforma-em-humano-e-outras-curiosidades-0, https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/CONTOS_LENDAS_AMAZONIA__Capitulo16.pdf, https://www.reachtheworld.org/brazilian-folklore-and-amazon-images-1; read as search summaries only, the pages themselves could not be opened from here. That the hat is a stingray comes from a single one of them.)
+- **Ours:** the belt that looks back, the shoes that breathe, the uncle with the accordion, the band.
+- **Handled with care:** the legend is often told about pregnancies: we leave that out completely. He dances, he bows, he never touches anybody except to dance. The village is a good place: painted stilt houses, bunting, a fire, well-dressed people. The real pink river dolphin is shy and endangered, and the description says so.
+- **No gore:** a stingray, an eel's eye, a small round hole that opens and closes, water.
+- **Hook:** paper flags, a fire, dancing couples, and one man in white whose hat brim ripples. "There's a man at our party who won't take off his hat."
+- **Fair clues:** every man lifts his hat on the way in, the musicians do not; the uncle plays the accordion at every party and is seen at the start with the accordion on his back, away from the stage; the band is only ever seen from behind the fire, all in white; the brim of the stranger's hat moves when there is no wind.
+- **The turn:** the hat is off, he is gone, my sister is safe. My uncle comes running, the accordion on his back. The music has not stopped. "So who's playing?"
+- **The loop:** six men in white on the stage, six hats, the whole village dancing. One of them politely touches his brim. Back to the first line.
+- **Colour rule:** the party is orange and paper colours, the river is black green, and only they are white. Pink is seen for one second.
+- **Comment question:** would you have pulled it off?

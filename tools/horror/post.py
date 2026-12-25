@@ -708,6 +708,27 @@ def wode(a):
     return grain(vignette(a + np.array([0.003, 0.006, 0.012]), 0.38), 0.028, 9)
 
 
+def kar(a):
+    """EP59: snow at night, blue and grey. Only tea is red."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.45, 0, 1) * np.array([0.90, 0.98, 1.08])
+    a = np.clip(a, 0, None) ** 0.88
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    red = np.clip((a[..., :1] - a[..., 1:2]) / np.maximum(hi, 0.05) * 2.6 - 0.85, 0, 1) * np.clip(hi * 6 - 0.5, 0, 1)
+    m = np.clip(lum * 1.30, 0, 1)
+    tone = np.array([0.90, 0.99, 1.07]) * (1 - m) + np.array([0.985, 1.00, 1.015]) * m
+    cool = (lum + (a - lum) * 0.52) * tone
+    tea = (lum + (a - lum) * 1.10) * np.array([1.05, 0.92, 0.88])
+    a = np.clip(cool * (1 - red) + tea * red, 0, None)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.007, 0.011]), 0.38), 0.027, 9)
+
+
 def cera(a):
     """EP58: wet slate, moss and lime. Only wax and what burns on it is warm."""
     small = a[::8, ::8]
