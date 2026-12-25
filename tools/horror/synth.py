@@ -2999,11 +2999,256 @@ COALSET = dict(cell_night=(cell_night, 0.50), fort_sea=(fort_sea, 0.50), coal_dr
                step_in=(step_in, 0.80), sail_out=(sail_out, 0.75))
 
 
+# ---------------------------------------------------------------- EP55: a pot, a barrel, a rake
+def _iron(r, force=1.0, secs=1.0, hz=1.0):
+    """An old cast iron pot is knocked: dull, with a short clang."""
+    return modes([(318 * hz, 1.0, 13), (742 * hz, 0.85, 11), (1291 * hz, 0.55, 14), (2087 * hz, 0.34, 19), (3310 * hz, 0.16, 28)], secs, force, 0.35, int(r.integers(1 << 30)))
+
+
+def _wood(r, force=1.0, hz=1.0, secs=0.3):
+    return modes([(236 * hz, 1.0, 38), (587 * hz, 0.8, 52), (1130 * hz, 0.45, 70), (2160 * hz, 0.2, 95)], secs, force, 0.5, int(r.integers(1 << 30)))
+
+
+def _crust(r, force=1.0, secs=0.30):
+    """Dry bread gives way: a handful of small cracks, no ring at all."""
+    x = np.zeros(int(SR * secs))
+    for _ in range(int(16 * force) + 6):
+        at = r.uniform(0, 1) ** 1.9 * (secs - 0.05)
+        m = int(SR * r.uniform(0.004, 0.016))
+        put(x, band(r.normal(size=m), 700, 6500) * np.linspace(1, 0, m) ** 1.5, at, r.uniform(0.3, 1.0))
+    return x * force + 0.8 * force * modes([(150, 1.0, 40), (320, 0.5, 60)], secs, 1.0, 0.0, int(r.integers(1 << 30)))
+
+
+def _clatter(r, secs, every, force=1.0):
+    """It walks: sticks, a barrel stave, and now and then the pot."""
+    x, at, k = np.zeros(int(SR * secs)), 0.02, 0
+    while at < secs - 0.3:
+        put(x, _wood(r, force, r.uniform(0.62, 0.80)), at, 1.0)
+        put(x, _wood(r, force, r.uniform(1.3, 1.9)), at + r.uniform(0.03, 0.07), 0.42)
+        put(x, band(r.normal(size=int(SR * 0.14)), 500, 4200) * np.linspace(1, 0, int(SR * 0.14)) ** 2, at + 0.01, 0.5 * force)
+        if k % 3 == 1:
+            put(x, _iron(r, 0.22 * force, 0.5), at + 0.09)
+        at, k = at + every * r.uniform(0.93, 1.07), k + 1
+    return x
+
+
+def _roar(r, secs, rate=9.0):
+    """Fire in a hurry."""
+    n = int(SR * secs)
+    f = np.interp(np.arange(n), np.arange(0, n + SR // 12, SR // 12), r.uniform(0.35, 1, len(np.arange(0, n + SR // 12, SR // 12))))
+    x = (band(r.normal(size=n), 60, 420) * 1.6 + 0.55 * band(r.normal(size=n), 420, 2600)) * f
+    for _ in range(int(secs * rate)):
+        put(x, band(r.normal(size=int(SR * 0.012)), 1200, 7000) * np.linspace(1, 0, int(SR * 0.012)), r.uniform(0, secs - 0.05), r.uniform(0.6, 2.4))
+    return x
+
+
+def rake_tap(secs=0.8):
+    """Three teeth on the bed board, .00 .15 .30."""
+    r, x = np.random.default_rng(5501), np.zeros(int(SR * secs))
+    for at, g in ((0.004, 0.8), (0.154, 0.9), (0.304, 1.0)):
+        for j in range(3):
+            put(x, _wood(r, 0.6, 1.25 + 0.12 * j, 0.2), at + 0.006 * j, g)
+    return inside(x, secs, 1700, 0.34, 5502)
+
+
+def pot_set(secs=1.5):
+    r, x = np.random.default_rng(5503), np.zeros(int(SR * secs))
+    put(x, band(r.normal(size=int(SR * 0.4)), 900, 4200) * np.sin(np.pi * np.linspace(0, 1, int(SR * 0.4))) ** 2, 0.10, 0.22)
+    put(x, _iron(r, 0.9, 1.0, 0.92), 0.55), put(x, _wood(r, 0.8, 0.7), 0.552)
+    put(x, _iron(r, 0.25, 0.6, 0.94), 0.70)
+    return inside(x, secs, 2300, 0.16, 5504)
+
+
+def broom_in(secs=1.0):
+    r, x = np.random.default_rng(5505), np.zeros(int(SR * secs))
+    n = int(SR * 0.55)
+    put(x, band(r.normal(size=n), 1800, 8000) * (0.3 + 0.7 * np.interp(np.arange(n), np.arange(0, n + 700, 700), r.uniform(0, 1, len(np.arange(0, n + 700, 700))))) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.8, 0.0, 0.8)
+    put(x, _iron(r, 0.5, 0.4, 1.02), 0.48), put(x, _wood(r, 0.4, 1.1), 0.49)
+    return inside(x, secs, 3000, 0.14, 5506)
+
+
+def rake_in(secs=1.3):
+    r, x = np.random.default_rng(5507), np.zeros(int(SR * secs))
+    put(x, _creak(r, 0.45, 260), 0.02, 0.8), put(x, _wood(r, 1.0, 0.9), 0.50), put(x, _wood(r, 0.5, 1.5), 0.57), put(x, _creak(r, 0.35, 420), 0.66, 0.40)
+    return inside(x, secs, 2600, 0.14, 5508)
+
+
+def snow_drop(secs=0.5):
+    """One warm drop on cold snow."""
+    r, x = np.random.default_rng(5509), np.zeros(int(SR * secs))
+    n = int(SR * 0.05)
+    put(x, band(r.normal(size=n), 260, 1500) * np.linspace(1, 0, n) ** 2, 0.004, 1.0)
+    n = int(SR * 0.30)
+    put(x, band(r.normal(size=n), 3500, 9000) * np.linspace(1, 0, n) ** 3, 0.03, 0.20)
+    return inside(x, secs, 2600, 0.10, 5510)
+
+
+def coal_wake(secs=2.4):
+    """Something in the pot draws breath, and catches."""
+    r = np.random.default_rng(5511)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = band(r.normal(size=n), 200, 1600) * np.interp(v, (0, 0.18, 0.24, 0.5, secs), (0, 0.9, 0.1, 0, 0))
+    x = x + _roar(r, secs, 14)[:n] * np.interp(v, (0, 0.20, 0.27, 0.7, secs), (0, 0, 1.0, 0.35, 0)) + 1.6 * np.sin(2 * np.pi * (52 * v - 6 * v * v)) * np.exp(-np.maximum(0, v - 0.22) * 4) * (v > 0.22)
+    put(x, _iron(r, 0.22, 1.2, 0.80), 0.25)
+    return inside(x, secs, 2200, 0.22, 5512)
+
+
+def axe_row(secs=4.0):
+    """An axe that never misses a beat: a blow every 1/2.6 s, the first at 0.23."""
+    r, x = np.random.default_rng(5513), np.zeros(int(SR * (secs + 0.5)))
+    k = 0
+    while 0.231 + k / 2.6 < secs:
+        at = 0.231 + k / 2.6
+        put(x, modes([(172, 1.0, 26), (415, 0.8, 34), (905, 0.5, 48), (1870, 0.25, 70)], 0.35, 1.0, 0.9, int(r.integers(1 << 30))), at, r.uniform(0.85, 1.0))
+        put(x, band(r.normal(size=int(SR * 0.10)), 900, 6000) * np.linspace(1, 0, int(SR * 0.10)) ** 2, at + 0.02, 0.22)
+        k += 1
+    return room(x, 1.2, 2100, 0.34, 5514)[: int(SR * secs)]
+
+
+def tree_down(secs=3.0):
+    """It cracks, it leans, and it is down at 0.95."""
+    r, x = np.random.default_rng(5515), np.zeros(int(SR * secs))
+    for at, g in ((0.0, 1.0), (0.07, 0.7), (0.19, 0.8), (0.26, 0.4)):
+        put(x, modes([(390, 1.0, 60), (930, 0.8, 80), (1900, 0.5, 110)], 0.2, 1.0, 1.2, int(r.integers(1 << 30))), at, 0.55 * g)
+    n = int(SR * 0.85)
+    put(x, band(r.normal(size=n), 300, 3800) * np.linspace(0, 1, n) ** 2.4, 0.12, 1.0)
+    n = int(SR * 0.9)
+    v = np.arange(n) / SR
+    put(x, 2.4 * np.sin(2 * np.pi * (58 * v - 16 * v * v)) * np.exp(-v * 7) + band(r.normal(size=n), 90, 900) * np.exp(-v * 8) * 1.8 + band(r.normal(size=n), 2000, 8000) * np.exp(-v * 3.4) * 0.5, 0.95, 1.0)
+    return room(x, 1.3, 1800, 0.30, 5516)[: int(SR * secs)]
+
+
+def fire_fly(secs=4.0):
+    """A burning thing comes over the fields and passes just above."""
+    r = np.random.default_rng(5517)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    near = np.interp(v, (0, 1.2, 2.6, 3.2, secs), (0.05, 0.16, 0.75, 1.0, 0.25))
+    a, b = _roar(r, secs, 10)[:n], band(r.normal(size=n), 700, 5200)
+    x = (a + 0.55 * b * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * v))) * near
+    put(x, _clatter(r, 1.4, 0.21, 0.9), 2.3, 0.8)
+    pan = np.interp(v, (0, 2.4, secs), (0.35, 0.5, 0.72))
+    return np.stack([x * np.sqrt(1 - pan), x * np.sqrt(pan)], 1)
+
+
+def _dig(secs, seed, low=False):
+    r, x = np.random.default_rng(seed), np.zeros(int(SR * (secs + 0.5)))
+    k = 0
+    while k * 0.52 < secs:
+        n = int(SR * 0.20)
+        put(x, band(r.normal(size=n), 700, 5200) * np.linspace(0.3, 1, n) ** 1.5 * np.interp(np.arange(n), (0, n * 0.92, n), (1, 1, 0)), k * 0.52 + 0.02, r.uniform(0.7, 1.0))
+        put(x, _wood(r, 0.35, 0.8), k * 0.52 + 0.215)
+        n = int(SR * 0.22)
+        put(x, band(r.normal(size=n), 300, 2400) * np.sin(np.pi * np.linspace(0, 1, n)) ** 1.6, k * 0.52 + 0.30, r.uniform(0.35, 0.55))
+        k += 1
+    return x[: int(SR * secs)]
+
+
+def shovel_row(secs=6.24):
+    """A shovelful every 0.52 s: scrape, lift, throw. (loop)"""
+    return room(_dig(secs, 5518), 0.8, 2600, 0.20, 5519)[: int(SR * secs)]
+
+
+def shovel_in(secs=6.24):
+    """The same from my bed: through a wall, and lumps land under the window. (loop)"""
+    r = np.random.default_rng(5520)
+    x = band(_dig(secs, 5518), 60, 700) * 2.4
+    for k in range(int(secs / 0.52)):
+        n = int(SR * 0.12)
+        put(x, band(r.normal(size=n), 70, 520) * np.linspace(1, 0, n) ** 2, k * 0.52 + 0.44, r.uniform(0.6, 1.3))
+    return inside(x, secs, 900, 0.40, 5521)
+
+
+def sieve_pour(secs=3.2):
+    """Water through a hundred holes, until there is nothing left to run. It thins from 1.9 on."""
+    r, x = np.random.default_rng(5522), np.zeros(int(SR * secs))
+    put(x, _pour(r, secs, np.interp(np.arange(len(x)) / SR, (0, 0.5, 1.9, 2.6, secs), (0, 1, 0.9, 0.05, 0))), 0.0)
+    for at in np.cumsum(r.uniform(0.02, 0.06, 90)):
+        if 0.3 < at < 2.7:
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(900, 2300), 0.5), at, 0.35 * (1 if at < 1.9 else 0.5))
+    return room(x, 0.7, 3000, 0.14, 5523)[: int(SR * secs)]
+
+
+def ice_take(secs=2.0):
+    """The cold takes hold: fine cracks running outwards, then one clear note."""
+    r, x = np.random.default_rng(5524), np.zeros(int(SR * secs))
+    for _ in range(95):
+        at = r.uniform(0, 1) ** 0.8 * 0.62
+        put(x, modes([(r.uniform(2600, 6200), 1.0, 130), (r.uniform(1400, 2600), 0.5, 100)], 0.06, 1.0, 0.7, int(r.integers(1 << 30))), at, r.uniform(0.1, 0.6))
+    put(x, modes([(1180, 1.0, 7), (2790, 0.7, 9), (4480, 0.4, 12)], 1.2, 0.7, 0.2, 5525), 0.62)
+    return inside(x, secs, 5200, 0.30, 5526)
+
+
+def crust_snap(secs=1.8):
+    """A step of the ladder breaks at 0.0, three more under it, and everything lands at 0.75."""
+    r, x = np.random.default_rng(5527), np.zeros(int(SR * secs))
+    for at, g in ((0.004, 1.6), (0.16, 1.1), (0.27, 1.2), (0.36, 0.9)):
+        put(x, _crust(r, g), at)
+    n = int(SR * 0.35)
+    v = np.arange(n) / SR
+    put(x, 1.9 * np.sin(2 * np.pi * (74 * v - 40 * v * v)) * np.exp(-v * 12) + band(r.normal(size=n), 200, 2600) * np.exp(-v * 13), 0.75)
+    put(x, _clatter(r, 0.75, 0.13, 0.8), 0.76, 0.8), put(x, _iron(r, 0.7, 0.9, 0.95), 0.80)
+    return room(x, 0.8, 2400, 0.20, 5528)[: int(SR * secs)]
+
+
+def crust_steps(secs=6.0):
+    """It climbs: wood on wood, and the step under it complains. (loop)"""
+    r, x = np.random.default_rng(5529), np.zeros(int(SR * secs))
+    for k in range(int(secs / 0.5)):
+        put(x, _wood(r, 0.6, r.uniform(0.7, 0.95)), 0.5 * k + 0.02), put(x, _crust(r, 0.45), 0.5 * k + 0.05), put(x, _wood(r, 0.3, 1.5), 0.5 * k + 0.24)
+    return room(x, 0.7, 2600, 0.16, 5530)[: int(SR * secs)]
+
+
+def burn_run(secs=4.0):
+    """It runs in circles, all on fire. Once round in 0.87 s."""
+    r = np.random.default_rng(5531)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = _roar(r, secs, 26)[:n] + 0.9 * _clatter(r, secs, 0.147, 0.9)[:n]
+    p = 0.5 + 0.34 * np.cos(7.2 * v + 0.9)
+    y = np.stack([x * np.sqrt(p), x * np.sqrt(1 - p)], 1) * (0.72 + 0.28 * np.sin(7.2 * v + 0.9))[:, None]
+    return y
+
+
+def rake_glass(secs=1.6):
+    """Knuckles of wood on an upstairs window, at 0, .32 and .64."""
+    r, x = np.random.default_rng(5532), np.zeros(int(SR * secs))
+    for at, g in ((0.004, 0.9), (0.324, 0.95), (0.644, 1.0)):
+        put(x, modes([(188, 1.0, 26), (640, 0.9, 30), (1720, 0.7, 34), (3150, 0.45, 40)], 0.5, 1.0, 0.8, int(r.integers(1 << 30))), at, g)
+        for q in range(5):                                      # the pane shivers in its frame
+            put(x, modes([(2400, 1.0, 90), (4100, 0.6, 120)], 0.08, 0.10, 0.4, int(r.integers(1 << 30))), at + 0.03 + 0.022 * q, 1 - 0.18 * q)
+    return inside(x, secs, 2100, 0.42, 5533)
+
+
+def pot_tilt(secs=0.9):
+    """The head turns on its post."""
+    r, x = np.random.default_rng(5534), np.zeros(int(SR * secs))
+    put(x, _creak(r, 0.22, 330), 0.0, 1.0), put(x, _iron(r, 0.22, 0.6, 0.86), 0.20)
+    return inside(x, secs, 2000, 0.30, 5535)
+
+
+def kratt_come(secs=2.1):
+    """Over the board of the bed and at me: wood, straw, and a fire that opens. Silence at 1.6."""
+    r = np.random.default_rng(5536)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = _roar(r, secs, 30)[:n] * np.interp(v, (0, 0.10, 0.6, 1.5, 1.62, secs), (0, 0.25, 0.8, 1.7, 0, 0))
+    put(x, _clatter(r, 1.5, 0.12, 1.0), 0.08, 1.0)
+    x = x + 1.6 * np.sin(2 * np.pi * (44 * v + 11 * v * v)) * np.interp(v, (0, 0.3, 1.5, 1.62, secs), (0, 0.5, 1.3, 0, 0))
+    return inside(np.tanh(x * 0.8), secs, 2600, 0.20, 5537) * np.interp(v, (0, 1.60, 1.66, secs), (1, 1, 0, 0))[:, None]
+
+
+KRATTSET = dict(rake_tap=(rake_tap, 0.60), pot_set=(pot_set, 0.80), broom_in=(broom_in, 0.70), rake_in=(rake_in, 0.75), snow_drop=(snow_drop, 0.60), coal_wake=(coal_wake, 0.85), axe_row=(axe_row, 0.80), tree_down=(tree_down, 0.85),
+                fire_fly=(fire_fly, 0.85), shovel_row=(shovel_row, 0.70), shovel_in=(shovel_in, 0.60), sieve_pour=(sieve_pour, 0.60), ice_take=(ice_take, 0.70), crust_snap=(crust_snap, 0.85), crust_steps=(crust_steps, 0.65), burn_run=(burn_run, 0.85),
+                rake_glass=(rake_glass, 0.80), pot_tilt=(pot_tilt, 0.60), kratt_come=(kratt_come, 0.95))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

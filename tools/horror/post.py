@@ -645,6 +645,27 @@ def khlong(a):
     return grain(vignette(a + np.array([0.003, 0.009, 0.014]), 0.42), 0.027, 9)
 
 
+def rehe(a):
+    """EP55: blue frost, white snow. The only warm thing for miles is what looks out of the pot."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    red = np.clip(glow[..., :1] - glow[..., 2:3], 0, 1)
+    a = a + 0.16 * np.clip(glow - 0.50, 0, 1) * np.array([0.84, 0.95, 1.06]) + 0.34 * red * np.array([1.0, 0.24, 0.05])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    fire = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.04) * 1.9 - 0.75, 0, 1) * np.clip(hi * 5 - 0.6, 0, 1)
+    m = np.clip(lum * 1.45, 0, 1)
+    tone = np.array([0.82, 0.96, 1.18]) * (1 - m) + np.array([0.97, 1.00, 1.05]) * m
+    a = (lum + (a - lum) * (0.86 + 0.40 * fire)) * (tone * (1 - fire) + fire)
+    a = np.clip(a, 0, None)
+    a = a + 0.20 * (a - 0.40) * np.clip(1 - np.abs(a - 0.42) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.006, 0.013]), 0.40), 0.026, 9)
+
+
 def ulua(a):
     """EP54: one lantern on old lime. Whatever is drawn is black, whatever is sea is blue."""
     small = a[::8, ::8]

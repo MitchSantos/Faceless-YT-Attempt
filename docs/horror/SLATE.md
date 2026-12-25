@@ -731,3 +731,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "So look at it. What is it missing?" The viewer knows the answer. In the last half second one drawn wave moves. Back to: My prisoner drew a ship on her wall.
 - **Colour rule**: whatever is drawn is black, on lime plaster in lantern light. Blue is the sea, and her.
 - **Comment question**: tell him what his ship is missing.
+
+## 55 It Does Everything I Say. I've Run Out of Things to Say (story card, decision)
+
+- **Folklore**: the kratt of Estonia. A servant put together from hay or old household tools; its master brings it to life with three drops of blood, traditionally in a bargain with the devil. It fetches treasure for its master, flies as a fiery tail across the night sky, and must always be kept at work, or it turns on the one who made it. People got rid of it with a job that cannot be done, such as a ladder made of bread, and it caught fire. Sources (read as search summaries only; the pages themselves could not be opened from here): https://en.wikipedia.org/wiki/Kratt, https://en.wikipedia.org/wiki/Estonian_folklore, https://balticguide.ee/en/?p=159534, https://www.folklore.ee/rl/folkte/myte3/vh20.pdf
+- **Ours**: the bed board it waits at, the forest that is gone in one night, the barn full of other people's sacks, the shoveled yard, the sieve that holds water because everything freezes, and the ending: the fire toasts the bread, so the ladder holds.
+- **Handled with care**: the devil is neither shown nor named. The farm names on the sacks (Mäe, Oru, Niidu, Soo, Kase) are ordinary landscape words, not real families.
+- **No gore**: three red drops in the snow, nobody is seen getting hurt; both wrong answers end in black before it arrives.
+- **Hook**: "It does everything I say. The trouble is, I've run out of things to say."
+- **Choice 1**: take the night off (wrong: no work means it starts on you) or shovel the snow (right: it is still snowing).
+- **Choice 2**: fetch water in a sieve (wrong) or build a ladder of bread (right).
+- **Fair clues**: snow falls outside during the first question; the water has frozen in the cup just before the second; the ladder leans on the narrator's own wall; the ladder lies toasted beside the black ring.
+- **The loop**: "What is my work?" "Quick. Give me a job that never ends." Same view from the same pillow as the first picture.
+- **Colour rule**: blue night and white snow; red belongs only to its fire and the three drops.
+- **Comment question**: which job never ends?
