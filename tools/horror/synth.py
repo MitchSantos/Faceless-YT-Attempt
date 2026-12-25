@@ -4222,11 +4222,176 @@ BOTOSET = dict(fole=(fole, 0.75), forro=(forro, 0.80), party_feet=(party_feet, 0
                hat_alive=(hat_alive, 0.80), ray_leap=(ray_leap, 0.90), hole_blow=(hole_blow, 0.85), hole_shut=(hole_shut, 0.60), pier_step=(pier_step, 0.80), dorso_roll=(dorso_roll, 0.75), box_run=(box_run, 0.75))
 
 
+# ---------------------------------------------------------------- EP61: the early one
+PLOW_TURN = 116.66 / 61                                          # one turn of the light on the roof
+
+
+def _plow(r, n, near=1.0):
+    """The big diesel and the blade that scrapes over ice."""
+    t = np.arange(n) / SR
+    e = _diesel(r, n, 17.0, 1)
+    rub = 0.55 + 0.45 * np.interp(t, np.arange(int(n / SR) * 4 + 6) / 4, r.uniform(0, 1, int(n / SR) * 4 + 6))
+    x = 1.1 * band(e, 40, 240) + 0.34 * near * band(e, 240, 1500) + 0.30 * near * band(r.normal(size=n), 420, 2600) * rub ** 2
+    return x + 0.10 * near * band(r.normal(size=n), 2600, 7200) * rub ** 4
+
+
+def plow_far(secs=10.4):
+    return wide(lambda r: loop(band(_plow(r, int(SR * secs), 0.35), 45, 620), 0.37), (6101, 6102))
+
+
+def plow_pass(secs=4.2):
+    """It comes along the road and throws up a wave of snow."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 1.2, 2.9, 3.6, secs), (0.10, 0.26, 0.95, 1.0, 0.45)) ** 1.3
+    def one(r):
+        return _plow(r, n) * g + 0.55 * band(r.normal(size=n), 500, 5200) * np.interp(t, (0, 1.9, 3.1, 3.5, secs), (0, 0.05, 0.75, 1.0, 0.25)) ** 2
+    return wide(one, (6103, 6104))
+
+
+def plow_stop(secs=2.4):
+    """It stands in front of the house, shakes, and is switched off (1.05)."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    def one(r):
+        x = _plow(r, n, 0.5) * np.interp(t, (0, 0.10, 0.85, 1.05, 1.22, secs), (0.0, 0.75, 0.9, 0.8, 0.0, 0.0))
+        for k, (at, g) in enumerate(((1.10, 1.0), (1.21, 0.75), (1.36, 0.5))):
+            put(x, modes([(58, 1.0, 16), (97, 0.7, 20), (188, 0.3, 30)], 0.4, 1.0, 0.1, 6110 + k), at, 1.5 * g)
+        put(x, band(r.normal(size=int(SR * 0.5)), 1500, 6500) * np.exp(-np.arange(int(SR * 0.5)) / SR * 9), 1.52, 0.30)      # the air brake
+        return band(x, 40, 2400)
+    return wide(one, (6105, 6106))
+
+
+def _stomp(seed, force=1.0):
+    """A heavy winter boot on a mat on boards, and the snow that jumps off it."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * 0.62))
+    put(x, modes([(66, 1.0, 15), (112, 0.95, 19), (203, 0.6, 27), (371, 0.30, 38), (690, 0.12, 60)], 0.5, 1.0, 0.30, seed), 0.0, 1.0)
+    n = int(SR * 0.16)
+    put(x, band(r.normal(size=n), 160, 1500) * np.exp(-np.arange(n) / SR * 42), 0.0, 3.2)
+    for _ in range(26):
+        m = int(SR * r.uniform(0.003, 0.012))
+        put(x, band(r.normal(size=m + 60), 900, 6000)[:m] * np.linspace(1, 0, m) ** 2, r.uniform(0.02, 0.30) ** 1.2, r.uniform(0.3, 1.2))
+    return force * x
+
+
+def stomp_two(secs=1.5):
+    x = np.zeros(int(SR * secs))
+    put(x, _stomp(6121), 0.02), put(x, _stomp(6122, 0.92), 0.34)
+    return inside(x, secs, 2600, 0.24, 6123)
+
+
+def stomp_far(secs=1.5):
+    """The same through a closed door."""
+    y = stomp_two(secs)
+    return np.stack([band(y[:, k], 40, 620) for k in (0, 1)], 1)
+
+
+def boots_in(secs=2.4):
+    """In over the sill: one boot on the mat (0.42), the other (1.02), crumbs of snow."""
+    x = np.zeros(int(SR * secs))
+    r = np.random.default_rng(6124)
+    put(x, _stomp(6125, 0.8), 0.42), put(x, _stomp(6126, 0.75), 1.02)
+    for at in (0.55, 1.16):
+        for _ in range(22):
+            m = int(SR * r.uniform(0.004, 0.014))
+            put(x, band(r.normal(size=m + 60), 700, 4200)[:m] * np.linspace(1, 0, m) ** 2, at + r.exponential(0.16), r.uniform(0.3, 1.4))
+    return inside(x, secs, 3000, 0.22, 6127)
+
+
+def tv_low(secs=12.4):
+    """A quiet film about animals, two rooms away in your head: strings, wind, a man who murmurs."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r0 = np.random.default_rng(6130)
+    e, at = np.zeros(n), 0.5
+    while at < secs - 0.6:                                      # syllables, with pauses for breath
+        for _ in range(int(r0.integers(6, 13))):
+            m = int(SR * r0.uniform(0.10, 0.20))
+            put(e, np.sin(np.pi * np.linspace(0, 1, m)) ** 0.8, at, r0.uniform(0.5, 1.0))
+            at += r0.uniform(0.13, 0.20)
+        at += r0.uniform(0.7, 1.7)
+    f = 104 * (1 + 0.07 * np.sin(2 * np.pi * 0.31 * t) + 0.04 * np.sin(2 * np.pi * 1.7 * t))
+    ph = np.cumsum(f) / SR
+    buzz = 2 * (ph % 1) - 1
+    man = band(buzz, 180, 560) * e
+    def one(r):
+        p = sum(g * np.sin(2 * np.pi * q * t * (1 + 0.0006 * r.normal()) + r.uniform(0, 6)) * (0.6 + 0.4 * np.sin(2 * np.pi * t / secs * k + r.uniform(0, 6))) for q, g, k in ((196, 0.5, 1), (246.9, 0.4, 2), (293.7, 0.4, 1), (392, 0.18, 3)))
+        return loop(0.16 * p + 0.55 * man + 0.30 * band(r.normal(size=n), 240, 1100) * (0.5 + 0.5 * np.sin(2 * np.pi * t / secs * 2 + 1)) ** 2, 0.37)
+    return wide(one, (6131, 6132))
+
+
+def house_snow(secs=14.4):
+    """A wooden house in deep snow: hardly anything. The fridge, a beam that settles."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    def one(r):
+        x = 0.8 * band(r.normal(size=n), 45, 210) + 0.05 * band(r.normal(size=n), 400, 1800) + 0.050 * np.sin(2 * np.pi * 50 * t) + 0.030 * np.sin(2 * np.pi * 100 * t + 1) + 0.012 * np.sin(2 * np.pi * 150 * t)
+        for _ in range(3):
+            put(x, _wood(r, 1.0, r.uniform(0.6, 1.0), 0.25), r.uniform(0.8, secs - 1.2), 0.10 * r.uniform(0.4, 1.0))
+        return loop(x, 0.37)
+    return wide(one, (6133, 6134))
+
+
+def cushion(secs=2.0):
+    """Somebody heavy sits down, and nobody is there: cloth, a tired spring, the frame takes the weight."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(6140)
+    x = 2.4 * band(r.normal(size=n), 220, 1500) * np.interp(t, (0, 0.10, 0.45, 0.9, secs), (0, 0.55, 0.80, 0.10, 0)) ** 1.4
+    put(x, _creak(r, 0.75, 128), 0.12, 0.55)
+    put(x, modes([(61, 1.0, 9), (94, 0.6, 12), (171, 0.3, 20)], 0.8, 1.0, 0.0, 6141), 0.42, 1.3)
+    f = 212 - 60 * np.clip((t - 0.3) / 0.8, 0, 1)
+    x += 0.16 * np.sin(2 * np.pi * np.cumsum(f) / SR + 1.6 * np.sin(2 * np.pi * 9 * t)) * np.interp(t, (0, 0.30, 0.42, 1.0, secs), (0, 0, 1, 0, 0))
+    return inside(x, secs, 2600, 0.18, 6142)
+
+
+def cold_door(secs=3.0):
+    """The latch (0.02), the rubber lets go (0.13), the hinge, and the cold comes in."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(6150)
+    x = np.zeros(n)
+    put(x, modes([(1180, 1.0, 44), (2260, 0.7, 60), (3710, 0.3, 80), (410, 0.5, 40)], 0.25, 0.8, 0.5, 6151), 0.02)
+    m = int(SR * 0.22)
+    put(x, band(r.normal(size=m), 140, 900) * np.sin(np.pi * np.linspace(0, 1, m)) ** 0.7, 0.10, 3.0)
+    put(x, _creak(r, 0.85, 236), 0.26, 0.42)
+    y = inside(x, secs, 3200, 0.20, 6152)
+    air = np.interp(t, (0, 0.22, 0.75, 1.5, secs), (0, 0, 1.0, 0.62, 0.42))
+    return y + np.stack([0.95 * air * band(np.random.default_rng(q).normal(size=n), 150, 1700) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.7 * t + q)) for q in (1, 2)], 1)
+
+
+def tv_off(secs=1.3):
+    """A click, the picture falls together, a crackle on the glass."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(6160)
+    x = np.zeros(n)
+    put(x, modes([(640, 1.0, 60), (1490, 0.8, 80), (2950, 0.5, 110)], 0.2, 1.0, 0.6, 6161), 0.02)
+    f = 180 + 2600 * np.exp(-np.clip(t - 0.04, 0, 9) * 8.5)
+    x += 0.42 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-np.clip(t - 0.04, 0, 9) * 6.0) * (t > 0.04)
+    for _ in range(40):
+        put(x, band(r.normal(size=260), 2500, 9000) * np.linspace(1, 0, 260), 0.08 + r.exponential(0.16), 0.5 * r.random())
+    return inside(x, secs, 4200, 0.16, 6162)
+
+
+def beacon(secs=5 * PLOW_TURN):
+    """The orange light goes over the ceiling twice a turn: air more than sound. Loudest at 0, 0.96, 1.91 …"""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.cos(2 * np.pi * t / PLOW_TURN) ** 2
+    return wide(lambda r: g ** 3 * (band(r.normal(size=n), 90, 420) * 1.5 + 0.10 * np.sin(2 * np.pi * 82.4 * t) + 0.07 * np.sin(2 * np.pi * 123.5 * t + r.uniform(0, 6))), (6170, 6171))
+
+
+VARDESET = dict(plow_far=(plow_far, 0.55), plow_pass=(plow_pass, 0.85), plow_stop=(plow_stop, 0.75), stomp_two=(stomp_two, 0.85), stomp_far=(stomp_far, 0.75), boots_in=(boots_in, 0.75), tv_low=(tv_low, 0.45),
+                house_snow=(house_snow, 0.40), cushion=(cushion, 0.75), cold_door=(cold_door, 0.75), tv_off=(tv_off, 0.70), beacon=(beacon, 0.50))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

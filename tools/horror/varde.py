@@ -108,7 +108,7 @@ def reflex(name, base, bands, axis="Z", away=False):
         ln(old, mx.inputs[6])
     else:
         mx.inputs[6].default_value = (*base, 1)
-    mx.inputs[7].default_value = (0.30, 0.32, 0.34, 1)
+    mx.inputs[7].default_value = (0.150, 0.162, 0.175, 1)
     ln(tot, mx.inputs[0]), ln(mx.outputs[2], p.inputs["Base Color"])
     k = N_("ShaderNodeMath")
     k.operation = "MULTIPLY"
@@ -119,13 +119,13 @@ def reflex(name, base, bands, axis="Z", away=False):
     return m, k.inputs[1], p.inputs["Emission Color"]
 
 
-def stripes(name, cols, period, axis="X", bump=0.5, wob=0.004):
+def stripes(name, cols, period, axis="X", bump=0.5, wob=0.004, on="Object"):
     """Woven stripes of several colours: the rag rug, the pyjamas."""
     m = D.mat(name, cols[0], 0.95, tuple(q * 0.8 for q in cols[0]), 160, bump)
     nt, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
     N_, ln = nt.nodes.new, nt.links.new
     tc, sp, no, a1, a2, fr, rp = (N_("ShaderNode" + k) for k in ("TexCoord", "SeparateXYZ", "TexNoise", "Math", "Math", "Math", "ValToRGB"))
-    ln(tc.outputs["Object"], sp.inputs[0]), ln(tc.outputs["Object"], no.inputs["Vector"])
+    ln(tc.outputs[on], sp.inputs[0]), ln(tc.outputs[on], no.inputs["Vector"])
     no.inputs["Scale"].default_value = 14.0
     a1.operation, a2.operation, fr.operation = "MULTIPLY_ADD", "DIVIDE", "FRACT"
     ln(no.outputs["Fac"], a1.inputs[0])
@@ -161,27 +161,55 @@ def starcloth(name, size=0.22):
     return m
 
 
+def printed(name, file, glow=None):
+    """A picture on a surface with uv. glow: it shines (a screen); returns material, strength, the x offset."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+    tc, mp, im = (nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "Mapping", "TexImage"))
+    im.image = bpy.data.images.load(str(Path(FONT).parents[1] / "horror" / file), check_existing=True)
+    nt.links.new(tc.outputs["UV"], mp.inputs[0]), nt.links.new(mp.outputs[0], im.inputs[0])
+    p.inputs["Roughness"].default_value = 0.8 if glow is None else 0.3
+    if glow is None:
+        nt.links.new(im.outputs[0], p.inputs["Base Color"])
+        return m, None, None
+    p.inputs["Base Color"].default_value = (0.01, 0.01, 0.012, 1)
+    nt.links.new(im.outputs[0], p.inputs["Emission Color"])
+    p.inputs["Emission Strength"].default_value = glow
+    return m, p.inputs["Emission Strength"], mp.inputs["Location"]
+
+
+def leaflet(name, P, UV, m, par):
+    """One quad with a picture: four corners, four uv."""
+    o = E.solid(name, P, [(0, 1, 2, 3)], m, par, False)
+    L = o.data.uv_layers.new(name="uv")
+    for i in range(4):
+        L.data[i].uv = UV[i]
+    return o
+
+
 def mats():
     m = dict(KH.mats())
     m.update(CN.mats())
     n = D.mat
     pane, m["paneE"], m["paneC"] = icepane()
     blue, m["digE"] = V.emit("v_dig", (0.36, 0.70, 1.0), 2.2)
-    scr, m["tvE"] = V.emit("v_tv", (0.52, 0.74, 1.0), 1.6)
+    scr, m["tvE"], m["tvX"] = printed("v_tv", "varde_tv.jpg", 1.6)
+    note, _, _ = printed("v_note", "varde_note.jpg")
     coat, r1, c1 = reflex("v_coat", (0.030, 0.042, 0.064), ((0.930, 0.972), (1.090, 1.132)))
     arm, r2, c2 = reflex("v_coata", (0.030, 0.042, 0.064), ((0.125, 0.168),), away=True)
     m.update(
-        coat_=coat, coata=arm, pane=pane, dig=blue, tvs=scr, skind=RU.skin("v_dad", (0.560, 0.350, 0.260), (0.480, 0.275, 0.200), 0.055, 0.05, 0.10) if False else n("v_dad", (0.500, 0.305, 0.222), 0.5, (0.430, 0.240, 0.172), 26, 0.06),
+        coat_=coat, coata=arm, pane=pane, dig=blue, tvs=scr, note=note, skind=n("v_dad", (0.520, 0.300, 0.212), 0.5, (0.455, 0.238, 0.166), 26, 0.06),
         wallp=paneled("v_wall", (0.235, 0.300, 0.350)), ceil=paneled("v_ceil", (0.520, 0.550, 0.570)), trim=paneled("v_trim", (0.560, 0.590, 0.610)), doorp=paneled("v_door", (0.070, 0.135, 0.200)),
         dark_=n("v_core", (0.020, 0.022, 0.026), 0.95), floor_=Q.gloss(n("v_floor", (0.330, 0.255, 0.185), 0.5, (0.235, 0.175, 0.122), 7, 0.10), 0.42, 0.35),
         couch=n("v_couch", (0.120, 0.155, 0.195), 1.0, (0.085, 0.112, 0.145), 260, 0.35), couchd=n("v_couchd", (0.085, 0.112, 0.145), 1.0, (0.062, 0.082, 0.108), 260, 0.35),
         rug=stripes("v_rug", ((0.36, 0.42, 0.48), (0.055, 0.085, 0.150), (0.44, 0.47, 0.50), (0.110, 0.190, 0.280), (0.040, 0.050, 0.070), (0.36, 0.42, 0.48), (0.150, 0.170, 0.190)), 0.30, "X", 0.9, 0.02),
-        pyj=stripes("v_pyj", ((0.50, 0.55, 0.60), (0.50, 0.55, 0.60), (0.070, 0.130, 0.260)), 0.030, "X", 0.10), knit=starcloth("v_knit"), sock=n("v_sock", (0.440, 0.450, 0.450), 1.0, (0.330, 0.340, 0.345), 330, 0.5),
+        pyj=stripes("v_pyj", ((0.50, 0.55, 0.60), (0.50, 0.55, 0.60), (0.070, 0.130, 0.260)), 0.030, "X", 0.10), pyja=stripes("v_pyja", ((0.50, 0.55, 0.60), (0.50, 0.55, 0.60), (0.070, 0.130, 0.260)), 1 / 11, "X", 0.10, 0.012, "UV"), knit=starcloth("v_knit"), sock=n("v_sock", (0.440, 0.450, 0.450), 1.0, (0.330, 0.340, 0.345), 330, 0.5),
         mat_=n("v_mat", (0.060, 0.055, 0.050), 1.0, (0.030, 0.028, 0.026), 420, 0.9), stove=Q.gloss(n("v_stove", (0.022, 0.023, 0.026), 0.5, (0.034, 0.034, 0.036), 40, 0.25), 0.42, 0.4), steel=BI._metal(n("v_steel", (0.55, 0.56, 0.58), 0.30, (0.45, 0.46, 0.48), 60, 0.05), 1.0),
         house_=paneled("v_house", (0.110, 0.150, 0.190)), sno=n("v_sno", (0.80, 0.85, 0.93), 0.80, (0.70, 0.77, 0.88), 60, 0.25), snoy=n("v_snoy", (0.62, 0.70, 0.84), 0.85, (0.52, 0.61, 0.78), 2.4, 0.30),
-        beanie=n("v_beanie", (0.040, 0.070, 0.110), 1.0, (0.026, 0.046, 0.076), 330, 0.6), work=n("v_work", (0.046, 0.050, 0.058), 0.9, (0.034, 0.038, 0.044), 210, 0.18), bootr=Q.gloss(n("v_boot", (0.030, 0.027, 0.025), 0.5, (0.022, 0.020, 0.018), 60, 0.12), 0.45, 0.35),
-        hairb=n("v_hairb", (0.105, 0.066, 0.038), 0.6, (0.070, 0.043, 0.024), 90), parka=n("v_parka", (0.060, 0.170, 0.330), 0.8, (0.045, 0.130, 0.260), 60, 0.2), mount=n("v_mount", (0.050, 0.078, 0.125), 1.0), fjord=Q.gloss(n("v_fjord", (0.006, 0.012, 0.022), 0.3), 0.20, 0.5),
-        planter=n("v_pot", (0.42, 0.46, 0.50), 0.6), leafd=n("v_leafd", (0.030, 0.075, 0.050), 0.8), boyskin=n("v_boy", (0.560, 0.370, 0.285), 0.5, (0.500, 0.310, 0.230), 26, 0.06), blackb=Q.gloss(n("v_black", (0.010, 0.011, 0.013), 0.4), 0.35, 0.5),
+        sweat=n("v_sweat", (0.330, 0.370, 0.410), 1.0, (0.240, 0.275, 0.310), 330, 0.5), jeans=n("v_jeans", (0.045, 0.075, 0.130), 0.95, (0.032, 0.056, 0.100), 260, 0.2), hairm=n("v_hairm", (0.230, 0.150, 0.085), 0.55, (0.160, 0.100, 0.055), 90), halsw=n("v_hals", (0.120, 0.140, 0.165), 1.0, (0.080, 0.096, 0.116), 330, 0.6), beanie=n("v_beanie", (0.040, 0.070, 0.110), 1.0, (0.026, 0.046, 0.076), 330, 0.6), work=n("v_work", (0.046, 0.050, 0.058), 0.9, (0.034, 0.038, 0.044), 210, 0.18), bootr=Q.gloss(n("v_boot", (0.030, 0.027, 0.025), 0.5, (0.022, 0.020, 0.018), 60, 0.12), 0.45, 0.35),
+        hairb=n("v_hairb", (0.150, 0.082, 0.042), 0.6, (0.095, 0.052, 0.027), 90), parka=n("v_parka", (0.060, 0.170, 0.330), 0.8, (0.045, 0.130, 0.260), 60, 0.2), mount=n("v_mount", (0.050, 0.078, 0.125), 1.0), fjord=Q.gloss(n("v_fjord", (0.006, 0.012, 0.022), 0.3), 0.20, 0.5),
+        icek=Q.gloss(n("v_icek", (0.42, 0.56, 0.70), 0.12), 0.08, 0.6), planter=n("v_pot", (0.42, 0.46, 0.50), 0.6), leafd=n("v_leafd", (0.030, 0.075, 0.050), 0.8), boyskin=n("v_boy", (0.560, 0.370, 0.285), 0.5, (0.500, 0.310, 0.230), 26, 0.06), blackb=Q.gloss(n("v_black", (0.010, 0.011, 0.013), 0.4), 0.35, 0.5),
     )
     m["tape"], m["tapeC"] = (r1, r2), (c1, c2)
     return m
@@ -324,7 +352,7 @@ class Stue:
         for s, a in ((-1, WY0 - 0.02), (1, WY1 + 0.02)):
             q = H.empty("v_curt", r)
             q.matrix_local = tr((XF + 0.10, a, 0)) @ rot(PI / 2, 4, "Z")
-            BL.curtain("v_curtain", -0.16, 0.16, 0.0, WZ0 - 0.16, WZ1 + 0.16, m["knit"] if False else m["trim"], q)
+            BL.curtain("v_curtain", -0.16, 0.16, 0.0, WZ0 - 0.16, WZ1 + 0.16, m["trim"], q)
         D.tube("v_rod", [V3((XF + 0.10, WY0 - 0.30, WZ1 + 0.17)), V3((XF + 0.10, (WY0 + WY1) / 2, WZ1 + 0.17)), V3((XF + 0.10, WY1 + 0.30, WZ1 + 0.17))], 0.010, m["steel"], r)
         lathe("v_pot", [(0.001, 0.0), (0.045, 0.0), (0.060, 0.09), (0.064, 0.10), (0.058, 0.10), (0.054, 0.085), (0.001, 0.085)], m["planter"], r, (XF + 0.085, 1.30, WZ0 + 0.002))
         D.tuft(random.Random(4), m["leafd"], 26, 0.20, 0.6)
@@ -352,6 +380,10 @@ class Stue:
         for s in (-1, 1):
             bx("v_plate", (s * 0.028, DW - 0.075, 1.00), (0.008, 0.044, 0.235), m["steel"], f, 0.004)
             D.tube("v_keyh", [V3((s * 0.030, DW - 0.075, 0.935)), V3((s * 0.034, DW - 0.075, 0.935))], 0.009, m["blackb"], f)
+        self.note = leaflet("v_note", [(0.0460 + 0.003 * b, 0.310 + a * 0.155, 0.800 + b * 0.116 + 0.004 * a) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ((0, 0), (1, 0), (1, 1), (0, 1)), m["note"], f)
+        self.note.visible_shadow = False
+        for a in (-1, 1):
+            bx("v_tapen", (0.0496, 0.310 + a * 0.130, 0.913), (0.0008, 0.052, 0.020), m["trim"], f, 0.0)
         self.handle = h = H.empty("v_handle", f)
         for s in (-1, 1):
             D.tube("v_hand", [V3((s * 0.030, 0, 0)), V3((s * 0.066, 0, 0)), V3((s * 0.076, -0.012, 0)), V3((s * 0.076, -0.060, 0.0)), V3((s * 0.074, -0.118, 0.002))], 0.0095, m["steel"], h)
@@ -365,7 +397,7 @@ class Stue:
         for x in (-0.62, 0.0, 0.62):
             bx("v_benchd", (TV.x + x, Y0 + 0.443, 0.26), (0.58, 0.012, 0.28), m["ceil"], r, 0.006)
         bx("v_tvb", (TV.x, TV.y - 0.030, TV.z), (1.12, 0.050, 0.650), m["blackb"], r, 0.012), bx("v_tvf", (TV.x, TV.y - 0.06, 0.55), (0.30, 0.20, 0.24), m["blackb"], r, 0.01)
-        self.screen = bx("v_tvs", (TV.x, TV.y - 0.003, TV.z), (1.075, 0.006, 0.605), m["tvs"], r, 0.0)
+        self.screen = leaflet("v_tvs", [(TV.x + a * 0.5375, TV.y + 0.0004, TV.z + b * 0.3025) for a, b in ((1, -1), (-1, -1), (-1, 1), (1, 1))], ((0, 0), (1 / 3, 0), (1 / 3, 1), (0, 1)), m["tvs"], r)
         self.tv = BZ.lamp("v_tvl", "AREA", (0.42, 0.66, 1.0), 0.0, 0.9)
         self.tv.matrix_world = tr((TV.x, TV.y + 0.03, TV.z)) @ V3((0, 1, 0.02)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
         self._couch(m, r), self._hall(m, r)
@@ -484,25 +516,69 @@ class Stue:
             o.data.energy = 5200 * max(0, 1 - abs(q)) ** 0.7
         fl = tvlight(t)
         self.tv.data.energy = 34 * tv * fl
-        m["tvE"].inputs["Emission Strength"].default_value = 1.5 * tv * fl + 0.004
+        m["tvE"].default_value = 0.85 * tv * fl + 0.004
+        m["tvX"].default_value[0] = (film(t) % 3) / 3
         c = V3((0.42, 0.66, 1.0)).lerp(V3((0.62, 0.80, 1.0)), 0.5 + 0.5 * S(0.7 * t))
         self.tv.data.color = tuple(c)
         for s, (k, x, y) in zip(self.seat, dents):
             s.dent(k, x, y)
 
 
-def tvlight(t):
-    """The pictures change: brighter and darker, in steps with soft edges, never a flash."""
+def _film():
     r = random.Random(7)
     cut, lev = [0.0], [1.0]
     while cut[-1] < 200:
         cut.append(cut[-1] + r.uniform(1.1, 3.2)), lev.append(r.uniform(0.72, 1.18))
-    i = max(k for k, c in enumerate(cut) if c <= t)
+    return cut, lev
+
+
+CUT, LEV = _film()
+
+
+def film(t):
+    """Which picture of the film is on."""
+    return max(k for k, c in enumerate(CUT) if c <= max(0.0, t))
+
+
+def tvlight(t):
+    """The pictures change: brighter and darker, in steps with soft edges, never a flash."""
+    t = max(0.0, t)
+    cut, lev = CUT, LEV
+    i = film(t)
     u = min(1.0, (t - cut[i]) / 0.16)
     return (lev[i - 1] if i else lev[0]) * (1 - u) + lev[i] * u + 0.04 * S(5.3 * t)
 
 
 # ---------------------------------------------------------------- Dad
+def crust(name, mt, par, onto, xs, ys, mask, thick, seed, step=0.0026, f=46.0):
+    """Snow that lies on something: its upper side copies the cloth below and gets thicker towards the middle. mask(x, y, noise) > 0 where there is snow. onto None: flat ground."""
+    from mathutils.bvhtree import BVHTree
+    nx, ny = int((xs[1] - xs[0]) / step) + 1, int((ys[1] - ys[0]) / step) + 1
+    X_, Y_ = np.meshgrid(np.linspace(*xs, nx), np.linspace(*ys, ny))
+    x, y = X_.ravel(), Y_.ravel()
+    k = mask(x, y, V.nz(x, y, f, seed) + 0.45 * V.nz(x, y, f * 2.7, seed + 5))
+    z = np.zeros(len(x))
+    if onto is not None:
+        bpy.context.view_layer.update()
+        R, tab = par.matrix_world.inverted(), []
+        for o in onto:
+            M = R @ o.matrix_world
+            tab.append(BVHTree.FromPolygons([M @ v.co for v in o.data.vertices], [tuple(p.vertices) for p in o.data.polygons]))
+        for i in range(len(x)):
+            h = [q[0].z for q in (b.ray_cast(V3((x[i], y[i], 3.0)), V3((0, 0, -1))) for b in tab) if q[0] is not None]
+            if h:
+                z[i] = max(h)
+            else:
+                z[i], k[i] = np.nan, -1.0
+        lost = np.isnan(z)
+        z[lost] = np.nanmin(z) - 0.02
+    up = thick * np.sqrt(np.clip(k, 0, 1)) * (1 + 0.30 * V.nz(x, y, f * 1.6, seed + 11)) + 0.0011 * V.nz(x, y, 300.0, seed + 3) * (k > 0.1)
+    z = z + np.where(k > 0, up, np.maximum(k, -0.5) * 0.010 - 0.0004)
+    K = k.reshape(ny, nx) > 0
+    F = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1) if K[max(0, j - 1):j + 3, max(0, i - 1):i + 3].any()]
+    return E.solid(name, np.stack([x, y, z], 1), F, mt, par, True)
+
+
 class Far:
     """Dad: a big man in a dark work jacket with reflecting tape, a knitted hat. pose(M, face, snow, tape, **pose keywords); sit(M)."""
 
@@ -529,27 +605,33 @@ class Far:
         self.at = V3((0, -0.014, g.zs + 0.185))
         for s in (-1, 1):
             D.loft(name + "_sh", [[(s * 0.172 + 0.068 * S(PI * j / 12) * C(a), 0.004 + 0.066 * S(PI * j / 12) * S(a), g.zs - 0.050 - 0.060 * C(PI * j / 12)) for a in [2 * PI * i / 32 for i in range(32)]] for j in range(1, 12)], m["coat_"], g.root)
-        D.loft(name + "_col", [[(C(a) * q, 0.006 + S(a) * q * 0.92, z - (0.022 if S(a) < -0.5 else 0)) for a in [2 * PI * i / 64 for i in range(64)]] for q, z in ((0.100, 1.262), (0.092, 1.300), (0.086, 1.340), (0.084, 1.362), (0.078, 1.364), (0.074, 1.340), (0.078, 1.290))], m["coat_"], g.root, cap=False)
+        D.loft(name + "_col", [[(C(a) * q, 0.006 + S(a) * q * 0.92, z - (0.022 if S(a) < -0.5 else 0)) for a in [2 * PI * i / 64 for i in range(64)]] for q, z in ((0.074, 1.262), (0.090, 1.290), (0.090, 1.306), (0.086, 1.340), (0.084, 1.362), (0.078, 1.364), (0.074, 1.340), (0.078, 1.290))], m["coat_"], g.root, cap=False)
+        rows = []
+        for i in range(26):
+            u = i / 25
+            q, z = 0.0665 + 0.010 * S(PI * u) ** 0.6 + 0.0025 * S(u * 19) - 0.013 * (1 - ease(u, 0.32, 0.55)), 1.315 + 0.098 * u
+            rows.append([(C(a) * q * (0.98 + 0.012 * S(30 * a)), 0.012 - 0.020 * u + S(a) * q * 1.06 * (1 + 0.012 * S(30 * a)), z - 0.012 * S(a) - 0.004 * S(3 * a + 1)) for a in [2 * PI * j / 180 for j in range(180)]])
+        D.loft(name + "_warm", rows, m["halsw"], g.root, cap=False)
+        for th, sh, ft in g.leg:
+            for e, q, dz in ((sh, 0.064, 0.0), (th, 0.080, -0.02)):
+                D.loft(name + "_knee", [[(q * S(PI * j / 12) * C(a), q * 1.04 * S(PI * j / 12) * S(a), dz - q * C(PI * j / 12)) for a in [2 * PI * i / 32 for i in range(32)]] for j in range(1, 12)], m["work"], e)
         D.tube(name + "_zip", [V3((0, -0.1415, z)) for z in np.linspace(0.83, 1.26, 9)], 0.0032, m["steel"], g.root)
         self.cap = H.empty(name + "_beanie")
         rows = []
         for u in np.linspace(0, 1, 40):
-            q = 0.0905 * (1 - 0.10 * u) * (1 if u < 0.72 else math.sqrt(max(0.0, 1 - ((u - 0.72) / 0.28) ** 2)) * 0.98 + 0.02)
-            z = -0.012 + 0.150 * u - (0.018 * ((u - 0.72) / 0.28) ** 2 if u > 0.72 else 0)
+            a_ = u * PI / 2
+            q, z = 0.0885 * C(a_) ** 0.62 + 0.0006, -0.012 + 0.118 * S(a_) ** 1.05
             rows.append([(C(a) * q * (0.93 + 0.012 * S(34 * a) * (1 - u)), S(a) * q * 1.14 * (1 + 0.012 * S(34 * a) * (1 - u)), z) for a in [2 * PI * i / 170 for i in range(170)]])
         D.loft(name + "_bean", rows, m["beanie"], self.cap, cap=False)
-        D.loft(name + "_beanr", [[(C(a) * q * (0.945 + 0.014 * S(34 * a)), S(a) * q * 1.15, z) for a in [2 * PI * i / 170 for i in range(170)]] for q, z in ((0.0900, -0.020), (0.0965, -0.016), (0.0985, 0.012), (0.0965, 0.036), (0.0890, 0.040))], m["beanie"], self.cap, cap=False)
+        D.loft(name + "_beanr", [[(C(a) * q * (0.945 + 0.014 * S(34 * a)), S(a) * q * 1.15, z) for a in [2 * PI * i / 170 for i in range(170)]] for q, z in ((0.0880, -0.020), (0.0930, -0.017), (0.0950, 0.004), (0.0945, 0.024), (0.0915, 0.033), (0.0860, 0.034))], m["beanie"], self.cap, cap=False)
         # snow that hasn't melted
         self.snow = []
-        rs = random.Random(5)
-        for s in (-1, 1):
-            for i in range(5):
-                o = CN.heap(name + "_sn", m["sno"], g.root, (s * (0.100 + 0.028 * i), 0.004 + rs.uniform(-0.020, 0.020), g.zs + 0.052 - 0.0125 * i - 0.010 * i * i / 4), (0.030 + rs.uniform(0, 0.012), 0.040 + rs.uniform(0, 0.012), 0.015), 20 + i)
-                self.snow += fam(o) if o else []
-        for i in range(4):
-            a = rs.uniform(0, 6.28)
-            o = CN.heap(name + "_snc", m["sno"], self.cap, (0.034 * C(a), 0.044 * S(a), 0.112 - 0.006 * (i % 2)), (0.034, 0.038, 0.015), 40 + i)
-            self.snow += fam(o) if o else []
+        body = [o for o in fam(g.root) if o.name.startswith(("l_coat", name + "_sh"))]
+        for q in (-1, 1):
+            self.snow.append(crust(name + "_sn", m["sno"], g.root, body, sorted((q * 0.099, q * 0.216)), (-0.062, 0.066),
+                                   lambda x, y, n, q=q: 1.05 - ((abs(x) - 0.143) / 0.058) ** 2 - ((y - 0.004) / 0.050) ** 2 + 0.75 * n, 0.0130, 9 + q))
+        self.snow.append(crust(name + "_snc", m["sno"], self.cap, [o for o in self.cap.children if "beanr" not in o.name], (-0.070, 0.070), (-0.080, 0.080),
+                               lambda x, y, n: 0.10 + 1.7 * n - 0.55 * (x * x + y * y) / 0.0036, 0.0085, 21))
         self.eye = V3((0, 0, 1.6))
         self.hide()
 
@@ -571,26 +653,62 @@ class Far:
         self.cap.matrix_world = self.h.head.matrix_world @ tr((0, 0.014, 0.052)) @ rot(-0.16, 4, "X")
         self.eye = self.h.head.matrix_world @ V3((0, -0.085, 0.007))
 
-    def sit(self, x=-0.44, y=0.16, turn=0.0, face=None, snow=False, lean=-0.10, hands=None, k=1.0, **kw):
+    def sit(self, x=-0.44, y=0.04, turn=0.0, face=None, snow=False, lean=0.10, hands=None, k=1.0, **kw):
         """On the couch, his hands on his knees. k: 0 standing in front of it .. 1 down."""
         X = tr((x, y, 0)) @ rot(turn, 4, "Z")
         if hands is None:
-            hands = tuple(X @ B.grip(V3((s * 0.150, -0.395, 0.665)), V3((-s * 0.10, -0.90, -0.42)), V3((-s * 0.10, 0.38, -0.90))) for s in (-1, 1))
-        self.pose(X, face, snow, drop=0.285 * k, lean=lean, hands=hands, feet=((-0.125, -0.50 * k - 0.05, 0, 0), (0.130, -0.46 * k - 0.05, 0, 0)), knees=(0.10, 0.10), hint=(0.80, 0.45, -0.40), **kw)
+            hands = tuple(X @ B.grip(V3((s * 0.150, -0.335, 0.612)), V3((-s * 0.10, -0.93, -0.36)), V3((-s * 0.10, 0.34, -0.93))) for s in (-1, 1))
+        self.pose(X, face, snow, drop=0.262 * k, lean=lean * k, hands=hands, feet=((-0.125, -0.37 * k - 0.01, 0, 0), (0.130, -0.34 * k - 0.01, 0, 0)), knees=(0.10, 0.10), hint=(0.80, 0.45, -0.40), **kw)
 
 
 class HeadD(RU.Head):
-    """Short brown hair; most of it is under the hat."""
+    """Short brown hair, most of it under the hat, and a short beard that goes with the jaw."""
+    BEARD = 11000
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self._beard(self.hairmat)
+
+    def _beard(self, m):
+        v = self.v0
+        x, y, z = v.T
+        line = np.interp(y, (-0.095, -0.075, -0.055, -0.030, -0.012, 0.004), (-0.074, -0.060, -0.046, -0.026, 0.004, 0.030))
+        low = np.interp(y, (-0.075, -0.045, -0.015, 0.010), (-0.118, -0.112, -0.086, -0.050))
+        edge = 0.0035 * V.nz(x * 1.0, z * 1.0, 260.0, 4)
+        k = np.clip((line + edge - z) / 0.006, 0, 1) * np.clip((z - low + edge) / 0.006, 0, 1) * (y < 0.003)
+        k = np.maximum(k, np.clip((0.0325 - np.abs(x)) / 0.004, 0, 1) * np.clip((-0.0385 + 0.10 * np.abs(x) * -1 + edge * 0.5 - z) / 0.003, 0, 1) * (z > -0.056) * (y < -0.055))
+        k *= ((x / 0.0245) ** 2 + ((z + 0.0615) / 0.0088) ** 2 > 1) | (y > -0.045)
+        r = np.random.default_rng(11)
+        i = r.choice(len(v), self.BEARD, p=k / k.sum())
+        c = np.array((0, 0.0, -0.03))
+        n = np.array([tuple(self.tree.find_nearest(V3(p))[1]) for p in v[i]])
+        n *= np.sign((n * (v[i] - c)).sum(1))[:, None] + 1e-9
+        way = np.stack([0.30 * np.sign(x[i]) * (np.abs(x[i]) > 0.004) * (z[i] > -0.058), 0.25 + 0 * i, -1.0 + 0 * i], 1) + r.normal(0, 0.16, (len(i), 3))
+        way -= n * (way * n).sum(1)[:, None]
+        way /= np.linalg.norm(way, axis=1)[:, None]
+        L = r.uniform(0.0050, 0.0092, len(i)) * np.clip(k[i], 0.35, 1)
+        j = r.normal(0, 0.0007, (len(i), 3))
+        P = np.stack([j + n * (0.0003 + L[:, None] * (0.62 * u - 0.30 * u * u)) + way * L[:, None] * 0.86 * u for u in (0.0, 0.35, 0.7, 1.0)], 1)
+        o = E.ribbons(self.name + "_beard", P, np.array((0.00036, 0.00034, 0.00026, 0.00006)), m, self.root)
+        self.bi, self.bo = np.repeat(i, 8), np.array([tuple(q.co) for q in o.data.vertices])
+        self.beard = o
+
+    def set(self, *a, **k):
+        super().set(*a, **k)
+        if hasattr(self, "beard"):
+            R = np.array(self.rot.to_matrix())
+            self.beard.data.vertices.foreach_set("co", (self.now[self.bi] + self.bo @ R.T).astype(np.float32).ravel())
+            self.beard.data.update()
 
     def _hair(self, r, m, grey):
-        self.bun = V3((0, 0.1, 0))
+        self.bun, self.hairmat = V3((0, 0.1, 0)), m
         c = V3(tuple(RU.SKULL))
         d3 = lambda a, e: np.array((S(a) * C(e), -C(a) * C(e), S(e)))    # noqa: E731
-        line = lambda a: np.interp(abs(a), (0, 0.55, 0.85, 1.10, 1.34, 1.62, 1.86, 2.2, 3.15), (0.60, 0.58, 0.42, 0.10, 0.02, 0.30, 0.04, -0.30, -0.42))    # noqa: E731
+        line = lambda a: np.interp(abs(a), (0, 0.55, 0.85, 1.10, 1.34, 1.52, 1.68, 1.84, 2.02, 2.4, 3.15), (0.60, 0.58, 0.42, 0.10, -0.02, 0.26, 0.20, -0.14, -0.52, -0.70, -0.74))    # noqa: E731
         L, W_ = [], []
-        for i in range(5200):
+        for i in range(8200):
             a = r.uniform(-PI, PI)
-            lo = line(a)
+            lo = line(a) + 0.05 * r.random() ** 2
             e = lo + (0.75 - lo) * r.random()
             x, pts = V3(self.on(d3(a, e), 0.0010)), []
             ln = r.uniform(0.012, 0.022)
@@ -610,10 +728,133 @@ class HeadD(RU.Head):
         self.hair.append(D.loft(self.name + "_cap", rows, m, self.head, cap=False, closed=False))
 
 
+class HeadM(RU.Head):
+    """Hair to the collar, parted in the middle, tucked in at the ends."""
+
+    def _hair(self, r, m, grey):
+        self.bun = V3((0, 0.09, 0.03))
+        c = np.array(tuple(RU.SKULL))
+        d3 = lambda a, e: np.array((S(a) * C(e), -C(a) * C(e), S(e)))    # noqa: E731
+        st, lk = 30, r.uniform(0.0, 1.0, 64)
+
+        def way(a, h, end, wob, ph=0.0):
+            """One hair: from the parting over the skull, then straight down, and a little in at the end."""
+            s, v = math.copysign(1, a), min(1.0, max(0.0, (abs(a) - 0.98) / (PI - 0.98)))
+            f = 0.92 + 1.55 * v                                 # where on the parting it starts: forehead .. crown
+            d0, d1 = np.array((s * 0.03, -C(f), S(f))), d3(a, -0.05)
+            d0 /= np.linalg.norm(d0)
+            om = math.acos(float(np.clip(d0 @ d1, -1, 1)))
+            P, n1 = np.zeros((st, 3)), 18
+            for j in range(n1):
+                w = j / (n1 - 1)
+                d = (d0 * S((1 - w) * om) + d1 * S(w * om)) / S(om)
+                P[j] = self.on(d, 0.0022 + (0.0050 + 0.0060 * h) * min(1, w * 2.4 + 0.30) + wob * w)
+            q = P[n1 - 1].copy()
+            for j in range(n1, st):
+                w = (j - n1 + 1) / (st - n1)
+                k = 1 + 0.07 * S(PI * w * 0.8) - 0.17 * w ** 2.4
+                P[j] = (q[0] * k, c[1] + (q[1] - c[1]) * k, q[2] + (end - q[2]) * w)
+            for _ in range(5):
+                P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
+            w = np.linspace(0, 1, st)
+            P[:, 0] += -0.0022 * C(a) * w * np.sin(7 * w + ph)
+            P[:, 1] += 0.0022 * S(abs(a)) * w * np.sin(7 * w + ph)
+            return P
+        L, W_ = [], []
+        for _ in range(8200):
+            s, i = (-1 if r.random() < 0.5 else 1), int(r.integers(64))
+            a = 0.98 + (PI + 0.05 - 0.98) * min(1, max(0, lk[i] + r.normal() * 0.012))
+            L.append(way(s * a, r.random(), -0.128 + 0.012 * r.random() + 0.010 * C(a * 1.0), 0.0026 * S(lk[i] * 90), lk[i] * 40))
+            W_.append(r.uniform(0.00055, 0.00100))
+        self.hair = [RU.strands(self.name + "_hair", np.array(L), W_, m, self.head, 0.35)]
+        for s in (-1, 1):                                       # a closed layer below, so that no skin shows between the hairs
+            rows = [way(s * a, 0.0, -0.122, 0.0) for a in np.linspace(1.00, PI + 0.05, 60)]
+            self.hair.append(D.loft(self.name + "_cap", rows, m, self.head, cap=False, closed=False))
+
+
+class Mor:
+    """Mom, in a knitted sweater; mostly seen from the side."""
+
+    def __init__(self, m, k=1.0):
+        self.k = k
+        mm = dict(m, skinm=m["boyskin"], old=m["boyskin"], shirtw=m["sweat"], band=m["work"], brass=m["steel"], nail=m["nnail"], boot=m["sock"], sole=m["sock"])
+        g = self.g = BL.Gent(mm, "mom", k, "sweat", "jeans", "hairm", 0.0, seed=5, skirt=False)
+        for o in list(g.head.children_recursive):
+            bpy.data.objects.remove(o)
+        for o in fam(g.root):
+            if o.name.startswith(("l_button", "l_pocket", "l_collar")):
+                bpy.data.objects.remove(o)
+        self.h = HeadM("mom_h", "lady", dict(mm, teeth=m["ivory"]) if "ivory" in m else mm, m["boyskin"], None, m["iris"], m["hairm"], 4, False, False)
+        SO.neckless(self.h, -0.170)
+        self.at = V3((0, -0.014, g.zs + 0.185))
+        for s in (-1, 1):
+            D.loft("mom_sh", [[(s * 0.172 + 0.066 * S(PI * j / 12) * C(a), 0.004 + 0.064 * S(PI * j / 12) * S(a), g.zs - 0.050 - 0.060 * C(PI * j / 12)) for a in [2 * PI * i / 32 for i in range(32)]] for j in range(1, 12)], m["sweat"], g.root)
+        D.loft("mom_roll", [[(C(a) * q, 0.006 + S(a) * q * 0.95, z) for a in [2 * PI * i / 64 for i in range(64)]] for q, z in ((0.086, 1.262), (0.098, 1.286), (0.095, 1.304), (0.084, 1.330), (0.080, 1.362), (0.074, 1.372), (0.070, 1.360), (0.072, 1.310))], m["sweat"], g.root, cap=False)
+        self.eye = V3((0, 0, 1.5))
+        self.hide()
+
+    def hide(self):
+        self.g.hide()
+        self.h.root.matrix_world = FAR
+
+    def objs(self):
+        return self.g.parts() + [o for o in fam(self.h.root) if o.type != "EMPTY"]
+
+    def pose(self, M, face=None, **kw):
+        self.g.pose(M, **kw)
+        self.h.root.matrix_world = self.g.T @ tr(self.at)
+        self.h.set(**dict(dict(nod=0.0, lids=0.8, smile=0.0), **(face or {})))
+        bpy.context.view_layer.update()
+        self.eye = self.h.head.matrix_world @ V3((0, -0.085, 0.007))
+
+
 # ---------------------------------------------------------------- me
-def myhand(name, m, s):
-    """A boy's hand in a striped pyjama sleeve."""
-    return X.myhand(name, dict(m, sky=m["boyskin"], nail=m["nnail"], linen=m["pyj"]), s)
+class Arm:
+    """My own arm in striped pyjamas: a boy's hand and a sleeve that reaches back to me. place(M, shoulder); place() takes it away."""
+    N_, K_ = 44, 33
+
+    def __init__(self, name, m, s):
+        self.s = s
+        self.h = X.myhand(name, dict(m, sky=m["boyskin"], nail=m["nnail"], linen=m["pyj"]), s)
+        for o in list(self.h.root.children_recursive):
+            if o.name.startswith(name + "_sleeve"):
+                bpy.data.objects.remove(o)
+        n, k = self.N_, self.K_
+        self.o = E.solid(name + "_sl", np.zeros((n * (k + 1), 3)), [(j * (k + 1) + i, j * (k + 1) + i + 1, (j + 1) * (k + 1) + i + 1, (j + 1) * (k + 1) + i) for j in range(n - 1) for i in range(k)], m["pyja"])
+        L = self.o.data.uv_layers.new(name="uv")
+        idx = np.empty(len(self.o.data.loops), np.int32)
+        self.o.data.loops.foreach_get("vertex_index", idx)
+        L.data.foreach_set("uv", np.stack([(idx % (k + 1)) / k, (idx // (k + 1)) / n], 1).astype(np.float32).ravel())
+        self.root = self.h.root
+        self.place()
+
+    def set(self, *a):
+        self.h.set(*a)
+
+    def place(self, M=None, sh=None, hint=(0.4, 0.3, -0.8), L=0.27):
+        self.h.place(M) if M is not None else self.h.place()
+        self.o.hide_render = self.o.hide_viewport = M is None
+        if M is None:
+            return
+        wr, sh = M @ V3((0, 0, -0.058)), V3(sh)
+        d = wr - sh
+        q = V3(hint) - d * (V3(hint).dot(d) / d.length_squared)
+        el = sh + d * 0.5 + q.normalized() * math.sqrt(max(0.0009, L * L - d.length_squared / 4))
+        f = D.bez([sh, sh.lerp(el, 0.6), el, el.lerp(wr, 0.5), M @ V3((0, 0, -0.12)), wr], self.N_ - 1)
+        a = 2 * PI * np.arange(self.K_ + 1) / self.K_
+        side, P = None, []
+        for j, p in enumerate(f):
+            t = (f[min(j + 1, self.N_ - 1)] - f[max(j - 1, 0)]).normalized()
+            side = (side - t * side.dot(t)).normalized() if side else (V3((0, 0, 1)) - t * t.z).normalized()
+            b, u = t.cross(side), j / (self.N_ - 1)
+            r = np.interp(u, (0, 0.5, 0.85, 0.95, 1), (0.060, 0.050, 0.042, 0.038, 0.0305))
+            r = r * (1 + 0.05 * (0.4 + math.exp(-((u - 0.5) / 0.14) ** 2)) * np.sin(u * 46 + 2.0 * np.cos(a)) * min(1, (1 - u) * 9))
+            P.append(np.array(p)[None] + r[:, None] * (np.cos(a)[:, None] * np.array(side)[None] + np.sin(a)[:, None] * np.array(b)[None]))
+        self.o.data.vertices.foreach_set("co", np.concatenate(P).astype(np.float32).ravel())
+        self.o.data.update()
+
+    def objs(self):
+        return [o for o in fam(self.root) if o.type in ("MESH", "CURVE")] + [self.o]
 
 
 class Bein:
@@ -643,22 +884,28 @@ class Bein:
 
 # ---------------------------------------------------------------- crumbs of snow from a boot
 class Klumper:
-    """Snow from the tread of two boots on the mat; and what falls when he stamps."""
+    """Snow from the tread of two boots on the mat (print), and the crumbs that fall when he stamps (all)."""
 
-    def __init__(self, m, at, name="v_kl", seed=4, n=46):
+    def __init__(self, m, at, name="v_kl", seed=4, n=34):
         r = random.Random(seed)
         self.root = H.empty(name)
         self.root.matrix_world = tr(at)
-        vs = []
+
+        def tread(x, y, n_):
+            """Packed snow keeps the shape of the grooves it came out of: bars across, a gap in the middle, half of it gone."""
+            q = np.where(y < 0, -1.0, 1.0)
+            u, v = x + 0.012 * q, np.abs(y) - 0.112 - 0.10 * np.where(y < 0, x + 0.012, x - 0.012) * 0.6
+            hw = np.interp(u, (-0.150, -0.143, -0.120, -0.085, -0.040, 0.010, 0.075, 0.115, 0.138, 0.146), (0.0, 0.020, 0.034, 0.036, 0.029, 0.034, 0.047, 0.043, 0.026, 0.0))
+            sole = np.clip((hw - np.abs(v)) / 0.007, -1, 1)
+            bar = 0.5 + 0.5 * np.cos(2 * PI * (u + 0.55 * np.abs(v)) / 0.036)
+            return np.minimum(sole, 1.25 * bar + 0.02 + 0.9 * (np.abs(np.abs(v) - 0.018) < 0.006)) + 2.1 * n_ - 0.16
+        self.print = crust(name + "_p", m["sno"], self.root, None, (-0.19, 0.19), (-0.20, 0.20), tread, 0.0115, 3, 0.0021, 34.0)
+        self.crumbs = []
         for i in range(n):
-            side = -1 if i % 2 else 1
-            x, y = r.uniform(-0.13, 0.15), side * 0.115 + r.uniform(-0.055, 0.055)
-            if r.random() < 0.25:
-                x, y = r.uniform(-0.25, 0.25), r.uniform(-0.24, 0.24)
-            s = r.uniform(0.008, 0.024) * (1.15 if r.random() < 0.2 else 0.8)
-            o = CN.heap(name + "h", m["sno"], self.root, (x, y, 0.0), (s * r.uniform(0.9, 1.7), s * r.uniform(0.8, 1.3), s * r.uniform(0.6, 0.95)), 60 + i)
-            vs.append(o)
-        self.all = [o for o in fam(self.root) if o.type != "EMPTY"]
+            x, y = r.uniform(-0.23, 0.24), (1 if i % 2 else -1) * 0.112 + r.gauss(0, 0.062)
+            b = r.uniform(0.0032, 0.0085) * (1.4 if r.random() < 0.12 else 1)
+            self.crumbs.append(CN.heap(name + "h", m["sno"], self.root, (x, max(-0.25, min(0.25, y)), 0.0), (b * r.uniform(0.8, 1.3), b * r.uniform(0.8, 1.3), b * r.uniform(0.6, 0.9)), 60 + i))
+        self.all = self.crumbs + [self.print]
 
     def set(self, on=True):
         show(self.all, on)
@@ -733,7 +980,7 @@ class Gard:
         import zemheri as Z_
         q_ = H.empty("g_ice", r)
         q_.matrix_local = tr((XO - 0.66, 0, 0)) @ rot(PI / 2, 4, "Z")
-        Z_.icicles("g_icic", m["ice"], q_, Y0 - 0.5, Y1 + 0.5, 0.0, 2.36, 46, 4, 0.30)
+        Z_.icicles("g_icic", m, q_, Y0 - 0.5, Y1 + 0.5, 0.0, 2.36, 46, 4, 0.30)
         self._porch(m, r)
         # the wood on both sides, and across the road
         rg = random.Random(12)
@@ -746,15 +993,13 @@ class Gard:
         import wheat as W
         mm = dict(m, snow=m["snoy"])
         for nm, P, sd in (("g_sp1", P1, 4), ("g_sp2", P2, 9)):
-            for o in W.scatter(nm, CN.spruce(random.Random(sd), mm, 9.5, 2.1), P) or []:
-                if o.parent is None:
-                    o.parent = r
+            W.scatter(nm, CN.spruce(random.Random(sd), mm, 9.5, 2.1), P)
         self.objs = [o for o in fam(r) if o.type not in ("EMPTY",)]
         self.crumbs = None
 
     def _porch(self, m, r):
         a, b, y0, y1 = XO - 1.65, XO - 0.02, DY - 1.10, DY + 1.10
-        KH.boards("g_deck", a, b, y0, y1, -0.02, 0.13, m["work"] if False else m["house_"], r, None, 4)
+        KH.boards("g_deck", a, b, y0, y1, -0.02, 0.13, m["house_"], r, None, 4)
         for x in (a + 0.06,):
             for y in (y0 + 0.06, y1 - 0.06):
                 bx("g_post", (x, y, 1.05), (0.095, 0.095, 2.50), m["trim"], r, 0.006)
@@ -826,8 +1071,8 @@ class Plog:
         self.halo = BZ.HU.halo("p_halo", (1.0, 0.36, 0.03)) if hasattr(BZ, "HU") else None
         self.fl = E.Puffs("p_spray", 26, 0.9)
         me, _ = V.emit("p_fleck", (0.75, 0.86, 1.0), 0.42)
-        self.sk = E.Specks("p_flecks", 420, me, 0.020, 3, 0.9)
-        self.rnd = np.random.default_rng(4).random((420, 5))
+        self.sk = E.Specks("p_flecks", 700, me, 0.0105, 3, 0.9)
+        self.rnd = np.random.default_rng(4).random((700, 5))
         self.on = False
 
     def set(self, y=None, t=0.0, cam=(0, 0, 0), x=RX, z=YARD - 0.08, turn=0.0, spray=1.0, k=1.0):
@@ -863,4 +1108,5 @@ class Plog:
         q = (t * 1.5 + R[:, 0]) % 1.0
         P = np.stack([1.4 + 3.0 * q + 0.5 * R[:, 1], 3.1 - 2.4 * q + 0.6 * R[:, 2], 0.1 + 2.3 * q * (1 - 0.86 * q) * (0.4 + 0.9 * R[:, 3])], 1)
         P = np.array([tuple(M @ V3(v)) for v in P])
+        P[np.linalg.norm(P - np.array(tuple(cam)), axis=1) < 3.4] = (0, 0, -300)       # a square is a square, close to the lens
         self.sk.set(P, 0.0) if spray > 0.05 else self.sk.set(None)

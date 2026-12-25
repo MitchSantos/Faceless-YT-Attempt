@@ -1181,6 +1181,27 @@ if __name__ == "__main__":
     main(*sys.argv[1:3])
 
 
+def plog(a):
+    """EP61: a house in the snow at night. Blue from the snow and the television; the orange light of the plow in full colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * np.clip(glow - 0.38, 0, 1) * np.array([0.98, 0.96, 1.00])
+    a = np.clip(a, 0, None) ** 0.86
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    org = np.clip((a[..., :1] - a[..., 2:3]) / np.maximum(hi, 0.05) * 2.4 - 0.75, 0, 1) * np.clip(hi * 6 - 0.6, 0, 1)
+    m = np.clip(lum * 1.30, 0, 1)
+    tone = np.array([0.90, 0.99, 1.06]) * (1 - m) + np.array([0.99, 1.00, 1.01]) * m
+    cool = (lum + (a - lum) * 0.70) * tone
+    fire = (lum + (a - lum) * 1.16) * np.array([1.08, 0.97, 0.88])
+    a = np.clip(cool * (1 - org) + fire * org, 0, None)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.007, 0.011]), 0.36), 0.026, 9)
+
+
 def boto(a):
     """EP60: a river night, black and green; flags, lamps and paper in full colour, whites a little cream."""
     small = a[::8, ::8]
