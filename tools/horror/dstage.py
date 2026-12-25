@@ -328,7 +328,8 @@ def _card(img, c, t, T, mode, k=1.0):
     A = lambda v: int(v * k)    # noqa: E731
     late = mode == "late"                                                       # answered long after it was asked, over the running picture
     mode = "answer" if late else mode
-    d.text((W / 2, 330), c["title"], font=F(76), fill=(250, 246, 238, A(255)), anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0, A(190)))
+    wide = d.textlength(c["title"], font=F(76))                                 # a long question gets smaller letters, never cut-off ones
+    d.text((W / 2, 330), c["title"], font=F(int(76 * min(1.0, 0.915 * W / wide))), fill=(250, 246, 238, A(255)), anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0, A(190)))
     if mode == "ask":
         left = T(c["id"] + "_e") - t
         n, cx, cy, r = max(1, math.ceil(left - 1e-3)), W / 2, 505, 74

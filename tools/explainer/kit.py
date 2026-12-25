@@ -291,8 +291,8 @@ def run(build, pose, n_frames, default_samples=16):
     if a.still is not None:
         todo, name = [int(x) for x in a.still.split(",")], "still_{:04d}.png"
     else:
-        f0, f1 = map(int, a.frames.split("-")) if a.frames else (1, n_frames)
-        todo, name = range(f0, f1 + 1), "f_{:04d}.png"
+        spans = [[int(x) for x in q.split("-")] for q in (a.frames or f"1-{n_frames}").split(",")]          # "12-40" or "12-14,31-31,40-52"
+        todo, name = [f for q in spans for f in range(q[0], q[-1] + 1)], "f_{:04d}.png"
     for f in todo:
         info = pose(sc, O, f - 1) or {}
         bpy.context.view_layer.update()

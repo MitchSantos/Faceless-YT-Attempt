@@ -123,6 +123,7 @@ def animate(st, f):
     tl = [1.0] * 4                                              # the station's own lights
     blink = lambda *ks: min([1.0] + [abs(t - T(a)) / 0.09 for a in ks])    # noqa: E731
     slow = lambda a, b, v: v * (b - a) / 3 * (1 - ease_int((t - a) / (b - a))) if t < b else 0.0    # noqa: E731
+    lamp = lambda *ks: min(stutter((t - T(a)) * 24) for a in ks)    # noqa: E731
     # ---- where the trains are
     if w in ("hook", "last"):
         X, dr = 0.0, ease(t, 0.18, 0.95) if w == "hook" else 0.0
@@ -175,13 +176,13 @@ def animate(st, f):
         gr.put(KY, 0)
         st.raw.root.location.y = 0.0 + slow(t0 - 1.2, T("where+1.2"), 9.0) * 1.0
         sway = 1.2 * (1 - ease(t, T("where+0.6"), T("where+1.6")))
-        lk = 0.92 if t < T("slows+0.3") else 0.30 if (t * 3.1) % 1 < 0.16 or (t * 1.3) % 1 < 0.10 else 0.66
+        lk = (0.92 if t < T("slows+0.3") else 0.66) * lamp("slows+0.2", "where+0.5")
     elif w == "built":
         X = KY
         gr.put(KY, 1.2 * slow(t0 - 0.8, T("built+1.9"), 2.0))
         lk = 0.62
     elif w == "dark":
-        X, lk = KY, 0.50 if (t * 2.3) % 1 > 0.09 or t > T("c2-0.1") else 0.16
+        X, lk = KY, 0.50 * (lamp("instock+1.2") if t < T("c2-0.1") else 1.0)
         gr.put(KY, 0)
         dr = ease(t, T("instock+0.10"), T("instock+1.0"))
         if t > T("c2_e"):
@@ -196,7 +197,7 @@ def animate(st, f):
     elif w == "blind":
         gr.put(on=False)
     elif w in ("stand", "pair", "file", "sleeve", "yet"):
-        X, lk, dr = KY, 0.62 if (t * 1.7) % 1 > 0.07 else 0.30, 1.0
+        X, lk, dr = KY, 0.62 * lamp("d2-0.75", "d4-0.6"), 1.0
         gr.put(KY, 0)
         if w == "yet":
             dr = 1 - ease(t, T("d4_e+0.15"), T("d4_e+0.75"))
@@ -287,6 +288,15 @@ def animate(st, f):
         G, F, n = V3((KY - 0.665, 0.150, 0.655)), V3((0.93, -0.30, -0.10)).normalized(), V3((0.05, 0.05, -1))
         st.me.set([0.34, 0.38, 0.42, 0.48], 0.3), st.me.place(B.grip(G, F, n))
         fill(st, 0, (KY - 0.55, -0.4, 1.7), (KY - 0.75, 0.25, 0.7), 0.35, 5.5 * lk / 0.6, WARM)
+
+
+def stutter(n):
+    """A tired lamp: n frames after it starts to fail. Steady before and after, soft dips in between."""
+    v = (1.0, 0.72, 0.42, 0.36, 0.55, 0.84, 0.90, 0.66, 0.46, 0.60, 0.86, 0.97, 1.0)
+    if n <= 0 or n >= len(v) - 1:
+        return 1.0
+    i = int(n)
+    return v[i] + (v[i + 1] - v[i]) * (n - i)
 
 
 def ease_int(u):
