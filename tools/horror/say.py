@@ -46,6 +46,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "sis2": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.40, "similarity_boost": 0.75, "style": 0.25, "speed": 0.84}),
           "dutch": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.35, "speed": 0.78}),       # worn out, polite, three hundred years at sea
           "trucker": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.86}),      # out of breath, and kind
+          "ted": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.40, "similarity_boost": 0.78, "style": 0.34, "speed": 0.86}),        # a man from the north who has seen this before
+          "tess": ("EXAVITQu4vr4xnSDxMaL", {"stability": 0.45, "similarity_boost": 0.75, "style": 0.25, "speed": 0.92}),      # five, puzzled, not afraid
           "gramps": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.36, "similarity_boost": 0.8, "style": 0.40, "speed": 0.88}),     # an old man who means it
           "grampst": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.45, "speed": 0.95}),    # the same man, on the telephone, afraid
           "grampsh": ("pqHfZKP75CvOlQylNhV4", {"stability": 0.58, "similarity_boost": 0.8, "style": 0.12, "speed": 0.78}),    # his voice, out of the wrong head
@@ -78,6 +80,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "lift": "highpass=f=170,treble=g=2:f=4800,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.40:13|27|44:0.24|0.17|0.10,volume=1.35",
       "mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
+      "ted": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=85,treble=g=2:f=3800,acompressor=threshold=0.1:ratio=3,volume=1.90",
+      "tess": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.35:19|31:0.20|0.14,acompressor=threshold=0.1:ratio=3,volume=1.50",
       "gramps": "highpass=f=95,treble=g=2:f=4000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:23|47:0.12|0.07,volume=1.35",
       "grampst": "highpass=f=420,lowpass=f=3100,acompressor=threshold=0.05:ratio=6,acrusher=bits=11:mode=log:mix=0.25,volume=1.7",
       "grampsh": "asetrate=44100*0.92,aresample=44100,atempo=1.086957,highpass=f=80,aecho=0.9:0.55:37|74|148:0.34|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=1.40",

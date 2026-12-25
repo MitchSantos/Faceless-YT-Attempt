@@ -1926,11 +1926,207 @@ def clock_run(secs=3.0):
 BAYOUSET = dict(coin_slide=(coin_slide, 0.70), coin_set=(coin_set, 0.75), coins_hop=(coins_hop, 0.82), coin_fall=(coin_fall, 0.78), button_rip=(button_rip, 0.72), egg_tap=(egg_tap, 0.72), clock_run=(clock_run, 0.62))
 
 
+# ---------------------------------------------------------------- EP48: a garden in the north of England, and what lies under the green
+def _drop(seed, hz=900.0, soft=1.0):
+    """One drop falls into still water: a tick, and the bubble that rises in pitch."""
+    r = np.random.default_rng(seed)
+    n = int(SR * 0.22)
+    t = np.arange(n) / SR
+    f = hz * (1 + 1.6 * np.clip(t / 0.05, 0, 1) ** 2)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 34) * np.clip(t / 0.003, 0, 1) + 0.18 * soft * band(r.normal(size=n), 1500, 7000) * np.exp(-t * 160)
+
+
+def _slosh(n, r, lo, hi, rate):
+    """Water that moves: noise whose strength wanders."""
+    x = band(r.normal(size=n), lo, hi)
+    g = np.abs(np.interp(np.arange(n), np.linspace(0, n, max(4, int(n / SR * rate))), r.uniform(0.1, 1.0, max(4, int(n / SR * rate)))))
+    return x * g
+
+
+def mere_day(secs=14.03):
+    """Wind in a hedge, far rooks, one small bird who thinks it is a nice day."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        t = np.arange(n) / SR
+        x = 0.55 * _slosh(n, r, 180, 900, 0.8) + 0.30 * _slosh(n, r, 1200, 4200, 1.3)
+        q = np.random.default_rng(4811)                         # the bird sings the same song in both ears
+        at = 1.1
+        while at < secs - 1.5:
+            for k in range(int(q.integers(3, 6))):
+                m = int(SR * q.uniform(0.07, 0.17))
+                u = np.arange(m) / m
+                f = q.uniform(2300, 3400) * (1 + q.uniform(-0.16, 0.20) * u + 0.03 * np.sin(2 * np.pi * q.uniform(3, 7) * u))
+                put(x, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * u) ** 1.2, at, 0.075 * q.uniform(0.6, 1.0))
+                at += m / SR + q.uniform(0.03, 0.12)
+            at += q.uniform(1.4, 3.0)
+        for at in (3.4, 3.95, 9.8, 10.4, 11.0):                 # rooks
+            m = int(SR * 0.30)
+            u = np.arange(m) / SR
+            c = band(np.sign(np.sin(2 * np.pi * (165 - 60 * u) * u * 1.0)) * (1 + 0.6 * np.sin(2 * np.pi * 71 * u)) + 0.6 * q.normal(size=m), 500, 1900)
+            put(x, c * np.interp(u, (0, 0.03, 0.18, 0.30), (0, 1, 0.7, 0)), at, 0.10)
+        return x
+    return loop(wide(one, (4801, 4802)), 2.0)
+
+
+def ball_kick(secs=1.0):
+    """A rubber ball and a small shoe."""
+    r = np.random.default_rng(4820)
+    x = np.zeros(int(SR * secs))
+    m = int(SR * 0.35)
+    u = np.arange(m) / SR
+    put(x, np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.03, 0.2), (240, 150, 128))) / SR) * np.exp(-u * 17) + 0.55 * np.sin(2 * np.pi * 690 * u) * np.exp(-u * 32) + 0.6 * band(r.normal(size=m), 500, 4200) * np.exp(-u * 95), 0.012)
+    return inside(x, secs, 4200, 0.06, 4821)
+
+
+def ball_plop(secs=1.8):
+    """It comes down on what ought to be grass. Grass doesn't make that sound."""
+    r = np.random.default_rng(4830)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    m = int(SR * 0.6)
+    u = np.arange(m) / SR
+    put(x, 1.0 * np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.05, 0.16, 0.6), (165, 92, 210, 230))) / SR) * np.exp(-u * 12) + 0.75 * band(r.normal(size=m), 260, 2600) * np.exp(-u * 26), 0.012)
+    for k in range(16):
+        put(x, _drop(4831 + k, r.uniform(700, 1700)), 0.14 + 1.0 * r.random() ** 1.4, r.uniform(0.05, 0.22))
+    return inside(x, secs, 4600, 0.08, 4832)
+
+
+def brick_splash(secs=4.0):
+    """A brick into deep water: the slap, the hollow behind it, everything that comes down again, and the green that closes."""
+    r = np.random.default_rng(4840)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    m = int(SR * 1.1)
+    u = np.arange(m) / SR
+    put(x, 1.1 * band(r.normal(size=m), 200, 5200) * np.exp(-u * 13) + 0.55 * band(r.normal(size=m), 1800, 9000) * np.exp(-u * 8), 0.010)
+    put(x, 1.5 * np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.06, 0.20, 0.5), (120, 58, 118, 150))) / SR) * np.exp(-u * 7.5), 0.030)       # the hole snaps shut
+    for k in range(54):
+        put(x, _drop(4841 + k, r.uniform(420, 1500)), 0.25 + 1.5 * r.random() ** 1.25, r.uniform(0.08, 0.42))
+    x += 0.28 * _slosh(n, r, 220, 1700, 5) * np.interp(t, (0.1, 0.5, 1.4, 2.4), (0, 1, 0.4, 0))
+    fizz = band(r.normal(size=n), 3000, 9500) * (r.random(n) > 0.9985).astype(float)
+    k_ = np.exp(-np.arange(int(SR * 0.004)) / (SR * 0.0011))
+    fizz = np.convolve((r.random(n) > 0.9990).astype(float) * r.uniform(0.2, 1, n), k_ * r.normal(size=len(k_)), "same")
+    x += 0.55 * band(fizz, 1200, 9000) * np.interp(t, (0.5, 1.1, 2.6, 3.6), (0, 1, 0.7, 0))                                                  # ten thousand little leaves find their places
+    return inside(x, secs, 5200, 0.07, 4842)
+
+
+def pull_under(secs=2.4):
+    """Something takes it by both sides and goes down."""
+    r = np.random.default_rng(4850)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    m = int(SR * 0.75)
+    u = np.arange(m) / SR
+    put(x, 1.2 * np.sin(2 * np.pi * np.cumsum(np.interp(u, (0, 0.25, 0.5, 0.75), (210, 74, 52, 130))) / SR) * np.interp(u, (0, 0.05, 0.45, 0.75), (0, 0.8, 1, 0)), 0.30)
+    x += 0.35 * _slosh(n, r, 180, 1200, 9) * np.interp(t, (0.1, 0.4, 0.95, 1.6), (0, 1, 0.8, 0))
+    at = 1.02
+    for k in range(11):                                         # and what was in there comes up
+        m = int(SR * 0.11)
+        u = np.arange(m) / SR
+        f0 = r.uniform(150, 330)
+        put(x, np.sin(2 * np.pi * np.cumsum(f0 * (1 + 7 * u)) / SR) * np.sin(np.pi * np.clip(u / 0.11, 0, 1)) ** 0.7, at, r.uniform(0.25, 0.6) * (1 - 0.06 * k))
+        at += r.uniform(0.045, 0.17)
+    return inside(x, secs, 3600, 0.10, 4851)
+
+
+def wet_rise(secs=2.6):
+    """It comes up slowly and lets the water run off."""
+    r = np.random.default_rng(4860)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.55 * _slosh(n, r, 240, 1500, 7) * np.interp(t, (0, 0.8, 1.6, 2.5), (0, 1, 0.55, 0))
+    for k in range(34):
+        put(x, _drop(4861 + k, r.uniform(500, 1500)), 0.55 + 1.8 * r.random(), r.uniform(0.08, 0.30))
+    return inside(x, secs, 4200, 0.09, 4862)
+
+
+def swim_under(secs=3.0):
+    """Nothing to see. A slow push of water, and another."""
+    r = np.random.default_rng(4870)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 50, 420) * (0.25 + np.clip(np.sin(2 * np.pi * (0.75 * t + 0.10 * t * t)), 0, 1) ** 1.5) * np.interp(t, (0, 0.4, 2.4, 3.0), (0, 1, 1, 0))
+    return inside(x, secs, 1400, 0.10, 4871)
+
+
+def wet_fingers(secs=1.6):
+    """Four long wet fingers close on a painted board, one after the other."""
+    r = np.random.default_rng(4880)
+    x = np.zeros(int(SR * secs))
+    for k, at in enumerate((0.10, 0.27, 0.43, 0.60)):
+        put(x, modes([(190 + 14 * k, 1.0, 34), (410 + 22 * k, 0.6, 48), (980, 0.3, 70)], 0.4, 1.0, 0.35, 4881 + k), at, 0.8 + 0.1 * k)
+        m = int(SR * 0.10)
+        u = np.arange(m) / SR
+        put(x, band(r.normal(size=m), 900, 5200) * np.exp(-u * 55), at + 0.004, 0.45)
+    m = int(SR * 0.55)
+    u = np.arange(m) / m
+    put(x, modes([(143, 1.0, 9), (288, 0.6, 13), (455, 0.3, 17)], 0.55, 0.0, 0.0, 4889) * 0.4 + band(r.normal(size=m), 200, 900) * np.sin(np.pi * u) ** 2 * 0.22 * (1 + 0.8 * np.sin(2 * np.pi * 27 * u)), 0.82)      # the bed gives a little
+    return inside(x, secs, 4400, 0.12, 4882)
+
+
+def tub_drip(secs=10.0):
+    """A tiled bathroom. The tap isn't quite shut."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        x = 0.05 * band(r.normal(size=n), 90, 420)
+        for k, at in enumerate((0.7, 3.1, 5.55, 7.9, 10.2)):
+            put(x, _drop(4890 + k, 760 + 40 * (k % 3)), at, 0.9)
+        return room(x, secs + 2, 5200, 0.55, int(r.integers(1, 9999)))[:n] if x.ndim == 1 else x
+    y = one(np.random.default_rng(4891))
+    return loop(y, 2.0)
+
+
+def wet_grin(secs=2.2):
+    """Lips that haven't been opened for a long time."""
+    r = np.random.default_rng(4900)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    at = 0.10
+    while at < 1.45:                                            # it peels
+        m = int(SR * 0.030)
+        u = np.arange(m) / SR
+        put(x, (band(r.normal(size=m), 700, 4600) + 0.7 * np.sin(2 * np.pi * r.uniform(420, 900) * (1 + 9 * u) * u)) * np.exp(-u * 150), at, r.uniform(0.35, 1.0) * float(np.interp(at, (0.1, 0.7, 1.45), (0.5, 1.0, 0.45))))
+        at += r.uniform(0.018, 0.095)
+    x += 0.10 * band(r.normal(size=n), 250, 1500) * np.interp(t, (0.1, 0.9, 1.6), (0, 1, 0))
+    for k, at in enumerate((1.62, 1.68)):
+        put(x, modes([(1250, 1.0, 85), (2380, 0.6, 110), (520, 0.4, 60)], 0.2, 0.7, 0.3, 4901 + k), at, 0.75 - 0.3 * k)
+    return inside(x, secs, 5200, 0.16, 4903)
+
+
+def ball_stone(secs=1.2):
+    """A wet ball, put down gently on stone in the night. It rocks once."""
+    x = np.zeros(int(SR * secs))
+    for k, (at, g) in enumerate(((0.012, 1.0), (0.21, 0.45), (0.34, 0.20))):
+        put(x, modes([(148, 1.0, 26), (690, 0.35, 45), (310, 0.4, 36)], 0.35, 0.6, 0.30, 4910 + k), at, g)
+    for k in range(5):
+        put(x, _drop(4915 + k, 900 + 90 * k), 0.42 + 0.14 * k, 0.20)
+    return inside(x, secs, 3800, 0.10, 4911)
+
+
+def ball_truck(secs=2.2):
+    """Rubber on a steel load bed, twice, and it rolls against the side."""
+    r = np.random.default_rng(4920)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k, (at, g) in enumerate(((0.012, 1.0), (0.46, 0.55), (0.76, 0.30), (0.95, 0.16))):
+        put(x, modes([(118, 1.0, 11), (214, 0.8, 14), (391, 0.5, 19), (640, 0.3, 26), (150, 0.8, 24)], 0.7, 0.8, 0.35, 4921 + k), at, g)
+    x += 0.16 * band(r.normal(size=n), 120, 900) * np.interp(t, (1.0, 1.15, 1.7, 1.9), (0, 1, 0.6, 0)) * (1 + 0.5 * np.sin(2 * np.pi * 9 * t))
+    return inside(x, secs, 3800, 0.08, 4922)
+
+
+MERESET = dict(mere_day=(mere_day, 0.60), ball_kick=(ball_kick, 0.85), ball_plop=(ball_plop, 0.82), brick_splash=(brick_splash, 0.90), pull_under=(pull_under, 0.85), wet_rise=(wet_rise, 0.72), swim_under=(swim_under, 0.75), wet_fingers=(wet_fingers, 0.80),
+               tub_drip=(tub_drip, 0.70), wet_grin=(wet_grin, 0.75), ball_stone=(ball_stone, 0.80), ball_truck=(ball_truck, 0.85))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

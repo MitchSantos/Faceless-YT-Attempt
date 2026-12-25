@@ -637,3 +637,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop**: "Say, cher. What comes after twelve?" His eyes are amber. Back to the window, and the claw on the pennies.
 - **Colour rule**: moss green and black water. Copper, brown eggs and two eyes are the only warm things at night.
 - **Comment question**: did you catch it when he brought the eggs?
+
+## 48 That Isn't Grass. Don't Get the Ball. (story card, told)
+
+- **Folklore**: Jenny Greenteeth of the north of England ("Jinny" in Lancashire, "Wicked Jenny" and "Ginny" in Cheshire, Shropshire and Staffordshire): a water hag with green skin, long hair and sharp teeth who pulls children into still water. Her name is also simply a name for duckweed, which closes over a pond as one unbroken mat. Grown-ups told the tale to keep children away from ponds. Sources: [Wikipedia, Jenny Greenteeth](https://en.wikipedia.org/wiki/Jenny_Greenteeth), [Plant-lore](https://www.plant-lore.com/?p=986), [Folklore of Lancashire](https://www.wikipedia.org/wiki/Folklore_of_Lancashire), [Manchester Mill](https://manchestermill.co.uk/p/owd-jinny-greenteeths-comin-with), [Mythlok](https://mythlok.com/urban-legends/jenny-greenteeth/) (read as search summaries only; the pages themselves could not be opened from here).
+- **Ours**: the pond that looks like a perfect lawn, the ball that comes back a little nearer every morning, "she's finding out where he sleeps", the truck, and the bathtub on the ninth floor.
+- **Handled with care**: the tale has always been a warning, and it stays one: still water under green leaves is deeper than it looks. The old man is right from the first minute and is never a figure of fun.
+- **No gore**: nobody is touched. A ball goes under, twice. A small hand stops above the water.
+- **Hook**: a red ball on bright green grass, a small hand reaching for it, and long green fingers coming up on both sides. "Please don't get the ball. That isn't grass."
+- **Fair clues**: nobody mows it and nobody walks on it. A single leaf comes down and the whole lawn moves in rings. The ball lands with the sound of water. The ball that comes back is wet, and there are little green leaves on it.
+- **The turn**: "She's not giving it back, lad. She's finding out where he sleeps."
+- **The loop**: thirty years later, "Daddy? There's grass in the bathtub." The leaves part, and somebody smiles underneath. The small hand reaches in, exactly as in the first picture.
+- **Colour rule**: slate, brick and rain grey. Only her green and the red of the ball are allowed to shine.
+- **Comment question**: would you have thrown the ball back?
