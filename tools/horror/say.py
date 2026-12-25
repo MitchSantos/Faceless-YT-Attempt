@@ -53,6 +53,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
     "donna": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.48, similarity_boost=0.8, style=0.34, speed=0.86)),   # EP62: the landlady, she has said this many times
+    "huck": ("N2lVS1w4EtoT3dr4eOWO", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.84)),    # EP65: a small old man right behind your ear, very pleased with you
+    "mama": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.42, similarity_boost=0.8, style=0.35, speed=0.93)),    # Mom at the front door, flour on her hands
     "dok": ("pNInz6obpgDQGcFmaJgB", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=0.96)),     # EP63: very big, very cheerful, hasn't had a match in weeks
     "dok2": ("pNInz6obpgDQGcFmaJgB", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.88)),    # the same, right behind you
     "juan": ("nPczCjzI2devNBz1zQrb", dict(stability=0.50, similarity_boost=0.8, style=0.28, speed=0.90)),     # EP64: the eldest of seven brothers, gentle, has worked since four
@@ -117,6 +119,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",
     "donna": "asetrate=44100*0.96,aresample=44100,atempo=1.041667,highpass=f=100,aecho=0.9:0.35:29|67:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.15,alimiter=limit=0.8:level=0",
+    "huck": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=75,bass=g=4:f=170,treble=g=3:f=4800,aecho=0.9:0.18:11|19:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=5.5,alimiter=limit=0.8:level=0",
+    "mama": "highpass=f=120,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:13|29:0.10|0.05,volume=5.2,alimiter=limit=0.8:level=0",
     "dok": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=65,equalizer=f=165:t=q:w=1.1:g=4,aecho=0.9:0.30:83|167:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=1.95,alimiter=limit=0.8:level=0",
     "dok2": "asetrate=44100*0.90,aresample=44100,atempo=1.111111,highpass=f=65,equalizer=f=165:t=q:w=1.1:g=4,aecho=0.9:0.25:19|43:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=2.4,alimiter=limit=0.8:level=0",
     "juan": "highpass=f=75,aecho=0.9:0.25:23|61:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.7,alimiter=limit=0.8:level=0",
