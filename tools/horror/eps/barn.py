@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "explainer"))
 
-KX, PX, HY = 300.0, 360.0, -19.0                                # the kitchen, the book, the front of the house
+KX, PX, HY = 200.0, 250.0, -19.0                                # the kitchen, the book, the front of the house
 
 
 def look(p, q, ln, *cut, roll=0.0):
@@ -344,7 +344,7 @@ def animate(st, f):
             need(f"b{i}").pose(at(x, y, PI), dict(nod=0.05, lids=0.9), True)
         e = q.eye
         m["irisk"].inputs["Emission Strength"].default_value = 0.11 * ease(t, T("hear") + 0.2, T("dont"))
-        F(0, tuple(e + V3((0.75, 1.10, 0.10))), tuple(e), 0.5, 8.5, AMBER), F(1, tuple(e + V3((-0.9, 0.9, 0.35))), tuple(e), 0.6, 4.0, BLUE)
+        F(0, tuple(e + V3((0.75, 1.10, 0.10))), tuple(e), 0.5, 13.0, AMBER), F(1, tuple(e + V3((-0.9, 0.9, 0.35))), tuple(e), 0.6, 6.0, BLUE)
         need("sun").set(cam, (-0.42, -0.90, 0.10), 0.075, 0.40)
         hero, wide = e, 1.5
     # ------------------------------------------------------------ his side, my side
@@ -446,9 +446,9 @@ def animate(st, f):
         elif t < b + 0.55:
             h.h.set((0.04, 0.95, 1.0, 1.0), 0.72)
             q = ease(t, b + 0.08, b + 0.50)
-            Fd = V3((-0.30, 0.80, -0.52)).normalized()
+            Fd = V3((-0.46, 0.84, -0.30)).normalized()
             tip = P1 @ V3((0.0, -0.007, 0.019)) + V3((0.09, -0.13, 0.03)) * (1 - y) + V3((0.14, -0.20, 0.0)) * q
-            h.place(G(tip - Fd * 0.176, Fd, V3((-0.12, -0.52, -0.84))), L(0.32, -0.62, -0.16), tuple(Dv(0.25, -1.0, 0.0)))
+            h.place(G(tip - Fd * 0.176, Fd, V3((-0.10, -0.34, -0.93))), L(0.40, -0.44, -0.10), tuple(Dv(0.9, -0.6, 0.0)), 0.34)
         F(0, (0.02, 6.20, 0.55), (0.04, 5.5, 0.8), 0.06, 0.25, BLUE), F(1, (-0.9, 5.2, 1.9), (0.0, 6.3, 0.45), 0.5, 13, (0.66, 0.84, 1.0)), F(2, (1.3, 5.9, 1.5), (0.1, 6.3, 0.4), 0.4, 5, AMBER)
         hero, wide = P1 @ V3((0, 0, 0.07)), 1.6
     # ------------------------------------------------------------ nine hours
@@ -467,7 +467,7 @@ def animate(st, f):
         q.straw.hide_render = pose == 0
         X = tr((M.BED[0] - 0.86, M.BED[1], M.BED[2] + 0.145)) @ Matrix(((0, 0, 1, 0), (-1, 0, 0, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
         hands = (None, None)
-        rea = ease(t, tk - 0.42, tk + 0.10) * (1 - ease(t, tk + 1.25, tk + 1.55))
+        rea = ease(t, tk - 0.42, tk + 0.10)
         if pose == 2 and rea > 0.01:                             # and then this
             g = V3([float(x) for x in bd.now[62]])
             p = V3((0.30, 3.24, 0.52)).lerp(g + V3((0.0, -0.075, 0.075)), rea)
@@ -526,9 +526,9 @@ def animate(st, f):
         k, z = ease(t, t0 + 0.25, t0 + 0.80), ease(t, T("g1") - 0.65, T("g1") - 0.15)
         if z < 1:                                                # my hand is too small for it
             h = need("hr")
-            h.h.set((0.12, 0.10, 0.12, 0.16), 0.20)
-            y = 0.20 * ease(t, t0 + 0.95, t0 + 1.75)
-            h.place(G(V3((-0.255 + 0.18 * (1 - k), -0.056 - 0.16 * (1 - k) - 0.16 * z, 1.375 - 0.10 * (1 - k) - y - 0.15 * z)), V3((-0.12, 0.10, 0.99)), V3((0.02, 0.995, -0.10))), L(0.20, -0.46, -0.10), tuple(Dv(0.7, -0.5, 0.2)))
+            h.h.set((0.03, 0.02, 0.03, 0.05), 0.12)
+            y = 0.095 * ease(t, t0 + 0.95, t0 + 1.75)
+            h.place(G(V3((-0.255 + 0.18 * (1 - k), -0.074 - 0.16 * (1 - k) - 0.26 * z, 1.470 - 0.14 * (1 - k) - y - 0.12 * z * z)), V3((-0.12, 0.00, 0.99)), V3((0.02, 1.0, 0.0))), L(0.20, -0.46, -0.10), tuple(Dv(0.7, -0.5, 0.2)))
         a = T("g1_e") - 0.35                                     # somebody comes round the corner; only the light knows
         if t > a - 0.05:
             q = need("b0")
@@ -627,9 +627,65 @@ def movers(st):
 PAIRS = [("bro0", "bro2"), ("bro0", "bro1"), ("bro1", "bro3"), ("bro2", "bro4"), ("bro3", "bro5"), ("bro4", "bro5"), ("bro5", "me"), ("bro4", "me"), ("me", "hound"), ("my", "leaves"), ("my", "table"), ("bro0", "leaves"), ("bro1", "leaves"), ("bro0", "table"), ("bro1", "table"), ("bro2", "table"), ("bro3", "table"), ("bro4", "table"), ("bro5", "table")]
 BLACK = []
 
-CAPS = []
-MIX = []
-SOUND = dict(drone=[("0", 0.03)], booms=[], heart=[], sting=[])
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+CAPS = [("b3-0.15", "c1-0.15", 1640), ("d2-0.15", "e1-0.15", 1720), ("e2-0.15", "e3-0.15", 1690), ("s3-0.15", "tip-0.15", 420)]
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    """One sound; `hit` is where in the file its first strike lies, so that `at` is what the eye sees."""
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(name, at, to, vol, **k):
+    return (name, at, to, vol, dict(dict(loop=False, fade=0.5, fadein=0.002), **k))
+
+
+MIX = [
+    # two doors close on the sun
+    ("pampa_dusk", "0", "a2-0.40", 0.30, LOOP), one("barn_shut", "lock+0.12", 1.9, 0.62, 1.00, fade=0.5), one("bolt_theirs", "lock+0.92", 0.9, 0.44, 0.26),
+    # what they leave for me
+    ("barn_night", "a2-0.40", "b1-0.15", 0.22, LOOP), tune("milonga", "a2-0.20", "b1+3.6", 0.20, fade=1.4), one("dog_sleep", "a2+0.60", 2.2, 0.08, fade=0.6),
+    # six and one
+    ("pampa_day", "b1-0.15", "b2-0.20", 0.31, LOOP),
+    # the moon behind the pump; the old page
+    ("pampa_dusk", "b2-0.20", "friday-0.20", 0.37, dict(fade=0.05, fadein=0.03, start=5.0)), one("page_rip", "friday-0.16", 0.7, 0.0), one("paper_flutter", "friday-0.18", 1.4, 0.16, fade=0.6), ("room_wood", "friday-0.20", "c1-0.15", 0.16, LOOP), ("hound_whine", "wolf-0.10", "wolf+1.5", 0.07, dict(loop=False, fade=0.5, fadein=0.2, lp=900)),
+    # the medal
+    tune("milonga", "b3-0.20", "b3_e+0.40", 0.15, start=7.36, fade=0.8), one("medal_ting", "medal-0.02", 1.7, 0.34, 0.02),
+    # they walk me across the yard
+    ("pampa_dusk", "c1-0.15", "c2-0.10", 0.33, LOOP), ("row_walk", "c1-0.15", "s1-0.30", 0.36, dict(fade=0.05, fadein=0.05)),
+    # his side, my side
+    one("barn_shut", "s1_e+0.36", 1.6, 0.44, 1.00, fade=0.4, start=0.0), ("barn_night", "c2-0.05", "sheep+0.0", 0.26, LOOP), one("bolt_theirs", "his+0.05", 0.95, 0.62, 0.02), one("bolt_mine", "mine+0.43", 1.15, 0.60, 0.02), one("wool_coat", "mine-0.10", 1.0, 0.12),
+    # asleep, awake
+    one("breath_in", "asleep-0.05", 0.7, 0.10, fadein=0.2), ("dawn", "wake-0.02", "sheep+0.02", 0.24, dict(fade=0.05, fadein=0.1)),
+    # one sheep fewer
+    ("pampa_day", "sheep+0.0", "d2-0.15", 0.32, dict(fade=0.05, fadein=0.03, start=3.0)), one("neck_bell", "sheep+0.10", 2.0, 0.40, 0.02, fade=0.6),
+    # breakfast
+    ("kitchen_clock", "d2-0.15", "e1-0.15", 0.30, LOOP), one("cup_down", "word+0.30", 0.9, 0.20), one("crust_bite", "except+0.35", 1.3, 0.40),
+    # filmed
+    ("barn_night", "e1-0.15", "e2-0.15", 0.28, dict(fade=0.05, fadein=0.03, start=4.0)), one("straw_pick", "see+0.05", 0.9, 0.30), one("rec_beep", "filmed+0.02", 0.65, 0.42, 0.02),
+    # nine hours
+    ("barn_night", "e2-0.15", "e3-0.15", 0.19, dict(fade=0.05, fadein=0.03, lp=2600, start=6.0)), ("old_sleep", "snore-0.55", "steal-0.05", 0.34, dict(loop=False, fade=0.4, fadein=0.05, lp=3200)), one("sheet_throw", "steal+0.18", 1.1, 0.42), one("dog_home", "steal+0.95", 1.2, 0.0),
+    one("hound_whine", "steal+0.95", 1.4, 0.13, fade=0.5), ("barn_night", "e3-0.15", "f1-0.15", 0.19, dict(fade=0.05, fadein=0.03, lp=2600)),
+    # out to tell them
+    one("bolt_mine", "f1-0.05", 0.9, 0.40, 0.10, fade=0.3), one("barn_open", "ran-0.14", 1.9, 0.50, 0.02), ("grass_run", "ran+0.10", "f2-0.18", 0.34, dict(loop=False, fade=0.2, fadein=0.05)), ("pampa_day", "ran-0.10", "s2-0.10", 0.24, dict(fade=0.05, fadein=0.3)),
+    # the other side of the door
+    one("door_creep", "other-0.50", 2.6, 0.42, 0.02, fade=0.3), one("groove_hand", "door+0.40", 1.5, 0.44, 0.02), one("wood_bolt", "door+1.60", 0.6, 0.0),
+    # you're up early
+    one("corner_boots", "s2-1.16", 1.6, 0.46, 0.02), ("pampa_day", "s2-0.10", "h1-0.15", 0.13, dict(fade=0.05, fadein=0.03, start=6.0)), ("sheep_none", "eat", "eat+1", 0.0, ONE),
+    # on my side
+    ("barn_night", "h1-0.15", "s3-0.20", 0.24, LOOP), one("chain_tug", "second-0.45", 0.75, 0.34, 0.0, fade=0.25), one("lock_snap", "second+0.32", 0.6, 0.62, 0.0), ("row_walk", "side+0.55", "h1_e+0.25", 0.15, dict(loop=False, fade=0.4, fadein=0.3, lp=1100)),
+    # it's morning, he says
+    ("barn_night", "s3-0.20", "tip-0.15", 0.17, dict(fade=0.05, fadein=0.03, start=8.0)), one("phone_open", "open-0.38", 0.9, 0.18, fade=0.4),
+    # much too high up
+    ("barn_night", "tip-0.15", "end", 0.12, dict(fade=0.05, fadein=0.03, start=2.0)), one("gap_breath", "tip+0.02", 2.55, 0.56, 0.05, fade=0.25),
+]
+MIX = [q for q in MIX if q[3] > 0]
+SOUND = dict(drone=[("0", 0.10), ("lock+0.12", 0.36), ("a2", 0.08), ("b1-0.15", 0.05), ("b2", 0.16), ("friday", 0.30), ("wolf", 0.38), ("b3-0.15", 0.05), ("c1", 0.18), ("s1", 0.26), ("dont", 0.42), ("c2", 0.24), ("mine", 0.34), ("d1", 0.20), ("wake", 0.06), ("sheep", 0.26),
+                    ("d2-0.15", 0.12), ("hungry", 0.30), ("e1", 0.18), ("e2-0.15", 0.04), ("e3", 0.06), ("f1-0.15", 0.02), ("other-0.10", 0.12), ("other+1.2", 0.40), ("door_e", 0.36), ("never", 0.48), ("s2-0.1", 0.32), ("eat", 0.44), ("h1-0.15", 0.22), ("second", 0.32), ("side", 0.40),
+                    ("s3-0.2", 0.38), ("open", 0.42), ("tip-0.15", 0.52), ("tip+1.7", 0.40)],
+             booms=[("lock+0.10", 0.26), ("wolf-0.02", 0.24), ("sheep+0.02", 0.20), ("other+1.25", 0.32), ("never-0.05", 0.34), ("eat+0.10", 0.28), ("open+0.10", 0.20), ("tip+0.62", 0.38)], heart=[("door+0.2", "g1_e"), ("s3+0.4", "tip+0.5")], sting=[])
 EP = dict(
     slug="barn", look="pampa", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, choices=[],
     spoken={},
