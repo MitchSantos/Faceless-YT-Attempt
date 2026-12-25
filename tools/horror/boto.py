@@ -819,11 +819,9 @@ class Povo:
     def hide(self):
         for g, _ in self.men:
             g.hide()
-        for g in self.lad:
+        for g in self.lad:                                      # hands and arms hang on roots of their own
+            g.hide()
             g.root.matrix_world = FAR
-            for o in g.parts():
-                if o.parent is None:
-                    o.matrix_world = FAR
 
     def couple(self, i, x, y, turn, ph, t, beat=0.52, hatless=False):
         """Close hold, two steps to one side and back, slowly turning."""
