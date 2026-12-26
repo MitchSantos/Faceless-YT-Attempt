@@ -1709,3 +1709,25 @@ def salar(a):
     a = a - 0.17 * np.clip(a - 0.76, 0, 1)
     a = a + 0.48 * (a - 0.33) * np.clip(1 - np.abs(a - 0.35) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.006, 0.002, 0.012]), 0.32), 0.024, 9)
+
+
+def munro(a):
+    """EP84: sunrise above the clouds. Slate blue shadows, peach light, moss; the red of one hat and the gold of the sun keep their full colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.13 * np.clip(glow - 0.50, 0, 1) * np.array([1.16, 0.88, 0.58])
+    a = np.clip(a, 0, None) ** 0.92
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    red = np.clip((r - np.maximum(g, b)) / hi * 2.2 - 0.80, 0, 1)
+    m = np.clip((lum - 0.05) * 1.7, 0, 1)
+    air = (lum + (a - lum) * 1.16) * (np.array([0.88, 0.97, 1.13]) * (1 - m) + np.array([1.030, 0.990, 0.950]) * m)
+    hat = (lum + (a - lum) * 1.16) * np.array([1.06, 0.96, 0.95])
+    a = np.clip(air * (1 - red) + hat * red, 0, None)
+    a = a - 0.24 * np.clip(a - 0.72, 0, 1)
+    a = a + 0.42 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.005, 0.010]), 0.28), 0.022, 9)
