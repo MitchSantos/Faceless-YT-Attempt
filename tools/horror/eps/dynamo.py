@@ -318,7 +318,7 @@ def animate(st, f):
     m = st.m
     ice, pale, warm = (0.52, 0.74, 1.0), (0.80, 0.90, 1.0), (1.0, 0.78, 0.50)
     away = dict(land=lambda q: q.set(False), fog=lambda q: (M.show([c[0] for c in q.m.c], False), q.hide()), gate=lambda q: q.set(False), house=lambda q: q.set(False), rink=lambda q: q.set(False), mound=lambda q: q.set(False), hall=lambda q: q.set(False), room=lambda q: q.set(False),
-                bike=lambda q: q.hide(), his=lambda q: q.hide(), ik=lambda q: q.hide(), coach=lambda q: q.hide(), lad=lambda q: q.hide(), w0=lambda q: q.hide(), w1=lambda q: q.hide(), w2=lambda q: q.hide(), ar=lambda q: q.place(), al=lambda q: q.place(), trail=lambda q: q.set(0.0))
+                bike=lambda q: q.hide(), his=lambda q: q.hide(), ik=lambda q: q.hide(), coach=lambda q: q.hide(), lad=lambda q: q.hide(), w0=lambda q: q.hide(), w1=lambda q: (q.hide(), setattr(q.stand, "scale", (1, 1, 1))), w2=lambda q: q.hide(), ar=lambda q: q.place(), al=lambda q: q.place(), trail=lambda q: q.set(0.0))
 
     def need(k):
         if k not in st.got:

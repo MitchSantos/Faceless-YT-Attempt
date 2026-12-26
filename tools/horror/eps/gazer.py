@@ -174,7 +174,7 @@ def animate(st, f):
     Dv = lambda x, y, z: cam3 @ V3((x, y, z))    # noqa: E731
     at = lambda x, y, a=0.0, z=0.0: tr((x, y, z)) @ rot(a, 4, "Z")    # noqa: E731
     blink = lambda s=0.0: max(0.0, 1 - abs(((t + s) % 3.9) - 2.1) / 0.10)    # noqa: E731  1 = shut
-    off = dict(land=lambda q: q.set(False), him=lambda q: q.hide(), taxi=lambda q: q.set(), aunt=lambda q: q.hide(), me=lambda q: q.hide(), home=lambda q: q.set(), arm=lambda q: q.hide(), my=lambda q: q.place(), frog=lambda q: q.set(), cloud=lambda q: q.set(),
+    off = dict(land=lambda q: q.set(False), him=lambda q: q.hide(), taxi=lambda q: q.set(), aunt=lambda q: (q.hide(), q.moons(0)), me=lambda q: q.hide(), home=lambda q: q.set(), arm=lambda q: q.hide(), my=lambda q: q.place(), frog=lambda q: q.set(), cloud=lambda q: q.set(),
                mist=lambda q: q.hide(), glint=lambda q: [setattr(o, "hide_render", True) for o in q])
     for k, q in st.got.items():
         off[k](q)

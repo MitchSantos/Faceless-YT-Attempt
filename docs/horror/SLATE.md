@@ -1069,3 +1069,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** tonight Bia ate the cake. So he sits in the kitchen at midnight and eats everything, until the steps turn round. "There you go."
 - **Colour rule:** yellow is the kitchen, blue is the roof. Where the blue goes out, she is standing.
 - **Comment question:** "Who eats the last slice at your house?"
+
+## 79 She Asks Everyone the Same Question (story card, decision)
+
+- **Folklore:** La Encantada, "the enchanted one", told about dozens of caves, springs and castle hills in the south and east of Spain, with a close relative in the mouras encantadas of Portugal. Once a year, on the short night of St John, a young woman with very long hair sits there combing it with a golden comb. In many versions she asks whoever comes by what they like best of all they can see. Whoever names the comb, and not her, leaves her there for another hundred years. Often a comb, a mirror and a pair of scissors or a dagger lie beside her. Sources: [Wikipedia, Legend of la Encantada](https://en.wikipedia.org/wiki/Legend_of_la_Encantada), [Jordán Montes, Universidad de Murcia](https://revistas.um.es/ayc/article/download/63511/61201/265971), [Revista Murciana de Antropología](https://revistas.um.es/rmu/article/download/240851/183141/841671), [Hispanopedia, Leyenda de la Encantada](https://es.hispanopedia.com/wiki/Leyenda_de_la_Encantada). Read as search summaries only; the pages themselves could not be opened from here.
+- **Ours:** the trainers with lights in the heels, that whoever says "the comb" sits down and combs too, the nine waterfalls, the last fire, the scissors as the way out, the empty chair, the aunt who is twelve.
+- **Handled with care:** no country is named and nobody puts on an accent. The old stories often make her a Moorish princess; we leave that out. Her hair is hair: parted, her face free, never a veil. She is a child in a striped T-shirt, not a prize, and nobody has to love or marry her.
+- **No gore:** both wrong answers end with somebody sitting down in the wrong place. Nobody is hurt.
+- **Hook:** a gold comb goes down through hair that doesn't end. "What do you like best?" She asks everyone the same question, and everyone says the comb.
+- **Choice 1:** WHAT DO YOU LIKE BEST? A The gold comb (wrong: it is put into my hand, and my hair starts to grow) / B The thing that's blinking.
+- **Choice 2:** HOW DO YOU GET HER LOOSE? A Pull as hard as you can (wrong: the hair pulls back) / B Use the gold scissors.
+- **Fair clues:** 1: "If you see something gold up there, leave it," and something pink and blue blinks under all that hair. 2: "Nobody ever asks about the scissors." In every wide picture of the spring there are the same nine waterfalls, and in each of them a bit of gold goes up and down.
+- **The turn:** they weren't waterfalls.
+- **The end:** Mom doesn't look at her face, she looks at her shoes. The chair too many has a name sewn on its back. "My aunt is twelve. I'm eleven." There are still nine waterfalls up there, so next year they bring more scissors: nine pairs on the kitchen table.
+- **Colour rule:** gold is the trap. Orange is home. Pink and blue are the only things up there that are hers.
+- **Comment question:** "How many waterfalls did you count the first time?"

@@ -8593,11 +8593,238 @@ EAVESET = dict(tiptoe78=(tiptoe78, 0.75), step78a=(lambda: step78(0), 0.85), ste
                munch78=(munch78, 0.65), feast78=(feast78, 0.80), belly78=(belly78, 0.85), press78=(press78, 0.85), sunup78=(sunup78, 0.65), blow78=(blow78, 0.65), toot78=(toot78, 0.60), sleep78=(sleep78, 0.45))
 
 
+# ---------------------------------------------------------------- EP79: the gold comb
+Q79 = 0.42
+# (eighth, length, midi, force): a waltz with a hole in it, for something that turns and turns
+TUNE79 = [(0, 4, 74, .9), (4, 1, 72, .6), (5, 1, 71, .6), (6, 4, 69, .8), (10, 2, 65, .6), (12, 3, 67, .7), (15, 1, 69, .5), (16, 2, 67, .6), (18, 5, 64, .8),
+          (24, 4, 72, .9), (28, 1, 71, .6), (29, 1, 69, .6), (30, 4, 68, .8), (34, 2, 71, .6), (36, 4, 69, .9)]
+BASS79 = [(0, (50, 57, 65)), (6, (53, 60, 65)), (12, (48, 55, 64)), (18, (45, 52, 61)), (24, (50, 57, 65)), (30, (52, 56, 62)), (36, (45, 52, 60))]
+
+
+def _glass79(midi, secs, force, seed):
+    """A wet finger on the rim of a glass, and a tap to start it."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    v = 1 + 0.0022 * np.sin(2 * PI * 4.7 * t + r.uniform(0, 6))
+    p = 2 * PI * np.cumsum(f * v) / SR
+    y = np.sin(p) + 0.22 * np.sin(2.76 * p) * np.exp(-t * 3.0) + 0.10 * np.sin(2 * p)
+    e = np.minimum(1, t / 0.030) * np.exp(-t * 0.95) * np.clip((secs - t) / 0.25, 0, 1)
+    return force * (y * e + 0.10 * band(r.normal(size=n), 1800, 6500) * np.exp(-t * 60))
+
+
+def comb79(secs=17.7):
+    """42 eighths of 0.42 s from 0.02: glass over gut strings, in three."""
+    n = int(SR * secs)
+    x, b = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    for i, (a, d, k, g) in enumerate(TUNE79):
+        put(x, _glass79(k, min(3.2, d * Q79 + 1.1), g, 9730 + i), 0.02 + a * Q79, 0.42)
+    for i, (a, ch) in enumerate(BASS79):
+        put(b, _nylon(ch[0], 2.4, 0.9, 9760 + 3 * i), 0.02 + a * Q79, 0.55)
+        for j, w in ((2, ch[1]), (4, ch[2])):
+            put(b, _nylon(w, 1.4, 0.5, 9761 + 3 * i + j), 0.02 + (a + j) * Q79, 0.45)
+    return room(x[:n] + b[:n], 1.5, 4200, 0.30, 9790)[:n]
+
+
+def _teeth79(r, secs, force, wet=0.0):
+    """Teeth of a comb go down through long hair: a silk hiss with fine ticks in it that slows at the end."""
+    n = int(SR * secs)
+    u = np.linspace(0, 1, n)
+    e = np.clip(u / 0.08, 0, 1) * np.clip((1 - u) / 0.22, 0, 1) * (0.65 + 0.35 * np.sin(PI * u))
+    s = band(r.normal(size=n), 1500, 7800) * (0.75 + 0.25 * np.abs(_slosh(n, r, 5, 40, 9))) * e * 1.1 + band(r.normal(size=n), 420, 1500) * e * 0.35
+    x = np.concatenate([s, np.zeros(SR)])
+    for _ in range(int(46 * secs)):
+        at = r.uniform(0.03, 0.92) * secs
+        put(x, modes([(3300 * r.uniform(0.8, 1.3), 0.6, 260), (5200 * r.uniform(0.9, 1.1), 0.4, 320)], 0.03, 0.5, 0.2, int(r.integers(1 << 30))), at, 0.16 * r.random())
+    return force * x[:n]
+
+
+def stroke79(seed=0, secs=2.6):
+    """One stroke close by (0.05 to 2.1)."""
+    r = np.random.default_rng(9800 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _teeth79(r, 2.05, 1.0), 0.05)
+    return inside(x[:n], 0.5, 6500, 0.16, 9810 + seed)
+
+
+def nine79(secs=16.0):
+    """All nine, from across the water, in time with the clock of the pictures: down for 2.3 s of every 3.2, then up."""
+    r = np.random.default_rng(9821)
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for b in range(5):
+        for k in range(9):
+            g = r.uniform(0.35, 0.9)
+            put(x, _teeth79(r, 2.20 + r.uniform(-0.05, 0.05), g), b * 3.2 + 0.03 + r.uniform(0, 0.03), 0.34)
+            put(x, _teeth79(r, 0.62, g * 0.4), b * 3.2 + 2.42 + r.uniform(0, 0.03), 0.22)
+    y = band(x[:n], 500, 5200)
+    return inside(y, 1.5, 3600, 0.42, 9822)
+
+
+def spring79():
+    """A spring in a bowl of rock at night: a thread of water, drops, a cricket or two over the edge."""
+    n = int(SR * 14.0)
+
+    def f(r):
+        g = 0.55 + 0.15 * np.abs(_slosh(n, r, 0.1, 0.5, 0.6))
+        y = 0.42 * _pour(r, 14.0, g) + 0.35 * _lap(r, 14.0, 2.6)[:n]
+        z = np.zeros(n + SR)
+        at = 0.4
+        while at < 13.4:
+            put(z, _drop(int(r.integers(1 << 30)), r.uniform(620, 1300), 0.6), at, r.uniform(0.3, 1.0)), put(z, _drop(int(r.integers(1 << 30)), r.uniform(620, 1300), 0.2), at + 0.21, 0.12)
+            at += r.uniform(0.5, 1.7)
+        y = y + 0.55 * z[:n] + 0.13 * _crick78(r, n, 3, 4300, 1.0)
+        return loop(y, 1.0)
+    return wide(f, (9831, 9832))
+
+
+def grow79(secs=5.6):
+    """Hair that grows: thousands of threads run over cloth and stone, more and more of them (from 0.05, fullest at 3.6)."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+
+    def f(r):
+        e = np.interp(t, (0, 0.05, 0.8, 2.2, 3.6, 5.2, secs), (0, 0.05, 0.22, 0.55, 1.0, 0.85, 0.0))
+        c = 0.6 + 0.4 * np.abs(_slosh(n, r, 3, 18, 6))
+        y = band(r.normal(size=n), 900, 6200) * e * c + band(r.normal(size=n), 160, 700) * e ** 2 * 0.9
+        y += 0.10 * _creak(r, secs, 210)[:n] * e ** 2
+        return y
+    return wide(f, (9841, 9842))
+
+
+def blink79(secs=1.5):
+    """Three small lights: pink, blue, pink. Not a sound they make, only what they feel like (0.02, 0.34, 0.66)."""
+    n = int(SR * secs)
+    x = np.zeros(n + 3 * SR)
+    put(x, _glass79(88, 0.7, 0.8, 9851), 0.02, 0.55), put(x, _glass79(95, 0.7, 0.5, 9852), 0.34, 0.5), put(x, _glass79(88, 0.7, 0.5, 9853), 0.66, 0.45)
+    return room(x[:n], 0.8, 6000, 0.22, 9853)[:n]
+
+
+def fires79(secs=4.2):
+    """Bonfires a long way down the hill catch one after the other."""
+    r = np.random.default_rng(9861)
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for k in range(13):
+        m = int(SR * r.uniform(0.5, 0.8))
+        e = np.sin(PI * np.linspace(0, 1, m) ** 0.45) ** 2
+        put(x, band(r.normal(size=m), 90, 620) * e, 0.05 + 0.17 * k, r.uniform(0.4, 1.0) * 1.6)
+        for _ in range(5):
+            put(x, modes([(1900 * r.uniform(0.6, 1.4), 0.8, 190)], 0.05, 0.5, 0.6, int(r.integers(1 << 30))), 0.2 + 0.17 * k + r.uniform(0, 0.8), 0.16)
+    return inside(x[:n], 1.1, 2600, 0.40, 9862)
+
+
+def out79(secs=3.4):
+    """And go out: a breath, a hiss, one after the other (every 0.145 s from 0.10)."""
+    r = np.random.default_rng(9871)
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for k in range(12):
+        m = int(SR * 0.42)
+        e = np.exp(-np.linspace(0, 1, m) * 5) * np.minimum(1, np.linspace(0, 1, m) / 0.03)
+        put(x, band(r.normal(size=m), 500, 3400) * e, 0.10 + 0.145 * k, r.uniform(0.5, 1.0)), put(x, _thud(r, 0.5, 0.25), 0.10 + 0.145 * k, 2.0)
+    return inside(x[:n], 1.0, 2800, 0.36, 9872)
+
+
+def pull79(secs=2.8):
+    """Two fists on a rope of hair: it goes tight (0.05 to 0.5) and creaks."""
+    r = np.random.default_rng(9881)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.05, 0.45, 2.2, secs), (0, 0.1, 1.0, 0.8, 0.0))
+    y = band(r.normal(size=n), 700, 4200) * np.interp(t, (0, 0.05, 0.30, 0.60, secs), (0, 0.6, 1.0, 0.18, 0.05)) + 0.75 * _creak(r, secs, 150)[:n] * e + 0.4 * _creak(r, secs, 340)[:n] * e ** 2
+    return inside(y, 0.5, 4200, 0.20, 9882)
+
+
+def back79(secs=3.6):
+    """And the hair pulls back: a whip of it round two wrists (0.08, 0.24, 0.40), then it drags."""
+    r = np.random.default_rng(9891)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    for k, at in enumerate((0.08, 0.24, 0.40, 0.53)):
+        m = int(SR * 0.20)
+        e = np.sin(PI * np.linspace(0, 1, m) ** 0.6) ** 2
+        put(x, band(r.normal(size=m), 800 + 250 * k, 6000) * e, at, 1.5), put(x, _thud(r, 0.6, 0.2), at + 0.13, 2.4)
+    d = np.interp(t, (0, 0.6, 0.9, 1.6, 2.4, 3.2, secs), (0, 0, 0.7, 0.8, 1.0, 1.0, 0))
+    x[:n] += band(r.normal(size=n), 260, 2600) * d * (0.6 + 0.4 * np.abs(_slosh(n, r, 4, 22, 7))) * 0.9 + 0.5 * _creak(r, secs, 120)[:n] * d
+    return inside(x[:n], 0.4, 4200, 0.18, 9892)
+
+
+def snip79(secs=1.6):
+    """Big scissors bite through all of it: the blades run together from 0.02 and meet at 0.16."""
+    r = np.random.default_rng(9901)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    m = int(SR * 0.16)
+    u = np.linspace(0, 1, m)
+    put(x, band(r.normal(size=m), 2200, 9000) * (0.3 + 0.7 * u) * 0.9, 0.02), put(x, _crust(r, 0.7, 0.18), 0.03, 0.9)
+    put(x, modes([(2350, 1.0, 16), (3720, 0.7, 20), (5480, 0.5, 26), (8100, 0.3, 40)], 1.0, 1.0, 0.7, 9902), 0.16, 0.9), put(x, _thud(r, 0.4, 0.15), 0.16, 1.5)
+    return inside(x[:n], 0.7, 7500, 0.22, 9903)
+
+
+def slither79(secs=3.4):
+    """What was cut runs away over the stone and into the water (from 0.02; water from 0.55)."""
+    r = np.random.default_rng(9911)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.02, 0.25, 0.75, 1.2, 1.7, secs), (0, 0.2, 0.8, 1.0, 0.5, 0.0, 0.0))
+    y = band(r.normal(size=n), 700 , 5200) * e * (0.7 + 0.3 * np.abs(_slosh(n, r, 5, 26, 8)))
+    y += 0.9 * _pour(r, secs, np.interp(t, (0, 0.5, 0.8, 1.3, 1.9, secs), (0, 0, 0.9, 0.8, 0.12, 0.0)))
+    x = np.concatenate([y, np.zeros(SR)])
+    for k in range(9):
+        put(x, _drop(9912 + k, r.uniform(420, 900), 0.4), 1.2 + 0.2 * k + r.uniform(0, 0.1), 0.6 * (1 - k / 10))
+    return inside(x[:n], 0.8, 4600, 0.26, 9930)
+
+
+def ting79(secs=2.6):
+    """The gold comb hits the stone (0.02), once more (0.24), and goes into the water (0.52)."""
+    r = np.random.default_rng(9931)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g, hz in ((0.02, 1.0, 1.0), (0.24, 0.5, 1.06)):
+        put(x, modes([(2090 * hz, 1.0, 7), (3340 * hz, 0.6, 9), (5230 * hz, 0.45, 13), (7700 * hz, 0.2, 22)], 1.6, g, 0.4, 9932 + int(at * 100)), at, 0.8)
+    put(x, _drop(9940, 330, 1.0), 0.52, 1.9), put(x, _drop(9941, 560, 0.6), 0.60, 1.0)
+    return inside(x[:n], 1.1, 7000, 0.30, 9942)
+
+
+def lay79(secs=1.1):
+    """A pair of scissors is laid on a wooden table (0.02), its other ring follows (0.09)."""
+    r = np.random.default_rng(9951)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _wood(r, 0.6, 1.2, 0.3), 0.02, 1.0), put(x, modes([(1850, 0.8, 40), (3300, 0.6, 52), (6100, 0.3, 80)], 0.4, 0.8, 0.5, 9952), 0.02, 0.55)
+    put(x, _wood(r, 0.35, 1.5, 0.2), 0.09, 0.8), put(x, modes([(2150, 0.7, 48), (3900, 0.5, 60)], 0.3, 0.5, 0.4, 9953), 0.09, 0.5)
+    return inside(x[:n], 0.4, 5600, 0.18, 9954)
+
+
+def camp79():
+    """Round a big fire on a warm night: it roars low and spits, crickets behind it."""
+    n = int(SR * 13.0)
+
+    def f(r):
+        t = np.arange(n) / SR
+        y = band(r.normal(size=n), 60, 420) * (0.75 + 0.25 * np.abs(_slosh(n, r, 0.3, 2.2, 1.4))) * 1.2 + band(r.normal(size=n), 500, 2600) * 0.10
+        z = np.zeros(n + SR)
+        at = 0.1
+        while at < 12.6:
+            put(z, modes([(1500 * r.uniform(0.5, 1.7), 0.9, 150), (3300 * r.uniform(0.7, 1.3), 0.5, 230)], 0.06, r.uniform(0.2, 1.0) ** 2, 0.7, int(r.integers(1 << 30))), at, 0.9)
+            at += r.exponential(0.16)
+        return loop(y * (1 + 0.04 * np.sin(2 * PI * 0.4 * t)) + z[:n] + 0.16 * _crick78(r, n, 5, 4500, 1.0), 1.0)
+    return wide(f, (9961, 9962))
+
+
+FUENTESET = dict(comb79=(comb79, 0.80), stroke79a=(lambda: stroke79(0), 0.75), stroke79b=(lambda: stroke79(1), 0.75), nine79=(nine79, 0.75), spring79=(spring79, 0.70), grow79=(grow79, 0.80), blink79=(blink79, 0.70), fires79=(fires79, 0.80),
+                 out79=(out79, 0.80), pull79=(pull79, 0.80), back79=(back79, 0.85), snip79=(snip79, 0.85), slither79=(slither79, 0.80), ting79=(ting79, 0.80), lay79=(lay79, 0.80), camp79=(camp79, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

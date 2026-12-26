@@ -197,7 +197,7 @@ class Stage:
         was = getattr(self, "was_", None)                       # the picture posed just before this one
         cut = was is None or was[0] != i - 1 or (Vector(f["pos"]) - was[1]).length > 0.25 or abs(f["yaw"] - was[2]) > 8 or abs(f["lens"] - was[3]) > 1.5
         self.was_ = (i, Vector(f["pos"]), f["yaw"], f["lens"])
-        for again in range(2 if cut else 1):                    # places that are read back (heads that turn to someone) need one round after a set was put up or built
+        for again in range(3 if cut else 1):                    # places that are read back (heads that turn to someone) need one round after a set was put up or built
             if again:
                 bpy.context.view_layer.update()
             if "bengal" in sys.modules:

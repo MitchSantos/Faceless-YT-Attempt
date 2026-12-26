@@ -168,7 +168,7 @@ def animate(st, f):
     u = t - t0
     cam = f["cam"].translation.copy()
     blink = lambda s=0.0: max(0.0, 1 - abs(((t + s) % 3.9) - 2.1) / 0.10)    # noqa: E731  1 = shut
-    away = dict(hall=lambda q: q.set(False), door=lambda q: q.set(1.0, False), yard=lambda q: q.set(False), cars=lambda q: q.set(False), rain=lambda q: q.set(), nora=lambda q: q.hide(), miss=lambda q: q.hide(), dog=lambda q: q.pose(0, -500, 0, eyes=0.0), ball=lambda q: setattr(q, "matrix_world", M.FAR),
+    away = dict(hall=lambda q: q.set(False), door=lambda q: q.set(1.0, False), yard=lambda q: q.set(False), cars=lambda q: q.set(False), rain=lambda q: q.set(), nora=lambda q: (q.hide(), q.swing(0.0, 0.0), [setattr(o, "visible_shadow", True) for o in M.fam(q.g.hands[0].root)]), miss=lambda q: q.hide(), dog=lambda q: q.pose(0, -500, 0, eyes=0.0), ball=lambda q: setattr(q, "matrix_world", M.FAR),
                 leaves=lambda q: q.set(), **{k: (lambda q: q.g.hide()) for k in KIDS})
     for k, q in st.got.items():
         away[k](q)

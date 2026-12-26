@@ -1594,3 +1594,28 @@ def sluagh(a):
     a = a - 0.16 * np.clip(a - 0.74, 0, 1)
     a = a + 0.40 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.004, 0.006, 0.010]), 0.32), 0.026, 9)
+
+
+def encanta(a):
+    """EP79: a midsummer night in blue-green and pale stone. Gold stays gold, a fire far away stays orange, and the pink and blue of a child's shoes are the only loud colours up here."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.22 * np.clip(glow - 0.40, 0, 1) * np.array([1.06, 0.95, 0.80])
+    a = np.clip(a, 0, None) ** 0.91
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    warm = np.clip((r - b) / hi * 1.7 - 0.22, 0, 1)
+    loud = np.clip((np.maximum(r, b) - g) / hi * 2.2 - 0.55, 0, 1) * (1 - warm)               # pink, violet, strong blue
+    m = np.clip((lum - 0.05) * 1.8, 0, 1)
+    cool = (lum + (a - lum) * 0.90) * (np.array([0.80, 1.00, 1.08]) * (1 - m) + np.array([0.955, 1.005, 1.015]) * m)
+    gold = (lum + (a - lum) * 1.14) * np.array([1.05, 0.975, 0.84])
+    pop = (lum + (a - lum) * 1.25) * np.array([1.04, 0.96, 1.04])
+    q = cool * (1 - warm) + gold * warm
+    a = np.clip(q * (1 - loud) + pop * loud, 0, None)
+    a = a - 0.18 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.40 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.007, 0.010]), 0.32), 0.025, 9)
