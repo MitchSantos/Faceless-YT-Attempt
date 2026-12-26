@@ -1234,7 +1234,7 @@ class Boil:
     """The river closes over something: rings that run outwards, and drops for a splash. at: x, y. set(s seconds after it, big 0..1)."""
 
     def __init__(self, m, name="bo_r", n=900, rings=4, wide=2.6):
-        wm = m.get("ringw")
+        wm = bpy.data.materials.get("b_water") or m.get("ringw")   # the river itself, otherwise the patch shows
         if wm is None:
             wm = m["ringw"] = Q.gloss(D.mat("b_ringw", (0.020, 0.030, 0.036), 0.06, (0.012, 0.020, 0.026), 8), 0.05, 0.9)
         dm = m["dropw"] = m.get("dropw") or Q.gloss(D.mat("b_dropw", (0.340, 0.400, 0.440), 0.05, (0.24, 0.30, 0.34), 8), 0.05, 0.9)
@@ -1257,7 +1257,7 @@ class Boil:
         if s is None or s < 0:
             self.o.matrix_world = FAR
             return self.p.set(None)
-        self.o.matrix_world = tr((at[0], at[1], WZ + 0.004))
+        self.o.matrix_world = tr((0, 0, WZ + 0.004))
         R = self.r * self.wide
         z = 0 * R
         for i in range(self.k):                                 # rings, one after the other
@@ -1267,7 +1267,7 @@ class Boil:
                 w = 0.050 + 0.030 * q
                 z += 0.034 * big * math.exp(-0.75 * q) * np.cos((R - c) / w * 1.6) * np.exp(-((R - c) / w) ** 2)
         z *= np.clip((1 - self.r) * 5, 0, 1)
-        P = np.stack([R * np.cos(self.a), R * np.sin(self.a), z], -1).reshape(-1, 3)
+        P = np.stack([at[0] + R * np.cos(self.a), at[1] + R * np.sin(self.a), z], -1).reshape(-1, 3)
         self.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()), self.o.data.update()
         if s > 1.3 or drops <= 0:
             return self.p.set(None)
