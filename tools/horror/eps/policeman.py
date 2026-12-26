@@ -408,9 +408,12 @@ def animate(st, f):
         s = 1.05 * u
         y = 6.4 + s
         H = at(LX + 0.12, y, PI)
-        st.me.walk(H, s, nod=0.12, swing=0.10)
+        st.me.walk(H, s, nod=0.0, swing=0.02)
         st.me.look(0, 0, 0.9, 0.0)
-        st.cloak.set(H @ tr((0, 0.01 * S(5.4 * s), 0.010 * abs(S(2.7 * s)))) @ rot(0.012 * S(2.7 * s), 4, "Y"), 1.17, t, op=0.30, wind=0.55, fly=0.03)
+        for o in st.me.parts():                                 # his arms stay under the cloak
+            if o.name.startswith(("h_sleeve", "h_arm", "me_hand")):
+                o.hide_render = True
+        st.cloak.set(H @ tr((0, 0.01 * S(5.4 * s), 0.010 * abs(S(2.7 * s)))) @ rot(0.012 * S(2.7 * s), 4, "Y"), 1.19, t, op=0.30, wind=0.55, fly=0.03, z0=1.248, hem=0.12)
         g = ease(t, T("warm") - 0.15, T("warm") + 0.25)
         J = at(LX - 1.88, 12.4, 0.30, M.WH + 0.075)             # he would like it back
         st.jack.pose(J, drop=0.46, lean=0.55, knees=(0.75, 0.75), feet=((-0.13, -0.02, 0, 0), (0.13, -0.02, 0, 0)), hands=tuple(G(J @ V3((q * 0.10, -0.235, 0.115)), J.to_3x3() @ V3((-q * 0.10, -0.25, -0.96)), J.to_3x3() @ V3((0, 0.95, -0.20))) for q in (-1, 1)),

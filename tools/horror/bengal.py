@@ -3,6 +3,7 @@ thatched roof, one room with two beds under mosquito nets, the Nishi in a marigo
 grandmother's old hand, and hands that count. Everything is modelled here; the thing outside has no face."""
 import math
 import random
+import sys
 
 import bmesh
 import bpy
@@ -72,8 +73,11 @@ class Hand:
     """Wrist at the origin, fingers up +Z, palm toward -Y, thumb on side s (+X when s = 1). set(curl, thumb): 0 straight, 1 folded."""
     F = ((0.0285, 0.086, 0.070, 0.0083, 0.10), (0.0095, 0.092, 0.078, 0.0086, 0.02), (-0.0095, 0.088, 0.071, 0.0082, -0.05), (-0.0268, 0.077, 0.056, 0.0072, -0.14))
     NS, NA = 24, 14
+    ALL = []
 
     def __init__(self, name, skin, nail, s=1, size=1.0, long=1.0, thin=1.0, knob=0.05, arm=0.0, vox=0.0026):
+        self.curl0 = None
+        Hand.ALL.append(self)
         self.s, self.size, self.long, self.thin, self.knob, self.arm = s, size, long, thin, knob, arm
         self.root = H.empty(name)
         v, f, nv, nf = self._mesh([0] * 4, 0.0)
@@ -179,9 +183,26 @@ class Hand:
         if key == self.last:
             return
         self.last = key
+        q = sys._getframe(1)                                    # the fingers a figure was built with: every frame starts from them (see fresh)
+        while q:
+            if q.f_code.co_name in ("__init__", "build", "need", "need_"):
+                self.curl0 = key
+                break
+            q = q.f_back
         v, _, n, _ = self._mesh(curl, thumb)
         self.me.vertices.foreach_set("co", v.ravel()), self.nme.vertices.foreach_set("co", n.ravel())
         self.me.update(), self.nme.update()
+
+    @staticmethod
+    def fresh():
+        """Every hand back to the fingers it was built with, so that a frame never depends on the one posed before it."""
+        for h in list(Hand.ALL):
+            k = h.curl0 or (0, 0, 0, 0, 0.0)
+            try:
+                if h.last is not None and h.last != k:
+                    h.set(k[:4], k[4])
+            except ReferenceError:                              # it was taken off its figure
+                Hand.ALL.remove(h)
 
     def count(self, k, thumb=1.0):
         """k: how many fingers are up, may be a fraction."""

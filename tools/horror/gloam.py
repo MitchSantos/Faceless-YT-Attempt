@@ -433,6 +433,7 @@ class Dullahan:
         self.lamp = bpy.data.objects.new("du_lamp", bpy.data.lights.new("du_lamp", "POINT"))
         self.lamp.data.shadow_soft_size, self.lamp.data.color = 0.10, (0.74, 1.0, 0.34)
         self.lamp.visible_camera = self.lamp.visible_glossy = False
+        self.lamp.data.energy = 0.0                             # dark until somebody poses him
         bpy.context.scene.collection.objects.link(self.lamp)
 
     def _dress(self):

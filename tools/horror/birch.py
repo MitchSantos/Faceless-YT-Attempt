@@ -36,16 +36,21 @@ def ease(u):
 
 # ---------------------------------------------------------------- air
 AIR = []                                  # every colour the mist mixes into, so a shot can change them all
+LAST = []                                 # the colour it has now
 
 
 def air(m, k=0.050, most=1.0):
     """The material fades into the colour of the mist with distance."""
     HU.haze(m, (0.01, 0.02, 0.02), k, most)
-    AIR.append([n for n in m.node_tree.nodes if n.type == "EMISSION"][-1].inputs["Color"])
+    q = [n for n in m.node_tree.nodes if n.type == "EMISSION"][-1].inputs["Color"]
+    if LAST:                                                    # built in the middle of a film: the mist is already there
+        q.default_value = (*LAST[-1], 1)
+    AIR.append(q)
     return m
 
 
 def mist(col):
+    LAST[:] = [tuple(col)]
     for q in AIR:
         q.default_value = (*col, 1)
 

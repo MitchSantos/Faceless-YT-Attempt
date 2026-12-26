@@ -194,6 +194,8 @@ class Stage:
             if q["s"] > 0.1 and h.z < -0.3 and abs(h.x / h.z) < 0.6 and abs(h.y / h.z) < 0.9:
                 focus = -h.z
         self.cam_o.data.dof.focus_distance = focus
+        if "bengal" in sys.modules:
+            sys.modules["bengal"].Hand.fresh()
         self.ep["animate"](self, f)
         for o in bpy.data.objects:                              # what is put away stands far out behind us: sink it, or it is a dot on the horizon when we look that way
             if o.parent is None and o.location.y <= -399 and abs(o.location.x) < 1e-3 and o.location.z > -60:

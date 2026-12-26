@@ -998,7 +998,7 @@ class Gard:
         import wheat as W
         mm = dict(m, snow=m["snoy"])
         for nm, P, sd in (("g_sp1", P1, 4), ("g_sp2", P2, 9)):
-            W.scatter(nm, CN.spruce(random.Random(sd), mm, 9.5, 2.1), P)
+            W.scatter(nm, CN.spruce(random.Random(sd), mm, 9.5, 2.1), P).parent = r
         self.objs = [o for o in fam(r) if o.type not in ("EMPTY",)]
         self.crumbs = None
 
