@@ -1,1 +1,1 @@
-{"script": "../horror/eps/minmin", "overlay": "../horror/eps/minmin", "frames": 2339, "end": 97.47, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_50_minmin_v4.mp4", "music": "assets/horror/minmin_bed.mp3", "rev": 5, "only": ["1363-1365"], "from_run": "51907521552"}
+{"script": "../horror/eps/minmin", "overlay": "../horror/eps/minmin", "frames": 2339, "end": 97.47, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_50_minmin_v5.mp4", "music": "assets/horror/minmin_bed.mp3", "rev": 6, "only": ["1366-1366"], "from_run": "51907521552"}
