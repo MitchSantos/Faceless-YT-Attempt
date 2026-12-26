@@ -130,7 +130,7 @@ def animate(st, f):
         away[k](st.got[k])
     for q in m["tape"]:
         q.default_value = 0.0
-    st.legs.set(w in ("alone", "hands", "boots", "ceil"))
+    st.legs.set(w in ("alone", "hands", "boots", "ceil"), w != "boots")
     # ------------------------------------------------ what the room does
     door = handle = 0.0
     turn = (t / BEAT) % 1.0                                     # the light on Dad's truck

@@ -26,6 +26,7 @@ import nightcar as N
 import ruban as RU
 import soot as SO
 import station as Q
+import timber as TI
 import village as V
 
 PI, S, C = math.pi, math.sin, math.cos
@@ -876,10 +877,14 @@ class Bein:
             D.loft("me_leg", rows, m["pyj"], r, cap=True)
             D.tube("me_sockl", [V3((x + s * 0.088, -0.42, 0.20)), V3((x + s * 0.088, -0.42, 0.12)), V3((x + s * 0.088, -0.425, 0.075))], 0.040, m["sock"], r)
             D.loft("me_sock", [[(x + s * (0.088 + 0.012 * v) + w * C(a), -0.385 - 0.205 * v, 0.040 + h_ * S(a)) for a in [2 * PI * j / 32 for j in range(32)]] for v, w, h_ in ((0.0, 0.012, 0.010), (0.04, 0.030, 0.032), (0.25, 0.036, 0.040), (0.55, 0.039, 0.036), (0.80, 0.041, 0.030), (0.95, 0.032, 0.022), (1.0, 0.010, 0.008))], m["sock"], r, cap=True)
+        TI._loft("me_top", TI.fine([(SEAT + z, w, d, y) for z, w, d, y in ((-0.005, 0.176, 0.150, 0.170), (0.080, 0.182, 0.158, 0.164), (0.150, 0.178, 0.152, 0.168), (0.230, 0.164, 0.128, 0.186),
+                                    (0.310, 0.156, 0.112, 0.208), (0.370, 0.150, 0.100, 0.228))], 5), m["pyj"], r, 72, 0.90, 0.06, 3).location.x = x    # my pyjama top: without it the legs begin in the air
         self.all = [o for o in fam(r) if o.type != "EMPTY"]
 
-    def set(self, on=True):
+    def set(self, on=True, top=True):
+        """top: only when I look down at myself. Seen from the room it would be a shirt without a head."""
         show(self.all, on)
+        show([o for o in self.all if o.name.startswith("me_top")], on and top)
 
 
 # ---------------------------------------------------------------- crumbs of snow from a boot
