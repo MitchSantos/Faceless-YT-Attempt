@@ -1085,7 +1085,7 @@ class Flakes:
         self.r = [np.random.default_rng(seed + 9 + i).random((f.n, 3)) for i, (f, *_) in enumerate(self.p)]
         self.set(0)
 
-    def set(self, t, k=0.0, wind=0.25):
+    def set(self, t, k=0.0, wind=0.25, drop=()):
         for (f, box, c), r in zip(self.p, self.r):
             if k <= 0:
                 f.set(None)
@@ -1093,6 +1093,8 @@ class Flakes:
             B_ = np.array(box)
             q = (r * B_ + np.array((wind, 0.06, -0.95)) * t * (0.75 + 0.5 * r[:, :1]) + 0.10 * np.sin(1.7 * t + 9 * r[:, [1, 2, 0]]) * (1, 1, 0)) % B_ - B_ / 2 + np.array(c)
             q[np.arange(f.n) > k * f.n] = (0, 0, -300)
+            if f is self.p[0][0]:
+                q[list(drop)] = (0, 0, -300)                   # one that would drift right past the lens
             f.set(q, 0.0)
 
 

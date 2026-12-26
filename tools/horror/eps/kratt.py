@@ -544,7 +544,7 @@ def animate(st, f):
         st.hero = V3((-1.7, -11.9, 1.3))
     if name in ("hook", "yoke", "pot", "broom", "rake", "drops", "rule", "face", "wood", "stumps", "fly", "ask1", "rest", "shovel", "quiet", "ask2", "sieve", "flip", "bread", "climb", "again"):
         kr.char(False)
-    st.snow.set(t, snowfall)
+    st.snow.set(t, snowfall, drop=(157,))
     st.stars.location = c
     st.stars.hide_render = not starry
     st.moonv.set(c, moon, 0.045, 0.22)
