@@ -363,7 +363,6 @@ def animate(st, f):
         if w == "grey":
             hands = (up(r0), up(l0))
         g.stand(x, y, 0.0, z, nod=0.34 - 0.52 * look_ + (0.10 if w == "grey" else 0), head=0.06 + (0.05 if w == "grey" else 0), tilt=0.10 * wave, hands=hands, face=dict(lids=(0.62 + 0.34 * look_) * (1 - 0.95 * blink(0.6)), smile=0.12 + 0.36 * wave, gaze=(0, 2 * look_)))
-        M.PU.seated(g, 0.76)
         if w != "grey":
             H_ = g.g.hands[1].root.matrix_world.normalized()
             need("pop").matrix_world = tr(H_ @ V3((0, -0.024, 0.058))) @ rot(-0.18, 4, "Y") @ rot(0.12, 4, "X") @ tr((0, 0, -0.028))

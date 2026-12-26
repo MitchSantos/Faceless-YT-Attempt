@@ -76,6 +76,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "miss": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.34, similarity_boost=0.8, style=0.50, speed=0.80)),    # EP72: our teacher, very quietly
     "dee": ("hpp4J3VqNfWAUOO0d1Us", dict(stability=0.38, similarity_boost=0.8, style=0.45, speed=0.84)),     # EP73: my aunt, who drives a taxi
     "wren": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.42, speed=0.92)),    # EP74: six, on the steps of the last house, not afraid at all
+    "log9": ("pqHfZKP75CvOlQylNhV4", dict(stability=0.44, similarity_boost=0.8, style=0.30, speed=0.88)),    # EP76: the first lookout
+    "log10": ("nPczCjzI2devNBz1zQrb", dict(stability=0.42, similarity_boost=0.8, style=0.36, speed=0.92)),   # EP76: the one after him, friendly, going up to say hello
+    "log12": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.42, similarity_boost=0.8, style=0.34, speed=0.90)),   # EP76: the one after me, writes her first line
     "taiko": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.40, speed=0.92)),   # EP75: teaches the big drum, has met it herself
     "mio": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.36, similarity_boost=0.8, style=0.40, speed=0.86)),     # EP75: six, in a yellow raincoat, whispers
     "green": ("onwK4e9ZLuTAKqWW03F9", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),   # EP66: the man in green. He is very polite and has all the time in the world
@@ -168,6 +171,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "miss": "highpass=f=110,asetrate=44100*0.94,aresample=44100,aecho=0.9:0.28:37|83|151:0.16|0.10|0.05,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "dee": "highpass=f=100,asetrate=44100*0.93,aresample=44100,aecho=0.9:0.25:9|19:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
     "wren": "asetrate=44100*1.18,aresample=44100,atempo=0.90,highpass=f=180,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.40,alimiter=limit=0.8:level=0",
+    "log9": "highpass=f=130,lowpass=f=5200,aecho=0.9:0.35:19|37:0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=4.0,alimiter=limit=0.8:level=0",
+    "log10": "highpass=f=120,lowpass=f=6000,aecho=0.9:0.30:13|29:0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=4.1,alimiter=limit=0.8:level=0",
+    "log12": "highpass=f=130,aecho=0.9:0.25:11|23:0.12|0.08,acompressor=threshold=0.1:ratio=3,volume=3.7,alimiter=limit=0.8:level=0",
     "taiko": "highpass=f=95,asetrate=44100*0.97,aresample=44100,aecho=0.9:0.25:13|29:0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=3.4,alimiter=limit=0.8:level=0",
     "mio": "asetrate=44100*1.20,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "green": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=55,bass=g=5:f=120,aecho=0.9:0.3:31|67|110:0.16|0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=4.2,alimiter=limit=0.8:level=0",

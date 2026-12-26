@@ -1387,6 +1387,38 @@ def wren(m):
     p = SL.pupil(m, "wren", 0.66, "juskin", "juhand", "junail", "curly", "boy", "swimc", "jean_", "shoe_w", curls=True, iris="juiris", skirt="p_sun")
     for s in (-1, 1):
         MC.curls(p.h, m["curly"], (s * 0.094, 0.036, 0.088), 0.054, 1400, 5 + s, "wren_puff")
+    for o in list(p.objs()):                                    # she always sits: no standing legs, no standing skirt
+        if o.name.startswith(("h_jean", "wren_skirt", "wren_shin", "wren_sock")):
+            o.data = o.data.copy()
+            o.modifiers.clear(), o.data.clear_geometry()
+    R, UP, KN = p.g.root, 0.383, -0.335                         # one step higher the seat, one step lower the feet; how far out the knees are
+    for s in (-1, 1):                                           # thigh, knee, shin
+        P = [V3((s * 0.070, 0.04, 0.704)), V3((s * 0.080, -0.16, 0.706)), V3((s * 0.088, KN + 0.075, 0.706)), V3((s * 0.090, KN + 0.012, 0.688)), V3((s * 0.090, KN - 0.004, 0.640)), V3((s * 0.088, KN + 0.004, 0.560)), V3((s * 0.084, KN + 0.012, UP + 0.075))]
+        pts = D.bez(P, 60)
+        rows, side = [], V3((1, 0, 0))
+        for j, c in enumerate(pts):
+            d = (pts[min(j + 1, 60)] - pts[max(j - 1, 0)]).normalized()
+            up, u = side.cross(d).normalized(), j / 60
+            r = float(np.interp(u, (0, 0.30, 0.48, 0.60, 0.78, 1), (0.060, 0.056, 0.050, 0.046, 0.043, 0.033)))
+            rows.append([tuple(c + side * (C(a) * r) + up * (S(a) * r)) for a in [2 * PI * i / 32 for i in range(32)]])
+        D.loft("wren_leg", rows, m["juhand"], R)
+        lathe("wren_sockl", [(0.034, 0.050), (0.046, 0.060), (0.047, 0.125), (0.053, 0.130), (0.053, 0.158), (0.042, 0.160)], m["sockw"], R, (s * 0.084, KN + 0.012, UP), 32, False)
+    rows = []                                                   # the skirt lies over both thighs
+    for j in range(34):
+        u = j / 33
+        y = 0.128 - 0.452 * min(1.0, u * 1.04) + 0.012 * max(0.0, u - 0.962) / 0.038
+        k = 1 - 0.30 * max(0.0, u - 0.93) / 0.07                # the hem turns in and lies round the legs
+        w, h = (0.176 + 0.030 * u ** 0.7) * (0.35 + 0.65 * k), (0.086 - 0.020 * u) * min(1.0, 0.45 + 5 * u) * k
+        rows.append([(math.copysign(abs(C(a)) ** 0.62, C(a)) * w * (1 + 0.030 * u * S(7 * a)), y, 0.648 + h * (1 + math.copysign(abs(S(a)) ** 0.80, S(a))) * (1 + 0.040 * u * S(9 * a) * (S(a) > 0))) for a in [2 * PI * i / 120 for i in range(120)]])
+    D.loft("wren_lap", rows, m["p_sun"], R)
+    stand = p.stand
+
+    def sit(*a, **kw):
+        M = stand(*a, **kw)
+        for lg in p.g.legs:                                     # only the shoes hang here now
+            lg.rotation_euler, lg.location = (0, 0, 0), (0, KN + 0.012, 0.70 + UP)
+        return M
+    p.stand = sit
     return p
 
 
