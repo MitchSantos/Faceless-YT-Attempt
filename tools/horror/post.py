@@ -1425,3 +1425,25 @@ def banya(a):
     a = np.clip(a, 0, None)
     a = a + 0.34 * (a - 0.32) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.002, 0.005, 0.012]), 0.38), 0.024, 9)
+
+
+def wadi(a):
+    """EP71: noon in a town of mud. Sun like honey on the walls, shade that leans to teal, whitewash that keeps its brush marks, turquoise doors louder than anything else."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.16 * np.clip(glow - 0.55, 0, 1) * np.array([1.10, 0.98, 0.80])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    hi = a.max(2, keepdims=True)
+    teal = np.clip((np.minimum(a[..., 1:2], a[..., 2:3]) - a[..., :1]) / np.maximum(hi, 0.05) * 2.6 - 0.75, 0, 1) * np.clip(1.5 - np.abs(a[..., 1:2] - a[..., 2:3]) / np.maximum(hi, 0.05) * 5, 0, 1)
+    m = np.clip((lum - 0.06) * 2.1, 0, 1)
+    tone = np.array([0.80, 0.98, 1.12]) * (1 - m) + np.array([1.05, 1.00, 0.91]) * m
+    full = (lum + (a - lum) * 0.94) * tone
+    a = full * (1 - teal) + (lum + (a - lum) * 1.30) * np.array([0.86, 1.05, 1.06]) * teal
+    a = np.clip(a, 0, None)
+    a = a - 0.10 * np.clip(a - 0.72, 0, 1)                      # the white walls stay readable
+    a = a + 0.38 * (a - 0.34) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.008, 0.012]), 0.34), 0.026, 9)

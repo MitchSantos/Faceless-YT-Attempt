@@ -957,3 +957,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** "He didn't touch me that night. He moved." My hand thaws a print into the ice on our window, and the print grows until it is his. A year later they stand in front of the door again. "Somebody has to be the hand." I rub mine with soot. "Warm!" The last picture is the first one.
 - **Colour rule:** red is the thread and nothing else.
 - **Comment question:** "Would you have told them?"
+
+## 71 Half of My Neighbor (story card, decision)
+
+- **Folklore:** the nasnas of Arabic folklore, told of Yemen and the Hadhramaut above all: "half a human being", with half a head, half a body, one arm and one leg, hopping with great agility. In the old books it is the child of a human and a shiqq, a kind of demon that is itself only half there. Sources: [Wikipedia, Nasnas](https://en.wikipedia.org/wiki/Nasnas), [Majalla](https://en.majalla.com/node/334730), [Mythlok](https://mythlok.com/nasnas/), [Ithraeyat](https://ithraeyat.ithra.com/editions/desert/denizens-of-the-desert-nasnas), [Pantheon](https://pantheon.org/articles/n/nashas.html) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the town that says hello with both hands, the question "Could you give me a hand?", the sand inside him, the trick with the mirror, and Mom.
+- **Handled with care:** he is an exact half, cut like a cake and filled with layers of sand, not a person who lost an arm or a leg. The town is ordinary, well kept and friendly. No country is named and nobody speaks with an accent. Nobody is strange because of their clothes, and no veil or robe stands for danger. Mom is at home in a flowered dress.
+- **No gore:** where he ends there is sand. After a wrong answer somebody pulls, and the picture goes black.
+- **Hook:** a man waves from his turquoise door, the shut wing hides the other half of him. "My neighbor waves at me every morning. I've only ever seen half of him."
+- **Choice 1:** he stands at the corner: "Excuse me! Could you give me a hand?" WHAT DO YOU DO? A "HELP HIM", B "BOTH HANDS, PLEASE". B is right. After A he keeps my hand, and waves with two: the second one wears my sleeve. "Thank you. I needed a left one."
+- **Choice 2:** at the mirror seller's he holds up two hands. IS ALL OF HIM THERE? A "YES", B "NO". B is right. After A one hand is warm and one is glass.
+- **Fair clues:** the rule is said before anything happens; the door, the corner and the mirror's edge always run exactly through the middle of him; at the mirror both sides are the same to the last hair, and the frame goes through him; the tune under the video loses every second note when he is there.
+- **The turn:** one step to the side. "Half a man. And a mirror."
+- **The end:** "Clever. Is your mother home?" I run up the stairs and hold up both hands. Mom waves back from behind the door, with one. Through the lattice of the shut wing one sees the wall, and nobody. "Can you give me a hand with dinner?" The last picture is framed like the first one.
+- **Colour rule:** turquoise is a door that hides half of somebody.
+- **Comment question:** "Would you go in?"
