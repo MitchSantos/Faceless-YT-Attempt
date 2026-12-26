@@ -199,29 +199,42 @@ def blur(a, n):
 
 
 def rockwall(name, X, Z, seed, m, par, deep=5.0, n=70, size=(3.6, 7.5)):
-    """A cliff of painted columns, seen from -Y: rounded, each pale at its top, one in front of the other, the lower the further forward."""
+    """A cliff of painted columns, seen from -Y: round heads, each pale at its top, one in front of the other, the lower the further forward."""
     r = np.random.default_rng(seed)
-    x, z = np.meshgrid(np.linspace(X[0], X[1], int((X[1] - X[0]) / 0.22)), np.linspace(Z[0], Z[1], int((Z[1] - Z[0]) / 0.22)))
-    d1, d2, lt = np.zeros(x.shape), np.zeros(x.shape), np.zeros(x.shape) + 0.25
+    C_ = []
     for j in range(n):
         u = r.random()
         cx, top = r.uniform(*X), Z[0] + (Z[1] - Z[0]) * (1.04 - 0.95 * u)
         rx = r.uniform(*size) * 0.5 * (0.75 + 0.5 * u)
-        base = deep * (0.10 + 0.75 * u) * r.uniform(0.8, 1.2)
-        q = np.clip(1 - ((x - cx) / rx) ** 2, 0, None)          # a column with a round head
-        hd = top - rx * 1.15 * (1 - np.sqrt(q))
-        f = np.sqrt(np.clip(1 - np.clip((z - (top - rx * 1.15)) / (rx * 1.15), 0, 1) ** 2, 0, 1))
-        y = np.where((q > 0) & (z < hd), base + rx * 0.95 * np.sqrt(q) * f, 0)
-        up = y > d1
-        d2 = np.where(up, d1, np.maximum(d2, y))
-        lt = np.where(up, np.clip(1 - (top - z) / (2.6 * rx), 0.12, 1) * (0.35 + 0.65 * q), lt)
-        d1 = np.where(up, y, d1)
-    cr = np.exp(-(d1 - d2) / 0.35) * (d2 > 0)
-    bare_ = d1 <= 0.01
-    y_ = blur(d1, 3)
-    y_ = np.where(bare_, y_ - 14.0, y_)                         # where no column stands the wall falls back
-    o = SA.gridfast(name, x, -y_, np.where(bare_, z - 6.0, z), m, dict(lt=blur(lt, 3), cr=blur(cr, 2) * 0.75))
-    o.parent = par
+        C_.append((cx, top, rx, deep * (0.10 + 0.75 * u) * r.uniform(0.8, 1.2), r.uniform(0, 9)))
+    C_ = np.array(C_)
+    a = np.radians(np.linspace(-112, 112, 27))
+    V_, L_, K_, F_, at = [], [], [], [], 0
+    for j, (cx, top, rx, base, ph) in enumerate(C_):
+        zb = top - 1.15 * rx
+        zz = np.concatenate([np.linspace(Z[0], zb, max(3, int((zb - Z[0]) / 0.8)))[:-1], zb + 1.15 * rx * np.sin(np.linspace(0, PI / 2, 15))]) if zb > Z[0] + 0.5 else zb + 1.15 * rx * np.sin(np.linspace(0, PI / 2, 18))
+        rr = np.sqrt(np.clip(1 - np.clip((zz - zb) / (1.15 * rx), 0, 1) ** 2, 0, 1))
+        A_, Z_ = np.meshgrid(a, zz)
+        w = rr[:, None] * (1 + 0.045 * np.sin(1.3 * Z_ / rx + ph) + 0.030 * np.sin(3 * A_ + ph + 0.8 * Z_ / rx))
+        x, y = cx + rx * w * np.sin(A_), base + 0.95 * rx * w * np.cos(A_)
+        oth = np.delete(C_, j, 0)
+        q = 1 - ((x[..., None] - oth[:, 0]) / oth[:, 2]) ** 2
+        ztop = oth[:, 1] - 1.15 * oth[:, 2]
+        f = np.sqrt(np.clip(1 - np.clip((Z_[..., None] - ztop) / (1.15 * oth[:, 2]), 0, 1) ** 2, 0, 1))
+        d = np.where((q > 0) & (Z_[..., None] < oth[:, 1]), oth[:, 3] + 0.95 * oth[:, 2] * np.sqrt(np.clip(q, 0, None)) * f, -50).max(-1)
+        gap = y - d
+        if (gap < -0.05).all():
+            continue                                            # nobody would ever see this one
+        lt = np.clip(1 - (top - Z_) / (2.6 * rx), 0.12, 1) * (0.35 + 0.65 * np.clip(np.cos(A_), 0, 1) ** 2)
+        ny, nx = x.shape
+        i = np.arange(nx * ny).reshape(ny, nx) + at
+        F_.append(np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4))
+        V_.append(np.stack([x, -y, Z_], -1).reshape(-1, 3)), L_.append(lt.ravel()), K_.append((0.75 * np.exp(-np.abs(gap) / 0.45)).ravel())
+        at += nx * ny
+    o = E.solid(name, np.concatenate(V_), np.concatenate(F_).tolist(), m, par, True)
+    for k, w in (("lt", L_), ("cr", K_)):
+        q = o.data.attributes.new(k, "FLOAT", "POINT")
+        q.data.foreach_set("value", np.concatenate(w).astype(np.float32))
     return o
 
 
@@ -602,7 +615,7 @@ class Village:
                 e = H.empty("vr_house", r, (a, y0 + rng.uniform(-0.10, 0.10), z0))
                 E.wall("vr_wall", 0.0, w + 0.02, DZ - 0.10, holes, m[f"vr_mud{kind}"], e, 0.028, 3.1 * (10 * k + i), 0.17, 0.24)
                 for c, ww, hh in wins:
-                    q = Q.plane("vr_pane", -ww / 2, ww / 2, -hh / 2, hh / 2, 0.0, m["vr_glass"], 1, 1, e, 1)
+                    q = Q.plane("vr_pane", -ww / 2, ww / 2, -hh / 2, hh / 2, 0.0, m["vr_glass"], 2, 2, e, 1)
                     q.matrix_local = tr((c, 0.17, 1.43)) @ rot(PI / 2, 4, "X")
                     for u in (-1, 1):
                         frames += [(tr((a + c + u * (ww / 2 - 0.03), e.location.y + 0.13, z0 + 1.43)), (0.07, 0.09, hh)), (tr((a + c, e.location.y + 0.13, z0 + 1.43 + u * (hh / 2 - 0.03))), (ww, 0.09, 0.07))]
@@ -909,7 +922,7 @@ class Crowd:
             z = 1.0 if not kid else 0.80
             for q in range(3):
                 if q == 1:
-                    h = [None, B.grip(V3((0.20 * k, -0.42 * k, 1.06 * z * (k if kid else 1.0))), V3((-0.90, -0.42, 0.05)), V3((-0.42, 0.90, 0.0)))]
+                    h = [None, B.grip(V3((0.20 * k, -0.42 * k, 1.06 * z * (k if kid else 1.0))), V3((-0.74, -0.34, -0.58)), V3((0.42, -0.90, 0.0)))]
                     face = dict(lids=0.85, smile=0.75)
                 else:
                     u = 1.66 if q == 0 else 1.80
@@ -992,6 +1005,8 @@ def kitchenmats(m):
     m["vr_out"], m["outK"] = V.emit("vr_outm", (0.115, 0.070, 0.140), 0.35)
     m["vr_bulb"], m["bulbK"] = V.emit("vr_bulbm", (1.0, 0.74, 0.42), 0.0)
     m["vr_shade"] = g(n("vr_shade", (0.700, 0.360, 0.060), 0.5), 0.4, 0.4)
+    m["vr_foam"] = g(n("vr_foam", (0.560, 0.520, 0.640), 0.2, (0.700, 0.680, 0.780), 5.0, 0.4), 0.15, 0.7)
+    m["vr_sheet"] = sheetwater()
     m["vr_drop"] = g(n("vr_drop", (0.700, 0.720, 0.760), 0.1), 0.05, 0.8)
     for k, c, q, me_ in (("rubb", (0.030, 0.028, 0.028), 0.8, 0), ("whit", (0.720, 0.700, 0.660), 0.5, 0), ("chr_", (0.62, 0.61, 0.60), 0.2, 1), ("alu", (0.50, 0.50, 0.50), 0.35, 1), ("redr", (0.450, 0.020, 0.015), 0.2, 0), ("sadl", (0.170, 0.080, 0.040), 0.5, 0), ("amberb", (0.80, 0.36, 0.05), 0.3, 0)):
         if k not in m:
@@ -1028,6 +1043,15 @@ class Kitchen:
         for i in range(nx):
             for j in range(nz):
                 cx, cz = -WINW / 2 + 0.06 + (i + 0.5) * cw, WINZ - WINH / 2 + 0.06 + (j + 0.5) * ch
+                if True:
+                    rim = i in (0, nx - 1) or j in (0, nz - 1)
+                    k = 2 + (i + 2 * j) % 3 if rim else 0
+                    b, c4 = len(Vs[k]), [(cx - cw / 2, cz - ch / 2), (cx + cw / 2, cz - ch / 2), (cx + cw / 2, cz + ch / 2), (cx - cw / 2, cz + ch / 2)]
+                    Vs[k] += [(x, self.gy, z) for x, z in c4]
+                    Fs[k].append((b, b + 1, b + 2, b + 3))
+                    if rim:
+                        lead += [[(c4[a][0], self.gy - 0.003, c4[a][1]), (c4[(a + 1) % 4][0], self.gy - 0.003, c4[(a + 1) % 4][1])] for a in range(4)]
+                    continue
                 dia = [(cx - cw / 2, cz), (cx, cz - ch / 2), (cx + cw / 2, cz), (cx, cz + ch / 2)]
                 k = 0 if (i + j) % 2 == 0 else 1
                 b = len(Vs[k])
@@ -1094,16 +1118,16 @@ class Kitchen:
         self.trayo = [o for o in fam(self.cover) if o.type in ("MESH", "CURVE")]
         self.set(False)
 
-    def set(self, on, t=0.0, lamp=1.0, lid=0.0, tray=True, tilt=0.0, swing=0.0, shake=0.0):
+    def set(self, on, t=0.0, lamp=1.0, lid=0.0, tray=True, tilt=0.0, swing=0.0, shake=0.0, side=0.0):
         show(self.all, on)
         if on and not tray:
             show(self.trayo, False)
-        self.lid.location = (0.02 * shake, 0, lid)
+        self.lid.location = (0.02 * shake + side, 0, lid)
         self.lid.rotation_euler = (0.6 * tilt, tilt, 0)
         self.lamp.rotation_euler = (swing, 0.6 * swing, 0)
         self.m["bulbK"].inputs["Emission Strength"].default_value = 6.0 * lamp
         self.pt.data.energy = 46.0 * lamp if on else 0.0
-        self.pt.location = (IX + 0.30, -0.25, KD + lid - 0.56)
+        self.pt.location = (IX + 0.30 + side, -0.25, KD + lid - 0.56)
         self.bal.location = (-1.06 + 0.02 * S(0.9 * t), 0.98 + 0.02 * S(1.3 * t), 1.76 + 0.012 * S(1.7 * t))
         self.bal.rotation_euler = (0.05 * S(1.1 * t), 0.06 * S(0.8 * t + 1), 0.3 * S(0.4 * t))
 
@@ -1185,15 +1209,17 @@ class Cliff:
     def __init__(self, m):
         n, g = D.mat, Q.gloss
         r = self.root = H.empty("vf_root")
-        r.location = (CX, 0, 0)
+        r.location = (CX, 4.5, 0)
         rng = random.Random(9)
         for i, (x0, x1, k, y, zt) in enumerate(((-62, -27, "vr_san", 11.0, 1.0), (-32, -8, "vr_ros", 9.0, 2.5), (-13, 12, "vr_lil", 7.5, 1.2), (7, 30, "vr_ros", 9.5, 2.0), (25, 62, "vr_san", 11.5, 1.5))):
-            rockwall(f"vf_wall{i}", (x0, x1), (SEA - 2, zt), 320 + i, m[k], r, 5.0, int(2.9 * (x1 - x0))).location = (0, y, 0)
+            rockwall(f"vf_wall{i}", (x0, x1), (SEA - 2, zt), 320 + i, m[k], r, 5.0, int(2.1 * (x1 - x0))).location = (0, y, 0)
         for i, x in enumerate((-44, -30, -19, -9.5, 8.5, 20, 34, 46)):    # the tops behind the edge
             o = rock(f"vf_top{i}", rng.uniform(7, 10), rng.uniform(7, 15), 330 + i, m[("vr_ros", "vr_lil", "vr_san", "vr_ros", "vr_san", "vr_lil", "vr_ros", "vr_sag")[i]], 34, 110, (0, 0), r)
             o.location = (x, 20 + rng.uniform(0, 5), -4.0)
             cypress(m, r, (x + 1.0, 17.5, topz(o, 1.0, -2.0) - 4.6), rng.uniform(4, 6), 90 + i)
-        bx("vf_edge", (0, 45, -3.0), (140, 60, 4.0), m["vr_earth"], r, 0.0)
+        bx("vf_edge", (0, 45, -5.5), (140, 60, 4.0), m["vr_lil"] if False else m["vr_earth"], r, 0.0)
+        for i, (x0, x1, k, y, zt) in enumerate(((-60, -20, "vr_ros", 17.0, 4.0), (-24, 6, "vr_san", 15.5, 4.5), (2, 26, "vr_lil", 16.0, 3.5), (22, 60, "vr_sag", 17.5, 4.0))):
+            rockwall(f"vf_back{i}", (x0, x1), (-9.0, zt), 370 + i, m[k], r, 3.0, int(1.6 * (x1 - x0))).location = (0, y, 0)
         for i, (x, y, R_, h, k) in enumerate(((-90, 60, 40, 66, "vr_san"), (-40, 74, 34, 72, "vr_ros"), (6, 84, 38, 82, "vr_lil"), (52, 72, 36, 70, "vr_sag"), (98, 62, 40, 64, "vr_ros"))):
             rock(f"vf_far{i}", R_, h, 350 + i, m[k], 46, 110, (0, 0), r).location = (x, y, SEA - 2)
         m["vf_sharp"], m["vf_sharp2"] = n("vf_sharp", (0.330, 0.105, 0.110), 0.95, (0.200, 0.060, 0.075), 0.7, 0.5), n("vf_sharp2", (0.420, 0.200, 0.150), 0.95, (0.260, 0.110, 0.095), 0.7, 0.5)
@@ -1209,13 +1235,27 @@ class Cliff:
         b = w.node_tree.nodes["Principled BSDF"]
         b.inputs["Base Color"].default_value = (0.022, 0.012, 0.030, 1)
         self.water = Q.plane("vf_lake", -14, 160, -140, 60, SEA, w, 2, 2, r, 1)
-        self.ring = [B.torus(f"vf_ring{i}", 1.0, 0.018, 0.0, m["vr_drop"], None) for i in range(4)]
+        self.ring = [B.torus(f"vf_ring{i}", 1.0, 0.006, 0.0, m["vr_foam"], None) for i in range(4)]
+        g = np.random.default_rng(12)                           # the moon on it, in splinters
+        n = self.gn = 1500
+        self.gp = np.stack([2.0 + np.abs(9 + 9 * g.normal(size=n)), g.normal(0, 1, n), 0 * g.random(n) + SEA + 0.03], 1)
+        self.gp[:, 1] = -4.5 - 1.0 + self.gp[:, 1] * (3.4 + 0.12 * self.gp[:, 0])
+        self.gs, self.gf = g.uniform(0.25, 1.05, n), g.random((n, 2))
+        gm, _ = V.emit("vf_glitm", (0.86, 0.66, 0.78), 0.62)
+        self.gl = E.solid("vf_glit", np.zeros((4 * n, 3)), [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(n)], gm, r, False)
+        self.gl.visible_shadow = self.gl.visible_diffuse = self.gl.visible_glossy = False
         self.all = [o for o in fam(r) if o.type in ("MESH", "CURVE")]
         self.set(False)
 
     def set(self, on, t=0.0):
         show(self.all, on)
         self.W.default_value = 0.35 * t
+        if on:
+            k = np.clip(np.sin(t * (1.6 + 2.2 * self.gf[:, 0]) + 6.28 * self.gf[:, 1]) - 0.25, 0, 1)
+            a, b = (self.gs * k)[:, None] * np.array((0.62, 0, 0)), (0.3 + self.gs * k)[:, None] * k[:, None] * np.array((0, 0.055, 0))
+            P = self.gp + np.stack([0.06 * np.sin(1.3 * t + 6 * self.gf[:, 1]), 0 * k, 0 * k], 1)
+            self.gl.data.vertices.foreach_set("co", np.stack([P - a - b, P + a - 0.6 * b, P + a + b, P - a + 0.6 * b], 1).astype(np.float32).ravel())
+            self.gl.data.update()
         for o in self.ring:
             o.matrix_world = FAR
 
@@ -1229,25 +1269,86 @@ class Cliff:
                 o.matrix_world = tr((CX + x, y, SEA + 0.01)) @ Matrix.Diagonal((q, q, max(0.05, 1.3 - 0.35 * u) * 2.0, 1))
 
 
-class Crown:
-    """Water thrown up. set(at, s): s seconds after it was hit."""
+def sheetwater():
+    """A thin sheet of thrown water: you see through its middle, its edges and its points are white."""
+    m = bpy.data.materials.new("vr_sheet")
+    m.use_nodes = True
+    nt = m.node_tree
+    N, K = nt.nodes, nt.links
+    N.clear()
+    out, mix, tr_, pb = N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeBsdfPrincipled")
+    pb.inputs["Base Color"].default_value = (0.80, 0.82, 0.90, 1)
+    pb.inputs["Roughness"].default_value = 0.18
+    lw = N.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.42
+    no = N.new("ShaderNodeTexNoise")
+    no.inputs["Scale"].default_value = 3.4
+    no.inputs["Detail"].default_value = 3.0
+    ge = N.new("ShaderNodeTexCoord")
+    ad, mr = N.new("ShaderNodeMath"), N.new("ShaderNodeMapRange")
+    ad.operation = "ADD"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.55, 1.25
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.16, 0.95
+    K.new(ge.outputs["Object"], no.inputs["Vector"])
+    K.new(lw.outputs["Facing"], ad.inputs[0])
+    K.new(no.outputs[0], ad.inputs[1])
+    K.new(ad.outputs[0], mr.inputs[0])
+    K.new(mr.outputs[0], mix.inputs[0])
+    K.new(tr_.outputs[0], mix.inputs[1])
+    K.new(pb.outputs[0], mix.inputs[2])
+    K.new(mix.outputs[0], out.inputs[0])
+    return m
 
-    def __init__(self, m, name="vr_crown", n=3200, seed=4, k=1.0):
+
+class Crown:
+    """Water thrown up: a crown with drops at its points. set(at, s): s seconds after it was hit."""
+
+    def __init__(self, m, name="vr_crown", n=1500, seed=4, k=1.0):
         g = np.random.default_rng(seed)
-        a, up = g.uniform(0, 2 * PI, n), (2.0 + 7.0 * g.random(n) ** 1.7) * k
-        out = g.uniform(0.35, 1.0, n) * (3.2 * k - up * 0.30)
-        self.v, self.d = np.stack([out * np.cos(a), out * np.sin(a), up], 1), g.uniform(0, 0.10, n)
-        self.p = np.stack([0.35 * k * np.cos(a), 0.35 * k * np.sin(a), 0 * a], 1)
-        self.s = E.Specks(name, n, m["vr_drop"], 0.040 * k, 3, 0.9)
+        self.k, self.N, self.H = k, 13, 14
+        self.th, self.tw = g.uniform(0.45, 1.25, 13), g.uniform(-0.12, 0.12, 13)      # every point its own height and lean
+        a, up = 2 * PI * (g.integers(0, self.N, n) + g.normal(0, 0.16, n)) / self.N, (2.6 + 5.6 * g.random(n) ** 1.7) * k
+        out = g.uniform(0.7, 1.05, n) * (3.0 * k - up * 0.26)
+        self.v, self.d = np.stack([out * np.cos(a), out * np.sin(a), up], 1), g.uniform(0, 0.16, n)
+        self.p = np.stack([0.45 * k * np.cos(a), 0.45 * k * np.sin(a), 0 * a], 1)
+        bm = [B.torus("vr_crt", 1.0, 0.1, 0.0, m["vr_drop"], None)]
+        bpy.data.objects.remove(bm[0])
+        # round drops: little eight-sided balls in one mesh
+        u, w = np.meshgrid(np.linspace(0, 2 * PI, 7)[:-1], np.linspace(0.02, PI - 0.02, 5))
+        self.ball = np.stack([np.sin(w) * np.cos(u), np.sin(w) * np.sin(u), np.cos(w)], -1).reshape(-1, 3) * 1.0
+        f = [(i * 6 + j, i * 6 + (j + 1) % 6, (i + 1) * 6 + (j + 1) % 6, (i + 1) * 6 + j) for i in range(4) for j in range(6)]
+        self.sz = g.uniform(0.018, 0.075, n) * k * (0.6 + 0.8 * g.random(n) ** 3)
+        nb = len(self.ball)
+        self.s = E.solid(name, np.zeros((n * nb, 3)), [tuple(q + nb * i for q in p) for i in range(n) for p in f], m["vr_drop"], None, True)
+        self.nb = nb
+        A_, U_ = np.meshgrid(np.linspace(0, 2 * PI, 181), np.linspace(0, 1, self.H))
+        self.A_, self.U_ = A_, U_
+        self.w = SA.gridfast(name + "_w", np.cos(A_), np.sin(A_), U_, m["vr_sheet"])
+        self.w.modifiers.new("t", "SOLIDIFY").thickness = 0.03 * k
         self.set()
 
     def set(self, at=None, s=0.0):
-        if at is None or s < 0 or s > 2.2:
-            return self.s.set(None)
+        on = at is not None and 0 <= s <= 2.2
+        show([self.s, self.w], on)
+        if not on:
+            return
         T = np.maximum(0, s - self.d)[:, None]
         P = np.array(at) + self.p + self.v * T + np.array((0, 0, -4.9)) * T * T
         P[(P[:, 2] < at[2] - 0.02) | (T[:, 0] <= 0), 2] = -400
-        self.s.set(P, 0.3 * s)
+        self.s.data.vertices.foreach_set("co", (P[:, None] + self.ball[None] * self.sz[:, None, None]).reshape(-1, 3).astype(np.float32).ravel())
+        self.s.data.update()
+        k = self.k
+        h = max(0.0, 2.7 * k * math.sin(PI * min(1.0, (s + 0.03) / 0.95)) ** 0.8) if s < 0.92 else 0.0
+        self.w.hide_render = self.w.hide_viewport = h <= 0.02
+        if h > 0.02:
+            j = self.N * self.A_ / (2 * PI)
+            e_ = lambda c: np.interp(j, np.arange(self.N + 1), np.append(c, c[0]))    # noqa: E731
+            sp = np.abs(np.cos(PI * (j + e_(self.tw))))                    # one point at every whole number
+            top = 0.72 * h * (0.34 + 0.66 * sp ** 3.0 * e_(self.th)) * (1 + 0.05 * np.sin(23 * self.A_))
+            r_ = (0.42 + 1.9 * s ** 0.7) * k * (1 + 0.55 * self.U_ ** 1.6) + 0.02 * np.sin(5 * self.A_ + 9 * self.U_)
+            q = np.stack([at[0] + r_ * np.cos(self.A_), at[1] + r_ * np.sin(self.A_), at[2] - 0.03 + self.U_ * top], -1)
+            self.w.data.vertices.foreach_set("co", q.astype(np.float32).ravel())
+            self.w.data.update()
 
 
 class Drizzle:
@@ -1297,7 +1398,7 @@ class Fluff:
         self.d = d / np.linalg.norm(d, axis=1)[:, None]
         self.r = g.random((n, 4))
         mt = D.mat("vr_fluff", (0.860, 0.830, 0.760), 0.9)
-        self.s = [E.Specks("vr_fl", n, mt, 0.0042, 6, 0.75), E.Specks("vr_fl2", n, mt, 0.0042, 16, 0.75)]
+        self.s = [E.Specks("vr_fl", n, mt, 0.0048, 6, 0.75), E.Specks("vr_fl2", n, mt, 0.0048, 16, 0.75)]
         self.st = D.tube("vr_flst", D.bez([V3((0, 0, 0)), V3((0.004, 0.0, 0.05)), V3((0, 0.004, 0.10)), V3((0, 0, 0.145))], 14), 0.0022, m["vr_leaf"], None)
         self.core = lathe("vr_flc", [(0.0001, -0.005), (0.005, -0.003), (0.006, 0.002), (0.0001, 0.006)], m["vr_leaf"], None, (0, 0, 0), 12, False)
         self.set()
@@ -1323,7 +1424,7 @@ class Fluff:
                 out = out * (1 - b[:, None]) + home * b[:, None]
             P = out
         for q in self.s:
-            q.set(P, 0.4 * (blow or 0.0))
+            q.set(P, 0.0)
 
 
 class Brollies:
@@ -1331,7 +1432,7 @@ class Brollies:
 
     def __init__(self, m, n=16):
         me = []
-        for c in ("vr_dsaf", "vr_dred", "vr_lin", "vr_lin3"):
+        for c in ("vr_must", "vr_rust", "vr_lin", "vr_rasp"):
             e = H.empty("vb_e")
             q, a = np.meshgrid(np.linspace(0.02, 1, 16), np.linspace(0, 2 * PI, 97))
             rib = 1 - 0.085 * np.abs(np.sin(4 * a)) * q ** 2

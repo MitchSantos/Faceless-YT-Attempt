@@ -96,11 +96,16 @@ def run_y(T, t):
     return -31.0 + 3.1 * (t - T("f1"))
 
 
+def fallen(T, t, go):
+    s = max(0.0, t - go)
+    return 4.9 * s * s
+
+
 def hangs(T, t, w):
     """Where the hand holds me over the edge (x, y, z of the loop, relative to CX)."""
     x, y, z = HANG
     if w == "drop1":
-        x -= 5.2 * ease(t, T("got1") - 0.60, T("got1") + 0.10)
+        x -= 5.2 * ease(t, T("got1") - 0.80, T("got1") + 0.0)
     if w == "swing":
         x += 6.4 * ease(t, T("love1") + 0.45, T("e1_e") - 0.12)
     return x + 0.05 * math.sin(1.1 * t), y, z + 0.04 * math.sin(1.7 * t)
@@ -122,7 +127,7 @@ def _camera():
     def back(t):                                                # in front of me, going backwards, and the village grows behind me
         y = hook_y(T, t)
         k = ease(t, 0.0, T("loves") - 0.3)
-        return (0.18 - 0.30 * k, y - 2.35 - 0.75 * k, 1.22), (0.62, y + 0.4, 1.32 + 0.55 * k), 27 - 3 * k
+        return (1.22 - 0.10 * k, y - 2.45 - 0.75 * k, 1.22), (0.92 - 0.10 * k, y + 0.4, 1.36 + 0.55 * k), 27 - 3 * k
 
     def along(t):
         y = road_y(T, t)
@@ -130,23 +135,33 @@ def _camera():
 
     def air(t):
         y, z = away_(T, t)
-        return (1.9, y - 4.6, z + 0.9), (0.1, y + 1.2, z - 1.35), 24
+        return (-1.75, y - 3.1, z - 0.35), (0.10, y + 2.6, z - 1.95), 24
 
     def runs(t):
         y = run_y(T, t)
         return (rx(y + 3.4) + 0.35, y + 3.4, gz(rx(y + 3.4), y + 3.4) + 1.05), (rx(y) - 0.20, y, gz(rx(y), y) + 1.12), 30
+    hx, hy, hz = HANG
+
+    def swings(t):
+        x, y, z = hangs(T, t, "swing")
+        f_ = fallen(T, t, T("e1_e") - 0.02)
+        return (X + 1.0 + 0.78 * x, -5.3, hz - 0.2 - 0.10 * f_), (X + 0.25 + 0.95 * x, 0, hz - 0.8 - 0.75 * f_), 25
+
+    def drops(t):
+        f_ = fallen(T, t, T("got1") + 0.10)
+        k = ease(t, T("got1") - 0.1, T("got1") + 0.7)
+        return (X - 4.85 - 0.25 * k, -1.75 + 0.75 * k, hz + 1.45 - 0.62 * f_), (X - 5.20, 0.05 - 0.35 * k, hz - 0.9 - 1.05 * f_), 24
     sy = SAY[1]
     sx, sz = rx(sy), gz(rx(sy), sy)
-    hx, hy, hz = HANG
     E_ = tuple(a + b for a, b in zip((I, 0, 0), EYE))
     ey = lambda dx=0.0, dy=0.0, dz=0.0: (E_[0] + dx, E_[1] + dy, E_[2] + dz)    # noqa: E731
     SEA = M.SEA
     A = {
         "hook": follow("0", "loves-0.18", back),
         "wave": (("0", (HX_ - 0.55, -3.55, 1.38), (HX_ - 0.02, HY_, 1.28), 38), ("1", (HX_ - 0.45, -3.05, 1.38), (HX_ - 0.02, HY_, 1.32), 40)),
-        "thumbs": (("0", (-8.45, -5.4, 1.30), (-8.60, -1.2, 1.28), 35), ("outside-0.25", (-8.40, -5.1, 1.30), (-8.60, -1.2, 1.32), 36), ("1", (-8.35, -5.3, 1.25), (-8.60, -1.2, 1.75), 33)),
+        "thumbs": (("0", (-8.55, -4.75, 1.30), (-8.66, -1.2, 1.22), 40), ("outside-0.25", (-8.52, -4.55, 1.30), (-8.66, -1.2, 1.22), 41), ("1", (-8.45, -5.0, 1.22), (-8.62, -1.2, 1.66), 34)),
         "hills": (("0", (-4, 30, 24), (12, 100, 27), 30), ("1", (-3, 33, 24.5), (15, 100, 28.5), 38)),
-        "fluff": (("0", (0.02, -9.05, gz(0, -9) + 0.92), (-0.02, -7.6, gz(0, -7.6) + 0.84), 40), ("1", (0.05, -8.85, gz(0, -9) + 0.92), (-0.02, -7.6, gz(0, -7.6) + 0.86), 42)),
+        "fluff": (("0", (0.10, -9.05, gz(0, -9) + 0.92), (0.10, -7.6, gz(0, -7.6) + 0.88), 42), ("1", (0.12, -8.85, gz(0, -9) + 0.92), (0.10, -7.6, gz(0, -7.6) + 0.90), 44)),
         "roofs": (("0", (-7.6, -7.0, 6.0), (0.4, 7.0, 8.2), 30), ("1", (-5.0, -6.0, 8.6), (0.6, 7.0, 10.0), 31)),
         "rain": (("0", (3.3, 1.2, 7.55), (0.3, 6.4, 7.35), 27), ("sun_e" if False else "sun+0.30", (3.1, 1.5, 7.55), (0.3, 6.4, 7.35), 28), ("1", (2.9, 1.0, 7.45), (0.3, 6.4, 7.75), 26)),
         "uncle": (("0", (-8.55, -3.55, 0.62), (-8.70, -1.35, 0.52), 40), ("uncle+0.55", (-8.50, -3.70, 0.95), (-8.70, -1.35, 0.95), 34), ("1", (-8.45, -3.85, 1.20), (-8.70, -1.35, 1.12), 33)),
@@ -158,17 +173,16 @@ def _camera():
         "turns": (("0", (sx - 0.62, sy + 1.95, sz + 1.10), (sx + 0.35, sy - 2.0, sz + 2.05), 30), ("1", (sx - 0.62, sy + 1.95, sz + 1.05), (sx + 0.35, sy - 2.0, sz + 2.25), 30)),
         "pinch": (("0", (sx - 1.15, sy - 3.55, sz + 0.62), (sx + 0.0, sy, sz + 1.42), 27), ("backpack-0.10", (sx - 1.15, sy - 3.55, sz + 0.60), (sx + 0.0, sy, sz + 1.50), 27), ("1", (sx - 1.15, sy - 3.55, sz + 0.62), (sx + 0.0, sy, sz + 2.55), 25)),
         "flies": follow("backpack+0.55", "d4-0.12", air),
-        "edge": (("0", (X + 0.6, -13.5, 1.2), (X + 0.1, 0, -3.0), 23), ("1", (X + 0.4, -10.0, 0.0), (X + 0.1, 0, -2.9), 24)),
+        "edge": (("0", (X + 0.4, -10.5, 4.2), (X + 0.1, 0, -7.4), 22), ("1", (X + 0.2, -7.6, 3.6), (X + 0.1, 0, -6.6), 22)),
         "asked": (("0", (X + 0.40, -3.6, hz - 0.35), (X + 0.38, 0, hz - 0.42), 34), ("1", (X + 0.46, -3.7, hz - 0.35), (X + 0.46, 0, hz - 0.40), 33)),
-        "down": (("0", (X, -0.42, hz + 0.02), (X - 0.02, 0.10, hz - 3.0), 22), ("rocks1-0.10", (X, -0.42, hz + 0.02), (X - 0.40, 0.15, hz - 3.0), 22), ("rocks1+0.55", (X - 0.03, -0.42, hz + 0.02), (X - 1.45, 0.35, hz - 3.0), 23),
-                 ("lake1-0.45", (X - 0.03, -0.42, hz + 0.02), (X - 1.40, 0.35, hz - 3.0), 23), ("lake1+0.15", (X + 0.03, -0.42, hz + 0.02), (X + 1.45, 0.35, hz - 3.0), 23), ("1", (X + 0.03, -0.42, hz + 0.02), (X + 1.50, 0.35, hz - 3.0), 23)),
+        "down": (("0", (X + 0.02, -0.62, hz + 0.06), (X + 0.02, 0.02, hz - 3.0), 19), ("rocks1-0.05", (X + 0.02, -0.62, hz + 0.06), (X - 0.02, 0.02, hz - 3.0), 19.5), ("rocks1+0.45", (X - 0.04, -0.62, hz + 0.04), (X - 0.30, 0.10, hz - 3.0), 21),
+                 ("lake1-0.40", (X - 0.04, -0.62, hz + 0.04), (X - 0.30, 0.10, hz - 3.0), 21), ("lake1+0.12", (X + 0.06, -0.62, hz + 0.04), (X + 0.34, 0.10, hz - 3.0), 21), ("1", (X + 0.06, -0.62, hz + 0.02), (X + 0.36, 0.10, hz - 3.0), 21.5)),
         "ask1": (("0", (X + 0.42, -3.75, hz + 0.10), (X + 0.46, 0, hz - 0.62), 30), ("c1", (X + 0.42, -3.65, hz + 0.10), (X + 0.46, 0, hz - 0.62), 30)),
         "ask1b": (("0", (X + 0.42, -3.65, hz + 0.10), (X + 0.46, 0, hz - 0.62), 30),),
         "wlake": (("0", (X + 0.05, -2.45, hz - 0.30), (X + 0.34, 0, hz - 0.30), 32), ("1", (X + 0.05, -2.25, hz - 0.30), (X + 0.34, 0, hz - 0.30), 32)),
-        "drop1": (("0", (X - 4.75, -1.75, hz + 1.45), (X - 5.20, 0.05, hz - 1.0), 24), ("got1+0.15", (X - 4.95, -1.45, hz + 1.35), (X - 5.20, 0.10, hz - 1.6), 24), ("got1+0.75", (X - 5.05, -1.05, hz + 1.30), (X - 5.20, 0.30, hz - 6.0), 25),
-                  ("1", (X - 5.05, -1.05, hz + 1.30), (X - 5.20, 0.35, hz - 9.0), 27)),
+        "drop1": follow("got1-0.25", "rw1", drops, 0.1),
+        "swing": follow("love1+0.72", "e1_e+0.42", swings, 0.1),
         "loverock": (("0", (X + 0.52, -2.45, hz - 0.30), (X + 0.28, 0, hz - 0.32), 32), ("1", (X + 0.50, -2.65, hz - 0.30), (X + 0.26, 0, hz - 0.36), 31)),
-        "swing": (("0", (X + 2.6, -11.0, hz - 0.4), (X + 2.6, 0, hz - 1.6), 23), ("e1_e+0.02", (X + 4.0, -11.0, hz - 0.4), (X + 4.8, 0, hz - 1.8), 23), ("1", (X + 4.0, -11.0, hz - 0.4), (X + 5.2, 0, hz - 6.0), 23)),
         "splash": (("0", (X + 6.4, -17.5, SEA + 0.55), (X + 6.4, -10, SEA + 2.6), 24), ("1", (X + 6.4, -17.2, SEA + 0.55), (X + 6.4, -10, SEA + 2.3), 24)),
         "wet": (("0", (X + 6.15, -11.75, SEA + 0.36), (X + 6.42, -10, SEA + 0.33), 34), ("1", (X + 6.20, -11.60, SEA + 0.36), (X + 6.42, -10, SEA + 0.36), 36)),
         "runs": follow("f1-0.12", "mom2-0.24", runs),
@@ -185,7 +199,7 @@ def _camera():
         "patient": (("0", (-6.5, -19.5, 5.4), (0.5, 8.0, 12.2), 24), ("1", (-4.5, -17.2, 5.0), (0.5, 8.0, 12.8), 25)),
         "cake": (("0", ey(-0.05, -0.15, 0.0), (I + 0.02, 1.0, 1.28), 23), ("cake-0.3", ey(-0.05, -0.10, 0.0), (I + 0.0, 0.6, 1.20), 25), ("1", ey(-0.02, 0.0, 0.0), (I + 0.0, 0.4, 1.12), 28)),
         "wish": (("0", (I + 0.02, -1.42, 1.18), (I + 0.0, -0.25, 0.98), 37), ("1", (I + 0.02, -1.36, 1.17), (I + 0.0, -0.25, 0.99), 38)),
-        "lips": (("0", (I + 0.10, 0.12, 1.14), (I + 0.0, -1.05, 1.17), 38), ("1", (I + 0.08, 0.02, 1.15), (I + 0.0, -1.05, 1.19), 44)),
+        "lips": (("0", (I + 0.06, -1.36, 1.20), (I - 0.02, 0.0, 1.21), 36), ("1", (I + 0.05, -1.24, 1.21), (I - 0.02, 0.0, 1.24), 38)),
     }
     out = []
     for a, b, w in SHOTS:
@@ -233,9 +247,9 @@ def build(st):
         e, put, obs = M.cake(m)
         put.obs, put.root = obs, e
         return put
-    st.make = dict(vil=lambda: M.Village(m), slope=lambda: M.Slope(m), hills=lambda: M.Hills(m), hill=lambda: M.Hill(m), me=lambda: M.Me(m), mom=lambda: M.mom(m), mina=lambda: M.mina(m), nb=lambda: M.man(m, "vnb", "vr_dsaf", "vr_choc", "vr_hgry", 12, 1.06),
+    st.make = dict(vil=lambda: M.Village(m), slope=lambda: M.Slope(m), hills=lambda: M.Hills(m), hill=lambda: M.Hill(m), me=lambda: M.Me(m), mom=lambda: M.mom(m), mina=lambda: M.mina(m), nb=lambda: M.man(m, "vnb", "vr_rust", "vr_choc", "vr_hgry", 12, 1.06),
                    uncle=lambda: M.Uncle(m), crowd=lambda: M.Crowd(m), brol=lambda: M.Brollies(m), rain=lambda: M.Drizzle(m), fluff=lambda: M.Fluff(m), bike=lambda: M.bike(m), rail=lambda: M.rail(m),
-                   hand=lambda: M.Hand_(m, "vgh", 1), hand2=lambda: M.Hand_(m, "vgh2", 1), ear=lambda: M.Ear(m, "vge", True), cliff=lambda: M.Cliff(m), crown=lambda: M.Crown(m), kit=lambda: M.Kitchen(m), cake=cake, armr=lambda: M.myarm(m, "vme_r", 1), arml=lambda: M.myarm(m, "vme_l", -1))
+                   hand=lambda: M.Hand_(m, "vgh", 1), hand2=lambda: M.Hand_(m, "vgh2", 1), ear=lambda: M.Ear(m, "vge", True), ear2=lambda: M.Ear(m, "vge2", False), cliff=lambda: M.Cliff(m), crown=lambda: M.Crown(m), kit=lambda: M.Kitchen(m), cake=cake, armr=lambda: M.myarm(m, "vme_r", 1), arml=lambda: M.myarm(m, "vme_l", -1))
     st.area = [M.BZ.lamp(f"fill{k}", "AREA", (1, 1, 1), 0.0, 1.0) for k in range(5)]
     for a in st.area:
         a.visible_glossy = False
@@ -287,7 +301,7 @@ def animate(st, f):
     blink = lambda s=0.0: max(0.0, 1 - abs(((t + s) % 3.9) - 2.1) / 0.10)    # noqa: E731  1 = shut
     gz, rx = M.gz1, lambda y: float(M.roadx(y))    # noqa: E731
     away = dict(vil=lambda q: q.set(False), slope=lambda q: q.set(False), hills=lambda q: q.set(False), hill=lambda q: q.set(), me=lambda q: (q.hide(), headless(q, False)), mom=lambda q: q.hide(), mina=lambda q: q.hide(), nb=lambda q: q.hide(), uncle=lambda q: q.hide(),
-                crowd=lambda q: q.set(), brol=lambda q: q.set(), rain=lambda q: q.set(), fluff=lambda q: q.set(), bike=lambda q: bike_(q), hand=lambda q: q.place(), hand2=lambda q: q.place(), ear=lambda q: q.set(), cliff=lambda q: q.set(False), crown=lambda q: q.set(),
+                crowd=lambda q: q.set(), brol=lambda q: q.set(), rain=lambda q: q.set(), fluff=lambda q: q.set(), bike=lambda q: bike_(q), hand=lambda q: q.place(), hand2=lambda q: q.place(), ear=lambda q: q.set(), ear2=lambda q: q.set(), cliff=lambda q: q.set(False), crown=lambda q: q.set(),
                 kit=lambda q: q.set(False), cake=lambda q: q(), armr=lambda q: q.place(), arml=lambda q: q.place())
     gone = lambda q: setattr(q, "matrix_world", M.FAR)    # noqa: E731
 
@@ -396,11 +410,11 @@ def animate(st, f):
         need("vil").set(w not in ("hills",), 0.0, -1.9 if w in ("hook", "wave") else 0.0, 0.10)
         need("hills").set(True, 0.92, t)
         # the blue one: never twice in the same place
-        spot = dict(hook=(-19, 58, 6, 30), wave=(-19, 58, 6, 30), thumbs=(-14, 60, 6, 36), hills=(22, 92, -3, 36), fluff=(-13, 50, 6, 26), roofs=(24, 60, 6, 32), rain=(-13, 60, 6, 32), uncle=(-26, 50, 4, 30), queue=(40, 34, 2, 26), dance=(-22, 52, 6, 30), bike=(24, 52, 6, 28))[w]
+        spot = dict(hook=(-13, 58, 13, 34), wave=(-13, 58, 13, 34), thumbs=(-14, 60, 6, 36), hills=(22, 92, -3, 36), fluff=(-13, 50, 6, 26), roofs=(24, 60, 6, 32), rain=(-13, 60, 6, 32), uncle=(-26, 50, 4, 30), queue=(40, 34, 2, 26), dance=(-22, 52, 6, 30), bike=(24, 52, 6, 28))[w]
         need("hill").set(tr(spot[:3]) @ Matrix.Scale(spot[3], 4), 0.0, 0.0, (S(PI * ease(t, T("always") - 0.10, T("always") + 0.45)) + 0.8 * S(PI * ease(t, T("always") + 0.45, T("always") + 0.9))) if w == "hills" else 0.0)
     if w == "hook":
         y = hook_y(T, t)
-        x = 0.95 - 0.13 * t
+        x = 0.42 - 0.05 * t
         kid(x, y, 0.0, 0.10, 0.92 * t, dict(smile=0.40), lean=0.03, nod=0.02, head=0.10 * S(1.1 * t))
         v = S(5.0 * t)
         ma(HX_, HY_, 0.0, -0.15, dict(smile=0.55, jaw=0.18 * max(0, S(4 * t))), (((-0.36, -0.20, 1.40), (-0.12 + 0.28 * v, -0.14, 0.98), (0.05, -0.99, -0.12)), None), {0: OPENH})
@@ -421,16 +435,16 @@ def animate(st, f):
         k2 = ease(t, T("village") + 0.35, T("village") + 0.80)
         up = ease(t, T("outside") + 0.25, T("outside") + 0.95)
         d1 = 0.03 * S(6 * t) * (1 - up)
-        nx, ny = -9.25, -1.15
-        ta = lambda s, k, z: ((s * (0.262 - 0.05 * k), -0.05 - 0.36 * k, 0.80 + (z - 0.80) * k + d1 * k), (-s * 0.90 * k + 0.02, -0.42 * k - 0.12 * (1 - k), 0.05 * k - 0.99 * (1 - k)), (-s * (0.42 * k + 0.98 * (1 - k)), 0.90 * k, 0.0))    # noqa: E731
-        h = ta(1, k1 * (1 - 0.55 * up), 1.06)
+        nx, ny = -9.16, -1.15
+        ta = lambda s, k, z: ((s * (0.262 + 0.02 * k), -0.05 - 0.40 * k, 0.80 + (z - 0.80) * k + d1 * k), (-s * 0.74 * k + 0.02, -0.34 * k - 0.12 * (1 - k), -0.58 * k - 0.99 * (1 - k)), (-s * (-0.42 * k + 0.98 * (1 - k)), -0.90 * k, 0.0))    # noqa: E731
+        h = ta(1, k1 * (1 - 0.55 * up), 1.13)
         Mn = tr((nx, ny, 0)) @ rot(0.42, 4, "Z")
         n_.pose(Mn, dict(lids=1.0 - blink(1.0) - 0.12 * (1 - up), smile=0.85 - 0.75 * up, yaw=0.10 + 0.25 * up, nod=-0.02 - 0.30 * up, gaze=(0, 4 * up)), None, hands=(None, Mn @ G(*h)), hint=(0.75, 0.40, -0.55))
         n_.g.hands[1].set(*THUMB)
         n_.g.hands[0].set((0.25, 0.28, 0.32, 0.38), 0.25)
         s2 = -1
         q = k2 * (1 - 0.55 * up)
-        kid(-8.02, -1.55, 0.0, -0.40, None, dict(smile=0.60 - 0.50 * up, lids=1.0 - blink(2.2)), ((((0.42 - 0.20 * q), 0.08 + 0.62 * q, -0.90 + 0.62 * q + 0.10 * d1 * 10 * q), (-0.90 * q, 0.40 * q + 0.12, -0.99 * (1 - q)), (-0.42 * q - 0.98 * (1 - q), -0.90 * q, 0.0)), None),
+        kid(-8.17, -1.55, 0.0, -0.40, None, dict(smile=0.60 - 0.50 * up, lids=1.0 - blink(2.2)), ((((0.42 - 0.20 * q), 0.08 + 0.62 * q, -0.90 + 0.62 * q + 0.10 * d1 * 10 * q), (-0.74 * q, 0.34 * q + 0.12, -0.58 * q - 0.99 * (1 - q)), (0.42 * q - 0.98 * (1 - q), 0.90 * q, 0.0)), None),
             nod=-0.05 - 0.26 * up, head=-0.10 + 0.45 * up, fing={0: THUMB} if k2 > 0.02 else None)
         F(0, (-10.7, -4.6, 2.3), (-8.6, -1.2, 1.3), 1.2, 75, PALE)
         hero, wide = V3((-8.6, -1.35, 1.3)), 3.0
@@ -443,7 +457,7 @@ def animate(st, f):
         blow_ = ease(t, T("wish1") - 0.05, T("wish1") + 0.08) * (1 - ease(t, T("wish1") + 0.40, T("wish1") + 0.62))
         hit = ease(t, T("opposite") - 0.18, T("opposite") + 0.02)
         shut = max(ease(t, T("wish1") - 0.55, T("wish1") - 0.25) * (1 - ease(t, T("wish1") + 0.30, T("wish1") + 0.5)), hit * (1 - ease(t, T("opposite") + 0.50, T("opposite") + 0.70)))
-        p, Mk = kid(0.0, y0, z0, 0.0, None, dict(smile=0.35 * (1 - blow_) - 0.35 * hit, jaw=0.10 * blow_ + 0.30 * inh, lids=1.0 - 0.95 * shut), ((0.10, 0.60, 0.06), (-0.55, 0.45, 0.70), (-0.80, -0.30, -0.45)) and (((0.02, 0.62, 0.02), (-0.62, 0.30, 0.72), (-0.70, -0.30, -0.62)), None),
+        p, Mk = kid(0.0, y0, z0, 0.85, None, dict(smile=0.60 * (1 - blow_) - 0.70 * hit, jaw=0.10 * blow_ + 0.30 * inh, lids=1.0 - 0.95 * shut), (((-0.30, 0.58, 0.02), (-0.70, 0.35, 0.62), (-0.62, -0.62, -0.35)), None),
                     nod=-0.03 + 0.06 * inh + 0.07 * hit, who="mina", fing={0: ((0.95, 1.05, 1.10, 1.15), 0.80)})
         hd = p.g.hands[0].root.matrix_world
         g_ = hd @ V3((0.012, -0.030, 0.085))
@@ -452,10 +466,11 @@ def animate(st, f):
         rg = np.random.default_rng(6)
         v = rg.normal(size=(260, 3))
         v[:, 1] = -np.abs(v[:, 1]) * 0.8
-        v[:, 2] = np.where(rg.random(260) < 0.45, np.abs(v[:, 2]) + 0.4, v[:, 2])
+        v[:, 0] = np.where(rg.random(260) < 0.72, -np.abs(v[:, 0]), v[:, 0])
+        v[:, 2] = np.where(rg.random(260) < 0.66, np.abs(v[:, 2]) + 0.7, v[:, 2])
         v /= np.linalg.norm(v, axis=1)[:, None]
-        home = np.array(e_) + np.array((0, 0.085, 0.012)) + v * np.array((0.098, 0.105, 0.118))
-        need("fluff").set(Ms, kb if kb > 0 else None, (0.05, -1.0, 0.25), home)
+        home = np.array([tuple(e_ + rot(0.85, 3, "Z") @ V3((q[0] * 0.100, 0.085 + q[1] * 0.108, 0.012 + q[2] * 0.120))) for q in v])
+        need("fluff").set(Ms, kb if kb > 0 else None, (0.95, -0.62, 0.28), home)
         F(0, (-1.5, y0 - 1.6, z0 + 1.7), e_, 0.8, 26, PALE)
         hero, wide = e_, 1.4
     ROOF = []
@@ -484,7 +499,7 @@ def animate(st, f):
             L_.append((q, 2 if j else 0, Mq))
             if j and i % 10 not in (4,):
                 kd = {4: 0.64, 5: 0.80}.get(q, 1.0)
-                U_.append((Mq @ tr((-0.36 * kd, -0.085, 1.88 * (kd * 0.80 if q > 3 else 1.0))) @ rot(0.12 * S(5 * t + i), 4, "Y") @ Matrix.Scale(0.75 if q > 3 else 1.0, 4), ease(t, t_ + 0.02, t_ + 0.24)))
+                U_.append((Mq @ tr((-0.345 * kd, -0.100, 1.875 * (kd * 0.80 if q > 3 else 1.0))) @ rot(0.05 * S(5 * t + i), 4, "Y") @ Matrix.Scale(0.75 if q > 3 else 1.0, 4), ease(t, t_ + 0.02, t_ + 0.24)))
         L_ += [(q, 2 if t > s0 + 0.5 + 0.5 * r_ else 0, tr((x, y, z + 0.07 * abs(S(7 * t + 6 * r_)))) @ rot(a, 4, "Z")) for q, x, y, z, a, r_ in ROOF if z > 8]
         need("crowd").set(L_)
         need("brol").set(U_)
@@ -536,16 +551,17 @@ def animate(st, f):
         st_ = (t - t0) / 0.62
         adv = (math.floor(st_) + ease(st_ % 1.0, 0.0, 0.55)) * 0.55
         for i in range(44):
-            s = -7.15 + 0.66 * i - adv
-            if s < -7.75:
+            s = -7.25 + 0.66 * i - adv
+            gone_ = max(0.0, -7.42 - s) / 0.55                  # said it: off they go, past me
+            if gone_ > 3.4:
                 continue
-            x, y = s, -1.85 + 0.10 * S(2.1 * i)
+            x, y = max(s, -7.42) - 0.42 * gone_, -1.85 + 0.10 * S(2.1 * i) - 1.25 * gone_
             z = 0.0
             if x > 6.5:                                         # the line goes round the corner and down the road
                 y -= 0.055 * (x - 6.5) ** 2
                 z = gz(x, y)
             hp = 0.045 * S(PI * ease(st_ % 1.0, 0.0, 0.55)) * (1 + 0.3 * S(i))
-            L_.append(((i * 5 + i // 6) % 6, 1, tr((x, y, z + hp)) @ rot(-PI / 2 + 0.35 + 0.10 * S(1.7 * i), 4, "Z")))
+            L_.append(((i * 5 + i // 6) % 6, 1, tr((x, y, z + hp * (1 + min(1, gone_)))) @ rot(-PI / 2 + 0.35 + 0.10 * S(1.7 * i) + 1.0 * min(1, gone_), 4, "Z")))
         need("crowd").set(L_[:44])
         F(0, (-11.4, -4.5, 2.9), (-8.0, -1.7, 1.3), 1.4, 90, PALE)
         hero, wide = V3((-7.6, -1.8, 1.35)), 4.0
@@ -579,14 +595,14 @@ def animate(st, f):
         night()
         need("slope").set(True)
         need("hills").set(True, 0.035, 30 + t)
-        need("vil").set(True, 1.0, -1.9 if w == "door" else 0.0, 1.0)
+        need("vil").set(True, 1.0, -1.9 if w == "door" else 0.0, 0.42)
     if w == "road":
         y = road_y(T, t)
         x, z = rx(y), gz(rx(y), y)
         shiv = 0.012 * S(31 * t) * ease(t, T("cold") - 0.2, T("cold") + 0.2)
         kid(x + shiv, y, z, PI - 0.05, 0.95 * (t - T("d1")), None, lean=0.10, nod=0.10)
         need("hill").set(tr((12.5, -24, gz(12.5, -24) - 0.8)) @ Matrix.Scale(13, 4))
-        F(0, (x - 2.4, y - 3.0, z + 2.6), (x, y, z + 0.9), 1.0, 46, LILAC)
+        F(0, (x - 2.4, y - 3.0, z + 2.6), (x, y, z + 0.9), 1.0, 90, LILAC)
         hero, wide = V3((x, y, z + 1.1)), 4.0
     sy = SAY[1]
     sx, sz = rx(sy), gz(rx(sy), sy)
@@ -599,7 +615,7 @@ def animate(st, f):
         kid(sx, sy, sz, PI + (0.0 if w == "says" else -0.06), None, dict(smile=-0.05 - 0.25 * gp, jaw=0.0 if gp > 0.3 or t < T("said1") + 0.25 else says("d1"), lids=1.0 - blink(0.6) * (1 - gp) + 0.12 * gp, gaze=(0, 0)),
             tuple(None if gp < 0.01 else ((0.40 - 0.62 * gp, 0.10 + 0.33 * gp, -0.86 + 0.96 * gp), (-0.92 * gp, 0.12, 0.30 * gp - 0.99 * (1 - gp)), (-0.12 * gp - 0.98 * (1 - gp), -0.95 * gp, 0.05)) for _ in (0, 1)), nod=0.06, head=-1.05 * ov, lean=0.03,
             fing={0: ((0.12, 0.14, 0.18, 0.22), 0.15), 1: ((0.12, 0.14, 0.18, 0.22), 0.15)})
-        F(0, (sx + 1.5, sy + 2.0, sz + 2.1), (sx, sy, sz + 1.25), 0.7, 17, WARM), F(1, (sx - 1.6, sy + 0.6, sz + 1.8), (sx, sy, sz + 1.2), 0.8, 9, LILAC)
+        F(0, (sx + 1.3, sy + 2.0, sz + 1.9), (sx, sy, sz + 1.25), 0.7, 46, WARM), F(1, (sx - 1.6, sy + 0.8, sz + 1.8), (sx, sy, sz + 1.2), 0.8, 24, LILAC)
         F(2, fl + V3((-9, 13, 13)), fl + V3((0, 0, 6)), 4.0, 900, LILAC)
         hero, wide = V3((sx, sy + 0.1, sz + 1.25)), 2.6 if w == "says" else 5.0
     if w == "pinch":
@@ -618,7 +634,7 @@ def animate(st, f):
         claw(h, 1 - cl)
         down = 1 - ease(t, t0 - 0.05, T("backpack") - 0.40)
         h.place(big(lp + V3((0.5 * down, 0.3 * down, 4.6 * down)), (0.14, -0.10, -0.98), (-0.55, -0.83, 0.0), 8.0))
-        F(0, (sx - 2.6, sy - 3.4, sz + 2.4), base, 1.2, 60, WARM), F(1, (sx + 2.6, sy - 3.0, sz + 4.6), base + V3((0, 0, 1.4)), 1.4, 130, LILAC)
+        F(0, (sx - 2.6, sy - 3.4, sz + 2.4), base, 1.2, 120, WARM), F(1, (sx + 2.6, sy - 3.0, sz + 4.6), base + V3((0, 0, 1.4)), 1.4, 130, LILAC)
         hero, wide = V3((sx, sy, sz + 1.2)), 3.0
     if w == "flies":
         y, z = away_(T, t)
@@ -628,7 +644,7 @@ def animate(st, f):
         h = need("hand")
         claw(h)
         h.place(big((x, y, z), (0.10, 0.05, -0.99), (-0.62, 0.78, 0.0), 8.0))
-        F(0, (x + 3.0, y - 3.4, z + 1.2), (x, y, z - 0.6), 1.2, 85, LILAC), F(1, (x - 3.0, y - 2.0, z + 2.6), (x, y, z), 1.2, 60, WARM)
+        F(0, (x + 3.0, y - 3.4, z + 1.2), (x, y, z - 0.6), 1.2, 170, LILAC), F(1, (x - 3.0, y - 2.0, z + 2.6), (x, y, z), 1.2, 130, WARM)
         hero, wide = V3((x, y, z - 0.6)), 5.0
     if w == "runs":
         y = run_y(T, t)
@@ -639,14 +655,14 @@ def animate(st, f):
         kid(x, y, z + 0.05 * abs(C(ph)), PI, s_ * 0.62, dict(smile=0.80, jaw=0.35), arms_, lean=0.14, nod=-0.05, fing={0: FISTH, 1: FISTH})
         hy_ = y - 17 - 0.4 * u
         need("hill").set(tr((rx(y - 14) + 3.0, hy_, gz(3, hy_) - 1.0)) @ rot(PI, 4, "Z") @ Matrix.Scale(10, 4), 1.0, 1.0)
-        F(0, (x + 1.7, y + 2.6, z + 2.0), (x, y, z + 1.1), 0.8, 30, WARM), F(2, (x - 8, y - 4, z + 13), (x + 3, hy_, z + 5), 4.0, 900, LILAC)
+        F(0, (x + 1.5, y + 2.6, z + 1.8), (x, y, z + 1.1), 0.8, 85, WARM), F(2, (x - 8, y - 4, z + 13), (x + 3, hy_, z + 5), 4.0, 900, LILAC)
         hero, wide = V3((x, y, z + 1.15)), 4.0
     if w == "door":
         k = 0.5 + 0.5 * S(1.5 * t)
         ma(HX_, HY_ + 0.12, 0.05, 0.12 + 0.05 * S(0.8 * t), dict(smile=-0.25, lids=1.0 - blink(0.9), yaw=0.20 * S(0.8 * t)), (((-0.055, -0.225, 1.03 + 0.006 * k), (0.62, -0.62, 0.40), (0.55, 0.62, 0.30)), ((0.060, -0.250, 1.02 - 0.006 * k), (-0.62, -0.55, 0.45), (-0.55, 0.70, 0.25))),
            {0: ((0.5, 0.55, 0.6, 0.65), 0.4), 1: ((0.6, 0.65, 0.7, 0.75), 0.5)})
         need("hill").set(tr((-13, 40, 6)) @ Matrix.Scale(26, 4), 0.0, 0.0)
-        F(0, (HX_, 0.22, 1.75), (HX_, -2.5, 0.6), 0.6, 34, WARM), F(1, (HX_ - 1.8, -3.4, 2.0), (HX_, HY_, 1.25), 0.9, 26, WARM)
+        F(0, (HX_, 0.22, 1.75), (HX_, -2.5, 0.6), 0.6, 34, WARM), F(1, (HX_ - 1.4, -3.4, 1.9), (HX_, HY_, 1.25), 0.9, 62, WARM)
         hero, wide = V3((HX_, HY_, 1.3)), 3.0
     if w == "patient":
         need("hill").set(tr((0.5, 34, 5)) @ rot(0.06 * S(0.5 * t), 4, "Z") @ rot(PI, 4, "Z") @ Matrix.Scale(27, 4), 0.0, 1.0, 0.5 * S(1.3 * t) * ease(t, T("patient") - 0.4, T("patient")))
@@ -669,8 +685,7 @@ def animate(st, f):
         h = need("hand")
         claw(h, ease(t, go - 0.06, go + 0.16))
         h.place(big(lp, (0.08, -0.08, -0.99), (-0.55, -0.83, 0.0), 8.0))
-        s = max(0.0, t - go)
-        fallz = 4.9 * s * s
+        s, fallz = max(0.0, t - go), fallen(T, t, go)
         fc = dict(smile=-0.40, jaw=0.15, lids=1.1)
         hd = hold
         nod, head = 0.05, 0.20 * S(1.3 * t)
@@ -727,10 +742,11 @@ def animate(st, f):
         X = IX
         K_ = need("kit")
         dark = ease(t, T("lights") - 0.02, T("lights") + 0.10) if w == "cake" else 1.0 if w in ("wish", "lips") else 0.0
-        lid = 0.0
+        lid = sidew = 0.0
         if w == "roof":
-            lid = 0.16 * ease(t, T("got2") + 0.10, T("got2") + 0.42) + 3.2 * ease(t, T("got2") + 0.50, T("got2") + 1.35)
-        K_.set(True, t, 1.0 - dark, lid, not (w in ("cake", "wish", "lips")), 0.10 * ease(t, T("got2") + 0.12, T("got2") + 0.45) if w == "roof" else 0.0, (0.10 * S(9 * t) if w == "roof" else 0.0), S(40 * t) * ease(t, T("got2"), T("got2") + 0.15) * (1 - ease(t, T("got2") + 0.6, T("got2") + 0.9)) if w == "roof" else 0.0)
+            lid = 0.16 * ease(t, T("got2") + 0.10, T("got2") + 0.42) + 2.6 * ease(t, T("got2") + 0.46, T("got2") + 1.20)
+            sidew = -5.6 * ease(t, T("got2") + 0.50, T("got2") + 1.25)
+        K_.set(True, t, 1.0 - dark, lid, not (w in ("cake", "wish", "lips")), 0.05 * ease(t, T("got2") + 0.12, T("got2") + 0.45) + 0.45 * ease(t, T("got2") + 0.50, T("got2") + 1.2) if w == "roof" else 0.0, (0.10 * S(9 * t) if w == "roof" else 0.0), S(40 * t) * ease(t, T("got2"), T("got2") + 0.15) * (1 - ease(t, T("got2") + 0.6, T("got2") + 0.9)) if w == "roof" else 0.0, sidew)
         EARW = lambda dx=0.0, dy=0.0, dz=0.0, k=1.55: tr((X + 0.34 + dx, K_.gy + 0.17 + dy, M.WINZ + 0.02 + dz)) @ Matrix.Scale(k, 4)    # noqa: E731  at the glass
         see = 0.0                                               # how much light falls on it, out there
         prs, ck, dy, dz = -0.105, 0.0, 0.0, 0.0
@@ -749,26 +765,30 @@ def animate(st, f):
             dy = 0.8 * (1 - ease(t, T("cake") - 0.1, T("cake") + 0.45))
         if w == "wish":
             see, ck = 0.75, 0.2 * ease(t, T("wish3") - 0.1, T("wish3") + 0.1)
+        if w == "lips":                                          # the window on the other side of the room. It has two ears
+            tw = 0.16 * ease(t, T("tip") + 0.62, T("tip") + 0.80) * (1 - ease(t, T("tip") + 0.95, T("tip") + 1.2))
+            need("ear2").set(EARW(-0.60, 0.0, -0.05, 1.7), 0.12 + tw, -0.105, 0.0)
+            F(3, (X + 1.5, 3.7, 2.3), (X - 0.3, 1.75, 1.6), 1.2, 520, PALE), F(4, (X - 1.9, 3.2, 1.2), (X - 0.3, 1.75, 1.6), 0.9, 220, PALE)
         if see > 0 and w != "nicest":
             pr = None if dy > 0.12 else prs - dy / 1.55
             need("ear").set(EARW(0.0, dy, dz), ck, pr if pr is not None and pr > -0.24 else None, 0.0)
             F(3, (X - 1.3, 3.7, 2.3), (X + 0.3, 1.75, 1.6), 1.2, 620 * see, PALE), F(4, (X + 1.9, 3.2, 1.2), (X + 0.3, 1.75, 1.6), 0.9, 260 * see, PALE)
-        lampF = lambda e=1.0: F(0, (X - 0.45, -2.0, 1.75), (X - 0.2, 0.1, 1.4), 0.9, 15 * e, WARM)    # noqa: E731
+        lampF = lambda e=1.0: F(0, (X - 0.55, -1.75, 1.70), (X - 0.2, 0.1, 1.4), 0.9, 24 * e, WARM)    # noqa: E731
         MX, MY = -0.30, 0.15                                               # where she stands
     if w in ("arms", "ask2", "ask2b", "hug"):
         op = ease(t, T("arms") - 0.15, T("arms") + 0.45)
         mo = ease(t, T("mouth1") - 0.20, T("mouth1") + 0.25)
-        stp = 0.52 * ease(t, T("m1") - 0.05, T("m1") + 0.85) if w == "hug" else 0.0
+        stp = 0.70 * ease(t, T("m1") - 0.05, T("m1") + 0.85) if w == "hug" else 0.0
         cls = ease(t, T("m1") + 0.25, T("m1") + 1.0) if w == "hug" else 0.0
         jw = 0.24 * mo if w != "hug" else says("m1")
         hs = []
         for s in (-1, 1):
             a = V3((s * 0.262, -0.05, 0.80)).lerp(V3((s * 0.43, -0.34, 1.06)), op)
-            a = a.lerp(V3((s * 0.30, -0.50, 1.14)), cls) + V3((0, 0, 0.008 * S(1.4 * t)))
+            a = a.lerp(V3((s * 0.27, -0.56, 1.22)), cls) + V3((0, 0, 0.008 * S(1.4 * t)))
             Fv = V3((0.05 * -s, -0.12, -0.99)).lerp(V3((s * 0.55, -0.80, 0.20)), op).lerp(V3((-s * 0.10, -0.98, 0.15)), cls)
             nv = V3((-s * 0.98, 0.05, -0.05)).lerp(V3((-s * 0.55, -0.35, 0.78)), op).lerp(V3((-s * 0.98, 0.0, 0.1)), cls)
             hs.append((tuple(a), tuple(Fv), tuple(nv)))
-        ma(X + MX + 0.22 * cls, MY - stp, 0.0, -0.12, dict(smile=0.62 - 0.12 * mo + 0.15 * cls, jaw=jw, lids=1.0 - 0.25 * cls - blink(0.9) * (0.0 if w[:3] == "ask" else 1.0) * (1 - 0.25 * cls)), tuple(hs), {0: OPENH, 1: OPENH}, lean=0.05 * op + 0.12 * cls, tilt=0.08 * cls, nod=0.05 + 0.06 * cls)
+        ma(X + MX + 0.22 * cls, MY - stp, 0.0, -0.12, dict(smile=0.85 - 0.15 * mo + 0.05 * cls, jaw=jw, lids=1.0 - 0.25 * cls - blink(0.9) * (0.0 if w[:3] == "ask" else 1.0) * (1 - 0.25 * cls)), tuple(hs), {0: OPENH, 1: OPENH}, lean=0.05 * op + 0.12 * cls, tilt=0.08 * cls, nod=0.05 + 0.06 * cls)
         lampF(1.0 if w != "hug" else 0.8)
         hero, wide = V3((X + MX, MY - stp - 0.12, 1.42)), 1.8
         if w == "arms":
@@ -778,10 +798,13 @@ def animate(st, f):
             wide = 5.0
     if w == "roof":
         ma(X + MX + 0.22, MY - 0.52, 0.0, 0.0, dict(smile=-0.5, jaw=0.6, lids=1.15, nod=-0.55), (((-0.33, -0.36, 1.18), (-0.05, -0.60, 0.80), (0.98, 0.0, 0.1)), ((0.33, -0.36, 1.18), (0.05, -0.60, 0.80), (-0.98, 0.0, 0.1))), {0: OPENH, 1: OPENH}, lean=-0.03)
+        h = need("hand")                                        # this one takes the roof away
+        claw(h)
+        h.place(big((X - 2.25 + sidew, 0.15, M.KD + 0.10 + lid), (0.97, 0.05, -0.12), (-0.05, -1.0, 0.0), 6.5))
         h = need("hand2")
-        k = ease(t, T("got2") + 0.75, T("got2") + 1.62)
-        claw(h, 1.0 - 0.35 * k)
-        h.place(big((X + 0.55 - 0.40 * k, 0.9 - 0.7 * k, 7.6 - 4.6 * k), (-0.05, -0.25, -0.97), (0.25, -0.95, 0.15), 8.0, False))
+        k = ease(t, T("got2") + 0.70, T("got2") + 1.55)
+        claw(h, 1.0 - 0.45 * k)
+        h.place(big((X + 0.55 - 0.40 * k, -0.6 + 0.55 * k, 8.6 - 5.2 * k), (-0.05, 0.80, -0.60), (0.0, -0.60, -0.80), 8.0, False))
         lampF(1.0)
         F(1, (X - 1.6, -1.8, 4.2), (X + 0.2, 0.3, 4.6), 1.6, 160, LILAC), F(2, (X + 1.4, -1.2, 2.6), (X + 0.2, 0.4, 5.0), 1.2, 90, WARM)
         hero, wide = V3((X + 0.1, 0.0, 3.2)), 5.0
@@ -796,13 +819,13 @@ def animate(st, f):
         for s in (-1, 1):
             a = V3((s * 0.36, -0.22, 1.05)).lerp(V3((s * 0.19, -0.20, 0.98)), ease(t, T("hand1"), T("hand1") + 0.6) if w == "hush" else 1.0)
             rest.append((tuple(a + V3((0, 0, 0.03 * inh))), (-s * 0.25, -0.55, 0.80), (-s * 0.55, -0.70, -0.35)))
-        ma(X + 0.02, MZ if w == "hush" else 0.12, 0.012 * inh, 0.0 if w == "hush" else 0.12, dict(smile=0.35 - 0.45 * hc if w == "hush" else -0.05 + 0.10 * inh, jaw=(0.22 * (1 - hc)) if w == "hush" else 0.10 * S(PI * min(1, inh)), lids=(1.0 + 0.18 * hc - blink(0.9) * (1 - hc)) if w == "hush" else 1.0 - 0.75 * inh,
+        ma(X + 0.02, MZ if w == "hush" else 0.12, 0.012 * inh, 0.0 if w == "hush" else 0.12, dict(smile=0.35 - 0.45 * hc if w == "hush" else 0.20 + 0.25 * inh, jaw=(0.22 * (1 - hc)) if w == "hush" else 0.10 * S(PI * min(1, inh)), lids=(1.0 + 0.18 * hc - blink(0.9) * (1 - hc)) if w == "hush" else 1.0 - 0.75 * inh,
                yaw=trn, gaze=(0, 0)), tuple(rest), {0: OPENH, 1: OPENH}, nod=0.04 if w == "hush" else 0.04 - 0.22 * inh, lean=0.02 - 0.08 * inh)
         if w == "hush":
             lips = V3((X + 0.02, MZ - 0.125, 1.375))
             ar = need("armr")
             ar.h.set((0.10, 0.08, 0.12, 0.18), 0.25) if hasattr(ar, "h") else None
-            p0 = lips + V3((0.085, -0.045, -0.030))
+            p0 = lips + V3((0.088, -0.050, 0.006))
             p = V3(L(0.30, -0.42, -0.30)).lerp(p0, hc)
             Mh = G(tuple(p), (-0.93, 0.26, 0.22), (0.12, 0.97, -0.10))
             ar.place(Mh, L(0.26, -0.40, 0.02), Dv(0.8, -0.65, 0.1), 0.32)
@@ -830,7 +853,7 @@ def animate(st, f):
         sw = 0.03 * S(1.6 * t)
         kid(X - 0.14, -0.62, 0.0, 0.10 + sw, None, dict(smile=0.92, lids=0.86 - blink(1.4) * 0.8, jaw=0.0), None, nod=0.02, head=0.30, tilt=0.10, pack=False)
         ma(X + 0.17, -0.42, 0.0, -0.22 + sw, dict(smile=0.70, lids=0.55 - 0.5 * blink(0.4)), (((-0.36, -0.13, 1.045), (-0.40, -0.70, -0.42), (0.30, 0.50, -0.80)), None), {0: ((0.25, 0.28, 0.32, 0.38), 0.15)}, tilt=-0.14, nod=0.14)
-        F(0, (X - 1.0, -2.3, 1.9), (X, -0.5, 1.2), 0.7, 15, WARM), F(1, (X + 1.4, -1.8, 1.5), (X, -0.5, 1.2), 0.7, 6, ROSE)
+        F(0, (X - 0.7, -2.6, 1.75), (X, -0.5, 1.25), 0.9, 34, WARM), F(1, (X + 1.4, -1.8, 1.5), (X, -0.5, 1.2), 0.7, 12, ROSE)
         hero, wide = V3((X, -0.68, 1.25)), 2.0
     if w in ("cake", "wish", "lips"):
         k = ease(t, T("cake") - 0.75, T("cake") + 0.55) if w == "cake" else 1.0
@@ -842,13 +865,13 @@ def animate(st, f):
         if show_ and w != "lips":
             p, Mk = kid(bx_, by_ + 0.30, 0.0, an, s_ if k < 1 else None, dict(smile=0.75, jaw=says("s1") if w == "wish" else 0.0, lids=1.0 - blink(1.7)), tuple(((-0.02, 0.72, -0.30), (-0.25, 0.80, -0.10), (-0.35, 0.05, 0.93)) for _ in (0, 1)), who="mina", nod=0.08, fing={0: ((0.35, 0.38, 0.42, 0.46), 0.35), 1: ((0.35, 0.38, 0.42, 0.46), 0.35)})
         if show_:
-            Mc = tr((bx_, by_ + 0.30, 0)) @ rot(an, 4, "Z") @ tr((0, -0.33, cz)) if w != "lips" else tr((X, -0.72, 0.80))
+            Mc = tr((bx_, by_ + 0.30, 0)) @ rot(an, 4, "Z") @ tr((0, -0.33, cz)) if w != "lips" else tr((X, -0.33, 0.80))
             need("cake")(Mc, t, 6.0)
         if w == "lips":
             slide = ease(t, T("tip") + 0.35, T("tip") + 0.75)
-            kid(X + 0.0, -1.10, 0.0, PI, None, dict(smile=0.10, lids=1.10 - blink(0.2) * 0.0, gaze=(-9 * slide, 1), jaw=0.0), None, nod=0.10, head=0.0, pack=False)
-            F(1, (X - 0.8, 0.5, 1.7), (X, -1.0, 1.2), 0.6, 5, WARM)
-            hero, wide = V3((X, -1.0, 1.25)), 2.0
+            kid(X + 0.0, 0.05, 0.0, 0.0, None, dict(smile=0.10, lids=1.10 - blink(0.2) * 0.0, gaze=(14 * slide, 2), jaw=0.0), None, nod=0.10, head=0.0, pack=False)
+            F(1, (X - 0.8, -1.6, 1.7), (X, -0.05, 1.2), 0.6, 5, WARM)
+            hero, wide = V3((X, -0.05, 1.25)), 3.0
         else:
             F(1, (X - 0.7, -1.9, 1.6), (X, -0.2, 0.9), 0.7, 3.0 * k, WARM)
             hero, wide = V3((bx_, by_ + 0.02, 0.92)), 3.0
@@ -873,7 +896,7 @@ CHOICES = [dict(id="c1", title="WHAT DO I SHOUT?", a="THE LAKE!", b="THE ROCKS!"
            dict(id="c2", title="MOM IS ABOUT TO SPEAK", a="HUG HER", b="COVER HER MOUTH", wrong="a", rewind="rw2", again="g1-0.15")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]
 MUTE = [("got1+1.75", "rw1"), ("got2+1.75", "rw2")]
-PAIRS = [("me", "hand"), ("me", "ear"), ("me", "cliff"), ("me", "mom"), ("mom", "kit"), ("mom", "armr"), ("mom", "arml"), ("mina", "cake"), ("mina", "kit"), ("me", "cake"), ("uncle", "vil"), ("mom", "vil"), ("nb", "vil"), ("me", "vil"), ("me", "bike"), ("me", "rail"), ("bike", "rail"), ("nb", "me"), ("ear", "kit"), ("me", "kit")]
+PAIRS = [("me", "hand"), ("me", "ear"), ("me", "cliff"), ("me", "mom"), ("mom", "kit"), ("mom", "armr"), ("mom", "arml"), ("mina", "cake"), ("mina", "kit"), ("me", "cake"), ("uncle", "vil"), ("mom", "vil"), ("nb", "vil"), ("me", "vil"), ("me", "bike"), ("me", "rail"), ("bike", "rail"), ("nb", "me"), ("ear", "kit"), ("ear2", "kit"), ("ear2", "me"), ("me", "kit")]
 
 
 def movers(st):
@@ -885,7 +908,7 @@ def movers(st):
     bpy.context.view_layer.update()
     g = st.got
     ok = lambda q: [o for o in q if o is not None and o.type in ("MESH", "CURVE")]    # noqa: E731
-    return dict(me=ok(g["me"].objs()), mom=ok(g["mom"].objs()), mina=ok(g["mina"].objs()), nb=ok(g["nb"].objs()), uncle=ok(g["uncle"].objs()), hand=ok(g["hand"].obs), ear=ok(g["ear"].obs), cliff=ok(g["cliff"].all), kit=ok(g["kit"].all), vil=ok(g["vil"].all),
+    return dict(me=ok(g["me"].objs()), mom=ok(g["mom"].objs()), mina=ok(g["mina"].objs()), nb=ok(g["nb"].objs()), uncle=ok(g["uncle"].objs()), hand=ok(g["hand"].obs), ear=ok(g["ear"].obs), ear2=ok(g["ear2"].obs), cliff=ok(g["cliff"].all), kit=ok(g["kit"].all), vil=ok(g["vil"].all),
                 cake=ok(g["cake"].obs), bike=ok(M.fam(g["bike"].root)), rail=ok(M.fam(g["rail"])), armr=ok(g["armr"].objs()), arml=ok(g["arml"].objs())), ("vr_rain", "vr_fl", "vr_crown", "vr_cl", "vf_ring", "vge_h")
 
 CAPS = []
