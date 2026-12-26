@@ -1666,3 +1666,24 @@ def carreta(a):
     a = a - 0.18 * np.clip(a - 0.74, 0, 1)
     a = a + 0.46 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.001, 0.005, 0.008]), 0.32), 0.024, 9)
+
+
+def mlyn(a):
+    """EP82: pond light. Shadows like green bottle glass, chalk and porcelain a little creamy, ribbons and painted cups as bright as sweets."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.17 * np.clip(glow - 0.30, 0, 1) * np.array([1.04, 0.98, 0.80])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi, lo = np.maximum(a.max(2, keepdims=True), 0.04), a.min(2, keepdims=True)
+    bright = np.clip((hi - lo) / hi * 1.9 - 0.62, 0, 1)
+    m = np.clip((lum - 0.04) * 1.7, 0, 1)
+    water = (lum + (a - lum) * 0.86) * (np.array([0.80, 1.02, 0.99]) * (1 - m) + np.array([1.015, 1.010, 0.945]) * m)
+    paint = (lum + (a - lum) * 1.14) * np.array([1.030, 0.990, 0.930])
+    a = np.clip(water * (1 - bright) + paint * bright, 0, None)
+    a = a - 0.17 * np.clip(a - 0.75, 0, 1)
+    a = a + 0.44 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.001, 0.007, 0.006]), 0.31), 0.024, 9)

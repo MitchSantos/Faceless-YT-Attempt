@@ -8,6 +8,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector as V3, noise
 
+import banya as BY
 import barbe as A
 import basso as BS
 import belle as BL
@@ -21,6 +22,7 @@ import car as K
 import detail as D
 import eire as E
 import fuente as FU
+import gogae as GO
 import gott as GT
 import hag as H
 import hameln as HA
@@ -109,7 +111,8 @@ def porcelain():
     pb, pi_ = N_("CombineXYZ"), N_("TexImage")
     pi_.image, pi_.extension = bpy.data.images.load(str(BS.HOR / "ml_palm.png"), check_existing=True), "CLIP"
     pi_.image.colorspace_settings.name = "Non-Color"
-    ln(ma("ADD", ma("MULTIPLY", ma("SUBTRACT", u, at("pu")), 6.2), 0.5), pb.inputs[0]), ln(ma("ADD", ma("MULTIPLY", ma("SUBTRACT", v, at("pv")), 1.62), 0.5), pb.inputs[1])
+    du = ma("SUBTRACT", ma("FRACT", ma("ADD", ma("SUBTRACT", u, at("pu")), 1.5)), 0.5)
+    ln(ma("ADD", ma("MULTIPLY", du, 6.2), 0.5), pb.inputs[0]), ln(ma("ADD", ma("MULTIPLY", ma("MULTIPLY", ma("SUBTRACT", v, at("pv")), at("pf")), 1.62), 0.5), pb.inputs[1])
     ln(pb.outputs[0], pi_.inputs[0])
     hand = ma("SUBTRACT", 1.0, ma("MULTIPLY", ma("MULTIPLY", pi_.outputs[0], at("palm")), 0.93))
     mid = ma("SUBTRACT", 1.0, ma("MULTIPLY", ma("ABSOLUTE", ma("SUBTRACT", v, 0.45)), 1.05))
@@ -161,12 +164,16 @@ class Cup:
     def __init__(self, me, name, cell):
         self.o = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(self.o)
-        for q, v in (("cell", float(cell)), ("glow", 0.0), ("palm", 0.0), ("pu", 0.0), ("pv", 0.45)):
+        for q, v in (("cell", float(cell)), ("glow", 0.0), ("palm", 0.0), ("pu", 0.0), ("pv", 0.45), ("pf", 1.0)):
             self.o[q] = v
         self.turn = 0.0
 
-    def light(self, glow=0.0, palm=0.0, pu=0.0, pv=0.45):
-        for q, v in (("glow", glow), ("palm", palm), ("pu", pu), ("pv", pv)):
+    def light(self, glow=0.0, palm=0.0, off=0.0, pv=0.45, down=True, cam=None):
+        """off: how far (turns) the little hand is from the side that looks at the camera."""
+        p = self.o.matrix_world.translation
+        th = -PI / 2 if cam is None else math.atan2(cam[1] - p.y, cam[0] - p.x)
+        pu = ((3 * PI / 2 - th + self.turn) if down else (th - self.turn + PI / 2)) / (2 * PI) + off
+        for q, v in (("glow", glow), ("palm", palm), ("pu", pu % 1.0), ("pv", pv), ("pf", -1.0 if down else 1.0)):
             self.o[q] = float(v)
         self.o.update_tag()
 
@@ -218,12 +225,12 @@ def dancing(name, col):
     ns.noise_dimensions = vo.voronoi_dimensions = "4D"
     ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value = 1.2, 2
     ad.blend_type, ad.inputs[0].default_value = "ADD", 0.55
-    vo.feature, vo.inputs["Scale"].default_value = "SMOOTH_F1", 1.25
-    vo.inputs["Smoothness"].default_value = 0.35
+    vo.feature, vo.inputs["Scale"].default_value = "DISTANCE_TO_EDGE", 1.45
     ln(tc.outputs["Object"], mp.inputs[0]), ln(mp.outputs[0], ns.inputs["Vector"]), ln(mp.outputs[0], ad.inputs[1]), ln(ns.outputs["Color"], ad.inputs[2]), ln(ad.outputs[0], vo.inputs["Vector"])
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.36, 0.82
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.0, 0.26, 1.0, 0.0
     ln(vo.outputs["Distance"], mr.inputs["Value"])
     pw.operation, pw.inputs[1].default_value, mu.operation, mu.inputs[1].default_value = "POWER", 2.4, "MULTIPLY", 0.0
+    pw.inputs[1].default_value = 2.6
     ln(mr.outputs[0], pw.inputs[0]), ln(pw.outputs[0], mu.inputs[0])
     # brightest by the window
     sp, fa, m3 = N_("SeparateXYZ"), N_("MapRange"), N_("Math")
@@ -307,17 +314,17 @@ def mats():
     m["ml_wet"] = ME._wet("ml_wet", (0.020, 0.030, 0.024), 0.42)
     m["ml_drop"] = g(n("ml_drop", (0.300, 0.420, 0.400), 0.05), 0.04, 1.0)
     # him
-    m["ml_coat"] = n("ml_coat", (0.030, 0.150, 0.072), 0.78, (0.022, 0.115, 0.055), 300, 0.14)
-    m["ml_coatw"] = g(n("ml_coatw", (0.008, 0.048, 0.024), 0.24, (0.006, 0.036, 0.018), 60, 0.10), 0.22, 0.75)
-    m["ml_vest"] = n("ml_vest", (0.560, 0.430, 0.170), 0.8, (0.470, 0.355, 0.130), 260, 0.14)
+    m["ml_coat"] = n("ml_coat", (0.040, 0.105, 0.066), 0.80, (0.030, 0.082, 0.052), 300, 0.14)
+    m["ml_coatw"] = g(n("ml_coatw", (0.008, 0.026, 0.017), 0.24, (0.005, 0.019, 0.012), 60, 0.10), 0.20, 0.80)
+    m["ml_vest"] = VD.stripes("ml_vest", [(0.420, 0.415, 0.360), (0.330, 0.340, 0.305)], 0.016, "X", 0.05)
     m["ml_trous"] = VD.stripes("ml_trous", [(0.200, 0.195, 0.175), (0.110, 0.110, 0.102)], 0.020, "X", 0.05)
     m["ml_linen"] = n("ml_linen", (0.560, 0.545, 0.470), 0.9, (0.480, 0.465, 0.395), 260, 0.15)
-    m["ml_tie"] = n("ml_tie", (0.060, 0.170, 0.230), 0.6, (0.045, 0.130, 0.180), 200, 0.1)
+    m["ml_tie"] = n("ml_tie", (0.035, 0.040, 0.044), 0.6, (0.026, 0.030, 0.034), 200, 0.1)
     m["ml_shoe"] = g(n("ml_shoe", (0.016, 0.018, 0.017), 0.2), 0.20, 0.7)
-    m["ml_hair"] = g(n("ml_hair", (0.010, 0.036, 0.022), 0.3, (0.018, 0.058, 0.034), 260, 0.05), 0.26, 0.7)
+    m["ml_hair"] = g(n("ml_hair", (0.020, 0.017, 0.013), 0.3, (0.036, 0.031, 0.022), 260, 0.05), 0.26, 0.7)
     m["ml_iris"] = n("ml_iris", (0.220, 0.420, 0.340), 0.2, (0.110, 0.260, 0.210), 150)
-    m["ml_his"] = RU.skin("ml_his", (0.430, 0.440, 0.360), (0.370, 0.392, 0.318), (0.400, 0.330, 0.280), (0.200, 0.220, 0.180), 0.03)
-    m["ml_hnail"] = n("ml_hnail", (0.330, 0.390, 0.330), 0.25)
+    m["ml_his"] = RU.skin("ml_his", (0.470, 0.395, 0.310), (0.400, 0.340, 0.265), (0.450, 0.265, 0.215), (0.220, 0.190, 0.150), 0.03)
+    m["ml_hnail"] = n("ml_hnail", (0.420, 0.390, 0.320), 0.25)
     # me
     m["ml_rub"] = g(n("ml_rub", (0.840, 0.560, 0.040), 0.40, (0.790, 0.510, 0.034), 24, 0.03), 0.36, 0.45)
     m["ml_rubd"] = g(n("ml_rubd", (0.740, 0.460, 0.030), 0.45), 0.42, 0.4)
@@ -330,6 +337,7 @@ def mats():
     m["ml_nail"] = n("ml_nail", (0.550, 0.370, 0.290), 0.35)
     m["ml_mhair"] = n("ml_mhair", (0.110, 0.050, 0.022), 0.55, (0.160, 0.078, 0.034), 220, 0.05)
     m["ml_miris"] = n("ml_miris", (0.080, 0.130, 0.170), 0.2, (0.045, 0.080, 0.110), 160)
+    m["ml_bhair"] = n("ml_bhair", (0.420, 0.250, 0.090), 0.6, (0.500, 0.320, 0.130), 220, 0.05)
     # ribbons
     for k, c_ in (("r", (0.560, 0.030, 0.036)), ("b", (0.040, 0.110, 0.440)), ("y", (0.720, 0.430, 0.040)), ("p", (0.640, 0.200, 0.270)), ("w", (0.640, 0.620, 0.560)), ("g", (0.010, 0.300, 0.090))):
         m["ml_r" + k] = g(n("ml_r" + k, c_, 0.35, tuple(0.82 * q for q in c_), 140, 0.03), 0.34, 0.6)
@@ -381,6 +389,16 @@ class Kitchen:
             bx("ml_bea", (x, (Y0 + Y1) / 2, ZC - 0.065), (0.13, Y1 - Y0 + 0.2, 0.13), m["ml_beam"], r, 0.012)
         for a, b_, c_ in (((X0 + 0.008, 0, 0.055), (0.016, Y1 - Y0, 0.11), 0), ((X1 - 0.008, -0.6, 0.055), (0.016, 2.8, 0.11), 0)):
             bx("ml_ski", a, b_, m["ml_front"], r, 0.002)
+        # the door behind us, shut
+        for i in range(6):
+            w = (DOOR[1] - DOOR[0]) / 6
+            bx("ml_kdr", (DOOR[0] + w * (i + 0.5), Y0 - 0.060, 1.02), (w - 0.005, 0.040, 2.04), m["ml_front"], r, 0.004)
+        for z in (0.42, 1.55):
+            bx("ml_kdb", ((DOOR[0] + DOOR[1]) / 2, Y0 - 0.028, z), (DOOR[1] - DOOR[0] - 0.06, 0.026, 0.11), m["ml_front"], r, 0.004)
+        for x, w in ((DOOR[0] - 0.045, 0.09), (DOOR[1] + 0.045, 0.09)):
+            bx("ml_kdj", (x, Y0 + 0.010, 1.055), (w, 0.050, 2.11), m["ml_white"], r, 0.004)
+        bx("ml_kdj", ((DOOR[0] + DOOR[1]) / 2, Y0 + 0.013, 2.095), (DOOR[1] - DOOR[0] + 0.18, 0.056, 0.09), m["ml_white"], r, 0.004)
+        lathe("ml_kdk", [(0, 0.05), (0.022, 0.044), (0.026, 0.028), (0.010, 0.012), (0.012, 0.0)], m["ml_brass"], r, (0, 0, 0), 20).matrix_local = tr((DOOR[0] + 0.09, Y0 - 0.035, 1.02)) @ rot(-PI / 2, 4, "X")
         # the window: frame, bars, sill, two short curtains
         y0, y1, z0, z1 = WIN
         for y, w in ((y0 + 0.03, 0.06), ((y0 + y1) / 2, 0.045), (y1 - 0.03, 0.06)):
@@ -452,8 +470,6 @@ class Kitchen:
         for f in (0.28, 0.45, 0.62, 0.80, 0.95):
             for a, b_ in zip(ends, ends[1:] + ends[:1]):
                 L.append(ln_(hd + (a - hd) * f, hd + (b_ - hd) * f * (1 + 0.05 * g_.normal()), 0.006))
-        for i in range(9):                                      # and one from the door up to the hob
-            L.append(ln_(np.array((dx1 + 0.03 - 0.03 * i, SY[0] - 0.020, 0.655)), np.array((dx1 + 0.16 - 0.012 * i, SY[0] - 0.030, 0.895)), 0.006))
         self.web = E.tubes("ml_web", np.array(L), 0.00055, m["ml_web"], s_, 4)
         # matches on the ledge
         q = self.box = H.empty("ml_mbx", s_)
@@ -564,6 +580,11 @@ class Miller:
                     v.co.x *= 0.92
                     v.co.y *= 0.90
                     v.co.z = min(v.co.z, 1.276)
+            if o.name.startswith("mi_sh"):                      # and his shoulders slope
+                for v in o.data.vertices:
+                    s_ = 1 if v.co.x > 0 else -1
+                    c_ = V3((s_ * 0.160, 0.004, zs - 0.060))
+                    v.co = c_ + (v.co - c_) * 0.86
             if o.name.startswith(("l_pocket", "l_button", "l_collar")):
                 o.hide_render = True
                 o.name = "gone"
@@ -605,6 +626,7 @@ class Miller:
         for i in range(5):
             p = skin(0.0, 0.865 + 0.050 * i, 0.0055)
             lathe("mi_btv", [(0, 0.004), (0.005, 0.003), (0.006, 0.0)], m["ml_brass"], rt, (0, 0, 0), 14).matrix_local = tr(p) @ rot(PI / 2, 4, "X")
+        b_.at = b_.at + V3((0, 0, -0.022))
         # collar and a soft bow
         nk = zs + 0.185 - 0.165
         D.loft("mi_col", [[(C(a) * r_, S(a) * (r_ + 0.004) + 0.004, nk + z - 0.010 * max(0, -S(a)) * (z > 0.02)) for a in [2 * PI * i / 60 for i in range(60)]] for z, r_ in ((-0.050, 0.086), (-0.024, 0.076), (0.004, 0.068), (0.026, 0.066), (0.046, 0.067), (0.045, 0.064), (0.0, 0.062))], m["ml_linen"], rt, cap=False)
@@ -626,6 +648,12 @@ class Miller:
         self.drip = [lathe("mi_drop", [(0.0001, -0.0062), (0.0040, -0.0045), (0.0052, 0.0), (0.0036, 0.0052), (0.0001, 0.0125)], m["ml_drop"], None, (0, 0, 0), 16) for _ in range(4)]
         self.tip = self.eye = V3((0, 0, 0))
         self.sway(0.0)
+        tops = set()                                            # everything that is posed on its own (arms, legs, hands are not children of the body)
+        for o in self.b.objs() + [q for _, q in self.tails] + [g.root, self.h.root] + [q for a in g.arms for q in a] + [q for a in g.leg for q in a] + [h.root for h in g.hands]:
+            while o.parent:
+                o = o.parent
+            tops.add(o.name)
+        self.tops = [bpy.data.objects[q] for q in sorted(tops)]
         self.hide()
 
     def sway(self, t, walk=0.0, k=1.0):
@@ -655,13 +683,22 @@ class Miller:
         for q in self.drip:
             q.matrix_world = FAR
 
-    def pose(self, M, face=None, t=0.0, walk=0.0, drops=(), floor=0.0, **kw):
-        """drops: seconds since each drop let go."""
+    def pose(self, M, face=None, t=0.0, walk=0.0, drops=(), floor=0.0, size=1.0, **kw):
+        """drops: seconds since each drop let go. size: he shrinks towards the point where he stands."""
         self.sway(t, walk)
         self.b.pose(M, dict(dict(lids=0.95, smile=0.30), **(face or {})), None, **kw)
         self.eye = self.b.eye
         self.tip = self.g.root.matrix_world @ self.low
-        k = M.to_scale().x
+        k = 1.0
+        if size != 1.0:
+            p = M.translation
+            X = tr(p) @ Matrix.Scale(size, 4) @ tr(-p)
+            bpy.context.view_layer.update()
+            new = [(o, X @ o.matrix_world) for o in self.tops]
+            for o, q in new:
+                o.matrix_world = q
+            bpy.context.view_layer.update()
+            self.eye, self.tip, k = X @ self.eye, X @ self.tip, size
         for q, a in zip(self.drip, list(drops) + [None] * 4):
             z = None if a is None or a < 0 else self.tip.z - 0.006 * k - (4.9 * max(0, a - 0.12) ** 2 if a < 3 else 99)
             if z is None or z < floor:
@@ -679,7 +716,7 @@ def myarm(m, name, s):
 
 def me_(m, name="ml_me"):
     """Fifteen, a striped T-shirt, an apron, yellow gloves."""
-    p = SL.pupil(m, name, 1.10, "ml_skin", "ml_arm", "ml_nail", "ml_mhair", "boy", "ml_tee", "ml_jean", "ml_shoe", iris="ml_miris")
+    p = SL.pupil(m, name, 1.10, "ml_skin", "ml_arm", "ml_nail", "ml_mhair", "boy", "ml_tee", "ml_jean", "ml_shoe", curls=True, iris="ml_miris")
     for h in p.g.hands if hasattr(p.g, "hands") else []:
         for o in fam(h.root):
             if o.type == "MESH":
@@ -1214,3 +1251,115 @@ class Damp:
             rr = r * (1 + 0.16 * np.sin(3 * q + i) + 0.10 * np.sin(5 * q + 2 * i))
             v[b_ + 16 * i:b_ + 16 * i + 16] = np.stack([x + rr * np.cos(q), y + rr * np.sin(q), 0 * q + g(x, y) + self.z + 0.0004 + 0.00002 * i], 1)
         self.o.data.vertices.foreach_set("co", v.astype(np.float32).ravel()), self.o.data.update()
+
+
+# ---------------------------------------------------------------- small things
+class Bow:
+    """The green ribbon, tied round a cup's handle. set(matrix of the cup or None)."""
+
+    def __init__(self, m):
+        self.root = H.empty("ml_bow")
+        k, c_ = m["ml_rg"], V3((0.0690, 0, 0.0430))
+        B.torus("ml_bwk", 0.0062, 0.0034, 0.0, k, self.root, 1.0).matrix_local = tr(c_) @ rot(0.2, 4, "Y")
+        for s_ in (-1, 1):
+            loop_ = D.bez([V3((0.003, 0, 0)), V3((0.020, s_ * 0.022, 0.014)), V3((0.014, s_ * 0.044, 0.010)), V3((0.008, s_ * 0.030, -0.006)), V3((0.003, 0, 0))], 22)
+            tail_ = D.bez([V3((0.003, 0, 0)), V3((0.014, s_ * 0.008, -0.008)), V3((0.012, s_ * 0.016, -0.026)), V3((0.016 - 0.006 * s_, s_ * 0.022, -0.036 - 0.004 * s_))], 14)
+            for P in (loop_, tail_):
+                v = [tuple(c_ + p + V3((0.0045 * q, 0, 0.0022 * q))) for p in P for q in (-1, 1)]
+                o = E.solid("ml_bwl", v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(P) - 1)], k, self.root)
+                o.modifiers.new("t", "SOLIDIFY").thickness = 0.0006
+        self.all = [o for o in fam(self.root) if o.type in ("MESH", "CURVE")]
+        self.set()
+
+    def set(self, M=None):
+        show(self.all, M is not None)
+        self.root.matrix_world = FAR if M is None else M
+
+
+def match(m):
+    """A burnt-in match, 5 cm; the head at the origin, the stick along -Z."""
+    e = H.empty("ml_mat")
+    bx("ml_mts", (0, 0, -0.026), (0.0022, 0.0022, 0.050), m["ml_top"], e, 0.0)
+    lathe("ml_mth", [(0.0, 0.0035), (0.0017, 0.002), (0.0020, -0.001), (0.0012, -0.004), (0.0, -0.004)], m["ml_soot"], e, (0, 0, 0), 12)
+    return e
+
+
+def duster(m):
+    """A feather duster: the handle along -Z from the origin, the feathers above it."""
+    e = H.empty("ml_dus")
+    lathe("ml_duh", [(0.0, -0.200), (0.010, -0.196), (0.011, -0.100), (0.008, 0.0), (0.010, 0.030), (0.0, 0.034)], m["ml_top"], e, (0, 0, 0), 20)
+    g = np.random.default_rng(6)
+    V_, F_ = [], []
+    for i in range(420):
+        a, b_, z0 = g.uniform(0, 2 * PI), g.uniform(0.25, 1.35), g.uniform(0.012, 0.040)
+        L_, w0, base = g.uniform(0.085, 0.140), g.uniform(0.004, 0.008), len(V_)
+        for k in range(6):
+            u = k / 5
+            r_ = L_ * math.sin(b_) * u
+            z = z0 + L_ * math.cos(b_) * u - 0.055 * u ** 2.4
+            w = w0 * math.sin(PI * min(1, 0.12 + 0.88 * u)) + 0.0006
+            for s_ in (-1, 1):
+                V_.append((C(a) * r_ - S(a) * s_ * w, S(a) * r_ + C(a) * s_ * w, z))
+            if k:
+                F_.append((base + 2 * k - 2, base + 2 * k - 1, base + 2 * k + 1, base + 2 * k))
+    E.solid("ml_duf", V_, F_, m["ml_rr"], e, True)
+    return e
+
+
+class Son:
+    """A shelf in her hall: a photograph, a little lamp, and the towel that still hangs there (x = HX + 60)."""
+    AT = V3((HX + 60, 0, 1.40))
+
+    def __init__(self, m):
+        r, a = H.empty("ml_son"), self.AT
+        paper = VD.stripes("ml_wpap", [(0.420, 0.330, 0.190), (0.360, 0.275, 0.150)], 0.120, "X", 0.05)
+        bx("ml_sow", (a.x, 0.05, 1.5), (3.0, 0.10, 3.0), paper, r, 0.0)
+        bx("ml_soh", (a.x - 0.13, -0.085, a.z - 0.012), (0.62, 0.17, 0.024), m["ml_top"], r, 0.005)
+        for x in (-0.38, 0.12):
+            bx("ml_sob", (a.x + x, -0.055, a.z - 0.075), (0.026, 0.11, 0.10), m["ml_top"], r, 0.006)
+        q = self.fr = H.empty("ml_sof", r)
+        q.matrix_local = tr((a.x - 0.02, -0.070, a.z)) @ rot(-0.17, 4, "X")
+        w, h = 0.230, 0.300
+        for c_, s_ in (((0, 0, 0.011), (w + 0.044, 0.022, 0.022)), ((0, 0, h + 0.033), (w + 0.044, 0.022, 0.022)), ((-w / 2 - 0.011, 0, h / 2 + 0.022), (0.022, 0.0208, h + 0.0)), ((w / 2 + 0.011, 0, h / 2 + 0.022), (0.022, 0.0208, h + 0.0))):
+            bx("ml_sofr", c_, s_, m["ml_brass"], q, 0.003)
+        o = E.solid("ml_soph", [(-w / 2, -0.002, 0.022), (w / 2, -0.002, 0.022), (w / 2, -0.002, h + 0.022), (-w / 2, -0.002, h + 0.022)], [(0, 1, 2, 3)], VD.printed("ml_photom", "ml_photo.jpg")[0], q, False)
+        lay = o.data.uv_layers.new(name="UVMap")
+        for lp, t in zip(o.data.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            lay.data[lp.index].uv = t
+        # the lamp
+        L = V3((a.x - 0.30, -0.085, a.z))
+        lathe("ml_sol", [(0.0, 0.0), (0.045, 0.0), (0.048, 0.008), (0.018, 0.022), (0.012, 0.060), (0.026, 0.090), (0.030, 0.115), (0.010, 0.150), (0.008, 0.185), (0.0, 0.185)], m["ml_white"], r, tuple(L), 40)
+        lathe("ml_sos", [(0.085, 0.165), (0.052, 0.285), (0.050, 0.285), (0.083, 0.165)], m["ml_litw"], r, tuple(L), 48, False)
+        self.lamp = L + V3((0.02, -0.03, 0.22))
+        # the towel on its hook
+        hx = a.x + 0.36
+        D.tube("ml_sok", [V3((hx, 0.0, a.z + 0.30)), V3((hx, -0.05, a.z + 0.29)), V3((hx, -0.055, a.z + 0.33))], 0.006, m["ml_brass"], r)
+        tw = VD.stripes("ml_towel", [(0.520, 0.075, 0.055), (0.560, 0.520, 0.440), (0.060, 0.190, 0.330), (0.560, 0.520, 0.440)], 0.170, "Z", 0.05)
+
+        def cloth(u, v):
+            k = 0.16 + 0.84 * np.clip((1 - v) / 0.30, 0, 1) ** 0.7
+            x = hx + (u - 0.5) * 0.30 * k
+            y = -0.040 - 0.018 * np.sin(u * 19) * (0.35 + 0.65 * (1 - v)) - 0.012 * (1 - v)
+            return x, y, a.z + 0.302 - 0.62 * (1 - v) + 0.02 * np.abs(u - 0.5) * (1 - v)
+        o = V.grid("ml_sot", 60, 40, cloth, tw)
+        o.parent = r
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.006
+        self.all = [q for q in fam(r) if q.type in ("MESH", "CURVE")]
+        self.set(False)
+
+    def set(self, on=True):
+        show(self.all, on)
+
+
+def dryness(m, k):
+    """0: the left tail is soaked; 1: it is like the other one."""
+    a, b_ = m["ml_coatw"], m["ml_coat"]
+    if "wet" not in a:
+        ra, rb = (next(n for n in q.node_tree.nodes if n.type == "VALTORGB").color_ramp.elements for q in (a, b_))
+        a["wet"], a["dry"] = [float(x) for e in ra for x in e.color], [float(x) for e in rb for x in e.color]
+    n = len(a["wet"]) // 4
+    ra = next(q for q in a.node_tree.nodes if q.type == "VALTORGB").color_ramp.elements
+    for i in range(n):
+        ra[i].color = [x + (y - x) * k for x, y in zip(a["wet"][4 * i:4 * i + 4], a["dry"][4 * i:4 * i + 4])]
+    p = a.node_tree.nodes["Principled BSDF"].inputs
+    p["Roughness"].default_value, p["Specular IOR Level"].default_value = 0.20 + 0.60 * k, 0.80 - 0.65 * k
