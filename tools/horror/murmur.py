@@ -459,17 +459,21 @@ class Perched:
         self.jit, self.late = r.normal(0, 0.16, (n, 2)), r.uniform(0, 1, n)
         self.o = self.b.o
 
-    def set(self, on=True, t=0.0, k=1.0):
-        """k: how many of them have already landed and folded their wings (0..1)."""
+    def set(self, on=True, t=0.0, k=1.0, stir=0.0):
+        """k: how many of them have already landed and folded their wings (0..1). stir: how restless they are."""
         if not on:
             return self.b.set()
         d = self.at[None] - self.P
         d[:, 2] = 0.30 * np.linalg.norm(d[:, :2], axis=1) + 0.25 * d[:, 2]
         d = d / np.linalg.norm(d, axis=1, keepdims=True)
-        c, s = np.cos(self.jit[:, 0]), np.sin(self.jit[:, 0])
+        j = t * 1.7 + self.late * 7.0                           # now and then each one turns a little, quickly
+        a, b = np.floor(j), _sm((j - np.floor(j)) / 0.13)
+        ha = lambda q: (np.sin(q * 12.9898 + self.late * 78.233) * 43758.5453) % 1.0 - 0.5    # noqa: E731
+        w = self.jit[:, 0] + stir * 1.5 * (ha(a - 1) * (1 - b) + ha(a) * b)
+        c, s = np.cos(w), np.sin(w)
         d = np.stack([d[:, 0] * c - d[:, 1] * s, d[:, 0] * s + d[:, 1] * c, d[:, 2]], 1)
         z = np.where(self.late < k, 0.0, -400.0)
-        self.b.set(self.P + np.stack([0 * z, 0 * z, z + 0.050 * self.k], 1), d, 0.0, 0.0, self.k)
+        self.b.set(self.P + np.stack([0 * z, 0 * z, z + 0.050 * self.k + stir * 0.012 * np.sin(PI * b) * (np.abs(ha(a) * 2) > 0.5)], 1), d, 0.0, 0.0, self.k)
 
 
 # ---------------------------------------------------------------- sky, sea, land
@@ -975,7 +979,7 @@ class Things:
         self.go = clockface(m, f, 0.112)
         self.pen = H.empty("mu_pen", c, (0, -0.012, -0.02))
         bx("mu_pr", (0, 0, -0.145), (0.006, 0.003, 0.29), m["mu_brass"], self.pen, 0.0)
-        lathe("mu_pb", [(0.0, 0.006), (0.030, 0.004), (0.036, 0.0), (0.030, -0.004), (0.0, -0.006)], m["mu_brass"], self.pen, (0, 0, 0), 40).matrix_local = tr((0, 0, -0.300)) @ rot(PI / 2, 4, "X")
+        lathe("mu_pb", [(0.0, 0.006), (0.030, 0.004), (0.036, 0.0), (0.030, -0.004), (0.0, -0.006)], BS._lit(D.mat("mu_bob", (0.50, 0.33, 0.11), 0.30), (1.0, 0.62, 0.20), 0.045), self.pen, (0, 0, 0), 40).matrix_local = tr((0, 0, -0.300)) @ rot(PI / 2, 4, "X")
         # the photograph in its frame
         g = self.pic = H.empty("mu_pic", r)
         w, h = 0.155, 0.115
@@ -991,9 +995,10 @@ class Things:
         bx("mu_pfb", (0, 0.007, 0), (w + 0.02, 0.006, h + 0.02), m["mu_soot"], g, 0.0)
         self.put(None)
         # a rug, a chair, an oilskin
-        cols = [D.mat(f"mu_rag{k}", c, 1.0, tuple(0.6 * q for q in c), 120, 0.9) for k, c in enumerate(((0.200, 0.120, 0.075), (0.330, 0.290, 0.225), (0.095, 0.115, 0.125), (0.290, 0.170, 0.085), (0.150, 0.140, 0.125)))]
+        cols = [D.mat(f"mu_rag{k}", c, 1.0, tuple(0.6 * q for q in c), 120, 0.9) for k, c in enumerate(((0.560, 0.500, 0.390), (0.200, 0.290, 0.350), (0.640, 0.590, 0.480), (0.420, 0.190, 0.105), (0.470, 0.380, 0.235)))]
         for k in range(14):
-            o = K.disc("mu_rug", 1.0, cols[(k * 3 + k // 4) % 5], r, 0.003, 0.009 + 0.0012 * (7 - k) * 0 + 0.0012 * k, 60)
+            o = K.disc("mu_rug", 1.0, cols[(2, 2, 1, 0, 3, 2, 4, 1, 0, 2, 3, 4, 2, 0)[k]], r, 0.003, 0.009 + 0.0012 * (7 - k) * 0 + 0.0012 * k, 60)
+            o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons))
             o.matrix_local = tr((0.92, 0.72, 0)) @ Matrix.Diagonal((0.40 - 0.027 * k, 0.62 - 0.042 * k, 1, 1))
         bx("mu_peg", (-1.10, -LY + 0.02, 1.62), (0.46, 0.022, 0.07), m["mu_beam"], r, 0.004)
         TI._loft("mu_oil", TI.fine([(-0.78, 0.23, 0.085, 0.0), (-0.40, 0.205, 0.080, 0.0), (-0.12, 0.185, 0.075, 0.0), (-0.03, 0.10, 0.05, 0.0), (0.02, 0.035, 0.03, 0.0)], 6), m["tb_yel"] if "tb_yel" in m else m["mu_beak"], r, 80, 0.86, 0.16, 4).location = (-1.10, -LY + 0.12, 1.60)
@@ -1022,7 +1027,7 @@ def clockface(m, par, r):
 
 # ---------------------------------------------------------------- people
 class Arm(VD.Arm):
-    """A grown-up's arm in a sleeve. who "me": navy cardigan with a ribbed cuff over a pale blue one; "him": a striped nightshirt and an old hand."""
+    """A grown-up's arm in a sleeve. who "me": a navy cardigan with the sleeves pushed up to the elbow; "him": a striped nightshirt and an old hand."""
 
     def __init__(self, m, name, s, who="me"):
         self.who, self.cb = who, None
@@ -1040,6 +1045,10 @@ class Arm(VD.Arm):
         F = [(j * (k + 1) + i, j * (k + 1) + i + 1, (j + 1) * (k + 1) + i + 1, (j + 1) * (k + 1) + i) for j in range(n - 1) for i in range(k)]
         self.cb = E.solid(name + "_cb", np.zeros((n * (k + 1), 3)), F, m["mu_navyr"] if me else m["mu_night"], None)
         self.cb.modifiers.new("t", "SOLIDIFY").thickness = 0.003
+        if me:                                                  # from the elbow on it is skin
+            self.o.data.materials.append(m["mu_mine"])
+            a = np.repeat(np.arange(self.N_ - 1), k) >= int(0.60 * (self.N_ - 1))
+            self.o.data.polygons.foreach_set("material_index", a.astype(np.int32))
         self.place()
 
     def place(self, M=None, sh=None, hint=(0.4, 0.3, -0.8), L=0.30):
@@ -1056,15 +1065,46 @@ class Arm(VD.Arm):
         c = v[:, :-1].mean(1)[:, None]
         u = np.linspace(0, 1, n)
         w = 1.10 + 0.10 * np.exp(-((u - 0.86) / 0.05) ** 2)       # a little wider than a child's
+        if self.who == "me":
+            w = np.interp(u, (0, 0.50, 0.585, 0.60, 0.70, 0.84, 0.94, 1.0), (1.12, 1.10, 1.16, 0.90, 0.88, 0.76, 0.74, 0.90))
         v = c + (v - c) * w[:, None, None]
+        c_ = c[:, 0]                                            # inside the bend the rings of cloth may not cross
+        T_ = np.gradient(c_, axis=0)
+        ds = np.linalg.norm(T_, axis=1)[:, None] + 1e-9
+        K = np.gradient(T_ / ds, axis=0) / ds
+        for _ in range(3):
+            K[1:-1] = 0.25 * K[:-2] + 0.5 * K[1:-1] + 0.25 * K[2:]
+        kk = np.linalg.norm(K, axis=1)[:, None] + 1e-9
+        x = np.einsum("nki,ni->nk", v - c, K / kk)
+        most = 0.80 / kk
+        x2 = np.where(x > 0.6 * most, 0.6 * most + 0.4 * most * np.tanh((x - 0.6 * most) / (0.4 * most)), x)
+        v = v + (x2 - x)[..., None] * (K / kk)[:, None]
+        g = np.clip((kk[:, 0] - 5.0) / 8.0, 0, 1)
+        for _ in range(4):
+            g[1:-1] = np.maximum(g[1:-1], 0.8 * np.maximum(g[:-2], g[2:]))
+        g = (0.5 * g)[1:-1, None, None]
+        for _ in range(14):
+            v[1:-1] = v[1:-1] * (1 - g) + 0.5 * (v[:-2] + v[2:]) * g
+        if self.who == "me":                                    # and it runs into the wrist without a step
+            Mi = np.array(M.inverted())
+            p = (v @ Mi[:3, :3].T + Mi[:3, 3]).reshape(n, k, 3)
+            f = np.arctan2(p[..., 1], p[..., 0])
+            z_ = p[..., 2] + 0.034 * _sm((u - 0.90) / 0.10)[:, None]    # over the cut edge of the hand, then slowly under its skin
+            re_ = 1 / np.sqrt((np.cos(f) / np.interp(z_, (-0.06, -0.03), (0.0221, 0.0212))) ** 2 + (np.sin(f) / np.interp(z_, (-0.06, -0.03), (0.0166, 0.0150))) ** 2)
+            re_ = re_ * np.interp(z_, (-0.090, -0.064, -0.030, -0.022), (1.10, 1.06, 0.95, 0.85))
+            q = np.stack([np.cos(f) * re_, np.sin(f) * re_, z_], -1)
+            g = _sm((u - 0.78) / 0.15)[:, None, None]
+            p = p * (1 - g) + q * g
+            Mn = np.array(M)
+            v = p @ Mn[:3, :3].T + Mn[:3, 3]
         self.o.data.vertices.foreach_set("co", v.ravel()), self.o.data.update()
-        U_ = np.linspace(0.90, 1.0, 9)
+        U_ = np.linspace(0.535, 0.612, 9) if self.who == "me" else np.linspace(0.90, 1.0, 9)
         j = U_ * (n - 1)
         j0 = np.minimum(j.astype(int), n - 2)
         q = v[j0] * (1 - (j - j0))[:, None, None] + v[j0 + 1] * (j - j0)[:, None, None]
         cc = q[:, :-1].mean(1)[:, None]
         a = 2 * PI * np.arange(k) / self.K_
-        rib = 1.10 + (0.030 * np.cos(16 * a) if self.who == "me" else 0 * a)
+        rib = 1.10 + (0.022 * np.cos(16 * a) if self.who == "me" else 0 * a)
         q = cc + (q - cc) * (rib[None] * np.array((0.96, 1.04, 1.05, 1.05, 1.05, 1.05, 1.05, 1.04, 0.95))[:, None])[..., None]
         self.cb.data.vertices.foreach_set("co", q.astype(np.float32).ravel()), self.cb.data.update()
 
@@ -1266,12 +1306,12 @@ class Pane:
 class Dust:
     """Dust or soot that something shakes loose. set(t, places, times, how much)."""
 
-    def __init__(self, m, n=420):
+    def __init__(self, m, n=190):
         self.n = n
         r = np.random.default_rng(12)
         self.a, self.b, self.c, self.u = r.uniform(-1, 1, n), r.normal(0, 1, n), r.random(n), r.random(n)
         self.k = r.integers(0, 1000, n)
-        self.pale, self.dark = D.mat("mu_dustp", (0.62, 0.56, 0.46), 0.9), D.mat("mu_dustd", (0.012, 0.011, 0.011), 1.0)
+        self.pale, self.dark = D.mat("mu_dustp", (0.33, 0.29, 0.23), 0.9), D.mat("mu_dustd", (0.012, 0.011, 0.011), 1.0)
         self.s = [E.Specks("mu_dust" + k, n, q, s, 3 + i, 0.6) for i, (k, q, s) in enumerate((("p", self.pale, 0.0022), ("d", self.dark, 0.0062)))]
         self.set()
 

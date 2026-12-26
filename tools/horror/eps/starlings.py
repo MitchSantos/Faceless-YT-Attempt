@@ -29,10 +29,10 @@ SHOTS = (("0", "b1-0.15", "hook"), ("b1-0.15", "murdo-0.13", "nurse"), ("murdo-0
          ("b3-0.15", "sun-0.14", "two"), ("sun-0.14", "w1-0.10", "ask1"), ("w1-0.10", "filled-0.15", "red"), ("filled-0.15", "rw1", "wings"), ("rw1", "d1-0.15", "ask1b"), ("d1-0.15", "d2-0.15", "light"),
          ("d2-0.15", "hit-0.15", "shutb"), ("hit-0.15", "m2-0.15", "hail"), ("m2-0.15", "n1-0.15", "anyone"), ("n1-0.15", "m3-0.15", "owe"), ("m3-0.15", "out-0.15", "alec"), ("out-0.15", "e1-0.15", "there"),
          ("e1-0.15", "m4-0.15", "crack"), ("m4-0.15", "e2-0.15", "sorry"), ("e2-0.15", "f1-0.15", "quiet"), ("f1-0.15", "shut3-0.15", "four"), ("shut3-0.15", "f2-0.15", "safe"), ("f2-0.15", "around+0.90", "small"),
-         ("around+0.90", "w2-0.10", "ask2"), ("w2-0.10", "chimney-0.15", "round"), ("chimney-0.15", "rw2", "chim"), ("rw2", "g1-0.15", "ask2b"), ("g1-0.15", "opened-0.15", "need"), ("opened-0.15", "g2-0.15", "open"),
+         ("around+0.90", "w2-0.10", "ask2"), ("w2-0.10", "round2-0.18", "round"), ("round2-0.18", "chimney-0.15", "beat"), ("chimney-0.15", "rw2", "chim"), ("rw2", "g1-0.15", "ask2b"), ("g1-0.15", "opened-0.15", "need"), ("opened-0.15", "g2-0.15", "open"),
          ("g2-0.15", "one-0.15", "free"), ("one-0.15", "h1-0.15", "join"), ("h1-0.15", "nostar-0.15", "year"), ("nostar-0.15", "tonight-0.15", "empty"), ("tonight-0.15", "h2-0.15", "mine"), ("h2-0.15", "tip-0.10", "think"),
          ("tip-0.10", "end", "again"))
-INSIDE = ("nurse", "murdo", "gold", "other", "two", "ask1", "ask1b", "red", "wings", "light", "shutb", "hail", "anyone", "owe", "alec", "crack", "four", "safe", "small", "ask2", "ask2b", "round", "chim", "need", "open")
+INSIDE = ("nurse", "murdo", "gold", "other", "two", "ask1", "ask1b", "red", "wings", "light", "shutb", "hail", "anyone", "owe", "alec", "crack", "four", "safe", "small", "ask2", "ask2b", "round", "beat", "chim", "need", "open")
 
 
 def shot(T, t):
@@ -67,7 +67,7 @@ def _camera():
         "hook": (("0", HK, (-12, -20, 16.0), 20), ("1", (HK[0] - 0.3, HK[1] + 3.2, HK[2] + 0.1), (-12.2, -20, 16.0), 20.4)),
         "nurse": (("0", (0.70, 0.72, 1.66), (0.02, 1.50, 0.98), 20), ("1", (0.64, 0.80, 1.60), (0.02, 1.54, 1.00), 21)),
         "murdo": (("0", (0.40, 0.80, 1.30), (0.02, 1.66, 1.06), 28), ("1", (0.34, 0.92, 1.26), (0.02, 1.66, 1.08), 30)),
-        "gold": (("0", (-1.45, 0.42, 1.50), (2.1, 0.66, 0.98), 19), ("1", (-1.15, 0.46, 1.44), (2.1, 0.64, 1.04), 20)),
+        "gold": (("0", (-0.95, 0.16, 1.42), (2.1, 0.70, 1.00), 21), ("1", (-0.62, 0.24, 1.38), (2.1, 0.68, 1.06), 22)),
         "seas": (("0", (44, -4, -1.6), (200, 4, 26), 23), ("1", (43, -4, -1.7), (200, 4, 23), 24)),
         "other": (("0", (-0.30, 0.86, 1.30), (0.02, 1.66, 1.07), 28), ("only", (-0.22, 0.92, 1.24), (0.0, 1.64, 1.08), 28), ("1", (-0.14, 0.98, 1.20), (0.0, 1.64, 1.08), 30)),
         "two": (("0", (0.0, -1.20, 1.45), (-2.1, 0.66, 1.18), 17), ("two+0.30", (0.0, -1.20, 1.45), (-2.1, 0.66, 1.18), 17), ("two+1.45", (0.0, -1.20, 1.45), (2.1, 0.66, 1.18), 17), ("1", (0.0, -1.20, 1.45), (2.1, 0.66, 1.18), 17)),
@@ -91,6 +91,7 @@ def _camera():
         "ask2": (("0", (0.0, -4.1, 5.0), (0.0, 0.35, 0.60), 20), ("c2-0.12", *A1), ("1", *A1)),
         "ask2b": (("0", *A1), ("1", *A1)),
         "round": (("0", (0.55, -1.25, 0.72), (-0.62, 0.85, 1.42), 18), ("1", (0.40, -1.10, 0.76), (-0.72, 0.80, 1.40), 19)),
+        "beat": (("0", (-1.12, 0.36, 1.44), (-2.1, 0.64, 1.42), 20), ("1", (-1.24, 0.40, 1.44), (-2.1, 0.64, 1.42), 21)),
         "chim": (("0", (0.30, -0.42, 1.16), (0.0, -2.45, 0.58), 20), ("chimney+0.60", (0.26, -0.52, 1.10), (0.0, -2.45, 0.56), 21), ("1", (0.10, 0.10, 1.20), (0.0, -2.2, 0.90), 19)),
         "need": (("0", (-1.02, 0.60, 1.52), (-2.1, 0.62, 1.20), 16), ("1", (-1.10, 0.61, 1.50), (-2.1, 0.62, 1.22), 16)),
         "open": (("0", (-1.02, 0.56, 1.50), (-2.1, 0.62, 1.22), 16), ("1", (-0.62, 0.46, 1.46), (-2.1, 0.62, 1.22), 17)),
@@ -199,7 +200,7 @@ def animate(st, f):
         return st.got[k]
     for a in st.area:
         a.data.energy = 0
-    gain = 1.8 if w in ("gold", "two", "red", "wings", "light", "shutb", "hail", "safe", "small", "round", "chim", "need", "open") else 1.0
+    gain = 1.8 if w in ("gold", "two", "red", "wings", "light", "shutb", "hail", "safe", "small", "round", "beat", "chim", "need", "open") else 1.0
     F = lambda k, p, q, size, e, col: fill(st, k, V3(p), V3(q), size, e * gain, col)    # noqa: E731
     hero, wide = V3((0, 0, 1.2)), 1.0
     lerp3 = lambda a, b, k: tuple(x + (y - x) * k for x, y in zip(a, b))    # noqa: E731
@@ -262,16 +263,20 @@ def animate(st, f):
             n = (g.matrix_world.to_3x3() @ V3((0, -1, 0))).normalized()
             ed = (g.matrix_world.to_3x3() @ V3((1, 0, 0))).normalized()
             into = V3((side, 0, 0))
-            F_ = (into * 0.80 + up * 0.10 + V3((0, side * e * 0.42, 0)) * (1 - sh) + ed * 0.10).normalized()
+            F_ = (into * (0.14 + 0.48 * sh) + up * (0.92 - 0.50 * sh) + V3((0, side * e * 0.30, 0)) * (1 - sh) + ed * 0.10 * sh).normalized()
             pal = (V3((0, side * e * -1.0, 0)) * 0.85 - up * 0.42).normalized()
             wr = K_ - F_ * 0.122 - pal * 0.030 + n * 0.012
             a.set((0.72, 0.76, 0.80, 0.86), 0.62)
             inn = 1 - ease(t, k0, k0 + 0.16) + ease(t, k1, k1 + 0.22)
             wr = wr.lerp(L(e * 0.40, -0.80, -0.40), inn)
-            a.place(G(wr, F_, pal), L(e * 0.30, -0.56, -0.16), Dv(e * 0.8, -0.6, 0.1), 0.33)
+            a.place(G(wr, F_, pal), L(e * 0.40, -0.50, -0.20), Dv(e * 0.9, -0.5, 0.1), 0.33)
 
     def bird(P, V_, who="pale", size=1.0, beat=7.3, glow=0.30, amp=0.9, gap=0.0, bank=0.0):
         q = need(who)
+        if who == "pale":
+            k_ = 0.55 if w in ("need", "open", "round", "beat", "chim") else 1.0
+            st.m["mu_palek"].inputs["Base Color"].default_value = (0.760 * k_, 0.720 * k_, 0.620 * k_, 1)
+            st.m["mu_palek"].inputs["Emission Strength"].default_value = 0.22 * k_
         q.set([tuple(P)], [tuple(V_)], t, size, amp, bank, beat)
         if who == "pale" and glow:
             need("glow")(V3(P) + (cam - V3(P)).normalized() * 0.10, cam, 0.34 * size, glow)
@@ -353,7 +358,7 @@ def animate(st, f):
 
     if w == "gold":                                             # the last sun lies across the bed
         need("isle").set(True, t)
-        gold(1, 0.21, 0.15, 17.0, sundir=(1.0, 0.03, 0.055), r=30.0, disc=2.2, glow=0.5)
+        gold(1, 0.21, -0.12, 46.0, sundir=(1.0, 0.03, 0.055), r=30.0, disc=2.2, glow=0.5)
         room(0.75, (0.55, 0.08), power=7.0, breath=S(1.6 * t))
         rest(dict(yaw=0.55, nod=0.30, lids=0.8, smile=0.0))
         s = t - T("them") - 0.05                                # something passes the window
@@ -364,7 +369,7 @@ def animate(st, f):
         P = np.stack([3.6 + 3.0 * r.random(n), 5.0 - 11.5 * (s - a), 0.95 + 1.5 * r.random(n) + 0.15 * np.sin(5 * s + 6 * a)], 1)
         P[np.abs(P[:, 1] - 0.6) > 7] = (0, 0, -300)
         q.set(P, np.tile((0.0, -1.0, 0.03), (n, 1)), t, 1.15)
-        F(0, (-0.9, -0.9, 1.8), (0.4, 0.9, 0.7), 0.9, 15, (1.0, 0.80, 0.60)), F(1, (0.6, -1.3, 1.7), (2.1, 0.7, 1.2), 0.7, 16, (0.95, 0.88, 0.85))
+        F(0, (-0.9, -0.9, 1.8), (0.4, 0.9, 0.7), 0.9, 9, (0.90, 0.86, 0.90)), F(1, (0.6, -1.3, 1.7), (2.1, 0.7, 1.2), 0.7, 13, (0.80, 0.86, 1.0))
         hero, wide = V3((1.95, 0.64, 1.2)), 2.6
 
     if w == "seas":                                             # they come over the water, and the light is behind them
@@ -449,7 +454,7 @@ def animate(st, f):
         else:
             Mb = on_ if br >= 1 else rest_
         q.bar.matrix_local = Mb
-        hb = (ease(t, c - 0.16, c) * (1 - ease(t, c + 0.46, c + 0.70))) if w in ("red", "shutb") else ease(t, T("need") + 0.30, T("need") + 0.52) if w == "need" else 0.0
+        hb = (ease(t, c - 0.16, c) * (1 - ease(t, c + 0.46, c + 0.70))) if w in ("red", "shutb") else ease(t, T("need") + 0.30, T("need") + 0.52) * (1 - ease(t, T("need") + 1.40, T("need") + 1.72)) if w == "need" else 0.0
         if hb > 0.01:
             for e, key in ((1, "mr"), (-1, "ml")) if w == "need" else ((1, "mr"),):
                 a_ = need(key)
@@ -457,7 +462,7 @@ def animate(st, f):
                 g = Mb @ V3(((0.22 * e) if w == "need" else 0.12, 0, 0))
                 ax = (Mb.to_3x3() @ V3((1, 0, 0))).normalized()
                 h = M.GO.clench(a_.h, g, ax * -e, V3((side, 0, 0.25)), e, 1.0, (1.0, 1.04, 1.06, 1.10), 0.80) if hasattr(M, "GO") else G(g, V3((side, 0, 0)), V3((0, 0, -1)))
-                p_ = h.translation.lerp(L(e * 0.32, -0.56, -0.42), 1 - hb)
+                p_ = h.translation.lerp(L(e * 0.44, -0.86, -0.40), 1 - hb)
                 h = tr(p_) @ h.to_3x3().to_4x4()
                 a_.place(h, L(e * 0.30, -0.56, -0.16), Dv(e * 0.8, -0.6, 0.1), 0.33)
         if w == "need":                                         # it beats against the crack of light
@@ -487,7 +492,7 @@ def animate(st, f):
         need("isle").set(True, t)
         d = ease(t, T("west2") - 0.6, T("west2") + 1.0)
         el = 0.066 - 0.080 * d
-        gold(1, 0.21 - 0.18 * d, 0.12, 17.0 * (1 - 0.94 * d), 1 - 0.55 * d, sundir=(1.0, 0.03, el), r=30.0, disc=2.2, glow=0.5 * (1 - 0.7 * d))
+        gold(1, 0.21 - 0.18 * d, -0.10 + 0.28 * d, 40.0 * (1 - 0.96 * d), 1 - 0.55 * d, sundir=(1.0, 0.03, el), r=30.0, disc=2.2, glow=0.5 * (1 - 0.7 * d))
         room(0.5, (0.50, 0.06), power=5.0)
         rest(dict(yaw=0.55, nod=0.30, lids=0.8))
         F(0, (-0.9, -0.9, 1.8), (0.9, 0.7, 0.9), 0.9, 14, (1.0, 0.82, 0.62)), F(1, (0.6, -1.3, 1.7), (2.1, 0.7, 1.2), 0.7, 15 * (1 - 0.6 * d), (0.95, 0.88, 0.85))
@@ -569,8 +574,8 @@ def animate(st, f):
         hl = G(V3((2.032, 0.935, 1.270)), V3((0.10, -0.12, 0.98)), V3((0.99, 0.02, -0.10)))
         md.pose(tr((X0, WY, 1.515 - 0.012 * (1 - k))) @ rot(PI / 2, 4, "Z") @ rot(0.12 + 0.24 * k, 4, "X"), dict(yaw=0.0, nod=-0.06 * k, lids=0.35 * (1 - blink(0.3)), smile=0.0, jaw=jw), (hr, hl), hint=((-0.7, 0.2, -0.9), (0.7, 0.2, -0.9)), scarf=True)
         a = need("ml")                                          # I hold him up
-        a.set((0.24, 0.26, 0.28, 0.34), 0.25)
-        a.place(G(V3((1.665, 0.455, 1.165)), V3((0.10, 0.80, 0.58)), V3((0.98, -0.12, -0.02))), L(-0.42, -0.52, -0.22), Dv(-0.8, -0.6, 0.1), 0.34)
+        a.set((0.30, 0.31, 0.34, 0.40), 0.16)
+        a.place(G(V3((1.692, 0.436, 1.170)), V3((0.42, 0.10, 0.90)), V3((0.72, 0.55, -0.42))), L(-0.42, -0.52, -0.22), Dv(-0.8, -0.6, 0.1), 0.34)
         F(0, (0.7, -0.6, 1.75), (1.95, 0.6, 1.45), 0.6, 10, (1.0, 0.80, 0.58)), F(1, (1.5, 1.7, 1.7), (1.95, 0.6, 1.4), 0.5, 5, (0.55, 0.72, 1.0))
         hero, wide = md.lip, 1.4
 
@@ -580,7 +585,7 @@ def animate(st, f):
         cr = need("croft")
         cr.set(True, True, t, (0.0, 0.1), 0.4)
         cr.west.set(1.0, 1.0, 0.0, t, 0.010)
-        need("sit").set(True, t, 1.0 if w == "sorry" else 0.55 + 0.45 * ease(t, t0, T("quiet") + 0.2))
+        need("sit").set(True, t, 1.0 if w == "sorry" else 0.55 + 0.45 * ease(t, t0, T("quiet") + 0.2), (1 - ease(t, T("sorry2") + 0.35, T("sorry2") + 0.9)) if w == "sorry" else 0.35 * (1 - ease(t, t0 + 0.2, T("quiet"))))
         need("pane").crack(True, 1.0 - 0.55 * (1 - math.exp(-6 * BI.talk(st.says, t))) * (w == "sorry"), cam)
         if w == "quiet":                                        # the last ones come down
             q = need("few")
@@ -617,7 +622,7 @@ def animate(st, f):
         F(0, (0.4, 0.9, 1.8), (1.02, 2.2, 1.4), 0.6, 7, (1.0, 0.82, 0.62)), F(1, (1.7, 0.9, 1.5), (1.02, 2.2, 1.3), 0.5, 4, (0.55, 0.72, 1.0))
         hero, wide = V3((1.02, 2.2, 1.35)), 1.8
 
-    if w in ("safe", "small", "ask2", "ask2b", "round"):        # everything is shut
+    if w in ("safe", "small", "ask2", "ask2b", "round", "beat"):        # everything is shut
         doll = w.startswith("ask")
         need("isle").set(True, t, 0.22)
         night(0.75 if doll else 0.55)
@@ -638,6 +643,13 @@ def animate(st, f):
             bird(p_, v_, size=1.0, glow=0.42)
             F(0, (0.3, -0.7, 1.9), (0.0, 1.2, 0.9), 0.9, 14, (1.0, 0.82, 0.62)), F(1, (-0.9, -0.9, 1.8), (-0.3, 1.5, 0.8), 0.8, 7, (0.70, 0.82, 1.0))
             hero, wide = V3((-0.3, 1.5, 1.2)), 3.0
+        elif w == "beat":                                       # always against the same two boards
+            hits = (0.10, 0.47, 0.93, 1.25, 1.62)
+            near = max(math.exp(-((u - h) / 0.075) ** 2) for h in hits)
+            p_ = V3((-1.86 - 0.115 * near, WY + 0.07 * S(5.2 * u + 0.4), 1.47 + 0.055 * S(8.3 * u)))
+            bird(p_, V3((-0.75, 0.35 * C(5.2 * u), 0.45)), size=0.90, beat=9.0, glow=0.16)
+            F(0, (-0.3, -0.5, 1.9), (-2.1, 0.6, 1.3), 0.8, 9, (1.0, 0.82, 0.62)), F(1, (-0.4, 1.6, 1.7), (-2.1, 0.6, 1.2), 0.6, 4, (0.62, 0.78, 1.0))
+            hero, wide = V3((-1.98, WY, 1.46)), 2.0
         else:
             p_, v_ = orbit((-0.60, 0.55, 1.52), (0.92, 0.95), 1.85, 0.10, 2.2)
             bird(p_, v_, size=1.0, glow=0.42)
@@ -672,10 +684,10 @@ def animate(st, f):
             cr.set(True, True, t, (0.0, 0.2), 0.4)
             cr.west.set(1.0, 1.0), cr.east.set(0.0, 0.0)
             fl = need("fl")
-            fl.fly(fl.cloud(lambda q: (26.0, 16.0 + 4 * S(0.4 * q), 27.0), (15.0, 26.0, 11.0), 0.0, 1.1, 1.0), t, 1.0)
+            fl.fly(fl.cloud(lambda q: (26.0, 14.0 + 4 * S(0.4 * q), 31.0), (15.0, 26.0, 11.0), 0.0, 1.1, 1.0), t, 1.0)
             k = ease(t, T("one") - 0.1, T("beside") + 0.15)
-            s0 = V3((24.0, 9.0, 9.5)) - V3((P.x, P.y, P.z))
-            at = lambda q: V3(soul(q - g2)) + V3((0.12, 0.40, 0.05 + 0.03 * S(3.7 * q))) + s0 * (1 - (1 - (1 - ease(q, T("one") - 0.1, T("beside") + 0.15))) ** 0.55)    # noqa: E731
+            s0 = V3((24.0, 2.6, 8.6)) - V3((P.x, P.y, P.z))
+            at = lambda q: V3(soul(q - g2)) + V3((0.12, 0.40, 0.05 + 0.03 * S(3.7 * q))) + s0 * (1 - (1 - (1 - ease(q, T("one") - 0.35, T("beside") + 0.10))) ** 0.55)    # noqa: E731
             bird(P, v_, size=1.0, beat=6.5, glow=0.05)
             q1 = at(t)
             bird(q1, (at(t + 0.03) - q1) * 0.6 + v_ * 0.4, "black", 1.0, 7.0)
@@ -743,11 +755,77 @@ def movers(st):
     return dict(md=g["md"].objs(), croft=[o for o in g["croft"].seen if o.name.startswith(("mu_lf", "mu_bar", "mu_sash", "mu_hk", "mu_cu", "mu_rod", "mu_dr", "mu_mant", "mu_hlin", "mu_beam"))], bed=g["bed"].all, things=g["th"].all, mr=g["mr"].objs(), ml=g["ml"].objs(),
                 pale=[g["pale"].o]), ("mu_flock", "mu_swarm", "mu_few", "mu_beaks", "mu_perch", "mu_gr", "mu_dome", "mu_sun", "mu_water", "mu_dust")
 
-CAPS = []
-MIX = []
-SOUND = dict(drone=[("0", 0.1)], booms=[], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
+CAPS = [("sorry2-0.30", "e2-0.30", 1690), ("f1-0.15", "shut3-0.40", 1690), ("tonight-0.15", "h2-0.15", 1610)]
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, start=0.02, fade=0.6, fadein=0.01, **k):
+    """The small harp by the window."""
+    return ("slow77", at, to, vol, dict(loop=False, start=start, fade=fade, fadein=fadein, **k))
+
+
+BIRDS = lambda a, b, v=0.27, start=0.0, **k: ("flock77", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+SEA = lambda a, b, v=0.18, start=0.0, **k: ("rollers74", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+TICK = lambda a, b, v=0.16, start=0.0, **k: ("kitchen_clock", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+FIRE = lambda a, b, v=0.12, start=0.0, **k: ("hearth", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+PECK = lambda a, b, v=0.24, start=0.0, **k: ("pecks77", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+CHAT = lambda a, b, v=0.24, start=0.0, **k: ("chat77", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+SOUL = lambda a, b, v=0.30, start=0.0, **k: ("soul77", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+RED, BLUE = "red+0.62", "shut2+0.60"                            # the moment the boards meet
+
+MIX = [
+    # there are no starlings on this island
+    BIRDS("0", "b1-0.15", 0.36), SEA("0", "b1-0.15", 0.13), CHAT("0", "b1-0.15", 0.07, lp=2600),
+    # the last night
+    TICK("b1-0.15", "m1-0.15", 0.15), FIRE("b1-0.15", "m1-0.15", 0.12), tune("b1-0.05", "b2_e+0.25", 0.22), one("cushion", "nurse-0.25", 1.4, 0.20), BIRDS("them-0.45", "m1-0.15", 0.13, 2.0, lp=2200),
+    # from the west
+    BIRDS("m1-0.15", "shut1-0.15", 0.26, 5.0), SEA("m1-0.15", "shut1-0.15", 0.16, 3.0),
+    TICK("shut1-0.15", "sun-0.14", 0.16, 3.0), FIRE("shut1-0.15", "sun-0.14", 0.12, 4.0), tune("shut1", "b3_e", 0.13, 7.46, 0.8, 0.5),
+    # which one?
+    TICK("sun-0.14", "w1-0.10", 0.24, 5.0), BIRDS("sun-0.14", "w1-0.10", 0.13, 1.0, lp=1800), FIRE("sun-0.14", "w1-0.10", 0.09, 1.0),
+    # the red one
+    TICK("w1-0.10", "filled-0.15", 0.12), one("shut77", RED, 2.2, 0.56, 0.72), BIRDS("w1-0.10", "filled-0.15", 0.15, 7.0, lp=2400), one("rush77", "filled+0.55", 5.0, 0.44, 1.6, fade=0.1), ("room77", "filled+0.30", "got1+1.60", 0.40, dict(LOOP, fadein=1.2)),
+    ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
+    # the light that came in past the blue curtains
+    TICK("rw1+1.5", "d2-0.15", 0.13, 2.0), tune("d1-0.10", "d2-0.20", 0.24, 7.46, 0.5), SEA("west2-0.60", "d2-0.15", 0.12, 2.0, fadein=0.4),
+    # the blue one
+    TICK("d2-0.15", "hit-0.15", 0.12, 4.0), one("shut77", BLUE, 2.2, 0.58, 0.72), BIRDS("d2-0.15", "hit-0.15", 0.17, 3.0), one("hail77", "hit+0.02", 3.6, 0.50, 0.02, fade=0.5), PECK("m2-0.60", "n1-0.15", 0.22, 0.5, fadein=0.5),
+    # who do you owe?
+    TICK("m2-0.15", "out-0.15", 0.12, 1.0), FIRE("m2-0.15", "out-0.15", 0.10, 2.0), PECK("n1-0.15", "out-0.15", 0.13, 5.0, lp=2200), tune("m3-0.10", "out-0.20", 0.17, 0.02, 0.4), one("mitt_knock", "alec+0.75", 0.6, 0.14),
+    BIRDS("out-0.15", "e1-0.15", 0.32, 1.0), CHAT("out-0.15", "e1-0.15", 0.14, 3.0),
+    # the crack in the shutter
+    PECK("e1-0.15", "m4-0.15", 0.22, 2.0), CHAT("e1-0.15", "m4-0.15", 0.09, 1.0, lp=2000), one("wool_coat", "e1+0.05", 2.2, 0.14),
+    # all at once they are still
+    CHAT("m4-0.15", "e2-0.15", 0.26, 4.0), BIRDS("m4-0.15", "e2-0.15", 0.13, 6.0), one("hush77", "e2-0.15", 5.0, 0.30, 0.02, fade=0.1), SEA("quiet+0.10", "f1-0.15", 0.06, 1.0, fadein=0.8, lp=900),
+    # four in the morning
+    TICK("f1-0.15", "four+0.55", 0.22, 0.3, fade=0.02), one("tick77", "four+0.55", 1.4, 0.32, 0.04), tune("shut3-0.10", "f2-0.10", 0.17, 14.90, 0.4), FIRE("shut3-0.15", "f2-0.15", 0.09, 1.0),
+    # something small
+    SOUL("f2-0.05", "w2-0.10", 0.32), FIRE("f2-0.15", "w2-0.10", 0.10, 5.0), PECK("around+0.90", "w2-0.10", 0.10, 3.0, lp=1800),
+    # round and round
+    SOUL("w2-0.10", "chimney-0.10", 0.34, 1.0), one("taps77", "round2-0.08", 2.0, 0.52, 0.05), FIRE("w2-0.10", "chimney+0.30", 0.11, 2.0), one("soot77", "chimney-0.02", 3.0, 0.62, 0.05), one("rush77", "chimney+1.05", 3.4, 0.56, 1.6, fade=0.2), ("room77", "chimney+0.70", "got2+1.50", 0.44, dict(LOOP, fadein=0.5, start=2.0)),
+    ("vhs_rewind", "rw2", "rw2+1.6", 0.5, ONE),
+    # the other one
+    SOUL("rw2+1.5", "opened-0.15", 0.30, 2.0), one("unbar77", "need+0.64", 1.6, 0.52, 0.03), one("open77", "opened+0.55", 4.4, 0.52, 0.66, fade=1.0), ("dawn74", "opened+0.40", "g2-0.15", 0.16, dict(LOOP, fadein=0.8)),
+    # straight into the sunrise
+    ("dawn74", "g2-0.15", "h1-0.15", 0.15, dict(LOOP, start=4.0)), SEA("g2-0.15", "h1-0.15", 0.15, 5.0), SOUL("g2-0.15", "h1-0.15", 0.20, 0.0), tune("g2-0.10", "h1-0.20", 0.26, 9.94, 0.8), SOUL("beside-0.60", "h1-0.15", 0.16, 2.6, fadein=0.6, rate=0.92), BIRDS("one-0.15", "h1-0.15", 0.12, 4.0, lp=2400),
+    # a year ago
+    ("calm74", "h1-0.15", "tonight-0.15", 0.17, dict(LOOP)), ("curtain_wind", "h1-0.15", "nostar-0.15", 0.12, dict(LOOP)), SEA("nostar-0.15", "tonight-0.15", 0.15, 1.0),
+    # tonight
+    BIRDS("tonight-0.15", "h2-0.15", 0.34, 2.0), CHAT("tonight-0.15", "h2-0.15", 0.11, 2.0), BIRDS("h2-0.15", "tip-0.10", 0.17, 8.0, lp=1900), one("palm_glass", "think-0.55", 1.0, 0.22), TICK("h2-0.15", "tip-0.10", 0.14, 1.0),
+    BIRDS("tip-0.10", "end", 0.30, 11.4), SEA("tip-0.10", "end", 0.13, 11.4),
+]
+SOUND = dict(drone=[("0", 0.14), ("what", 0.24), ("b1", 0.03), ("them", 0.14), ("m1", 0.18), ("shut1", 0.06), ("only", 0.12), ("sun", 0.18), ("c1", 0.32), ("w1", 0.24), ("filled", 0.34), ("got1+1.6", 0.0), ("rw1+1.6", 0.20), ("d1", 0.04), ("west2", 0.16), ("shut2", 0.20), ("hit", 0.32), ("m2", 0.18), ("owe", 0.10),
+                    ("alec", 0.06), ("out", 0.24), ("e1", 0.18), ("sorry2", 0.12), ("quiet", 0.0), ("four", 0.05), ("safe", 0.10), ("small", 0.16), ("around", 0.20), ("c2", 0.32), ("w2", 0.22), ("round2", 0.28), ("chimney", 0.36), ("got2+1.5", 0.0), ("rw2+1.6", 0.18), ("need", 0.12), ("opened", 0.0), ("beside", 0.0),
+                    ("year", 0.0), ("nostar", 0.06), ("tonight", 0.24), ("think", 0.30), ("forgot", 0.36), ("tip", 0.24), ("end", 0.14)],
+             booms=[("what", 0.22), ("sun+0.55", 0.18), ("filled+0.40", 0.24), ("hit", 0.26), ("out", 0.20), ("round2+0.60", 0.16), ("chimney+0.42", 0.26), ("house", 0.22), ("forgot", 0.24)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
 EP = dict(
-    slug="starlings", look="starlings", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, choices=CHOICES,
+    slug="starlings", look="sluagh", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, choices=CHOICES,
     pairs=PAIRS, black=BLACK, mute=MUTE,
     mix=MIX, sound=SOUND,
     spoken={},

@@ -1041,3 +1041,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** from the print you can see everything: the ocean, the fog, the tower. "And somebody had just turned on the light." Then a new hand writes in a new book: "Day one. There are twelve people on that ridge." The last one carries a pack with a bedroll. The last picture is the first one, with one person more.
 - **Colour rule:** black is them. Everything that is still alive has a colour, up to the last picture.
 - **Comment question:** "What are they looking at?"
+
+## 77 There Are No Starlings on This Island (story card, decision)
+
+- **Folklore:** the Sluagh of Gaelic Scotland and Ireland, the host of the restless dead. They fly in great clouds, like a flock of birds, and they come out of the west. When somebody was dying, the door and the windows on the west side of the house were shut to keep them out. A second, separate custom: at the moment of death a window is opened, so that the soul can leave, and the clocks are stopped. Sources: [Wikipedia, Sluagh](https://en.wikipedia.org/wiki/Sluagh), [Atlantic Religion, Sluagh Sidhe](https://atlanticreligion.com/tag/sluagh-sith/), [Folklore Thursday](https://folklorethursday.com/?p=9966), [Spooky Scotland](https://spookyscotland.net/sluagh/), [Dúchas, Irish National Folklore Collection](https://duchas.ie/en/cbes/5215799/5212657/5221214), [RTÉ, Why do we open a window when a person dies?](https://www.rte.ie/gaeilge/2018/0518/964350-why-do-we-open-a-window-when-a-person-dies), [Graveyards of Scotland, funeral customs](https://graveyardsofscotland.com/scottish-funeral-customs/) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** starlings instead of "like birds", that they come for whoever still owes somebody a sorry, Murdo and Alec, the pale bird, the friend who leaves the flock to fly beside him, the hand in the sky, the nurse.
+- **Handled with care:** no island and no village is named; nobody puts on an accent. An old man dies gently and nobody is shown afterwards: a stopped clock, a made bed, his glasses. He is a patient, not a grandfather. What stood between him and Alec stays between them.
+- **No gore:** both wrong answers end in black while the room fills with wings. No bird is hurt and no bird hurts anybody.
+- **Hook:** a small white house on an island at dusk, and over it a cloud of ten thousand birds that folds itself into a hand. "There are no starlings on this island. So what is that?"
+- **Choice 1:** WHICH WINDOW IS WEST? A The red curtains (wrong) / B The blue curtains.
+- **Choice 2:** NOW WHAT? A Keep it all shut (wrong: they find the chimney) / B Open the other one.
+- **Fair clues:** 1: the last sun lies across his bed, and it comes in past the blue curtains. The flock flies in front of the sinking sun. 2: "Only that one. I'll need the other."
+- **The turn:** he says sorry through the crack in the shutter, and ten thousand birds go quiet.
+- **The end:** he flies into the sunrise, and one of them leaves the rest and flies beside him. A year later they are over the nurse's own house. "And I can't think who I forgot." The house in the first picture was the nurse's all along.
+- **Colour rule:** gold is the sun, and the sun always tells you where you are. Blue curtain west, red curtain east.
+- **Comment question:** "Who would you still say sorry to?"
