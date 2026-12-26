@@ -601,6 +601,7 @@ class Crowd:
     def _keep(self, k, more=()):
         bpy.context.view_layer.update()
         g = self.g
+        g.tail()
         self.body[k] = bake("cw_" + k, [o for o in g.parts()] + [o for q in more for o in fam(q)])
         self.neck[k] = g.head.matrix_world.copy()
 

@@ -49,6 +49,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
           "dutch": ("JBFqnCBsd6RMkjVDRZzb", {"stability": 0.34, "similarity_boost": 0.8, "style": 0.35, "speed": 0.78}),       # worn out, polite, three hundred years at sea
           "trucker": ("nPczCjzI2devNBz1zQrb", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.35, "speed": 0.86}),      # out of breath, and kind
           "ify": ("cgSgspJ2msm6clMCkdW9", {"stability": 0.36, "similarity_boost": 0.78, "style": 0.45, "speed": 0.92}),          # twelve, whispering with a torch under her chin, enjoying it
+    "ranger": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.12, "speed": 0.84}),        # a guide who has told this joke a thousand times and doesn't smile
+    "dadfork": ("cjVigY5qzO86Huf0OWal", {"stability": 0.30, "similarity_boost": 0.8, "style": 0.55, "speed": 1.02}),        # a father who has stopped laughing
+    "ouch": ("N2lVS1w4EtoT3dr4eOWO", {"stability": 0.40, "similarity_boost": 0.8, "style": 0.40, "speed": 0.80}),        # something heavy that sat down on a fork
     "ozdad": ("IKne3meq5aSn9XLyUdCD", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.90}),        # an Australian who has an answer to everything
     "healer": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost": 0.8, "style": 0.30, "speed": 0.80}),      # a grown woman, warm, in no hurry, a little amused
     "kratt": ("SOYHLrjzK2X1ezoPC6cr", {"stability": 0.42, "similarity_boost": 0.8, "style": 0.30, "speed": 0.78}),        # a pot with a crack in it; it has all night
@@ -164,6 +167,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
       "mask": "highpass=f=150,treble=g=3:f=5000,aecho=0.9:0.32:29|61:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=1.35",
       "mom": "highpass=f=130,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:11|23:0.10|0.05,volume=1.30",
       "ify": "asetrate=44100*1.10,aresample=44100,atempo=0.909091,highpass=f=190,treble=g=2:f=4500,aecho=0.9:0.25:17|29:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.90",
+    "ranger": "highpass=f=90,bass=g=2:f=170,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.22:23|51:0.08|0.05,volume=7.30",
+    "dadfork": "highpass=f=110,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.22:11|19:0.10|0.06,volume=5.90",
+    "ouch": "asetrate=44100*0.70,aresample=44100,atempo=1.25,highpass=f=70,bass=g=4:f=130,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.30:29|67:0.14|0.08,volume=6.20",
     "ozdad": "highpass=f=100,treble=g=1:f=4500,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.28:9|17:0.10|0.06,volume=5.40",
     "healer": "highpass=f=110,treble=g=2:f=5000,aecho=0.9:0.30:29|61|113:0.16|0.11|0.07,acompressor=threshold=0.1:ratio=3,volume=2.40,alimiter=limit=0.8:level=0",
     "kratt": "asetrate=44100*0.84,aresample=44100,atempo=1.190476,highpass=f=75,aecho=0.9:0.55:9|17|29|43:0.42|0.33|0.24|0.15,treble=g=3:f=3500,acompressor=threshold=0.1:ratio=3,volume=1.85,alimiter=limit=0.8:level=0",

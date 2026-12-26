@@ -1169,3 +1169,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** candles, my lips shut tight, and an ear at the window behind me.
 - **Colour rule:** turquoise belongs only to it. In every picture of the village one of the hills is blue, and it is never the same one. The people are ochre, rust, saffron and pomegranate, and there is no blue pane in any window.
 - **Comment question:** "Say something nice in the comments. You know how."
+
+## 86 The Stone Boy Was Holding Up Two Fingers. I Thought It Meant Peace (story card, told)
+
+- **Folklore:** the basilisk of Warsaw. The story is set in 1587: something in an old cellar kills with a look, and a convicted man called Johann Faurer is promised a pardon if he goes down for it. He goes in a leather suit covered with mirrors. In some versions it is dragged out into the daylight, in others it turns to stone when it sees itself. A basilisk comes out of a rooster's egg that a toad has hatched, and dies of its own reflection. Sources (read as search summaries only, the pages themselves could not be opened from here): [Smithsonian Magazine](https://www.smithsonianmag.com/history/on-the-trail-of-the-warsaw-basilisk-5691840), [Mike Dash](https://mikedashhistory.com/2011/04/05/the-strange-tale-of-the-warsaw-basilisk/), [Edward Worth Library](https://mythicalcreatures.edwardworthlibrary.ie/dragons/basilisk-of-warsaw/), [Atlas Obscura](https://atlasobscura.com/places/warsaw-basilisk), [Wikipedia, Basilisk](https://en.wikipedia.org/wiki/Basilisk).
+- **Ours:** the bakery, the phone on a string, the glazier and his spare mirror, the boy with two fingers up, the second one, the egg on the step.
+- **Handled with care:** no country and no town named, no church, no accents, nobody is a type. The deaths of the old story are not told: the two kids are stone for a while and come back without a scratch, in the middle of a sentence.
+- **No gore:** nothing at all.
+- **Hook:** a kid in a coat of mirrors between two serious men. "They gave me a coat made of mirrors, and told me not to open my eyes."
+- **Fair clues:** the photograph: there are FOUR yellow points in the dark behind the children. "Forty mirrors on the front. And one on the back." The stone boy's face doesn't go with his hand.
+- **The turn:** "It wasn't peace. It was two." And something warm breathes on my neck.
+- **The end:** one stone bird on each side of the bakery door, and everybody who has a picture taken makes the peace sign. This morning there was an egg between them, and it is warm. So: "They gave me a coat made of mirrors."
+- **Colour rule:** sulphur yellow belongs only to eyes that aren't ours.
+- **Comment question:** Did you count the eyes in the photo?

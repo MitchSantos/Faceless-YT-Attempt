@@ -143,6 +143,48 @@ class Gent(TI.Logger):
         E.ribbons("l_hairt", P, 0.00125 * (1 - 0.6 * np.linspace(0, 1, k_)), m[hair], self.head)
 
 
+    def tail(self):
+        """The tail of the coat gives way to the legs: call after pose() or walk(). Every point of it is pushed out along its own ray until it lies in front of thigh, knee and boot,
+        and what hangs below a raised knee hangs from the knee."""
+        o = getattr(self, "_tail", None)
+        if o is None:
+            o = self._tail = [q for q in fam(self.root) if q.name.startswith("l_skirt")][0]
+            v = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.vertices.foreach_get("co", v)
+            self._base = v.reshape(-1, 91, 3).astype(float)     # rings from the hem up, 91 points each, open in front
+        b = self._base
+        inv = self.root.matrix_world.inverted()
+        cx = np.array((0.0, 0.0))
+        d = b[:, :, :2] - cx
+        r0 = np.linalg.norm(d, axis=2)
+        d = d / r0[:, :, None]
+        out = r0.copy()
+        z = b[:, :, 2]
+        for th, sh, ft in self.leg:
+            h, k, a = (np.array(inv @ q.matrix_world.translation) for q in (th, sh, ft))
+            for p, q, ra, rb in ((h, k, 0.092, 0.082), (k, a, 0.084, 0.088)):
+                for u in np.linspace(0, 1, 26):                 # balls along the leg
+                    c, R = p + (q - p) * u, ra + (rb - ra) * u + 0.012
+                    w = R * R - (z - c[2]) ** 2
+                    m_ = d[:, :, 0] * c[0] + d[:, :, 1] * c[1]
+                    D_ = m_ * m_ - (c[0] ** 2 + c[1] ** 2) + w
+                    out = np.maximum(out, np.where((w > 0) & (D_ > 0), m_ + np.sqrt(np.maximum(D_, 0)), 0))
+        push = out - r0
+        for i in range(len(push) - 2, -1, -1):                  # downwards: it hangs from what sticks out above it
+            push[i] = np.maximum(push[i], push[i + 1] - 0.10 * abs(z[i + 1, 0] - z[i, 0]))
+        top = push
+        for _ in range(3):                                      # cloth has no corners
+            q = np.pad(top, ((1, 1), (3, 3)), "edge")
+            wide = sum(w * q[1:-1, 3 + s_:q.shape[1] - 3 + s_] for s_, w in ((-3, 0.08), (-2, 0.14), (-1, 0.18), (0, 0.20), (1, 0.18), (2, 0.14), (3, 0.08)))
+            top = np.maximum(push, 0.5 * wide + 0.25 * (q[:-2, 3:-3] + q[2:, 3:-3]))
+        fix = np.clip((0.90 - z) / 0.12, 0, 1)                  # sewn to the coat at the waist
+        r = r0 + np.maximum(push * (fix > 0.05), top * fix)
+        v = b.copy()
+        v[:, :, :2] = cx + d * r[:, :, None]
+        o.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
+        o.data.update()
+
+
 def groomed(g, m, hair, seed=3):
     """A gentleman from the barber: short sides, fine brows, a thin moustache with waxed tips that leaves the smile free."""
     import bmesh

@@ -766,6 +766,7 @@ class Piper:
         if hands is not None:
             hh = [hh[i] if hands[i] == "pipe" else hands[i] for i in (0, 1)]
         go(tuple(hh))
+        g.tail()
         self.f.root.matrix_world = g.T @ tr(self.at)
         self.pipe.matrix_world = P if pipe is None else pipe
         self.F = self.f.root.matrix_world

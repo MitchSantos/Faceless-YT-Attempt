@@ -1141,6 +1141,7 @@ class Bakery:
         for i in range(7):
             bx("bk_step", (0.96, 1.72 + 0.28 * i, -0.06 - 0.20 * i), (1.06, 0.30, 0.12), m["bz_stone"], r, 0.012)
         bx("bk_dark", (0.96, 4.0, 0.0), (1.4, 0.02, 4.6), m["bz_black"], r, 0.0)
+        bx("bk_dark", (0.96, 2.86, 2.22), (1.4, 2.40, 0.02), m["bz_black"], r, 0.0)       # and over it: no sky in a stairwell
         # bread
         for j, z in enumerate((1.36, 1.76, 2.16)):
             bx("bk_shelf", (-1.25, 1.42, z), (2.60, 0.34, 0.035), m["bz_woodx"], r, 0.006)

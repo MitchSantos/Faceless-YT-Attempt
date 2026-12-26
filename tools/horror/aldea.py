@@ -393,6 +393,7 @@ class Xan:
 
     def pose(self, M, face=None, **kw):
         self.g.pose(M, **kw)
+        self.g.tail()
         self.h.root.matrix_world = self.g.T @ tr(self.at)
         self.h.set(**dict(dict(nod=0.0, lids=0.0, smile=0.0), **(face or {})))
         bpy.context.view_layer.update()
@@ -400,6 +401,7 @@ class Xan:
 
     def walk(self, M, s, face=None, **kw):
         self.g.walk(M, s, **kw)
+        self.g.tail()
         self.h.root.matrix_world = self.g.T @ tr(self.at)
         self.h.set(**dict(dict(nod=0.0, lids=0.0, smile=0.0), **(face or {})))
         bpy.context.view_layer.update()

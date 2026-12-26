@@ -346,7 +346,7 @@ def animate(st, f):
         room(0.36, 0.9, 56)
         k = M.sm((t - T("cellar1") - 0.35) / 0.12) * (1 - M.sm((t - T("cellar1") - 1.15) / 0.10))
         b = max(0.0, 1 - abs(t - T("cellar1") - 0.78) / 0.07)
-        q = bird("b1", (X + 0.96, 3.00, 0.0), 2.6, -2.12, eyes=1.0 * (k > 0.01), jaw=0.05, lids=max(0.02, k * (1 - b)), aim=tuple(cam + P(0.5, 0, -0.5)), still=1.0)
+        q = bird("b1", (X + 0.96, 3.40, 0.0), 3.6, -3.05, eyes=3.2 * (k > 0.01), jaw=0.05, lids=max(0.02, k * (1 - b)), aim=tuple(cam + P(0.5, 0, -0.5)), still=1.0)
         q.only = [o for o in q.objs() if not any(x in o.name for x in ("_eyeb", "_pup", "_lidm"))]
         for o in q.only:
             o.hide_render = o.hide_viewport = True              # nothing but the eyes
@@ -765,7 +765,7 @@ def movers(st):
 
 PAIRS = (("me", "b1"), ("me", "b2"), ("me", "baker"), ("me", "glaz"), ("ole", "b1"), ("zos", "b1"), ("ole", "me"), ("zos", "me"), ("ole", "zos"), ("arm", "egg"), ("tou", "lad"), ("ole", "baker"), ("zos", "glaz"), ("ole", "glaz"), ("baker", "glaz"), ("ph", "baker"))
 BLACK = []
-CAPS = []
+CAPS = [("typical-0.03", "c1-0.03", 1660)]
 RIDE = [("d1-0.18", "feathers-0.85", 0.4)]
 
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
