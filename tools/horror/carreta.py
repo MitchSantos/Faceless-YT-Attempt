@@ -166,6 +166,7 @@ def mats():
     m["ct_loaf"] = n("ct_loaf", (0.520, 0.250, 0.075), 0.6, (0.360, 0.145, 0.040), 10, 0.25)
     m["ct_warm"], m["ct_warmk"] = V.emit("ct_warm", (1.0, 0.66, 0.30), 1.0)
     m["ct_bak"] = AN.D.mat("ct_bak", (0.560, 0.215, 0.120), 0.95, (0.470, 0.170, 0.095), 2.5, 0.14, zfade=(0.90, 0.915, (0.500, 0.440, 0.330)))
+    m["ct_tile"], m["ct_far"] = Q.gloss(BS.image("ct_tilem", "ct_tile.jpg", 1.0, 0.25, 0.05, 0.10), 0.22, 0.5), n("ct_far", (0.014, 0.026, 0.038), 1.0)
     m["ct_shut"] = U._wood("ct_shut", (0.036, 0.190, 0.200), (0.022, 0.120, 0.130), "z", 3.0, 0.3)
     m["ct_star"] = V.emit("ct_star", (1.0, 0.64, 0.28), 2.2)[0]
     # the town from above
@@ -757,6 +758,19 @@ def crowns(m, rng, spots, par, key="ct_leaf", n=420):
             o.parent = par
 
 
+def backing(m, r, M, L, h, col, seed, deep=3.1):
+    """What stands behind a painted front: the rest of the roof and two gables."""
+    e = H.empty("ct_back", r)
+    e.matrix_local = M
+    q_ = m["_an"]
+    zz = lambda y: h + 0.02 + 0.42 * (np.minimum(y, 2 * deep - y) + 0.58)    # noqa: E731
+    V.grid("ct_brf", int(L / 0.185) * 4, 26, lambda u, v: (L * u, 1.10 + (2 * deep - 0.62) * v, zz(1.10 + (2 * deep - 0.62) * v) + 0.055 * np.abs(np.sin(PI * L * u / 0.185)) - 0.012), q_["rtile"]).parent = e
+    P = [(0.0, -0.75), (0.0, h + 0.18), (deep, float(zz(deep)) - 0.07), (2 * deep, h + 0.18), (2 * deep, -0.75)]
+    for x, k in ((0.004, 1), (L - 0.004, -1)):
+        E.solid("ct_gab", [(x, y, z) for y, z in P], [tuple(range(5))[::k]], q_[col], e, False)
+    E.solid("ct_bkw", [(0, 2 * deep, -0.75), (L, 2 * deep, -0.75), (L, 2 * deep, h + 0.2), (0, 2 * deep, h + 0.2)], [(1, 0, 3, 2)], q_[col], e, False)
+
+
 # ---------------------------------------------------------------- the new road
 class Road:
     """set(on, day): the hill, the road, the two rows of houses, the alley, the yard. shutters(k): 0 open, 1 shut."""
@@ -843,6 +857,7 @@ class Road:
         z = gz(a) + 0.02
         M = tr((HF, b, z)) @ rot(-PI / 2, 4, "Z") if s > 0 else tr((-HF, a, z)) @ rot(PI / 2, 4, "Z")
         AN.house(r, m["_an"], M, b - a, col, seed, door, wins, h, lit, True, dcol)
+        backing(m, r, M, b - a, h, col, seed)
         bx("ct_plinth", (s * (HF - 0.36), (a + b) / 2, z - 0.36), (0.74, b - a, 0.72), m["ct_kerb"], r, 0), bx("ct_plinth", (s * (HF + 0.10), (a + b) / 2, z - 0.36), (0.22, b - a, 0.72), m["ct_kerb"], r, 0)
 
     def _bakery(self, m, r):
@@ -893,6 +908,7 @@ class Road:
         bx("ct_bsof", (0, 0, 0), (L, 1.65, 0.03), q_["woodx"], e, 0).matrix_local = tr((L / 2, 0.24, h + 0.27)) @ rot(math.atan(0.42), 4, "X")
         bx("ct_bwk", (L / 2, -0.36, 0.06), (L, 0.72, 0.14), q_["walk"], e, 0.02)
         bx("ct_plinth", (L / 2, -0.36, -0.36), (L, 0.74, 0.72), m["ct_kerb"], e, 0), bx("ct_plinth", (L / 2, 0.10, -0.36), (L, 0.22, 0.72), m["ct_kerb"], e, 0)
+        backing(m, r, M, L, h, "terra", 31)
         # a painted sign: a loaf on a board
         bx("ct_sgn", ((x0 + x1) / 2, -0.030, 3.02), (2.30, 0.045, 0.62), m["ct_nav"], e, 0.02), bx("ct_sgn", ((x0 + x1) / 2, -0.036, 3.02), (2.18, 0.045, 0.50), m["ct_cream"], e, 0.015)
         cx = (x0 + x1) / 2
@@ -986,4 +1002,240 @@ def machine(m):
         D.tube("ma_bar", D.bez([V3((s * 0.20, 0.26, 0.40)), V3((s * 0.22, 0.44, 0.70)), V3((s * 0.23, 0.56, 0.94)), V3((s * 0.23, 0.62, 1.03))], 20), 0.0135, m["ct_machd"], e)
     D.tube("ma_barc", [V3((-0.31, 0.62, 1.03)), V3((0, 0.62, 1.03)), V3((0.31, 0.62, 1.03))], 0.0150, m["ct_machd"], e)
     bx("ma_noz", (0, 0.10, 0.13), (0.15, 0.10, 0.12), m["ct_steel"], e, 0.01)
+    return e
+
+
+# ---------------------------------------------------------------- the town from above
+def wig(y):
+    """The same road, one year later: fourteen bends."""
+    y = np.asarray(y, float)
+    return 5.0 * np.sin(PI * (y + 119) / 17.0) * np.clip((119 - np.abs(y)) / 8, 0, 1)
+
+
+class Town:
+    """set(on, night, bent): crooked streets, painted houses, one new road down the middle (x = TX). z = 0 everywhere."""
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("ct_town")
+        r.location = (TX, 0, 0)
+        self.m = m
+        rg = random.Random(11)
+        ways = []
+        for i, b in enumerate((-88, -66, -43, -20, 20, 43, 66, 88)):
+            t = np.arange(-122, 123, 1.0)
+            ways.append(np.stack([b + 6.0 * np.sin(t / 10.5 + 1.9 * i) + 2.4 * np.sin(t / 4.6 + i), t], 1))
+        for i, b in enumerate((-104, -76, -50, -23, 6, 33, 61, 90)):
+            for s in (-1, 1):
+                t = np.arange(3.0, 108, 1.0)
+                ways.append(np.stack([s * t, b + (5.6 * np.sin(t / 9.4 + 2.3 * i + s) + 2.0 * np.sin(t / 4.2 + i)) * np.clip((t - 6) / 10, 0, 1)], 1))
+        ST_ = np.concatenate(ways)
+        L, hs, hw = [], [], 2.3
+        for k, w in enumerate(ways):
+            d = np.gradient(w, axis=0)
+            d /= np.linalg.norm(d, axis=1)[:, None]
+            n = np.stack([-d[:, 1], d[:, 0]], 1)
+            for i in range(5 + k % 4, len(w) - 3, 12):
+                s = 1 if (i // 12) % 2 else -1
+                p = w[i] + n[i] * 1.75 * s
+                if abs(p[0]) > 10 and all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 30 for q in L):
+                    L.append((*p, 3.6))
+        L = self.L = np.array(L)
+        order = [(k, i, s) for k, w in enumerate(ways) for i in range(4, len(w) - 4, 2) for s in (-1, 1)]
+        rg.shuffle(order)
+        order.sort(key=lambda q: q[1] % 9)                      # rows first, then what is left over
+        C_ = np.empty((0, 3))
+        for k, i, s in order:
+            w = ways[k]
+            d = w[min(i + 2, len(w) - 1)] - w[max(i - 2, 0)]
+            d = d / np.linalg.norm(d)
+            n = np.array((-d[1], d[0])) * s
+            kk = rg.randrange(4)
+            W_, D_, h_ = SIZES[kk]
+            c = w[i] + n * (hw + 0.55 + D_ / 2)
+            if abs(c[0]) < 11.0 + W_ / 2 or abs(c[0]) > 112 or abs(c[1]) > 122:
+                continue
+            if len(C_) and (np.hypot(C_[:, 0] - c[0], C_[:, 1] - c[1]) < 0.44 * (C_[:, 2] + math.hypot(W_, D_)) + 0.2).any():
+                continue
+            a = math.atan2(-n[1], -n[0]) + PI / 2               # the front (-Y) looks at the street
+            e1, e2 = np.array((C(a), S(a))), np.array((-S(a), C(a)))
+            q = np.array([c + e1 * W_ / 2 * u + e2 * D_ / 2 * v for u in (-1, -0.33, 0.33, 1) for v in (-1, 0, 1)])
+            if (np.linalg.norm(ST_[None] - q[:, None], axis=2).min() < hw + 0.25):
+                continue
+            hs.append((c[0], c[1], 0.0, a, kk, rg.randrange(7)))
+            C_ = np.vstack([C_, (c[0], c[1], math.hypot(W_, D_))])
+        self.n = len(hs)
+        for w in ways:                                          # the streets
+            w2 = np.stack([np.interp(np.arange(0, len(w) - 1, 0.8), range(len(w)), w[:, j]) for j in (0, 1)], 1)
+            d = np.gradient(w2, axis=0)
+            d /= np.linalg.norm(d, axis=1)[:, None]
+            n = np.stack([-d[:, 1], d[:, 0]], 1)
+            v = [(*(p + q * x), 0.012 + 0.0015 * (hash(str(w[0])) % 7)) for p, q in zip(w2, n) for x in (hw, 0.75, -0.75, -hw)]
+            bake(E.solid("ct_way", v, [(j * 4 + i, (j + 1) * 4 + i, (j + 1) * 4 + i + 1, j * 4 + i + 1)[::-1] for j in range(len(w2) - 1) for i in range(3)], m["ct_cobble"], r, False), L, 40.0)
+        for nm, x0, x1, nx, k, z in (("ct_ea", -150, 150, 190, "ct_earth", -0.04), ("ct_ba", -9.6, 9.6, 12, "ct_bare", -0.02)):
+            o = V.grid(nm, nx, 180, lambda u, v: (x0 + (x1 - x0) * u, -150 + 300 * v, 0 * u + z), m[k])
+            o.parent = r
+            bake(o, L)
+        huts(m, hs, L, r, seed=6, lit=0.36)
+        tr_ = []
+        for _ in range(5200):
+            p = np.array((rg.uniform(-112, 112), rg.uniform(-122, 122)))
+            if abs(p[0]) > 10.5 and np.hypot(*(ST_ - p).T).min() > 3.6 and (np.hypot(C_[:, 0] - p[0], C_[:, 1] - p[1]) > C_[:, 2] / 2 + 0.9).all() and all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 5 for q in tr_):
+                tr_.append((*p, rg.uniform(-0.2, 0.3), rg.uniform(0.9, 2.3)))
+        for k in range(3):
+            me = MA.bush(rng, dict(leaf=m["ct_crown"]), 260, (0.95, 0.95, 0.85))
+            for v in me.vertices:
+                v.co *= 1.0
+            sp = [(x, y, z + 0.75 * s, s, 6.28 * rg.random(), 0.0) for i, (x, y, z, s) in enumerate(tr_) if i % 3 == k]
+            o = D.merged("ct_trees", me, sp)
+            o.parent = r
+            bake(o, L)
+        bl = lathe("ct_tb", [(0.0001, 0.20), (0.13, 0.15), (0.20, 0.0), (0.13, -0.15), (0.0001, -0.20)], m["ct_bulb"], None, (0, 0, 0), 10, False)
+        self.bul = D.merged("ct_tbul", bl.data, [(*p, 1.0, 0, 0) for p in L])
+        self.bul.parent = r
+        bpy.data.objects.remove(bl)
+        self.posts = D.merged("ct_tpo", _pole(m), [(p[0], p[1], 0, 1.0, 0, 0) for p in L])
+        self.posts.parent = r
+        self.gl = Glows("ct_ttg", len(L), (1.0, 0.55, 0.20))
+        E_ = [(-RW, 0.02), (-1.6, 0.045), (0, 0.05), (1.6, 0.045), (RW, 0.02)]
+        self.st = [strip("ct_tro", E_, -150, 150, m["ct_tar"], r, 0.03, 2.0, None), strip("ct_tli", [(-0.11, 0), (0.11, 0)], -150, 46, m["ct_line"], r, 0.105, 2.0, None)]
+        self.be = [strip("ct_trb", E_, -150, 150, m["ct_tar"], r, 0.03, 0.8, None, wig), strip("ct_tlb", [(-0.13, 0), (0.13, 0)], -150, 150, m["ct_line"], r, 0.105, 0.8, None, wig)]
+        for s in (-1, 1):
+            self.be.append(strip("ct_tle", [(s * 3.0 - 0.07, 0), (s * 3.0 + 0.07, 0)], -150, 150, m["ct_line"], r, 0.075, 0.8, None, wig))
+        cm = conemesh(m)
+        y = np.arange(-118, 120, 3.4)
+        self.be.append(D.merged("ct_tco", cm, [(float(wig(q)) + s * 3.75, float(q), 0.0, 1.5, 0.0, 0.0) for q in y for s in (-1, 1)]))
+        self.cn = np.array([(TX + float(wig(q)) + s * 3.75, float(q), 1.2) for q in y for s in (-1, 1)])
+        self.be[-1].parent = r
+        y = np.arange(-146, 148, 7.0)
+        self.st.append(D.merged("ct_tcs", cm, [(s * 3.7, float(q), 0.0, 1.5, 0.0, 0.0) for q in y for s in (-1, 1)]))
+        self.cs = np.array([(TX + s * 3.7, float(q), 1.2) for q in y for s in (-1, 1)])
+        self.st[-1].parent = r
+        self.cg = Glows("ct_tcg", max(len(self.cn), len(self.cs)), (1.0, 0.40, 0.05))
+        self.obs = [o for o in fam(r) if o.type != "EMPTY" and o not in self.st and o not in self.be]
+
+    def set(self, on_, night=True, cam=None, bent=False, t=0.0, amber=0.5):
+        show(self.obs, on_), show(self.st, on_ and not bent), show(self.be, on_ and bent)
+        if on_ and night:
+            self.gl.set(self.L + (TX, 0, 0), 2.6, 0.42, cam)
+        else:
+            self.gl.set()
+        P = self.cn if bent else self.cs
+        if on_ and amber > 0:
+            self.cg.set(P, 1.0, amber * (0.55 + 0.45 * np.sin(3.4 * t + 1.7 * np.arange(len(P)))), cam)
+        else:
+            self.cg.set()
+
+
+def _pole(m):
+    o = lathe("ct_pol", [(0.0001, 0.0), (0.10, 0.0), (0.06, 0.4), (0.05, 3.4), (0.0001, 3.4)], m["ct_machd"], None, (0, 0, 0), 8, False)
+    me = o.data
+    bpy.data.objects.remove(o)
+    return me
+
+
+# ---------------------------------------------------------------- an old lane, by day
+LANE = ((0.0, -6.0), (0.6, 4.0), (-3.4, 11.5), (0.8, 19.0), (-3.0, 27.0), (0.0, 36.0))
+
+
+class Lane:
+    """It turns every ten steps. On one corner there is an old tile picture: a crooked line, and a wheel in two halves. set(on)."""
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("ct_lane")
+        r.location = (SX, 0, 0)
+        q_ = m["_an"]
+        P = [V3((*p, 0)) for p in LANE]
+        w = 2.35
+        off = {}
+        for s in (-1, 1):                                       # s = 1: the right-hand side
+            q = []
+            for i, p in enumerate(P):
+                a = (P[i] - P[i - 1]).normalized() if i else (P[1] - P[0]).normalized()
+                b = (P[i + 1] - P[i]).normalized() if i < len(P) - 1 else a
+                na, nb = V3((a.y, -a.x, 0)), V3((b.y, -b.x, 0))
+                n = (na + nb).normalized()
+                q.append(p + n * (s * w / max(0.5, n.dot(na))))
+            off[s] = q
+        cols = {1: ("teal", "rose", "ochre1", "indigo", "terra"), -1: ("ochre1", "cream", "teal", "terra", "cream")}
+        for s in (-1, 1):
+            for i in range(len(P) - 1):
+                a, b = off[s][i], off[s][i + 1]
+                d = (b - a)
+                L = d.length
+                d.normalize()
+                h_ = math.atan2(d.y, d.x)
+                M = tr(b) @ rot(h_ + PI, 4, "Z") if s > 0 else tr(a) @ rot(h_, 4, "Z")
+                k = 5 * i + (0 if s > 0 else 2)
+                do = 1.4 + 0.5 * (k % 3) if i != 2 else 2.6 if s > 0 else L - 1.6
+                wi = [q for q in (0.9, 3.0, 5.0, 7.2, 9.2) if abs(q - do) > 1.35 and q < L - 0.8 and not (s < 0 and i == 1 and q > L - 2.4) and not (s > 0 and i == 2 and q > L - 2.6)]
+                AN.house(r, q_, M, L, cols[s][i], 40 + k, do, wi, 3.3 + 0.25 * (k % 3), (), False, ("wood", "green")[k % 2])
+        V.grid("ct_lgr", 50, 120, lambda u, v: (-9 + 18 * u, -9 + 48 * v, 0.02 * np.sin(9 * u) - 0.02), q_["street"]).parent = r
+        # the tiles: on the wall that faces us at the second bend
+        a, b = off[1][2], off[1][3]
+        d = (b - a).normalized()
+        self.tn = V3((-d.y, d.x, 0))                            # out of the wall
+        self.tp = a + d * 1.02 + self.tn * 0.020 + V3((0, 0, 1.55))
+        e = H.empty("ct_til", r)
+        e.matrix_local = tr(self.tp) @ rot(math.atan2(d.y, d.x) + PI, 4, "Z")
+        bx("ct_tlf", (0, 0.012, 0), (0.70, 0.030, 0.90), m["ct_old"], e, 0.008)
+        o = E.solid("ct_tlp", [(-0.31, -0.0060, -0.413), (0.31, -0.0060, -0.413), (0.31, -0.0060, 0.413), (-0.31, -0.0060, 0.413)], [(0, 1, 2, 3)], m["ct_tile"], e, False)
+        uvs(o, lambda x, y, z: (0.5 + x / 0.62, 0.5 + z / 0.826))
+        AN.blossom(r, q_, tuple(off[-1][2] + V3((0.35, -0.8, 3.1))), 900, 1.2, 5, 1.0, V3((0.5, 0.85, 0)).normalized())
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on_):
+        show(self.obs, on_)
+
+
+# ---------------------------------------------------------------- the highway
+class Highway:
+    """Straight for a hundred miles, along +Y at x = WX. set(on, camera)."""
+
+    def __init__(self, m, rng):
+        r = self.root = H.empty("ct_high")
+        r.location = (WX, 0, 0)
+        rg = random.Random(21)
+        V.grid("ct_hgr", 120, 120, lambda u, v: (np.sign(u - 0.5) * 900 * np.abs(2 * u - 1) ** 2.4, -60 + 2000 * v ** 2.0, -0.10 + 0 * u), m["ct_green"]).parent = r
+        ys = [-60, 0, 60, 200, 600, 1940]
+        for nm, xs, z, k in (("ct_hsh", (-5.4, 5.4), -0.03, "ct_dirt"), ("ct_hro", (-4.1, 4.1), 0.0, "ct_tar"), ("ct_hle", (-3.75, -3.60), 0.008, "ct_line"), ("ct_hle", (3.60, 3.75), 0.008, "ct_line")):
+            E.solid(nm, [(x, y, z) for y in ys for x in xs], [(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2) for j in range(len(ys) - 1)], m[k], r, False)
+        q = np.arange(-58, 900, 9.0)
+        E.solid("ct_hda", [(x, y + d, 0.009) for y in q for x, d in ((-0.08, 0), (0.08, 0), (0.08, 3.6), (-0.08, 3.6))], [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(len(q))], m["ct_dash"], r, False)
+        po = lathe("ct_hpo", [(0.0001, 0.0), (0.05, 0.0), (0.05, 0.86), (0.0001, 0.88)], m["ct_line"], r, (0, 0, 0), 10, False)
+        rf = bx("ct_hrf", (0, -0.052, 0.72), (0.06, 0.012, 0.12), m["ct_amb"], r, 0)
+        for o in (po, rf):
+            W.scatter(o.name + "s", o.data, [(s * 4.9, y, 0.0, 1.0, 0.0) for y in np.arange(-45, 700, 15.0) for s in (-1, 1)]).parent = r
+            bpy.data.objects.remove(o)
+        tm = [D.tuft(rng, m["ct_blade"], 9, 0.36, 0.6) for _ in range(3)]
+        for k, me in enumerate(tm):
+            W.scatter(f"ct_htf{k}", me, [(s * (5.6 + rg.random() ** 2 * 30), rg.uniform(-40, 150), -0.10, rg.uniform(0.7, 1.7), rg.uniform(0, 6.28)) for s in (-1, 1) for _ in range(1500)]).parent = r
+        V.grid("ct_hhi", 160, 6, lambda u, v: (-1500 + 3000 * u, 1500 + 0 * u, v * (70 + 44 * np.sin(9 * u + 1) + 26 * np.sin(23 * u) + 9 * np.sin(61 * u))), m["ct_far"]).parent = r
+        E.solid("ct_hli", [(x + a, 1480, z + b) for x, z in [(rg.gauss(0, 260), rg.uniform(4, 34)) for _ in range(150)] for a, b in ((-1.3, -1.0), (1.3, -1.0), (1.3, 1.0), (-1.3, 1.0))], [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(150)], m["ct_star"], r, False)
+        self.obs = [o for o in fam(r) if o.type != "EMPTY"]
+
+    def set(self, on_):
+        show(self.obs, on_)
+
+
+def barrier(m, text=("OPENS", "TOMORROW")):
+    """Two trestles, a striped board, a sign. It looks to -Y; origin on the ground."""
+    e = H.empty("ct_barr")
+    for s in (-1, 1):
+        for q in (-1, 1):
+            D.tube("br_leg", [V3((s * 0.98, q * 0.26, 0.0)), V3((s * 0.98, 0.0, 1.10))], 0.020, m["ct_machd"], e)
+    for z, h_ in ((0.88, 0.22), (0.44, 0.22)):
+        bx("br_bo", (0, -0.035, z), (2.40, 0.030, h_), m["ct_band"], e, 0.004)
+        v = []
+        for i in range(-1, 8):
+            x = -1.2 + 0.34 * i
+            Q_ = [(x, -h_ / 2), (x + 0.17, -h_ / 2), (x + 0.17 + h_, h_ / 2), (x + h_, h_ / 2)]
+            Q_ = [(min(1.195, max(-1.195, a)), b) for a, b in Q_]
+            if Q_[1][0] - Q_[0][0] > 0.001 or Q_[2][0] - Q_[3][0] > 0.001:
+                v += [(a, -0.0525, z + b) for a, b in Q_]
+        E.solid("br_st", v, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(len(v) // 4)], m["ct_cone"], e, False)
+    bx("br_sg", (0, -0.030, 1.40), (1.42, 0.030, 0.62), m["ct_ear"], e, 0.012), bx("br_sg", (0, -0.034, 1.40), (1.34, 0.030, 0.54), m["ct_machd"], e, 0.010), bx("br_sg", (0, -0.037, 1.40), (1.31, 0.030, 0.51), m["ct_ear"], e, 0.008)
+    for s in (-1, 1):
+        D.tube("br_leg", [V3((s * 0.45, 0.0, 0.80)), V3((s * 0.45, 0.0, 1.62))], 0.016, m["ct_machd"], e)
+    for q, z in zip(text, (1.505, 1.290)):
+        K.text("br_tx", q, 0.205, m["ct_machd"], (0, -0.0545, z), (PI / 2, 0, 0), e, 0.002)
     return e
