@@ -147,7 +147,7 @@ def build(st):
     st.got = {}
     st.make = dict(ba=lambda: M.Basin(m, random.Random(4)), nine=lambda: M.Nine(m), ve=lambda: M.Vera(m), me=lambda: M.Vera(m, who="me"), kit=lambda: M.Kit(m), va=lambda: M.Valley(m, random.Random(7)), fi=lambda: M.Field(m, random.Random(9), sc),
                    mo=lambda: M.Mama(m), jug=lambda: M.jug(m), nb=lambda: M.neighbours(m), ran=lambda: M.standing(m, "ran"), mee=lambda: M.standing(m, "mee"), tab=lambda: M.Table(m), mr=lambda: M.myarm(m, "my_r", 1), ml=lambda: M.myarm(m, "my_l", -1),
-                   loops=lambda: M.Loops(m), stars=lambda: M.CN.stars(3, 420), tail=lambda: M.Mane("vera_tail", need_ve(st).L0, 0.0012, m["fu_hair"], 5), gl=lambda: M.HU.halo("fu_gl", (1.0, 0.62, 0.20)))
+                   loops=lambda: M.Loops(m), stars=lambda: M.CN.stars(3, 420), tail=lambda: M.Mane("vera_tail", need_ve(st).L0, 0.0012, m["fu_hair"], 5), gl=lambda: M.HU.halo("fu_gl", (1.0, 0.62, 0.20)), gp=lambda: M.HU.halo("fu_gp", (1.0, 0.16, 0.52)), gb=lambda: M.HU.halo("fu_gb", (0.14, 0.45, 1.0)))
     st.area = [M.BZ.lamp(f"fill{k}", "AREA", (1, 1, 1), 0.0, 1.0) for k in range(4)]
     for a in st.area:
         a.visible_glossy = False
@@ -200,7 +200,7 @@ def animate(st, f):
     hush = lambda q: setattr(q, "hide_render", True)    # noqa: E731
     away = dict(ba=lambda q: q.set(False), nine=lambda q: q.set(False), ve=lambda q: q.hide(), me=lambda q: q.hide(), kit=lambda q: q.set(False), va=lambda q: q.set(False, 0.0, tuple(cam)), fi=lambda q: q.set(False, 0.0, tuple(cam)), mo=lambda q: q.hide(),
                 jug=lambda q: setattr(q, "matrix_world", M.FAR), nb=lambda q: [a.hide() for a in q], ran=lambda q: q.hide(), mee=lambda q: q.hide(), tab=lambda q: q.set(False), mr=lambda q: q.place(), ml=lambda q: q.place(), loops=lambda q: q.set(), stars=hush,
-                tail=lambda q: hush(q.o), gl=lambda q: q((0, 0, -300), (0, 0, 0), 1.0, 0.0))
+                tail=lambda q: hush(q.o), gl=lambda q: q((0, 0, -300), (0, 0, 0), 1.0, 0.0), gp=lambda q: q((0, 0, -300), (0, 0, 0), 1.0, 0.0), gb=lambda q: q((0, 0, -300), (0, 0, 0), 1.0, 0.0))
     for k, q in st.got.items():
         away[k](q)
 
@@ -588,7 +588,7 @@ def animate(st, f):
             r_.stand(-1.20, -3.42, PI + 0.10, 0.0, hands=(None, None), blinkers=M.beat(t, T("shoes2") - 0.35))
             Mm = tr((-0.62, -1.70, 0))
             mo.pose(Mm @ rot(-0.45, 4, "Z"), dict(nod=0.3), hands=hang(Mm @ rot(-0.45, 4, "Z")))
-            F(0, (-0.2, -2.2, 1.3), (-1.2, -3.4, 0.2), 0.6, 5, WARM), F(1, (-2.1, -2.6, 0.9), (-1.2, -3.4, 0.2), 0.5, 2.5, ICE)
+            F(0, (-0.2, -2.2, 1.3), (-1.2, -3.4, 0.2), 0.6, 10, WARM), F(1, (-2.1, -2.4, 0.9), (-1.2, -3.4, 0.2), 0.5, 5, ICE)
             hero, wide = V3((-1.20, -3.38, 0.10)), 2.0
         elif w == "seat":                                       # VERA, in thread
             r_ = need("ran")
@@ -627,11 +627,16 @@ def animate(st, f):
         n_ = (n_ - F_ * n_.dot(F_)).normalized()
         h.set((0.52 - 0.30 * out_, 0.60 - 0.30 * out_, 0.66 - 0.3 * out_, 0.72 - 0.3 * out_), 0.55 - 0.3 * out_)
         h.place(G(g_ - F_ * 0.112 - n_ * 0.034, F_, n_), (0.36, -0.62, 0.42), (0.5, -0.4, 0.5), 0.31)
-        F(0, (-0.7, 0.5, 1.5), (0, 0, 0), 0.7, 16, (1.0, 0.80, 0.55)), F(1, (0.8, -0.5, 1.3), (0, 0, 0), 0.8, 5, ICE)
+        F(0, (-0.7, 0.5, 1.5), (0, 0, 0), 0.7, 34, (1.0, 0.82, 0.58)), F(1, (0.8, -0.5, 1.3), (0, 0, 0), 0.8, 9, ICE)
         hero, wide = V3((0, 0, 0.01)), 3.0
     if w in UP and w not in ("grow", "falls", "near", "still"):  # gold draws the eye
         p_ = st.got["ve"].comb.matrix_world.translation
         need("gl")(p_ + (cam - p_).normalized() * 0.05 + V3((0, 0, -0.01)), cam, 0.17, 0.16 + 0.05 * S(2.1 * t))
+    if w in ("spring", "blinks", "ask1", "ask1b", "grow"):      # what comes through the hair
+        k_ = dict(spring=0.55, blinks=0.46, ask1=0.40, ask1b=0.40, grow=0.20)[w]
+        for n_, j, dx in (("gp", 0, -0.05), ("gb", 1, 0.05)):
+            p_ = V3((0.42 + dx, 2.70, 0.22))
+            need(n_)(p_.lerp(cam, 0.26 if w != "spring" else 0.10), cam, 0.27 if w != "spring" else 0.26, k_ * beat[j])
     st.hero = V3(hero)
     d = st.cam_o.data.dof
     st.f0 = st.f0 or d.aperture_fstop
@@ -661,9 +666,9 @@ def movers(st):
     g = st.got
     ok = lambda q: [o for o in q if o.type in ("MESH", "CURVE")]    # noqa: E731
     return dict(ve=ok(g["ve"].p.objs()), me=ok(g["me"].p.objs()), comb=ok(M.fam(g["ve"].comb)), kit=ok(M.fam(g["kit"].root) + M.fam(g["kit"].sh.root)), ba=ok(g["ba"].all), mo=ok(g["mo"].objs()), jug=ok(M.fam(g["jug"])), fi=ok([o for o in g["fi"].all if o.name.startswith(("st_dch", "fu_log"))]),
-                ran=ok(g["ran"].p.objs()), mee=ok(g["mee"].objs()), mr=ok(g["mr"].objs()), ml=ok(g["ml"].objs()), tab=ok(M.fam(g["tab"].root)), nb=ok(g["nb"][0].objs() + g["nb"][1].objs())), ("fu_nine", "fu_core", "fu_pool", "fu_tufts", "fu_mtufts", "fu_sparks", "fu_gl", "fu_fa", "fu_fb")
+                ran=ok(g["ran"].p.objs()), mee=ok(g["mee"].objs()), mr=ok(g["mr"].objs()), ml=ok(g["ml"].objs()), tab=ok(M.fam(g["tab"].root)), nb=ok(g["nb"][0].objs() + g["nb"][1].objs())), ("fu_nine", "fu_core", "fu_pool", "fu_tufts", "fu_mtufts", "fu_sparks", "fu_gl", "fu_gp", "fu_gb", "fu_fa", "fu_fb")
 
-CAPS = []
+CAPS = [("a1-0.15", "b1-0.10", 1610), ("b3-0.15", "under-0.05", 1650), ("next-0.10", "tip-0.05", 1730)]
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
 
