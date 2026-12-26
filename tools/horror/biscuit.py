@@ -826,7 +826,7 @@ def mats():
     w = m["bi_slime"] = bpy.data.materials.new("bi_slime")
     w.use_nodes = True
     p = w.node_tree.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value, p.inputs["Roughness"].default_value, p.inputs["Alpha"].default_value = (0.160, 0.300, 0.420, 1), 0.03, 0.34
+    p.inputs["Base Color"].default_value, p.inputs["Roughness"].default_value, p.inputs["Alpha"].default_value = (0.070, 0.150, 0.230, 1), 0.03, 0.17
     p.inputs["Coat Weight"].default_value, p.inputs["Coat Roughness"].default_value = 1.0, 0.02
     m["bi_check"] = Q.tiles("bi_check", (0.420, 0.390, 0.330), (0.200, 0.180, 0.150), 0.30, 0.25)
     m["bi_paper"] = n("bi_paper", (0.360, 0.245, 0.140), 0.9, (0.300, 0.202, 0.114), 14, 0.3)

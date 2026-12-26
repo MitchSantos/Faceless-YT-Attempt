@@ -1,5 +1,6 @@
 """Nightmare Minutes EP88, told: Two Dogs (after "The Licked Hand", the oldest story there is about a hand that hangs off a bed). No gore, and nothing happens to the dog.
 Rule for the pictures: the second dog is never in them. But the legs of the bed don't touch the floor, and whatever it has touched is wet and cold blue."""
+import json
 import math
 import random
 import sys
@@ -522,15 +523,15 @@ def animate(st, f):
         a = ease(t, t0 + 0.02, T("threw") + 0.10)               # back
         b = max(0.0, min(1.0, (t - T("threw") - 0.12) / 0.20)) ** 1.5    # forward
         sit = 0.62 * a
-        ang = -0.45 * a + 2.05 * b
+        ang = -0.45 * a + 2.35 * b
         sh = P(0.36, 1.50 - 0.08 * a, up + 0.90 + 0.10 * a)
-        d = P(0.10, -S(ang - 0.2), C(ang - 0.2))
+        d = P(0.10 + 0.42 * b, -S(ang - 0.2), C(ang - 0.2)).normalized()
         rel = T("threw") + 0.12 + 0.13
         p = sh + d * 0.36
         n = P(0.0, -C(ang - 0.2), -S(ang - 0.2)) * 1.0
-        lies(dict(lids=1.0 + 0.1 * a, smile=0.10, jaw=0.25 * b), 0.30, 0.25 * b, 0.0, sit=sit, right="rest", left=(w_(p, d, n), "open" if t > rel else "fist"))
+        lies(dict(lids=1.0 + 0.1 * a, smile=0.10, jaw=0.25 * b), 0.30, 0.25 * b, 0.0, sit=sit, right="rest", left=(w_(p, d, n), "open" if t > rel else "hang"))
         q = need("ball")
-        hb = p + d * 0.10 + n * 0.035
+        hb = p + d * 0.074 + n * 0.046
         if t < rel:
             q.set(tuple(hb), None, True)
         else:
@@ -547,8 +548,9 @@ def animate(st, f):
         s = t - t0
         rush = T("ran") + 0.02
         k = max(0.0, (t - rush) / 1.02)
-        yb = 1.55 - 0.65 * ease(t, T("big1") - 0.05, rush) - (3.0 * k + 3.0 * k * k)    # the front of it
+        yb = 0.42 - 0.04 * ease(t, T("big1") - 0.05, rush) - (2.4 * k + 3.2 * k * k)    # the front of it
         sha = ease(t, T("big1"), T("big1") + 0.35)
+        side = 1.10 * (1 - ease(t, T("big1") - 0.05, T("big1") + 0.50))
         fl = 1.0 - 0.45 * sha * (0.5 + 0.5 * S(47 * t) * S(31 * t))
         h.lamp.rotation_euler = (0.10 * sha * S(9 * t), 0.13 * sha * S(7.3 * t), 0)
         for i, p in enumerate(h.pics):
@@ -568,7 +570,7 @@ def animate(st, f):
         q.set((X + 0.11 - 0.10 * min(1, a), y - 0.5 * far, max(BR + 0.010, z)), rot(0.6, 4, "Z") @ rot((y / BR) * 0.35, 4, "X"), True)
         ms = need("mass")
         g = abs(S(2 * PI * 2.7 * (t - rush)))
-        ms.put(tr((X + 0.03 * S(17 * t) * min(1, k * 4), yb + 0.0, 0.66 + 0.10 * g * min(1, k * 5))) @ rot(0.04 * S(17 * t) * min(1, k * 4), 4, "Y") @ Matrix.Diagonal((1.02, 1.6, 2.55, 1)))
+        ms.put(tr((X + side + 0.03 * S(17 * t) * min(1, k * 4), yb + 0.0, 0.66 + 0.10 * g * min(1, k * 5))) @ rot(0.04 * S(17 * t) * min(1, k * 4), 4, "Y") @ Matrix.Diagonal((0.92, 1.6, 2.55, 1)))
         F(0, (X, -1.90, 2.02), (X, -1.9, 0.0), 0.30, 46 * fl, WARM), F(1, (X, -4.0, 2.3), (X, -2.6, 0.3), 0.5, 9 * fl, WARM), F(2, (X + 0.3, 1.2, 1.9), (X, 0.3, 0.6), 0.4, 9 * (1 - sha), ICE)
         F(3, (X, -4.2, 1.5), (X, 0.2, 1.0), 0.5, 13 * sha, COLD)
         hero, wide = (P(X, -3.70, 0.06) if t < T("big1") else P(X, max(-3.2, yb), 0.9)), 6.0
@@ -766,11 +768,86 @@ def movers(st):
                 tail=[o for o, _ in g["tail"].p]), ("fill", "bi_puf", "bi_dust", "bs_f", "bi_pud", "bi_step")
 
 CAPS = []
-RIDE = []
+RIDE = [("far-0.05", "down2-0.62", 0.5)]
 BLACK = []
-PAIRS = []
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+PAIRS = (("me", "pup"), ("mom", "pup"), ("ball", "me"), ("ball", "pup"), ("ton", "pup"), ("tail", "pup"), ("me", "bed"), ("pup", "bed"), ("ton", "bed"), ("tail", "bed"), ("arm", "bed"))
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+_VO = json.loads((Path(__file__).resolve().parents[3] / "assets/horror/twodogs_vo.json").read_text())["marks"]
+
+
+def _at(x):
+    """Seconds of a mark such as "wagged+0.95"."""
+    m, _, d = x.partition("+") if "+" in x else x.partition("-")
+    return (0.0 if m == "0" else _VO[m]) + float(d or 0) * (-1 if "-" in x and "+" not in x else 1)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def box(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The musical box; bar: 0..11, 1.32 s each."""
+    return ("box88", at, to, vol, dict(loop=False, start=0.02 + 1.32 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The same tune, from under the bed; bar: 0..11, 2.772 s each."""
+    return ("low88", at, to, vol, dict(loop=False, start=0.02 + 2.772 * bar, fade=fade, fadein=fadein, **k))
+
+
+ROOM = lambda a, b, v=0.18, start=0.0, **k: ("room88", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+BIG = lambda a, b, v=0.20, **k: ("breath88", a, b, v, dict(LOOP, start=_at(a) % 3.307, **dict(dict(fadein=0.25, fade=0.25), **k)))    # noqa: E731  in time with the bed
+WAG = lambda a, b, v=0.24, big=False, **k: ("wagb88" if big else "wag88", a, b, v, dict(LOOP, start=_at(a) % 0.38462, **k))    # noqa: E731  in time with the tails
+
+MIX = [
+    # I have two dogs
+    ROOM("0", "a2-0.12", 0.16, 0.4), box("0+0.05", "b1-0.35", 0.24, 0, 0.9), BIG("0", "a2-0.12", 0.14, fadein=0.05), WAG("0", "a2-0.12", 0.26), WAG("0", "a2-0.12", 0.24, True), one("pant88", "0+0.30", 2.0, 0.10),
+    # this is Biscuit
+    ROOM("a2-0.12", "every-0.12", 0.15, 5.0), WAG("a2-0.12", "every-0.12", 0.22), one("yip88", "biscuit1+0.62", 0.9, 0.30), one("pant88", "a2-0.10", 1.7, 0.12),
+    # and he licks it
+    ROOM("every-0.12", "b1-0.20", 0.17, 7.0), BIG("every-0.12", "b1-0.20", 0.18), one("wool_coat", "hang-0.75", 1.1, 0.12), one("lick88", "licks+0.02", 1.7, 0.34, 0.05, lp=2600),
+    # something licked my hand
+    ROOM("b1-0.20", "b2-0.20", 0.20, 2.0), BIG("b1-0.20", "b2-0.20", 0.26), low("b1-0.10", "biscuit2-0.40", 0.20, 0, 0.6), one("lickb88", "licked1-0.42", 2.0, 0.60, 0.05), one("breath_in", "licked1+1.55", 1.2, 0.14), low("asleep+0.20", "b2-0.15", 0.20, 3, 0.7),
+    # if I did, it would know that I knew
+    ROOM("b2-0.20", "b3-0.10", 0.17, 8.0), BIG("b2-0.20", "b3-0.10", 0.34), low("b2+0.10", "b3-0.15", 0.22, 4, 0.7),
+    # good boy
+    ROOM("b3-0.10", "b4-0.15", 0.17, 1.0), BIG("b3-0.10", "b4-0.15", 0.26), box("good1+0.05", "b4-0.10", 0.16, 4, 0.4),
+    # its tongue was cold
+    ROOM("b4-0.15", "c1-0.15", 0.17, 4.0), BIG("b4-0.15", "c1-0.15", 0.28), one("lick88", "licked2-0.22", 1.5, 0.60, 0.05), one("lickb88", "tongue+0.02", 1.8, 0.50, 0.05), low("tongue-0.10", "c1-0.25", 0.24, 7, 0.8),
+    # Biscuit wakes up, looks over the edge, and wags his tail
+    ROOM("c1-0.15", "d1-0.15", 0.17, 6.0), BIG("c1-0.15", "d1-0.15", 0.22), one("yip88", "woke+0.45", 0.9, 0.24), one("paws88", "edge-0.45", 0.7, 0.32, 0.05), one("sniff88", "edge+0.22", 1.4, 0.40),
+    WAG("wagged-0.10", "d1-0.15", 0.40), WAG("wagged+1.00", "d1-0.15", 0.50, True, fadein=0.12), box("wagged-0.05", "d1-0.20", 0.24, 0, 0.4),
+    # the ball
+    ROOM("d1-0.15", "d2-0.15", 0.17, 9.0), BIG("d1-0.15", "rolled1+0.55", 0.24, fade=0.5), one("ball88", "dropped+0.48", 3.2, 0.52, 0.10), one("back88", "rolled2-0.10", 2.2, 0.60), one("wet88", "wet-0.42", 1.4, 0.44), BIG("rolled2+1.10", "d2-0.15", 0.22),
+    low("rolled1+1.10", "rolled2-0.15", 0.16, 9, 0.4),
+    # as far as I could; something very big ran after it
+    ROOM("d2-0.15", "far-0.05", 0.16, 3.0), one("throw88", "threw+0.25", 0.9, 0.55, 0.28), one("halls88", "far-0.05", 2.3, 0.46, 0.02), ROOM("far-0.05", "down2-0.62", 0.12, 5.0, lp=1200), one("rush88", "big1-0.02", 3.0, 0.92, 0.05, fade=0.3), low("far+0.40", "ran-0.02", 0.20, 6, 0.3),
+    # and my bed came down
+    ROOM("down2-0.62", "d3-0.15", 0.14, 2.5), one("bang88", "down2+0.44", 2.4, 1.0, 0.05, fade=0.5),
+    # a tall bed
+    ROOM("d3-0.15", "e1-0.15", 0.17, 7.5), box("d3+0.05", "e1-0.20", 0.22, 4, 0.4),
+    # I locked the door
+    ROOM("e1-0.15", "f1-0.20", 0.18, 0.5), one("bolt88", "locked1-0.18", 1.0, 0.70), one("whine88", "cried1", 2.7, 0.40, 0.05, fade=0.5), low("side-0.30", "f1-0.30", 0.22, 0, 0.6), one("whineb88", "cried2-0.05", 2.6, 0.78, 0.05, fade=0.5),
+    # in the morning
+    ("dawn", "f1-0.20", "g2-0.12", 0.20, dict(LOOP, start=0.5, fadein=0.3)), BIG("f1-0.20", "g1-0.12", 0.18), box("f1-0.05", "locked2-0.50", 0.22, 6, 0.4), one("paws88", "pillow-0.15", 0.7, 0.20, 0.05), one("latch88", "locked2-0.05", 0.8, 0.30, 0.05), low("tall2-0.75", "g1-0.15", 0.18, 7, 0.4), one("creak88", "tall2-0.60", 1.6, 0.16, 0.0, start=0.4),
+    # the rules
+    one("splat88", "rules+0.35", 0.9, 0.42, 0.05), box("g1-0.05", "g2-0.10", 0.23, 0, 0.4), BIG("g1-0.12", "sit+0.38", 0.16),
+    # sit!
+    ("dawn", "g2-0.12", "h1-0.15", 0.17, dict(LOOP, start=4.0)), WAG("g2-0.12", "sit+0.25", 0.22), WAG("g2+0.10", "sit+0.30", 0.22, True), one("bang88", "sit+0.42", 1.9, 0.90, 0.05, fade=0.4), one("yip88", "sit+1.05", 0.8, 0.26),
+    # one little dog can't eat that much
+    ("kitchen_clock", "h1-0.15", "i1-0.15", 0.13, dict(LOOP, start=1.0)), box("h1-0.10", "i1-0.20", 0.22, 8, 0.4), one("tub88", "much-0.38", 1.6, 0.36, 0.05), one("pant88", "h1-0.10", 2.3, 0.14), ("wag88", "h1-0.15", "i1-0.15", 0.16, dict(LOOP, start=0.2)),
+    # they both started to growl
+    ROOM("i1-0.15", "k3-0.30", 0.17, 2.0), ("growl88", "last+0.20", "quietly+0.62", 0.36, dict(LOOP, fadein=0.35, fade=0.1)), ("growlb88", "last+0.55", "quietly+0.62", 0.50, dict(LOOP, fadein=0.5, fade=0.1, start=0.3)),
+    ("growl88", "quietly+0.62", "inside+0.88", 0.20, dict(LOOP, lp=700, start=2.0, fade=0.04)), ("growlb88", "quietly+0.62", "inside+0.88", 0.34, dict(LOOP, lp=700, start=3.0, fade=0.04)),
+    low("notme-0.10", "closed-0.15", 0.22, 3, 0.4), one("creak88", "closed-0.10", 3.95, 0.52, 0.05, fade=0.3), one("latch88", "inside+0.92", 0.75, 0.80, 0.05), one("breath_cold", "inside+0.10", 0.75, 0.12),
+    # good boys
+    ROOM("k3-0.30", "end", 0.16, 11.0), ("box88", "k3-0.28", "end", 0.24, dict(loop=False, start=14.04, fade=0.1, fadein=0.02)), BIG("k3-0.30", "end", 0.14, fade=0.05), WAG("k3-0.30", "end", 0.26), WAG("k3-0.30", "end", 0.24, True), one("lick88", "boys+0.12", 1.0, 0.30, 0.05, fade=0.1),
+]
+SOUND = dict(drone=[("0", 0.0), ("a3", 0.0), ("night", 0.10), ("licked1", 0.26), ("asleep", 0.36), ("b2", 0.30), ("knew", 0.36), ("good1", 0.16), ("tongue", 0.28), ("always1", 0.40), ("c1", 0.10), ("wagged-0.1", 0.0), ("wagged+1.0", 0.12), ("d1", 0.06), ("rolled1+0.6", 0.26), ("rolled2", 0.34), ("d2", 0.08),
+                    ("big1", 0.40), ("down2-0.6", 0.10), ("down2+0.4", 0.0), ("e1", 0.04), ("side", 0.24), ("cried2", 0.36), ("f1", 0.06), ("tall2", 0.24), ("g1", 0.0), ("sit", 0.0), ("h1", 0.0), ("i1", 0.08), ("last", 0.24), ("notme", 0.30), ("closed", 0.44), ("inside+0.9", 0.50), ("k3-0.3", 0.0), ("end", 0.0)],
+             booms=[("asleep+0.05", 0.18), ("down2+0.42", 0.30), ("inside+0.93", 0.22)], heart=[("b2+0.4", "b3-0.3"), ("notme", "closed-0.2")], sting=[])
 EP = dict(
     slug="twodogs", look="biscuit", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     spoken={},

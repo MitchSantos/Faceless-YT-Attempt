@@ -1197,3 +1197,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** Dad still wears his, indoors, and there are two eyes in the kitchen window. I'm the guide now, and I tell everybody the same thing. So: "Drop bears aren't real."
 - **Colour rule:** only two things shine in this forest: a fork and an eye. The eyes are hot orange and nothing else in the trees is.
 - **Comment question:** "Australians: please tell everyone it's just a joke."
+
+## 88 I Have Two Dogs. I've Only Ever Seen One of Them (story card, told)
+
+- **Folklore:** the licked hand, a legend told at sleepovers since at least the early 1980s: a girl lets her hand hang off the bed in the dark, her dog licks it, everything is fine, and it wasn't the dog. The motif is older: an English diary of August 1871 already has it, and in M. R. James's "The Diary of Mr. Poynter" (1919) a man strokes what he takes for his spaniel. Sources (read as search summaries only, the pages themselves could not be opened from here): [Wikipedia, The Licked Hand](https://en.wikipedia.org/wiki/The_Licked_Hand), [Snopes](https://www.snopes.com/horrors/madmen/lighton.asp), [Mental Floss](https://www.mentalfloss.com/article/507300/how-urban-legends-licked-hand-are-born), [USC Folklore Archives](https://folklore.usc.edu/humans-can-lick-too-story-2), [Wikipedia, The Diary of Mr. Poynter](https://en.wikipedia.org/wiki/The_Diary_of_Mr._Poynter).
+- **Ours:** that it really is a dog, the ball, the bed that isn't tall, the rules, "Sit!", the closet.
+- **Handled with care:** in the legend the dog is killed, there is a bathroom and there is writing on the wall. None of that is here: Biscuit is asleep on her feet the whole time, and nothing happens to him or to the girl. The second dog is never shown whole.
+- **No gore:** nothing at all.
+- **Hook:** two tails wag in the same beat, one of them behind the bed and as thick as an arm. "I have two dogs. I've only ever seen one of them."
+- **Fair clues:** the legs of the bed hang in the air, a hand's breadth above four dents in the rug, and the bed goes slowly up and down. Every lick is long and slow, also the very first one.
+- **The turn:** "Something very big ran after it. And my bed came down." She had always thought she just had a tall bed.
+- **The end:** both dogs growl, not at her, at the closet. The closet door closes, very quietly, from the inside. "Good boys." So: "I have two dogs."
+- **Colour rule:** whatever belongs to the second dog is cold, blue-grey and wet.
+- **Comment question:** When did you notice the legs of the bed?

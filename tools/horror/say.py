@@ -69,6 +69,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "baker": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP81: up since three in the morning
     "roadie": ("cjVigY5qzO86Huf0OWal", dict(stability=0.36, similarity_boost=0.8, style=0.55, speed=1.00)),  # EP81: Dad, on his own road
     "biskid": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.40, similarity_boost=0.8, style=0.35, speed=0.86)),    # EP88: nine, polite to whatever is under her bed
+    "bub": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=1.00)),   # EP89: five, winning a board game, and he has forgotten the one word
     "biskid2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.84)),   # the same, very relieved
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
     "nina2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.52, speed=0.98)),   # the same girl, from the other side of the door
@@ -214,6 +215,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "mehri": "highpass=f=110,aecho=0.9:0.25:11|23:0.11|0.06,acompressor=threshold=0.1:ratio=3,volume=4.4,alimiter=limit=0.8:level=0",
     "mehri2": "highpass=f=120,aecho=0.9:0.28:13|29:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.9,alimiter=limit=0.8:level=0",
     "biskid": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
+    "bub": "asetrate=44100*1.23,aresample=44100,atempo=0.86,highpass=f=190,treble=g=1.6:f=4200,aecho=0.9:0.18:23|41:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=2.3,alimiter=limit=0.8:level=0",
     "biskid2": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mina": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
     "wren": "asetrate=44100*1.18,aresample=44100,atempo=0.90,highpass=f=180,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.40,alimiter=limit=0.8:level=0",
