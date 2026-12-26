@@ -1753,3 +1753,25 @@ def munro(a):
     a = a - 0.24 * np.clip(a - 0.72, 0, 1)
     a = a + 0.42 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.003, 0.005, 0.010]), 0.28), 0.022, 9)
+
+
+def bazyl(a):
+    """EP86: a cellar by lamplight. Umber and slate, bread coloured light, snow; the sulphur yellow of the eyes keeps its full colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.14 * np.clip(glow - 0.42, 0, 1) * np.array([1.14, 0.88, 0.58])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.05)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    y = np.clip((np.minimum(r, g) - b) / hi * 2.4 - 1.05, 0, 1) * np.clip((hi - 0.45) * 3.0, 0, 1)
+    m = np.clip((lum - 0.05) * 1.7, 0, 1)
+    room = (lum + (a - lum) * 1.06) * (np.array([0.90, 0.99, 1.13]) * (1 - m) + np.array([1.030, 0.992, 0.945]) * m)
+    eyes = (lum + (a - lum) * 1.42) * np.array([1.00, 1.04, 0.80])
+    a = np.clip(room * (1 - y) + eyes * y, 0, None)
+    a = a - 0.24 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.38 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.005, 0.009]), 0.30), 0.022, 9)

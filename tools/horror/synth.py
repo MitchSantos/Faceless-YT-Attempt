@@ -10692,11 +10692,289 @@ DIVSET = dict(dulc85=(dulc85, 0.7), low85=(lambda: dulc85(17.3, 1.6, True), 0.7)
               sit85=(sit85, 0.9), cake85=(cake85, 0.4))
 
 
+# ---------------------------------------------------------------- EP86: the coat of mirrors
+S86 = 0.205
+# (eighth, length, midi, force): six to the bar, twelve bars, a small limping dance in E minor
+TUNE86 = [(0, 1.5, 76, .9), (1.5, .5, 78, .5), (2, 2, 79, .8), (4, 2, 83, .7), (6, 1.5, 81, .9), (7.5, .5, 79, .5), (8, 4, 78, .8), (12, 1.5, 79, .9), (13.5, .5, 78, .5), (14, 2, 76, .8), (16, 2, 75, .7), (18, 2, 76, .9), (20, 4, 71, .7),
+          (24, 1.5, 72, .9), (25.5, .5, 74, .5), (26, 2, 76, .8), (28, 2, 81, .7), (30, 1.5, 79, .9), (31.5, .5, 78, .5), (32, 4, 76, .8), (36, 1.5, 78, .9), (37.5, .5, 76, .5), (38, 2, 75, .8), (40, 2, 78, .7), (42, 6, 76, .9),
+          (48, 1, 88, .8), (49, 1, 86, .6), (50, 2, 83, .8), (52, 2, 79, .7), (54, 1, 84, .8), (55, 1, 83, .6), (56, 4, 81, .8), (60, 1.5, 83, .9), (61.5, .5, 81, .5), (62, 2, 79, .8), (64, 2, 78, .7), (66, 5, 76, .9)]
+BASS86 = [(40, 59), (43, 59), (40, 59), (40, 55), (45, 60), (40, 59), (47, 57), (40, 59), (43, 59), (45, 60), (47, 57), (40, 59)]
+
+
+def _shard86(midi, secs, force, seed):
+    """A strip of mirror glass, tapped with a fingernail: a clear note with two crooked ones above it."""
+    r = np.random.default_rng(seed)
+    f = 440 * 2 ** ((midi - 69) / 12)
+    n = int(SR * (secs + 0.8))
+    t = np.arange(n) / SR
+    y = sum(g * np.sin(2 * PI * f * k * d * t + r.uniform(0, 6)) * np.exp(-t * q) for k, g, q in ((1, 0.70, 2.6), (2.756, 0.30, 7.0), (5.404, 0.12, 14.0)) for d in (0.9990, 1.0012))
+    y = y + 0.35 * band(r.normal(size=n), 2500, 8000) * np.exp(-t * 420)
+    return y * np.minimum(1, t / 0.0008) * np.clip((secs + 0.75 - t) / 0.2, 0, 1) * force * 0.5
+
+
+def shard86(secs=15.6, slow=1.0, alone=False):
+    """Twelve bars of 1.23 s from 0.02. alone: only the glass, an octave down and much slower, somewhere below."""
+    n = int(SR * secs)
+    x, b = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    r = np.random.default_rng(15500)
+    q_ = S86 * slow
+    for i, (a, d, k, g) in enumerate(TUNE86):
+        at = 0.02 + a * q_ + (r.uniform(-0.007, 0.007) if a else 0.0)
+        if at > secs - 0.1:
+            break
+        put(x, _shard86(k - (12 if alone else 0), d * q_, g, 15501 + i), at, 0.42)
+    if not alone:
+        for i, (lo, hi) in enumerate(BASS86):
+            for h, k, g in ((0, lo, 1.0), (2, hi, 0.55), (4, hi + 4 if i in (6, 10) else hi, 0.55)):
+                at = 0.02 + (6 * i + h) * q_
+                if at < secs - 0.2:
+                    put(b, _pizz78(k, 0.9, 15560 + 3 * i + h), at, 0.50 * g)
+    y = np.tanh(1.1 * (x[:n] + b[:n]))
+    return room(y, 3.4 if alone else 1.0, 3000 if alone else 5600, 0.60 if alone else 0.18, 15600)[:n]
+
+
+def oven86(secs=12.0):
+    """A bakery after closing: the oven cools, ticks, and hums to itself. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 60, 260) * 0.9 + 0.16 * np.sin(2 * PI * 98 * t) + 0.07 * np.sin(2 * PI * 196.6 * t)
+        q = np.random.default_rng(15610)
+        for i in range(17):
+            f = q.uniform(1500, 3300)
+            put(x, modes([(f, 0.8, 34), (f * 1.52, 0.4, 50), (f * 0.43, 0.5, 40)], 0.25, 1.0, 0.3, 15611 + i), q.uniform(0.2, secs - 0.3), q.uniform(0.05, 0.17))
+        return loop(x, 1.0)
+    return wide(one, (15630, 15631))
+
+
+def cell86(secs=14.0):
+    """The cellar: the air stands still, and once in a while a drop falls into something that is nearly full. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        x = band(r.normal(size=n), 45, 190) * 2.2 * _gust(r, n, 0.55) + band(r.normal(size=n), 500, 1300) * 0.05
+        for i, at in enumerate((1.4, 4.9, 5.25, 9.1, 12.6)):
+            put(x, room(_drop(15640 + i, 820 + 170 * (i % 3), 0.4), 1.6, 3600, 0.55, 15650 + i).mean(1), at, 0.34)
+        return loop(x, 1.0)
+    return wide(one, (15660, 15661))
+
+
+def _ring86(n, r, many, at0, spread, g):
+    """Many small mirrors touch."""
+    x = np.zeros(n)
+    for _ in range(many):
+        f = 440 * 2 ** ((r.choice((88, 91, 95, 98, 100, 103)) + r.normal() * 0.25 - 69) / 12)
+        k = modes([(f, 0.8, 9), (f * 1.51, 0.4, 14), (f * 2.62, 0.25, 22)], 0.7, 1.0, 0.05, int(r.integers(1 << 30)))
+        put(x, k, max(0.0, at0 + abs(r.normal()) * spread), g * r.uniform(0.3, 1.0))
+    return x
+
+
+def coat86(secs=1.8, seed=15670, many=16, spread=0.16):
+    """Somebody in a coat of forty mirrors turns round."""
+    def one(r):
+        return _ring86(int(SR * secs), r, many, 0.04, spread, 0.16)
+    return wide(one, (seed, seed + 1))
+
+
+def laugh86(secs=3.2):
+    """The coat laughs along: a shake for every ha."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n)
+        for i in range(15):
+            x += _ring86(n, r, 6, 0.03 + 0.1923 * i, 0.022, 0.15 * (1.0 if i % 2 == 0 else 0.7) * (1 - 0.04 * i))
+        return x
+    return wide(one, (15680, 15681))
+
+
+def needle86(secs=1.1):
+    """A needle through thick wool, and the thread comes after it."""
+    r = np.random.default_rng(15690)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, modes([(900, 0.6, 60), (2100, 0.3, 80)], 0.1, 1.0, 0.8, 15691), 0.06, 0.35)
+    e = np.clip((t - 0.16) / 0.10, 0, 1) * np.clip((0.86 - t) / 0.25, 0, 1)
+    x += band(r.normal(size=n), 1400, 5200) * e * (0.35 + 0.25 * np.abs(np.sin(2 * PI * 31 * t))) * 0.6
+    return room(x, 0.5, 5200, 0.10, 15692)[:n]
+
+
+def tap86(secs=1.0):
+    """A fingertip on a mirror, twice."""
+    x = np.zeros(int(SR * secs))
+    for i, at in enumerate((0.05, 0.39)):
+        put(x, modes([(690, 0.7, 40), (1720, 0.5, 34), (3260, 0.3, 40), (5200, 0.12, 60)], 0.3, 1.0, 0.35, 15700 + i), at, 0.8)
+    return room(x, 0.7, 5200, 0.16, 15702)[:len(x)]
+
+
+def ball86(secs=3.0):
+    """A rubber ball comes down stone steps, one every 0.27 s, and rolls away across the floor."""
+    r = np.random.default_rng(15710)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for i in range(8):
+        g = 1.0 if i < 6 else 0.55
+        m = int(SR * 0.22)
+        t = np.arange(m) / SR
+        f = 150 + 55 * np.exp(-t * 40)
+        k = np.sin(2 * PI * np.cumsum(f) / SR) * np.exp(-t * 26) + 0.55 * np.sin(2 * PI * np.cumsum(f * 4.1) / SR) * np.exp(-t * 38) + 0.7 * band(r.normal(size=m), 500, 2300) * np.exp(-t * 90)
+        put(x, k, 0.03 + 0.27 * i, g * 0.8)
+    t = np.arange(n) / SR
+    e = np.clip((t - 1.9) / 0.2, 0, 1) * np.clip((secs - t) / 0.7, 0, 1)
+    x += band(r.normal(size=n), 120, 620) * e * (0.7 + 0.3 * np.sin(2 * PI * 5.5 * t)) * 0.7
+    return room(x, 1.4, 3600, 0.32, 15712)[:n]
+
+
+def roll86(secs=2.0):
+    """The ball rolls up to something and stops. Then a claw is put down beside it."""
+    r = np.random.default_rng(15720)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.clip(t / 0.05, 0, 1) * np.clip((0.62 - t) / 0.45, 0, 1)
+    x = band(r.normal(size=n), 110, 560) * e * (0.7 + 0.3 * np.sin(2 * PI * (6.0 * t - 3.2 * t * t))) * 1.3
+    put(x, _claw86(15722, 1.0), 1.05, 0.85)
+    return room(x, 1.4, 4200, 0.30, 15723)[:n]
+
+
+def _claw86(seed, force):
+    """A scaly foot on stone: three hooks land one after the other, and one of them scrapes."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * 0.7))
+    for i in range(3):
+        f = r.uniform(1500, 2500)
+        put(x, modes([(f, 0.8, 45), (f * 1.7, 0.5, 60), (380, 0.8, 34)], 0.2, 1.0, 0.7, seed + 3 * i + 1), 0.02 + 0.045 * i + 0.02 * r.random(), force * (0.9, 0.7, 0.6)[i])
+    m = int(SR * 0.22)
+    u = np.linspace(0, 1, m)
+    put(x, band(r.normal(size=m), 1800, 4800) * np.sin(PI * u) ** 0.8 * (0.5 + 0.5 * np.sign(np.sin(2 * PI * 62 * u))), 0.14, force * 0.30)
+    put(x, _thud(r, 1.0, 0.3), 0.03, force * 3.5)
+    return x
+
+
+def claw86(secs=1.3, seed=15730, force=1.0):
+    x = np.zeros(int(SR * secs))
+    put(x, _claw86(seed, force), 0.02, 1.0)
+    return room(x, 1.6, 4200, 0.34, seed + 9)[:len(x)]
+
+
+def cord86(secs=2.4):
+    """A baker's long shovel bends, and a string runs over its edge."""
+    r = np.random.default_rng(15750)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, _creak(r, 0.9, 140), 0.05, 0.5), put(x, _creak(r, 0.7, 170), 1.25, 0.4)
+    x += band(r.normal(size=n), 700, 2600) * np.abs(np.sin(2 * PI * 7.0 * t)) ** 3 * np.clip(t / 0.2, 0, 1) * np.clip((secs - 0.2 - t) / 0.3, 0, 1) * 0.30
+    return room(x, 1.2, 3600, 0.28, 15752)[:n]
+
+
+def flash86(secs=0.9):
+    """A telephone takes a picture with the light on."""
+    r = np.random.default_rng(15760)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for at, f, g in ((0.03, 2600, 1.0), (0.105, 1900, 0.8)):
+        put(x, modes([(f, 0.7, 70), (f * 1.6, 0.4, 90), (f * 0.4, 0.4, 60)], 0.15, 1.0, 0.9, int(f)), at, g)
+    x += 0.05 * np.sin(2 * PI * (5200 * t + 1700 * t * t)) * np.exp(-t * 5) + 0.12 * band(r.normal(size=n), 3000, 8000) * np.exp(-t * 14)
+    return room(x, 0.8, 6000, 0.20, 15762)[:n]
+
+
+def eyes86(secs=2.2):
+    """An eye opens in every mirror at once."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for i in range(40):                                     # forty wet little clicks
+            f = r.uniform(700, 1500)
+            put(x, modes([(f, 0.8, 70), (f * 1.9, 0.3, 90)], 0.12, 1.0, 0.5, int(r.integers(1 << 30))), 0.10 + abs(r.normal()) * 0.055, 0.22)
+        e = np.clip((t - 0.12) / 0.05, 0, 1) * np.exp(-np.clip(t - 0.17, 0, 9) * 1.6)
+        for f in (329.6, 349.2, 493.9, 523.3, 784.0):
+            x += 0.13 * e * np.sin(2 * PI * f * t * (1 + 0.002 * np.sin(2 * PI * 5 * t)) + r.uniform(0, 6))
+        return x
+    return wide(one, (15770, 15771))
+
+
+def stone86(secs=2.4, seed=15780, back=False):
+    """Skin turns into stone: a creeping crackle that ends in one dull knock. back: it lets go again, and somebody breathes in."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for i in range(150):
+        u = r.random() ** 0.8
+        at = 0.04 + 1.15 * u
+        f = 900 + 1700 * r.random() * (1 - 0.5 * u)
+        put(x, modes([(f, 0.7, 90), (f * 0.38, 0.6, 60)], 0.1, 1.0, 0.8, int(r.integers(1 << 30))), at, (0.10 + 0.22 * u) * r.uniform(0.4, 1.0))
+    x += band(r.normal(size=n), 180, 900) * np.clip(t / 0.3, 0, 1) * np.clip((1.35 - t) / 0.25, 0, 1) * 0.55
+    if back:
+        m = int(SR * 0.7)
+        u = np.linspace(0, 1, m)
+        put(x, band(r.normal(size=m), 700, 3200) * np.sin(PI * u) ** 1.2 * (0.4 + 0.6 * u), 1.30, 0.75)
+    else:
+        put(x, modes([(92, 1.0, 11), (171, 0.6, 16), (420, 0.35, 30)], 0.8, 1.0, 0.7, seed + 2), 1.26, 1.1)
+    return room(np.tanh(1.3 * x), 1.6, 3600, 0.30, seed + 3)[:n]
+
+
+def cluck86(secs=1.3, seed=15800):
+    """A rooster with a very old throat thinks about something: one low, slow 'boook'."""
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for at, d, f0, f1, g in ((0.05, 0.13, 150, 175, 0.6), (0.30, 0.62, 165, 118, 1.0)):
+        m = int(SR * d)
+        u = np.linspace(0, 1, m)
+        p = np.cumsum((f0 + (f1 - f0) * u) * (1 + 0.05 * np.sin(2 * PI * 27 * u * d))) / SR
+        v = sum(np.sin(2 * PI * k * p) / k ** 0.75 for k in range(1, 16))
+        v = band(v, 260, 520) * 1.2 + band(v, 800, 1500) * 0.9 + 0.30 * band(r.normal(size=m), 500, 2200) * (0.5 + 0.5 * np.sin(2 * PI * 24 * u * d))
+        put(x, v * np.clip(u / 0.08, 0, 1) * np.clip((1 - u) / 0.35, 0, 1), at, g * 0.5)
+    return room(x, 1.6, 2600, 0.32, seed + 3)[:n]
+
+
+def neck86(secs=2.0):
+    """It breathes out, warm, right behind me: a wheeze with a rattle at the end, and a few feathers stir."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        e = np.abs(np.sin(PI * np.clip(t / 1.35, 0, 1))) ** 1.1
+        x = (band(r.normal(size=n), 280, 1100) * 1.1 + band(r.normal(size=n), 1500, 3200) * 0.25) * e
+        x += 0.10 * e * np.sin(2 * PI * np.cumsum(410 + 30 * np.sin(2 * PI * 6 * t)) / SR) + band(r.normal(size=n), 160, 420) * 1.2 * e * (np.sin(2 * PI * 23 * t) > 0.2) * np.clip((t - 0.7) / 0.3, 0, 1)
+        return x + band(r.normal(size=n), 3200, 7000) * 0.05 * np.abs(np.sin(PI * np.clip((t - 0.2) / 1.6, 0, 1)))
+    return wide(one, (15820, 15821))
+
+
+def egg86(secs=1.4):
+    """Something inside knocks, twice."""
+    x = np.zeros(int(SR * secs))
+    for i, at in enumerate((0.05, 0.23)):
+        put(x, modes([(640, 0.9, 34), (1130, 0.6, 44), (2450, 0.3, 60), (240, 0.6, 30)], 0.25, 1.0, 0.45, 15840 + i), at, 0.9 if i else 0.75)
+    put(x, modes([(3300, 0.5, 80), (5100, 0.4, 100)], 0.1, 1.0, 0.9, 15843), 0.245, 0.35)
+    return room(x, 0.5, 4600, 0.12, 15844)[:len(x)]
+
+
+def kids86(secs=2.6):
+    """Two pairs of small shoes run down stone steps."""
+    r = np.random.default_rng(15850)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for k, (t0, p) in enumerate(((0.05, 0.150), (0.52, 0.165))):
+        for i in range(12):
+            at = t0 + p * i
+            if at < secs - 0.3:
+                put(x, modes([(310 + 60 * k, 0.9, 40), (760, 0.4, 60), (1750, 0.25, 80)], 0.15, 1.0, 0.8, 15851 + 20 * k + i), at + r.uniform(-0.01, 0.01), 0.55 * r.uniform(0.7, 1.0))
+    return room(x, 1.4, 3400, 0.34, 15899)[:n]
+
+
+COATSET = dict(shard86=(shard86, 0.62), low86=(lambda: shard86(30.0, 2.2, True), 0.62), oven86=(oven86, 0.5), cell86=(cell86, 0.5), coat86=(coat86, 0.6), coat86b=(lambda: coat86(1.6, 15674, 9, 0.22), 0.55), laugh86=(laugh86, 0.65), needle86=(needle86, 0.5),
+               tap86=(tap86, 0.6), ball86=(ball86, 0.75), roll86=(roll86, 0.7), claw86a=(claw86, 0.7), claw86b=(lambda: claw86(1.3, 15734, 1.0), 0.75), claw86c=(lambda: claw86(1.4, 15738, 1.0), 0.8), cord86=(cord86, 0.5), flash86=(flash86, 0.7),
+               eyes86=(eyes86, 0.75), stone86=(stone86, 0.75), stone86b=(lambda: stone86(2.4, 15786), 0.75), thaw86=(lambda: stone86(2.4, 15792, True), 0.7), cluck86=(cluck86, 0.6), cluck86b=(lambda: cluck86(1.3, 15806), 0.6), neck86=(neck86, 0.65),
+               egg86=(egg86, 0.6), kids86=(kids86, 0.6))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
