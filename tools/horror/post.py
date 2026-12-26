@@ -1644,3 +1644,25 @@ def vitrine(a):
     a = a - 0.16 * np.clip(a - 0.76, 0, 1)
     a = a + 0.46 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.002, 0.005, 0.007]), 0.30), 0.024, 9)
+
+
+def carreta(a):
+    """EP81: a painted wheel. Reds and yellows as thick as oil paint, a petrol-blue night that the lamps eat holes into."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.32, 0, 1) * np.array([1.06, 0.94, 0.72])
+    a = np.clip(a, 0, None) ** 0.92
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    warm = np.clip((r - b) / hi * 1.7 - 0.24, 0, 1)
+    m = np.clip((lum - 0.04) * 1.8, 0, 1)
+    dusk = (lum + (a - lum) * 0.94) * (np.array([0.72, 1.00, 1.12]) * (1 - m) + np.array([0.985, 1.005, 0.985]) * m)
+    paint = (lum + (a - lum) * 1.16) * np.array([1.055, 0.975, 0.86])
+    a = np.clip(dusk * (1 - warm) + paint * warm, 0, None)
+    a = a - 0.18 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.46 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.001, 0.005, 0.008]), 0.32), 0.024, 9)

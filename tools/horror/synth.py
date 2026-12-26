@@ -9080,11 +9080,255 @@ VITRINESET = dict(vibes80=(vibes80, 0.80), street80=(street80, 0.60), tube80=(tu
                   wipe80=(wipe80, 0.80), arms80=(arms80, 0.90), boot80a=(lambda: boot80(0), 0.75), boot80b=(lambda: boot80(1), 0.75), slip80=(slip80, 0.70), dayoff80=(dayoff80, 0.80))
 
 
+# ---------------------------------------------------------------- EP81: the road without a corner
+Q81 = 0.170
+# (eighth, length, midi, force): six-eight on a marimba, 16 bars of 6. It never quite sits on the straight beat.
+TUNE81 = [(0, 2, 69, .9), (2, 1, 72, .7), (3, 2, 76, .9), (5, 1, 74, .6), (6, 2, 72, .8), (8, 1, 71, .6), (9, 3, 69, .8),
+          (12, 2, 65, .8), (14, 1, 69, .7), (15, 2, 74, .9), (17, 1, 72, .6), (18, 6, 71, .9),
+          (24, 2, 76, .9), (26, 1, 77, .7), (27, 2, 76, .8), (29, 1, 74, .6), (30, 2, 72, .8), (32, 1, 74, .6), (33, 3, 72, .8),
+          (36, 2, 71, .8), (38, 1, 72, .7), (39, 2, 71, .8), (41, 1, 68, .7), (42, 6, 69, .9),
+          (48, 2, 77, .9), (50, 1, 76, .7), (51, 2, 74, .8), (53, 1, 72, .7), (54, 3, 74, .8), (57, 3, 69, .7),
+          (60, 2, 76, .9), (62, 1, 74, .7), (63, 2, 72, .8), (65, 1, 71, .7), (66, 3, 72, .8), (69, 3, 64, .7),
+          (72, 2, 65, .8), (74, 1, 69, .7), (75, 2, 72, .8), (77, 1, 77, .7), (78, 2, 76, .9), (80, 1, 74, .7), (81, 3, 68, .8), (84, 9, 69, .9)]
+BASS81 = [(0, 45), (6, 45), (12, 50), (18, 52), (24, 45), (30, 41), (36, 52), (42, 45), (48, 50), (54, 50), (60, 48), (66, 45), (72, 41), (78, 52), (84, 45), (90, 45)]
+
+
+def _marimba81(midi, secs, force, seed):
+    """A rosewood bar over a gourd with a little skin that buzzes."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    x = modes([(f, 1.0, 5.0 + f / 260), (3.93 * f, 0.30, 26), (9.2 * f, 0.09, 60), (2.0 * f, 0.05, 9)], secs, force, 0.16, seed)
+    t = np.arange(len(x)) / SR
+    return x + 0.16 * band(np.tanh(5 * x), 900, 3600) * np.exp(-t * 7.0)
+
+
+def marimba81(secs=17.0, slow=1.0):
+    """96 eighths of 0.170 s from 0.02; the second half starts at 8.18. slow: how much longer every beat is."""
+    n = int(SR * secs)
+    x, b = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    r = np.random.default_rng(10400)
+    q_ = Q81 * slow
+    for i, (a, d, k, g) in enumerate(TUNE81):
+        at = 0.02 + a * q_ + r.uniform(-0.006, 0.006) * (a > 0)
+        if at > secs - 0.1:
+            break
+        if d >= 6:                                                  # a long one is a roll
+            for j in range(int(d * q_ / 0.075)):
+                put(x, _marimba81(k - 12 * (j % 2), 0.7, g * (0.42 + 0.20 * math_sin(j * 0.3)), 10401 + 40 * i + j), at + 0.075 * j, 0.44)
+        else:
+            put(x, _marimba81(k, 1.1, g, 10401 + 40 * i), at, 0.62), put(x, _marimba81(k - 12, 1.1, g * 0.5, 10402 + 40 * i), at + 0.012, 0.44)
+    for i, (a, k) in enumerate(BASS81):
+        for j, g in ((0, 1.0), (3, 0.55), (4, 0.45)):
+            at = 0.02 + (a + j) * q_
+            if at < secs - 0.2:
+                put(b, _marimba81(k + (12 if j else 0) + (7 if j == 4 else 0), 1.4, g, 12600 + 5 * i + j), at, 0.70)
+    y = np.tanh(1.2 * (x[:n] + 0.9 * b[:n]))
+    return room(y, 1.3, 5200, 0.24, 10399)[:n]
+
+
+def cart81(secs=8.0, far=False):
+    """Two wheels made of boards, a wooden axle that sings, a bell on the yoke. Loop."""
+    n = int(SR * (secs + 0.6))
+
+    def f(r):
+        t = np.arange(n) / SR
+        turn = 1.45                                                 # turns a second
+        lump = sum(g * np.abs(np.sin(PI * turn * k * t + p)) ** 9 for k, p, g in ((1, 0.3, 1.0), (1, 1.7, 0.8), (3, 0.9, 0.5)))
+        y = band(r.normal(size=n), 38, 190) * (0.9 + 1.5 * lump) * 1.1 + band(r.normal(size=n), 240, 900) * (0.16 + 0.42 * lump) * 0.55
+        for s, (h0, p) in enumerate(((412, 0.0), (467, 2.1))):      # the axle sings, twice a turn
+            w = np.clip(np.sin(2 * PI * turn * t + p), 0, 1) ** 1.6
+            fr = h0 * (1 + 0.10 * np.sin(2 * PI * turn * t + p + 0.7) + 0.012 * _slosh(n, r, 0.4, 3.0, 2.0))
+            ph = 2 * PI * np.cumsum(fr) / SR
+            y += 0.13 * w * (np.sin(ph) + 0.55 * np.sin(2 * ph + 0.4) + 0.34 * np.sin(3 * ph) + 0.20 * np.sin(5 * ph))
+        z = np.zeros(n + SR)
+        for i in range(int((secs + 0.4) * turn * 2)):
+            put(z, _wood(r, r.uniform(0.4, 1.0), r.uniform(0.5, 0.9), 0.25), 0.05 + i / turn / 2 + r.uniform(-0.03, 0.03), 0.75)
+            if i % 3 == 1:
+                put(z, _goatbell(r, r.uniform(0.25, 0.6)), 0.10 + i / turn / 2, 0.24)
+        return loop(y + z[:n], 0.6)
+    y = wide(f, (10431, 10432))
+    return np.stack([band(y[:, k], 45, 1100) for k in (0, 1)], 1) if far else y
+
+
+def racer81(secs=8.0):
+    """Four pram wheels on new asphalt and a box of boards that rattles. Loop."""
+    n = int(SR * (secs + 0.6))
+
+    def f(r):
+        t = np.arange(n) / SR
+        w = 1 + 0.25 * _slosh(n, r, 0.3, 2.0, 0.8)
+        y = band(r.normal(size=n), 90, 420) * 0.55 * w + band(r.normal(size=n), 700, 2600) * 0.20 * w
+        ph = 2 * PI * np.cumsum(196 * (1 + 0.02 * np.sin(2 * PI * 5.7 * t))) / SR
+        y += 0.05 * np.sin(ph) + 0.03 * np.sin(2.01 * ph)
+        z, at = np.zeros(n + SR), 0.02
+        while at < secs + 0.5:
+            put(z, _wood(r, r.uniform(0.2, 0.8), r.uniform(1.2, 2.2), 0.12), at, 0.40)
+            if r.random() < 0.25:
+                put(z, modes([(2350, 0.7, 60), (3720, 0.4, 80)], 0.12, 0.6, 0.3, int(r.integers(1 << 30))), at, 0.18)
+            at += r.uniform(0.05, 0.16)
+        return loop(y + z[:n], 0.6)
+    return wide(f, (10441, 10442))
+
+
+def skid81(secs=2.0):
+    """The rope comes in: small tyres scrub round a corner (0.05 to 1.1), then stones under them."""
+    n = int(SR * secs)
+
+    def f(r):
+        t = np.arange(n) / SR
+        e = np.clip(t / 0.12, 0, 1) * np.clip((1.25 - t) / 0.35, 0, 1)
+        ph = 2 * PI * np.cumsum(690 + 160 * np.sin(PI * np.clip(t / 1.2, 0, 1)) + 26 * _slosh(n, r, 5, 40, 3)) / SR
+        y = e * (0.26 * np.tanh(2.2 * (np.sin(ph) + 0.5 * np.sin(1.504 * ph))) + 0.55 * band(r.normal(size=n), 500, 3200))
+        z, at = np.zeros(n + SR), 1.05
+        while at < secs - 0.12:                                     # cobbles
+            put(z, _thud(r, r.uniform(0.3, 0.7), 0.12), at, 2.0), put(z, _wood(r, 0.6, r.uniform(1.1, 1.8), 0.12), at + 0.01, 0.5)
+            at += r.uniform(0.07, 0.12) * (1 + 1.1 * (at - 1.0))
+        return y + z[:n]
+    return wide(f, (10451, 10452))
+
+
+def halt81(secs=2.6):
+    """A heavy cart stops from one second to the next: everything on it wants to go on (0.03), then it only creaks."""
+    r = np.random.default_rng(10461)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g in ((0.03, 1.0), (0.10, 0.6), (0.19, 0.4)):
+        put(x, _thud(r, g, 0.5), at, 5.5), put(x, _wood(r, g, 0.55, 0.5), at, 1.5)
+    put(x, _clatter(r, 0.7, 0.05, 0.8), 0.06, 0.9), put(x, _goatbell(r, 0.8), 0.05, 0.5), put(x, _goatbell(r, 0.4), 0.42, 0.4)
+    for at, h_, g in ((0.45, 150, 0.9), (0.95, 128, 0.7), (1.55, 140, 0.45)):
+        put(x, _creak(r, 0.42, h_), at, 1.5 * g)
+    return room(x[:n], 0.8, 3600, 0.22, 10462)[:n]
+
+
+def crash81(secs=5.0):
+    """A cart that meets a corner: the blow (0.03), the boards, one wheel that goes on by itself (from 1.0)."""
+    n = int(SR * secs)
+
+    def f(r):
+        x = np.zeros(n + 2 * SR)
+        for at, g in ((0.03, 1.0), (0.09, 0.8), (0.22, 0.6), (0.47, 0.45)):
+            put(x, _thud(r, g, 0.7), at, 8.0), put(x, _wood(r, g, 0.45, 0.6), at, 2.2)
+            m = int(SR * 0.5)
+            put(x, band(r.normal(size=m), 180, 3600) * np.exp(-np.arange(m) / SR / 0.09), at, 1.6 * g)
+        for i in range(46):                                         # boards on asphalt, fewer and fewer
+            at = 0.08 + 1.75 * r.random() ** 1.7
+            put(x, _wood(r, r.uniform(0.3, 1.0), r.uniform(0.6, 1.7), 0.35), at, 1.05 * (1.15 - at / 2.0))
+        for i in range(9):
+            put(x, _iron(r, r.uniform(0.3, 0.7), 0.5, r.uniform(1.2, 1.8)), 0.1 + 1.2 * r.random(), 0.34)
+        put(x, _goatbell(r, 1.0), 0.35, 0.8), put(x, _goatbell(r, 0.6), 0.86, 0.6), put(x, _goatbell(r, 0.3), 1.25, 0.5)
+        t = np.arange(n) / SR                                       # the wheel: away, down the hill
+        w = np.clip((t - 0.9) / 0.5, 0, 1) * np.clip((secs - 0.1 - t) / 2.4, 0, 1) ** 1.3
+        lump = np.abs(np.sin(PI * 1.46 * t)) ** 8
+        y = band(r.normal(size=n), 60, 700) * w * (0.35 + 0.9 * lump) * 0.8
+        return x[:n] + y
+    y = wide(f, (10471, 10472))
+    return np.tanh(1.1 * y / np.max(np.abs(y)) * 1.6)
+
+
+def wheel81(secs=6.0):
+    """One wheel with an iron tyre, alone on a road at night. Loop."""
+    n = int(SR * (secs + 0.6))
+
+    def f(r):
+        t = np.arange(n) / SR
+        tu = 1.5
+        lump = np.abs(np.sin(PI * tu * t)) ** 10
+        y = band(r.normal(size=n), 70, 520) * (0.30 + 1.1 * lump) + band(r.normal(size=n), 1600, 4200) * (0.05 + 0.10 * lump)
+        z = np.zeros(n + SR)
+        for i in range(int((secs + 0.4) * tu)):
+            put(z, _wood(r, 0.7, 0.7, 0.3), 0.33 + i / tu, 0.8), put(z, _iron(r, 0.25, 0.3, 1.7), 0.335 + i / tu, 0.22)
+        return loop(y + z[:n], 0.6)
+    return wide(f, (10481, 10482))
+
+
+def cone81(k=0):
+    """A traffic cone is put down on a road: the rubber foot (0.03), the hollow above it."""
+    r = np.random.default_rng(10491 + k)
+    n = int(SR * 0.7)
+    x = np.zeros(n + SR)
+    put(x, _thud(r, 0.8, 0.2), 0.03, 4.0), put(x, modes([(176 * (1 + 0.06 * k), 1.0, 26), (402, 0.7, 34), (905, 0.4, 50), (1720, 0.18, 70)], 0.3, 0.9, 0.5, 10495 + k), 0.032, 1.0)
+    m = int(SR * 0.09)
+    put(x, band(r.normal(size=m), 500, 3500) * np.sin(PI * np.linspace(0, 1, m)), 0.06, 0.35)
+    return inside(x[:n], 0.3, 3800, 0.14, 10499 + k)
+
+
+def line81(secs=8.0):
+    """The man who paints the line: a small spray, a wheel that squeaks once a turn. Loop."""
+    n = int(SR * (secs + 0.6))
+
+    def f(r):
+        t = np.arange(n) / SR
+        y = band(r.normal(size=n), 2600, 8200) * 0.16 * (1 + 0.12 * _slosh(n, r, 1, 8, 1.5)) + band(r.normal(size=n), 90, 300) * 0.22
+        z = np.zeros(n + SR)
+        for i in range(int((secs + 0.3) / 0.8)):
+            m = int(SR * 0.20)
+            u = np.linspace(0, 1, m)
+            ph = 2 * PI * np.cumsum(1180 + 260 * u + 40 * np.sin(2 * PI * 31 * u)) / SR
+            put(z, (np.sin(ph) + 0.4 * np.sin(2 * ph)) * np.sin(PI * u) ** 1.5, 0.2 + 0.8 * i, 0.10 * r.uniform(0.6, 1.0))
+            put(z, _shoe(int(r.integers(1 << 30)), 0.5, 0.7), 0.05 + 0.8 * i, 0.5), put(z, _shoe(int(r.integers(1 << 30)), 0.5, 0.7), 0.45 + 0.8 * i, 0.5)
+        return loop(y + z[:n], 0.6)
+    return wide(f, (10511, 10512))
+
+
+def boots81(secs=6.0):
+    """A heavy man runs on asphalt: three steps a second. Loop."""
+    n = int(SR * (secs + 0.6))
+    r = np.random.default_rng(10521)
+    x = np.zeros(n + SR)
+    for i in range(int((secs + 0.5) * 3)):
+        at = 0.02 + i / 3 + r.uniform(-0.012, 0.012)
+        put(x, _thud(r, r.uniform(0.7, 1.0), 0.2), at, 4.2), put(x, _shoe(int(r.integers(1 << 30)), 1.0, 0.8), at, 1.0)
+    y = loop(x[:n], 0.6)
+    return np.stack([y, np.roll(y, 60)], 1)
+
+
+def hill81(secs=13.0):
+    """The top of the hill at night: wind in dry grass, crickets, the town far down. Loop."""
+    n = int(SR * (secs + 1))
+
+    def f(r):
+        w = _gust(r, n, 0.35)
+        y = band(r.normal(size=n), 130, 900) * 0.24 * w + band(r.normal(size=n), 2400, 6500) * 0.05 * w ** 2 + band(r.normal(size=n), 50, 160) * 0.16
+        return loop(y + _crick78(r, n, 7, 4100, 0.05), 1.0)
+    return wide(f, (10531, 10532))
+
+
+def street81(secs=13.0):
+    """An afternoon in a town of bends: sparrows, somebody who sweeps two corners away. Loop."""
+    n = int(SR * (secs + 1))
+
+    def f(r):
+        y = band(r.normal(size=n), 90, 700) * 0.10 * _gust(r, n, 0.5) + _sparrows(r, n, 16, 0.35)[:n]
+        z = np.zeros(n + SR)
+        for i in range(int(secs / 1.3)):
+            m = int(SR * 0.45)
+            put(z, band(r.normal(size=m), 900, 3600) * np.sin(PI * np.linspace(0, 1, m)) ** 1.4, 0.3 + 1.3 * i + r.uniform(-0.05, 0.05), 0.13)
+        return loop(y + z[:n], 1.0)
+    return wide(f, (10541, 10542))
+
+
+def yoke81(secs=2.2):
+    """Bent wood comes down round a neck: a slide, and a knock on each side (0.62, 0.70)."""
+    r = np.random.default_rng(10551)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    m = int(SR * 0.62)
+    put(x, band(r.normal(size=m), 300, 1900) * np.linspace(0, 1, m) ** 1.6, 0.0, 0.55)
+    put(x, _creak(r, 0.45, 210), 0.12, 1.2)
+    for at, g in ((0.62, 1.0), (0.70, 0.85)):
+        put(x, _wood(r, g, 0.62, 0.5), at, 1.5), put(x, _thud(r, g, 0.3), at, 3.6)
+    put(x, _goatbell(r, 0.9), 0.66, 0.8), put(x, _links(r, 0.5, np.full(int(SR * 0.5), 9.0), 1.3, 0.5), 0.75, 0.35)
+    return room(x[:n], 0.7, 3600, 0.20, 10552)[:n]
+
+
+CARRETASET = dict(marimba81=(marimba81, 0.72), slow81=(lambda: marimba81(17.0, 1.45), 0.70), cart81=(cart81, 0.85), cartfar81=(lambda: cart81(8.0, True), 0.80), racer81=(racer81, 0.75), skid81=(skid81, 0.80), halt81=(halt81, 0.90), crash81=(crash81, 0.95),
+                  wheel81=(wheel81, 0.80), cone81a=(lambda: cone81(0), 0.80), cone81b=(lambda: cone81(1), 0.80), cone81c=(lambda: cone81(2), 0.80), line81=(line81, 0.70), boots81=(boots81, 0.80), hill81=(hill81, 0.65), street81=(street81, 0.70), yoke81=(yoke81, 0.85))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

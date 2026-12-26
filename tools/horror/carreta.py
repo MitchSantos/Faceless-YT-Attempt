@@ -16,6 +16,7 @@ import bengal as B
 import birch as BI
 import boskop as BK
 import breizh as BZ
+import canot as CN
 import car as K
 import detail as D
 import eire as E
@@ -310,17 +311,21 @@ class Cart:
         D.loft("ct_pole", [[(p.x + w * C(a) * 0.050, p.y, p.z + w * S(a) * 0.055) for a in [2 * PI * i / 20 for i in range(20)]] for p, w in zip(P, np.linspace(1.15, 0.80, 31))], m["ct_oldy"], e)
         e = part("yoke", (0, -self.YK, self.YZ))
         self._yoke(m, e)
+        self.big = [o for o in fam(e) if o.type != "EMPTY"]
+        self.y2 = H.empty("ct_y2", e)
+        self._yoke(m, self.y2, 0.255, 0.178, 0.36)               # the same yoke, for smaller necks
+        self.small = [o for o in fam(self.y2) if o.type != "EMPTY"]
         self.k0 = {k: V3(q["at"]) for k, q in self.p.items()}
         # where every piece comes to rest: x, y, z (its own frame: ahead is -y), turns about x, y, z
         self.end = dict(axle=(0.95, -0.4, 0.06, 0, 0, 0.7), f0=(-0.75, -1.9, 0.024, 0, 0, 0.5), f1=(0.35, -2.5, 0.024, PI, 0, -0.9), f2=(1.15, -1.5, 0.024, 0, 0, 1.3), f3=(-0.20, -0.7, 0.064, 0, 0.045, -0.3),
                         sl=(-1.35, -0.9, 0.045, 0, -PI / 2, 0.35), sr=(1.35, -2.6, 0.045, 0, PI / 2, -0.45), bf=(0.10, -3.5, 0.040, PI / 2, 0, 0.25), bb=(-0.35, 0.35, 0.040, -PI / 2, 0, -0.4),
                         pole=(-0.95, -3.1, 0.105, 0, 0.5, 0.95), yoke=(0.75, -4.4, 0.10, 0.25, 0, -0.55), wl=(-1.75, -2.6, 0.13, 0, PI / 2 - 0.10, 0.4), wr=(0, 0, 0, 0, 0, 0))
 
-    def _yoke(self, m, e):
+    def _yoke(self, m, e, g=0.46, R_=0.190, dz=0.345):
         """A carved beam for two necks, a bow of bent wood under each; empty."""
         rows, n = [], 28
         for x in np.linspace(-0.86, 0.86, 61):
-            u = min(abs(abs(x) - 0.46) / 0.22, 1.0)             # the hollow over each neck
+            u = min(abs(abs(x) - g) / min(0.22, g * 0.8), 1.0)             # the hollow over each neck
             lift = 0.055 * (0.5 + 0.5 * C(PI * u))
             h_ = float(np.interp(abs(x), (0, 0.10, 0.24, 0.46, 0.70, 0.83, 0.86), (0.098, 0.088, 0.064, 0.050, 0.060, 0.046, 0.026)))
             rows.append([(x, C(a) * 0.056 * (0.75 if abs(x) > 0.84 else 1), lift + S(a) * h_) for a in [2 * PI * i / n for i in range(n)]])
@@ -330,16 +335,17 @@ class Cart:
                 u = min(abs(x - 0.46) / 0.22, 1.0)
                 h_ = float(np.interp(x, (0, 0.10, 0.24, 0.46, 0.70, 0.83, 0.86), (0.098, 0.088, 0.064, 0.050, 0.060, 0.046, 0.026)))
                 D.loft("ct_ybn", [[(s * x + q, C(a) * 0.0585, 0.055 * (0.5 + 0.5 * C(PI * u)) + S(a) * (h_ + 0.004)) for a in [2 * PI * i / n for i in range(n)]] for q in (-w, w)], m[k], e, cap=False)
-            R_, dz = 0.190, 0.345                               # the bow: down one side of a neck and up the other
-            P = [V3((s * 0.46 - R_, 0, 0.100)), V3((s * 0.46 - R_, 0, -0.10)), V3((s * 0.46 - R_, 0, -dz + R_))] + [V3((s * 0.46 - R_ * C(a), 0, -dz + R_ - R_ * S(a))) for a in np.linspace(0, PI, 25)[1:-1]] + \
-                [V3((s * 0.46 + R_, 0, -dz + R_)), V3((s * 0.46 + R_, 0, -0.10)), V3((s * 0.46 + R_, 0, 0.100))]
+            # the bow: down one side of a neck and up the other
+            P = [V3((s * g - R_, 0, 0.100)), V3((s * g - R_, 0, -0.10)), V3((s * g - R_, 0, -dz + R_))] + [V3((s * g - R_ * C(a), 0, -dz + R_ - R_ * S(a))) for a in np.linspace(0, PI, 25)[1:-1]] + \
+                [V3((s * g + R_, 0, -dz + R_)), V3((s * g + R_, 0, -0.10)), V3((s * g + R_, 0, 0.100))]
             D.tube("ct_bow", P, 0.0175, m["ct_old"], e)
         for y in (-0.045, 0.045):                               # the strap that ties it to the pole
             D.tube("ct_lash", [V3((0.060 * C(a), y + 0.03 * S(a), 0.02 + 0.115 * S(a))) for a in np.linspace(0, 2 * PI, 33)], 0.011, m["ct_strap"], e)
         lathe("ct_ybell", [(0.0001, 0.030), (0.012, 0.030), (0.020, 0.018), (0.024, -0.010), (0.034, -0.034), (0.030, -0.034), (0.0001, 0.010)], m["fu_gold"], e, (0, -0.075, -0.085), 24, False)
 
-    def pose(self, M, dist=0.0, shake=0.0, t=0.0, yoke=(0, 0, 0)):
+    def pose(self, M, dist=0.0, shake=0.0, t=0.0, yoke=(0, 0, 0), kids=False):
         show([o for o in fam(self.root) if o.type != "EMPTY"], True)
+        show(self.big, not kids), show(self.small, kids)
         j = shake * (0.012 * S(23.1 * t) + 0.008 * S(41.0 * t + 1.0))
         rl = shake * 0.012 * S(17.3 * t + 0.6)
         M = M @ tr((0, 0, abs(j))) @ rot(rl, 4, "Y") @ rot(0.6 * j, 4, "X")
@@ -940,6 +946,15 @@ class Road:
             for zz in (-0.52, 0.52):
                 D.tube("ct_shh", [V3((0, 0.0, zz)), V3((-s * 0.30, -0.0215, zz))], 0.008, q_["forge"], q)
             self.sh.append((q, s))
+        bpy.context.view_layer.update()
+        show_ = lambda o: float(np.mean([(o.matrix_local @ q.co).z for q in o.data.vertices]))    # noqa: E731
+        self.up = [o for o in fam(e) if o.type == "MESH" and o.name.startswith(("ct_bsh", "ct_lo")) and show_(o) > 1.45]    # the upper shelf
+
+    def edges(self):
+        """Where a cord is tied to each shutter: the inside of its free edge (world)."""
+        bpy.context.view_layer.update()
+        w = (self.win[1] - self.win[0]) / 2 - 0.02
+        return [q.matrix_world @ V3((-s * (w - 0.06), 0.035, -0.28)) for q, s in self.sh]
 
     def shutters(self, k):
         for q, s in self.sh:
@@ -1238,4 +1253,62 @@ def barrier(m, text=("OPENS", "TOMORROW")):
         D.tube("br_leg", [V3((s * 0.45, 0.0, 0.80)), V3((s * 0.45, 0.0, 1.62))], 0.016, m["ct_machd"], e)
     for q, z in zip(text, (1.505, 1.290)):
         K.text("br_tx", q, 0.205, m["ct_machd"], (0, -0.0545, z), (PI / 2, 0, 0), e, 0.002)
+    return e
+
+
+CN_stars = lambda: CN.stars(3, 560)    # noqa: E731
+
+
+class Cords:
+    """Two cords, each from a hand to a shutter. set([(hand, shutter), ...], slack)."""
+
+    def __init__(self, m):
+        self.t = [VI.Tube(f"ct_cord{i}", m["ct_rope"], 28, 8) for i in range(2)]
+
+    def set(self, L=None, slack=0.0):
+        for i, q in enumerate(self.t):
+            if not L:
+                q.set()
+                continue
+            a, b = V3(L[i][0]), V3(L[i][1])
+            d = V3((0, 0, -0.16 * slack - 0.01))
+            q.set([a, a.lerp(b, 0.33) + d, a.lerp(b, 0.67) + d, b], [0.0065, 0.0065])
+
+    def obs(self):
+        return [q.o for q in self.t]
+
+
+class Wet:
+    """The line he has just painted, from y0 to y1."""
+
+    def __init__(self, m, n=24):
+        self.n = n
+        self.o = E.solid("ct_wetl", np.zeros((2 * n, 3)), [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], m["ct_wet"], None, False)
+        self.set()
+
+    def set(self, y0=None, y1=0.0):
+        self.o.hide_render = self.o.hide_viewport = y0 is None
+        if y0 is None:
+            return
+        v = [(x, y, gz(y) + 0.0745) for y in np.linspace(y0, max(y1, y0 + 0.01), self.n) for x in (-0.075, 0.075)]
+        self.o.data.vertices.foreach_set("co", np.array(v, np.float32).ravel()), self.o.data.update()
+
+
+wetline = Wet
+
+
+def breadtable(m):
+    """The one wheel that was left, on a barrel, with the morning's bread on it. Origin on the ground."""
+    e = H.empty("ct_tab")
+    lathe("ct_barl", [(0.235, 0.0), (0.262, 0.10), (0.285, 0.33), (0.262, 0.56), (0.235, 0.665), (0.215, 0.665), (0.225, 0.60)], m["ct_old"], e, (0, 0, 0), 40, False)
+    for z, r_ in ((0.09, 0.262), (0.22, 0.280), (0.46, 0.280), (0.575, 0.262)):
+        lathe("ct_hoop", [(r_ - 0.004, z - 0.022), (r_ + 0.006, z - 0.020), (r_ + 0.006, z + 0.020), (r_ - 0.004, z + 0.022)], m["ct_iron"], e, (0, 0, 0), 40, False)
+    q = wheel(m, e, "ct_tabw")
+    q.matrix_local = tr((0, 0, 0.72)) @ rot(-PI / 2, 4, "Y")
+    rg = random.Random(8)
+    for i, (r_, a) in enumerate(((0.46, 0.2), (0.44, 1.15), (0.47, 2.1), (0.45, 3.35), (0.46, 5.35))):
+        lathe("ct_lo", [(0.0001, 0.0), (0.10, 0.0), (0.128, 0.026), (0.126, 0.060), (0.094, 0.100), (0.043, 0.116), (0.0001, 0.119)], m["ct_loaf"], e, (r_ * C(a), r_ * S(a), 0.774), 30, False)
+    for i in range(3):
+        o = lathe("ct_lo", [(0.0001, -0.20), (0.028, -0.185), (0.042, -0.10), (0.044, 0.08), (0.030, 0.185), (0.0001, 0.20)], m["ct_loaf"], e, (0, 0, 0), 20, False)
+        o.matrix_local = tr((0.42 * C(4.35) + 0.085 * (i - 1), 0.42 * S(4.35), 0.818)) @ rot(PI / 2, 4, "X") @ rot(0.10 * (i - 1) + 0.03 * rg.random(), 4, "Y")
     return e

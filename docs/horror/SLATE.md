@@ -1098,3 +1098,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** she reads faster than I do, so she lets go of my hand first. That first letter isn't an A. My sleeve wipes the glass: the mannequins' own arms hang down, and other arms come up through the floor between them. The last picture is the first one.
 - **Colour rule:** orange and green belong to the two of them. White hands are the shop's. Grey hands are not.
 - **Comment question:** "Pause on Thursday. What does the window say?"
+
+## 81 There Isn't One Straight Street in My Town (story card, decision)
+
+- **Folklore:** La Carreta Nagua of Nicaragua, the ghost ox cart that is heard at night. In some tellings nothing at all pulls it. It can't get past a corner or a crossing: it is gone there, and is heard again in another street. Many tellers connect it with the memory of people carried off in carts in colonial times. Its relative in Costa Rica is the Carreta sin Bueyes, the cart without oxen. Costa Rica's painted ox carts are on UNESCO's list since 2008. Sources: [USC Folklore Archives](https://folklore.usc.edu/la-carreta-nagua/), [USC, The Witch Wagon](https://folklore.usc.edu/la-carreta-nagua-the-witch-wagon/), [Meer](https://www.meer.com/es/63372-cuentos-tradicionales-nicaraguenses), [Tico Times](https://ticotimes.net/2025/10/30/costa-ricas-phantom-ox-cart-is-a-halloween-legend-rooted-in-history), [UNESCO](https://ich.unesco.org/en/RL/oxcart-driver-traditions-in-costa-rica-00103) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the crooked town built on purpose, the new road, the soapbox racer, the cones, the run-up, the fourteen bends, the one wheel.
+- **Handled with care:** no country is named and nobody has an accent. Nobody drives the cart: no skeleton, no white hood. The painted pattern is our own drawing. The colonial memory is one careful sentence in the description and is not used for a scare. The road is closed until tomorrow, both kids wear helmets, and Dad is good at his job.
+- **No gore:** both wrong answers go black when the yoke comes down. In the real ending only wood breaks.
+- **Hook:** a town from above at night in which every street is a squiggle. "There isn't one straight street in my town. The old people built it that way. On purpose."
+- **Choice 1:** where do you steer? Straight on, faster: we are the fastest thing in town for about four seconds. Into the alley: it stops right at the corner.
+- **Choice 2:** how do you save Dad? "Run, Dad!": he runs, straight down the road. Move the cones: a road goes wherever you put the cones.
+- **Fair clues:** the title. The old tiles: a crooked line over a broken wheel. "It can't turn." The bakery's shutters: a wheel with a crack like lightning. Dad's sentence about the cones comes in the first quarter minute.
+- **The turn:** a town that looks badly planned is a lock, and the new road is the key somebody left in it.
+- **The end:** the new road gets fourteen bends. One wheel is a table for bread. The highway out there is straight for a hundred miles, and a wheel is rolling on it.
+- **Colour rule:** orange belongs to Dad and makes roads. The painted red and yellow belongs to the cart. Turquoise is ours.
+- **Comment question:** "How straight is your street?"
