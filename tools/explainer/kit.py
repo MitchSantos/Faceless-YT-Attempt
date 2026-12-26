@@ -300,4 +300,8 @@ def run(build, pose, n_frames, default_samples=16):
         if info.get("still") and a.still is None and (out / name.format(f - 1)).exists():
             shutil.copy(out / name.format(f - 1), r.filepath)      # a frozen picture: nothing new to render
             continue
+        if f == todo[0]:                                            # the very first picture of a fresh machine can come out without its glow and dust cards: spend it on a thumbnail
+            n, r.resolution_percentage, sc.cycles.samples = sc.cycles.samples, 10, 1
+            bpy.ops.render.render(write_still=False)
+            r.resolution_percentage, sc.cycles.samples = 100, n
         bpy.ops.render.render(write_still=True)
