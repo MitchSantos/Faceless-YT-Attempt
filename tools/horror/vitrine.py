@@ -10,6 +10,7 @@ from mathutils import Matrix, Vector as V3
 
 import barbe as A
 import basso as BS
+import belle as BL
 import bengal as B
 import birch as BI
 import breizh as BZ
@@ -19,8 +20,10 @@ import eire as E
 import fuente as FU
 import gott as GT
 import hag as H
+import hameln as HA
 import hunan as HU
 import marche as MC
+import mere as ME
 import murmur as MU
 import ruban as RU
 import school as SL
@@ -28,6 +31,7 @@ import soot as SO
 import station as Q
 import timber as TI
 import umi as U
+import vanity as VA
 import varde as VD
 import village as V
 import wheat as W
@@ -46,6 +50,22 @@ GRX, GRY = (-0.56, 0.56), (-0.86, -0.16)                        # the grate in t
 GAP = V3((0.16, -0.50, 0.0))                                    # where a bar is missing
 
 
+def dots(name, a, b_, c, every, r):
+    """Cloth with a grid of dots, seen from the front."""
+    m = D.mat(name, a, 0.92, b_, 330, 0.20)
+    nt, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+    N, ln = (lambda q: nt.nodes.new("ShaderNode" + q)), nt.links.new
+    old = p.inputs["Base Color"].links[0].from_socket
+    tc, vm, vf, vs, le, lt, mx = N("TexCoord"), N("VectorMath"), N("VectorMath"), N("VectorMath"), N("VectorMath"), N("Math"), N("MixRGB")
+    vm.operation, vm.inputs[1].default_value = "MULTIPLY", (1 / every, 0.0, 1 / every)
+    vf.operation, vs.operation, vs.inputs[1].default_value, le.operation = "FRACTION", "SUBTRACT", (0.5, 0.0, 0.5), "LENGTH"
+    lt.operation, lt.inputs[1].default_value = "LESS_THAN", r / every
+    ln(tc.outputs["Object"], vm.inputs[0]), ln(vm.outputs[0], vf.inputs[0]), ln(vf.outputs[0], vs.inputs[0]), ln(vs.outputs[0], le.inputs[0]), ln(le.outputs["Value"], lt.inputs[0])
+    ln(lt.outputs[0], mx.inputs[0]), ln(old, mx.inputs[1]), ln(mx.outputs[0], p.inputs["Base Color"])
+    mx.inputs[2].default_value = (*c, 1)
+    return m
+
+
 def mats():
     m = MU.mats()
     m.update(MC.all_mats())
@@ -53,8 +73,8 @@ def mats():
     m["vi_plast"] = g(n("vi_plast", (0.600, 0.505, 0.395), 0.36, (0.560, 0.465, 0.360), 7, 0.02), 0.34, 0.50)
     m["vi_pnail"] = g(n("vi_pnail", (0.560, 0.460, 0.360), 0.30), 0.28, 0.5)
     m["vi_seam"] = n("vi_seam", (0.110, 0.080, 0.058), 0.8)
-    m["vi_grey"] = RU.skin("vi_grey", (0.400, 0.405, 0.380), (0.330, 0.340, 0.325), (0.350, 0.320, 0.300), (0.130, 0.135, 0.135), 0.10)
-    m["vi_gnail"] = n("vi_gnail", (0.120, 0.120, 0.115), 0.35)
+    m["vi_grey"] = RU.skin("vi_grey", (0.205, 0.212, 0.196), (0.160, 0.170, 0.160), (0.190, 0.160, 0.150), (0.060, 0.064, 0.064), 0.10)
+    m["vi_gnail"] = n("vi_gnail", (0.055, 0.056, 0.054), 0.35)
     m["vi_turq"] = n("vi_turq", (0.075, 0.250, 0.240), 0.55, (0.055, 0.190, 0.185), 9, 0.16)
     m["vi_turqd"] = n("vi_turqd", (0.045, 0.150, 0.146), 0.6, (0.034, 0.115, 0.113), 9, 0.16)
     m["vi_cream"] = n("vi_cream", (0.620, 0.520, 0.350), 0.6, (0.500, 0.410, 0.270), 24, 0.10)
@@ -72,9 +92,12 @@ def mats():
     m["vi_glass"], m["vi_shine"] = Q.pane("vi_glass", 0.030)
     m["vi_sign"] = n("vi_sign", (0.560, 0.520, 0.430), 0.8, (0.460, 0.420, 0.340), 30, 0.08)
     m["vi_ink"] = n("vi_ink", (0.200, 0.050, 0.040), 0.8)
-    cl = dict(a=((0.200, 0.040, 0.050), (0.150, 0.028, 0.036)), b=((0.045, 0.150, 0.160), (0.032, 0.115, 0.122)), c=((0.430, 0.400, 0.330), (0.350, 0.325, 0.265)), d=((0.240, 0.150, 0.045), (0.180, 0.110, 0.032)), e=((0.150, 0.105, 0.190), (0.112, 0.078, 0.145)))
+    cl = dict(a=((0.200, 0.040, 0.050), (0.150, 0.028, 0.036)), b=((0.045, 0.150, 0.160), (0.032, 0.115, 0.122)), c=((0.250, 0.180, 0.165), (0.190, 0.135, 0.124)), d=((0.240, 0.150, 0.045), (0.180, 0.110, 0.032)), e=((0.150, 0.105, 0.190), (0.112, 0.078, 0.145)))
     for k, (a, b_) in cl.items():
         m["vi_d" + k] = n("vi_d" + k, a, 0.92, b_, 330, 0.20)
+    m["vi_db"] = dots("vi_db", *cl["b"], (0.560, 0.520, 0.420), 0.045, 0.0085)
+    m["vi_dd"] = VD.stripes("vi_dd", [cl["d"][0], cl["d"][1], (0.400, 0.330, 0.200)], 0.050, "Z", 0.05)
+    m["vi_wigc"] = n("vi_wigc", (0.300, 0.200, 0.090), 0.7, (0.230, 0.150, 0.064), 90, 0.1)
     m["vi_lace"] = n("vi_lace", (0.480, 0.455, 0.390), 0.95, (0.330, 0.310, 0.260), 130, 0.5)
     m["vi_dust"] = n("vi_dust", (0.250, 0.235, 0.210), 1.0)
     m["vi_skin"] = RU.skin("vi_skin", (0.330, 0.190, 0.120), (0.280, 0.155, 0.095), (0.340, 0.130, 0.090), (0.140, 0.075, 0.050), 0.03)
@@ -93,6 +116,10 @@ def mats():
     m["vi_shoe"] = n("vi_shoe", (0.110, 0.115, 0.125), 0.6)
     m["vi_lilac"] = g(n("vi_lilac", (0.420, 0.270, 0.560), 0.3), 0.25, 0.5)
     m["vi_clear"] = g(n("vi_clear", (0.600, 0.500, 0.560), 0.2), 0.1, 0.7)
+    m["vi_bag"] = n("vi_bag", (0.080, 0.110, 0.150), 0.85, (0.058, 0.082, 0.115), 260, 0.2)
+    m["vi_knit"] = n("vi_knit", (0.150, 0.155, 0.165), 0.95, (0.095, 0.100, 0.108), 170, 0.6)
+    m["vi_paper"] = n("vi_paper", (0.050, 0.078, 0.074), 0.95, (0.038, 0.060, 0.057), 12, 0.1)
+    m["vi_velvet"] = n("vi_velvet", (0.036, 0.072, 0.062), 0.95, (0.024, 0.050, 0.043), 260, 0.2)
     m["vi_thread"] = n("vi_thread", (0.700, 0.660, 0.520), 0.9)
     return m
 
@@ -120,6 +147,7 @@ SHAPES = {
     "rest": _sh(((0.30, 0.42, 0.22), (0.38, 0.48, 0.26), (0.42, 0.54, 0.28), (0.44, 0.58, 0.30)), (0.06, 0.01, -0.05, -0.12), ((0.019, -0.006, 0.020), (0.043, -0.018, 0.050), (0.052, -0.030, 0.074), (0.050, -0.040, 0.100)), (-0.65, -0.55, 0.0)),
     "open": _sh(((0.06, 0.10, 0.06),) * 4, (0.16, 0.04, -0.09, -0.24), ((0.019, -0.006, 0.020), (0.043, -0.011, 0.050), (0.062, -0.017, 0.074), (0.076, -0.021, 0.100)), (-0.55, -0.80, 0.0)),
     "hang": _sh(((0.16, 0.26, 0.14), (0.20, 0.30, 0.16), (0.24, 0.34, 0.18), (0.28, 0.38, 0.20)), (0.04, 0.01, -0.03, -0.08), ((0.019, -0.006, 0.020), (0.040, -0.012, 0.050), (0.046, -0.018, 0.076), (0.044, -0.024, 0.102)), (-0.75, -0.45, 0.0)),
+    "point": _sh((UP, FIST, FIST, FIST), (0.0, 0.0, -0.02, -0.05), _OV, _PIN),
     "fist": _sh((FIST,) * 4, (0.03, 0.0, -0.02, -0.05), _OV, _PIN),
     "love": _sh((UP, FIST, FIST, UP), (0.06, 0.0, -0.02, -0.20), ((0.017, -0.004, 0.018), (0.040, -0.008, 0.034), (0.072, -0.010, 0.050), (0.102, -0.010, 0.062)), _FWD),
 }
@@ -425,6 +453,7 @@ class Sleeve(VD.Arm):
 # ---------------------------------------------------------------- the five of them
 # hem, half width there, cloth, what is on the head
 DRESS = (("vi_da", 0.62, 0.205, "cloche"), ("vi_db", 0.72, 0.235, None), ("vi_dc", 0.06, 0.300, "veil"), ("vi_dd", 0.66, 0.215, "scarf"), ("vi_de", 0.58, 0.200, None))
+CAPR = (0.014, 0.040, 0.055, 0.057, 0.055, 0.052, 0.050, 0.048, 0.047, 0.047, 0.046, 0.046)      # a sleeve from the top of the shoulder on
 BK_ = 0.90                                                      # their size
 BODY = tuple(V3((x + (0.06 if i % 2 == 0 else 0.13), 0.45 if i % 2 == 0 else 0.63, FL)) for i, x in enumerate(XS))
 TURN = (0.06, -0.10, 0.0, 0.12, -0.05)
@@ -459,10 +488,15 @@ class Dummy:
         lofty = lambda nm, tab, mt, wr=0.0, seed=0, cap=True, sq=0.94: TI._loft(nm, TI.fine(tab, 5), mt, r, 72, sq, wr, seed, cap)    # noqa: E731
         up = [(0.985, 0.128, 0.088, 0.004), (1.06, 0.136, 0.094, 0.0), (1.15, 0.152, 0.106, -0.006), (1.24, 0.164, 0.112, -0.008), (1.32, 0.172, 0.098, 0.0), (1.385, 0.160, 0.082, 0.008), (1.425, 0.115, 0.070, 0.012), (1.452, 0.070, 0.060, 0.012)]
         lofty("vi_bodice", up, cl, 0.018, 7 * i)
-        hip = [(hem, wide, wide * 0.80, 0.0), (hem + 0.10, wide * 0.96, wide * 0.77, 0.0), (0.80, max(0.172, wide * 0.80), 0.128, 0.002), (0.90, 0.160, 0.110, 0.004), (0.985, 0.131, 0.090, 0.004), (1.000, 0.129, 0.089, 0.004)]
-        if hem < 0.3:
-            hip = [(hem, wide, wide * 0.92, 0.02), (0.25, 0.262, 0.232, 0.016), (0.50, 0.222, 0.182, 0.010), (0.74, 0.188, 0.144, 0.004), (0.90, 0.160, 0.110, 0.004), (0.985, 0.131, 0.090, 0.004), (1.000, 0.129, 0.089, 0.004)]
-        lofty("vi_skirt", hip, cl, 0.075, 11 * i, True)
+        rows, hipw, hipz = [], (0.182 if hem > 0.3 else 0.190), 0.80
+        for u in np.linspace(0, 1, 34):                         # from the waist down: hips, then folds that open towards the hem
+            z = 1.000 + (hem - 1.000) * u
+            h_ = min(1.0, (1.000 - z) / (1.000 - hipz))
+            w = 0.129 + (hipw - 0.129) * S(h_ * PI / 2) ** 0.9 + max(0.0, hipz - z) / max(0.02, hipz - hem) * (wide - hipw)
+            d_ = 0.089 + (hipw * 0.76 - 0.089) * S(h_ * PI / 2) ** 0.9 + max(0.0, hipz - z) / max(0.02, hipz - hem) * (wide - hipw) * 0.95
+            f = (0.012 + (0.055 if hem < 0.3 else 0.042) * u) * h_
+            rows.append([(S(q) * w * (1 + f * C((13 + 2 * i) * q + 0.7 * S(3 * q + i))), -C(q) * d_ * (1 + f * C((13 + 2 * i) * q + 0.7 * S(3 * q + i))) + 0.003, z + 0.004 * S(5 * q + i) * u) for q in [2 * PI * j / 180 for j in range(180)]])
+        D.loft("vi_skirt", rows, cl, r, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.006
         lathe("vi_belt", [(0.128, -0.016), (0.134, -0.014), (0.134, 0.014), (0.128, 0.016)], m["vi_seam" if i in (0, 3) else "vi_cream" if i != 2 else "vi_lace"], r, (0, 0, 0), 60, False).matrix_local = tr((0, 0.003, 0.990)) @ Matrix.Diagonal((1.015, 0.72, 1, 1))
         lathe("vi_neck", [(0.052, 1.43), (0.045, 1.47), (0.043, 1.52), (0.046, 1.56)], m["vi_plast"], r, (0, 0.012, 0), 40)
         lathe("vi_nseam", [(0.0425, -0.0025), (0.0445, 0.0), (0.0425, 0.0025)], m["vi_seam"], r, (0, 0.012, 1.505), 40, False)
@@ -499,7 +533,7 @@ class Dummy:
             rows = []
             for p in np.linspace(0.06, 2.0, 26):
                 rows.append([(S(a) * S(p) ** 0.86 * (0.086 + 0.004 * S(7 * p + 1.5 * C(a))), 0.014 - C(a) * S(p) ** 0.86 * (0.104 + 0.004 * S(7 * p)), 0.010 + C(p) * 0.132) for a in np.linspace(1.02 * min(1, max(0, (p - 0.35) / 0.8)) + 0.02, 2 * PI - 1.02 * min(1, max(0, (p - 0.35) / 0.8)) - 0.02, 56)])
-            D.loft("vi_wig", rows, m["vi_seam" if i == 1 else "vi_dd"], e, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.008
+            D.loft("vi_wig", rows, m["vi_seam" if i == 1 else "vi_wigc"], e, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.008
         self.r, self.i = r, i
         self.M = tr(BODY[i]) @ rot(TURN[i], 4, "Z") @ Matrix.Scale(BK_, 4)
         r.matrix_world = self.M
@@ -515,16 +549,17 @@ class Dummy:
             G = B.grip(wr, self.M.to_3x3() @ V3((-0.05 * s, -0.12, -1)), self.M.to_3x3() @ V3((-s, 0.10, 0.02)))
             hd.place(G)
             end = G @ V3((0, 0, -0.050 * hd.size))
-            a_.set([el.lerp(sh, 0.3), el, el.lerp(end, 0.5), end], (0.034, 0.033, 0.030, 0.024), hd, G)
+            a_.set([el.lerp(end, 0.12), el.lerp(end, 0.4), el.lerp(end, 0.7), end], (0.031, 0.031, 0.029, 0.024), hd, G)
             low = 0.42 if i in (1, 4) else 0.80
-            sl.set([sh, sh.lerp(el, 0.6), el, el.lerp(end, low)], (0.060, 0.050, 0.045, 0.045), None, None, 0.03, i)
+            sl.set([q(0.108, 0.006, 1.392), q(0.150, 0.004, 1.392), sh.lerp(el, 0.45), el, el.lerp(end, low)], CAPR, None, None, 0.02, i)
             self.seam[sm].matrix_world = G @ tr((0, 0, -0.050 * hd.size)) @ Matrix.Diagonal((1.0 * hd.size, 0.76 * hd.size, 1, 1))
         self.right = [self.rh.ob, self.rh.nob, self.ra.o, self.rs.o, self.seam[1]]
         self.raised = [self.uh.ob, self.uh.nob, self.ua.o, self.us.o, self.seam[2]]
         self.set()
 
-    def set(self, on=True, up=True, letter=("A",), turn=0.0, lift=0.0, sway=0.0):
-        """up: the right arm holds a letter. turn: how far that hand is turned about its own axis."""
+    def set(self, on=True, up=True, letter=("A",), turn=0.0, lift=0.0, sway=0.0, nod=0.0, yaw=0.0):
+        """up: the right arm holds a letter. turn: how far that hand is turned about its own axis. nod, yaw: her head."""
+        self.head.rotation_euler = (nod, 0, yaw)
         show(fam(self.r) + [self.lh.ob, self.lh.nob, self.la.o, self.ls.o, self.seam[0]], on)
         show(self.right, on and not up), show(self.raised, on and up)
         if not (on and up):
@@ -537,8 +572,9 @@ class Dummy:
         end = G @ V3((0, 0, -0.052 * 1.16))
         sh = self.M @ V3((-0.166, 0.006, 1.376))
         el = V3((x - 0.050 + 0.35 * (sh.x - x), sh.y - 0.085, HZ - 0.150 + 0.3 * lift))
-        self.ua.set([el, el.lerp(end, 0.35) + V3((0, 0, -0.020)), V3((x + 0.002, HY + sway + 0.030, HZ - 0.120 + lift)), end], (0.036, 0.034, 0.030, 0.026), self.uh, G)
-        self.us.set([sh, sh.lerp(el, 0.45) + V3((-0.012, 0, 0.012)), el + V3((0, 0.012, -0.012)), el.lerp(end, 0.42) + V3((0, 0, -0.018))], (0.058, 0.050, 0.047, 0.044), None, None, 0.03, self.i)
+        self.ua.set([el.lerp(end, 0.20) + V3((0, 0, -0.014)), el.lerp(end, 0.38) + V3((0, 0, -0.020)), V3((x + 0.002, HY + sway + 0.030, HZ - 0.120 + lift)), end], (0.033, 0.033, 0.030, 0.026), self.uh, G)
+        up = lambda x_, z_: self.M @ V3((x_, 0.005, z_))      # noqa: E731
+        self.us.set([up(-0.108, 1.392), up(-0.150, 1.392), sh.lerp(el, 0.50) + V3((-0.010, 0, 0.010)), el + V3((0, 0.010, -0.010)), el.lerp(end, 0.42) + V3((0, 0, -0.018))], CAPR, None, None, 0.02, self.i)
         self.seam[2].matrix_world = G @ tr((0, 0, -0.052 * 1.16)) @ Matrix.Diagonal((1.16, 0.88, 1, 1))
 
     def objs(self):
@@ -548,3 +584,380 @@ class Dummy:
 def _ball(r, n):
     v = [(r * S(PI * j / n) * C(2 * PI * i / n), r * S(PI * j / n) * S(2 * PI * i / n), r * C(PI * j / n)) for j in range(n + 1) for i in range(n)]
     return v, [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(n) for i in range(n)]
+
+
+# ---------------------------------------------------------------- the shop
+def _grid(x0, x1, y0, y1, sz, r, joint=0.012, z=0.0, deep=0.09):
+    """Paving slabs that fill a rectangle."""
+    nx, ny = max(1, round((x1 - x0) / sz)), max(1, round((y1 - y0) / sz))
+    a, b_ = (x1 - x0) / nx, (y1 - y0) / ny
+    return [(tr((x0 + (i + 0.5) * a, y0 + (j + 0.5) * b_, z - deep / 2 + r.uniform(-0.003, 0.002))) @ rot(r.uniform(-0.004, 0.004), 4, "X") @ rot(r.uniform(-0.004, 0.004), 4, "Y"), (a - joint, b_ - joint, deep)) for i in range(nx) for j in range(ny)]
+
+
+class Shop:
+    """The front with its window, what is behind the glass, the pavement with the grate and the shaft below. set(on, gap): gap = the front board of the display has been pushed away."""
+
+    def __init__(self, m, rng):
+        self.m = m
+        e = self.root = H.empty("vi_shop")
+        T_, D_, C_, B_, S_ = [], [], [], [], []                  # turquoise, its dark mouldings, cream, brick, stone
+        box = lambda L, x0, x1, y0, y1, z0, z1: L.append((tr(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), (x1 - x0, y1 - y0, z1 - z0)))    # noqa: E731
+        box(T_, -1.36, 1.36, -0.050, 0.080, 0.0, 0.300), box(D_, -1.37, 1.37, -0.105, 0.085, 0.300, 0.352)
+        for x in (-0.68, 0.0, 0.68):                            # panels below the window
+            box(D_, x - 0.300, x + 0.300, -0.061, -0.04, 0.045, 0.262), box(T_, x - 0.268, x + 0.268, -0.0655, -0.04, 0.075, 0.232)
+        for s in (-1, 1):
+            box(T_, min(s * 1.215, s * 1.36), max(s * 1.215, s * 1.36), -0.046, 0.080, 0.352, 2.42)
+            box(D_, min(s * 1.215, s * 1.243), max(s * 1.215, s * 1.243), -0.056, 0.020, 0.352, 2.40)
+        box(T_, -1.36, 1.36, -0.048, 0.080, 2.335, 2.50), box(D_, -1.215, 1.215, -0.058, 0.020, 2.335, 2.362)
+        for x in (-1.51, 1.51, 2.87):                           # pilasters
+            box(T_, x - 0.145, x + 0.145, -0.090, 0.10, 0.0, 2.50), box(D_, x - 0.165, x + 0.165, -0.112, 0.10, 0.0, 0.20), box(D_, x - 0.165, x + 0.165, -0.112, 0.10, 2.40, 2.50)
+            for u in (-0.062, 0.0, 0.062):
+                box(D_, x + u - 0.012, x + u + 0.012, -0.0945, -0.08, 0.30, 2.30)
+        box(C_, -1.68, 3.05, -0.120, 0.12, 2.500, 2.960), box(D_, -1.70, 3.07, -0.150, 0.12, 2.495, 2.530), box(D_, -1.70, 3.07, -0.150, 0.12, 2.935, 2.965)
+        box(D_, -1.74, 3.11, -0.260, 0.12, 2.965, 3.045), box(T_, -1.77, 3.14, -0.310, 0.12, 3.045, 3.085)
+        # the door, a little way in
+        box(T_, 1.66, 1.70, 0.10, 0.62, 0.0, 2.50), box(T_, 2.68, 2.72, 0.10, 0.62, 0.0, 2.50), box(C_, 1.66, 2.72, 0.10, 0.62, 2.40, 2.50)
+        for x in (1.76, 2.62):
+            box(T_, x - 0.065, x + 0.065, 0.560, 0.610, 0.06, 2.30)
+        box(T_, 1.70, 2.68, 0.560, 0.610, 0.06, 0.86), box(T_, 1.70, 2.68, 0.560, 0.610, 2.16, 2.40), box(D_, 1.90, 2.48, 0.552, 0.60, 0.16, 0.74), box(S_, 1.66, 2.72, 0.02, 0.64, -0.03, 0.060)
+        BZ.boxes("vi_door_g", [(tr((2.19, 0.590, 1.51)), (0.74, 0.006, 1.32))], m["vi_black"], e)
+        g_ = V.grid("vi_door_p", 2, 2, lambda u, v: (1.82 + 0.74 * u, 0 * u + 0.584, 0.85 + 1.32 * v), m["vi_glass"])
+        g_.parent = e
+        lathe("vi_knob", [(0.0, 0.070), (0.026, 0.060), (0.030, 0.044), (0.014, 0.026), (0.014, 0.0)], m["mbrass"], e, (0, 0, 0), 20, False).matrix_local = tr((1.755, 0.560, 1.02)) @ rot(PI / 2, 4, "X")
+        # brick above, two windows with blinds down
+        z0, z1, hs = 3.06, 7.2, ((-0.10, 0.98), (1.90, 0.98))
+        xs = [-1.68] + [v for c, w in hs for v in (c - w / 2, c + w / 2)] + [3.05]
+        for i in range(0, 6, 2):
+            box(B_, xs[i], xs[i + 1], 0.02, 0.30, z0, z1)
+        for c, w in hs:
+            box(B_, c - w / 2, c + w / 2, 0.02, 0.30, z0, 3.72), box(B_, c - w / 2, c + w / 2, 0.02, 0.30, 5.42, z1)
+            box(S_, c - w / 2 - 0.12, c + w / 2 + 0.12, -0.05, 0.12, 5.42, 5.62), box(S_, c - w / 2 - 0.10, c + w / 2 + 0.10, -0.09, 0.14, 3.64, 3.72)
+            BZ.boxes("vi_ublind", [(tr((c, 0.22, 4.57)), (w, 0.02, 1.70))], m["mpaper"], e)
+            fr = []
+            for s in (-1, 1):
+                box(fr, c + s * (w / 2 - 0.035) - 0.035, c + s * (w / 2 - 0.035) + 0.035, 0.13, 0.20, 3.72, 5.42)
+            for z in (3.755, 4.57, 5.385):
+                box(fr, c - w / 2, c + w / 2, 0.128, 0.20, z - 0.035, z + 0.035)
+            BZ.boxes("vi_uframe", fr, m["vi_cream"], e)
+        for L, k, nm in ((T_, "vi_turq", "vi_wood"), (D_, "vi_turqd", "vi_mould"), (C_, "vi_sign", "vi_fascia"), (B_, "mbr1", "vi_brick"), (S_, "mstone", "vi_stone")):
+            BZ.boxes(nm, L, m[k], e)
+        # the name, and what is left of the "S"
+        K.text("vi_name", "LINDEN'S", 0.315, m["vi_ink"], (0.0, -0.128, 2.735), (PI / 2, 0, 0), e, 0.010)
+        # ---- behind the glass
+        q = V.grid("vi_pane", 2, 2, lambda u, v: (WX0 + (WX1 - WX0) * u, 0 * u, 0.35 + (WZ1 - 0.35) * v), m["vi_glass"])
+        q.parent, q.visible_shadow = e, False
+        self.pane = q
+        self._grime(e), self._drops(e, np.random.default_rng(8))
+        P_ = []
+        for j in range(10):                                     # the floor: boards along x; the first is on its own
+            y = 0.100 + 0.166 * j
+            if j:
+                P_.append((tr((0, y + 0.083, FL - 0.012)), (2.66, 0.161, 0.024)))
+        BZ.boxes("vi_boards", P_, m["vi_floor"], e)
+        BZ.boxes("vi_board0", [(tr((s * 1.17, 0.183, FL - 0.012)), (0.34, 0.161, 0.024)) for s in (-1, 1)], m["vi_floor"], e)
+        self.board = BZ.boxes("vi_loose", [(tr((0, 0, 0)), (1.99, 0.158, 0.023))], m["vi_floor"], e)
+        BZ.boxes("vi_joist", [(tr((x, 0.95, FL - 0.085)), (0.055, 1.68, 0.12)) for x in (-1.06, 1.06)], m["vi_floor"], e)
+        BZ.boxes("vi_in", [(tr((s * 1.345, 0.92, 1.35)), (0.03, 1.70, 2.36)) for s in (-1, 1)] + [(tr((0, 1.80, 1.35)), (2.72, 0.03, 2.40))], m["vi_paper"], e)
+        BZ.boxes("vi_ceil", [(tr((0, 0.95, 2.52)), (2.72, 1.76, 0.03))], m["vi_black"], e)
+        cu = BL.curtain("vi_curt", -1.32, 1.32, 1.55, FL + 0.005, 2.50, m["vi_velvet"], e)
+        cu.visible_shadow = True
+        # ---- below: one cellar for the grate and for the window
+        BZ.boxes("vi_cellar", [(tr((0, 0.85, -2.40)), (2.9, 3.7, 0.04)), (tr((-1.45, 0.85, -1.10)), (0.04, 3.7, 2.62)), (tr((1.45, 0.85, -1.10)), (0.04, 3.7, 2.62)), (tr((0, 2.70, -1.10)), (2.9, 0.04, 2.62)),
+                               (tr((0, -0.96, -1.18)), (2.9, 0.06, 2.24)), (tr((0, 1.82, -0.02)), (2.9, 1.76, 0.03)), (tr((0, 0.045, 0.02)), (2.70, 0.06, 0.50))], m["vi_deep"], e)
+        # ---- the pavement
+        r = random.Random(6)
+        slabs = _grid(-6.2, -0.66, -2.70, 0.0, 0.62, r) + _grid(0.66, 6.2, -2.70, 0.0, 0.62, r) + _grid(-0.66, 0.66, -2.70, -0.96, 0.62, r) + _grid(-0.66, 0.66, -0.10, 0.0, 0.62, r)
+        BZ.boxes("vi_slabs", slabs, m["vi_slab"], e)
+        BZ.boxes("vi_bed", [(tr((s * 3.44, -1.35, -0.056)), (5.56, 2.70, 0.09)) for s in (-1, 1)] + [(tr((0, -1.83, -0.056)), (1.32, 1.74, 0.09)), (tr((0, -0.05, -0.056)), (1.32, 0.10, 0.09))], m["vi_joint"], e)
+        BZ.boxes("vi_kerb", [(tr((-6.2 + 1.24 * (i + 0.5), -2.80, -0.065)), (1.228, 0.17, 0.15)) for i in range(10)], m["mkerb"], e)
+        # ---- the grate
+        G_ = [(tr((0, y, -0.022)), (1.30, 0.044, 0.050)) for y in (-0.118, -0.942)] + [(tr((s * 0.636, -0.53, -0.022)), (0.044, 0.868, 0.050)) for s in (-1, 1)]
+        self.bars = [-0.56 + 0.08 * i for i in range(15)]
+        for x in self.bars:
+            if abs(x - GAP.x) > 0.01:
+                G_.append((tr((x, -0.53, -0.020)), (0.013, 0.81, 0.038)))
+        for y in (-0.32, -0.74):
+            G_ += [(tr((-0.264, y, -0.026)), (0.70, 0.013, 0.018)), (tr((0.424, y, -0.026)), (0.38, 0.013, 0.018))]
+        G_ += [(tr((GAP.x, -0.150, -0.020)), (0.013, 0.05, 0.036)), (tr((GAP.x + 0.002, -0.915, -0.022)) @ rot(0.12, 4, "Y"), (0.013, 0.034, 0.034))]      # the stumps of the missing one
+        BZ.boxes("vi_grate", G_, m["vi_iron"], e)
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set()
+
+    def _grime(self, e):
+        """Nine years of dust: thick in the corners of the pane, almost nothing in the middle."""
+        m = bpy.data.materials.new("vi_grime")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        a, no, mu, d, t, mx, ou = (nt.nodes.new("ShaderNode" + q) for q in ("Attribute", "TexNoise", "Math", "BsdfDiffuse", "BsdfTransparent", "MixShader", "OutputMaterial"))
+        a.attribute_name, mu.operation, no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = "g", "MULTIPLY", 4.0, 6
+        d.inputs["Color"].default_value = (0.36, 0.35, 0.31, 1)
+        nt.links.new(a.outputs["Fac"], mu.inputs[0]), nt.links.new(no.outputs["Fac"], mu.inputs[1]), nt.links.new(mu.outputs[0], mx.inputs[0]), nt.links.new(t.outputs[0], mx.inputs[1]), nt.links.new(d.outputs[0], mx.inputs[2]), nt.links.new(mx.outputs[0], ou.inputs["Surface"])
+        n = 50
+        o = V.grid("vi_grimep", n, n, lambda u, v: (WX0 + (WX1 - WX0) * u, 0 * u + 0.003, 0.35 + (WZ1 - 0.35) * v), m)
+        o.parent = e
+        o.visible_shadow = o.visible_glossy = o.visible_diffuse = False
+        P = np.array([tuple(v.co) for v in o.data.vertices])
+        dx, dz = (WX1 - np.abs(P[:, 0])) / 0.30, np.minimum((P[:, 2] - 0.35) / 0.34, (WZ1 - P[:, 2]) / 0.26)
+        g = np.exp(-np.clip(np.minimum(dx, dz), 0, 9) * 1.5) + 0.35 * np.exp(-np.clip(dx, 0, 9)) * np.exp(-np.clip(dz, 0, 9))
+        q = o.data.attributes.new("g", "FLOAT", "POINT")
+        q.data.foreach_set("value", np.clip(g * 1.05, 0, 0.92).astype(np.float32))
+
+    def _drops(self, e, r, n=420):
+        """Rain that hangs on the outside of the glass."""
+        v, f = _ball(1.0, 6)
+        v = np.array(v)
+        VS, FS = [], []
+        for i in range(n):
+            x, z, s = r.uniform(WX0 + 0.04, WX1 - 0.04), r.uniform(0.42, WZ1 - 0.04), r.uniform(0.0014, 0.0044) * (1.5 if r.random() < 0.08 else 1.0)
+            VS.append(v * (s, 0.45 * s, s * r.uniform(1.0, 1.7)) + (x, -0.002, z))
+            FS += [tuple(q + i * len(v) for q in w) for w in f]
+        m, k = Q.pane("vi_drop", 0.30)
+        o = E.solid("vi_drops", np.concatenate(VS), FS, m, e, True)
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+        self.dr = o
+
+    def set(self, on=True, gap=False):
+        show(self.obs, on)
+        self.board.matrix_local = tr((0.10, 0.415, FL + 0.013)) @ rot(-0.075, 4, "Z") if gap else tr((0, 0.183, FL - 0.012))
+
+
+class Card:
+    """The card on a string in the window. .o moves with it."""
+
+    def __init__(self, m):
+        e = self.root = H.empty("vi_card", None, (-0.62, 0.050, 2.075))
+        bx("vi_cardb", (0, 0, 0), (0.560, 0.005, 0.230), m["vi_sign"], e, 0.0015)
+        K.text("vi_cardt", "BACK IN", 0.082, m["vi_ink"], (0, -0.0045, 0.045), (PI / 2, 0, 0), e, 0.001)
+        K.text("vi_cardt", "10 MINUTES", 0.082, m["vi_ink"], (0, -0.0045, -0.052), (PI / 2, 0, 0), e, 0.001)
+        for s in (-1, 1):
+            D.tube("vi_string", [V3((s * 0.235, 0, 0.108)), V3((s * 0.12, 0.001, 0.19)), V3((0, 0, 0.262))], 0.0016, m["vi_seam"], e)
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+
+    def set(self, on=True, t=0.0):
+        show(self.obs, on)
+        self.root.rotation_euler = (0, 0.012 * S(0.9 * t) - 0.02, 0)
+
+
+class Across:
+    """The other side of the street: what we see from inside, and in the glass."""
+
+    def __init__(self, m, rng):
+        e = self.root = H.empty("vi_far")
+        bx("vi_road", (0, -5.85, -0.19), (60, 6.1, 0.10), m["vi_road"], e, 0.0)
+        bx("vi_walk2", (0, -10.0, -0.07), (60, 2.3, 0.12), m["mwalk"], e, 0.0), bx("vi_kerb2", (0, -8.86, -0.072), (60, 0.16, 0.14), m["mkerb"], e, 0.012)
+        for i in range(7):
+            MC.rowhouse(e, m, tr((-16.9 + 5.62 * i, -11.1, 0)) @ rot(PI, 4, "Z"), 5.62, (3, 4, 3, 3, 4, 3, 3)[i], i + 3, lit=("11",) if i in (2, 4) else ())
+        for s, x in ((-1, -1.68 - 2.81), (1, 3.05 + 2.81)):     # and next door on our side
+            MC.rowhouse(e, m, tr((x, 0.06, 0)), 5.62, 3, 12 + s, lit=())
+        self.lamp = MC.streetlight(e, m, (-2.35, -2.45, 0), -1, m["mglobe0"])
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set()
+
+    def set(self, on=True):
+        show(self.obs, on)
+
+
+# ---------------------------------------------------------------- the two of us
+def _kid(m, name, k, skin, hand, nail, iris, hair, coat, shoe, jean, puffs):
+    real = HA.KidHead
+
+    def head(nm, mm, par, *_):
+        HA.KidHead = real
+        return VA.Head(nm, dict(mm, sky=m[skin]), par, hair, "boy", iris, True)
+    HA.KidHead = head
+    try:
+        p = ME.Sam(dict(m, hood2=m[coat], bskin=m[hand], q_nail=m[nail], q_snk=m[shoe], q_sole=m[shoe], q_jean=m[jean]), name, k)
+    finally:
+        HA.KidHead = real
+    p.nm = name
+    for o in fam(p.g.root):
+        if o.name.startswith(("h_string", "h_cord", "h_knot", "h_pocket")):
+            bpy.data.objects.remove(o)
+    bpy.data.objects.remove(p.hd)
+    p.hd = bpy.data.objects.new(name + "_none", bpy.data.meshes.new("none"))
+    bpy.context.scene.collection.objects.link(p.hd)
+    p.hd.parent = p.g.root
+    p.n = p.j = 0
+    if puffs:
+        for s in (-1, 1):
+            MC.curls(p.h, m[hair], (s * 0.080, 0.040, 0.088), 0.048, 1500, 5 + s, name + "_puff")
+    for i, s in enumerate((1, -1)):                             # her right hand is the one on -X
+        old = p.g.hands[i]
+        for o in fam(old.root):
+            bpy.data.objects.remove(o)
+        if old in B.Hand.ALL:
+            B.Hand.ALL.remove(old)
+        q = p.g.hands[i] = Sign(f"{name}_hd{i}", m[hand], m[nail], s=s, size=1.06, knob=0.02, arm=0.0)
+        q.sign("hang")
+    p.stand = lambda *a, **kw: MC._sam_stand(p, *a, **kw)
+    return p
+
+
+COAT = ((1.300, 0.066, 0.060), (1.288, 0.100, 0.084), (1.262, 0.136, 0.104), (1.215, 0.163, 0.124), (1.130, 0.172, 0.138), (1.000, 0.176, 0.146), (0.860, 0.190, 0.160), (0.700, 0.212, 0.182), (0.560, 0.232, 0.202), (0.440, 0.246, 0.216))
+PUFF = ((1.300, 0.070, 0.064), (1.285, 0.112, 0.094), (1.255, 0.150, 0.118), (1.200, 0.180, 0.142), (1.100, 0.196, 0.164), (0.950, 0.202, 0.172), (0.800, 0.204, 0.172), (0.735, 0.190, 0.158))
+
+
+def _round(tab, a, z, folds=0.0, puff=0.0):
+    """A point on a coat, unscaled, in the figure's own frame: a = 0 is the front."""
+    t = np.array(tab[::-1])
+    f = K_PCHIP(t[:, 0], z, t[:, 1]), K_PCHIP(t[:, 0], z, t[:, 2])
+    w, d = (float(v) for v in f)
+    u = max(0.0, (0.90 - z) / 0.46)
+    q = 1 + folds * u * C(9 * a + 0.8 * S(2 * a)) + puff * (abs(S(PI * (z - 0.735) / 0.088)) ** 0.55 - 0.7)
+    x, y = S(a), -C(a)
+    return V3((math.copysign(abs(x) ** 0.92, x) * w * q, math.copysign(abs(y) ** 0.92, y) * d * q, z))
+
+
+def K_PCHIP(xs, x, ys):
+    """A smooth curve through points that does not overshoot."""
+    h, dl = np.diff(xs), np.diff(ys) / np.diff(xs)
+    m = np.zeros(len(xs))
+    for i in range(1, len(xs) - 1):
+        if dl[i - 1] * dl[i] > 0:
+            w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            m[i] = (w1 + w2) / (w1 / dl[i - 1] + w2 / dl[i])
+    m[0], m[-1] = dl[0], dl[-1]
+    i = min(len(xs) - 2, max(0, int(np.searchsorted(xs, x)) - 1))
+    t = (x - xs[i]) / h[i]
+    return (2 * t ** 3 - 3 * t ** 2 + 1) * ys[i] + (t ** 3 - 2 * t ** 2 + t) * h[i] * m[i] + (-2 * t ** 3 + 3 * t ** 2) * ys[i + 1] + (t ** 3 - t ** 2) * h[i] * m[i + 1]
+
+
+def _dress(p, m, key, tab, cuff, folds=0.0, puff=0.0, fat=1.0):
+    """Takes the hoodie off and puts a coat on in one piece, with sleeves that bend like cloth."""
+    g, nm = p.g, p.nm
+    for o in {q for a in g.arms for e in a for q in fam(e)} | set(fam(g.root)):
+        if o.name.startswith(("h_sleeve", "h_arm", "h_hoodie", "h_hoodneck", "h_hoodshell", "h_hoodrim")):
+            bpy.data.objects.remove(o)
+    rows = [[tuple(_round(tab, a, z, folds, puff)) for a in [2 * PI * i / 84 for i in range(84)]] for z in np.linspace(tab[0][0], tab[-1][0], 96 if puff else 56)]
+    D.loft(nm + "_coat", rows, m[key], g.root, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.008
+    p.sl = [Tube(f"{nm}_sl{i}", m[key], 34, 30) for i in range(2)]
+    p.cu = [Tube(f"{nm}_cu{i}", m[cuff], 8, 30) for i in range(2)]
+    stand = p.stand
+
+    def go(*a, **kw):
+        M = stand(*a, **kw)
+        R, k = M.to_3x3(), p.k
+        for i, s in enumerate((-1, 1)):
+            h = g.hands[i]
+            sh, el, Hm = g.arms[i][0].matrix_world.translation.copy(), g.arms[i][1].matrix_world.translation.copy(), h.root.matrix_world
+            wr = Hm @ V3((0, 0, -0.006))
+            wb = Hm @ V3((0, 0, -0.060))
+            inn = M @ V3((s * 0.100, 0.0, 1.236))
+            top = M @ V3((s * 0.146, 0.0, 1.238))
+            P = [inn, top, sh.lerp(el, 0.42) + R @ V3((s * 0.006 * k, 0, 0)), el, el.lerp(wb, 0.62), wb, wr]
+            q = (0.030, 0.052, 0.063, 0.063, 0.060, 0.057, 0.055, 0.053, 0.050, 0.046, 0.042, 0.040)
+            if puff:
+                q = tuple(v * 1.12 for v in q)
+            p.sl[i].set(P, [v * k * fat for v in q], None, None, 0.03 + 0.4 * puff, i)
+            c = D.bez(P, 33)
+            p.cu[i].set([c[29], c[31], c[32], c[33]], [v * k * fat for v in (0.0465, 0.0475, 0.0470, 0.0455)], None, None, 0.0)
+        return M
+    p.stand = go
+    old = p.hide
+
+    def gone():
+        old()
+        for q in (*p.sl, *p.cu):
+            q.set()
+    p.hide = gone
+    p.objs = lambda: [o for q in (g.root, g.head, p.neck, p.h.root, *[h.root for h in g.hands], *[e for a in g.arms for e in a], *getattr(g, "legs", [])) for o in fam(q) if o.type != "EMPTY"] + [q.o for q in (*p.sl, *p.cu)]
+
+
+def olive(m, k=0.70):
+    """My sister, eight: two puffs, an olive green coat, orange boots, lilac hearing aids, and her name on her backpack."""
+    p = _kid(m, "oli", k, "vi_skin", "vi_hand", "vi_nail", "vi_iris", "vi_hair", "vi_olive", "vi_boot", "vi_jean", True)
+    MC.boots(p, m, "vi_boot", 0.255), _dress(p, m, "vi_olive", COAT, "vi_orange", 0.035)
+    g, zs = p.g.root, p.g.zs
+    for z in (0.62, 0.78, 0.94, 1.09, 1.21):
+        c = _round(COAT, 0.0, z, 0.035)
+        lathe("oli_btn", [(0.0, 0.010), (0.013, 0.010), (0.0175, 0.006), (0.0175, -0.004)], m["vi_orange"], g, (0, 0, 0), 22, False).matrix_local = tr(c) @ rot(PI / 2 - 0.10, 4, "X")
+    D.tube("oli_seam", [_round(COAT, 0.075, z, 0.035) * 1.004 for z in np.linspace(1.27, 0.45, 40)], 0.0022, m["vi_olive"], g)
+    co = lathe("oli_coll", [(0.070, -0.030), (0.100, -0.034), (0.118, -0.022), (0.122, -0.002), (0.117, 0.018), (0.106, 0.034), (0.092, 0.043), (0.080, 0.042), (0.072, 0.030)], m["vi_orange"], g, (0, 0.002, zs + 0.004), 60, False)
+    co.scale = (1.06, 1.0, 1.0)
+    b = p.bag = H.empty("oli_bag", g, (0, 0.232, 1.005))
+    rows = []
+    for z, w, d in ((-0.172, 0.108, 0.050), (-0.166, 0.126, 0.066), (-0.140, 0.137, 0.076), (0.0, 0.140, 0.080), (0.090, 0.137, 0.076), (0.140, 0.120, 0.066), (0.168, 0.088, 0.048), (0.178, 0.050, 0.026)):
+        rows.append([(math.copysign(abs(C(a)) ** 0.62, C(a)) * w, math.copysign(abs(S(a)) ** 0.62, S(a)) * d, z) for a in [2 * PI * i / 56 for i in range(56)]])
+    D.loft("oli_bagb", rows, m["vi_bag"], b)
+    bx("oli_bagp", (0, 0.066, -0.060), (0.215, 0.050, 0.150), m["vi_bag"], b, 0.022), bx("oli_patch", (0, 0.0925, -0.052), (0.192, 0.005, 0.066), m["vi_thread"], b, 0.002)
+    K.text("oli_name", "OLIVE", 0.052, m["vi_olive"], (0, 0.0962, -0.052), (PI / 2, 0, PI), b, 0.0012)
+    D.tube("oli_loop", list(D.bez([V3((-0.030, -0.010, 0.170)), V3((-0.030, -0.010, 0.205)), V3((0.030, -0.010, 0.205)), V3((0.030, -0.010, 0.170))], 12)), 0.006, m["vi_bag"], b)
+    for s in (-1, 1):
+        A_ = lambda ang, z: _round(COAT, ang, z, 0.035) * V3((1, 1, 1))     # noqa: E731
+        q_ = [A_(s * (PI - 0.52), 1.130), A_(s * (PI - 0.56), 1.215), A_(s * (PI - 0.86), 1.262), V3((s * 0.108, 0.010, 1.290)), A_(s * 0.90, 1.262), A_(s * 0.62, 1.215), A_(s * 0.62, 1.120), A_(s * 0.80, 1.010), A_(s * 1.25, 0.930), A_(s * 1.75, 0.900), A_(s * 2.30, 0.890)]
+        rows = []
+        q_ = D.bez(q_, 70)
+        for i, c in enumerate(q_):
+            t = (q_[min(i + 1, 70)] - q_[max(i - 1, 0)]).normalized()
+            n_ = V3((c.x / 0.176 ** 2, c.y / 0.146 ** 2, 0.9 if c.z > 1.24 else 0.0)).normalized()
+            w_ = t.cross(n_).normalized() * 0.0165
+            rows.append([tuple(c + n_ * 0.010 - w_), tuple(c + n_ * 0.013), tuple(c + n_ * 0.010 + w_)])
+        D.loft("oli_strap", rows, m["vi_bag"], g, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.007
+    rows = []                                                   # an orange band where the hair begins
+    for i in range(97):
+        a = 2 * PI * i / 96
+        fr = V3((S(a), -C(a), 0.0))
+        d_ = (fr + V3((0, 0, 0.52 * C(a) + 0.16))).normalized()
+        c = V3(p.h.on(d_, 0.0))
+        rows.append([tuple(c + d_ * q + V3((0, 0, 1)) * u) for u, q in ((-0.0105, 0.001), (-0.0090, 0.0055), (0.0, 0.0085), (0.0090, 0.0055), (0.0105, 0.001))])
+    D.loft("oli_band", rows, m["vi_orange"], p.h.head, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.004
+    for s in (-1, 1):                                           # the hearing aids
+        P = D.bez([V3((s * 0.094, 0.030, -0.004)), V3((s * 0.096, 0.034, 0.018)), V3((s * 0.095, 0.022, 0.034)), V3((s * 0.092, 0.006, 0.030))], 14)
+        D.tube("oli_aid", list(P), 0.0062, m["vi_lilac"], p.h.head)
+        D.tube("oli_aidt", list(D.bez([V3((s * 0.092, 0.006, 0.030)), V3((s * 0.096, -0.008, 0.024)), V3((s * 0.094, -0.012, 0.004)), V3((s * 0.086, -0.008, -0.004))], 12)), 0.0018, m["vi_clear"], p.h.head)
+    p.hide()
+    return p
+
+
+def older(m, k=0.86):
+    """Me, eleven: a rust-red quilted jacket and a grey knitted cap."""
+    p = _kid(m, "old", k, "vi_skin", "vi_mine", "vi_mnail", "vi_iris", "vi_hair", "vi_rust", "vi_shoe", "vi_jean", False)
+    g, zs = p.g.root, p.g.zs
+    _dress(p, m, "vi_rust", PUFF, "vi_rustd", 0.0, 0.10, 1.02)
+    D.tube("old_zip", [_round(PUFF, 0.0, z, 0, 0.10) * 1.006 for z in np.linspace(1.28, 0.745, 60)], 0.0045, m["vi_rustd"], g)
+    lathe("old_coll", [(0.074, -0.034), (0.106, -0.034), (0.120, -0.010), (0.116, 0.020), (0.104, 0.046), (0.090, 0.050), (0.078, 0.036)], m["vi_rust"], g, (0, 0.002, zs + 0.004), 56, False)
+    prof = [(0.1015 * C(a) ** 0.72, 0.020 + 0.098 * S(a)) for a in np.linspace(0, PI / 2 - 0.02, 16)]
+    c = lathe("old_cap", prof, m["vi_knit"], p.h.head, (0, 0, 0), 72, False)
+    c.matrix_local = tr((0, 0.014, 0.022)) @ rot(-0.16, 4, "X") @ Matrix.Diagonal((1.02, 1.12, 1.0, 1))
+    c = lathe("old_capr", [(0.098, 0.004), (0.107, 0.004), (0.109, 0.020), (0.107, 0.042), (0.099, 0.044)], m["vi_knit"], p.h.head, (0, 0, 0), 72, False)
+    c.matrix_local = tr((0, 0.014, 0.022)) @ rot(-0.16, 4, "X") @ Matrix.Diagonal((1.02, 1.12, 1.0, 1))
+    p.hide()
+    return p
+
+
+# ---------------------------------------------------------------- hands in the right place
+def reader(x, letter_turn=0.0, z=HZ, y=HY, i=0):
+    """The matrix of a raised right hand whose palm looks at whoever reads it."""
+    return B.grip(V3((x, y, z)), V3((0.03 * S(5 * i), 0.06, 1)), V3((-S(letter_turn), -C(letter_turn), 0.05)))
+
+
+def touch(h, at, F, n):
+    """The matrix that puts the tip of the pointing finger of h at a place."""
+    M = B.grip(V3((0, 0, 0)), V3(F), V3(n))
+    return tr(V3(at) - M.to_3x3() @ (V3((h.s * 0.0285, 0.001, 0.086 + 0.070 * h.long - 0.004)) * h.size)) @ M
+
+
+class Reach:
+    """Five long arms from the gap in the floor. set(on, letters, twitch): twitch 0..1 = the little finger of the third one."""
+
+    def __init__(self, m):
+        self.q = [Long(m, f"vi_g{i}") for i in range(5)]
+
+    def set(self, on=True, word="OLIVE", t=0.0, twitch=0.0, turns=(0.10, -0.06, 0.05, 0.08, -0.08)):
+        for i, (g, l_) in enumerate(zip(self.q, word)):
+            if not on:
+                g.set()
+                continue
+            x = XS[i]
+            c, th = SHAPES[l_]
+            if i == 2 and twitch > 0:
+                a1, a2, a3, sp = c[3]
+                c = (*c[:3], (a1 + 0.30 * twitch, a2 + 0.62 * twitch, a3 + 0.35 * twitch, sp))
+            g.h.set(c, th)
+            dz = 0.012 * S(9 * i + 1) + 0.0016 * S(1.1 * t + 2 * i)
+            G = reader(x + 0.0020 * S(0.8 * t + 1.7 * i), turns[i], HZ + dz, HY + 0.012 * S(4 * i), i)
+            g.set(G, (x * 0.80 + 0.05, 0.185, -0.45), (x * 0.94 + (0.085 if i % 2 else -0.080), 0.200, 0.76 + 0.05 * S(7 * i)))
+
+    def objs(self):
+        return [o for g in self.q for o in g.objs()]
