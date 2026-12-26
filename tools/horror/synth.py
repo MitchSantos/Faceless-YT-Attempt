@@ -10970,11 +10970,391 @@ COATSET = dict(shard86=(shard86, 0.62), low86=(lambda: shard86(30.0, 2.2, True),
                egg86=(egg86, 0.6), kids86=(kids86, 0.6))
 
 
+# ---------------------------------------------------------------- EP87: the drop bears
+S87 = 0.21
+# (eighth, length, midi, force): six to the bar, twelve bars, somebody plays a guitar at a camp fire and is in no hurry
+TUNE87 = [(0, 1, 67, .8), (1, 1, 71, .6), (2, 2, 74, .9), (4, 1, 76, .7), (5, 1, 74, .5), (6, 2, 71, .8), (8, 1, 67, .5), (9, 3, 69, .8), (12, 1, 72, .8), (13, 1, 76, .6), (14, 2, 79, .9), (16, 1, 77, .7), (17, 1, 76, .5), (18, 4, 74, .8), (22, 2, 71, .5),
+          (24, 1, 69, .8), (25, 1, 72, .6), (26, 2, 74, .9), (28, 1, 78, .7), (29, 1, 74, .5), (30, 2, 76, .8), (32, 1, 72, .5), (33, 3, 67, .8), (36, 1, 71, .8), (37, 1, 70, .5), (38, 2, 71, .8), (40, 2, 74, .7), (42, 5, 67, .9),
+          (48, 1, 76, .8), (49, 1, 79, .6), (50, 2, 84, .9), (52, 2, 79, .7), (54, 1, 83, .8), (55, 1, 79, .6), (56, 3, 74, .8), (59, 1, 71, .5), (60, 1, 73, .8), (61, 1, 76, .6), (62, 2, 79, .9), (64, 2, 78, .7), (66, 5, 79, .9)]
+BASS87 = [(43, 55, 59), (38, 55, 59), (48, 55, 60), (43, 55, 59), (38, 54, 60), (48, 55, 60), (43, 55, 59), (43, 55, 59), (48, 55, 60), (47, 55, 59), (45, 55, 61), (43, 55, 59)]
+
+
+def gum87(secs=15.8):
+    """Twelve bars of 1.26 s from 0.02: a gut string guitar with a thumb for the bass."""
+    n = int(SR * secs)
+    x = np.zeros(n + 6 * SR)
+    r = np.random.default_rng(15900)
+    for i, (a, d, k, g) in enumerate(TUNE87):
+        put(x, _nylon(k, d * S87 + 0.9, g, 15901 + i), 0.02 + a * S87 + (r.uniform(-0.009, 0.009) if a else 0), 0.50)
+    for i, (lo, m1, m2) in enumerate(BASS87):
+        for h, k, g in ((0, lo, 1.0), (2, m1, 0.50), (3, m2, 0.42), (4, m1, 0.50)):
+            at = 0.02 + (6 * i + h) * S87 + r.uniform(0, 0.008)
+            if at < secs - 0.2:
+                put(x, _nylon(k, 1.1, 0.8, 15960 + 4 * i + h), at, 0.42 * g)
+    return room(np.tanh(1.1 * x[:n]), 0.8, 5000, 0.14, 16010)[:n]
+
+
+def low87(secs=32.0):
+    """The same tune when somebody is sitting above it: one low string, minor, very slow; bars of 2.646 s."""
+    n = int(SR * secs)
+    x = np.zeros(n + 6 * SR)
+    q = S87 * 2.1
+    flat = {71: 70, 76: 75, 83: 82, 78: 77, 69: 68}
+    for i, (a, d, k, g) in enumerate(TUNE87):
+        put(x, _pizz78(flat.get(k, k) - 24, g, 16020 + i), 0.02 + a * q, 0.75)
+    for i in range(12):                                         # and one that is bowed, far down
+        m = int(SR * 2.9)
+        t = np.arange(m) / SR
+        f = 440 * 2 ** ((BASS87[i][0] - 12 - 69) / 12)
+        y = sum(np.sin(2 * PI * f * h * t + h) / h ** 1.3 for h in range(1, 9)) * (0.8 + 0.2 * np.sin(2 * PI * 4.3 * t))
+        put(x, y * np.minimum(1, t / 0.8) * np.clip((2.85 - t) / 0.7, 0, 1), 0.02 + i * 6 * q, 0.055)
+    return room(np.tanh(1.1 * x[:n]), 3.2, 2600, 0.5, 16080)[:n]
+
+
+def bush87(secs=14.0):
+    """A gum forest at night: leaves far up, crickets, and two frogs that sound like a plucked banjo. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        x = _leaves_(r, n, 1500, 6000) * 0.35 + band(r.normal(size=n), 90, 420) * 0.35 * _gust(r, n, 0.4)
+        q = np.random.default_rng(16090)
+        for hz, rate, g in ((4180, 21, 0.10), (3620, 13, 0.07)):
+            x += _chirr(q, secs + 1.0, hz, rate)[:n] * g
+        for at, f, g in ((1.3, 172, 0.5), (1.95, 158, 0.42), (5.2, 172, 0.45), (6.0, 158, 0.40), (6.7, 158, 0.3), (9.8, 172, 0.5), (11.9, 158, 0.42)):
+            y = modes([(f, 1.0, 9), (f * 2.02, 0.7, 12), (f * 3.05, 0.5, 17), (f * 4.1, 0.3, 24)], 0.45, 1.0, 0.05, int(at * 10) + 16100)
+            put(x, y, at + r.uniform(0, 0.002), g * 0.34)
+        return loop(x, 1.0)
+    return wide(one, (16110, 16111))
+
+
+def _fork87(seed, hz=1.0, force=1.0, secs=1.6):
+    """A steel fork is touched: thin, clear, it goes on for a while."""
+    r = np.random.default_rng(seed)
+    f = 1865 * hz * r.uniform(0.985, 1.015)
+    return modes([(f, 1.0, 4.2), (f * 1.004, 0.6, 4.4), (f * 2.41, 0.6, 7), (f * 3.93, 0.35, 11), (f * 0.38, 0.35, 16)], secs, force, 0.15, seed)
+
+
+def ting87(secs=1.8):
+    r = np.random.default_rng(16120)
+    x = np.zeros(int(SR * secs))
+    put(x, _fork87(16121, 1.0), 0.02, 0.5)
+    return room(x, 0.9, 7000, 0.2, 16122)[:len(x)]
+
+
+def forks87(secs=1.8):
+    """Four forks in a fist."""
+    r = np.random.default_rng(16130)
+    x = np.zeros(int(SR * (secs + 1.5)))
+    for i in range(11):
+        put(x, _fork87(16131 + i, r.uniform(0.8, 1.35), r.uniform(0.3, 1.0), 0.9), 0.02 + 0.055 * i + r.uniform(0, 0.03), 0.30)
+    return room(x[:int(SR * secs)], 0.7, 7000, 0.15, 16145)[:int(SR * secs)]
+
+
+def tuck87(secs=1.1):
+    """A fork goes behind a hat band."""
+    r = np.random.default_rng(16150)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 500, 3600) * np.clip(t / 0.04, 0, 1) * np.clip((0.30 - t) / 0.14, 0, 1) * 1.5
+    put(x, _wood(r, 0.6, 0.8, 0.15), 0.27, 0.35)
+    put(x, _fork87(16151, 0.92, 0.8, 0.8), 0.28, 0.32)
+    return room(x, 0.6, 6000, 0.12, 16152)[:n]
+
+
+def smear87(secs=1.6):
+    """Something thick and black on skin."""
+    r = np.random.default_rng(16160)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.clip(np.sin(2 * PI * 1.43 * t), 0, 1) ** 0.7 * np.clip((secs - 0.1 - t) / 0.2, 0, 1)
+    x = band(r.normal(size=n), 250, 1700) * e * 2.0
+    for i in range(26):
+        at = r.uniform(0.05, secs - 0.35)
+        put(x, _drop(16161 + i, r.uniform(500, 1100), 0.3), at, 0.18 * float(e[int(at * SR)]))
+    return room(x, 0.5, 4200, 0.08, 16190)[:n]
+
+
+def click87(secs=0.6):
+    """The switch of a torch."""
+    r = np.random.default_rng(16200)
+    x = np.zeros(int(SR * secs))
+    for at, g in ((0.02, 1.0), (0.055, 0.6)):
+        put(x, modes([(1650, 1.0, 85), (3900, 0.7, 120), (720, 0.5, 70)], 0.12, 1.0, 0.7, int(at * 1000) + 16201), at, 0.6 * g)
+    return room(x, 0.5, 6000, 0.12, 16203)[:len(x)]
+
+
+def sizzle87(secs=6.0):
+    """Fat drips into a fire. Loop."""
+    def one(r):
+        n = int(SR * (secs + 0.8))
+        x = band(r.normal(size=n), 3200, 11000) * 0.30 * (0.7 + 0.3 * np.abs(band(r.normal(size=n), 2, 9)) * 4)
+        for _ in range(150):
+            at, d = r.uniform(0, secs), r.uniform(0.004, 0.03)
+            k = int(SR * 0.12)
+            put(x, band(r.normal(size=k), 1800, 9000) * np.exp(-np.arange(k) / SR / d), at, r.uniform(0.2, 1.0))
+        return loop(x, 0.8)
+    return wide(one, (16210, 16211))
+
+
+def snore87(secs=4.4):
+    """Something small and round is asleep in a tree: in with a rattle, out with a whistle."""
+    r = np.random.default_rng(16220)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for a in (0.05, 2.25):
+        e = np.clip((t - a) / 0.25, 0, 1) * np.clip((a + 1.05 - t) / 0.25, 0, 1)
+        f = 62 + 14 * np.clip((t - a) / 1.0, 0, 1)
+        p = np.cumsum(f) / SR
+        g = np.exp(-((p % 1.0) * 5.0))
+        x += band(r.normal(size=n), 180, 1500) * g * e * 2.6 + band(g * e, 60, 700) * 1.1
+        o = np.clip((t - a - 1.15) / 0.12, 0, 1) * np.clip((a + 1.95 - t) / 0.45, 0, 1)
+        h = np.cumsum(1050 - 380 * np.clip((t - a - 1.15) / 0.8, 0, 1)) / SR
+        x += (np.sin(2 * PI * h) * 0.20 + band(r.normal(size=n), 700, 2600) * 0.35) * o
+    return room(x, 1.2, 4200, 0.18, 16221)[:n]
+
+
+def blink87(secs=1.2):
+    """An eye opens that should not: one wet tick, and a note that slides up."""
+    r = np.random.default_rng(16230)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = 420 + 330 * np.clip((t - 0.05) / 0.16, 0, 1) ** 0.6
+    x = np.sin(2 * PI * np.cumsum(f) / SR) * np.clip((t - 0.03) / 0.02, 0, 1) * np.exp(-np.clip(t - 0.05, 0, None) * 5.5) * 0.45
+    x += np.sin(2 * PI * np.cumsum(f * 1.498) / SR) * np.clip((t - 0.03) / 0.02, 0, 1) * np.exp(-np.clip(t - 0.05, 0, None) * 7) * 0.20
+    put(x, _drop(16231, 1500, 0.2), 0.02, 0.35)
+    return room(x, 1.8, 5000, 0.35, 16232)[:n]
+
+
+def crack87(secs=2.6):
+    """Something heavy lands on a branch: the wood cracks, bends, complains; leaves come down."""
+    r = np.random.default_rng(16240)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    put(x, _press85(_wood(r, 1.0, 0.75, 0.35), 0.75), 0.03, 0.95)
+    for i in range(16):
+        put(x, _wood(r, r.uniform(0.3, 1.0), r.uniform(0.9, 1.7), 0.12), 0.035 + r.exponential(0.07), 0.42)
+    put(x, _thud(r, 1.0, 0.5), 0.03, 0.9)
+    put(x, _creak(r, 1.3, 120), 0.28, 0.75)
+    x = x[:n] + _leaves_(r, n, 1800, 9000) * np.clip(t / 0.05, 0, 1) * np.exp(-t * 1.5) * 1.3
+    return room(x, 1.3, 5200, 0.20, 16241)[:n]
+
+
+def land87(secs=2.2):
+    """It meets the ground: fur, a lot of it, and dry leaves."""
+    r = np.random.default_rng(16250)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    put(x, _thud(r, 1.0, 0.7), 0.02, 1.6)
+    put(x, _thud(r, 0.7, 0.4), 0.27, 0.6)
+    x = x[:n] + band(r.normal(size=n), 60, 380) * np.exp(-np.clip(t - 0.02, 0, None) * 12) * (t > 0.02) * 3.0
+    x += _leaves_(r, n, 1600, 8000) * (t > 0.03) * np.exp(-np.clip(t - 0.03, 0, None) * 2.6) * 1.6
+    return room(x, 0.8, 4200, 0.16, 16251)[:n]
+
+
+def poke87(secs=1.9):
+    """Four prongs from below, and the fork keeps shaking: ting, dooong."""
+    r = np.random.default_rng(16260)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    put(x, _fork87(16261, 0.9, 1.0, 1.6), 0.02, 0.55)
+    put(x, _squash(r, 0.12, 1.0), 0.02, 0.7)
+    f = 96 + 60 * np.exp(-t * 6)
+    p = np.cumsum(f) / SR
+    y = np.sign(np.sin(2 * PI * p)) * 0.5 + np.sin(2 * PI * p)
+    x = x[:n] + band(y, 80, 2600) * np.clip((t - 0.03) / 0.01, 0, 1) * np.exp(-np.clip(t - 0.03, 0, None) * 3.4) * 0.40
+    return room(x, 0.7, 5200, 0.14, 16262)[:n]
+
+
+def fall87(secs=1.3):
+    """Something big comes down fast."""
+    r = np.random.default_rng(16270)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    k = np.clip(t / 0.9, 0, 1)
+    x = band(r.normal(size=n), 160, 900) * k ** 2 * 1.5 + band(r.normal(size=n), 900, 3800) * k ** 3 * 0.9
+    e = np.clip((1.05 - t) / 0.12, 0, 1)
+    p = np.cumsum(620 - 330 * k) / SR
+    return room((x + np.sin(2 * PI * p) * 0.20 * k) * e, 0.6, 5200, 0.12, 16271)[:n]
+
+
+def rain87(secs=2.0):
+    """Eyes open everywhere, and then they all let go."""
+    def one(r):
+        n = int(SR * secs)
+        t = np.arange(n) / SR
+        x = np.zeros(n + SR)
+        for i in range(22):
+            put(x, _drop(16281 + i, r.uniform(1100, 2300), 0.2), 0.05 + 0.028 * i, 0.22)
+        for i, a in enumerate((0.42, 0.50, 0.56, 0.62, 0.88)):
+            put(x, _wood(r, 0.8, r.uniform(0.7, 1.3), 0.25), a, 0.55)
+            m = int(SR * 1.1)
+            v = np.arange(m) / SR
+            put(x, band(r.normal(size=m), 200, 2600) * np.clip(v / 0.9, 0, 1) ** 2 * np.clip((1.05 - v) / 0.1, 0, 1), a, 1.0)
+        return np.tanh(x[:n] * 1.2) * np.clip((secs - t) / 0.12, 0, 1)
+    return wide(one, (16310, 16311))
+
+
+def climb87(secs=2.6):
+    """Claws let go of bark and take hold again a little lower."""
+    r = np.random.default_rng(16320)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    at = 0.05
+    i = 0
+    while at < secs - 0.35:
+        k = int(SR * 0.22)
+        v = np.arange(k) / SR
+        put(x, band(r.normal(size=k), 900, 5200) * np.clip(v / 0.02, 0, 1) * np.exp(-v * 13) * (0.5 + 0.5 * np.sign(np.sin(2 * PI * 62 * v))), at, 1.1)
+        put(x, _wood(r, 0.8, r.uniform(0.6, 0.9), 0.14), at + 0.20, 0.45)
+        at += 0.30 + 0.03 * (i % 2)
+        i += 1
+    return room(x[:n], 0.7, 5000, 0.14, 16321)[:n]
+
+
+def hop87(secs=1.2):
+    """Two soft feet, then it sits."""
+    r = np.random.default_rng(16330)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g in ((0.03, 0.6), (0.50, 1.0)):
+        put(x, _thud(r, g, 0.3), at, 1.1)
+        k = int(SR * 0.3)
+        v = np.arange(k) / SR
+        put(x, _leaves_(r, k, 1600, 8000) * np.exp(-v * 11), at, 1.3 * g)
+    return room(x[:n], 0.6, 4600, 0.12, 16331)[:n]
+
+
+def cute87(secs=3.2):
+    """The noise a heart makes: a music box, all the way up."""
+    n = int(SR * secs)
+    x = np.zeros(n + 3 * SR)
+    for i, k in enumerate((79, 83, 86, 91, 95, 98)):
+        put(x, _shard86(k, 1.6, 0.9, 16340 + i), 0.02 + 0.095 * i, 0.42)
+    t = np.arange(n) / SR
+    c = sum(np.sin(2 * PI * 440 * 2 ** ((k - 69) / 12) * d * t + k) for k in (67, 71, 74, 79) for d in (0.997, 1.003)) * 0.045
+    x = x[:n] + c * np.clip(t / 0.7, 0, 1) * np.clip((secs - 0.1 - t) / 1.2, 0, 1)
+    return room(x, 1.8, 6500, 0.35, 16350)[:n]
+
+
+def snap87(secs=1.0):
+    """Two round pupils become two lines."""
+    r = np.random.default_rng(16360)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    put(x, modes([(2900, 0.8, 18), (4310, 0.6, 24), (6120, 0.4, 30)], 0.6, 1.0, 0.5, 16361), 0.03, 0.45)
+    x += band(r.normal(size=n), 2600, 9000) * np.clip(t / 0.03, 0, 1) * np.exp(-t * 26) * 0.9
+    return room(x, 1.2, 7000, 0.3, 16362)[:n]
+
+
+def grin87(secs=2.3):
+    """A smile gets wider, and wider, and there is still more of it."""
+    r = np.random.default_rng(16370)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    k = np.clip(t / (secs - 0.3), 0, 1)
+    x = np.zeros(n + SR)
+    at = 0.05
+    while at < secs - 0.35:                                     # tooth after tooth
+        put(x, _claw83_(r, 0.5 + 0.5 * at / secs), at, 0.55)
+        at += 0.17 - 0.09 * at / secs
+    x = x[:n]
+    f = 70 + 95 * k ** 1.5                                      # skin that is stretched like a balloon
+    p = np.cumsum(f) / SR
+    x += band((p % 1.0 - 0.5) * 2, 300, 2400) * (0.10 + 0.34 * k) * np.clip((secs - 0.05 - t) / 0.12, 0, 1)
+    for m in (43, 44, 49, 50, 55, 56):
+        w = 440 * 2 ** ((m + 7 * k ** 2 - 69) / 12)
+        q = np.cumsum(w) / SR
+        x += sum(np.sin(2 * PI * q * h + m) / h for h in (1, 2, 3)) * 0.05 * k ** 1.3 * np.clip((secs - 0.05 - t) / 0.12, 0, 1)
+    return room(np.tanh(1.3 * x), 0.7, 5200, 0.12, 16371)[:n]
+
+
+def _claw83_(r, g):
+    return modes([(1900 * r.uniform(0.9, 1.15), 1.0, 60), (3300 * r.uniform(0.9, 1.1), 0.6, 80), (820, 0.5, 55)], 0.14, g, 0.6, int(r.integers(1 << 30)))
+
+
+def proud87(secs=2.4):
+    """It is very pleased with itself: a breath through the nose, a paw on the chest, and two bars for a very small brass band."""
+    r = np.random.default_rng(16380)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + 2 * SR)
+    x[:n] += band(r.normal(size=n), 500, 2600) * np.clip(t / 0.10, 0, 1) * np.clip((0.55 - t) / 0.3, 0, 1) * 0.55
+    put(x, _thud(r, 0.6, 0.25), 0.52, 0.9)
+    for i, (at, k, d) in enumerate(((0.75, 67, 0.16), (0.93, 67, 0.10), (1.05, 71, 0.16), (1.25, 74, 0.75))):
+        m = int(SR * (d + 0.25))
+        v = np.arange(m) / SR
+        f = 440 * 2 ** ((k - 69) / 12)
+        e = np.clip(v / 0.025, 0, 1) * np.clip((d + 0.12 - v) / 0.10, 0, 1)
+        y = sum(np.sin(2 * PI * f * h * v + 0.02 * np.sin(2 * PI * 5.5 * v)) * np.exp(-h * (0.55 - 0.18 * e)) for h in range(1, 10))
+        put(x, y * e, at, 0.30)
+    return room(x[:n], 0.7, 4800, 0.16, 16381)[:n]
+
+
+def growl87(secs=1.6):
+    """The most dangerous growl it has got. It is not very big."""
+    r = np.random.default_rng(16390)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = 205 + 60 * np.sin(PI * np.clip(t / 1.2, 0, 1)) + 6 * np.sin(2 * PI * 7 * t)
+    p = np.cumsum(f) / SR
+    y = sum(np.sin(2 * PI * p * h) / h ** 0.8 for h in range(1, 14))
+    rr = 0.45 + 0.55 * np.clip(np.sin(2 * PI * np.cumsum(27 + 3 * np.sin(2 * PI * 1.3 * t)) / SR), 0, 1)
+    e = np.clip(t / 0.05, 0, 1) * np.clip((1.12 - t) / 0.25, 0, 1)
+    y = band(y, 420, 3400) * 0.8 + band(y, 1100, 1900) * 0.9
+    x = (y * rr * 0.30 + band(r.normal(size=n), 900, 3800) * rr * 0.55) * e
+    k = np.clip(t - 1.12, 0, None)                              # and a squeak at the end
+    x += np.sin(2 * PI * np.cumsum(780 + 900 * k) / SR) * (t > 1.12) * np.exp(-k * 22) * 0.35
+    return room(x, 0.6, 5600, 0.12, 16391)[:n]
+
+
+def can87(secs=1.6):
+    """A fork goes round in a tin of beans."""
+    r = np.random.default_rng(16400)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g in ((0.03, 1.0), (0.30, 0.5), (0.62, 0.8), (0.95, 0.5)):
+        put(x, modes([(1240, 1.0, 28), (2210, 0.7, 36), (3680, 0.4, 44), (610, 0.5, 30)], 0.3, g, 0.3, int(at * 100) + 16401), at, 0.5)
+        put(x, _squash(r, 0.16, 0.6), at + 0.05, 0.35)
+    return room(x[:n], 0.5, 5600, 0.10, 16405)[:n]
+
+
+def table87(secs=9.0):
+    """Dinner. Nobody says anything. A clock, the lamp, a fork on a plate. Loop."""
+    def one(r):
+        n = int(SR * (secs + 0.8))
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 70, 300) * 0.35 + 0.05 * np.sin(2 * PI * 120 * t)
+        for i in range(int(secs)):
+            put(x, _wood(np.random.default_rng(16410 + i % 2), 0.7, 1.5 - 0.3 * (i % 2), 0.08), 0.4 + i, 0.20)
+        return loop(x, 0.8)
+    return wide(one, (16420, 16421))
+
+
+def ceil87(secs=2.0):
+    """Upstairs something heavy puts down one foot."""
+    r = np.random.default_rng(16430)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _thud(r, 1.0, 0.5), 0.03, 1.3)
+    put(x, _creak(r, 1.0, 150), 0.16, 0.9)
+    put(x, _wood(r, 0.8, 0.6, 0.2), 0.04, 0.5)
+    return room(x[:n], 0.8, 1900, 0.20, 16431)[:n]
+
+
+BEARSET = dict(gum87=(gum87, 0.62), low87=(low87, 0.62), bush87=(bush87, 0.5), ting87=(ting87, 0.6), forks87=(forks87, 0.6), tuck87=(tuck87, 0.6), smear87=(smear87, 0.6), click87=(click87, 0.6), sizzle87=(sizzle87, 0.5), snore87=(snore87, 0.6),
+               blink87=(blink87, 0.6), crack87=(crack87, 0.85), land87=(land87, 0.85), poke87=(poke87, 0.75), fall87=(fall87, 0.7), rain87=(rain87, 0.8), climb87=(climb87, 0.6), hop87=(hop87, 0.7), cute87=(cute87, 0.6), snap87=(snap87, 0.6),
+               grin87=(grin87, 0.8), proud87=(proud87, 0.6), growl87=(growl87, 0.7), can87=(can87, 0.55), table87=(table87, 0.5), ceil87=(ceil87, 0.7))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

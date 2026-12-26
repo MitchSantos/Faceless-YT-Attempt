@@ -58,7 +58,7 @@ def path(t, *keys):
 # ---------------------------------------------------------------- who is where
 def row_y(T, t, i):
     """The walk: number i in the row (0 the guide, 5 Dad), towards -Y."""
-    return 1.35 + 0.95 * i - 0.98 * (t - T("d1"))
+    return 0.55 + 0.95 * i - 0.98 * (t - T("d1"))
 
 
 def dad_y(T, t):
@@ -78,7 +78,7 @@ def bend(T, t):
 
 def drop_(T, t):
     """The first one: place, how far it has turned over, and whether it lies there already."""
-    a, hit = T("fell") - 0.52, T("fell") + 0.02                  # it lets go; it meets the fork
+    a, hit = T("fell") - 0.40, T("fell") + 0.02                  # it lets go; it meets the fork
     z0 = 2.98
     if t < a:
         return (0.0, 0.18, z0), 0.0, 0
@@ -86,18 +86,18 @@ def drop_(T, t):
     if t < hit:
         return (0.02, 0.16 - 0.05 * u, z0 - 4.9 * u * u), 0.7 * u, 0
     h = hit - a
-    z1, v = z0 - 4.9 * h * h, 0.6                                # it bounces off the points, sideways
+    z1, v = z0 - 4.9 * h * h, 1.6                                # it bounces off the points, sideways
     q = t - hit
     z = z1 + v * q - 4.9 * q * q
     land = (v + math.sqrt(v * v + 4 * 4.9 * (z1 - 0.02))) / 9.8
     k = min(1.0, q / land)
-    return (0.02 + 0.80 * k, 0.13 - 0.42 * k, max(0.02, z) if q < land else 0.02), 0.7 * h + 5.6 * k, 1 if q >= land else 0
+    return (0.02 + 0.96 * k ** 0.80, 0.13 - 0.42 * k, max(0.02, z) if q < land else 0.02), 0.7 * h + (2 * math.pi - 0.7 * h) * k, 1 if q >= land else 0
 
 
 def landed(T):
-    a, hit = T("fell") - 0.52, T("fell") + 0.02
+    a, hit = T("fell") - 0.40, T("fell") + 0.02
     z1 = 2.98 - 4.9 * (hit - a) ** 2
-    return hit + (0.6 + math.sqrt(0.36 + 19.6 * (z1 - 0.02))) / 9.8
+    return hit + (1.6 + math.sqrt(2.56 + 19.6 * (z1 - 0.02))) / 9.8
 
 
 def leap(T, t):
@@ -132,12 +132,12 @@ def _camera():
 
     def before(t):                                              # in front of Dad, going backwards
         y = dad_y(T, t)
-        return (0.16, y - 2.05, 1.50), (0.02, y, 1.72), 38
+        return (0.16, y - 2.05, 1.50), (0.02, y, 1.54), 45
 
     def falls(t):
         (x, y, z), _, _ = drop_(T, t)
         k = ease(t, T("fell") - 0.35, landed(T) + 0.1)
-        return (0.28, -4.05, 1.30 - 0.25 * k), (0.12 + 0.16 * k, 0.0, 1.78 - 0.50 * k), 28
+        return (0.28, -4.15, 1.30 - 0.25 * k), (0.14 + 0.18 * k, 0.0, 1.78 - 0.50 * k), 27
 
     def climbs(t):
         z = climb_z(T, t)
@@ -145,50 +145,50 @@ def _camera():
     C_, R_, X_ = CX, RX, TX
     sx, sy = M.SIGN[0], M.SIGN[1]
     A = {
-        "hook": (("0", (0.10, GY - 1.72, 1.50), (0.02, GY, 1.86), 44), ("1", (0.08, GY - 1.55, 1.52), (0.02, GY, 1.88), 45)),
-        "loop": (("0", (0.09, GY - 1.72, 1.44), (0.02, GY, 1.78), 45), ("1", (0.10, GY - 1.62, 1.44), (0.02, GY, 1.80), 44)),
-        "doubt": (("0", (0.16, -5.35, 1.40), (0.06, -6.98, 1.52), 34), ("1", (0.12, -5.50, 1.38), (0.08, -6.98, 1.50), 35)),
+        "hook": (("0", (0.10, GY - 1.70, 1.42), (0.02, GY, 1.57), 52), ("1", (0.08, GY - 1.52, 1.44), (0.02, GY, 1.60), 53)),
+        "loop": (("0", (0.09, GY - 1.60, 1.40), (0.02, GY, 1.53), 52), ("1", (0.10, GY - 1.70, 1.42), (0.02, GY, 1.54), 52)),
+        "doubt": (("0", (0.14, -4.80, 1.32), (0.03, -6.98, 1.24), 40), ("1", (0.10, -4.98, 1.30), (0.05, -6.98, 1.25), 41)),
         "gives": (("0", (0.10, GY - 1.28, 1.34), (0.01, GY, 1.46), 34), ("1", (0.10, GY - 1.16, 1.33), (0.01, GY, 1.46), 35)),
-        "brim": (("0", (-0.30, GY - 1.30, 1.74), (-0.03, GY, 1.88), 45), ("1", (-0.26, GY - 1.20, 1.75), (-0.03, GY, 1.89), 47)),
-        "points": (("0", (0.20, -5.78, 1.16), (0.32, -6.92, 1.22), 46), ("1", (0.22, -5.90, 1.17), (0.33, -6.92, 1.26), 48)),
-        "ears": (("0", (-1.42, -6.88, 1.80), (-0.28, -7.02, 1.76), 50), ("1", (-1.32, -6.72, 1.80), (-0.28, -7.02, 1.76), 52)),
-        "dont": (("0", (0.24, GY - 1.46, 1.62), (0.02, GY, 1.84), 42), ("1", (0.20, GY - 1.26, 1.64), (0.02, GY, 1.86), 44)),
-        "allup": (("0", (0.0, -5.60, 3.85), (-0.05, -7.20, 1.50), 30), ("1", (0.0, -5.55, 4.10), (-0.05, -7.20, 1.50), 30)),
-        "sign": (("0", (sx + 0.42, sy - 1.95, 1.72), (sx, sy, 1.70), 44), ("ever2" if False else "sits+0.3", (sx + 0.40, sy - 1.85, 1.62), (sx, sy, 1.58), 45), ("cute1", (sx + 0.36, sy - 1.50, 1.12), (sx + 0.02, sy, 1.08), 47), ("1", (sx + 0.34, sy - 1.05, 1.06), (sx + 0.06, sy, 1.06), 47)),
-        "camp": (("0", (C_ - 0.05, -2.35, 1.02), (C_ + 0.06, 0.95, 1.28), 33), ("1", (C_ - 0.02, -2.15, 1.04), (C_ + 0.06, 0.95, 1.28), 34)),
-        "sizzle": (("0", (C_ - 0.10, -1.30, 0.86), (C_ + 0.03, 0.10, 0.74), 40), ("1", (C_ - 0.04, -1.16, 0.88), (C_ + 0.03, 0.10, 0.75), 42)),
+        "brim": (("0", (-0.30, GY - 1.32, 1.62), (-0.06, GY, 1.67), 45), ("1", (-0.26, GY - 1.22, 1.63), (-0.05, GY, 1.69), 46)),
+        "points": (("0", (0.20, -5.70, 1.16), (0.28, -6.92, 1.17), 41), ("1", (0.22, -5.84, 1.16), (0.30, -6.92, 1.17), 43)),
+        "ears": (("0", (-1.50, -7.02, 1.66), (-0.26, -7.02, 1.64), 50), ("1", (-1.36, -7.10, 1.64), (-0.26, -7.02, 1.62), 53)),
+        "dont": (("0", (0.16, GY - 1.50, 1.56), (-0.03, GY, 1.62), 39), ("1", (0.12, GY - 1.28, 1.58), (-0.03, GY, 1.65), 40)),
+        "allup": (("0", (0.0, -5.60, 3.75), (-0.05, -7.25, 1.30), 36), ("1", (0.0, -5.55, 4.00), (-0.05, -7.25, 1.30), 36)),
+        "sign": (("0", (sx + 0.34, sy - 2.10, 1.60), (sx, sy, 1.55), 36), ("sits+0.3", (sx + 0.30, sy - 2.00, 1.50), (sx, sy, 1.42), 37), ("cute1", (sx + 0.20, sy - 1.62, 1.12), (sx - 0.02, sy, 1.02), 39), ("1", (sx + 0.14, sy - 1.40, 1.08), (sx - 0.06, sy, 1.00), 42)),
+        "camp": (("0", (C_ - 0.05, -2.30, 1.02), (C_ + 0.02, 0.95, 0.98), 33), ("1", (C_ - 0.02, -2.05, 1.04), (C_ + 0.06, 0.95, 1.00), 34)),
+        "sizzle": (("0", (C_ - 1.02, -0.92, 0.90), (C_ + 0.06, 0.20, 0.82), 34), ("1", (C_ - 0.92, -0.80, 0.90), (C_ + 0.05, 0.20, 0.82), 36)),
         "sleep": (("0", (X_ - 0.55, -2.75, 1.00), (X_ + 0.02, 0, 0.62), 36), ("four", (X_ - 0.30, -1.75, 0.92), (X_ + 0.0, -0.06, 0.74), 44), ("1", (X_ - 0.26, -1.55, 0.90), (X_ + 0.0, -0.06, 0.76), 46)),
-        "row": (("0", (0.98, -2.05, 1.62), (-0.10, 1.2, 1.80), 27), ("1", (0.98, -2.05, 1.62), (-0.10, 1.2, 1.80), 28)),
+        "row": (("0", (1.22, -2.75, 1.66), (-0.36, 1.0, 1.66), 33), ("1", (1.22, -2.75, 1.66), (-0.36, 1.0, 1.66), 34)),
         "bare": follow("dad2-0.42", "d2-0.80", before),
         "crack": (("0", (0.35, -3.35, 0.92), (0.05, 0.1, 1.95), 23), ("crack-0.05", (0.35, -3.35, 0.90), (0.05, 0.1, 2.10), 23), ("1", (0.32, -3.05, 0.88), (0.05, 0.1, 2.35), 24)),
-        "eyes": (("0", (0.42, -1.95, 1.75), (0.02, 0.15, 3.18), 40), ("1", (0.38, -1.75, 1.78), (0.02, 0.15, 3.16), 44)),
+        "eyes": (("0", (0.30, -1.95, 1.75), (0.0, 0.15, 3.36), 46), ("1", (0.26, -1.80, 1.78), (0.0, 0.15, 3.36), 52)),
         "ask1": (("0", (0.0, -4.55, 1.42), (0, 0, 2.02), 30), ("c1", (0.0, -4.45, 1.42), (0, 0, 2.02), 30)),
         "ask1b": (("0", (0.0, -4.45, 1.42), (0, 0, 2.02), 30),),
         "shout": (("0", (-0.18, -0.72, 1.06), (0.12, SHY, 1.18), 34), ("1", (-0.14, -0.98, 1.08), (0.12, SHY, 1.20), 36)),
-        "looked": (("0", (0.10, 0.55, 3.75), (-0.02, -2.45, 1.30), 25), ("1", (0.10, 0.75, 4.05), (-0.02, -2.45, 1.30), 25)),
+        "looked": (("0", (0.62, -0.62, 3.20), (0.0, -3.00, 1.20), 33), ("1", (0.66, -0.52, 3.40), (0.0, -3.00, 1.22), 33)),
         "rain": (("0", (0.0, -2.60, 1.35), (0.05, 0.0, 5.2), 21), ("1", (0.0, -2.60, 1.35), (0.05, -0.8, 5.4), 20)),
-        "pull": (("0", (0.0, SHY + 1.22, 1.12), (0.12, SHY, 1.26), 44), ("1", (0.02, SHY + 1.08, 1.12), (0.12, SHY, 1.27), 45)),
-        "jump": (("0", (2.12, -2.55, 1.05), (0.02, -0.62, 1.25), 27), ("jumped+0.45", (1.96, -2.30, 1.35), (0.05, -0.22, 1.72), 30), ("1", (1.86, -2.25, 1.40), (0.05, -0.12, 1.70), 32)),
+        "pull": (("0", (0.0, SHY + 1.26, 1.12), (0.09, SHY, 1.22), 40), ("1", (0.02, SHY + 1.12, 1.12), (0.09, SHY, 1.24), 40)),
+        "jump": (("0", (-2.42, -0.62, 1.20), (0.0, -0.62, 1.32), 27), ("jumped+0.45", (-2.36, -0.44, 1.45), (0.0, -0.36, 1.52), 29), ("1", (-2.26, -0.40, 1.46), (0.0, -0.32, 1.50), 30)),
         "fall": follow("e2-0.14", "said1-0.55", falls),
-        "ow": (("0", (0.42, -2.45, 1.32), (0.62, -0.25, 1.50), 34), ("said1+0.45", (0.45, -2.25, 0.72), (0.80, -0.30, 0.56), 40), ("1", (0.46, -2.00, 0.70), (0.80, -0.30, 0.58), 43)),
-        "stopped": (("0", (0.12, -1.60, 1.70), (0.02, 0.0, 1.86), 44), ("1", (0.10, -1.36, 1.72), (0.02, 0.0, 1.90), 46)),
-        "nowall": (("0", (-1.75, -5.45, 1.78), (-1.65, -3.55, 1.80), 38), ("1", (1.55, -5.45, 1.80), (1.65, -3.55, 1.82), 38)),
-        "butme": (("0", (0.06, -4.85, 1.16), (0.0, -3.30, 1.34), 40), ("1", (0.04, -4.70, 1.16), (0.0, -3.30, 1.36), 40)),
+        "ow": (("0", (0.50, -2.45, 1.32), (0.66, -0.25, 1.40), 33), ("said1+0.45", (0.56, -2.25, 0.72), (0.93, -0.30, 0.56), 40), ("1", (0.58, -2.00, 0.70), (0.93, -0.30, 0.58), 43)),
+        "stopped": (("0", (0.12, -1.62, 1.62), (0.02, 0.0, 1.64), 44), ("1", (0.10, -1.36, 1.64), (0.02, 0.0, 1.70), 46)),
+        "nowall": (("0", (-1.02, -5.45, 1.62), (-0.98, -3.55, 1.62), 38), ("1", (1.52, -5.45, 1.62), (1.60, -3.55, 1.62), 38)),
+        "butme": (("0", (0.06, -4.85, 1.16), (0.0, -3.30, 1.26), 40), ("1", (0.04, -4.70, 1.16), (0.0, -3.30, 1.28), 40)),
         "second": (("0", (0.30, 1.62, 1.22), (-0.42, 4.2, 1.52), 32), ("1", (0.26, 1.80, 1.22), (-0.44, 4.2, 1.56), 33)),
         "climbs": follow("climbed-0.35", "sat-0.55", climbs),
-        "nose": (("0", (1.78, 3.72, 0.92), (-0.12, 3.86, 0.96), 28), ("1", (1.55, 3.76, 0.96), (-0.12, 3.86, 1.00), 30)),
-        "cutest": (("0", (-0.10, 3.10, 1.02), (BX, BY, 0.86), 39), ("1", (-0.11, 3.24, 1.00), (BX, BY, 0.86), 42)),
-        "ask2": (("0", (-0.11, 3.22, 1.00), (BX, BY, 0.79), 36), ("c2", (-0.11, 3.22, 1.00), (BX, BY, 0.79), 36)),
-        "ask2b": (("0", (-0.11, 3.22, 1.00), (BX, BY, 0.79), 36),),
-        "aww": (("0", (-0.11, 3.22, 1.00), (BX, BY, 0.79), 36), ("cute2", (-0.11, 3.24, 1.00), (BX, BY, 0.82), 38), ("1", (-0.11, 3.26, 1.00), (BX, BY, 0.82), 40)),
-        "grin": (("0", (-0.11, 3.26, 1.00), (BX, BY, 0.82), 40), ("1", (-0.12, 3.46, 0.92), (BX, BY, 0.80), 40)),
-        "terr": (("0", (-0.02, 4.42, 0.98), (MX, MY, 1.18), 42), ("1", (-0.04, 4.30, 1.00), (MX, MY, 1.20), 44)),
+        "nose": (("0", (2.10, 3.66, 0.92), (-0.12, 3.80, 0.86), 24), ("1", (1.90, 3.70, 0.96), (-0.12, 3.80, 0.88), 25)),
+        "cutest": (("0", (-0.10, 2.52, 1.02), (BX, BY, 0.72), 37), ("1", (-0.11, 2.70, 1.00), (BX, BY, 0.73), 39)),
+        "ask2": (("0", (-0.11, 2.70, 1.00), (BX, BY, 0.71), 38), ("c2", (-0.11, 2.72, 1.00), (BX, BY, 0.71), 38)),
+        "ask2b": (("0", (-0.11, 2.72, 1.00), (BX, BY, 0.71), 38),),
+        "aww": (("0", (-0.11, 2.72, 1.00), (BX, BY, 0.71), 38), ("cute2", (-0.11, 2.82, 1.00), (BX, BY, 0.74), 40), ("1", (-0.11, 2.86, 1.00), (BX, BY, 0.75), 41)),
+        "grin": (("0", (-0.11, 2.86, 1.00), (BX, BY, 0.75), 41), ("1", (-0.12, 3.30, 0.90), (BX, BY, 0.74), 40)),
+        "terr": (("0", (-0.02, 4.46, 0.98), (MX, MY, 1.11), 41), ("1", (-0.04, 4.34, 1.00), (MX, MY, 1.12), 42)),
         "proud": (("0", (0.38, 2.45, 1.02), (BX, BY, 0.62), 36), ("1", (0.34, 2.60, 0.98), (BX, BY, 0.64), 38)),
         "growl": (("0", (0.10, 2.85, 0.98), (BX, BY, 0.66), 36), ("1", (0.08, 2.72, 0.98), (BX, BY, 0.68), 35)),
-        "joke": (("0", (C_ + 0.30, -0.98, 1.24), (C_ + 0.42, 0.95, 1.52), 38), ("1", (C_ + 0.30, -0.80, 1.26), (C_ + 0.42, 0.95, 1.54), 40)),
-        "beans": (("0", (C_ - 0.50, -0.98, 1.24), (C_ - 0.36, 1.05, 1.40), 37), ("1", (C_ - 0.48, -0.75, 1.24), (C_ - 0.36, 1.05, 1.42), 38)),
+        "joke": (("0", (C_ + 0.10, -0.92, 1.12), (C_ + 0.40, 0.95, 1.20), 40), ("1", (C_ + 0.12, -0.72, 1.14), (C_ + 0.40, 0.95, 1.22), 42)),
+        "beans": (("0", (C_ - 0.50, -0.88, 1.12), (C_ - 0.36, 1.05, 1.18), 38), ("1", (C_ - 0.48, -0.66, 1.12), (C_ - 0.36, 1.05, 1.20), 40)),
         "home": (("0", (R_, -2.42, 1.42), (R_, 0.2, 1.26), 32), ("1", (R_, -2.22, 1.42), (R_ - 0.05, 0.2, 1.29), 33)),
-        "grown": (("0", (0.12, GY - 1.45, 1.42), (0.02, GY, 1.86), 36), ("1", (0.10, GY - 1.28, 1.40), (0.02, GY, 1.66), 36)),
+        "grown": (("0", (0.12, GY - 1.55, 1.40), (0.02, GY, 1.52), 38), ("1", (0.10, GY - 1.32, 1.38), (0.02, GY, 1.48), 38)),
     }
     out = []
     for a, b, w in SHOTS:
@@ -333,7 +333,8 @@ def animate(st, f):
                 kw["hands"] = tuple(sw[i] if h is None else h if isinstance(h, Matrix) else Mm @ G(*h) for i, h in enumerate(hands))
         else:
             sw = 0.010 * S(1.3 * t + sd)
-            kw["hands"] = tuple(h if isinstance(h, Matrix) else Mm @ G(*(h or REST(s, sw))) for h, s in zip(hands, (-1, 1)))
+            Ml = Mm @ tr((0, 0, -kw.get("drop", 0.0) * q.k))      # someone who sits has his hands lower
+            kw["hands"] = tuple(h if isinstance(h, Matrix) else Ml @ G(*(h or REST(s, sw))) for h, s in zip(hands, (-1, 1)))
         q.pose(Mm, fc, forks, wob, hint=hint, **kw)
         for i in (0, 1):
             q.g.hands[i].set(*((fing or {}).get(i, SOFT)))
@@ -353,8 +354,8 @@ def animate(st, f):
         Mk = tr((x, y, zz)) @ rot(a, 4, "Z")
         H_ = tuple(None if h is None else h if isinstance(h, Matrix) else Mk @ G(*h) for h in hands)
         q.stand(x, y, a, zz, step=step, hands=H_, hint=hint, fork=fork, face=dict(dict(lids=1.0 - blink(1.4), smile=0.15), **(face or {})), **kw)
-        for i in (0, 1):
-            q.g.hands[i].set(*((fing or {}).get(i, SOFT)))
+        for i in (0, 1):                                        # these hands know their shapes by name
+            q.g.hands[i].sign({GRIP: "fist", FISTH: "fist", OPENH: "open", POINT: "point"}.get((fing or {}).get(i), "hang" if i not in (fing or {}) else "rest"))
         if kick is not None:
             for lg, v in zip(q.g.legs, kick):
                 lg.rotation_euler.x = v
@@ -362,8 +363,11 @@ def animate(st, f):
 
     def fist(q, i, at, along, out, k=1.0):
         """Hand i of q round something that runs along `along` through `at` (the world)."""
-        h = q.g.hands[i]
-        return GO.clench(h, V3(at), V3(along), V3(out), (-1, 1)[i] * -1, k)
+        A_ = V3(along).normalized()
+        F_ = V3(out)
+        F_ = (F_ - A_ * F_.dot(A_)).normalized()
+        n_ = A_.cross(F_) * (1, -1)[i]
+        return G(tuple(V3(at) - F_ * 0.066 * k - n_ * 0.022 * k), tuple(F_), tuple(n_))
     GRIP = ((1.02, 1.05, 1.08, 1.12), 0.85)
 
     def crowd(forks=True, up=0.0, face=None, turn=PI, who=("me", "dad", "old", "tall", "lady"), late=0.0):
@@ -405,24 +409,24 @@ def animate(st, f):
             q, Mm = need(who), tr((0, GY, gz(0, GY)))
             H_ = fist(q, 0, tuple(P + V3((0.0, 0.0, -0.085))), (0, 0.10, 1), (-0.45, -0.80, 0.0))
             man(who, 0.0, GY, 0.0, dict(smile=0.10 if w == "hook" else 0.42, lids=(1.06 - blink(1.55 if w == "hook" else 3.2)), jaw=0.0, nod=0.05, tilt=0.05 * S(0.9 * t)), (H_, None), {0: GRIP}, lean=0.05 + ln, hint=(0.55, 0.30, -0.75))
-        need("torch").set(tuple(P), tuple(P + V3((0.0, 0.10, 0.5))), 7.0, 88, True, 0.022)
-        F(0, tuple(P + V3((0.0, -0.05, 0.02))), (0.0, GY - 0.06, 1.78), 0.10, 3.4, TEA, False)
-        F(1, (0.9, GY - 1.6, 2.6), (0.0, GY, 2.05), 0.30, 5.0, PALE, True), MOONP((0, GY, 1.8), 30)
+        need("torch").set(tuple(P), tuple(P + V3((0.0, 0.10, 0.5))), 2.4, 88, True, 0.022)
+        F(0, tuple(P + V3((0.0, -0.05, 0.02))), (0.0, GY - 0.06, 1.78), 0.10, 1.05, TEA, False)
+        F(1, (0.45, GY - 1.6, 2.25), (0.0, GY - 0.05, 1.95), 0.50, 24.0, PALE, True), F(2, (-0.9, GY - 1.3, 2.2), (0.0, GY, 1.95), 0.50, 16.0, PALE, True), MOONP((0, GY, 1.8), 34)
         a = T(nm) + (0.42 if w == "hook" else 0.28)
         o1, o2 = ease(t, a, a + 0.16) - 0.95 * max(0, 1 - abs(t - a - 0.85) / 0.09), ease(t, a + 0.30, a + 0.44)
-        need("eyes").set([((0.62, GY + 5.4, 3.02), 0.125, max(0, o1)), ((-1.05, GY + 7.6, 3.75), 0.13, o2 if w == "hook" else 0.0)], cam)
+        need("eyes").set([((0.52, GY + 3.8, 2.72), 0.140, max(0, o1)), ((-0.80, GY + 5.0, 2.86), 0.13, o2 if w == "hook" else 0.0)], cam)
         hero, wide = V3((0.0, GY - 0.10, 1.80)), 2.4
     if w == "doubt":
         k = ease(t, T("himself") - 0.35, T("himself") + 0.05)
         el = S(PI * ease(t, T("himself") - 0.10, T("himself") + 0.55))
-        man("dad", -0.24, -7.02, PI + 0.10, dict(smile=0.86, jaw=0.16 * max(0, S(13 * t)) * k, yaw=0.34 * k, lids=0.86 - blink(0.3) * 0.8, tilt=0.06 * S(7 * t) * k), forks=0, lean=0.03 + 0.03 * S(13 * t) * k, turn=-0.10 * el)
-        kid(0.30, -6.92, PI + 0.10, dict(smile=-0.12, lids=0.96 - blink(1.1), gaze=(6 * k, 5)), fork=False, head=-0.10 + 0.32 * k, nod=-0.10, tilt=0.05 * el)
+        man("dad", -0.21, -7.02, PI + 0.10, dict(smile=0.86, jaw=0.16 * max(0, S(13 * t)) * k, yaw=0.34 * k, lids=0.86 - blink(0.3) * 0.8, tilt=0.06 * S(7 * t) * k), forks=0, lean=0.03 + 0.03 * S(13 * t) * k, turn=-0.10 * el)
+        kid(0.27, -6.92, PI + 0.10, dict(smile=-0.12, lids=0.96 - blink(1.1), gaze=(6 * k, 5)), fork=False, head=-0.10 + 0.32 * k, nod=-0.10, tilt=0.05 * el)
         F(0, (0.3, -5.1, 1.0), (0.05, -7.0, 1.5), 0.5, 22, TEA), MOONP((0, -7.0, 1.6), 34)
         hero, wide = V3((0.05, -6.92, 1.5)), 3.0
     if w == "gives":
         k = ease(t, t0 - 0.2, T("fork1") - 0.30)
         q = need("guide")
-        Pf = V3((0.075, GY - 0.36 - 0.20 * k, 1.215 + 0.06 * k))
+        Pf = V3((0.150, GY - 0.36 - 0.20 * k, 1.215 + 0.06 * k))
         A_ = V3((0.02, -0.30, 0.95)).normalized()
         H_ = fist(q, 1, tuple(Pf), A_, (0.35, -0.90, 0.10))
         Pb = V3((-0.200, GY - 0.27, 1.16))
@@ -476,18 +480,18 @@ def animate(st, f):
         q = need("dad")
         hs = (None, None)
         for _ in range(2):
-            man("dad", -0.26, -7.02, PI + 0.55, dict(smile=0.90, jaw=0.22 * max(0, S(12 * t)) * k, lids=0.55 - blink(0.3) * 0.4, tilt=-0.10 * k + 0.02 * rub), hs, {1: ((0.10, 0.80, 0.95, 1.0), 0.60)}, forks=None, lean=0.03 + 0.012 * S(12 * t), hint=(0.85, 0.15, -0.45))
-            tip = q.h.head.matrix_world @ V3((0.104, 0.030 + 0.012 * rub + 0.05 * (1 - k) + 0.02 * out, -0.012 + 0.016 * rub - 0.16 * (1 - k) - 0.10 * out))
+            man("dad", -0.26, -7.02, PI - 0.28, dict(smile=0.90, jaw=0.22 * max(0, S(12 * t)) * k, lids=0.55 - blink(0.3) * 0.4, tilt=-0.10 * k + 0.02 * rub), hs, {1: ((0.10, 0.80, 0.95, 1.0), 0.60)}, forks=None, lean=0.03 + 0.012 * S(12 * t), hint=(0.85, 0.15, -0.45))
+            tip = q.h.head.matrix_world @ V3((0.098, 0.040 + 0.012 * rub + 0.05 * (1 - k) + 0.05 * out, -0.014 + 0.018 * rub - 0.16 * (1 - k) - 0.13 * out))
             R = q.h.head.matrix_world.to_3x3().normalized()
-            d = (R @ V3((-0.42, -0.38, 0.82))).normalized()
+            d = (R @ V3((-0.42, -0.30, 0.86))).normalized()
             hs = (None, G(tuple(tip - d * 0.176), tuple(d), tuple(R @ V3((-0.90, 0.10, -0.42)))))
-        F(0, (-1.7, -5.9, 1.4), (-0.28, -7.02, 1.75), 0.5, 15, TEA, True), F(1, (0.9, -5.8, 2.0), (-0.28, -7.02, 1.75), 0.4, 9, WARM), MOONP((-0.28, -7.02, 1.8), 26)
+        F(0, (-1.7, -7.3, 1.5), (-0.28, -7.02, 1.70), 0.5, 15, TEA, True), F(1, (-0.9, -5.8, 1.7), (-0.28, -7.02, 1.65), 0.4, 11, WARM), MOONP((-0.28, -7.02, 1.8), 26)
         hero, wide = q.h.head.matrix_world @ V3((0.09, 0.0, 0.0)), 2.6
     if w == "dont":
         k = ease(t, T("branch1") - 0.55, T("branch1") - 0.10)
         kr = ease(t, T("branch1") + 0.30, T("branch1") + 0.40)      # there it is
         sh = 0.13 * S(6.5 * (t - T("dont"))) * ease(t, T("dont") - 0.1, T("dont") + 0.1) * (1 - ease(t, T("dont") + 0.85, T("dont") + 1.05))
-        a = V3((-0.262, -0.035, 0.80)).lerp(V3((-0.215, -0.330, 1.500)), k)
+        a = V3((-0.262, -0.035, 0.80)).lerp(V3((-0.165, -0.345, 1.455)), k)
         H_ = (tuple(a), tuple(V3((0.05, -0.12, -0.99)).lerp(V3((0.10, -0.06, 0.99)), k)), tuple(V3((0.98, 0.05, -0.05)).lerp(V3((0.30, -0.95, 0.02)), k)))
         man("guide", 0.0, GY, 0.05, dict(smile=0.02, lids=1.02 - 0.14 * kr - blink(3.3) * 0.8, yaw=sh, gaze=(4 * kr, 13 * kr * (1 - ease(t, T("dont") + 0.1, T("dont") + 0.3))), nod=0.03), (H_, None), {0: POINT}, lean=0.04, hint=(0.70, 0.25, -0.70))
         F(0, (0.6, GY - 1.6, 1.1), (0.0, GY, 1.7), 0.45, 15, TEA, True), F(1, (-0.9, GY - 1.2, 2.5), (0.0, GY, 1.9), 0.3, 6, PALE, True), MOONP((0, GY, 1.8), 34)
@@ -502,15 +506,15 @@ def animate(st, f):
         a = path(t, (t0, 1.78), (T("sits") + 0.35, 1.62), (T("cute1") - 0.05, 1.10), (T("hate") + 0.3, 1.06))
         sx, sy = M.SIGN[0], M.SIGN[1]
         p = L(0.25, -0.30, 0.1)
-        need("torch").set(tuple(p), (sx + 0.05 + 0.03 * S(2.1 * t), sy, a + 0.02 * S(3 * t)), 34, 42, False, 0.03)
-        F(0, tuple(L(-0.7, 0.4, 0.0)), (sx, sy, 1.35), 0.6, 9, TEA)
+        need("torch").set(tuple(p), (sx + 0.03 * S(2.1 * t), sy, a + 0.02 * S(3 * t)), 48, 46, False, 0.03)
+        F(0, tuple(L(-0.7, 0.4, 0.0)), (sx, sy, 1.35), 0.6, 17, TEA)
         need("eyes").set([((sx + 0.95, sy + 3.6, 2.55), 0.12, ease(t, T("hate") - 0.25, T("hate") - 0.10) - 0.95 * max(0, 1 - abs(t - T("hate") - 0.42) / 0.09))], cam)
         hero, wide = V3((sx, sy - 0.02, a)), 4.0
 
     # ---------------------------------------------------------------- at the fire
     if w in CAMP:
         night(0.7, (0.5, 0.35, -0.7), 0.55, 0.52)
-        pw = dict(camp=34, sizzle=20, joke=24, beans=24)[w]
+        pw = dict(camp=30, sizzle=16, joke=22, beans=22)[w]
         need("camp").set(True, t, tuple(cam), pw)
         fl = 1 + 0.07 * S(9.1 * t) + 0.05 * S(14.3 * t + 1)
         F(4, (CX + 0.0, -0.25, 0.62), (CX, 1.2, 1.35), 0.7, 17 * fl if w != "sizzle" else 5, WARM)
@@ -519,8 +523,8 @@ def animate(st, f):
     def toast(k, dx=0.0, dz=0.0):
         """Dad holds the stick with the fork and the sausage over the fire."""
         q = need("dad")
-        tip = V3((CX + 0.05 + dx, 0.13, 0.735 + dz))
-        gp = V3((CX + 0.31, 0.70, 0.98))
+        tip = V3((CX - 0.12 + dx, 0.05, 0.765 + dz))
+        gp = V3((CX + 0.20, 0.60, 0.88))
         ax = (tip - gp).normalized()
         H_ = fist(q, 0, tuple(gp), tuple(ax), (-0.3, -0.55, 0.75))
         Mst = M.frame(gp, ax, (0, 0.3, 1))
@@ -531,8 +535,8 @@ def animate(st, f):
         lau = ease(t, T("joke1") - 0.45, T("joke1") + 0.0) if w == "camp" else 0.5
         ha = max(0.0, S(11.5 * t)) * lau
         H_, tip = toast(1.0, 0.0, 0.012 * S(11.5 * t) * lau)
-        man("dad", CX + 0.42, 1.02, -0.12, dict(smile=1.0, jaw=0.12 + 0.55 * ha, lids=0.62 - 0.35 * lau, nod=-0.20 * lau - 0.05 * ha), (H_, ((0.215, -0.20, 0.95), (-0.82, -0.30, -0.30), (-0.10, 0.98, 0.05)) if w == "camp" else None), {0: GRIP}, forks=0, hint=(0.75, 0.35, -0.60), **sit(dict(lean=0.06 - 0.10 * lau + 0.03 * ha), 0.33))
-        man("guide", CX - 1.02, 1.12, 0.62, dict(smile=-0.05, lids=0.78 - blink(1.0) * 0.7, gaze=(-14, 0)), ((((-0.10, -0.30, 1.02), (0.55, -0.80, 0.0), (0.0, 0.0, 1.0))), ((0.10, -0.30, 1.02), (-0.55, -0.80, 0.0), (0.0, 0.0, 1.0))), **sit(None, 0.33))
+        man("dad", CX + 0.46, 1.10, -0.42, dict(smile=1.0, jaw=0.12 + 0.55 * ha, lids=0.62 - 0.35 * lau, nod=-0.20 * lau - 0.05 * ha), (H_, ((0.215, -0.20, 0.95), (-0.82, -0.30, -0.30), (-0.10, 0.98, 0.05)) if w == "camp" else None), {0: GRIP}, forks=0, hint=(0.55, 0.20, -0.80), **sit(dict(lean=0.06 - 0.10 * lau + 0.03 * ha), 0.33))
+        man("guide", CX - 0.56, 1.14, 0.42, dict(smile=-0.05, lids=0.78 - blink(1.0) * 0.7, gaze=(-14, 0)), ((((-0.10, -0.30, 1.02), (0.55, -0.80, 0.0), (0.0, 0.0, 1.0))), ((0.10, -0.30, 1.02), (-0.55, -0.80, 0.0), (0.0, 0.0, 1.0))), **sit(None, 0.33))
         hero, wide = (V3((CX + 0.30, 0.95, 1.45)), 3.2) if w == "camp" else (tip, 1.6)
         if w == "sizzle":
             F(0, tuple(tip + V3((-0.6, -0.6, 0.5))), tuple(tip), 0.25, 1.6, PALE, True), F(1, tuple(tip + V3((0.1, -0.1, -0.3))), tuple(tip), 0.3, 2.0, WARM)
@@ -563,8 +567,8 @@ def animate(st, f):
                 kid(x, y, 0.0, dict(smile=0.20), step=0.98 * (t - T("d1")) + 0.4, lean=0.03, head=0.15 * S(0.9 * t))
             else:
                 man(k, x, y, 0.0, dict(smile=0.15, yaw=0.12 * S(0.8 * t + i)), walk=0.98 * (t - T("d1")) + 0.37 * i + 3)
-        for k, yy in ((0, -2.4), (1, 0.6)):
-            F(k, (1.35, yy - 0.7, 2.3), (0.0, yy + 0.9, 1.8), 0.4, 17, TEA, True)
+        for k, yy in ((0, -2.2), (1, -0.4), (3, 1.4)):
+            F(k, (1.15, yy - 0.5, 2.35), (0.0, yy + 0.7, 1.85), 0.5, 30, TEA, True)
         F(2, (-1.5, 1.6, 2.7), (0, 0.4, 1.9), 0.5, 30, MOON, True)
         ys = [row_y(T, t, i) for i in range(5)]
         near = min((y for y in ys if y > -1.35), default=0.0)
@@ -574,18 +578,18 @@ def animate(st, f):
         k = bend(T, t)
         bo = need("bough")
         p1, turn1, down = drop_(T, t)
-        gone = t > T("fell") - 0.52
+        gone = t > T("fell") - 0.40
         if gone:
-            v = t - (T("fell") - 0.52)
+            v = t - (T("fell") - 0.40)
             k = 1.0 - 1.35 * (1 - math.exp(-5 * v) * C(8 * v)) * 0.75
-        bo.set(True, k, (math.exp(-2.2 * max(0, t - T("crack"))) if t > T("crack") else 0.0) + (math.exp(-2.5 * (t - T("fell") + 0.5)) if gone else 0.0), t)
-    if w in ("crack", "eyes", "ask1", "ask1b", "shout", "looked") or (w in ("jump", "fall") and not (t > T("fell") - 0.52)):
+        bo.set(True, k, (math.exp(-2.2 * max(0, t - T("crack"))) if t > T("crack") else 0.0) + (math.exp(-2.5 * (t - T("fell") + 0.4)) if gone else 0.0), t)
+    if w in ("crack", "eyes", "ask1", "ask1b", "shout", "looked") or (w in ("jump", "fall") and not (t > T("fell") - 0.40)):
         b = need("b0")
         op = ease(t, T("above") + 0.05, T("above") + 0.20)
         if w in ("crack",):
             op = 0.0
-        s_ = bo.seat(k)
-        if w != "crack" or t > T("crack") - 0.03:
+        s_ = bo.seat(k) + V3((0, 0, 7.0 * max(0.0, T("crack") - 0.03 - t)))    # it comes down on it from above
+        if w != "crack" or t > T("crack") - 0.26:
             b.pose(tr(s_) @ rot(-0.06, 4, "Z"), lean=0.42, head=(0.0, 0.62, 0.10 * S(0.8 * t)), look=(0.0, -0.1, 1.75) if w != "eyes" else tuple(V3((0, -0.1, 1.75)).lerp(cam, ease(t, T("above") + 0.45, T("above") + 0.62))), lids=1.12 * op, low=0.1, glow=2.6, slit=0.0050, ears=0.6, **PERCH)
     if w == "bare":
         y = dad_y(T, t)
@@ -597,7 +601,7 @@ def animate(st, f):
         hl = ease(t, T("crack") + 0.10, T("crack") + 0.45)
         after = w in ("fall", "ow")
         gl = landed(T)
-        jolt = math.exp(-5 * (t - gl)) * S(28 * (t - gl)) if t > gl else 0.0
+        jolt = math.exp(-4 * (t - T("fell"))) * S(30 * (t - T("fell"))) if t > T("fell") else 0.0
         if w != "eyes":
             man("dad", 0.02, y, 0.0, dict(smile=0.62 if not after else 0.55, yaw=(0.28 * S(1.4 * t) if t < T("crack") else 0.28 * S(1.4 * T("crack")) * (1 - hl)) if not after else 0.10 + 0.35 * ease(t, gl + 0.15, gl + 0.5), lids=1.0 - blink(0.4) * (0 if w[:3] == "ask" else 1) + (0.12 if after else 0),
                                           tilt=0.10 * hl if not after else 0.0), forks=1 if after else 0, wob=0.10 * jolt, **(dict(walk=0.80 * t) if y > 0.021 and w == "crack" else {}))
@@ -645,14 +649,12 @@ def animate(st, f):
             a, d_, z = r.uniform(0.35, 2.80), r.uniform(1.6, 5.2), r.uniform(4.6, 7.4)
             E_.append(((d_ * C(a), -2.6 + d_ * S(a), z), 0.13, ease(v, 0.05 + 0.028 * i, 0.15 + 0.028 * i)))
         need("eyes").set(E_, cam)
-        for i, (x, y, z, go, a, tl) in enumerate(((0.75, -0.9, 7.6, 0.42, 0.5, 0.35), (-0.85, -1.2, 7.8, 0.56, -0.7, -0.3), (0.05, -1.7, 8.4, 0.72, 0.1, 0.1), (-0.25, -0.3, 7.4, 0.50, 2.0, 0.5), (0.45, -2.2, 8.6, 0.88, -0.4, -0.2))):
+        for i, (x, y, z, go, a, tl) in enumerate(((0.75, -0.9, 7.6, 0.42, 0.5, 0.35), (-0.85, -1.2, 7.8, 0.56, -0.7, -0.3), (0.03, -2.15, 7.7, 0.62, 0.05, 0.05), (-0.25, -0.3, 7.4, 0.50, 2.0, 0.5), (0.45, -2.2, 8.6, 0.88, -0.4, -0.2))):
             q = max(0.0, v - go)
             if q <= 0:
                 continue
-            zz = z - 4.6 * q * q - 1.6 * q
-            if zz < 1.75:
-                zz = 1.75
-            need(f"b{2 + i}").pose(tr((x * (1 - 0.35 * min(1, q)), y, zz)) @ rot(a + 0.5 * q, 4, "Z") @ rot(1.42 + tl * 0.5, 4, "X") @ rot(tl + 0.4 * S(3 * q), 4, "Y"), look=tuple(cam), lids=1.3, glow=2.2, slit=0.005, grin=0.80, ears=0.8, head=(0, -0.55, 0), s=1.0, **SPREAD)
+            zz = max(z - 4.6 * q * q - 1.6 * q, 1.72 if i == 2 else 1.75)
+            need(f"b{2 + i}").pose(tr((x * (1 - 0.35 * min(1, q)), y, zz)) @ rot(a + 0.5 * q, 4, "Z") @ rot(1.42 + tl * 0.5 - (0.35 if i == 2 else 0), 4, "X") @ rot(tl + 0.4 * S(3 * q), 4, "Y"), look=tuple(cam), lids=1.3, glow=2.2, slit=0.005, grin=0.80, ears=0.8, head=(0, -0.55, 0), s=1.0, **SPREAD)
         F(0, (0.5, -3.0, 1.0), (0.0, -1.2, 5.0), 0.6, 95, TEA), MOONP((0, -1.2, 5.0), 60)
         hero, wide = V3((0.0, -1.2, 5.0)), 6.0
 
@@ -686,20 +688,20 @@ def animate(st, f):
             goal = FK.translation + ax * 0.075
             up = ease(t, T("jumped") - 0.12, T("jumped") + 0.30)
             q = need("me")
-            a_ = PI - 0.10
-            p0 = V3((-0.20 + 0.20, y + 0.16, 1.02 + hgt))
+            a_ = PI + 0.12
+            p0 = V3((-0.36, y + 0.20, 1.10 + hgt))
             hd = p0.lerp(goal, ease(t, T("jumped") + 0.02, put_ - 0.02))
             rel = ease(t, put_ + 0.02, put_ + 0.35)
-            hd = hd.lerp(V3((0.30, y + 0.16, 0.95 + hgt)), rel)
+            hd = hd.lerp(V3((-0.42, y + 0.16, 0.92 + hgt)), rel)
             axk = V3((0.10, 0.35, 0.93)).lerp(ax, ease(t, T("jumped") + 0.10, put_ - 0.05)).normalized()
-            H_ = fist(q, 0, tuple(hd), tuple(axk), (0.10, 0.95, 0.10), 0.80)
+            H_ = fist(q, 1, tuple(hd), tuple(axk), (0.35, 0.90, 0.10), 0.80)
             air = min(1.0, hgt / 0.35)
             land_ = ease(t, T("jumped") + 0.93, T("jumped") + 1.0) * (1 - ease(t, T("jumped") + 1.05, T("jumped") + 1.45))
-            kid(0.26, y, a_, dict(smile=-0.05 if t < put_ else 0.35, lids=1.1, gaze=(0, 12)), (H_, ((0.33, 0.04, 0.92 + 0.10 * air), (0.75, -0.2, 0.3), (0.2, -0.5, -0.8))), {0: GRIP if rel < 0.4 else OPENH, 1: OPENH}, fork=False, z=gz(0.26, y) + hgt - 0.05 * land_, step=None if hgt > 0.01 or run >= 1.1 else run * 1.4,
+            kid(-0.20, y, a_, dict(smile=-0.05 if t < put_ else 0.35, lids=1.1, gaze=(0, 12)), (((-0.33, 0.04, 0.92 + 0.10 * air), (-0.75, -0.2, 0.3), (-0.2, -0.5, -0.8)), H_), {1: GRIP if rel < 0.4 else OPENH, 0: OPENH}, fork=False, z=gz(-0.20, y) + hgt - 0.05 * land_, step=None if hgt > 0.01 or run >= 1.1 else run * 1.4,
                 nod=-0.30 * air, lean=0.08 + 0.10 * land_, kick=(0.75 * air, -0.55 * air) if hgt > 0.01 else None, hint=(0.60, 0.20, -0.60))
             if have:
                 need("hold").put(0, M.frame(hd - axk * 0.075, axk, FK.to_3x3().col[1]))
-            F(0, (1.9, -1.9, 1.2), (0.05, -0.2, 1.6), 0.5, 34, TEA, True), F(1, (-0.9, -1.8, 2.6), (0.0, 0.0, 1.9), 0.4, 13, PALE, True), MOONP((0, 0, 1.8), 40)
+            F(0, (-1.9, -1.9, 1.3), (0.05, -0.2, 1.5), 0.5, 40, TEA, True), F(1, (-1.5, 0.6, 2.5), (0.0, 0.0, 1.8), 0.4, 14, PALE, True), MOONP((0, 0, 1.8), 40)
             need("glint").set(tuple(FK @ V3((0.0, -0.006, 0.215))), tuple(cam), 0.055 * S(PI * ease(t, put_, put_ + 0.45)), 0.5)
             hero, wide = V3((0.05, -0.15, 1.7)), 4.0
         else:
@@ -709,7 +711,7 @@ def animate(st, f):
         (x, y, z), a, down = drop_(T, t)
         b = need("b0")
         gl = landed(T)
-        if t > T("fell") - 0.52:
+        if t > T("fell") - 0.40:
             if not down:
                 b.pose(tr((x, y, z + 0.35)) @ rot(0.35 * a, 4, "Z") @ rot(a, 4, "X") @ tr((0, 0, -0.35)), look=(0, -3, 1), lids=1.4, glow=1.6, slit=0.009, ears=1.0, jaw=0.5, **SPREAD)
             else:
@@ -732,7 +734,7 @@ def animate(st, f):
         b = need("b0")
         jw = 0.0 if w != "ow" else min(1.0, 1.9 * says("o1"))
         rb = 0.030 * S(5.2 * t)
-        x, y = 0.82, -0.29
+        x, y = 0.96, -0.29
         b.pose(tr((x, y, 0.02)) @ rot(-0.34, 4, "Z"), lids=0.70 - 0.62 * blink(2.6), low=0.35, slit=0.0135, look=tuple(V3((0.02, -0.1, 1.7)).lerp(cam, ease(t, T("ow") + 0.45, T("ow") + 0.75))), glow=0.10, jaw=jw, ears=-0.55, lean=0.10, head=(0.10, -0.06, -0.20 + 0.03 * S(2 * t)),
                hands=((-0.225, 0.02 + rb, 0.13), (0.20, -0.155, 0.74 + rb * 0.6)), hdir=((0.2, 0.9, -0.35), (-0.75, 0.10, 0.60)), palm=((0.9, 0.0, -0.3), (-0.3, 0.4, -0.85)), hpole=((-1, 0.6, 0.1), (1, -0.2, -0.3)))
         if w == "ow":
@@ -750,7 +752,7 @@ def animate(st, f):
     if w in ("nowall", "butme"):
         if w == "nowall":
             for i, k in enumerate(("guide", "lady", "tall", "old", "dad")):
-                x = -1.62 + 0.80 * i
+                x = -1.00 + 0.65 * i
                 man(k, x, -3.55 - 0.05 * (i % 2), 0.0, dict(smile=0.0 if k != "dad" else -0.45, lids=1.05 - blink(0.6 * i), gaze=(0, 0)), wob=0.03 * S(30 * t) if k == "dad" else 0.0)
                 if k == "dad":
                     need("wool").matrix_world = need("dad").f.o[0].matrix_world
@@ -810,7 +812,7 @@ def animate(st, f):
         a = 2.5 * (1 - k)
         b.pose(tr((x, y, 0.02 + ho)) @ rot(a, 4, "Z"), puff=1.0 + 0.07 * th, lean=0.10 + 0.22 * sn, neck=1.4 * sn, head=(0.0, -0.10 * sn + 0.05 * abs(S(13 * t)) * sn, 0.0), look=(MX, MY + 0.05, 1.12), lids=1.35 - 1.3 * blink(1.9), low=-0.40, slit=0.0225, shine=1.0 if blink(1.9) < 0.3 else 0, glow=0.05, ears=0.4 + 0.3 * sn)
         kid(MX, MY, PI, dict(smile=-0.10, lids=1.15 - blink(3.1), gaze=(0, -10)), fork=False, nod=0.12, lean=-0.05 - 0.05 * sn)
-        F(0, (1.5, 2.7, 1.3), (MX, 3.8, 0.95), 0.5, 20, TEA), F(1, (-1.6, 4.0, 2.0), (BX, BY, 0.7), 0.5, 26, MOON), MOONP((MX, MY, 1.2), 24)
+        F(0, (1.7, 3.3, 1.3), (MX, 3.9, 0.80), 0.6, 46, TEA), F(1, (-1.6, 4.0, 2.0), (BX, BY, 0.7), 0.5, 34, MOON), MOONP((MX, MY, 1.2), 24)
         hero, wide = V3((MX, 3.8, 1.0)), 5.0
     if w in ("cutest", "ask2", "ask2b", "aww", "grin", "proud", "growl", "terr"):
         b = need("b1")
@@ -840,64 +842,64 @@ def animate(st, f):
                       palm=((0.3 - 0.2 * k, 0.9 - 1.8 * k, -0.35 * k), (-0.3 + 0.2 * k, 0.9 - 1.8 * k, -0.35 * k)))
         b.pose(Mb, **kw)
         gk = kw.get("grin", 0.0)
-        F(0, (0.75, 2.9, 0.75 - 0.35 * gk), (BX, BY, 0.75), 0.40, 10.5 * (1 - 0.35 * gk), TEA), F(1, (-1.5, 4.9, 2.0), (BX, BY, 0.7), 0.5, 32, MOON), F(2, (1.3, 5.2, 1.6), (BX, BY, 0.7), 0.5, 26, MOON)
+        F(0, (0.55, 2.7, 1.25 - 0.80 * gk), (BX, BY, 0.75), 0.45, 34 * (1 - 0.30 * gk), TEA), F(1, (-1.5, 4.9, 2.0), (BX, BY, 0.7), 0.5, 32, MOON), F(2, (1.3, 5.2, 1.6), (BX, BY, 0.7), 0.5, 26, MOON)
         hero, wide = b.eye, 3.4 if w != "terr" else 2.0
         if w == "terr":
             jw = min(0.8, 1.5 * says("g1"))
             sh = 0.004 * S(47 * t)
             kid(MX + sh, MY, PI, dict(smile=0.42 - 0.2 * jw, jaw=jw, lids=1.20 - blink(1.5), gaze=(0, -9)), (((-0.10, -0.20, 0.90), (0.5, -0.1, 0.85), (0.45, 0.85, 0.0)), ((0.10, -0.20, 0.90), (-0.5, -0.1, 0.85), (-0.45, 0.85, 0.0))), {0: FISTH, 1: FISTH}, fork=False, nod=0.05, lean=-0.06)
-            F(0, (0.55, 4.6, 0.9), (MX, MY, 1.15), 0.4, 8, TEA, True), F(1, (-0.9, 4.3, 2.0), (MX, MY, 1.2), 0.3, 4, PALE), F(2, (1.4, 2.4, 2.0), (MX, MY, 1.2), 0.6, 26, MOON)
+            F(0, (0.85, 4.35, 1.15), (MX, MY, 1.12), 0.5, 14, TEA, True), F(1, (-0.9, 4.3, 1.5), (MX, MY, 1.1), 0.4, 7, TEA), F(2, (1.4, 2.4, 2.0), (MX, MY, 1.2), 0.6, 26, MOON)
             hero = V3((MX, MY + 0.08, 1.15))
 
     # ---------------------------------------------------------------- after
     if w == "joke":
         jw = min(1.0, 1.7 * says("p1"))
-        q, Mm = man("dad", CX + 0.42, 1.10, -0.10, dict(smile=-0.45, jaw=jw, lids=1.22, yaw=-0.42, nod=-0.03), (((-0.085, -0.235, 1.12), (0.72, -0.05, 0.62), (0.30, 0.94, 0.0)), ((0.085, -0.235, 1.09), (-0.72, -0.05, 0.62), (-0.30, 0.94, 0.0))), {0: FISTH, 1: FISTH}, forks=1, wob=0.05 * S(31 * t), clock=0.0,
+        q, Mm = man("dad", CX + 0.42, 1.10, -0.10, dict(smile=-0.45, jaw=jw, lids=1.22, yaw=-0.42, nod=-0.03), (((-0.085, -0.285, 1.120), (0.45, 0.10, 0.80), (0.35, 0.93, 0.0)), ((0.085, -0.295, 1.100), (-0.45, 0.10, 0.80), (-0.35, 0.93, 0.0))), {0: FISTH, 1: FISTH}, forks=1, wob=0.05 * S(31 * t), clock=0.0, hint=(0.22, 0.25, -0.95),
                     **sit(dict(lean=0.10 + 0.05 * jw), 0.33))
         need("rug").set(q.g.T)
         need("wool").matrix_world = q.f.o[0].matrix_world
-        F(0, (CX + 0.2, -0.6, 0.7), (CX + 0.42, 1.0, 1.45), 0.5, 11, WARM, True), F(1, (CX + 1.3, 0.0, 2.3), (CX + 0.4, 1.1, 1.6), 0.3, 6, PALE, True)
-        hero, wide = V3((CX + 0.42, 1.0, 1.5)), 2.6
+        F(0, (CX + 0.0, -0.6, 0.8), (CX + 0.42, 1.0, 1.20), 0.5, 11, WARM, True), F(1, (CX + 1.3, 0.0, 2.1), (CX + 0.4, 1.1, 1.4), 0.3, 6, PALE, True)
+        hero, wide = V3((CX + 0.42, 1.0, 1.25)), 2.6
     if w == "beans":
         jw = says("v3")
         up = ease(t, T("worn") + 0.10, T("worn") + 0.45)
         eat = ease(t, t0 + 0.02, t0 + 0.25) * 0
         q = need("guide")
         gx, gy = CX - 0.36, 1.12
-        cn = V3((gx + 0.055, gy - 0.34, 1.065))
+        cn = V3((gx + 0.055, gy - 0.34, 0.90))
         need("can").matrix_world = tr(cn) @ rot(0.6, 4, "Z") @ rot(0.05, 4, "X")
         stir = 0.010 * S(3.1 * t) * (1 - up)
         fk0 = V3((cn.x - 0.012 + stir, cn.y - 0.004, cn.z + 0.045))     # the prongs in the beans
         ax0 = V3((0.42, 0.10, -0.90)).normalized()
         ax1 = V3((0.10, -0.25, 0.96)).normalized()
         ax = ax0.lerp(ax1, up).normalized() if up < 0.999 else ax1
-        hp0, hp1 = fk0 - ax0 * 0.190, V3((gx - 0.215, gy - 0.335, 1.250))
+        hp0, hp1 = fk0 - ax0 * 0.190, V3((gx - 0.215, gy - 0.335, 1.060))
         gp = hp0.lerp(hp1, up) + V3((-0.05, -0.03, 0.03)) * S(PI * up)
         ax = (rot(PI * 0.0, 3, "X") @ ax).normalized()
         Hf = fist(q, 0, tuple(gp), tuple(ax), (-0.35, -0.90, 0.15))
         need("hold").put(0, M.frame(gp - ax * 0.045, ax, (0.2, 1, 0.1)))
         Hc = G(tuple(cn + V3((0.050, 0.030, 0.035))), (-0.75, -0.62, 0.10), (-0.60, 0.75, 0.0))
         man("guide", gx, gy, 0.05, dict(smile=0.02, jaw=jw, lids=0.86 - blink(1.7) * 0.75, yaw=0.40 - 0.32 * up, nod=0.05, tilt=0.05 * up), (Hf, Hc), {0: GRIP, 1: ((0.72, 0.74, 0.78, 0.84), 0.45)}, forks=3, hint=(0.75, 0.25, -0.60), **sit(dict(lean=0.08), 0.33))
-        F(0, (CX - 0.7, -0.6, 0.7), (gx, 1.0, 1.4), 0.5, 11, WARM, True), F(1, (CX - 1.3, 0.0, 2.3), (gx, 1.1, 1.7), 0.3, 6, PALE, True)
+        F(0, (CX - 0.7, -0.6, 0.8), (gx, 1.0, 1.2), 0.5, 11, WARM, True), F(1, (CX - 1.3, 0.0, 2.1), (gx, 1.1, 1.5), 0.3, 7, PALE, True)
         if up > 0:
             need("glint").set(tuple(M.frame(gp - ax * 0.045, ax, (0.2, 1, 0.1)) @ V3((0, -0.006, 0.225))), tuple(cam), 0.045 * S(PI * ease(t, T("worn") + 0.38, T("worn") + 0.95)), 0.5)
-        hero, wide = V3((gx, 1.02, 1.45)), 2.6
+        hero, wide = V3((gx, 1.02, 1.22)), 2.6
     if w == "home":
         night(0.0, (0.3, 0.4, -0.8), 0.50, 0.22)
         need("din").set(True)
         ck = ease(t, T("indoors") - 0.55, T("indoors") - 0.35)      # something in the ceiling
         bk = ease(t, T("indoors") + 0.50, T("indoors") + 0.85)
         lk = ease(t, T("still1") + 0.10, T("still1") + 0.45)
-        man("dad", RX - 0.42, 0.34, 0.0, dict(smile=0.12 - 0.30 * ck, lids=1.0 + 0.10 * ck - blink(0.9), gaze=(0, 18 * ck * (1 - 0.8 * bk)), nod=0.02), (((-0.24, -0.42, 0.835), (0.35, -0.93, -0.05), (0.1, 0.0, -0.99)), ((0.24, -0.42, 0.835), (-0.35, -0.93, -0.05), (-0.1, 0.0, -0.99))), {0: ((0.12, 0.10, 0.12, 0.16), 0.15), 1: ((0.12, 0.10, 0.12, 0.16), 0.15)}, forks=1, z=0.0,
+        man("dad", RX - 0.42, 0.34, 0.0, dict(smile=0.12 - 0.30 * ck, lids=1.0 + 0.10 * ck - blink(0.9), gaze=(0, 18 * ck * (1 - 0.8 * bk)), nod=0.02), tuple(tr((RX - 0.42, 0.34, 0)) @ G(*h) for h in (((-0.24, -0.42, 0.778), (0.35, -0.93, -0.05), (0.05, -0.04, -0.99)), ((0.24, -0.42, 0.778), (-0.35, -0.93, -0.05), (-0.05, -0.04, -0.99)))), {0: ((0.12, 0.10, 0.12, 0.16), 0.15), 1: ((0.12, 0.10, 0.12, 0.16), 0.15)}, forks=1, z=0.0,
             wob=0.02 * S(30 * t) * ck, hint=(0.80, 0.25, -0.50), **sit(dict(lean=0.04), 0.31))
         d = need("mum")
         Mm = tr((RX + 0.46, 0.34, 0)) @ rot(-0.05, 4, "Z")
-        d.pose(Mm, dict(smile=-0.12, lids=0.72 - blink(2.4) * 0.6 - 0.45 * S(PI * ease(t, T("indoors") + 0.15, T("indoors") + 0.95)), yaw=-0.62 * lk * (1 - ease(t, T("indoors") + 0.55, T("indoors") + 0.95)), nod=0.02), hands=tuple(Mm @ G(*h) for h in (((-0.115, -0.44, 0.840), (0.80, -0.58, 0.05), (0.05, 0.0, -0.99)), ((0.115, -0.46, 0.852), (-0.80, -0.58, 0.05), (-0.05, 0.0, -0.99)))), hint=(0.80, 0.25, -0.50), **sit(dict(lean=0.04), 0.31))
+        d.pose(Mm, dict(smile=-0.12, lids=0.72 - blink(2.4) * 0.6 - 0.45 * S(PI * ease(t, T("indoors") + 0.15, T("indoors") + 0.95)), yaw=-0.62 * lk * (1 - ease(t, T("indoors") + 0.55, T("indoors") + 0.95)), nod=0.02), hands=tuple(Mm @ G(*h) for h in (((-0.115, -0.42, 0.780), (0.80, -0.58, 0.03), (0.03, 0.0, -0.99)), ((0.115, -0.44, 0.804), (-0.80, -0.58, 0.03), (-0.03, 0.0, -0.99)))), hint=(0.80, 0.25, -0.50), **sit(dict(lean=0.04), 0.31))
         for i in (0, 1):
             d.g.hands[i].set((0.15, 0.13, 0.15, 0.18), 0.15)
-        F(0, (RX, -0.32, 1.76), (RX, -0.30, 0.7), 0.22, 15, (1.0, 0.80, 0.54)), F(1, (RX - 0.9, -2.2, 2.1), (RX, 0.2, 1.3), 0.9, 25, TEA), F(2, (RX + 1.3, -1.6, 1.9), (RX, 0.2, 1.3), 0.6, 8, PALE, True)
+        F(0, (RX, -0.32, 1.76), (RX, -0.30, 0.7), 0.22, 15, (1.0, 0.80, 0.54)), F(1, (RX - 0.9, -2.2, 1.7), (RX, 0.2, 1.3), 0.9, 40, TEA), F(2, (RX + 1.3, -1.6, 1.6), (RX, 0.2, 1.3), 0.6, 16, PALE, True)
         hero, wide = V3((RX - 0.1, 0.20, 1.35)), 4.0
-        need("eyes").set([((RX + 1.12, 1.90, 1.62), 0.085, ease(t, T("indoors") + 0.55, T("indoors") + 0.68))], cam)
+        need("eyes").set([((RX + 0.87, 1.90, 1.74), 0.105, ease(t, T("indoors") + 0.55, T("indoors") + 0.68))], cam)
     if w == "grown":
         k = ease(t, T("guide2") - 0.10, T("guide2") + 0.55)
         q = need("grown")
@@ -936,14 +938,86 @@ def movers(st):
     return out, ("gn_eyes", "gn_drift", "gn_dust", "gn_lit", "gn_clit", "gn_leaves", "gn_boughl", "gn_strips", "gn_crownl", "gn_under", "gn_wool", "al_tdisc", "sa_glint", "c_moon")
 
 CAPS = []
-RIDE = []
+RIDE = [("row0", "row1", 0.6)] if False else []
 CHOICES = [dict(id="c1", title="IT'S RIGHT ABOVE DAD!", a="SHOUT \"LOOK UP!\"", b="MY FORK ON HIS HAT", wrong="a", rewind="rw1", again="e1-0.15"),
            dict(id="c2", title="WHAT DO I SAY?", a="\"YOU'RE SO CUTE!\"", b="\"YOU'RE TERRIFYING\"", wrong="a", rewind="rw2", again="g1-0.15")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]
 MUTE = [("got1+1.75", "rw1"), ("got2+1.75", "rw2")]
 PAIRS = [("me", "dad"), ("me", "b1"), ("dad", "b0"), ("dad", "guide"), ("dad", "rug"), ("dad", "stick"), ("guide", "can"), ("guide", "hold"), ("dad", "din"), ("mum", "din"), ("me", "hold"), ("b0", "bough"), ("lady", "tall"), ("old", "tall"), ("me", "old"), ("me", "tall"), ("grown", "hold")]
-MIX = [("rain_out", "0", "end", 0.01, dict(fade=0.05, fadein=0.03))]
-SOUND = dict(drone=[("0", 0.0), ("end", 0.0)], booms=[], heart=[], sting=[])
+
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The guitar; bar: 0..11, 1.26 s each."""
+    return ("gum87", at, to, vol, dict(loop=False, start=0.02 + 1.26 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The same tune when somebody sits above it; bar: 0..10, 2.646 s each."""
+    return ("low87", at, to, vol, dict(loop=False, start=0.02 + 2.646 * bar, fade=fade, fadein=fadein, **k))
+
+
+BUSH = lambda a, b, v=0.24, start=0.0, **k: ("bush87", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+FIRE = lambda a, b, v=0.26, start=0.0, **k: ("hearth", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+MIX = [
+    # drop bears aren't real
+    BUSH("0", "a2-0.14", 0.26, 0.4, fadein=0.08), one("click87", "0+0.02", 0.55, 0.40, 0.02), low("0+0.10", "guide1-0.35", 0.26, 0, 0.6), one("blink87", "real1+0.42", 1.1, 0.42, 0.05), one("blink87", "real1+0.74", 1.0, 0.30, 0.05),
+    tune("guide1-0.30", "a2-0.05", 0.24, 0, 0.3),
+    # then he gave everybody a fork
+    BUSH("a2-0.14", "b2-0.14", 0.18, 6.0), one("forks87", "a2-0.05", 1.7, 0.36), one("ting87", "fork1-0.02", 1.5, 0.42, 0.02), one("ting87", "hat1-0.02", 1.6, 0.48, 0.02),
+    # points up; black toast
+    tune("b1-0.10", "branch1-0.10", 0.25, 0, 0.35), one("tuck87", "points+0.98", 1.0, 0.44, 0.27), one("ting87", "points+1.02", 1.1, 0.20, 0.02), one("smear87", "spread-0.05", 1.5, 0.34),
+    # a branch cracks; everybody looks up
+    BUSH("b2-0.14", "b3-0.14", 0.28, 10.0), one("crack87", "branch1+0.30", 1.2, 0.20, 0.03, fade=0.5, lp=1800), low("dont-0.05", "b3-0.40", 0.22, 3, 0.6), one("forks87", "every1+0.02", 1.4, 0.26),
+    # the sign
+    BUSH("b3-0.14", "b4-0.14", 0.26, 1.2), low("b3-0.05", "b4-0.25", 0.24, 5, 0.6), one("blink87", "hate-0.24", 1.1, 0.40, 0.05),
+    # the best joke ever
+    FIRE("b4-0.14", "v2-0.16", 0.26, 1.0), tune("b4-0.10", "v2-0.10", 0.28, 0, 0.4), ("pub_laugh", "joke1-0.30", "joke1+1.30", 0.13, dict(ONE, fade=0.5, fadein=0.15)), ("sizzle87", "sausages-0.75", "v2-0.16", 0.24, dict(LOOP, start=0.5)),
+    # the other four
+    BUSH("v2-0.16", "d1-0.14", 0.26, 4.0), one("snore87", "koala-0.15", 4.2, 0.36, fade=0.4), low("four-1.55", "d1-0.20", 0.20, 7, 0.4), one("blink87", "four+0.30", 0.9, 0.44, 0.05), one("blink87", "four+0.78", 1.1, 0.50, 0.05),
+    # a whole row of forks. And Dad
+    BUSH("d1-0.14", "d2-0.14", 0.24, 7.5), ("walk_leaves", "d1-0.14", "d2-0.80", 0.24, dict(LOOP, start=0.4)), tune("d1-0.10", "dad2-0.10", 0.24, 6, 0.3), one("forks87", "row-0.10", 1.6, 0.20),
+    # crack
+    BUSH("d2-0.14", "c1-0.05", 0.24, 11.0), ("walk_leaves", "d2-0.80", "crack-0.20", 0.24, dict(LOOP, start=3.0, fade=0.2)), one("crack87", "crack-0.03", 2.5, 0.95, 0.03), low("above-0.50", "c1-0.05", 0.26, 9, 0.4), one("blink87", "above+0.06", 1.1, 0.50, 0.05),
+    # the first question
+    BUSH("c1-0.05", "w1-0.10", 0.20, 2.0), low("c1-0.05", "w1-0.12", 0.22, 0, 0.3), one("ceil87", "c1+1.9", 1.6, 0.16), one("ceil87", "c1+4.3", 1.5, 0.16),
+    # everybody looked up
+    BUSH("w1-0.10", "got1+0.10", 0.22, 9.0), one("breath_in", "w1-0.10", 0.4, 0.14), one("forks87", "looked1-0.05", 1.4, 0.30), one("rain87", "got1+0.02", 1.62, 0.80, 0.0, fade=0.04), ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
+    # my fork, his hat
+    BUSH("e1-0.10", "f1-0.14", 0.24, 5.0), low("e1-0.10", "fell-0.70", 0.20, 2, 0.5), one("ting87", "pulled+0.05", 1.4, 0.40, 0.02), ("run_mud", "jumped-0.15", "jumped+0.10", 0.30, dict(ONE, fade=0.08)), one("tuck87", "jumped+0.50", 0.9, 0.50, 0.27),
+    one("ting87", "jumped+0.52", 1.3, 0.40, 0.02), one("hop87", "jumped+0.93", 0.45, 0.40, 0.03),
+    # something very big fell past him
+    one("crack87", "fell-0.42", 0.42, 0.30, 0.03, fade=0.2), one("fall87", "fell-0.44", 0.46, 0.55, 0.0, start=0.58, fade=0.05), one("poke87", "fell+0.02", 1.7, 0.72, 0.02), one("land87", "fell+0.86", 2.0, 0.95, 0.02),
+    one("poke87", "stopped-0.05", 1.3, 0.20, 0.0, start=0.35, fade=0.5),
+    # everybody but me
+    BUSH("f1-0.14", "f2-0.14", 0.24, 12.0), tune("f1-0.10", "but-0.20", 0.24, 0, 0.25), one("ting87", "now1+0.05", 1.2, 0.24, 0.02), one("ting87", "now1+0.72", 1.2, 0.22, 0.02), one("ting87", "now1+1.40", 1.2, 0.20, 0.02),
+    one("blink87", "but+0.55", 1.1, 0.42, 0.05),
+    # the second one
+    BUSH("f2-0.14", "f3-0.14", 0.26, 3.0), low("f2-0.10", "sat-0.60", 0.24, 5, 0.5), one("climb87", "climbed-0.38", 2.0, 0.50, 0.0, fade=0.3), one("hop87", "sat+0.05", 1.1, 0.62, 0.50), one("sniff85", "sat+0.48", 1.1, 0.34),
+    # the cutest thing
+    BUSH("f3-0.14", "c2-0.05", 0.16, 8.0), one("cute87", "f3-0.05", 3.1, 0.50),
+    BUSH("c2-0.05", "w3-0.10", 0.18, 1.0), low("c2-0.05", "w3-0.12", 0.18, 7, 0.3),
+    BUSH("w3-0.10", "got2+0.05", 0.14, 7.0), one("cute87", "w3-0.05", 2.1, 0.40, fade=0.05), one("snap87", "cute2+0.34", 1.0, 0.62, 0.03), one("grin87", "got2+0.02", 1.60, 0.90, 0.0, fade=0.03), ("vhs_rewind", "rw2", "rw2+1.6", 0.5, ONE),
+    # terrifying
+    BUSH("g1-0.10", "p1-0.14", 0.20, 10.0), one("proud87", "proud-0.62", 2.1, 0.44, fade=0.3), one("growl87", "growled-0.18", 1.55, 0.62),
+    # a joke
+    FIRE("p1-0.14", "i1-0.14", 0.24, 5.0), one("poke87", "p1+0.02", 1.2, 0.16, 0.0, start=0.35, fade=0.4), one("can87", "v3-0.12", 1.55, 0.30), tune("v3-0.05", "worn-0.30", 0.18, 6, 0.4), one("ting87", "worn+0.42", 1.4, 0.34, 0.02),
+    # Dad still wears his
+    ("table87", "i1-0.14", "i2-0.14", 0.30, dict(LOOP, start=0.2)), one("ceil87", "indoors-0.56", 1.9, 0.62, 0.03), one("blink87", "indoors+0.56", 1.0, 0.36, 0.05),
+    # I'm the guide now
+    BUSH("i2-0.14", "end", 0.26, 5.0), tune("i2-0.08", "tell-0.35", 0.25, 0, 0.3), one("ting87", "guide2+0.45", 1.3, 0.36, 0.02), one("click87", "tell-0.28", 0.55, 0.40, 0.02), low("tell-0.25", "end", 0.24, 0, 0.12), one("blink87", "same+0.28", 0.9, 0.36, 0.05),
+]
+SOUND = dict(drone=[("0", 0.10), ("guide1-0.3", 0.0), ("a2", 0.0), ("branch1", 0.05), ("dont", 0.16), ("b3", 0.14), ("hate", 0.24), ("b4-0.1", 0.0), ("koala", 0.0), ("four", 0.18), ("d1", 0.0), ("dad2", 0.08), ("crack", 0.30), ("c1", 0.34), ("w1", 0.28), ("got1", 0.44), ("rw1", 0.0), ("e1", 0.24), ("fell-0.4", 0.34), ("fell+0.3", 0.0),
+                    ("f1", 0.0), ("but", 0.10), ("f2", 0.20), ("climbed", 0.28), ("sat", 0.10), ("f3", 0.0), ("c2", 0.10), ("w3", 0.0), ("cute2+0.3", 0.10), ("got2", 0.34), ("rw2", 0.0), ("g1", 0.12), ("proud", 0.0), ("p1", 0.0), ("i1", 0.0), ("indoors-0.5", 0.10), ("i2", 0.0), ("tell", 0.10), ("end", 0.10)],
+             booms=[("got1+0.02", 0.24), ("got2+0.30", 0.20)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
 EP = dict(
     slug="forks", look="gumnut", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=CHOICES,
     pairs=PAIRS, black=BLACK, mute=MUTE,
