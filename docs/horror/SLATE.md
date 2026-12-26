@@ -1056,3 +1056,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** he flies into the sunrise, and one of them leaves the rest and flies beside him. A year later they are over the nurse's own house. "And I can't think who I forgot." The house in the first picture was the nurse's all along.
 - **Colour rule:** gold is the sun, and the sun always tells you where you are. Blue curtain west, red curtain east.
 - **Comment question:** "Who would you still say sorry to?"
+
+## 78 I Always Eat the Last Slice (story card, told)
+
+- **Folklore:** the Pisadeira of the interior of southeastern Brazil, "she who steps". She is thin, with long nails, and she sits or walks on the roof tiles and watches the houses. After supper she comes down to whoever went to bed with a full stomach, and stands on their chest; they are awake and cannot move. Researchers tie her to sleep paralysis. Sources: [Frontiers in Psychology, sleep paralysis in Brazilian folklore](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01294/full), [Portal São Francisco, Pisadeira](https://www.portalsaofrancisco.com.br/folclore/pisadeira), [Folha do Leste, Pisadeira](https://folhadoleste.com.br/pisadeira-lenda-folclore-brasileiro-paralisia-sono/), [Wikipedia, Brazilian mythology](https://en.wikipedia.org/wiki/Brazilian_mythology) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** that she picks the fullest one in the house, the moonlight that goes out between the tiles where she stands, the ten holes in the blanket, the brother who eats so that she comes to him, the tile that moves at the end.
+- **Handled with care:** no country is named and nobody puts on an accent. She has no face, no crooked nose, and nobody laughs at an old woman. Nobody is called fat, and nobody is told not to eat: his full stomach is the bravest thing in the house. Bia is well, and nothing touches her.
+- **No gore:** she stands there until the sun comes up. That is all she does.
+- **Hook:** the last slice of a chocolate cake, my hand pulls the plate over, and my little sister watches it go. "I always eat the last slice."
+- **Fair clues:** the trail of crumbs leads away from my chair and through the door with the small hand print; the steps go past my room.
+- **The turn:** he isn't greedy. He has made himself the fullest one in the house, every single night.
+- **The end:** tonight Bia ate the cake. So he sits in the kitchen at midnight and eats everything, until the steps turn round. "There you go."
+- **Colour rule:** yellow is the kitchen, blue is the roof. Where the blue goes out, she is standing.
+- **Comment question:** "Who eats the last slice at your house?"

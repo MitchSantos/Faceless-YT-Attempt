@@ -8273,11 +8273,331 @@ ROOSTSET = dict(slow77=(slow77, 0.75), flock77=(flock77, 0.60), rush77=(rush77, 
                 open77=(open77, 0.85), soul77=(soul77, 0.55), taps77=(taps77, 0.70), soot77=(soot77, 0.80), tick77=(tick77, 0.70))
 
 
+# ---------------------------------------------------------------- EP78: the last slice
+Q78 = 0.26
+# (eighth, length, midi, force): fingers on low strings, on tiptoe
+TUNE78 = [(0, 1, 57, .9), (2, 1, 60, .7), (4, 1, 64, .8), (6, 1, 63, .9), (7, 1, 64, .5), (8, 1, 60, .8), (10, 1, 57, .7), (12, 1, 56, .8), (14, 1, 52, .7),
+          (16, 1, 57, .9), (18, 1, 60, .7), (20, 1, 65, .8), (22, 1, 64, .8), (23, 1, 62, .5), (24, 1, 60, .8), (26, 1, 59, .7), (28, 2, 57, .9),
+          (32, 1, 69, .8), (34, 1, 68, .7), (36, 1, 69, .7), (38, 1, 65, .8), (39, 1, 64, .5), (40, 1, 62, .8), (42, 1, 65, .7), (44, 1, 64, .8), (46, 1, 60, .7),
+          (48, 1, 59, .9), (50, 1, 62, .7), (52, 1, 65, .8), (54, 1, 64, .8), (55, 1, 63, .5), (56, 1, 64, .8), (58, 1, 56, .7), (60, 2, 57, .9)]
+BASS78 = [(0, 33), (4, 40), (8, 33), (12, 40), (16, 33), (20, 38), (24, 40), (28, 33), (32, 38), (36, 38), (40, 38), (44, 33), (48, 40), (52, 40), (56, 40), (60, 33)]
+
+
+def _pizz78(midi, force, seed):
+    """One finger on a gut string: short, round, a knock of wood in it."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    n = int(SR * 0.9)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    y = sum(np.sin(2 * PI * f * k * (1 + 0.0004 * k * k) * t + 0.3 * k) * np.exp(-t * (5.0 + 3.6 * k)) / k ** 1.35 for k in range(1, 9) if f * k < 9000)
+    y = y * np.minimum(1, t / 0.0018) + band(r.normal(size=n), 300, 1500) * np.exp(-t / 0.007) * 0.35
+    return y * force
+
+
+def tiptoe78(secs=17.0):
+    """Plucked strings that try not to wake anybody. Eighth 0.26 s from 0.02; the second half starts at 8.34."""
+    n = int(SR * secs)
+    x, b = np.zeros(n + 2 * SR), np.zeros(n + 2 * SR)
+    for i, (a, _, k, g) in enumerate(TUNE78):
+        put(x, _pizz78(k, g, 9000 + i), 0.02 + a * Q78, 0.55)
+        if a % 8 == 6:
+            put(x, _pizz78(k + 12, g * 0.35, 9100 + i), 0.02 + a * Q78 + 0.012, 0.5)
+    for i, (a, k) in enumerate(BASS78):
+        put(b, _pizz78(k, 1.0, 9200 + i), 0.02 + a * Q78, 0.75)
+    for i in range(64):                                         # nails on a tile keep the time
+        if i % 8 in (2, 6, 7):
+            put(x, modes([(1750, 0.8, 90), (2900, 0.5, 110), (820, 0.3, 60)], 0.12, 0.5, 0.3, 9300 + i), 0.02 + i * Q78, 0.10 if i % 8 != 7 else 0.06)
+    r = room(x[:n] + b[:n] * 0.9, 1.2, 3600, 0.24, 9401)[:n]
+    return r
+
+
+def _nail78(r, force, hz=1.0):
+    """One long toenail on fired clay."""
+    return modes([(1420 * hz * r.uniform(0.94, 1.06), 0.9, 75), (2480 * hz * r.uniform(0.95, 1.05), 0.55, 95), (4100 * hz, 0.30, 130), (610 * hz, 0.45, 42)], 0.16, force, 0.35, int(r.integers(1, 1 << 30)))
+
+
+def _toes78(r, force, hz=1.0):
+    """A foot comes down: five nails one after the other, then the weight on the tile."""
+    x = np.zeros(int(SR * 0.7))
+    for i in range(5):
+        put(x, _nail78(r, force * r.uniform(0.6, 1.0), hz * (1 + 0.04 * i)), 0.02 + 0.017 * i + r.uniform(0, 0.006))
+    put(x, _thud(r, 0.5 * force, 0.3), 0.115, 1.6), put(x, modes([(300 * hz, 0.8, 30), (520 * hz, 0.5, 38)], 0.25, 0.7 * force, 0.1, 5), 0.115, 0.8)
+    return x
+
+
+def step78(seed=0, secs=0.8):
+    """Heard from the bed: a foot on the tiles over my head. Nails from 0.02, weight 0.115."""
+    r = np.random.default_rng(9500 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _toes78(r, 0.9, 1.0 - 0.06 * seed), 0.0)
+    return inside(band(x[:n], 60, 5200), 0.7, 2600, 0.42, 9510 + seed)
+
+
+def near78(seed=0, secs=0.9):
+    """The same from close by, outside."""
+    r = np.random.default_rng(9520 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _toes78(r, 1.0, 1.05 + 0.05 * seed), 0.0), put(x, _straws(r, 0.25, 60, 0.10), 0.12, 0.8)
+    return inside(x[:n], 0.22, 6000, 0.10, 9530 + seed)
+
+
+def slide78(secs=2.6):
+    """A roof tile is pushed aside: clay over clay with grit in between (0.04 to 0.95), it settles at 1.02."""
+    r = np.random.default_rng(9541)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 0.04, 0.20, 0.55, 0.92, 1.0, secs), (0, 0.15, 0.9, 0.7, 1.0, 0.0, 0.0))
+    j = 0.55 + 0.45 * np.abs(np.sin(2 * PI * (21 * t + 1.4 * np.sin(5 * t))))
+    s = band(r.normal(size=n), 380, 2600) * j * g * 1.5 + band(r.normal(size=n), 2600, 7500) * j * g * 0.45
+    x = np.concatenate([s, np.zeros(SR)])
+    put(x, modes([(420, 0.9, 26), (880, 0.6, 34), (1500, 0.5, 48), (2600, 0.3, 70)], 0.5, 1.0, 0.3, 9542), 1.02, 1.3), put(x, _straws(r, 0.9, 70, 0.10), 0.9)
+    return inside(x[:n], 0.5, 3400, 0.30, 9543)
+
+
+def grit78(secs=2.2):
+    """Old dust and crumbs of clay trickle down (from 0.05, thickest at 0.35)."""
+    r = np.random.default_rng(9551)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for _ in range(170):
+        a = 0.05 + min(1.8, abs(r.normal()) * 0.42 + r.random() * 0.12)
+        put(x, modes([(r.uniform(2200, 5200), 0.8, 160), (r.uniform(900, 1800), 0.5, 90)], 0.05, r.uniform(0.05, 0.35), 0.5, int(r.integers(1, 1 << 30))), a, 0.8)
+    s = band(r.normal(size=n), 2500, 8000) * np.interp(np.arange(n) / SR, (0, 0.05, 0.35, 1.2, secs), (0, 0.1, 0.5, 0.1, 0)) * 0.12
+    return inside(x[:n] + s, 0.4, 4200, 0.20, 9552)
+
+
+def hook78(secs=1.4):
+    """Five nails take hold of the edge of a tile, one after the other: 0.03, 0.10, 0.16, 0.21, 0.27."""
+    r = np.random.default_rng(9561)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i, a in enumerate((0.03, 0.10, 0.16, 0.21, 0.27)):
+        put(x, _nail78(r, 1.0 - 0.08 * i, 0.92 + 0.05 * i), a)
+    put(x, _straws(r, 0.3, 40, 0.06), 0.30)
+    return inside(x[:n], 0.45, 4600, 0.26, 9562)
+
+
+def tap78(secs=0.9):
+    """And they wait: three taps, 0.02, 0.18, 0.34."""
+    r = np.random.default_rng(9571)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, g in ((0.02, 0.9), (0.18, 0.75), (0.34, 1.0)):
+        put(x, _nail78(r, g, 1.0), a), put(x, _nail78(r, g * 0.5, 1.1), a + 0.012)
+    return inside(x[:n], 0.45, 4600, 0.26, 9572)
+
+
+def _crick78(r, n, many, hz, force):
+    """Crickets: each its own note, its own beat."""
+    t = np.arange(n) / SR
+    y = np.zeros(n)
+    for _ in range(many):
+        f, beat, ph, on = hz * r.uniform(0.86, 1.16), r.uniform(1.4, 2.6), r.uniform(0, 1), r.uniform(0.25, 0.5)
+        u = (t * beat + ph) % 1.0
+        pul = np.clip(np.sin(2 * PI * r.uniform(26, 38) * t), 0, 1) ** 0.7
+        y += np.sin(2 * PI * f * t + 3 * np.sin(2 * PI * 0.3 * t)) * pul * np.clip((on - u) / 0.04, 0, 1) * np.clip(u / 0.03, 0, 1) * r.uniform(0.3, 1.0)
+    return y * force / many ** 0.5
+
+
+def kitchen78(secs=13.03):
+    """The kitchen at night: an old fridge, a clock far off, crickets behind the window."""
+    def f(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        y = sum(np.sin(2 * PI * k * 60 * t + k) * g for k, g in ((1, 0.30), (2, 0.42), (3, 0.10), (4, 0.16), (6, 0.05))) * (0.9 + 0.1 * np.sin(2 * PI * 0.7 * t)) * 0.10
+        y = y + band(r.normal(size=n), 90, 700) * 0.030 + band(_crick78(r, n, 5, 4100, 1.0), 2500, 6000) * 0.035
+        return loop(y, 1.0)
+    return wide(f, (9581, 9582))
+
+
+def bed78(secs=13.03):
+    """A bedroom right under the tiles: crickets through every gap, air over clay, a frog a long way off."""
+    def f(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        y = band(_crick78(r, n, 9, 3900, 1.0), 2200, 6500) * 0.10 + band(r.normal(size=n), 120, 900) * (0.055 + 0.030 * np.sin(2 * PI * 2 * t / secs + r.uniform(0, 6)))
+        for a in (2.2, 2.75, 7.9, 8.45, 9.0):
+            i = int(a * SR)
+            u = np.arange(int(0.24 * SR)) / SR
+            y[i:i + len(u)] += np.sin(2 * PI * (310 * u + 90 * u * u)) * np.clip(np.sin(2 * PI * 38 * u), 0, 1) * np.sin(PI * u / 0.24) * 0.035
+        return loop(y, 1.0)
+    return wide(f, (9591, 9592))
+
+
+def ridge78(secs=11.03):
+    """Up on the roof: the whole night full of crickets, wind in dry grass."""
+    def f(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        w = 0.6 + 0.4 * np.sin(2 * PI * 2 * t / secs + r.uniform(0, 6))
+        return loop(band(_crick78(r, n, 14, 4000, 1.0), 2200, 7000) * 0.14 + band(r.normal(size=n), 140, 1100) * 0.15 * w + band(r.normal(size=n), 2500, 7000) * 0.03 * w ** 2, 1.0)
+    return wide(f, (9601, 9602))
+
+
+def plate78(secs=1.5):
+    """A plate is pulled over oilcloth (0.04 to 0.95), the fork on it sings a little."""
+    r = np.random.default_rng(9611)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 0.04, 0.16, 0.7, 0.95, secs), (0, 0.1, 1.0, 0.8, 0.0, 0.0))
+    s = band(r.normal(size=n), 240, 1500) * g * (0.75 + 0.25 * np.sin(2 * PI * 33 * t)) * 0.9
+    x = np.concatenate([s, np.zeros(SR)])
+    for a in (0.10, 0.33, 0.61, 0.93):
+        put(x, modes([(2650, 0.6, 22), (4350, 0.4, 30), (6100, 0.2, 40)], 0.4, 0.22, 0.2, int(a * 1000)), a, 0.5)
+    return inside(x[:n], 0.35, 4200, 0.18, 9612)
+
+
+def fork78(secs=0.9):
+    """A fork goes down on an empty plate (0.03, again 0.13)."""
+    r = np.random.default_rng(9621)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, g in ((0.03, 1.0), (0.13, 0.5), (0.19, 0.25)):
+        put(x, modes([(2350, 0.8, 14), (3900, 0.5, 20), (5600, 0.35, 28), (1180, 0.3, 18)], 0.7, g, 0.3, int(9000 * a)), a)
+    return inside(x[:n], 0.40, 5200, 0.22, 9622)
+
+
+def _spoon78(r, wet, secs=0.5):
+    """A spoon goes into something soft in a pot and comes out full."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    y = band(r.normal(size=n), 350, 2400 if not wet else 1300) * np.sin(PI * np.clip(t / 0.26, 0, 1)) * 0.8
+    x = np.concatenate([y, np.zeros(SR)])
+    put(x, modes([(760, 0.5, 26), (1720, 0.5, 30), (3100, 0.3, 40)], 0.4, 0.55, 0.2, int(r.integers(1, 1 << 30))), 0.10, 0.7)
+    if wet:
+        put(x, _bubbles(r, 0.3, 40, 180, 520), 0.12, 1.0), put(x, _squash(r, 0.25, 0.7), 0.05, 1.0)
+    return x
+
+
+def rice78(secs=1.2):
+    """A spoon in cold rice (0.02)."""
+    r = np.random.default_rng(9631)
+    x = np.zeros(int(SR * secs) + 2 * SR)
+    put(x, _spoon78(r, False), 0.02)
+    return inside(x[:int(SR * secs)], 0.4, 4200, 0.2, 9632)
+
+
+def beans78(secs=1.2):
+    """A spoon in the beans (0.02)."""
+    r = np.random.default_rng(9641)
+    x = np.zeros(int(SR * secs) + 2 * SR)
+    put(x, _spoon78(r, True), 0.02)
+    return inside(x[:int(SR * secs)], 0.4, 3600, 0.2, 9642)
+
+
+def munch78(secs=1.5):
+    """A full mouth: three chews (0.05, 0.42, 0.78) and it goes down (1.12)."""
+    r = np.random.default_rng(9651)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, g in ((0.05, 1.0), (0.42, 0.8), (0.78, 0.7)):
+        put(x, _squash(r, 0.24, 0.8 * g), a, 1.0), put(x, _straws(r, 0.12, 80, 0.07 * g), a + 0.02)
+    u = np.arange(int(0.16 * SR)) / SR
+    put(x, np.sin(2 * PI * (150 * u + 900 * u * u)) * np.sin(PI * u / 0.16) ** 2 * 0.8, 1.12)
+    return inside(band(x[:n], 80, 3200), 0.25, 2600, 0.10, 9652)
+
+
+def feast78(secs=4.4):
+    """Everything at once: bread, spoon, pot, plate, bread, a glass."""
+    r = np.random.default_rng(9661)
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    put(x, _straws(r, 0.22, 170, 0.35), 0.28), put(x, _squash(r, 0.24, 0.8), 0.32), put(x, _spoon78(r, False), 0.70, 0.9), put(x, modes([(2350, 0.8, 14), (3900, 0.5, 20)], 0.6, 0.5, 0.3, 3), 0.98, 0.6)
+    put(x, _squash(r, 0.24, 0.8), 1.18), put(x, _straws(r, 0.22, 170, 0.35), 1.80), put(x, _squash(r, 0.24, 0.8), 1.84), put(x, modes([(1900, 0.8, 9), (3300, 0.4, 14)], 0.7, 0.4, 0.2, 4), 2.10, 0.5)
+    put(x, _spoon78(r, True), 2.28, 0.9), put(x, _squash(r, 0.24, 0.9), 2.62), put(x, _straws(r, 0.3, 60, 0.12), 2.80), put(x, _wood(r, 0.5, 0.9, 0.2), 2.86, 1.0)
+    for a in (3.10, 3.42, 3.74):
+        put(x, _squash(r, 0.24, 0.8), a), put(x, _straws(r, 0.12, 80, 0.07), a + 0.02)
+    return inside(x[:n], 0.35, 4200, 0.18, 9662)
+
+
+def belly78(secs=1.9):
+    """Two pats on a belly like a drum (0.05, 0.45), and something inside answers (0.95)."""
+    r = np.random.default_rng(9671)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, g in ((0.05, 1.0), (0.45, 0.85)):
+        put(x, modes([(118, 1.0, 11), (188, 0.6, 15), (290, 0.35, 20)], 0.5, g, 0.05, 6), a, 1.0), put(x, band(r.normal(size=int(0.05 * SR)), 300, 2200) * np.exp(-np.arange(int(0.05 * SR)) / SR / 0.008) * 0.8 * g, a)
+    u = np.arange(int(0.75 * SR)) / SR
+    f = 95 + 55 * np.sin(2 * PI * 2.6 * u) + 30 * np.sin(2 * PI * 7 * u)
+    put(x, np.sin(2 * PI * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * PI * 17 * u + 3 * np.sin(9 * u))) * np.sin(PI * u / 0.75) ** 0.8 * 0.42, 0.95)
+    return inside(x[:n], 0.35, 2400, 0.16, 9672)
+
+
+def press78(secs=5.0):
+    """A weight settles on a chest: springs, a long low push, no air (fullest at 1.9)."""
+    r = np.random.default_rng(9681)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = np.interp(t, (0, 0.3, 1.9, 3.6, secs), (0, 0.25, 1.0, 0.7, 0))
+    x = (np.sin(2 * PI * 41 * t + 0.6 * np.sin(2 * PI * 0.7 * t)) * 0.9 + np.sin(2 * PI * 62 * t) * 0.35 + band(r.normal(size=n), 60, 260) * 1.2) * g * 0.6
+    x = np.concatenate([x, np.zeros(SR)])
+    for a, h in ((0.10, 1.0), (0.62, 0.86), (1.35, 0.78)):
+        put(x, _creak(r, 0.42, 520 * h), a, 0.30), put(x, modes([(910 * h, 0.5, 9), (1370 * h, 0.4, 12)], 0.7, 0.14, 0.05, int(a * 100)), a + 0.05, 0.6)
+    return inside(x[:n], 0.6, 1500, 0.25, 9682)
+
+
+def sunup78(secs=4.6):
+    """The first sun comes through the gaps: the push lets go, a chord opens (from 0.2, fullest at 2.0), small birds."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(9691)
+    g = np.interp(t, (0, 0.2, 2.0, 3.4, secs), (0, 0.06, 1.0, 0.6, 0))
+    y = sum(np.sin(2 * PI * 440 * 2 ** ((k - 69) / 12) * t * (1 + d) + k) * h for k, h in ((57, 0.5), (64, 0.45), (69, 0.4), (73, 0.36), (76, 0.25), (81, 0.12)) for d in (-0.0015, 0.0017)) * g * 0.16
+    b = _sparrows(r, n, 9, 0.5) * np.interp(t, (0, 1.0, 2.4, secs), (0, 0, 1, 0.6)) * 0.35
+    x = band(y, 80, 5000) + b
+    return room(np.concatenate([x, np.zeros(SR // 2)]), 1.4, 4200, 0.30, 9692)[:n]
+
+
+def blow78(secs=1.6):
+    """Six candles, one breath (in 0.0 to 0.35, out 0.40 to 0.85), six wicks."""
+    r = np.random.default_rng(9701)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    a = band(r.normal(size=n), 700, 4200) * np.interp(t, (0, 0.05, 0.30, 0.36, 2), (0, 0.10, 0.22, 0, 0))
+    b = band(r.normal(size=n), 260, 2600) * np.interp(t, (0, 0.40, 0.50, 0.74, 0.88, 2), (0, 0, 1.0, 0.8, 0, 0)) * 1.1
+    c = band(r.normal(size=n), 3500, 9000) * np.interp(t, (0, 0.72, 0.80, 1.3, 2), (0, 0, 0.10, 0, 0))
+    return inside(a + b + c, 0.35, 5000, 0.14, 9702)
+
+
+def toot78(secs=1.3):
+    """A paper party horn unrolls: 0.03 up, falls back 0.72."""
+    r = np.random.default_rng(9711)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    f = np.interp(t, (0, 0.03, 0.10, 0.60, 0.72, 2), (300, 320, 415, 425, 300, 280)) * (1 + 0.008 * np.sin(2 * PI * 23 * t))
+    ph = 2 * PI * np.cumsum(f) / SR
+    g = np.interp(t, (0, 0.03, 0.07, 0.62, 0.74, 2), (0, 0, 1, 0.9, 0, 0))
+    y = np.tanh(2.4 * (np.sin(ph) + 0.5 * np.sin(2 * ph + 1) + 0.3 * np.sin(3 * ph))) * g * 0.5 + band(r.normal(size=n), 900, 5000) * g * 0.12
+    x = np.concatenate([band(y, 280, 6000), np.zeros(SR)])
+    put(x, _straws(r, 0.18, 120, 0.12), 0.72)
+    return inside(x[:n], 0.4, 4600, 0.2, 9712)
+
+
+def sleep78(secs=5.2):
+    """A small girl asleep with a full stomach: in 0.1, a little whistle out 1.15; again 2.7 and 3.75."""
+    r = np.random.default_rng(9721)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    y = np.zeros(n)
+    for a in (0.1, 2.7):
+        y += band(r.normal(size=n), 500, 2600) * np.interp(t, (0, a, a + 0.45, a + 0.85, 9), (0, 0, 0.30, 0, 0))
+        e = np.interp(t, (0, a + 1.05, a + 1.35, a + 2.1, 9), (0, 0, 1, 0, 0))
+        y += band(r.normal(size=n), 300, 1800) * e * 0.22 + np.sin(2 * PI * np.cumsum(1150 - 180 * np.clip(t - a - 1.05, 0, 1)) / SR) * e ** 2 * 0.045
+    return inside(y, 0.35, 4200, 0.14, 9722)
+
+
+EAVESET = dict(tiptoe78=(tiptoe78, 0.75), step78a=(lambda: step78(0), 0.85), step78b=(lambda: step78(1), 0.85), step78c=(lambda: step78(2), 0.85), near78a=(lambda: near78(0), 0.85), near78b=(lambda: near78(1), 0.85), slide78=(slide78, 0.85),
+               grit78=(grit78, 0.60), hook78=(hook78, 0.80), tap78=(tap78, 0.75), kitchen78=(kitchen78, 0.40), bed78=(bed78, 0.45), ridge78=(ridge78, 0.50), plate78=(plate78, 0.65), fork78=(fork78, 0.70), rice78=(rice78, 0.70), beans78=(beans78, 0.70),
+               munch78=(munch78, 0.65), feast78=(feast78, 0.80), belly78=(belly78, 0.85), press78=(press78, 0.85), sunup78=(sunup78, 0.65), blow78=(blow78, 0.65), toot78=(toot78, 0.60), sleep78=(sleep78, 0.45))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
