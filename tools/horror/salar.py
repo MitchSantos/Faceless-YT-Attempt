@@ -183,6 +183,13 @@ class Bird:
         self.lamp2 = BZ.lamp(name + "_lamp2", "POINT", (1.0, 0.56, 0.18), 0, 0.10)
         for q in (self.lamp, self.lamp2):
             q.visible_glossy = False
+        co = bpy.data.collections.new(name + "_nohead")         # the lamp over its back is a hand's breadth from its head: that one is left out
+        for o in fam(self.head):
+            if o.type in ("MESH", "CURVE"):
+                co.objects.link(o)
+        for q in co.collection_objects:
+            q.light_linking.link_state = "EXCLUDE"
+        self.lamp.light_linking.receiver_collection = co
         self.eye = V3((0, 0, 1))
         self.hide()
 
@@ -400,10 +407,13 @@ class Bird:
             w_, d_, u_ = np.interp(uv, u, w), np.interp(uv, u, dn), np.interp(uv, u, uu)
             ca, sa = np.cos(a), np.sin(a)
             v_ = np.where(ca > 0, u_, d_)
-            return c_ + s_ * (sa * (w_ + h))[:, None] + n_ * (ca * (v_ + h))[:, None]
+            q = np.clip(-uv / 0.062, 0, 1)                      # behind the last ring everything runs together into a point
+            c_, k = c_ - T_[0] * (0.10 * q)[:, None], 1 - q ** 1.4 * 0.97
+            return c_ + s_ * (sa * (w_ + h) * k)[:, None] + n_ * (ca * (v_ + h) * k)[:, None]
         a = 2 * PI * np.arange(NA) / NA
         uu_, aa = np.repeat(u, NA), np.tile(a, NS)
-        self._co(self.core, surf(uu_, aa, -0.006 - 0.020 * np.clip((uu_ - 0.90) / 0.06, 0, 1)))
+        shut = np.clip(1 - uu_ / 0.05, 0, 1) ** 2                  # and what glows is shut there
+        self._co(self.core, surf(uu_, aa, -0.006 - 0.020 * np.clip((uu_ - 0.90) / 0.06, 0, 1) - 0.024 * shut))
         fe = self.f
         s_ = (fe[:, 0][:, None] - fe[:, 2][:, None] * self.L_[None] * (1.0 + 0.10 * f)).ravel()
         wf = 1.0 - 0.20 * f
@@ -411,7 +421,7 @@ class Bird:
         thick = np.interp(fe[:, 0], (0.0, 0.5, 1.0), (1.0, 1.0, 0.45))[:, None]
         flut = 1 + 0.25 * np.sin(5.0 * t + 40 * fe[:, 1] + 90 * fe[:, 0])[:, None]
         hh = (thick * (0.002 + (0.013 + 0.010 * f) * fe[:, 5][:, None] * flut * self.L_[None] ** 1.4 - 0.004 * self.W_[None] ** 2)).ravel()
-        self._co(self.coat, surf(np.maximum(s_, -0.02), aa, hh))
+        self._co(self.coat, surf(np.maximum(s_, -0.062), aa, hh))
         self._tail(P, zb, f, t, wing)
         self._wings(P, zb, f, t, wing, w, dn, uu)
         self.root.matrix_world = M @ X_
@@ -1435,7 +1445,6 @@ class Room:
         c = self.chair = H.empty("sr_chair", e, (0.05, 1.05, 0))
         BS.chair(dict(m, chair_=m["sa_table"], seat_=m["sa_sack"]), c, (0, 0, 0), 0.0, 1.0)
         self.table = [o for q in (t, c) for o in fam(q)]
-        self.halo = HU.halo("sr_beamh", (0.62, 0.76, 1.0))
 
     HOOK = (-0.33, 0.15, 0.63)                                  # rope, sack, flashlight
 

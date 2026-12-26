@@ -1126,3 +1126,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** every cup in the kitchen stands the right way up now, except one. It taps, and it asks in the boy's voice: "Is it morning yet?" The answer is the first sentence of the video.
 - **Colour rule:** green belongs to him: coat, ribbon, cup. Nothing else in the kitchen is green. Yellow gloves are mine. Warm light is a soul.
 - **Comment question:** "If a cup asked you, would you turn it over?"
+
+## 83 It Only Leads You to Gold If You Don't Want Any (story card, decision)
+
+- **Folklore:** the Alicanto of the Atacama Desert in northern Chile, told by miners. It is a bird of the night that eats gold or silver, and its wings shine in the colour of what it ate. It can't fly, because the ore in it is too heavy: hungry it runs, full it can hardly walk. A miner who follows it unseen is led to the vein. If it notices, it folds up its light and leaves him in the dark, and if he is greedy it leads him over a precipice. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Alicanto), [Universidad de Chile, Oreste Plath](https://uchile.cl/cultura/oplath/antologia/geogmitos/geogmitoyleyenda4a.html), [A Book of Creatures](https://abookofcreatures.com/2015/06/24/alicanto/), [Awasi](https://awasi.com/blog/?p=2936), [Curriculum Nacional](https://www.curriculumnacional.cl/docente/629/articles-20763_recurso_doc.doc) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the sack as proof of greed, the rope, the cliff that sneezes, the piece Dad hid under his hat, feeding the bird so that it lights the way home, the hole in the roof, the gold tooth.
+- **Handled with care:** no country is named, nobody has an accent, and nobody is dressed up as a type: a work jacket, a felt hat, a hooded sweater. Dad wanted a new roof, that is all, and nobody laughs at him for it. He is stuck on a ledge, hungry and unhurt.
+- **No gore:** nobody is seen to fall. Both wrong answers end with the light going out at the edge.
+- **Hook:** a tall bird on a salt desert at night, a lump of gold in its beak. It throws its head back and the lump goes down its neck. "There's a bird out here that eats gold."
+- **Choice 1:** WHAT DO YOU DROP? A The rope (wrong: it was looking at the sack) / B The sack.
+- **Choice 2:** HE HID SOME. NOW WHAT? A Say nothing, walk fast (wrong: the only light for forty miles goes out) / B Feed the bird.
+- **Fair clues:** 1: Dad took "a very big sack" and didn't come back; the bird's eyes go to the hand with the sack; I need the rope later. 2: something glitters under the brim of his hat while he swears; "when it's hungry, it runs. When it's full, it can hardly walk." The ending: his tooth flashes when he winks in the first quarter minute.
+- **The turn:** it did not lead me to gold. It led me to my dad.
+- **The end:** they have no gold and a blue sheet where the roof was. But every night the bird stands at the window, and it isn't looking at me. "My dad has one gold tooth. And he sleeps with his mouth open." The beak comes down, and the first picture is a bird with a lump of gold in its beak.
+- **Colour rule:** the night is blue, the ground is salt. Gold is the only thing that gives light, so you always see where the danger is.
+- **Comment question:** "Rope or sack: which one did you drop?"

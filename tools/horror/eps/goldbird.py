@@ -958,7 +958,7 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), dad=ok(g["dad"].objs()), bird=ok(g["bird"].objs()), coil=ok(M.fam(g["coil"].root)), sk=[g["sk"].o], big=[g["big"].o], sack=[g["sack"].o], armr=ok(g["armr"].objs()), arml=ok(g["arml"].objs()),
                 bed=ok(g["bed"].all), room=ok(g["room"].shell), house=ok(g["house"].all), canyon=ok(g["canyon"].all)), ("sa_puff", "sa_peb", "sa_halo", "sa_track", "sa_milk")
 
-CAPS = []
+CAPS = [("p1-0.10", "b2-0.10", 1590)]
 RIDE = [("e1-0.15", "e2-0.17", 0.25), ("fast-0.30", "only-0.12", 0.55), ("home-0.35", "j1-0.12", 0.25)]
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
@@ -987,7 +987,7 @@ TARP = lambda a, b, v=0.14, start=0.0, **k: ("tarp83", a, b, v, dict(LOOP, start
 
 MIX = [
     # it eats gold
-    NIGHT("0", "b1-0.14", 0.18), GLOW("0", "greedy+1.00", 0.17, fade=0.03), tune("0", "greedy+0.95", 0.28, 0, 0.03), one("gulp83", "eats+0.16", 2.2, 0.55, 0.10),
+    NIGHT("0", "b1-0.14", 0.18), GLOW("0", "greedy+1.00", 0.17, fade=0.03), tune("0", "greedy+0.95", 0.28, 0, 0.03), one("gulp83", "eats+0.16", 2.2, 0.36, 0.10),
     WADD("a2-0.14", "greedy+0.95", 0.26, 0.3, fade=0.03), one("out83", "greedy+1.03", 3.0, 0.60, 0.55), one("pebbles83", "cliff1+0.05", 1.7, 0.34, 0.02, fade=0.8),
     # my dad
     DAY("b1-0.14", "b3-0.15", 0.20), TARP("b1-0.14", "b3-0.15", 0.12, lp=2600), tune("b1-0.12", "b3-0.25", 0.26, 8), one("tooth83", "p1_e-0.02", 1.6, 0.16, 0.03, fade=0.8), one("sack83", "sack1-0.10", 1.2, 0.24, 0.03),
@@ -1019,7 +1019,7 @@ MIX = [
     NIGHT("c2", "w2-0.10", 0.14, 5.0), GLOW("c2", "w2-0.10", 0.11, 3.0),
     # we walked fast
     NIGHT("w2-0.10", "got2+1.40", 0.20, 7.0, fade=0.02), GLOW("w2-0.10", "out1+0.10", 0.13, 1.0, fade=0.03), one("hat83", "pulled+0.12", 0.9, 0.40, 0.05), BOOT("fast-0.30", "only-0.12", 0.34, 0.0, rate=1.5), BOOT("fast-0.30", "only-0.12", 0.20, 0.31, rate=1.35),
-    tune("fast-0.30", "only-0.12", 0.20, 12, 0.1, rate=1.15), one("out83", "out1+0.10", 3.0, 0.66, 0.55, fade=0.6), one("pebbles83", "got2+0.72", 0.68, 0.36, 0.02, fade=0.03),
+    tune("fast-0.30", "only-0.12", 0.20, 12, 0.1, rate=1.15), one("out83", "out1+0.10", 3.0, 0.44, 0.55, fade=0.6), one("pebbles83", "got2+0.72", 0.68, 0.36, 0.02, fade=0.03),
     ("vhs_rewind", "rw2", "rw2+1.6", 0.5, ONE),
     # I give it to the bird
     NIGHT("rw2+1.5", "shines-0.45", 0.16, 9.0), GLOW("rw2+1.5", "i2-0.12", 0.12, 5.0), one("nugget83", "bird2+0.62", 1.2, 0.46, 0.03), slow("p4-0.05", "i2-0.20", 0.14, 10, 0.4),
