@@ -417,7 +417,8 @@ def treads(P, q):
     mix = lambda p, r, k: tuple(x + (y - x) * k for x, y in zip(p, r))    # noqa: E731
     p0, p1 = mix(a, b, 0.5), mix(b, c, 0.5)
     x, y, z, h = mix(p0, p1, 0.35 * u + 0.65 * e)
-    z = min(z, min(b[2], c[2]) + 0.10) - 0.012 - 0.018 * S(PI * u)
+    low = min(a[2], b[2]) + (min(b[2], c[2]) - min(a[2], b[2])) * e    # the lower foot; it must not jump from one step to the next
+    z = min(z, low + 0.10) - 0.012 - 0.018 * S(PI * u)
     M = tr((x, y, z)) @ rot(h, 4, "Z")
     fx, fy, fz, _ = mix(a, c, e)
     fz += 0.075 * S(PI * u) + max(0.0, max(a[2], c[2]) - fz) * S(PI * u) * 0.75
