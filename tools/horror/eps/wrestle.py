@@ -599,6 +599,8 @@ def _girth(st, k_, a):
     import numpy as np
     from mathutils import Vector as V3
     if not hasattr(st, "ring_"):
+        import bpy
+        bpy.context.view_layer.update()                         # he has only just been posed: without this the belt is still where it was before
         T_ = k_.g.T.inverted()
         P = np.array([T_ @ (o.matrix_world @ v.co) for o in k_.sat if o.type == "MESH" for v in o.data.vertices])
         z = np.median(P[:, 2])
