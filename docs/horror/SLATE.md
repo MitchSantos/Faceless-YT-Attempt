@@ -985,3 +985,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** the door keeps six. One shadow goes home with me: "It isn't mine. It has braids." "She was there every year. Nobody ever counted. Go back. Count them." The last picture is the first one.
 - **Colour rule:** honey is the light that comes for the shadows.
 - **Comment question:** "Did you count them the first time?"
+
+## 73 They Have Knees (story card, decision)
+
+- **Folklore:** the Moongazer of Guyana, Trinidad and St Lucia (also called the Phantome): a man far taller than the trees, who stands with one foot on each side of the road when the moon is full and looks up at it. Leave him alone and he leaves you alone; people tell of engines that stall near him, and parents warn that he will step on children who are out on the road at night. Sources: [Wikipedia, Phantome](https://en.wikipedia.org/wiki/Phantome), [Things Guyana](https://thingsguyana.com/moongazer), [Guyanese Online](https://guyaneseonline.net/tag/moongazer) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the one round eye that has begun to look like the moon, "don't give him anything better to look at", the cloud, the two moons, the taxi and the night-light.
+- **Handled with care:** nobody imitates an accent and no country is named in the video. The aunt is the clever one: she knows the rule, she drives, she pushes. He is a being of palm bark, not a person, and not wicked: he likes the moon. What some versions say his legs do to people is not told.
+- **No gore:** nobody is touched. Black before anything arrives.
+- **Hook:** two pale trunks out of the mist, a taxi far away between them. "There are two new trees on the road home." The camera goes up. "They have knees."
+- **Choice 1:** the engine is dead, the headlights are not. WHAT DO YOU DO? A "LEAVE THE LIGHTS ON", B "TURN THEM OFF". B is right. After A: "At least we could see. So could he." His eye fills the windscreen, with our two headlights in it.
+- **Choice 2:** a cloud has gone, and there are two moons over the road. WHICH ONE IS THE MOON? A "THE RIGHT ONE", B "THE LEFT ONE". B is right. After A it blinks.
+- **Fair clues:** all shadows (the car, the two of us, the posts, the palms) point away from the left one; the right one has a ring with a grey crater in the middle and a faint neck above it; his arm and his chest hang into the picture from above. The rule is said early, and her hand puts a knitted hat over the round lamp while she says it.
+- **The turn:** "Look at the shadows. They always point away from the real one." They push left, and nobody looks right.
+- **The end:** I switch on my round night-light. The next night there is no moon at all, and one lit window. "There are two new trees outside my window." They bend a little: the knees of the first line.
+- **Colour rule:** white is only the moon, or something that looks at you.
+- **Comment question:** "Which one did you pick?"

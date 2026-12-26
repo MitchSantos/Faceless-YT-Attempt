@@ -1465,3 +1465,24 @@ def junedoor(a):
     a = a - 0.12 * np.clip(a - 0.74, 0, 1)
     a = a + 0.34 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.004, 0.007, 0.014]), 0.36), 0.026, 9)
+
+
+def gazer(a):
+    """EP73: a flat coast by a full moon. Silver and blue-green everywhere; the only warm things are a yellow taxi and whatever he might look at."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.26 * np.clip(glow - 0.42, 0, 1) * np.array([0.94, 1.00, 1.08])
+    a = np.clip(a, 0, None) ** 0.88
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    warm = np.clip((np.minimum(a[..., :1], a[..., 1:2] * 1.25) - a[..., 2:3]) / hi * 1.8 - 0.35, 0, 1)
+    m = np.clip((lum - 0.06) * 2.0, 0, 1)
+    cool = (lum + (a - lum) * 0.92) * (np.array([0.80, 0.99, 1.10]) * (1 - m) + np.array([0.95, 1.02, 1.04]) * m)
+    gold = (lum + (a - lum) * 1.12) * np.array([1.07, 0.99, 0.88])
+    a = np.clip(cool * (1 - warm) + gold * warm, 0, None)
+    a = a - 0.10 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.36 * (a - 0.33) * np.clip(1 - np.abs(a - 0.37) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.008, 0.015]), 0.34), 0.026, 9)

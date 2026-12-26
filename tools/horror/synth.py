@@ -6912,11 +6912,258 @@ SCHOOLSET = dict(rhyme72=(rhyme72, 0.80), rhyme72b=(rhyme72b, 0.80), seven_notes
                  shades_drawn=(shades_drawn, 0.70), shade_slide=(shade_slide, 0.60), six_steps=(six_steps, 0.78), lamps_on72=(lamps_on72, 0.80), squeeze72=(squeeze72, 0.70), ball72=(ball72s, 0.75), yard_steps=(yard_steps, 0.55), leaves72=(leaves72s, 0.60))
 
 
+# ---------------------------------------------------------------- EP73: a road between flooded rice, a taxi, and somebody tall
+def _pan73(midi, secs, force, seed):
+    """A steel pan, played softly: the note, its octave a breath later, a little tin."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    x = np.sin(2 * PI * f * v + 0.10 * np.sin(2 * PI * f * v) * np.exp(-v * 9)) * np.exp(-v * 3.0) * np.minimum(1, v / 0.004)
+    x += 0.52 * np.sin(2 * PI * 2.003 * f * v + seed) * np.exp(-v * 3.9) * np.minimum(1, v / 0.030)
+    x += 0.20 * np.sin(2 * PI * 3.01 * f * v + 2 * seed) * np.exp(-v * 6.5) + 0.09 * np.sin(2 * PI * 4.06 * f * v) * np.exp(-v * 9)
+    return force * x
+
+
+Q73 = 0.36                                                       # an eighth note in three-four
+TUNE73 = [(0, 65, .9), (2, 69, .7), (3, 72, .9), (6, 70, .8), (8, 69, .6), (9, 67, .8), (12, 67, .9), (14, 70, .7), (15, 74, .9), (18, 72, .8), (20, 70, .6), (21, 69, .8),
+          (24, 65, .9), (26, 69, .7), (27, 72, .9), (29, 74, .6), (30, 77, 1.0), (33, 76, .7), (35, 72, .5), (36, 74, .8), (37, 72, .6), (38, 70, .7), (39, 69, .8), (41, 67, .6), (42, 65, 1.0)]
+BASS73 = [(0, 41), (6, 46), (12, 43), (18, 48), (24, 41), (30, 46), (36, 48), (42, 41)]
+
+
+def _tune73(secs, wrong=False):
+    """Ours: a slow waltz for one pan, for a road at night. wrong: now and then a note a half step beside itself, like a second moon."""
+    x = np.zeros(int(SR * (secs + 4)))
+    r = np.random.default_rng(7301)
+    for i, (b, m, g) in enumerate(TUNE73):
+        at = 0.02 + b * Q73 + r.uniform(0, 0.016)
+        put(x, _pan73(m, 2.6, 0.85 * g, 0.7 * i), at)
+        if wrong and i % 3 == 2:
+            put(x, _pan73(m + 1, 2.6, 0.55 * g, 0.9 * i), at + 0.10)
+    for i, (b, m) in enumerate(BASS73):
+        put(x, _pan73(m, 3.4, 0.55, 0.3 * i), 0.02 + b * Q73)
+        for k in (2, 4):
+            put(x, _pan73(m + (12 if k == 2 else 19), 1.6, 0.22, 0.5 * i + k), 0.02 + (b + k) * Q73)
+    return inside(x[:int(SR * secs)], 2.4, 4200, 0.50, 7302)
+
+
+def pan_tune(secs=17.6):
+    return _tune73(secs)
+
+
+def pan_tune2(secs=17.6):
+    return _tune73(secs, True)
+
+
+def _whistler73(r, n, hz, every, force):
+    """One whistling frog, no bigger than a thumb: two high notes, again and again."""
+    x = np.zeros(n + SR)
+    at = r.uniform(0, every)
+    while at < n / SR - 0.4:
+        for f, d, long in ((hz, 0.0, 0.07), (hz * 1.21, 0.10, 0.13)):
+            m = int(SR * long)
+            v = np.arange(m) / SR
+            put(x, np.sin(2 * PI * (f * v + 260 * v * v)) * np.sin(PI * np.linspace(0, 1, m)) ** 0.8, at + d, force * r.uniform(0.7, 1.0))
+        at += every * r.uniform(0.86, 1.16)
+    return x[:n]
+
+
+def rice_night(secs=14.03):
+    """Flooded rice under a full moon: whistling frogs near and far, a few deep ones, wind in the palms, water that hardly moves. A loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        x = 0.9 * band(r.normal(size=n), 220, 900) * (0.25 + 0.75 * _gust(r, n, 0.2)) + 0.5 * band(r.normal(size=n), 1900, 5200) * _gust(r, n, 0.1) ** 2
+        x = 0.16 * x / (np.abs(x).max() + 1e-9)
+        for k in range(9):
+            x += _whistler73(r, n, r.uniform(2150, 3100), r.uniform(0.9, 1.9), 0.10 if k < 2 else 0.028)
+        for _ in range(int(secs / 3.4)):
+            m = int(SR * 0.22)
+            v = np.arange(m) / SR
+            put(x, np.sin(2 * PI * (118 + 30 * np.sin(PI * v / 0.22)) * v) * (0.5 + 0.5 * np.sign(np.sin(2 * PI * 38 * v))) * np.sin(PI * v / 0.22), r.uniform(0.2, secs), 0.10)
+        q = _lap(r, secs + 2, 2.6)
+        x[:min(n, len(q))] += 0.05 * q[:n]
+        return loop(x, 2.0)[:int(SR * secs)]
+    return wide(one, (7311, 7312))
+
+
+def rice_hush(secs=12.03):
+    """The same fields when every frog has stopped at once: a hollow wind and a drop now and then. A loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        x = band(r.normal(size=n), 70, 260) * (0.4 + 0.6 * _gust(r, n, 0.3)) * 1.3 + 0.35 * band(r.normal(size=n), 380, 760) * _gust(r, n, 0.1) ** 2
+        x = 0.30 * x / (np.abs(x).max() + 1e-9)
+        for i in range(int(secs / 2.6)):
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(620, 980), 0.6), r.uniform(0.2, secs), 0.10)
+        return loop(x, 2.0)[:int(SR * secs)]
+    return wide(one, (7321, 7322))
+
+
+def _timber73(r, secs, hz, force=1.0):
+    """Something as thick as a mast bends: slow, deep, dry."""
+    x = 1.0 * _creak(r, secs, hz)
+    n = len(x)
+    x += 0.8 * np.resize(_creak(r, secs * 0.8, hz * 0.52), n)
+    v = np.linspace(0, 1, n)
+    x += 0.5 * band(r.normal(size=n), 45, 130) * np.sin(PI * v) ** 1.2 * 3.0
+    return force * x
+
+
+def knee_creak(secs=2.8):
+    """One knee gives a little, and takes the weight again: from 0.05, the knock at 0.95."""
+    r = np.random.default_rng(7331)
+    x = np.zeros(int(SR * (secs + 1)))
+    put(x, _timber73(r, 0.85, 66), 0.05, 1.0), put(x, modes([(58, 1.0, 9), (97, 0.8, 13), (171, 0.5, 20), (340, 0.25, 34)], 0.9, 1.0, 0.25, 7332), 0.95, 1.5)
+    put(x, _timber73(r, 0.6, 88), 1.45, 0.45)
+    return inside(x[:int(SR * secs)], 1.6, 2400, 0.35, 7333)
+
+
+def fold_down(secs=4.6):
+    """Twenty-two metres fold up: creaks that run down from the neck to the knees, air that is pushed aside, a hand on the road (3.30)."""
+    r = np.random.default_rng(7341)
+    n = int(SR * (secs + 1))
+    x = np.zeros(n)
+    for at, hz, g in ((0.05, 104, 0.6), (0.65, 82, 0.8), (1.30, 64, 1.0), (2.10, 52, 1.1), (2.80, 70, 0.7)):
+        put(x, _timber73(r, r.uniform(0.6, 0.95), hz), at, g)
+    v = np.arange(n) / SR
+    x += 2.6 * band(r.normal(size=n), 60, 340) * np.exp(-((v - 2.3) / 0.9) ** 2)
+    put(x, _thud(r, 1.6, 0.9), 3.30, 1.4)
+    return inside(x[:int(SR * secs)], 1.8, 2200, 0.35, 7342)
+
+
+def big_pat(secs=1.8):
+    """A hand as long as a bed, patting the road to feel what is there: contact at 0.03, the ditch answers."""
+    r = np.random.default_rng(7351)
+    x = np.zeros(int(SR * (secs + 1)))
+    put(x, modes([(41, 1.0, 9), (66, 0.9, 12), (118, 0.5, 19), (212, 0.3, 30)], 1.0, 1.0, 0.0, 7352), 0.03, 1.5), put(x, _thud(r, 1.3, 0.6), 0.03, 1.0)
+    m = int(SR * 0.9)
+    put(x, band(r.normal(size=m), 500, 2300) * np.sin(PI * np.linspace(0, 1, m)) ** 2, 0.22, 0.9)
+    return inside(x[:int(SR * secs)], 1.2, 2600, 0.28, 7353)
+
+
+def _motor73(r, n, hz):
+    x = _diesel(r, n, hz, 0.8)[:n]
+    x = np.pad(x, (0, max(0, n - len(x))))
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def taxi_run(secs=10.03):
+    """Inside an old taxi on a quiet road: a small engine, tyres, something loose in the glove box. A loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        x = 0.55 * _motor73(np.random.default_rng(7361), n, 31) + 1.1 * band(r.normal(size=n), 90, 420) * (0.8 + 0.2 * _gust(r, n, 0.4)) + 0.10 * band(r.normal(size=n), 1200, 3400)
+        for _ in range(int(secs * 1.3)):
+            put(x, modes([(1850, 1.0, 60), (3120, 0.6, 85)], 0.12, 1.0, 0.3, int(r.integers(1 << 30))), r.uniform(0, secs + 1), 0.05)
+        return loop(x, 2.0)[:int(SR * secs)]
+    return wide(one, (7362, 7363))
+
+
+def taxi_die(secs=4.4):
+    """The engine stumbles from 0.30, coughs at 0.95 and 1.35, and is gone at 1.70; the car rolls on for a moment, then only hot tin ticks."""
+    r = np.random.default_rng(7371)
+    n = int(SR * (secs + 1))
+    x = np.zeros(n)
+    m = int(SR * 1.7)
+    q = _motor73(r, m, 24)
+    v = np.arange(m) / SR
+    put(x, q * np.interp(v, (0, 0.30, 0.55, 0.75, 0.90, 1.10, 1.25, 1.45, 1.69), (1, 1, 0.35, 0.9, 0.12, 0.9, 0.06, 0.6, 0)), 0.0, 1.0)
+    for at in (0.95, 1.35):
+        put(x, modes([(74, 1.0, 16), (133, 0.7, 24), (260, 0.4, 40)], 0.4, 1.0, 0.8, int(at * 1000)), at, 0.9)
+    v = np.arange(n) / SR
+    x += 0.9 * band(r.normal(size=n), 160, 900) * np.interp(v, (0, 1.6, 2.9, 3.1), (0.35, 0.40, 0.08, 0))
+    for at in (3.2, 3.55, 4.02):
+        put(x, modes([(2400, 1.0, 90), (4100, 0.5, 120)], 0.1, 1.0, 0.3, int(at * 100)), at, 0.18)
+    return inside(x[:int(SR * secs)], 0.8, 4200, 0.18, 7372)
+
+
+def taxi_go(secs=5.4):
+    """It starts by itself as if nothing had been: two turns of the starter, the engine catches at 0.75, and drives away."""
+    r = np.random.default_rng(7381)
+    n = int(SR * (secs + 1))
+    x = np.zeros(n)
+    for k in range(7):
+        put(x, modes([(196 + 9 * k, 1.0, 30), (402, 0.6, 44), (910, 0.3, 60)], 0.12, 1.0, 0.7, 7382 + k), 0.05 + 0.095 * k, 0.5)
+    m = int(SR * (secs - 0.75))
+    v = np.arange(m) / SR
+    put(x, _motor73(r, m, 29) * np.interp(v, (0, 0.12, 0.6, secs - 0.8), (0.2, 1.0, 0.8, 0.0)), 0.75, 1.0)
+    return inside(x[:int(SR * secs)], 1.2, 3600, 0.25, 7383)
+
+
+def knob73(secs=0.8):
+    """An old knob on the dashboard is pushed in: a click (0.02), a relay (0.09)."""
+    x = np.zeros(int(SR * (secs + 0.5)))
+    put(x, modes([(1240, 1.0, 55), (2480, 0.7, 70), (4300, 0.4, 95)], 0.2, 1.0, 0.6, 7391), 0.02, 1.0), put(x, modes([(620, 1.0, 60), (1730, 0.6, 80)], 0.2, 1.0, 0.5, 7392), 0.09, 0.6)
+    return inside(x[:int(SR * secs)], 0.5, 4200, 0.18, 7393)
+
+
+def push_roll(secs=8.03):
+    """Two people push a car whose engine is off: tyres on old tar, shoes that search for a hold, a breath. A loop."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        v = np.arange(n) / SR
+        x = band(r.normal(size=n), 120, 700) * (0.75 + 0.25 * np.sin(2 * PI * v / 0.80)) * 0.8 + 0.20 * band(r.normal(size=n), 2200, 5200) * (0.6 + 0.4 * np.sin(2 * PI * v / 0.80 + 1))
+        q = np.random.default_rng(7401)
+        for k in range(int((secs + 2) / 0.40)):
+            put(x, _thud(q, 0.35, 0.25), 0.05 + 0.40 * k + q.uniform(-0.03, 0.03), 0.9 if k % 2 else 0.6)
+            m = int(SR * 0.16)
+            put(x, band(q.normal(size=m), 1400, 5200) * np.sin(PI * np.linspace(0, 1, m)) ** 1.4, 0.07 + 0.40 * k, 0.30)
+        return loop(x, 2.0)[:int(SR * secs)]
+    return wide(one, (7402, 7403))
+
+
+def moon_hum(secs=12.0):
+    """What the moon would sound like if it were near: glass that never stops ringing, two tones that beat."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        x = np.zeros(n)
+        for f, g in ((523.25, 0.5), (525.1, 0.5), (784.0, 0.30), (786.6, 0.28), (1046.5, 0.14), (261.6, 0.35), (1568.0, 0.06)):
+            x += g * np.sin(2 * PI * f * v + r.uniform(0, 6)) * (0.8 + 0.2 * np.sin(2 * PI * r.uniform(0.07, 0.2) * v + r.uniform(0, 6)))
+        x += 0.05 * band(r.normal(size=n), 2500, 6000)
+        return x * np.interp(v, (0, 1.2, secs - 1.6, secs), (0, 1, 1, 0))
+    return wide(one, (7411, 7412))
+
+
+def lid_shut(secs=1.6):
+    """It blinks: two halves of a hollow trunk meet (0.05) and part again with a dry creak (0.42)."""
+    r = np.random.default_rng(7421)
+    x = np.zeros(int(SR * (secs + 1)))
+    put(x, _wood(r, 1.0, 0.42, 0.6), 0.05, 1.6), put(x, modes([(84, 1.0, 12), (149, 0.8, 18), (301, 0.4, 28)], 0.7, 1.0, 0.2, 7422), 0.05, 1.3), put(x, _creak(r, 0.42, 120), 0.42, 0.9)
+    return inside(x[:int(SR * secs)], 1.3, 3000, 0.34, 7423)
+
+
+def eye_near(secs=3.6):
+    """It comes closer: the ringing of the moon slides down into a rumble; fullest at 2.9."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        g = np.interp(v, (0, 2.9, 3.35, secs), (0.02, 1.0, 0.7, 0.0)) ** 1.6
+        x = np.zeros(n)
+        for f, a in ((523.25, 0.4), (531.0, 0.4), (784.0, 0.2)):
+            x += a * np.sin(2 * PI * f * (v - 0.055 * v * v) + r.uniform(0, 6))
+        x += 3.2 * band(r.normal(size=n), 36, 140) + 0.9 * band(r.normal(size=n), 200, 700)
+        return x * g
+    return wide(one, (7431, 7432))
+
+
+def hat_plop(secs=0.9):
+    """A thick knitted hat goes over a lamp: wool on glass (0.04), wool on wood (0.16)."""
+    r = np.random.default_rng(7441)
+    x = np.zeros(int(SR * (secs + 0.5)))
+    for at, g, m_ in ((0.04, 0.8, 0.14), (0.16, 1.0, 0.22)):
+        m = int(SR * m_)
+        put(x, band(r.normal(size=m), 180, 1500) * np.exp(-np.arange(m) / SR * 16) * 5, at, g)
+    put(x, modes([(140, 1.0, 26), (263, 0.6, 38)], 0.4, 1.0, 0.0, 7442), 0.16, 1.2)
+    return inside(x[:int(SR * secs)], 0.5, 2600, 0.15, 7443)
+
+
+GAZERSET = dict(pan_tune=(pan_tune, 0.80), pan_tune2=(pan_tune2, 0.80), rice_night=(rice_night, 0.45), rice_hush=(rice_hush, 0.45), knee_creak=(knee_creak, 0.85), fold_down=(fold_down, 0.85), big_pat=(big_pat, 0.85), taxi_run=(taxi_run, 0.50), taxi_die=(taxi_die, 0.80),
+                taxi_go=(taxi_go, 0.80), knob73=(knob73, 0.80), push_roll=(push_roll, 0.50), moon_hum=(moon_hum, 0.60), lid_shut=(lid_shut, 0.85), eye_near=(eye_near, 0.85), hat_plop=(hat_plop, 0.80))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
