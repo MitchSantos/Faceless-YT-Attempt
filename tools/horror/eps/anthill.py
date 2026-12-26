@@ -190,6 +190,7 @@ def animate(st, f):
             away[k](st.got[k])
         return st.got[k]
     away["pb_"] = away["pk_"] = lambda q: None
+    st.m["homedk"].default_value = 0.9                          # lit windows far away; the house itself sets it again
     # ------------------------------------------------ light
     if day:
         st.sky((0.66, 0.70, 0.66), (0.22, 0.40, 0.56), 1.0), BI.mist((0.58, 0.62, 0.56))
@@ -277,6 +278,8 @@ def animate(st, f):
     def cousin(at, turn, sit, face=None, fan=None, hands=(None, None), **kw):
         a = need("tala")
         X = tr(at) @ rot(turn, 4, "Z")
+        for q in a.arms:                                        # after a picture in which she is a giant
+            q.o.matrix_world = q.cap.matrix_world = Matrix.Identity(4)
         R = X.to_3x3()
         H_ = list(hands)
         if fan is not None:

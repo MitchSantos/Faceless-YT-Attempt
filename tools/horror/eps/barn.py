@@ -235,6 +235,7 @@ def animate(st, f):
     hero, wide = V3((0, 0, 1)), 1.0
     if w in ("lock", "love", "yard", "juan", "his", "mine", "asleep", "phone", "video", "nothing", "run", "other", "door", "hungry", "second", "morning", "eye"):
         bn = need("barn")
+        bn.pad.rotation_euler = (0, 0, 0)
     if w in ("lock", "line", "moon", "yard", "juan", "sheep", "run", "other", "door", "hungry"):
         yd = need("yard")
         yd.set(True, 1.9 * t, t, 0.0, collar=w == "sheep")

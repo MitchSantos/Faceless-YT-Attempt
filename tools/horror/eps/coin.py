@@ -363,6 +363,7 @@ def animate(st, f):
             off = ease(t, T("two+0.25"), T("two+0.95"))
             p = end + V3((0.05, -0.12, 0.16)) * (1 - dn)
             g.matrix_world = tr(p)
+            bpy.context.view_layer.update()
             for o in k.sets["two"].children_recursive:
                 if o.name.startswith("n_glass") and (o.matrix_world.translation - end).length < 0.3 and o is st.__dict__.setdefault("tw", o):
                     o.hide_render = True

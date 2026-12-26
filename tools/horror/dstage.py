@@ -194,9 +194,15 @@ class Stage:
             if q["s"] > 0.1 and h.z < -0.3 and abs(h.x / h.z) < 0.6 and abs(h.y / h.z) < 0.9:
                 focus = -h.z
         self.cam_o.data.dof.focus_distance = focus
-        if "bengal" in sys.modules:
-            sys.modules["bengal"].Hand.fresh()
-        self.ep["animate"](self, f)
+        was = getattr(self, "was_", None)                       # the picture posed just before this one
+        cut = was is None or was[0] != i - 1 or (Vector(f["pos"]) - was[1]).length > 0.25 or abs(f["yaw"] - was[2]) > 8 or abs(f["lens"] - was[3]) > 1.5
+        self.was_ = (i, Vector(f["pos"]), f["yaw"], f["lens"])
+        for again in range(2 if cut else 1):                    # places that are read back (heads that turn to someone) need one round after a set was put up or built
+            if again:
+                bpy.context.view_layer.update()
+            if "bengal" in sys.modules:
+                sys.modules["bengal"].Hand.fresh()
+            self.ep["animate"](self, f)
         for o in bpy.data.objects:                              # what is put away stands far out behind us: sink it, or it is a dot on the horizon when we look that way
             if o.parent is None and o.location.y <= -399 and abs(o.location.x) < 1e-3 and o.location.z > -60:
                 o.location.z = -80.0
