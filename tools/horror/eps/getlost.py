@@ -911,7 +911,7 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), mom=ok(g["mom"].objs()), mina=ok(g["mina"].objs()), nb=ok(g["nb"].objs()), uncle=ok(g["uncle"].objs()), hand=ok(g["hand"].obs), ear=ok(g["ear"].obs), ear2=ok(g["ear2"].obs), cliff=ok(g["cliff"].all), kit=ok(g["kit"].all), vil=ok(g["vil"].all),
                 cake=ok(g["cake"].obs), bike=ok(M.fam(g["bike"].root)), rail=ok(M.fam(g["rail"])), armr=ok(g["armr"].objs()), arml=ok(g["arml"].objs())), ("vr_rain", "vr_fl", "vr_crown", "vr_cl", "vf_ring", "vge_h")
 
-CAPS = [("24.97", "27.165", 1060), ("128.32", "129.995", 1010)]
+CAPS = [("24.97", "27.165", 1060), ("128.32", "129.995", 775)]
 RIDE = [("ran-0.40", "mom2-0.24", 0.45)]
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
