@@ -217,6 +217,7 @@ def animate(st, f):
     m["bulbk"].inputs["Emission Strength"].default_value = 4.0
     hero, wide = V3((0, 0, 1.5)), 1.0
     isle = need("isle")
+    isle.last.open(0.0), isle.lampset([0.0] * 6, cam)          # every shot starts from a shut door and dark lamps
     evening = w in ("hook", "bank", "sea", "birds", "grill", "stand", "warm", "last", "girl", "grey", "mother", "keys", "drive", "seen", "pack")
     wind = 1.0
 
