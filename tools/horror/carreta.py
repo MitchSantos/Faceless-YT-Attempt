@@ -147,7 +147,7 @@ def mats():
     m["ct_cream"], m["ct_tyre"], m["ct_steel"] = n("ct_cream", (0.700, 0.640, 0.500), 0.5, (0.620, 0.560, 0.430), 12, 0.1), n("ct_tyre", (0.026, 0.026, 0.028), 0.7), met(n("ct_steel", (0.55, 0.56, 0.58), 0.3), 1.0)
     m["ct_rope"] = U._wood("ct_rope", (0.500, 0.400, 0.240), (0.330, 0.250, 0.140), "x", 60.0, 0.6)
     m["ct_torch"], m["ct_torchk"] = V.emit("ct_torch", (1.0, 0.90, 0.68), 0.0)
-    m["ct_torch2"], m["ct_torch2k"] = V.emit("ct_torch2", (1.0, 0.93, 0.78), 0.0)
+    m["ct_torch2"], m["ct_torch2k"] = V.emit("ct_torch2", (1.0, 0.93, 0.78), 16.0)
     m["ct_skin2"] = n("ct_skin2", (0.470, 0.275, 0.180), 0.5, (0.420, 0.235, 0.150), 26, 0.04)
     m["ct_hand2"] = RU.skin("ct_hand2", (0.440, 0.255, 0.170), (0.380, 0.212, 0.138), (0.450, 0.200, 0.150), (0.230, 0.125, 0.090), 0.04)
     m["ct_nail2"] = n("ct_nail2", (0.520, 0.330, 0.250), 0.35)
@@ -563,14 +563,19 @@ class Baker(BK.Mama):
     """Up since three in the morning: a white cap, a white apron, flour to the elbows."""
 
     def __init__(self, m):
-        was, BK.HeadA = BK.HeadA, FU.MomHead
+        def full(v):                                            # sixty, and she likes her own bread
+            for a, b_, r in (((0.046, -0.050, -0.058), (0.0085, -0.0050, 0.0), 0.030), ((0.040, -0.040, -0.086), (0.0035, -0.0020, 0.003), 0.026), ((0.0, -0.078, -0.098), (0.0, -0.001, 0.005), 0.026), ((0.0, -0.105, -0.022), (0.0, 0.003, 0.002), 0.014)):
+                v = SO.bump(v, a, b_, r)
+            return v
+
+        was, BK.HeadA = BK.HeadA, lambda *a, **k: SO.warped(full, FU.MomHead, *a, **k)
         try:
             super().__init__(dict(m, boyskin=m["ct_bskin"], nnail=m["fu_nail"], knitm=m["ct_dress"], jeans=m["ct_navy"], hairc=m["ct_grey"], iris=m["fu_iris"], sock=m["fu_bark"], work=m["fu_bark"], aprn=m["ct_apron"], steel=m["ct_steel"], ivory=m["ct_cream"]))
         finally:
             BK.HeadA = was
         h = self.h.head
         rows = []
-        for q, z, w in ((0.098, 0.052, 0.0), (0.103, 0.066, 0.0), (0.104, 0.098, 0.0), (0.112, 0.116, 0.004), (0.118, 0.140, 0.006), (0.104, 0.162, 0.006), (0.062, 0.178, 0.004), (0.022, 0.186, 0.001), (0.0003, 0.187, 0.0)):
+        for q, z, w in ((0.0915, 0.078, 0.0), (0.0955, 0.084, 0.0), (0.0965, 0.100, 0.0), (0.0965, 0.112, 0.0), (0.1010, 0.120, 0.003), (0.1045, 0.134, 0.0045), (0.1000, 0.148, 0.005), (0.0850, 0.159, 0.004), (0.0600, 0.166, 0.003), (0.0350, 0.1695, 0.0015), (0.0150, 0.1710, 0.0004), (0.0003, 0.1714, 0.0)):
             rows.append([(C(a) * (q + w * C(13 * a)), 0.020 + S(a) * (q + w * C(13 * a)) * 1.10, z - 0.030 * S(a) * -0.4) for a in [2 * PI * i / 104 for i in range(104)]])
         self.hat = D.loft("ctb_cap", rows, m["ct_apron"], h, cap=False)
 

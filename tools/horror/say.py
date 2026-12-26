@@ -56,6 +56,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "tala": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.44, similarity_boost=0.8, style=0.30, speed=0.93)),    # EP67: sixteen, says it as if it were nothing
     "tala2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.50, similarity_boost=0.8, style=0.25, speed=0.86)),   # the same cousin, looking for me from very high up
     "pap": ("nPczCjzI2devNBz1zQrb", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.94)),     # EP70: a father in the snow without a coat, relieved
+    "mill": ("N2lVS1w4EtoT3dr4eOWO", dict(stability=0.50, similarity_boost=0.8, style=0.28, speed=0.82)),    # EP82: the man at the old mill, very polite, a little under water
+    "cupboy": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.36, similarity_boost=0.8, style=0.40, speed=0.82)),  # EP82: seven, inside a cup since 1981, just woken up
+    "cupboy2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.36, similarity_boost=0.8, style=0.40, speed=0.82)), # EP82: the same voice. Not the same boy
     "ines": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.32, similarity_boost=0.8, style=0.60, speed=1.02)),    # EP81: ten, helmet on, scared of nothing
     "baker": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP81: up since three in the morning
     "roadie": ("cjVigY5qzO86Huf0OWal", dict(stability=0.36, similarity_boost=0.8, style=0.55, speed=1.00)),  # EP81: Dad, on his own road
@@ -162,6 +165,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "lad2": "asetrate=44100*1.16,aresample=44100,atempo=0.862069,highpass=f=130,aecho=0.9:0.5:110|230|390:0.26|0.18|0.12,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "fogs": "chorus=0.6:0.9:43|61|79:0.42|0.36|0.30:0.30|0.42|0.24:2.0|2.4|1.7,highpass=f=170,treble=g=4:f=5000,aecho=0.9:0.55:70|160|310:0.32|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "pap": "highpass=f=80,aecho=0.9:0.25:31|83:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.6,alimiter=limit=0.8:level=0",
+    "mill": "asetrate=44100*0.95,aresample=44100,atempo=1.0526,highpass=f=70,bass=g=3:f=180,lowpass=f=6500,chorus=0.7:0.9:41|57:0.22|0.16:0.33|0.21:1.6|2.1,acompressor=threshold=0.1:ratio=3,volume=1.75,alimiter=limit=0.8:level=0",
+    "cupboy": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=260,lowpass=f=4200,equalizer=f=1250:t=q:w=1.6:g=5,aecho=0.85:0.45:7|13|19:0.42|0.30|0.20,acompressor=threshold=0.1:ratio=3,volume=2.0,alimiter=limit=0.8:level=0",
+    "cupboy2": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=300,lowpass=f=3300,equalizer=f=1250:t=q:w=1.6:g=6,aecho=0.85:0.5:7|13|19:0.45|0.33|0.24,acompressor=threshold=0.1:ratio=3,volume=2.0,alimiter=limit=0.8:level=0",
     "ines": "asetrate=44100*1.10,aresample=44100,atempo=0.935,highpass=f=170,treble=g=1.5:f=4200,aecho=0.9:0.2:37|83:0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=4.1,alimiter=limit=0.8:level=0",
     "baker": "highpass=f=110,equalizer=f=280:t=q:w=1:g=2,aecho=0.9:0.25:23|59:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.2,alimiter=limit=0.8:level=0",
     "roadie": "highpass=f=95,treble=g=1:f=3800,aecho=0.9:0.25:61|143:0.10|0.07,acompressor=threshold=0.1:ratio=3,volume=4.0,alimiter=limit=0.8:level=0",

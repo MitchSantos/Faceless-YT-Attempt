@@ -163,11 +163,11 @@ def _camera():
         "dad": (("0", *road((-1.35, 38.35, 1.30), (-2.55, 41.65, 1.18), 29)), ("1", *road((-1.55, 38.85, 1.34), (-2.55, 41.65, 1.24), 31))),
         "cone": (("0", *road((-1.80, 39.6, 0.46), (-2.84, 41.75, 0.50), 27)), ("1", *road((-1.90, 39.8, 0.48), (-2.84, 41.75, 0.62), 28))),
         "lady": (("0", *road((-1.15, 98.6, 0.42), (-4.55, 95.6, 0.98), 24)), ("1", *road((-1.45, 98.1, 0.36), (-4.45, 95.6, 0.72), 26))),
-        "cant": (("0", *road((-2.95, 95.0, 1.66), (-4.42, 95.75, 1.62), 50)), ("1", *road((-3.05, 95.05, 1.66), (-4.42, 95.75, 1.63), 55))),
+        "cant": (("0", *road((-2.95, 95.0, 1.80), (-4.42, 95.75, 1.755), 59)), ("1", *road((-3.05, 95.05, 1.80), (-4.42, 95.75, 1.765), 66))),
         "shut": (("0", *road((-2.15, 96.75, 1.52), (-5.2, 96.75, 1.70), 31)), ("shutters", *road((-1.95, 96.75, 1.50), (-5.2, 96.75, 1.70), 29)), ("1", *road((-1.75, 96.75, 1.50), (-5.2, 96.75, 1.71), 28))),
         "barr": (("0", *road((0.75, 5.0, 1.10), (0.0, 9.0, 1.22), 28)), ("1", *road((0.45, 5.7, 1.16), (0.0, 9.0, 1.24), 30))),
         "up": (("0", *road((-1.45, 20.2, 1.15), (0.0, 25.4, 0.80), 27)), ("1", *road((-1.15, 18.6, 1.05), (0.0, 23.4, 0.82), 27))),
-        "view": (("0", *road((-1.30, START - 3.4, 1.75), (0.55, 60, 3.0), 25)), ("1", *road((-1.10, START - 2.9, 1.95), (0.45, 60, 3.0), 25))),
+        "view": (("0", *road((-0.62, START - 3.9, 1.85), (-0.10, 60, 3.0), 25)), ("1", *road((-0.50, START - 3.4, 2.05), (-0.05, 60, 3.0), 25))),
         "count": (("0", *road((0.42, START + 2.55, 1.10), (0.02, START - 0.35, 0.92), 32)), ("go1+0.10", *road((0.32, START + 2.35, 1.08), (0.02, START - 0.35, 0.94), 33)), ("1", *road((0.22, START + 3.30, 0.92), (0.0, START + 1.2, 0.88), 30))),
         "ride": follow("e1-0.12", "e2-0.15", with_racer),
         "cart": follow("e2-0.15", "oxen-0.15", with_cart),
@@ -496,8 +496,8 @@ def animate(st, f):
                 F(0, P(-1.2, 97.6, 2.0), P(-4.4, 95.7, 0.9), 1.4, 90, GOLD)
                 hero, wide = V3((-4.1, 95.8, kb + 0.6)), 3.0
             else:
-                ba.pose(Mb, dict(nod=0.10 + 0.05 * S(1.9 * t), yaw=0.06 * S(1.4 * t + 0.6), tilt=-0.07, lids=0.92 * (1 - blink(0.4)), jaw=jaw("ba"), smile=0.0, gaze=(0, 4)), hands=hang(Mb), lean=0.07)
-                F(0, P(-2.2, 94.0, 2.3), P(-4.4, 95.7, 1.6), 0.9, 34, GOLD), F(1, P(-2.4, 96.8, 1.5), P(-4.4, 95.7, 1.5), 0.8, 8, ICE)
+                ba.pose(Mb, dict(nod=0.10 + 0.05 * S(1.9 * t), yaw=0.06 * S(1.4 * t + 0.6), tilt=-0.07, lids=0.92 * (1 - blink(0.4)), jaw=0.7 * jaw("ba"), smile=0.42, gaze=(0, 4)), hands=hang(Mb), lean=0.07)
+                F(0, P(-2.5, 94.5, 2.2), P(-4.4, 95.7, 1.75), 1.1, 30, GOLD), F(1, P(-2.4, 96.8, 1.7), P(-4.4, 95.7, 1.7), 0.9, 14, ICE)
                 hero, wide = V3((-4.34, 95.75, kb + 1.58)), 1.8
         if w == "shut":                                         # two cords, two shutters
             ba = need("ba")
@@ -841,9 +841,9 @@ def animate(st, f):
                     Md = M.on(0.10, y, 0.0, 0.055)
                     kw = M.FU.BT.stride(s, 1.08, 1.0, 0.0)
                     b_ = 0.012 * S(2 * PI * s / 0.5)
-                    base = Md @ tr((0.0, -0.350, 0.44 + b_)) @ rot(-0.05, 4, "X")
+                    base = Md @ tr((0.0, -0.350, 0.335 + b_)) @ rot(-0.05, 4, "X")
                     put += [base @ tr((0.004 * S(3 * i), 0.004 * C(5 * i), 0.105 * i)) @ rot(0.25 * i, 4, "Z") for i in range(3)]
-                    kw.update(hands=tuple(Md @ G((sd * 0.185, -0.265, 0.78 + b_), (-sd * 0.30, -0.92, 0.10), (-sd * 0.95, 0.10, 0.05)) for sd in (-1, 1)), hint=(0.75, 0.55, -0.30), lean=-0.03)
+                    kw.update(hands=tuple(Md @ G((sd * 0.185, -0.265, 0.72 + b_), (-sd * 0.30, -0.92, 0.10), (-sd * 0.95, 0.10, 0.05)) for sd in (-1, 1)), hint=(0.75, 0.55, -0.30), lean=-0.03)
                     dad.pose(Md, dict(nod=0.0, yaw=0.34, lids=0.95 * (1 - blink(0.5)), smile=0.9, gaze=(4, 0)), 0.0, **kw)
                     for h in dad.g.hands:
                         h.set((0.30, 0.34, 0.38, 0.42), 0.25)
@@ -945,6 +945,7 @@ def movers(st):
         ("ct_tgl", "ct_cgl", "ct_ttg", "ct_tcg", "ct_tuft", "ct_htf", "ct_dust", "ct_bits", "ct_alh", "ct_whl", "ct_rope", "rc_rope")
 
 CAPS = [("purpose-0.10", "b1-0.10", 1610)]
+RIDE = [("e1-0.12", "f2-0.55", 0.25), ("ran-0.25", "rw2", 0.45)]          # the camera rolls along with the racer: less of a runner's bob
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
 
@@ -1016,7 +1017,7 @@ MIX = [
 SOUND = dict(drone=[("0", 0.0), ("k1-0.10", 0.10), ("b4", 0.05), ("d1-0.2", 0.0), ("heard", 0.10), ("e2", 0.14), ("c1", 0.20), ("w1", 0.10), ("four", 0.22), ("rw1", 0.0), ("f1", 0.12), ("stopped", 0.05), ("f3", 0.0), ("n3", 0.10), ("runup", 0.18), ("g2", 0.04), ("c2", 0.18), ("w2", 0.10), ("ran", 0.22), ("rw2", 0.0), ("h2", 0.12), ("i1", 0.0), ("j3", 0.06), ("tip", 0.0)],
              booms=[("wood", 0.30), ("driver1", 0.26), ("runup+0.10", 0.15), ("corner2+2.02", 0.34)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
 EP = dict(
-    slug="straight", look="carreta", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, choices=CHOICES,
+    slug="straight", look="carreta", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=CHOICES,
     pairs=PAIRS, black=BLACK, mute=MUTE,
     mix=MIX, sound=SOUND,
     spoken={},

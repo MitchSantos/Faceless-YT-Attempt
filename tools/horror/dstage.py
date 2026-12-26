@@ -168,6 +168,9 @@ class Stage:
         n = lambda a, p: math.sin(t * a + p) * 0.6 + math.sin(t * a * 2.3 + p * 1.7) * 0.4    # noqa: E731
         if any(self.T(p) <= f["t"] < self.T(q) for p, q in self.ep.get("still", ())):         # a camera that stands on a shelf
             n, k, run = lambda a, p: 0.0, 0.0, 0.0
+        for p, q, less in self.ep.get("ride", ()):              # a camera that is carried along on wheels, not by somebody running
+            if self.T(p) <= f["t"] < self.T(q):
+                k, run = k * less, run * less
         if self.ep.get("steady"):                               # a long lens: the hand shakes less, or the picture would jump about
             n0, q = n, min(1.0, self.ep["steady"] / f["lens"])
             n = lambda a, p: q * n0(a, p)    # noqa: E731
