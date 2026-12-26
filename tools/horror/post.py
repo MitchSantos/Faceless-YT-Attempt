@@ -1711,6 +1711,28 @@ def salar(a):
     return grain(vignette(a + np.array([0.006, 0.002, 0.012]), 0.32), 0.024, 9)
 
 
+def varun(a):
+    """EP85: a painted miniature. Ochre and rose paper light, soft ink in the shadows; the turquoise of the thing that listens keeps its full colour."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.10 * np.clip(glow - 0.52, 0, 1) * np.array([1.10, 0.92, 0.66])
+    a = np.clip(a, 0, None) ** 0.92
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.05)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    tq = np.clip((np.minimum(g, b) - r) / hi * 2.6 - 0.25, 0, 1)
+    m = np.clip((lum - 0.05) * 1.7, 0, 1)
+    paper = (lum + (a - lum) * 1.10) * (np.array([0.96, 0.95, 1.12]) * (1 - m) + np.array([0.985, 0.995, 1.045]) * m)
+    jewel = (lum + (a - lum) * 1.38) * np.array([0.94, 1.03, 1.05])
+    a = np.clip(paper * (1 - tq) + jewel * tq, 0, None)
+    a = a - 0.24 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.36 * (a - 0.38) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.003, 0.008]), 0.24), 0.020, 9)
+
+
 def munro(a):
     """EP84: sunrise above the clouds. Slate blue shadows, peach light, moss; the red of one hat and the gold of the sun keep their full colour."""
     small = a[::8, ::8]
