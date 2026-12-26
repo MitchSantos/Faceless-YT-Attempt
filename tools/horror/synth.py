@@ -9614,11 +9614,350 @@ CUPSET = dict(waltz82=(lambda: waltz82(), 0.7), rims82=(lambda: waltz82(17.0, 1.
               dome82=(dome82, 0.8), card82=(card82, 0.5), homes82=(homes82, 0.6))
 
 
+# ---------------------------------------------------------------- EP83: the gold bird on the salt
+S83 = 0.125
+# (sixteenth, length, midi, force): a small ten-string guitar, sixteen bars of eight sixteenths, long-short-short.
+TUNE83 = [(0, 2, 76, .9), (2, 1, 79, .6), (3, 1, 81, .6), (4, 2, 83, .9), (6, 2, 81, .7), (8, 2, 79, .8), (10, 1, 81, .5), (11, 1, 79, .6), (12, 4, 76, .9),
+          (16, 2, 74, .8), (18, 1, 76, .5), (19, 1, 79, .6), (20, 2, 81, .9), (22, 2, 79, .7), (24, 2, 76, .8), (26, 1, 79, .5), (27, 1, 76, .6), (28, 4, 71, .9),
+          (32, 2, 76, .9), (34, 1, 79, .6), (35, 1, 81, .6), (36, 2, 83, .9), (38, 2, 86, .8), (40, 2, 83, .8), (42, 1, 81, .5), (43, 1, 79, .6), (44, 4, 81, .9),
+          (48, 2, 79, .8), (50, 1, 76, .5), (51, 1, 74, .6), (52, 2, 76, .8), (54, 2, 74, .7), (56, 8, 76, .9),
+          (64, 2, 88, .9), (66, 1, 86, .6), (67, 1, 83, .6), (68, 2, 86, .9), (70, 2, 83, .7), (72, 2, 81, .8), (74, 1, 83, .5), (75, 1, 81, .6), (76, 4, 79, .9),
+          (80, 2, 81, .8), (82, 1, 83, .5), (83, 1, 86, .6), (84, 2, 88, .9), (86, 2, 86, .7), (88, 2, 83, .8), (90, 1, 81, .5), (91, 1, 79, .6), (92, 4, 83, .9),
+          (96, 2, 81, .8), (98, 1, 79, .5), (99, 1, 76, .6), (100, 2, 79, .8), (102, 2, 81, .7), (104, 2, 83, .9), (106, 1, 81, .5), (107, 1, 79, .6), (108, 4, 76, .9),
+          (112, 2, 74, .8), (114, 1, 76, .5), (115, 1, 79, .6), (116, 2, 76, .8), (118, 2, 74, .7), (120, 8, 76, 1.0)]
+BASS83 = [(40, (64, 67, 71)), (40, (64, 67, 71)), (43, (62, 67, 71)), (47, (62, 66, 71)), (40, (64, 67, 71)), (43, (62, 67, 71)), (45, (64, 69, 72)), (40, (64, 67, 71)),
+          (48, (64, 67, 72)), (43, (62, 67, 71)), (45, (64, 69, 72)), (47, (62, 66, 71)), (48, (64, 67, 72)), (43, (62, 67, 71)), (47, (62, 66, 71)), (40, (64, 67, 71))]
+
+
+def _chara83(midi, secs, force, seed):
+    """Two thin gut strings side by side on a very small guitar, never quite in tune."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    a = modes([(f, 1.0, 5.5), (2.003 * f, 0.62, 7.5), (3.01 * f, 0.40, 10), (4.03 * f, 0.22, 14), (5.05 * f, 0.13, 19), (6.1 * f, 0.07, 26)], secs, force, 0.10, seed)
+    g = f * 1.0034
+    b = modes([(g, 0.9, 6.0), (2.004 * g, 0.50, 8.0), (3.02 * g, 0.30, 11), (4.04 * g, 0.15, 15)], secs, force, 0.05, seed + 1)
+    x = np.zeros(len(a) + 600)
+    x[:len(a)] += a
+    x[260:260 + len(b)] += b
+    return x
+
+
+def salt83(secs=17.0, slow=1.0):
+    """Bars of 1.00 s from 0.02, the second half from 8.02. slow: the same, tired, with a breath of a pipe over it."""
+    n = int(SR * secs)
+    x, b, p = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    r = np.random.default_rng(13600)
+    q_ = S83 * slow
+    for i, (a, d, k, g) in enumerate(TUNE83):
+        at = 0.02 + a * q_ + (r.uniform(-0.006, 0.006) if a else 0.0)
+        if at > secs - 0.1:
+            break
+        put(x, _chara83(k, 1.1 + 0.2 * d, g, 13601 + 2 * i), at, 0.42)
+        if slow > 1.2 and d >= 2:
+            put(p, _pipe([(0.0, d * q_ * 0.96, 440 * 2 ** ((k - 12 - 69) / 12))], d * q_ + 0.4, 0.20, 13760 + i), at + 0.02, 0.17)
+    for i, (lo, ch) in enumerate(BASS83):
+        for h in (0, 4):
+            at = 0.02 + (8 * i + h) * q_
+            if at > secs - 0.2:
+                break
+            put(b, _pizz78(lo + (7 if h else 0), 0.9, 13840 + 2 * i + h // 4), at, 0.62)
+            for j, up in ((2, 0), (3, 1)):
+                for l_, k in enumerate(ch[::-1] if up else ch):
+                    put(b, _chara83(k, 0.5, 0.34, 13880 + 40 * i + 4 * h + 8 * j + l_), at + j * q_ + 0.011 * l_, 0.22)
+    y = np.tanh(1.15 * (x[:n] + 0.75 * b[:n] + p[:n]))
+    return room(y, 1.9 if slow > 1.2 else 1.0, 5200, 0.30 if slow > 1.2 else 0.18, 13590)[:n]
+
+
+def salt_night83(secs=13.0, day=False):
+    """Nothing for forty miles: a thin wind, and now and then the salt ticks as it cools. day: a warm one, over a tin roof."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        g = _gust(r, n, 0.30)
+        x = band(r.normal(size=n), 160, 520) * 1.5 * g + band(r.normal(size=n), 900, 2100) * 0.34 * g ** 2.2 + band(r.normal(size=n), 45, 110) * 0.8
+        for _ in range(3 if day else 9):
+            put(x, modes([(r.uniform(1900, 3600), 1.0, 90), (r.uniform(4200, 6500), 0.5, 140)], 0.12, r.uniform(0.2, 0.8), 0.5, int(r.integers(1 << 30))), r.uniform(0.2, secs - 0.4), 0.34)
+        if day:
+            for _ in range(5):
+                put(x, modes([(r.uniform(210, 330), 1.0, 9), (r.uniform(620, 900), 0.6, 14), (r.uniform(1500, 2100), 0.3, 24)], 0.5, r.uniform(0.3, 0.7), 0.1, int(r.integers(1 << 30))), r.uniform(0.2, secs - 0.8), 0.22)
+        return loop(x, 1.0)
+    return wide(one, (13550 + 7 * day, 13551 + 7 * day))
+
+
+def _claw83(r, force, heavy):
+    """Three long toes on a salt crust; heavy: with a belly full of ore above them."""
+    n = int(SR * 0.5)
+    x = np.zeros(n)
+    y = _crust(r, 0.5 + 0.8 * heavy, 0.16 + 0.10 * heavy)
+    put(x, y, 0.004, 0.75 * force)
+    for j in range(3):
+        put(x, modes([(r.uniform(2300, 3300), 1.0, 85), (r.uniform(4600, 6200), 0.5, 120)], 0.10, 1.0, 0.4, int(r.integers(1 << 30))), 0.002 + 0.012 * j, 0.34 * force)
+    if heavy:
+        put(x, modes([(58, 1.0, 16), (97, 0.7, 22), (170, 0.3, 32)], 0.40, 1.0, 0.0, int(r.integers(1 << 30))), 0.006, 0.95 * force)
+    return x
+
+
+def waddle83(secs=7.2, step=0.60):
+    """Left, right, left, right: heavy, and at every step the ore shifts inside."""
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    r = np.random.default_rng(14000)
+    for i in range(int(round(secs / step))):
+        at = 0.02 + i * step
+        put(x, _claw83(r, 0.9 + 0.1 * (i % 2), 1.0), at, 0.8)
+        for j in range(3):
+            put(x, _coin(r, r.uniform(0.3, 0.7), 1.5), at + 0.14 + 0.035 * j + r.uniform(0, 0.02), 0.075)
+    x[:2 * SR] += x[n:n + 2 * SR]                               # the last step rings on into the first
+    y = x[:n]
+    return np.stack([y, np.roll(y, 70)], 1)
+
+
+def scurry83(secs=4.0, step=0.125):
+    """Hungry: eight steps a second."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14040)
+    for i in range(int(round(secs / step))):
+        put(x, _claw83(r, r.uniform(0.7, 1.0), 0.0), 0.01 + i * step, 0.8)
+    x[:SR] += x[n:n + SR]
+    y = x[:n]
+    return np.stack([y, np.roll(y, 70)], 1)
+
+
+def boots83(secs=5.6, step=0.70, slow=False):
+    """My own shoes on the crust, as quiet as they go."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14080 + 5 * slow)
+    for i in range(int(round(secs / step))):
+        at = 0.02 + i * step
+        put(x, _crust(r, 1.0, 0.26), at, 0.70), put(x, _squash(r, 0.22, 0.6), at + 0.02, 0.50), put(x, _crust(r, 0.5, 0.16), at + 0.15, 0.35)
+        put(x, modes([(95, 1.0, 26), (160, 0.5, 34)], 0.25, 0.8, 0.0, 14090 + i), at, 0.30)
+    x[:SR] += x[n:n + SR]
+    y = x[:n]
+    return np.stack([y, np.roll(y, 60)], 1)
+
+
+def gulp83(secs=2.2):
+    """The beak throws it up (0.02), shuts (0.10), it goes down a long throat (0.30 to 1.05) and lands on the others (1.12)."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14120)
+    put(x, _coin(r, 0.8, 1.2), 0.02, 0.22), put(x, modes([(820, 1.0, 60), (1500, 0.7, 80)], 0.12, 1.0, 0.3, 14121), 0.10, 0.50)
+    m = int(SR * 0.80)
+    u = np.linspace(0, 1, m)
+    f = 330 * (0.42 + 0.58 * (1 - u) ** 1.2) * (1 + 0.10 * np.sin(2 * PI * 7 * u))
+    e = np.clip(u / 0.06, 0, 1) * np.clip((1 - u) / 0.25, 0, 1)
+    put(x, e * (np.sin(np.cumsum(2 * PI * f / SR)) + 0.35 * np.sin(np.cumsum(4 * PI * f / SR)) + 0.35 * band(r.normal(size=m), 200, 900)), 0.30, 0.42)
+    put(x, modes([(130, 1.0, 20), (215, 0.6, 28)], 0.4, 1.0, 0.0, 14122), 1.10, 0.75)
+    for j in range(6):
+        put(x, _coin(r, r.uniform(0.4, 1.0), 0.9), 1.12 + 0.045 * j + r.uniform(0, 0.02), 0.20)
+    return room(x[:n], 0.7, 4800, 0.16, 14123)[:n]
+
+
+def glow83(secs=8.0):
+    """What a belly full of gold sounds like from close by: a warm chord that breathes."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for i, f in enumerate((164.8, 246.9, 329.6, 493.9, 659.3, 987.8)):
+            x += (0.9 / (1 + 0.8 * i)) * np.sin(2 * PI * f * t + r.uniform(0, 6.28)) * (0.65 + 0.35 * np.sin(2 * PI * (0.18 + 0.07 * i) * t + r.uniform(0, 6.28)))
+        for _ in range(12):
+            put(x, modes([(r.choice([1975, 2637, 3136, 3951]) * 1.0, 1.0, 4.5)], 0.9, r.uniform(0.2, 0.7), 0.0, int(r.integers(1 << 30))), r.uniform(0.1, secs - 0.3), 0.13)
+        return loop(x + 0.10 * band(r.normal(size=n), 300, 1200), 1.0)
+    return wide(one, (14150, 14151))
+
+
+def out83(secs=3.0):
+    """The light goes out: the chord slides down and is shut (0.55). After that there is only the wind."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14170)
+    m = int(SR * 0.58)
+    u = np.linspace(0, 1, m)
+    for i, f in enumerate((329.6, 493.9, 659.3, 987.8)):
+        x[:m] += (0.6 / (1 + 0.5 * i)) * np.sin(np.cumsum(2 * PI * f * (1 - 0.62 * u ** 2) / SR)) * np.clip(u / 0.03, 0, 1) * (1 - u ** 6)
+    put(x, modes([(46, 1.0, 7), (73, 0.7, 10), (118, 0.3, 16)], 1.4, 1.0, 0.0, 14171), 0.55, 1.1)
+    for j in range(5):
+        put(x, modes([(r.uniform(1800, 3300), 1.0, 26)], 0.3, 0.6, 0.2, 14172 + j), 0.62 + 0.13 * j, 0.08)
+    return room(x[:n], 1.6, 3000, 0.28, 14178)[:n]
+
+
+def flare83(secs=3.4):
+    """And on again, all of it: it swells for half a second (full at 0.55) and stands there ringing."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(14190)
+    e = np.clip(t / 0.55, 0, 1) ** 2.2 * np.exp(-np.clip(t - 0.55, 0, None) * 1.25)
+    x = np.zeros(n)
+    for i, f in enumerate((164.8, 247, 329.6, 415.3, 493.9, 659.3, 830.6, 987.8)):
+        x += (0.7 / (1 + 0.35 * i)) * np.sin(2 * PI * f * t + i) * (1 + 0.12 * np.sin(2 * PI * (4 + 0.3 * i) * t))
+    x = x * e + band(r.normal(size=n), 260, 1900) * 1.7 * np.clip(t / 0.55, 0, 1) ** 3 * np.exp(-np.clip(t - 0.55, 0, None) * 5.5)
+    y = np.zeros(n + SR)
+    y[:n] = x
+    put(y, modes([(55, 1.0, 5), (82, 0.7, 7)], 1.6, 1.0, 0.0, 14191), 0.53, 0.9)
+    for j in range(14):
+        put(y, _coin(r, r.uniform(0.4, 1.0), 0.6), 0.55 + 0.07 * j + r.uniform(0, 0.03), 0.07)
+    return room(y[:n], 2.0, 5200, 0.28, 14198)[:n]
+
+
+def rope_fall83(secs=1.2):
+    """A coil of rope lands on the salt (0.03) and settles."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14210)
+    for j, (at, g) in enumerate(((0.03, 1.0), (0.10, 0.6), (0.19, 0.45), (0.33, 0.25))):
+        put(x, modes([(120, 1.0, 34), (210, 0.7, 44), (390, 0.35, 60)], 0.25, g, 0.05, 14211 + j), at, 0.75), put(x, _crust(r, 0.8, 0.20), at + 0.004, 0.55 * g)
+        put(x, _squash(r, 0.16, 0.7), at + 0.02, 0.35 * g)
+    return room(x[:n], 0.6, 3600, 0.14, 14218)[:n]
+
+
+def sack_fall83(secs=1.4):
+    """An empty sack: one soft breath of air (0.03), then cloth."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14230)
+    m = int(SR * 0.55)
+    u = np.linspace(0, 1, m)
+    put(x, band(r.normal(size=m), 140, 700) * np.clip(u / 0.05, 0, 1) * np.exp(-u * 5) * 3.6, 0.03, 0.7)
+    put(x, modes([(74, 1.0, 20), (128, 0.5, 28)], 0.35, 1.0, 0.0, 14231), 0.03, 0.55)
+    for j in range(3):
+        put(x, _flap(r, 0.5, 0.26), 0.14 + 0.16 * j, 0.30 / (1 + j))
+    return room(x[:n], 0.6, 3000, 0.14, 14238)[:n]
+
+
+def pebbles83(secs=4.2):
+    """A few stones go over (from 0.02), and it takes them a long time to get there (2.3)."""
+    n = int(SR * secs)
+    x, f = np.zeros(n + SR), np.zeros(n + SR)
+    r = np.random.default_rng(14250)
+    st = lambda g, h: modes([(h * 900, 1.0, 55), (h * 1720, 0.7, 75), (h * 2900, 0.4, 100)], 0.2, g, 0.3, int(r.integers(1 << 30)))    # noqa: E731
+    for j in range(11):
+        put(x, st(r.uniform(0.4, 1.0), r.uniform(0.7, 1.5)), 0.02 + 0.055 * j + r.uniform(0, 0.03), 0.34)
+    for j in range(3):
+        put(x, st(0.7, r.uniform(0.8, 1.2)), 0.85 + 0.30 * j, 0.15)
+    for j in range(6):
+        put(f, st(r.uniform(0.4, 0.9), r.uniform(0.6, 1.0)), 2.30 + 0.12 * j + r.uniform(0, 0.08), 0.20)
+    y = room(x[:n], 1.0, 4200, 0.22, 14256)[:n]
+    z = room(f[:n], 2.4, 1700, 0.85, 14257)[:n]
+    return y + 0.7 * z
+
+
+def rope_throw83(secs=2.2):
+    """It is thrown (0.03), it runs out down the wall, and it is caught (0.85)."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14270)
+    m = int(SR * 0.80)
+    u = np.linspace(0, 1, m)
+    nz = r.normal(size=m)
+    put(x, (band(nz, 500, 1600) * (1 - u) + band(nz, 1200, 3200) * u) * np.clip(u / 0.10, 0, 1) * (1 - u ** 5) * (0.55 + 0.45 * np.sin(2 * PI * (9 * u + 7 * u * u))), 0.03, 1.5)
+    put(x, modes([(150, 1.0, 26), (260, 0.7, 36), (520, 0.3, 50)], 0.3, 1.0, 0.1, 14271), 0.85, 0.75)
+    put(x, _squash(r, 0.30, 1.0), 0.87, 0.55), put(x, _squash(r, 0.26, 0.8), 1.30, 0.35)
+    return room(x[:n], 1.8, 3000, 0.34, 14278)[:n]
+
+
+def bird83(kind, secs=1.3):
+    """It has very little to say. ask: up at the end; yes: down, content; hic: too much, too fast."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14290 + len(kind) + ord(kind[0]))
+
+    def call(d, f0, f1, g, roll):
+        m = int(SR * d)
+        u = np.linspace(0, 1, m)
+        f = f0 + (f1 - f0) * u ** 1.6 + 14 * np.sin(PI * u)
+        ph = np.cumsum(2 * PI * f / SR)
+        am = 1 - roll * (0.5 + 0.5 * np.sin(2 * PI * 24 * d * u))
+        return g * np.abs(np.sin(PI * u)) ** 0.7 * am * (np.sin(ph) + 0.55 * np.sin(2 * ph + 0.4) + 0.28 * np.sin(3 * ph + 1.0) + 0.10 * np.sin(5 * ph) + 0.10 * band(r.normal(size=m), 500, 1500))
+    if kind == "ask":
+        put(x, call(0.16, 290, 300, 0.7, 0.6), 0.03, 0.6), put(x, call(0.42, 280, 420, 1.0, 0.45), 0.24, 0.6)
+    elif kind == "yes":
+        put(x, call(0.50, 330, 215, 1.0, 0.75), 0.03, 0.6), put(x, call(0.30, 230, 200, 0.6, 0.8), 0.60, 0.5)
+    else:
+        put(x, call(0.11, 260, 620, 1.0, 0.0), 0.03, 0.75), put(x, modes([(120, 1.0, 26)], 0.2, 1.0, 0.0, 14299), 0.03, 0.5)
+        for j in range(4):
+            put(x, _coin(r, r.uniform(0.5, 1.0), 1.0), 0.13 + 0.05 * j, 0.20)
+    return room(x[:n], 1.2, 3600, 0.22, 14298)[:n]
+
+
+def wings83(secs=2.6):
+    """Two wings nobody has flown with for years are opened (0.05 to 0.7): air, quills, and a drawer full of coins."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(14310)
+    m = int(SR * 0.9)
+    u = np.linspace(0, 1, m)
+    put(x, (band(r.normal(size=m), 90, 420) * 2.4 + band(r.normal(size=m), 700, 2200) * 0.8) * np.sin(PI * u ** 0.7) ** 2, 0.05, 0.9)
+    for j in range(22):
+        put(x, modes([(r.uniform(700, 1500), 1.0, 60), (r.uniform(2100, 3300), 0.5, 90)], 0.12, r.uniform(0.3, 0.8), 0.4, 14311 + j), 0.10 + 0.026 * j, 0.14)
+        put(x, _coin(r, r.uniform(0.2, 0.8), 1.0), 0.14 + 0.040 * j + r.uniform(0, 0.02), 0.06)
+    return room(x[:n], 1.4, 4200, 0.24, 14339)[:n]
+
+
+def tarp83(secs=6.0):
+    """A blue sheet of plastic where a piece of roof used to be."""
+    def one(r):
+        x = np.zeros(int(SR * (secs + 1.0)))
+        at = 0.1
+        while at < secs + 0.4:
+            g = r.uniform(0.3, 1.0)
+            put(x, _flap(r, g, r.uniform(0.18, 0.32)), at, 0.55)
+            m = int(SR * 0.22)
+            put(x, band(r.normal(size=m), 1800, 5200) * np.exp(-np.linspace(0, 6, m)) * g, at + 0.02, 0.28)
+            at += r.uniform(0.22, 0.85)
+        return loop(x, 1.0)
+    return wide(one, (14350, 14351))
+
+
+def hat83(secs=0.9):
+    """Felt pulled down over both ears (0.05)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(14370)
+    x = np.zeros(n + SR)
+    m = int(SR * 0.34)
+    u = np.linspace(0, 1, m)
+    put(x, band(r.normal(size=m), 500, 2400) * np.sin(PI * u) ** 1.0 * (0.6 + 0.4 * np.sin(2 * PI * 5 * u)), 0.05, 1.0), put(x, modes([(140, 1.0, 40)], 0.2, 1.0, 0.0, 14371), 0.36, 0.45)
+    return inside(x[:n], 0.5, 3800, 0.10, 14372)[:n]
+
+
+def tooth83(secs=2.4):
+    """The tip of a beak on a gold tooth (0.03): ting."""
+    n = int(SR * secs)
+    x = modes([(3520, 1.0, 5.0), (5280, 0.5, 8), (7040, 0.30, 12), (9400, 0.14, 20)], secs, 1.0, 0.25, 14390)[:n]
+    x = np.concatenate([np.zeros(int(0.03 * SR)), x])[:n] * 0.6
+    return room(np.concatenate([x, np.zeros(max(0, n - len(x)))]), 1.4, 7000, 0.24, 14391)[:n]
+
+
+def hook83(secs=0.9, heavy=False):
+    """Something is lifted off a nail in the wall (0.05). heavy: the whole sack."""
+    n = int(SR * secs)
+    r = np.random.default_rng(14410 + heavy)
+    x = np.zeros(n + SR)
+    put(x, modes([(1240, 1.0, 30), (2950, 0.6, 45), (4700, 0.3, 60)], 0.4, 0.8, 0.2, 14412 + heavy), 0.05, 0.34)
+    put(x, _squash(r, 0.30 if heavy else 0.20, 0.9), 0.06, 0.6)
+    if heavy:
+        put(x, _flap(r, 0.7, 0.30), 0.16, 0.5)
+    return inside(x[:n], 0.5, 3600, 0.20, 14415)[:n]
+
+
+def nugget83(secs=1.2):
+    """A lump of gold is taken out of a palm (0.03): dull, and heavier than it looks."""
+    n = int(SR * secs)
+    x = modes([(1480, 1.0, 26), (2310, 0.6, 34), (3890, 0.4, 44), (620, 0.6, 30)], secs, 1.0, 0.3, 14430)[:n] * 0.6
+    return room(np.concatenate([np.zeros(int(0.03 * SR)), x])[:n], 0.7, 5200, 0.16, 14431)[:n]
+
+
+SALTSET = dict(salt83=(lambda: salt83(), 0.7), slow83=(lambda: salt83(17.0, 1.45), 0.65), night83=(salt_night83, 0.5), day83=(lambda: salt_night83(13.0, True), 0.5), waddle83=(waddle83, 0.7), scurry83=(scurry83, 0.7),
+               boots83=(boots83, 0.6), stroll83=(lambda: boots83(5.6, 1.40, True), 0.6), gulp83=(gulp83, 0.8), glow83=(glow83, 0.5), out83=(out83, 0.8), flare83=(flare83, 0.8), rope83=(rope_fall83, 0.7), sack83=(sack_fall83, 0.7),
+               pebbles83=(pebbles83, 0.6), throw83=(rope_throw83, 0.7), ask83=(lambda: bird83("ask"), 0.7), yes83=(lambda: bird83("yes", 1.5), 0.7), hic83=(lambda: bird83("hic", 1.0), 0.7), wings83=(wings83, 0.8), tarp83=(tarp83, 0.6),
+               hat83=(hat83, 0.6), tooth83=(tooth83, 0.7), hook83a=(lambda: hook83(), 0.6), hook83b=(lambda: hook83(0.9, True), 0.6), nugget83=(nugget83, 0.6))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

@@ -564,8 +564,8 @@ def nugget(m, name, r, seed=1, key="sa_nug"):
         for i in range(n):
             a = 2 * PI * i / n
             d = V3((C(a) * S(b), S(a) * S(b), C(b)))
-            q = 1 + 0.42 * noise.noise(d * 1.7 + V3((seed * 7.1, 0, 0))) + 0.16 * abs(noise.noise(d * 4.6 + V3((0, seed * 3.7, 0)))) + 0.05 * noise.noise(d * 12)
-            row.append((d.x * r * q * 1.25, d.y * r * q * 0.92, d.z * r * q * 0.74))
+            q = 1 + 0.34 * noise.noise(d * 1.6 + V3((seed * 7.1, 0, 0))) + 0.22 * abs(noise.noise(d * 3.6 + V3((0, seed * 3.7, 0)))) + 0.05 * noise.noise(d * 12)
+            row.append((d.x * r * q * 1.12, d.y * r * q * 0.98, d.z * r * q * 0.86))
         rows.append(row)
     return D.loft(name, rows, m[key], None)
 
@@ -924,7 +924,7 @@ class Canyon:
             q.location.y = -0.07
         X, Y = np.meshgrid(np.linspace(-260, 260, 160), np.linspace(2, 260, 100))   # the floor, with a dry river
         ri = np.exp(-((Y - 60 - 26 * np.sin(X * 0.022)) / 9) ** 2)
-        gridfast("cy_floor", X, Y, -60 + 5 * HU.nz(X.ravel(), Y.ravel(), 0.03, 4.0).reshape(X.shape) - 3.5 * ri, m["sa_dust"]).parent = e
+        gridfast("cy_floor", X, Y, -60 + 5 * HU.nz(X.ravel(), Y.ravel(), 0.03, 4.0).reshape(X.shape) - 3.5 * ri, m["sa_far2"]).parent = e
         x = np.linspace(-420, 420, 520)                         # the other side
         zs = np.linspace(-62, 9, 70)
         X, Z = np.repeat(x[None], 70, 0), np.repeat(zs[:, None], 520, 1)
@@ -972,6 +972,7 @@ def homemats(m):
     m["sa_sack"] = burlap("sa_sack", (0.420, 0.300, 0.175), (0.300, 0.205, 0.115))
     m["sa_patch"] = burlap("sa_patch", (0.330, 0.130, 0.080), (0.250, 0.095, 0.060))
     m["sa_rope"] = ropemat()
+    m["sa_print"] = BI.air(met(n("sa_print", (0.330, 0.215, 0.080), 0.62, (0.200, 0.150, 0.105), 34, 0.3), 0.35), 0.0085)
     m["sa_iron"] = met(n("sa_iron", (0.110, 0.105, 0.100), 0.45, (0.070, 0.062, 0.056), 30, 0.3), 0.7)
     m["sa_torch"] = g(n("sa_torch", (0.520, 0.075, 0.045), 0.35, (0.470, 0.064, 0.040), 20, 0.03), 0.32, 0.5)
     m["sa_lens"], q = V.emit("sa_lensm", (1.0, 0.93, 0.74), 0.0)
@@ -987,7 +988,7 @@ def homemats(m):
     m["sa_iris"] = n("sa_iris", (0.120, 0.062, 0.028), 0.2, (0.065, 0.034, 0.016), 160)
     m["sa_bone"] = g(n("sa_bone", (0.640, 0.600, 0.500), 0.30), 0.26, 0.5)
     m["sa_tooth"] = met(n("sa_tooth", (1.0, 0.66, 0.20), 0.18), 1.0)
-    BS._lit(m["sa_tooth"], (1.0, 0.56, 0.12), 0.34)
+    BS._lit(m["sa_tooth"], (1.0, 0.56, 0.12), 0.60)
     m["sa_dnail"] = n("sa_dnail", (0.440, 0.300, 0.230), 0.4)
     # me
     m["sa_me"] = RU.skin("sa_me", (0.440, 0.262, 0.172), (0.378, 0.216, 0.140), (0.450, 0.190, 0.132), (0.205, 0.112, 0.076), 0.03)
@@ -1160,7 +1161,7 @@ class Sack:
             lay = np.maximum(0, d - 0.02)
             amt = 1 - np.exp(-lay / 0.18)
             ax = np.array(Mn[:3, 0])                            # it falls broadside and spreads
-            P = P + out * (0.13 * amt * (0.55 + 0.45 * wave))[..., None] + ax[None, None] * (0.10 * amt * np.cos(u) * (1 - v))[..., None]
+            P = P + out * (0.15 * amt * (0.55 + 0.45 * wave) * (0.04 + 0.96 * np.clip(v * 1.5 - 0.10, 0, 1)))[..., None] + ax[None, None] * (0.10 * amt * np.cos(u) * (1 - v))[..., None]
             top = np.clip((g + 0.004) - 0 * v, None, None)
             hump = 0.150 * np.exp(-((np.hypot(P[..., 0] - c[0], P[..., 1] - c[1])) / (0.55 * self.w)) ** 2)
             z = top + hump * amt * (0.30 + 0.70 * (1 - v)) * (0.45 + 0.55 * wave) + 0.010 * (1 + np.sin(5 * u + 9 * v)) * amt
@@ -1205,8 +1206,8 @@ class DadHead_(BT.Cabeca):
         for u in np.linspace(0, 1, 7):                          # the eye tooth on his left: the one that shows when he grins
             row = []
             for q in np.linspace(-1, 1, 11):
-                x = 0.0104 + 0.0030 * q
-                row.append((x, y0 + 0.020 * (abs(x) / 0.0225) ** 2.2 - 0.0010 + 0.0010 * q * q + 0.0010 * u ** 2, zt - 0.0008 + 0.0135 * u + 0.0012 * q * q * (1 - u)))
+                x = 0.0112 + 0.0046 * q
+                row.append((x, y0 + 0.020 * (abs(x) / 0.0225) ** 2.2 - 0.0015 + 0.0012 * q * q + 0.0010 * u ** 2, zt - 0.0016 + 0.0143 * u + 0.0014 * q * q * (1 - u)))
             rows.append(row)
         self.gold = D.loft(self.name + "_gold", rows, m["sa_tooth"], self.head, cap=False, closed=False)
         return o
@@ -1233,7 +1234,7 @@ class Dad(BT.Homem):
             P.append(p + v / np.linalg.norm(v) * 0.0026 * np.linspace(0, 1, 3)[:, None])
         RU.strands(name + "_stub", np.array(P), np.full(len(P), 0.00020), m["sa_stub"], h.head, 0.6)
         P = []
-        for _ in range(1500):                                   # a little more of it under the nose
+        for _ in range(900):                                    # a little more of it under the nose
             a = r.uniform(-0.335, 0.335)
             e = -0.505 - 0.10 * abs(a) - 0.30 * a * a + r.normal() * 0.022
             p = np.array(h.on((S(a) * C(e), -C(a) * C(e), S(e)), 0.0006))
@@ -1242,7 +1243,7 @@ class Dad(BT.Homem):
             v /= np.linalg.norm(v)
             L_ = r.uniform(0.0036, 0.0056)
             P.append([p + v * L_ * u + np.array((0, 0.0030, -0.0010)) * u * u for u in np.linspace(0, 1, 5)])
-        RU.strands(name + "_mou", np.array(P), np.full(len(P), 0.00026), m["sa_hair"], h.head, 0.55)
+        RU.strands(name + "_mou", np.array(P), np.full(len(P), 0.00022), m["sa_stub"], h.head, 0.55)
         for o in list(self.hat.children_recursive):             # a felt hat with a pinch in it
             bpy.data.objects.remove(o)
         prof = [(0.003, 0.100), (0.030, 0.099), (0.056, 0.104), (0.072, 0.101), (0.080, 0.088), (0.0850, 0.055), (0.0885, 0.018), (0.0905, 0.004), (0.100, -0.001), (0.120, -0.004), (0.136, -0.003), (0.143, 0.000), (0.1440, -0.003), (0.135, -0.007), (0.120, -0.008), (0.0915, -0.005), (0.0860, 0.004), (0.0820, 0.030), (0.0720, 0.070), (0.030, 0.078), (0.003, 0.079)]
@@ -1457,3 +1458,87 @@ def threetoes(name, items, m, lift=0.004):
                     vs.append(tuple(p))
             fs += [(b + 3 * j + i, b + 3 * j + i + 1, b + 3 * j + i + 4, b + 3 * j + i + 3) for j in range(6) for i in range(2)]
     return E.solid(name, np.array(vs), fs, m)
+
+
+class Glint:
+    """A small star of light on something polished. set(at, cam, size, turn); .set() puts it out."""
+
+    def __init__(self, m):
+        mt, p = V.emit("sa_glint", (1.0, 0.86, 0.50), 6.0)
+        vs, fs = [(0, 0, 0)], []
+        for i in range(8):
+            a = i * PI / 4
+            r = 1.0 if i % 4 == 0 else (0.62 if i % 4 == 2 else 0.085)
+            vs.append((r * C(a), r * S(a), 0))
+        for i in range(8):
+            fs.append((0, 1 + i, 1 + (i + 1) % 8))
+        self.o = E.solid("sa_glint", vs, fs, mt, None, False)
+        for k in ("visible_diffuse", "visible_glossy", "visible_shadow", "visible_transmission"):
+            setattr(self.o, k, False)
+        self.set()
+
+    def set(self, at=None, cam=None, size=0.02, turn=0.0):
+        on = at is not None and size > 0.0004
+        self.o.hide_render = self.o.hide_viewport = not on
+        if on:
+            d = (V3(cam) - V3(at)).normalized()
+            self.o.matrix_world = tr(tuple(V3(at) + d * 0.012)) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4() @ rot(turn, 4, "Z") @ Matrix.Scale(size, 4)
+
+
+class Pebbles:
+    """A handful of small stones. set(places): the ones left over are gone."""
+
+    def __init__(self, m, n=16, seed=3):
+        r = random.Random(seed)
+        me = [D.rock_mesh(r, m["sa_stone"], 0.7) for _ in range(3)]
+        self.o = []
+        for i in range(n):
+            o = bpy.data.objects.new("sa_peb", me[i % 3])
+            bpy.context.scene.collection.objects.link(o)
+            o.scale = (r.uniform(0.010, 0.026),) * 3
+            self.o.append(o)
+        self.set()
+
+    def set(self, P=()):
+        for i, o in enumerate(self.o):
+            on = i < len(P) and P[i] is not None
+            o.hide_render = o.hide_viewport = not on
+            if on:
+                o.location, o.rotation_euler = P[i][0], P[i][1]
+
+
+class Prints:
+    """The bird's track. set([(x, y, z, size, turn), ...]): as many as there are, up to n."""
+
+    def __init__(self, m, n=60, key="sa_print"):
+        self.n = n
+        self.o = threetoes("sa_track", [(0, 0, 0, 1.0, 0.0)] * n, m[key])
+        self.v0 = np.empty(len(self.o.data.vertices) * 3, np.float32)
+        self.o.data.vertices.foreach_get("co", self.v0)
+        self.v0 = self.v0.reshape(n, -1, 3)
+        self.set()
+
+    def set(self, items=()):
+        self.o.hide_render = self.o.hide_viewport = not items
+        if not items:
+            return
+        v = np.zeros_like(self.v0)
+        v[..., 2] = -400
+        for i, (x, y, z, s, a) in enumerate(items[-self.n:]):
+            q = self.v0[i]
+            c_, s_ = C(a), S(a)
+            v[i] = np.stack([x + s * (q[:, 0] * c_ - q[:, 1] * s_), y + s * (q[:, 0] * s_ + q[:, 1] * c_), z + q[:, 2]], 1)
+        self.o.data.vertices.foreach_set("co", v.ravel()), self.o.data.update()
+
+    def walk(self, y0, s, stride, full, gz_, x0=0.0, back=9.0, way=-1, off=(0.0, 0.0)):
+        """Prints it has left after s metres from y0 (way -1: toward -Y). They begin `back` metres before."""
+        P = []
+        for i, q in enumerate((-1, 1)):
+            n0, n1 = int(-back / (2 * stride)) - 1, int(s / (2 * stride)) + 1
+            for n in range(n0, n1 + 1):
+                at = 2 * stride * (n + 0.30 - 0.5 * i)          # the middle of that foot's stand
+                if at > s - 0.62 * stride or at < -back:
+                    continue
+                x, y = x0 - way * -1 * q * (0.085 + 0.055 * full), y0 + way * (at + 0.0) + way * -0.02
+                P.append((at, (off[0] + x, off[1] + y, gz_(x, y), 1.0, 0.0 if way < 0 else PI)))
+        self.set([p for _, p in sorted(P)])

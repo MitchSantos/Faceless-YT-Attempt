@@ -1687,3 +1687,25 @@ def mlyn(a):
     a = a - 0.17 * np.clip(a - 0.75, 0, 1)
     a = a + 0.44 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.001, 0.007, 0.006]), 0.31), 0.024, 9)
+
+
+def salar(a):
+    """EP83: a salt desert at night. Shadows violet and ink, salt like cold milk, and one colour that is allowed to burn: gold."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * np.clip(glow - 0.22, 0, 1) * np.array([1.16, 0.86, 0.50])
+    a = np.clip(a, 0, None) ** 0.93
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    gold = np.clip((r - b) / hi * 1.9 - 0.42, 0, 1) * np.clip((lum - 0.02) * 6, 0, 1)
+    m = np.clip((lum - 0.03) * 2.0, 0, 1)
+    salt = (lum + (a - lum) * 0.84) * (np.array([0.92, 0.88, 1.16]) * (1 - m) + np.array([0.985, 1.00, 1.045]) * m)
+    fire = (lum + (a - lum) * 1.12) * np.array([1.07, 0.985, 0.84])
+    a = np.clip(salt * (1 - gold) + fire * gold, 0, None)
+    a = a - 0.17 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.48 * (a - 0.33) * np.clip(1 - np.abs(a - 0.35) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.006, 0.002, 0.012]), 0.32), 0.024, 9)
