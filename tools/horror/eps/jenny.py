@@ -404,9 +404,10 @@ def animate(st, f):
         if w == "fingers":                                      # from the other side of the foot board
             h = st.jen.hand["r"]
             q = ease(u, 0.10, 0.75)
-            cl = tuple(ease(u, 0.62 + 0.16 * j, 0.80 + 0.16 * j) for j in range(4))
+            cl = tuple(ease(u, 0.66 + 0.15 * j, 0.90 + 0.15 * j) for j in range(4))
+            dn = ease(u, 0.98, 1.42)                            # first over the edge, then down onto it: never through the board
             h.set(tuple(0.10 + 0.56 * c for c in cl), 0.15 + 0.2 * cl[0])
-            h.place(G(V3((X0 + 0.10, -0.050 - 0.02 * (1 - q), 0.585 - 0.40 * (1 - q))), V3((-0.12, 0.16 + 0.30 * cl[0], 0.96)), V3((0.05, 0.98, -0.10))) @ sz(1.15))
+            h.place(G(V3((X0 + 0.10, -0.062 - 0.028 * (1 - dn), 0.622 + 0.048 * (1 - dn) - 0.485 * (1 - q))), V3((-0.12, 0.04 + 0.28 * dn, 0.96)), V3((0.05, 0.98, -0.10))) @ sz(1.15))
             lit((X0 + 0.1, 0.0, 0.75), (0.65, 0.65, 0.45), 0.35, 13, (0.72, 1.0, 0.82), 1), lit((X0, -2.2, 1.0), (0.9, 1.3, 0.9), 0.8, 9, cool, 2)
         if w == "grab":
             q, up = ease(t, t0 + 0.02, t0 + 0.42), ease(t, t0 + 0.45, t0 + 1.05)
@@ -514,7 +515,7 @@ ONE, AIR = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.06, fadein=0.03
 EP = dict(
     slug="jenny", look="mere", build=build, animate=animate, focus=focus, movers=movers, live=True, bed_vol=0.92,
     pairs=[("sam", "garden"), ("sam", "ted"), ("sam", "ball"), ("ted", "garden"), ("ball", "garden"), ("ball", "ted"), ("ball", "bed"), ("ball", "bath"), ("ball", "truck"), ("jhand", "ball"), ("jhand", "bed"), ("girl", "bath"), ("mine", "ted"), ("brick", "garden")],
-    choices=[], black_from=None, cap_y=[("e1-0.20", "e1_e+0.30", 1190)],
+    choices=[], black_from=None, cap_y=[("e1-0.20", "e2-0.12", 1190)],
     say=[
         dict(id="a1", text="Please don't get the ball.", pre=0.55, post=0.30), dict(id="a2", text="That isn't grass.", post=0.85),
         dict(id="b1", text="When I was ten, we moved to a little house in the north of England.", post=0.15), dict(id="b1b", text="Out back was the greenest lawn I'd ever seen.", post=0.25),
