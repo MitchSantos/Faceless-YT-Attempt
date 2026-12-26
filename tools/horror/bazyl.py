@@ -915,7 +915,7 @@ class Cellar:
             y, z = np.meshgrid(np.linspace(Y0 + 0.02, ye - 0.9, 70), np.linspace(0.0, zt + 2.2, 80))
             SA.gridfast("bc_shaft", sx * (0.62 + 0 * y) + sx * 0.4 * bumpy(y, z, 0 * y + sx, 0.012), y, z, m["bz_brick"], dict(su=z, sv=y)).parent = r
         x, y = np.meshgrid(np.linspace(-0.66, 0.66, 12), np.linspace(Y0 + 0.02, ye, 50))
-        SA.gridfast("bc_slope", x, y, 1.98 + np.clip((Y0 - 0.35 - y) / (n * tr_ - 0.35), 0, 1) * zt, m["bz_brick"], dict(su=y, sv=x)).parent = r
+        SA.gridfast("bc_slope", x, y, 1.98 + np.clip((Y0 - 0.04 - y) / (n * tr_ - 0.04), 0, 1) * zt, m["bz_brick"], dict(su=y, sv=x)).parent = r
         for i in range(n):
             z1, y0 = (i + 1) * ri, -1.70 - i * tr_
             bx("bc_step", (0, y0 - tr_ / 2 - 0.02, z1 - ri / 2 - 0.05), (1.26, tr_ + 0.06, ri + 0.10), m["bz_stone"], r, 0.018)
