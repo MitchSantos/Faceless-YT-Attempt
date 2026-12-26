@@ -972,3 +972,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** "Clever. Is your mother home?" I run up the stairs and hold up both hands. Mom waves back from behind the door, with one. Through the lattice of the shut wing one sees the wall, and nobody. "Can you give me a hand with dinner?" The last picture is framed like the first one.
 - **Colour rule:** turquoise is a door that hides half of somebody.
 - **Comment question:** "Would you go in?"
+
+## 72 Nobody Runs for the Door (story card, told)
+
+- **Folklore:** the Black School (Svartiskóli) of Icelandic folklore. The pupils leave it together, and the one who goes out last belongs to the school's master. Sæmundur the Learned went last and got away: in one telling he left only his cloak behind, in another only his shadow, and had none for the rest of his life. Sources: [Ashliman, University of Pittsburgh](https://sites.pitt.edu/~dash/type3000.html), [Wikipedia, Sæmundr fróði](https://en.wikipedia.org/wiki/S%C3%A6mundr_fr%C3%B3%C3%B0i), [Jason Colavito](https://www.jasoncolavito.com/blog/the-devils-other-school-icelands-swartaskoli), [Ancient Pages](https://ancientpages.com/2018/05/16/how-saemundur-the-wise-tricked-the-devil-three-times) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the town where every child leaves its shadow at school in June, the line of six holding hands, the wet year, the headlights, and Nora.
+- **Handled with care:** no devil, nothing religious. The keeper is a door. Six ordinary children of different families, none of them the joke, none of them hurt. Nora is not a monster: she wants to go home for the summer. Shadows have no faces and no eyes.
+- **No gore:** nobody is touched. A door falls shut.
+- **Hook:** from behind: six children in a bright doorway, hand in hand, and their shadows on the boards. "On the last day of school, nobody runs for the door."
+- **Fair clues:** there are seven shadows in the very first picture, and in every picture with sun in the hall; the seventh has braids. Seven hooks, and the last one says NORA, with an old red cardigan. Seven chalk children in the yard. In June the ball and the dog have shadows, the children have none.
+- **The turn:** it rains, so there are no shadows to leave. Then the parents turn on their headlights. On the back wall there are seven, "and the last one was holding my hand."
+- **The end:** the door keeps six. One shadow goes home with me: "It isn't mine. It has braids." "She was there every year. Nobody ever counted. Go back. Count them." The last picture is the first one.
+- **Colour rule:** honey is the light that comes for the shadows.
+- **Comment question:** "Did you count them the first time?"

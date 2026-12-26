@@ -1447,3 +1447,21 @@ def wadi(a):
     a = a - 0.10 * np.clip(a - 0.72, 0, 1)                      # the white walls stay readable
     a = a + 0.38 * (a - 0.34) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.004, 0.008, 0.012]), 0.34), 0.026, 9)
+
+
+def junedoor(a):
+    """EP72: the last hour of school. Honey light through a door and long blue shade on the boards; when it rains the honey is gone and only two lamps are warm."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.50, 0, 1) * np.array([1.12, 0.96, 0.72])
+    a = np.clip(a, 0, None) ** 0.92
+    lum = a.mean(2, keepdims=True)
+    m = np.clip((lum - 0.08) * 2.0, 0, 1)
+    tone = np.array([0.82, 0.96, 1.16]) * (1 - m) + np.array([1.06, 1.00, 0.88]) * m
+    a = np.clip((lum + (a - lum) * 1.02) * tone, 0, None)
+    a = a - 0.12 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.34 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.007, 0.014]), 0.36), 0.026, 9)

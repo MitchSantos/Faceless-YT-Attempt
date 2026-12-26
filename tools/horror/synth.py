@@ -6693,11 +6693,230 @@ WADISET = dict(oud_whole=(oud_whole, 0.80), oud_half=(oud_half, 0.80), hop_three
                oven_mud=(oven_mud, 0.55), bread_down=(bread_down, 0.70), run_mud=(run_mud, 0.75), stairs_mud=(stairs_mud, 0.75), home_mud=(home_mud, 0.45))
 
 
+# ---------------------------------------------------------------- EP72: the last day of school
+def _toy72(midi, secs, force, seed):
+    """The school's little glockenspiel: a steel bar, a wooden beater, something slightly out of tune."""
+    f = 440 * 2 ** ((midi - 69) / 12) * (1 + 0.0022 * math_sin(seed * 1.7))
+    return modes([(f, 1.0, 3.6), (2.756 * f, 0.34, 7.5), (5.404 * f, 0.13, 15), (0.5 * f, 0.10, 9)], secs, force, 0.10, seed)
+
+
+Q72 = 0.30                                                       # an eighth note
+TUNE72 = [(0, 79, 1.0), (1, 76, .7), (2, 79, .9), (3, 81, .7), (4, 79, .9), (5, 76, .7), (6, 72, .9),
+          (8, 77, 1.0), (9, 74, .7), (10, 77, .9), (11, 79, .7), (12, 77, .9), (13, 74, .7), (14, 71, .9),
+          (16, 79, 1.0), (17, 76, .7), (18, 79, .9), (19, 84, .8), (20, 83, .9), (21, 81, .7), (22, 79, .7), (23, 77, .7),
+          (24, 76, 1.0), (26, 74, .8), (28, 72, 1.0)]
+
+
+def _tune72(secs, seven=False, slow=1.0):
+    """Ours: a counting rhyme for a playground. seven: one note more than there are children, a little too low and a little too late."""
+    x = np.zeros(int(SR * (secs + 4)))
+    r = np.random.default_rng(7201)
+    q = Q72 * slow
+    for i, (b, m, g) in enumerate(TUNE72):
+        put(x, _toy72(m, 2.2, 0.8 * g, 7202 + i), 0.02 + b * q + r.uniform(0, 0.012))
+    for i, m in enumerate((60, 62, 60, 60)):
+        for k, d in enumerate((0, 7)):
+            put(x, _toy72(m + d, 2.6, 0.30, 7240 + 2 * i + k), 0.02 + (8 * i + 4 * k) * q)
+    if seven:
+        for b, m in ((7.18, 68), (15.18, 67), (30.4, 63)):
+            put(x, _toy72(m, 3.0, 0.80, 7260 + int(b)), 0.02 + b * q)
+    return inside(x[:int(SR * secs)], 1.7, 3400, 0.42, 7270)
+
+
+def rhyme72(secs=11.5):
+    return _tune72(secs)
+
+
+def rhyme72b(secs=13.5):
+    return _tune72(secs, True, 1.12)
+
+
+def seven_notes(secs=4.6):
+    """Six notes and one more: 0.02, then every 0.36 s; the seventh a breath late, at 2.42."""
+    x = np.zeros(int(SR * (secs + 1)))
+    for i, m in enumerate((72, 74, 76, 77, 79, 81)):
+        put(x, _toy72(m, 1.8, 0.75, 7280 + i), 0.02 + 0.36 * i)
+    put(x, _toy72(68, 3.2, 1.0, 7290), 2.42), put(x, _toy72(56, 3.2, 0.5, 7291), 2.42)
+    return inside(x[:int(SR * secs)], 1.7, 3200, 0.42, 7292)
+
+
+def _kids72(r, n, many, force=1.0):
+    """Children far away, over a fence: only the vowels get this far."""
+    x = np.zeros(n)
+    for _ in range(many):
+        m = int(SR * r.uniform(0.16, 0.42))
+        u = np.arange(m) / m
+        f = r.uniform(420, 720) * (1 + r.uniform(0.05, 0.35) * np.sin(PI * u * r.uniform(0.7, 1.2)) - 0.12 * u)
+        ph = 2 * PI * np.cumsum(f) / SR
+        v = sum(np.sin(k * ph) / k ** 1.3 for k in range(1, 7))
+        c = r.uniform(900, 1700)
+        v = band(v, 0.55 * c, 1.5 * c) * np.abs(np.sin(PI * u)) ** 0.8
+        t0 = r.uniform(0.1, n / SR - 0.6)
+        for k in range(int(r.integers(1, 3))):
+            put(x, v, t0 + k * (m / SR + 0.07), 0.12 * force * r.uniform(0.3, 1.0))
+    return x
+
+
+def june_yard(secs=13.03):
+    """A playground in June: sparrows, a breeze in big trees, children who play somewhere behind it."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        w = band(r.normal(size=n), 500, 3600) * 0.16 * _gust(r, n, 0.35)
+        return w + _sparrows(r, n, 13, 0.9) + band(_kids72(r, n, 26, 1.3), 300, 2600)
+    y = np.stack([one(np.random.default_rng(7300 + k)) for k in range(2)], 1)
+    return loop(y, 2.0)[:int(SR * secs)]
+
+
+def hall_sun(secs=12.03):
+    """An empty school hall with the sun in it: boards that tick, a fly at the window, the yard very far off."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        x = band(r.normal(size=n), 70, 420) * 0.26 + band(_kids72(r, n, 9, 0.7) + _sparrows(r, n, 6, 0.5), 250, 1500) * 0.8
+        for _ in range(7):
+            put(x, _wood(r, 0.22, r.uniform(1.0, 1.5), 0.2), r.uniform(0.2, secs), 0.30)
+        m = int(SR * 3.4)
+        u = np.arange(m) / m
+        f = 205 + 26 * np.interp(u, np.linspace(0, 1, 11), r.uniform(-1, 1, 11))
+        z = 2 * (np.cumsum(f) / SR % 1.0) - 1
+        put(x, band(z, 180, 2400) * np.abs(np.sin(PI * u)) ** 1.4 * np.interp(u, np.linspace(0, 1, 9), r.uniform(0.2, 1, 9)), r.uniform(1, 7), 0.050)
+        return x
+    y = np.stack([one(np.random.default_rng(7320 + k)) for k in range(2)], 1)
+    return loop(y, 2.0)[:int(SR * secs)]
+
+
+def rain_hall(secs=12.03):
+    """The same hall on a wet day: rain on the roof high up and on the landing outside the open doors."""
+    def one(r):
+        n = int(SR * (secs + 2))
+        g = 0.8 + 0.2 * _gust(r, n, 0.3)
+        x = band(r.normal(size=n), 380, 2600) * 0.34 * g + band(r.normal(size=n), 2600, 8200) * 0.13 * g + band(r.normal(size=n), 60, 260) * 0.30
+        for _ in range(230):
+            put(x, _drop(int(r.integers(1, 1 << 30)), r.uniform(700, 2100), 0.6), r.uniform(0, secs + 1.2), r.uniform(0.02, 0.10))
+        return x
+    y = np.stack([one(np.random.default_rng(7340 + k)) for k in range(2)], 1)
+    return loop(y, 2.0)[:int(SR * secs)]
+
+
+def big_doors(secs=2.8):
+    """Two tall school doors are pushed open: the bar at 0.04, long hinges, and at 1.40 they knock against the wall."""
+    r = np.random.default_rng(7350)
+    x = np.zeros(int(SR * secs))
+    put(x, _iron(r, 0.8, 0.5, 0.9), 0.04), put(x, _wood(r, 0.8, 0.7, 0.4), 0.05)
+    put(x, _hinge(r, 1.20, 150, 236, 0.55), 0.16), put(x, _hinge(r, 1.05, 118, 170, 0.45), 0.24)
+    n = int(SR * 1.5)
+    put(x, 0.7 * band(r.normal(size=n), 120, 900) * np.abs(np.sin(PI * np.arange(n) / n)) ** 1.5, 0.12)
+    put(x, 2.2 * _thud(r, 0.6, 0.4), 1.40), put(x, _wood(r, 0.8, 0.62, 0.4), 1.40), put(x, _wood(r, 0.6, 0.70, 0.4), 1.47)
+    return inside(x, 1.3, 2400, 0.42, 7351)[:int(SR * secs)]
+
+
+def doors_slam72(secs=3.4):
+    """They fall shut by themselves: both leaves at 0.06, and the whole hall answers."""
+    r = np.random.default_rng(7355)
+    x = np.zeros(int(SR * secs))
+    put(x, 7.0 * _thud(r, 1.0, 0.6), 0.06), put(x, _wood(r, 1.6, 0.60, 0.6), 0.06), put(x, _wood(r, 1.2, 0.68, 0.5), 0.085), put(x, _iron(r, 0.9, 0.6, 0.8), 0.10), put(x, _iron(r, 0.35, 0.4, 1.3), 0.21)
+    n = int(SR * 0.05)
+    put(x, 1.2 * band(r.normal(size=n), 200, 2200) * np.linspace(0, 1, n) ** 2, 0.01)
+    return inside(x, 2.2, 1900, 0.55, 7356)[:int(SR * secs)]
+
+
+def shades_drawn(secs=3.2):
+    """Something without weight is pulled away over boards: a long dry breath backwards, grows until 2.70 and is gone."""
+    r = np.random.default_rng(7360)
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.where(v < 2.70, (np.clip(v / 2.70, 0, 1)) ** 2.4, np.exp(-(v - 2.70) * 46))
+    def one(k):
+        q = np.random.default_rng(7361 + k)
+        a = band(q.normal(size=n), 240, 1300) * (0.75 + 0.25 * np.sin(2 * PI * np.cumsum(5 + 9 * v / secs) / SR))
+        b = band(q.normal(size=n), 1800, 6400) * 0.5
+        lo = np.sin(2 * PI * np.cumsum(92 - 30 * v / secs) / SR) * 0.9
+        return (a + b + lo) * e
+    return np.stack([one(0), one(1)], 1)
+
+
+def shade_slide(secs=2.4):
+    """Six (seven) of them slide over the sill after their children: soft, like coats over a table. Fullest at 1.0."""
+    r = np.random.default_rng(7364)
+    x = np.zeros(int(SR * secs))
+    for i in range(7):
+        n = int(SR * r.uniform(0.9, 1.3))
+        u = np.arange(n) / n
+        put(x, band(r.normal(size=n), 500 + 80 * i, 2700) * np.abs(np.sin(PI * u)) ** 1.6 * (0.8 + 0.2 * np.sin(2 * PI * (7 + i) * u)), 0.10 + 0.12 * i, 0.40)
+    return inside(x, 0.9, 2600, 0.35, 7365)[:int(SR * secs)]
+
+
+def six_steps(secs=1.1):
+    """Six children take one step, together (0.05), and the other foot (0.42)."""
+    r = np.random.default_rng(7368)
+    x = np.zeros(int(SR * secs))
+    for at, g in ((0.05, 1.0), (0.42, 0.8)):
+        for i in range(6):
+            d = abs(float(r.normal(0, 0.012)))
+            put(x, _shoe(7369 + 11 * i + int(at * 100), 0.55 * g, 0.5), at + d), put(x, 0.9 * _thud(r, 0.35, 0.3), at + d)
+    return inside(x, 0.7, 2800, 0.30, 7380)[:int(SR * secs)]
+
+
+def lamps_on72(secs=2.4):
+    """A knob is pulled in a car across the yard (0.04), a second one (0.62), and the light arrives."""
+    r = np.random.default_rng(7384)
+    x = np.zeros(int(SR * secs))
+    v = np.arange(int(SR * 1.7)) / SR
+    for at, f in ((0.04, 98.0), (0.62, 110.0)):
+        put(x, modes([(1900, 0.5, 90), (840, 1.0, 60), (260, 0.9, 40)], 0.2, 1.0, 0.7, int(at * 100) + 5), at)
+        h = sum(np.sin(2 * PI * f * k * v + k) / k for k in (1, 2, 3, 5)) * np.exp(-v * 1.9) * np.minimum(1, v / 0.05)
+        put(x, h, at + 0.03, 0.42)
+    return inside(x, 1.1, 2600, 0.36, 7385)[:int(SR * secs)]
+
+
+def squeeze72(secs=0.9):
+    """A small hand closes on yours (0.10) and presses (0.42)."""
+    r = np.random.default_rng(7388)
+    x = np.zeros(int(SR * secs))
+    for at, g in ((0.10, 0.8), (0.42, 1.0)):
+        n = int(SR * 0.20)
+        put(x, band(r.normal(size=n), 400, 2600) * np.abs(np.sin(PI * np.arange(n) / n)) ** 1.2, at, g), put(x, modes([(120, 1.0, 26), (205, 0.6, 34)], 0.25, 0.7, 0.0, 9 + int(at * 100)), at + 0.02, g)
+    return inside(x, 0.25, 3000, 0.18, 7389)[:int(SR * secs)]
+
+
+def ball72s(secs=1.0):
+    """A rubber ball into two hands (0.03)."""
+    r = np.random.default_rng(7392)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(168, 1.0, 18), (336, 0.5, 26), (610, 0.25, 40)], 0.4, 1.0, 0.35, 7393), 0.03), put(x, 0.7 * _thud(r, 0.4, 0.2), 0.03)
+    return inside(x, 0.4, 3000, 0.16, 7394)[:int(SR * secs)]
+
+
+def yard_steps(secs=6.03):
+    """Rubber soles that hop and run on asphalt, further off. A loop."""
+    r = np.random.default_rng(7396)
+    t, times = 0.1, []
+    while t < secs - 0.1:
+        times.append(t)
+        t += float(r.choice((0.24, 0.26, 0.30, 0.52)))
+    return _walk(times, secs, 0.55, 0.3, 7397)
+
+
+def leaves72s(secs=2.6):
+    """September: a handful of dry leaves scrape over asphalt."""
+    r = np.random.default_rng(7398)
+    n = int(SR * secs)
+    v = np.arange(n) / n
+    x = band(r.normal(size=n), 900, 5200) * np.abs(np.sin(PI * v)) ** 1.3 * 0.25
+    for _ in range(70):
+        m = int(SR * r.uniform(0.01, 0.05))
+        put(x, band(r.normal(size=max(m, 64)), 1800, 8000) * np.linspace(1, 0, max(m, 64)), float(np.clip(r.normal(0.5, 0.2), 0.02, 0.95)) * secs, r.uniform(0.2, 0.9))
+    return np.stack([x, np.roll(x, 70)], 1)
+
+
+SCHOOLSET = dict(rhyme72=(rhyme72, 0.80), rhyme72b=(rhyme72b, 0.80), seven_notes=(seven_notes, 0.80), june_yard=(june_yard, 0.50), hall_sun=(hall_sun, 0.45), rain_hall=(rain_hall, 0.50), big_doors=(big_doors, 0.80), doors_slam72=(doors_slam72, 0.90),
+                 shades_drawn=(shades_drawn, 0.70), shade_slide=(shade_slide, 0.60), six_steps=(six_steps, 0.78), lamps_on72=(lamps_on72, 0.80), squeeze72=(squeeze72, 0.70), ball72=(ball72s, 0.75), yard_steps=(yard_steps, 0.55), leaves72=(leaves72s, 0.60))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

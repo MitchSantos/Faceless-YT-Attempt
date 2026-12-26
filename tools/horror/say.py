@@ -73,6 +73,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "lena": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.38, similarity_boost=0.8, style=0.42, speed=0.98)),    # EP66: eleven, has an opinion on everything, and a goat
     "halb": ("onwK4e9ZLuTAKqWW03F9", dict(stability=0.36, similarity_boost=0.8, style=0.45, speed=0.92)),    # EP71: the neighbour. Friendly, a little short of breath, one side of a voice
     "mum": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.38, similarity_boost=0.8, style=0.45, speed=0.92)),     # EP71: a mother calling from the kitchen
+    "miss": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.34, similarity_boost=0.8, style=0.50, speed=0.80)),    # EP72: our teacher, very quietly
     "green": ("onwK4e9ZLuTAKqWW03F9", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.84)),   # EP66: the man in green. He is very polite and has all the time in the world
     "huck": ("N2lVS1w4EtoT3dr4eOWO", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.84)),    # EP65: a small old man right behind your ear, very pleased with you
     "mama": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.42, similarity_boost=0.8, style=0.35, speed=0.93)),    # Mom at the front door, flour on her hands
@@ -160,6 +161,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "lena": "asetrate=44100*1.035,aresample=44100,atempo=0.966184,highpass=f=110,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=1.42,alimiter=limit=0.8:level=0",
     "halb": "asetrate=44100*1.03,aresample=44100,atempo=0.970874,highpass=f=210,treble=g=3:f=3600,aecho=0.9:0.24:19|43:0.16|0.08,acompressor=threshold=0.1:ratio=3,volume=5.2,alimiter=limit=0.8:level=0",
     "mum": "highpass=f=140,treble=g=1:f=4500,aecho=0.9:0.25:23|47:0.18|0.10,acompressor=threshold=0.1:ratio=3,volume=3.1,alimiter=limit=0.8:level=0",
+    "miss": "highpass=f=110,asetrate=44100*0.94,aresample=44100,aecho=0.9:0.28:37|83|151:0.16|0.10|0.05,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "green": "asetrate=44100*0.86,aresample=44100,atempo=1.162791,highpass=f=55,bass=g=5:f=120,aecho=0.9:0.3:31|67|110:0.16|0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=4.2,alimiter=limit=0.8:level=0",
     "huck": "asetrate=44100*0.93,aresample=44100,atempo=1.075269,highpass=f=75,bass=g=4:f=170,treble=g=3:f=4800,aecho=0.9:0.18:11|19:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=5.5,alimiter=limit=0.8:level=0",
     "mama": "highpass=f=120,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:13|29:0.10|0.05,volume=5.2,alimiter=limit=0.8:level=0",
