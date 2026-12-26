@@ -166,6 +166,7 @@ SFX = {
     "baby_woods": ("One newborn baby crying alone outdoors in a dark forest at night, about thirty metres away: thin tired cries with short breaths between them, soft echo from the trees, no other voices, no music", 6.0, 0.7),
     "cliff_sneeze": ("One grown man sneezes once, loud and sudden: a short sharp breath in, then a big dusty ah-CHOO that echoes off the walls of a deep dry canyon at night, no words, no music", 3.0, 0.7),
     "dad_snore": ("A grown man snoring softly in deep sleep with his mouth wide open, slow and even: long rattling breath in, soft puff out, four breaths, close, quiet small room at night, no words, no music", 8.0, 0.7),
+    "scream84raw": ("One young woman on an empty mountain top gets a huge fright: a sharp gasp, then one short high startled scream, comic rather than terrified, open air, close, no words, no music", 2.2, 0.7),
     "wife_hum": ("A woman in her thirties humming a slow cheerful little waltz to herself while she cooks in a kitchen, warm, relaxed, close, mouth closed, no words, no instruments", 7.0, 0.7),
     "girl_giggle": ("A little girl giggling happily while she hops on one foot in a kitchen, light, natural, close, no words, no music", 3.0, 0.7),
     "goat_bleat": ("One grown goat bleats once, short and calm and a little rude, very close, outdoors in quiet snow, no other animals, no music, no voices", 2.0, 0.75),

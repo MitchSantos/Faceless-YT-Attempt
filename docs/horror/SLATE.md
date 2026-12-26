@@ -1141,3 +1141,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** they have no gold and a blue sheet where the roof was. But every night the bird stands at the window, and it isn't looking at me. "My dad has one gold tooth. And he sleeps with his mouth open." The beak comes down, and the first picture is a bird with a lump of gold in its beak.
 - **Colour rule:** the night is blue, the ground is salt. Gold is the only thing that gives light, so you always see where the danger is.
 - **Comment question:** "Rope or sack: which one did you drop?"
+
+## 84 My Shadow Waved at Me. I Hadn't Waved (story card, told)
+
+- **Folklore:** the Big Grey Man of Ben Macdui (Am Fear Liath Mòr), Scotland. In 1925 the climber Norman Collie told a meeting that in 1891, coming down from the summit in mist, he had heard steps behind him, one for every three or four of his own, and had run. Others reported the same: long steps, a very tall grey shape, a great wish to be somewhere else. One explanation is the Brocken spectre: with the low sun behind you, your own shadow falls on the fog as a giant, with rainbow rings round its head, and only you see the rings round your own. Sources (read as search summaries only, the pages themselves could not be opened from here): [Am Fear Liath Mòr](https://en.wikipedia.org/wiki/Am_Fear_Liath_M%C3%B2r), [Undiscovered Scotland](https://undiscoveredscotland.co.uk/usscotfax/outdoors/greyman.html), [Skeptoid 4292](https://skeptoid.com/episodes/4292), [Brocken spectre](https://en.wikipedia.org/wiki/Brocken_spectre), [Atmospheric Optics](https://atoptics.co.uk/blog/brocken-spectre/).
+- **Ours:** who is telling it. He thinks the small person against the sunrise is HIS shadow; she thinks the giant on the fog is HERS. The sign, the sandwich, the hat on the steeple, the knock, the eleven weeks and the half sandwich are all ours.
+- **Handled with care:** no country and no mountain named, no accents, no real climber mentioned in the video. He is stone, lichen and grass, not an ape. The hiker is startled and never hurt, and she comes back because she wants to.
+- **No gore:** nothing at all.
+- **Hook:** "My shadow waved at me this morning. I hadn't waved."
+- **Fair clues:** the fringe of grass at the top of every picture that is his; how small she is and how far away; the sign by the path ("something big walks behind you"); "I've never seen it. And I'm always here" over two footprints with sheep drinking from them; three of its steps, one of mine.
+- **The turn:** he waves back, with an arm as long as a street, and his shadow screams.
+- **The end:** half a sandwich under a pebble. He doesn't show it things anymore; he stands there and lets it go first. The first look at him is from behind her. The last picture is the first one: she lifts her arm.
+- **Colour rule:** red is only the hat; gold is the sun and the yellow house; everything of his is grey stone, lichen and moss.
+- **Comment question:** What would you leave on the rock?

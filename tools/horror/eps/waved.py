@@ -664,10 +664,82 @@ def movers(st):
 PAIRS = (("una", "cup"), ("una", "sw"), ("paw", "hat"), ("paw", "sw"), ("paw", "gro"), ("una", "folk"))
 BLACK = []
 
-CAPS = []
+CAPS = [("showed-0.10", "scream+0.20", 420), ("stand-0.42", "first-0.70", 1660)]
 RIDE = [("e1-0.15", "after-0.25", 0.0), ("three2-0.20", "mine-0.28", 0.25)]
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The squeezebox; bar: 0..5, two and three quarter seconds each."""
+    return ("box84", at, to, vol, dict(loop=False, start=0.02 + 2.72 * bar, fade=fade, fadein=fadein, **k))
+
+
+def lone(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The low whistle; bar: 0..3, 3.94 s each."""
+    return ("lone84", at, to, vol, dict(loop=False, start=0.02 + 3.944 * bar, fade=fade, fadein=fadein, **k))
+
+
+TOP = lambda a, b, v=0.22, start=0.0, **k: ("top84", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+FOG = lambda a, b, v=0.24, start=0.0, **k: ("fog84", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+DUSK = lambda a, b, v=0.22, start=0.0, **k: ("dusk84", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+CLOCK = lambda a, b, v=0.18, start=0.0, **k: ("kitchen_clock", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+RUNS = lambda a, b, v=0.34, start=0.0, **k: ("runs84", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+MIX = [
+    # my shadow waved at me
+    TOP("0", "a2-0.12", 0.24, 1.0, fadein=0.15), tune("0+0.30", "a2-0.05", 0.26, 0, 0.7),
+    # I live up on the mountain, and I notice things
+    TOP("a2-0.12", "b1-0.15", 0.30, 5.0), one("stone84", "a2-0.05", 1.9, 0.20), one("raven76", "notice-0.60", 2.4, 0.28),
+    # it is smaller than I would like
+    TOP("b1-0.15", "b2-0.15", 0.20, 0.5), ("walk_leaves", "b1-0.15", "smaller-0.40", 0.12, dict(LOOP, lp=2600)), tune("b1-0.10", "b3-0.40", 0.24, 1, 0.8), one("arm84b", "smaller-0.20", 2.2, 0.14, 0.6),
+    # a red hat
+    TOP("b2-0.15", "b3-0.15", 0.18, 6.0), one("wool_coat", "b2+0.05", 1.5, 0.16), one("stone84", "dont-0.30", 1.7, 0.16),
+    # a sandwich
+    TOP("b3-0.15", "c1-0.17", 0.18, 3.0), one("paper84", "b3+0.10", 0.9, 0.26), one("crust_bite", "sandwich-0.10", 1.0, 0.22),
+    # the sign
+    TOP("c1-0.17", "big-0.45", 0.22, 8.0), one("sign_flip", "c1-0.10", 1.4, 0.12), FOG("big-0.45", "c2-0.17", 0.34), one("boomfar84", "big-0.05", 2.9, 0.40, 0.03),
+    one("crunch84a", "three1-0.30", 0.62, 0.28, 0.02), one("crunch84b", "three1+0.02", 0.62, 0.28, 0.02), one("crunch84c", "three1+0.34", 0.62, 0.28, 0.02), one("boomfar84", "three1+0.72", 1.3, 0.34, 0.03, fade=0.4),
+    # I've never seen it
+    TOP("c2-0.17", "d1-0.17", 0.26, 2.0), one("arm84b", "never+0.62", 2.2, 0.22, 1.0), one("grouse84", "always+0.15", 1.35, 0.20, 0.03), lone("never-0.10", "d1-0.25", 0.18, 0, 0.6),
+    # anyway
+    TOP("d1-0.17", "showed-0.28", 0.18, 4.0), tune("d1-0.10", "showed-0.30", 0.23, 3, 0.45), one("satin_slip", "supposed-0.90", 1.0, 0.14),
+    # I waved
+    FOG("showed-0.28", "scream-0.10", 0.22, 5.0), ("halo84", "showed-0.20", "scream-0.10", 0.24, dict(ONE, fade=0.10, fadein=0.2, start=0.3)), one("arm84a", "waved2-0.10", 1.35, 0.44, 1.0), one("arm84b", "waved2+0.75", 0.75, 0.30, 0.7, fade=0.1),
+    # it screamed
+    TOP("scream-0.10", "d2-0.15", 0.10, 9.0), one("scream84", "scream+0.05", 4.1, 1.05, 0.05, fade=0.5), one("mug84", "scream+1.20", 2.0, 0.34, 0.03),
+    TOP("d2-0.15", "e1-0.15", 0.18, 1.5), one("stone84", "d2+0.10", 1.35, 0.20),
+    # and it ran
+    RUNS("e1-0.15", "after-0.25", 0.34), TOP("e1-0.15", "after-0.25", 0.16, 4.0), tune("e1-0.10", "after-0.25", 0.20, 4, 0.25),
+    FOG("after-0.25", "f2-0.15", 0.30, 2.0), RUNS("after-0.25", "three2-0.20", 0.20, 1.2, lp=2400), one("boomfar84", "after+0.42", 1.5, 0.34, 0.03),
+    one("crunch84a", "three2+0.03", 0.62, 0.42, 0.02), one("crunch84b", "three2+0.45", 0.62, 0.42, 0.02), one("crunch84c", "three2+0.88", 0.62, 0.42, 0.02),
+    one("boom84", "mine+0.00", 3.0, 0.48, 0.03, fade=0.6), one("hat84", "mine+0.02", 1.4, 0.24, 0.03), RUNS("mine+0.10", "f1-0.10", 0.16, 0.6, lp=1800),
+    # it lost its hat
+    one("slide84", "f1+0.25", 1.35, 0.26, 0.05), one("boomfar84", "village-0.55", 2.6, 0.24, 0.03),
+    # the village
+    DUSK("village-0.95", "gently-0.55", 0.22, 1.2), lone("village-0.90", "knocked-0.25", 0.18, 2, 0.5),
+    one("knock84a", "knocked+0.02", 0.42, 0.95, 0.03, fade=0.03), one("knock84b", "knocked+0.46", 1.7, 1.0, 0.03), ("alarm84", "knocked+0.62", "f4-0.18", 0.10, dict(LOOP, fadein=0.05, fade=0.4)),
+    CLOCK("gently-0.55", "f3-0.15", 0.20, 1.0), one("hop84a", "gently+0.42", 0.48, 0.85, 0.03, fade=0.03), one("hop84b", "gently+0.92", 1.5, 0.95, 0.03),
+    # nobody came to the door
+    DUSK("f3-0.15", "f4-0.15", 0.20, 6.5), one("lights84", "nobody+0.30", 2.1, 0.36, 0.02),
+    # where it would see it
+    ("rice_hush", "f4-0.15", "g1-0.15", 0.10, dict(LOOP, lp=1500)), ("crowd_low", "f4-0.15", "left+0.40", 0.12, dict(LOOP, fade=0.6)), one("church_bell", "left+0.45", 2.4, 0.24, 0.30, fade=0.9),
+    # eleven weeks
+    one("weeks84", "g1-0.15", 2.65, 0.44, fade=0.3), ("snow_hush", "still-0.55", "g2-0.15", 0.26, dict(LOOP)), one("grouse84", "still+0.55", 1.4, 0.18, 0.03), lone("g1+0.10", "g2-0.10", 0.20, 0, 1.0),
+    # half a sandwich
+    TOP("g2-0.15", "h1-0.15", 0.18, 7.0), one("paper84", "half-0.35", 1.5, 0.30), one("stone84", "rock-0.45", 1.6, 0.18), tune("g2+0.25", "h1-0.20", 0.24, 0, 0.6),
+    # and I let it go first
+    TOP("h1-0.15", "end", 0.24, 0.0), one("stone84", "show-0.55", 1.8, 0.20), tune("h1-0.05", "stand-0.42", 0.20, 2, 0.6), lone("stand-0.40", "first-0.35", 0.20, 1, 0.7), tune("first+0.05", "end", 0.26, 4, 0.5),
+]
+SOUND = dict(drone=[("0", 0.0), ("c1", 0.0), ("big", 0.36), ("three1+0.5", 0.42), ("c2", 0.10), ("d1", 0.0), ("showed", 0.10), ("waved2", 0.30), ("scream", 0.0), ("after-0.2", 0.16), ("mine", 0.30), ("f1", 0.05), ("village", 0.18), ("knocked", 0.26),
+                    ("gently", 0.05), ("f4", 0.0), ("still", 0.06), ("g2", 0.0), ("end", 0.0)],
+             booms=[("big-0.05", 0.22), ("mine", 0.34)], heart=[], sting=[])
 EP = dict(
     slug="waved", look="munro", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     spoken={},
