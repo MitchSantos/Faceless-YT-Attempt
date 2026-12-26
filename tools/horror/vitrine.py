@@ -539,6 +539,8 @@ class Dummy:
         r.matrix_world = self.M
         # arms: the left one always hangs; the right one is up, or hangs as well
         self.lh, self.rh, self.uh = (Sign(f"vi_{q}{i}", m["vi_plast"], m["vi_pnail"], s=s, size=z, knob=0.02, arm=0.0) for q, s, z in (("lh", -1, 0.92), ("rh", 1, 0.92), ("uh", 1, 1.16)))
+        for o in fam(self.uh.root) if i == 2 else ():           # on the pale coat the shadow of her own fist looks like a stain
+            o.visible_shadow = False
         self.la, self.ra, self.ua = (Tube(f"vi_{q}{i}", m["vi_plast"], 30, 24) for q in ("la", "ra", "ua"))
         self.ls, self.rs, self.us = (Tube(f"vi_{q}{i}", cl, 26, 28) for q in ("ls", "rs", "us"))
         self.seam = [lathe("vi_wseam", [(0.0212, -0.0022), (0.0238, 0.0), (0.0212, 0.0022)], m["vi_seam"], None, (0, 0, 0), 36, False) for _ in range(3)]

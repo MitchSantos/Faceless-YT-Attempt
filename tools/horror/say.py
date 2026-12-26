@@ -56,6 +56,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "tala": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.44, similarity_boost=0.8, style=0.30, speed=0.93)),    # EP67: sixteen, says it as if it were nothing
     "tala2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.50, similarity_boost=0.8, style=0.25, speed=0.86)),   # the same cousin, looking for me from very high up
     "pap": ("nPczCjzI2devNBz1zQrb", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.94)),     # EP70: a father in the snow without a coat, relieved
+    "ines": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.32, similarity_boost=0.8, style=0.60, speed=1.02)),    # EP81: ten, helmet on, scared of nothing
+    "baker": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP81: up since three in the morning
+    "roadie": ("cjVigY5qzO86Huf0OWal", dict(stability=0.36, similarity_boost=0.8, style=0.55, speed=1.00)),  # EP81: Dad, on his own road
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
     "nina2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.52, speed=0.98)),   # the same girl, from the other side of the door
     "coach": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.45, similarity_boost=0.8, style=0.30, speed=0.92)),   # EP69: skating coach, a thermos, no doubts
@@ -159,6 +162,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "lad2": "asetrate=44100*1.16,aresample=44100,atempo=0.862069,highpass=f=130,aecho=0.9:0.5:110|230|390:0.26|0.18|0.12,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "fogs": "chorus=0.6:0.9:43|61|79:0.42|0.36|0.30:0.30|0.42|0.24:2.0|2.4|1.7,highpass=f=170,treble=g=4:f=5000,aecho=0.9:0.55:70|160|310:0.32|0.24|0.16,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "pap": "highpass=f=80,aecho=0.9:0.25:31|83:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.6,alimiter=limit=0.8:level=0",
+    "ines": "asetrate=44100*1.10,aresample=44100,atempo=0.935,highpass=f=170,treble=g=1.5:f=4200,aecho=0.9:0.2:37|83:0.09|0.05,acompressor=threshold=0.1:ratio=3,volume=4.1,alimiter=limit=0.8:level=0",
+    "baker": "highpass=f=110,equalizer=f=280:t=q:w=1:g=2,aecho=0.9:0.25:23|59:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.2,alimiter=limit=0.8:level=0",
+    "roadie": "highpass=f=95,treble=g=1:f=3800,aecho=0.9:0.25:61|143:0.10|0.07,acompressor=threshold=0.1:ratio=3,volume=4.0,alimiter=limit=0.8:level=0",
     "nina": "asetrate=44100*1.16,aresample=44100,atempo=0.905,highpass=f=170,treble=g=1.5:f=4200,aecho=0.9:0.2:41|97:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=4.0,alimiter=limit=0.8:level=0",
     "nina2": "asetrate=44100*1.16,aresample=44100,atempo=0.905,highpass=f=170,lowpass=f=2600,aecho=0.9:0.4:17|29:0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=1.7,alimiter=limit=0.8:level=0",
     "june": "asetrate=44100*1.05,aresample=44100,atempo=0.952381,highpass=f=110,treble=g=1.5:f=4500,acompressor=threshold=0.1:ratio=3,volume=0.92,alimiter=limit=0.8:level=0",

@@ -1084,3 +1084,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** Mom doesn't look at her face, she looks at her shoes. The chair too many has a name sewn on its back. "My aunt is twelve. I'm eleven." There are still nine waterfalls up there, so next year they bring more scissors: nine pairs on the kitchen table.
 - **Colour rule:** gold is the trap. Orange is home. Pink and blue are the only things up there that are hers.
 - **Comment question:** "How many waterfalls did you count the first time?"
+
+## 80 Somebody Moves the Hands in This Window Every Night (story card, told)
+
+- **Folklore:** the shop window mannequin that moves at night. The best known one is La Pascualita, in the window of a bridal shop in Chihuahua, Mexico, since 1930: people say she shifts her position overnight and follows them with her eyes, and they always mention her hands, which look too real, with veins and fingernails. Sources: [Atlas Obscura](https://atlasobscura.com/places/la-pascualita), [HowStuffWorks](https://people.howstuffworks.com/la-pascualita.htm), [La Prensa, Honduras](https://www.laprensa.hn/mundo/la-leyenda-del-maniqui-de-la-pascualita-EXLP1031959), [México Desconocido](https://www.mexicodesconocido.com.mx/la-leyenda-de-la-pascualita-o-del-maniqui-que-cobra-vida-en-chihuahua.html). The letters are the one-handed American manual alphabet: [Lifeprint](https://www.lifeprint.com/asl101/pages-layout/handshapes.htm), [Wikipedia](https://en.wikipedia.org/wiki/American_manual_alphabet), [ASL Bloom](https://www.aslbloom.com/signs/e). (Read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** the hands that spell, Olive and her older sibling, the grate, the days of the week, the long arms, the shop called Linden's.
+- **Handled with care:** no dead bride, no real shop, no real person and no claim about one. Olive is deaf and she is the cleverest person in the story: the first to see that it is talking, the first to be answered, the first to let go of a hand. Nobody pities her and nobody saves her. Sign language is a language, so every hand shape in the window is the right letter, and she signs back to family the way people do: palm to the reader. The bride's veil stays at the back of the head, her face free.
+- **No gore:** nobody is touched. What comes up through the grate copies a little girl's hand and learns her name.
+- **Hook:** a row of raised hands in a shop window, and three nights go by in two seconds. "Every night, somebody moves the hands in this window."
+- **The week:** Monday ALIVE, Tuesday BELOW, Wednesday LEAVE, Thursday OLIVE. Monday and Thursday differ by one hand.
+- **Fair clues:** her name is on the back of her backpack. She spells it, too fast for me, in the first twenty seconds. "She taught it her name." One bar of the grate is missing. The heads bow a little lower every day. On Thursday the lower half of the window is misted, and the raised hands are grey.
+- **The turn:** they weren't asking for help. They were warning us.
+- **The end:** she reads faster than I do, so she lets go of my hand first. That first letter isn't an A. My sleeve wipes the glass: the mannequins' own arms hang down, and other arms come up through the floor between them. The last picture is the first one.
+- **Colour rule:** orange and green belong to the two of them. White hands are the shop's. Grey hands are not.
+- **Comment question:** "Pause on Thursday. What does the window say?"

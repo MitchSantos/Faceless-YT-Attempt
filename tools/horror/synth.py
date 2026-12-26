@@ -8820,11 +8820,271 @@ FUENTESET = dict(comb79=(comb79, 0.80), stroke79a=(lambda: stroke79(0), 0.75), s
                  out79=(out79, 0.80), pull79=(pull79, 0.80), back79=(back79, 0.85), snip79=(snip79, 0.85), slither79=(slither79, 0.80), ting79=(ting79, 0.80), lay79=(lay79, 0.80), camp79=(camp79, 0.75))
 
 
+# ---------------------------------------------------------------- EP80: the hands in the window
+Q80 = 0.235
+# (eighth, length, midi, force): shop music that nobody has turned off for nine years. A bossa on vibes, 8 bars of 8.
+TUNE80 = [(0, 3, 76, .9), (3, 1, 74, .6), (4, 2, 71, .7), (7, 4, 72, .8), (12, 1, 71, .5), (13, 3, 69, .8),
+          (16, 3, 74, .9), (19, 1, 72, .6), (20, 2, 69, .7), (23, 5, 71, .8), (29, 2, 67, .6),
+          (32, 3, 72, .9), (35, 1, 71, .6), (36, 2, 67, .7), (39, 4, 69, .8), (44, 1, 67, .5), (45, 3, 66, .8),
+          (48, 2, 65, .8), (51, 2, 69, .7), (54, 1, 72, .7), (55, 6, 71, .9)]
+CHORD80 = [(0, (57, 60, 64, 67)), (8, (57, 60, 64, 67)), (16, (50, 60, 65, 69)), (24, (55, 59, 65, 69)), (32, (48, 59, 64, 67)), (40, (54, 60, 64, 69)), (48, (53, 57, 60, 64)), (56, (52, 56, 62, 65))]
+
+
+def _vibes80(midi, secs, force, seed):
+    """A soft mallet on a metal bar, the motor on."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    y = np.sin(2 * PI * f * t) * np.exp(-t * 1.5) + 0.20 * np.sin(2 * PI * 4.0 * f * t + 0.4) * np.exp(-t * 6.0) + 0.05 * np.sin(2 * PI * 9.9 * f * t) * np.exp(-t * 26)
+    y *= (1 + 0.30 * np.sin(2 * PI * 5.4 * t + r.uniform(0, 6))) * np.minimum(1, t / 0.002) * np.clip((secs - t) / 0.12, 0, 1)
+    return force * (y + 0.10 * band(r.normal(size=n), 700, 2600) * np.exp(-t / 0.006))
+
+
+def vibes80(secs=17.0):
+    """64 eighths of 0.235 s from 0.02, out of a tired loudspeaker over the door; the second half starts at 7.54."""
+    n = int(SR * secs)
+    x, b = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    r = np.random.default_rng(9970)
+    for i, (a, d, k, g) in enumerate(TUNE80):
+        put(x, _vibes80(k, min(3.0, d * Q80 + 0.9), g, 9971 + i), 0.02 + a * Q80, 0.42)
+    for a, ch in CHORD80:
+        for j, at in enumerate((0, 3, 6)):                          # the low string: one, and a little before three
+            put(b, _nylon(ch[0] - 12 + (7 if j == 1 else 0), 1.2, 0.9 - 0.2 * (j == 2), 10000 + a + j), 0.02 + (a + at) * Q80, 0.60)
+        for j, at in enumerate((1, 3, 6, 7)):
+            for q, k in enumerate(ch[1:]):
+                put(b, _nylon(k, 0.7, 0.42, 10100 + 9 * a + 4 * j + q), 0.02 + (a + at) * Q80 + 0.004 * q, 0.34)
+    for i in range(64):                                             # brushes
+        m = int(SR * 0.07)
+        put(b, band(r.normal(size=m), 4200, 9500) * np.exp(-np.arange(m) / SR / 0.018), 0.02 + i * Q80, 0.16 if i % 8 in (0, 3, 6) else 0.07)
+    y = x[:n] + b[:n]
+    t = np.arange(n) / SR                                           # the tape runs a little unevenly
+    y = np.interp(np.clip(t + 0.0022 * np.sin(2 * PI * 0.55 * t) + 0.0005 * np.sin(2 * PI * 6.1 * t), 0, secs - 0.01), t, y)
+    return room(np.tanh(1.5 * band(y, 230, 4300)), 1.1, 3400, 0.26, 9995)[:n]
+
+
+def street80():
+    """A wet side street under a low sky: drops from the awning, a car far off that hisses by, no people."""
+    n = int(SR * 14.0)
+
+    def f(r):
+        t = np.arange(n) / SR
+        y = band(r.normal(size=n), 70, 480) * 0.30 * (0.8 + 0.2 * _slosh(n, r, 0.1, 0.5, 0.4)) + band(r.normal(size=n), 900, 5200) * 0.055
+        y += band(r.normal(size=n), 500, 3400) * 0.42 * np.exp(-((t - 6.8) / 1.5) ** 2)
+        z = np.zeros(n + SR)
+        at = 0.3
+        while at < 13.4:
+            g = r.uniform(0.25, 1.0)
+            put(z, _drop(int(r.integers(1 << 30)), r.uniform(900, 2300), 0.3), at, 0.55 * g), put(z, modes([(520 * r.uniform(0.8, 1.3), 0.7, 60), (1300, 0.3, 90)], 0.1, 0.6, 0.4, int(r.integers(1 << 30))), at, 0.30 * g)
+            at += r.uniform(0.25, 1.05)
+        return loop(y + 0.8 * z[:n], 1.0)
+    return wide(f, (10201, 10202))
+
+
+def tube80():
+    """The strip light over the window: it hums, and it ticks now and then."""
+    n = int(SR * 11.0)
+    t = np.arange(n) / SR
+
+    def f(r):
+        w = 1 + 0.10 * _slosh(n, r, 0.2, 1.2, 0.6)
+        y = sum(g * np.sin(2 * PI * 120 * k * t + k) for k, g in ((1, 0.5), (2, 0.42), (3, 0.16), (5, 0.10), (9, 0.05), (15, 0.03))) * w * 0.35 + band(r.normal(size=n), 5000, 9500) * 0.03
+        z = np.zeros(n + SR)
+        for at in (0.7, 0.83, 3.9, 6.2, 6.28, 6.45, 9.1):
+            put(z, modes([(3100 * r.uniform(0.9, 1.1), 0.8, 210), (5600, 0.5, 260)], 0.05, 0.8, 0.5, int(r.integers(1 << 30))), at, 0.6)
+        return loop(y + z[:n], 1.0)
+    return wide(f, (10211, 10212))
+
+
+def _joint80(r, force):
+    """One wrist of a shop dummy turns in its socket: a dry little creak, and a click as it stops."""
+    secs = r.uniform(0.16, 0.24)
+    x = np.zeros(int(SR * 0.7))
+    c = _creak(r, secs, r.uniform(420, 640))
+    m = len(c)
+    put(x, c * np.sin(PI * np.linspace(0, 1, m)) ** 0.5, 0.0, 0.8 * force)
+    hz = r.uniform(0.88, 1.14)
+    put(x, modes([(1180 * hz, 1.0, 58), (2160 * hz, 0.7, 80), (3650 * hz, 0.4, 110), (510 * hz, 0.6, 46)], 0.2, force, 0.4, int(r.integers(1 << 30))), secs, 0.9)
+    return x
+
+
+def joints80(seed=0, secs=1.2):
+    """Five wrists, nearly together (from 0.02; the clicks lie between 0.18 and 0.44)."""
+    r = np.random.default_rng(10221 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for i in range(5):
+        put(x, _joint80(r, r.uniform(0.6, 1.0)), 0.02 + 0.045 * i + r.uniform(0, 0.03))
+    return inside(x[:n], 0.45, 5200, 0.24, 10231 + seed)
+
+
+def _squeak80(r, secs, f0, f1, wet=0.4):
+    """A fingertip drags over wet glass: it sticks and slips, and sings a little."""
+    n = int(SR * secs)
+    u = np.linspace(0, 1, n)
+    e = np.sin(PI * np.clip(u, 0, 1) ** 0.7) ** 0.7
+    f = f0 + (f1 - f0) * u + 26 * _slosh(n, r, 3, 18, 7)
+    p = 2 * PI * np.cumsum(f) / SR
+    g = np.clip(0.55 + 0.8 * _slosh(n, r, 5, 30, 9), 0, 1.3)
+    y = (np.sin(p) + 0.45 * np.sin(2 * p + 0.6) + 0.22 * np.sin(3 * p) + 0.10 * np.sin(5 * p)) * g * 0.42
+    return (y + wet * band(r.normal(size=n), 700, 4600) * (0.5 + 0.5 * g)) * e
+
+
+STROKES80 = dict(A=((0.00, 0.22, 640, 900), (0.23, 0.20, 900, 620), (0.45, 0.15, 780, 830)), L=((0.00, 0.34, 900, 600), (0.35, 0.25, 620, 700)), I=((0.00, 0.60, 930, 610),), V=((0.00, 0.30, 920, 620), (0.31, 0.29, 620, 960)),
+                 E=((0.00, 0.22, 930, 640), (0.24, 0.11, 700, 760), (0.37, 0.10, 760, 820), (0.49, 0.12, 690, 760)))
+
+
+def write80(letter, seed, secs=0.95):
+    """One letter in 0.62 s (from 0.02)."""
+    r = np.random.default_rng(10241 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, d, f0, f1 in STROKES80[letter]:
+        put(x, _squeak80(r, d, f0, f1), 0.02 + a, 1.0), put(x, _eyewet(r), 0.02 + a, 0.10)
+    return inside(x[:n], 0.3, 6200, 0.14, 10251 + seed)
+
+
+def quick80(seed=0, secs=1.5):
+    """A whole word, faster than anybody can write it: five fingers' worth of squeaks (from 0.02, 0.085 apart, 0.42 each)."""
+    r = np.random.default_rng(10261 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i in range(5):
+        a = 0.02 + 0.085 * i
+        for j in range(3):
+            put(x, _squeak80(r, 0.13, r.uniform(640, 960), r.uniform(620, 980), 0.3), a + 0.14 * j, 0.7)
+    return inside(x[:n], 0.35, 6000, 0.16, 10271 + seed)
+
+
+def mist80(secs=1.0):
+    """Breath on a cold pane (0.03 to 0.6)."""
+    r = np.random.default_rng(10281)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.03, 0.14, 0.34, 0.62, secs), (0, 0.1, 1.0, 0.7, 0.0, 0.0))
+    y = band(r.normal(size=n), 380, 1500) * e + band(r.normal(size=n), 1500, 4300) * e * 0.5
+    return inside(y, 0.2, 5000, 0.10, 10282)
+
+
+def under80():
+    """The air under the grate: it goes a long way down. One drop, much later its echo."""
+    n = int(SR * 12.0)
+
+    def f(r):
+        a = 0.6 + 0.4 * _slosh(n, r, 0.08, 0.4, 0.3)
+        y = band(r.normal(size=n), 45, 210) * 1.5 * a + band(r.normal(size=n), 210, 620) * 0.34 * a
+        t = np.arange(n) / SR
+        y += 0.16 * np.sin(2 * PI * 61 * t + 1.5 * np.sin(2 * PI * 0.13 * t)) * a
+        z = np.zeros(n + 3 * SR)
+        for at in (0.9, 3.7, 6.1, 8.8):
+            d = _drop(int(r.integers(1 << 30)), r.uniform(520, 820), 0.5)
+            for k in range(5):
+                put(z, band(d, 100, 3600 / (1 + 0.6 * k)), at + 0.31 * k, 1.1 * 0.52 ** k)
+        return loop(y + z[:n], 1.0)
+    return wide(f, (10291, 10292))
+
+
+def comes80(secs=3.4):
+    """Something long comes up through a gap in the bars (from 0.05 to 1.40): skin on iron, small knuckles, a breath of cellar air. Then it opens its fingers (1.50, 1.58, 1.65, 1.71)."""
+    r = np.random.default_rng(10301)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.05, 0.5, 1.1, 1.45, 1.8, secs), (0, 0.1, 0.75, 1.0, 0.25, 0.0, 0.0))
+    y = band(r.normal(size=n), 320, 2300) * e * (0.6 + 0.4 * np.abs(_slosh(n, r, 4, 18, 7))) * 0.8 + band(r.normal(size=n), 60, 260) * np.interp(t, (0, 1.0, 2.0, secs), (0, 1.0, 0.5, 0)) * 1.3
+    y += 0.5 * _creak(r, secs, 170)[:n] * e
+    x = np.concatenate([y, np.zeros(SR)])
+    for at, g in ((0.35, 0.4), (0.62, 0.5), (0.98, 0.7), (1.50, 1.0), (1.58, 0.8), (1.65, 0.9), (1.71, 0.6)):
+        put(x, _knuckle80(r, g), at, 1.0)
+    return inside(x[:n], 0.9, 4200, 0.30, 10302)
+
+
+def _knuckle80(r, force):
+    """A knuckle gives."""
+    hz = r.uniform(0.85, 1.2)
+    x = np.zeros(int(SR * 0.16))
+    put(x, modes([(880 * hz, 1.0, 95), (1720 * hz, 0.7, 130), (3100 * hz, 0.4, 190)], 0.09, force, 0.6, int(r.integers(1 << 30))), 0.0), put(x, modes([(1300 * hz, 0.7, 150), (2700 * hz, 0.5, 200)], 0.06, 0.6 * force, 0.7, int(r.integers(1 << 30))), 0.012)
+    return x
+
+
+def shape80(seed=0, secs=0.8):
+    """A long hand makes a letter: skin, and two or three knuckles (0.02 to 0.22)."""
+    r = np.random.default_rng(10311 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    m = int(SR * 0.24)
+    put(x, band(r.normal(size=m), 500, 3200) * np.sin(PI * np.linspace(0, 1, m)) ** 2, 0.02, 0.45)
+    for at in sorted(r.uniform(0.05, 0.22, 3)):
+        put(x, _knuckle80(r, r.uniform(0.5, 1.0)), at, 1.0)
+    return inside(x[:n], 0.5, 5000, 0.22, 10321 + seed)
+
+
+def wipe80(secs=2.0):
+    """A wet sleeve goes over a big window: across (0.02 to 0.36), back (0.46 to 0.80), across again (0.92 to 1.24). Water runs down after it."""
+    r = np.random.default_rng(10331)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for a, d, f0, f1 in ((0.02, 0.36, 420, 640), (0.46, 0.36, 620, 430), (0.92, 0.32, 440, 680)):
+        put(x, _squeak80(r, d, f0, f1, 1.1), a, 1.0)
+        m = int(SR * d)
+        put(x, band(r.normal(size=m), 160, 900) * np.sin(PI * np.linspace(0, 1, m)) ** 0.7, a, 0.8)
+    for k in range(9):
+        put(x, _drop(10332 + k, r.uniform(900, 1900), 0.3), 0.5 + 0.15 * k + r.uniform(0, 0.08), 0.35)
+    return inside(x[:n], 0.4, 5600, 0.18, 10345)
+
+
+def arms80(secs=3.6):
+    """And below the hands there are arms, and below the arms there is a hole in the floor: wood, knuckles, a deep note that opens (fullest at 1.3)."""
+    r = np.random.default_rng(10351)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.interp(t, (0, 0.2, 1.3, 2.2, secs), (0, 0.15, 1.0, 0.7, 0.0))
+    y = sum(g * np.sin(2 * PI * f * t * (1 - 0.018 * t / secs) + f) for f, g in ((55, 1.0), (58.3, 0.8), (82.4, 0.5), (87.3, 0.45), (164, 0.12), (174.6, 0.12))) * e * 0.5
+    y += band(r.normal(size=n), 50, 340) * e * 0.8 + 0.7 * _creak(r, secs, 105)[:n] * e + 0.4 * _creak(r, secs, 230)[:n] * e ** 2
+    x = np.concatenate([y, np.zeros(SR)])
+    for at in (0.42, 0.70, 0.93, 1.12, 1.24, 1.33, 1.60, 2.05):
+        put(x, _knuckle80(r, r.uniform(0.5, 1.0)), at, 1.1)
+    return inside(x[:n], 1.0, 3600, 0.32, 10352)
+
+
+def boot80(seed=0, secs=0.6):
+    """A small rubber boot on wet stone."""
+    r = np.random.default_rng(10361 + seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _shoe(10363 + seed, 0.8, 1.0), 0.02, 1.0), put(x, _squash(r, 0.30, 0.5), 0.03, 0.7), put(x, _squeak80(r, 0.07, 520, 700, 0.1), 0.15, 0.10)
+    return inside(x[:n], 0.4, 4600, 0.18, 10365 + seed)
+
+
+def slip80(secs=0.8):
+    """Two bare hands that held each other come apart (0.03 to 0.32)."""
+    r = np.random.default_rng(10371)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    m = int(SR * 0.30)
+    put(x, band(r.normal(size=m), 600, 4200) * np.sin(PI * np.linspace(0, 1, m) ** 1.6) ** 1.4, 0.03, 0.9), put(x, _thud(r, 0.3, 0.12), 0.30, 1.6)
+    return inside(x[:n], 0.25, 4800, 0.12, 10372)
+
+
+def dayoff80(secs=0.6):
+    """The day goes out over a street, and comes back: a relay, a tube that catches (0.02, 0.20, 0.27)."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g, s in ((0.02, 1.0, 1), (0.20, 0.7, 2), (0.27, 0.9, 3)):
+        put(x, modes([(1500, 0.9, 60), (2900, 0.7, 90), (4700, 0.4, 130), (240, 0.7, 34)], 0.25, g, 0.5, 10380 + s), at, 0.9)
+    return inside(x[:n], 0.6, 5200, 0.26, 10385)
+
+
+VITRINESET = dict(vibes80=(vibes80, 0.80), street80=(street80, 0.60), tube80=(tube80, 0.55), joints80a=(lambda: joints80(0), 0.80), joints80b=(lambda: joints80(1), 0.80), joints80c=(lambda: joints80(2), 0.80),
+                  write80a=(lambda: write80("A", 0), 0.75), write80l=(lambda: write80("L", 1), 0.75), write80i=(lambda: write80("I", 2), 0.75), write80v=(lambda: write80("V", 3), 0.75), write80e=(lambda: write80("E", 4), 0.75),
+                  quick80a=(lambda: quick80(0), 0.75), quick80b=(lambda: quick80(1), 0.75), mist80=(mist80, 0.65), under80=(under80, 0.75), comes80=(comes80, 0.80), shape80a=(lambda: shape80(0), 0.75), shape80b=(lambda: shape80(1), 0.75),
+                  wipe80=(wipe80, 0.80), arms80=(arms80, 0.90), boot80a=(lambda: boot80(0), 0.75), boot80b=(lambda: boot80(1), 0.75), slip80=(slip80, 0.70), dayoff80=(dayoff80, 0.80))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
