@@ -1028,3 +1028,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** in the morning the footprints point away from us. "It never stood in our way. It stood in front of us." They leave it a rice ball every Thursday, and in the morning it's gone. Last week it was still there. "And tonight, there's nothing on this road." The first words are the last ones, and this time the hand goes through.
 - **Colour rule:** warm light means somebody is home, and it goes out one by one.
 - **Comment question:** "Would you have tapped again?"
+
+## 76 Eleven on the Ridge (story card, told)
+
+- **Folklore:** the Dark Watchers of the Santa Lucia mountains, California. Around sunset, tall dark figures are seen standing on the ridges, often with a wide hat and a staff, looking out and never moving. Nobody has seen one up close: whoever climbs up finds nobody. John Steinbeck and the poet Robinson Jeffers both wrote about them. A likely explanation is one's own shadow thrown on fog by a low sun. Sources: [Wikipedia, Dark Watchers](https://en.wikipedia.org/wiki/Dark_Watchers), [KQED](https://www.kqed.org/arts/13990966/dark-watchers-cryptids-big-sur-santa-lucia-john-thomas-steinbeck-folklore), [Atlas Obscura](https://atlasobscura.com/articles/dark-watchers-santa-lucia-mountains-california), [Live Science](https://www.livescience.com/dark-watchers-california-optical-illusion.html), [Skeptoid](https://skeptoid.com/episodes/522) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the fire tower, the logbooks, the count that goes up by one, the prints, what they look at, the light.
+- **Handled with care:** many retellings give the Watchers an old Native origin; the sources say there is no support for that, so we don't say it. No people, park, tower or year is named. The figures are outlines against the sky: no face, no eyes, flat wide hats and nothing pointed. The story is not Steinbeck's.
+- **No gore:** nobody is touched. Somebody stands in a footprint.
+- **Hook:** a huge orange sun on a ridge, eleven people side by side. "There are eleven people on that ridge."
+- **Fair clues:** nine are twice as tall as a man, two are my size; the tenth has a stiff flat hat and a lantern, the eleventh a cap; every logbook starts with the same line and one person more; at the right end of the row there is room for one; my bedroll lies across the top of my pack.
+- **The turn:** "It took me all day. And there was nobody up there. Just boot prints. Eleven pairs, side by side. And then one more. A new one. It was my size."
+- **The end:** from the print you can see everything: the ocean, the fog, the tower. "And somebody had just turned on the light." Then a new hand writes in a new book: "Day one. There are twelve people on that ridge." The last one carries a pack with a bedroll. The last picture is the first one, with one person more.
+- **Colour rule:** black is them. Everything that is still alive has a colour, up to the last picture.
+- **Comment question:** "What are they looking at?"

@@ -1529,3 +1529,24 @@ def thinair(a):
     a = a - 0.12 * np.clip(a - 0.78, 0, 1)
     a = a + 0.38 * (a - 0.34) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.003, 0.008, 0.011]), 0.32), 0.025, 9)
+
+
+def dusk12(a):
+    """EP76: a fire lookout's evening. Tangerine sky, violet fog, black figures; the greens and browns of the room stay warm and dim."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.50, 0, 1) * np.array([1.10, 0.90, 0.66])
+    a = np.clip(a, 0, None) ** 0.93
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    warm = np.clip((a[..., :1] - a[..., 2:3]) / hi * 1.8 - 0.20, 0, 1)
+    m = np.clip((lum - 0.05) * 1.8, 0, 1)
+    cool = (lum + (a - lum) * 1.08) * (np.array([0.90, 0.92, 1.12]) * (1 - m) + np.array([0.98, 0.96, 1.05]) * m)
+    gold = (lum + (a - lum) * 1.16) * np.array([1.07, 0.96, 0.86])
+    a = np.clip(cool * (1 - warm) + gold * warm, 0, None)
+    a = a - 0.14 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.42 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.006, 0.003, 0.010]), 0.32), 0.025, 9)

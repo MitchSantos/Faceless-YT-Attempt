@@ -1,5 +1,5 @@
 """EP76: a fire lookout's tower above a sea of fog, and a ridge with people on it. The tower stands at the origin and looks along +Y, into the sunset;
-the ridge runs along x at y = RY. The sun goes down behind the ridge. Slopes, dry grass, low dark brush; everything lower than -26 is fog."""
+the ridge runs along x at y = RY. The sun goes down behind the ridge. Slopes, dry grass, low dark brush; everything lower than -13 is fog."""
 import math
 import random
 
@@ -18,6 +18,7 @@ import gogae as GO
 import gott as GT
 import hunan as HU
 import marche as MC
+import ruban as RU
 import station as Q
 import strand as ST
 import timber as TI
@@ -32,8 +33,8 @@ tr, rot = Matrix.Translation, Matrix.Rotation
 fam, show, bx, lathe, ease = GT.fam, GT.show, A.bx, A.lathe, A.ease
 RY, RZ = 150.0, 6.30                                            # the ridge: where it is and how high
 FL, HALF = 4.55, 2.15                                           # the floor of the cab, half its width
-FOG = -26.0
-ROW = [(-7.20 + 1.35 * k, 2.92 + 0.13 * ((k * 5) % 4) - 0.10 * (k % 2), "tall") for k in range(9)] + [(4.92, 1.80, "ten"), (6.16, 1.76, "eleven"), (7.42, 1.80, "me")]
+FOG = -13.0
+ROW = [(-6.10 + 1.13 * k, 2.92 + 0.13 * ((k * 5) % 4) - 0.10 * (k % 2), "tall") for k in range(9)] + [(4.02, 1.80, "ten"), (5.10, 1.76, "eleven"), (6.20, 1.80, "me")]
 SHELF = 13.0                                                    # the flat ground in front of the row
 
 
@@ -94,7 +95,7 @@ def earth76(name="mi_earth"):
     ad.operation = "ADD"
     ln(tc.outputs["Object"], f1.inputs["Vector"]), ln(tc.outputs["Object"], f2.inputs["Vector"])
     ln(f1.outputs["Fac"], ad.inputs[0]), ln(f2.outputs["Fac"], ad.inputs[1]), ln(ad.outputs[0], bp.inputs["Height"])
-    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.45, 0.022
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.30, 0.016
     ln(bp.outputs[0], b.inputs["Normal"])
     b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = 0.95, 0.12
     return m
@@ -109,7 +110,7 @@ def dusksky(name="mi_dusk"):
     N, ln = (lambda q: nt.nodes.new("ShaderNode" + q)), nt.links.new
     tc, sx, mr, r1, r2 = N("TexCoord"), N("SeparateXYZ"), N("MapRange"), N("ValToRGB"), N("ValToRGB")
     ln(tc.outputs["Object"], sx.inputs[0]), ln(sx.outputs["Z"], mr.inputs["Value"])
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -60, 560
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -60, 900
 
     def ramp(r, keys):
         e = r.color_ramp.elements
@@ -118,10 +119,15 @@ def dusksky(name="mi_dusk"):
         for p, c in keys[1:-1]:
             e.new(p).color = (*c, 1)
         ln(mr.outputs["Result"], r.inputs[0])
-    ramp(r1, [(0.0, (0.900, 0.250, 0.060)), (0.10, (1.0, 0.380, 0.090)), (0.19, (1.0, 0.560, 0.200)), (0.33, (0.860, 0.420, 0.290)), (0.56, (0.330, 0.245, 0.370)), (1.0, (0.080, 0.110, 0.260))])
-    ramp(r2, [(0.0, (0.120, 0.110, 0.180)), (0.12, (0.105, 0.110, 0.190)), (0.35, (0.036, 0.052, 0.110)), (1.0, (0.010, 0.017, 0.046))])
+    ramp(r1, [(0.0, (0.780, 0.150, 0.035)), (0.060, (0.920, 0.250, 0.045)), (0.115, (0.940, 0.380, 0.095)), (0.200, (0.700, 0.270, 0.170)), (0.340, (0.300, 0.175, 0.285)), (0.60, (0.095, 0.095, 0.230)), (1.0, (0.045, 0.060, 0.170))])
+    ramp(r2, [(0.0, (0.130, 0.105, 0.170)), (0.08, (0.105, 0.105, 0.185)), (0.24, (0.036, 0.052, 0.110)), (1.0, (0.010, 0.017, 0.046))])
+    r3, my, ma = N("ValToRGB"), N("MapRange"), N("MixRGB")       # the other half of the sky, away from the sun: a rose band over blue
+    ramp(r3, [(0.0, (0.170, 0.130, 0.235)), (0.070, (0.250, 0.165, 0.270)), (0.150, (0.420, 0.215, 0.255)), (0.290, (0.230, 0.175, 0.300)), (0.60, (0.080, 0.090, 0.215)), (1.0, (0.045, 0.060, 0.170))])
+    ln(sx.outputs["Y"], my.inputs["Value"])
+    my.inputs["From Min"].default_value, my.inputs["From Max"].default_value = -760, 420
+    ln(my.outputs["Result"], ma.inputs[0]), ln(r3.outputs[0], ma.inputs[1]), ln(r1.outputs[0], ma.inputs[2])
     mp, no, cr, nx, mc, em, ou = N("Mapping"), N("TexNoise"), N("ValToRGB"), N("MixRGB"), N("MixRGB"), N("Emission"), N("OutputMaterial")
-    mp.inputs["Scale"].default_value = (0.0042, 1.0, 0.040)
+    mp.inputs["Scale"].default_value = (0.0046, 0.0, 0.044)
     no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Roughness"].default_value = 1.0, 6.0, 0.55
     cr.color_ramp.elements[0].position, cr.color_ramp.elements[1].position = 0.50, 0.72
     ln(tc.outputs["Object"], mp.inputs[0]), ln(mp.outputs[0], no.inputs["Vector"]), ln(no.outputs["Fac"], cr.inputs[0])
@@ -129,8 +135,8 @@ def dusksky(name="mi_dusk"):
     mu.operation = "MULTIPLY"
     ln(cr.outputs[0], mu.inputs[0]), ln(va.outputs[0], mu.inputs[1])
     mc.blend_type = "MIX"
-    ln(mu.outputs[0], mc.inputs[0]), ln(r1.outputs[0], mc.inputs[1])
-    mc.inputs[2].default_value = (0.560, 0.150, 0.130, 1)
+    ln(mu.outputs[0], mc.inputs[0]), ln(ma.outputs[0], mc.inputs[1])
+    mc.inputs[2].default_value = (0.430, 0.090, 0.085, 1)
     ln(vn.outputs[0], nx.inputs[0]), ln(mc.outputs[0], nx.inputs[1]), ln(r2.outputs[0], nx.inputs[2])
     ln(nx.outputs[0], em.inputs["Color"]), ln(em.outputs[0], ou.inputs[0])
     va.outputs[0].default_value, vn.outputs[0].default_value = 0.65, 0.0
@@ -148,8 +154,8 @@ def sundisc(name="mi_sun"):
     mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -1, 1
     ln(tc.outputs["Object"], sx.inputs[0]), ln(sx.outputs["Z"], mr.inputs["Value"]), ln(mr.outputs["Result"], rp.inputs[0]), ln(rp.outputs[0], em.inputs["Color"]), ln(em.outputs[0], ou.inputs[0])
     e = rp.color_ramp.elements
-    e[0].color, e[1].color = (1.0, 0.270, 0.050, 1), (1.0, 0.800, 0.420, 1)
-    e.new(0.45).color = (1.0, 0.560, 0.160, 1)
+    e[0].color, e[1].color = (0.92, 0.150, 0.020, 1), (1.0, 0.560, 0.150, 1)
+    e.new(0.45).color = (1.0, 0.340, 0.050, 1)
     return m, em.inputs["Strength"]
 
 
@@ -161,6 +167,14 @@ def fading(name, col, rough=0.9):
     va.outputs[0].default_value = 1.0
     m.node_tree.links.new(va.outputs[0], p.inputs["Alpha"])
     p.inputs["Specular IOR Level"].default_value = 0.05
+    N, ln = (lambda q: m.node_tree.nodes.new("ShaderNode" + q)), m.node_tree.links.new
+    lw, ge, sx, a, b, rim = N("LayerWeight"), N("NewGeometry"), N("SeparateXYZ"), N("Math"), N("Math"), N("Value")
+    pw = N("Math")                                              # a thin line of evening on the side of the sunset (+Y)
+    pw.operation, a.operation, b.operation, a.use_clamp = "POWER", "MULTIPLY", "MULTIPLY", True
+    pw.inputs[1].default_value = 3.0
+    ln(lw.outputs["Facing"], pw.inputs[0]), ln(ge.outputs["Normal"], sx.inputs[0]), ln(pw.outputs[0], a.inputs[0]), ln(sx.outputs["Y"], a.inputs[1])
+    ln(a.outputs[0], b.inputs[0]), ln(rim.outputs[0], b.inputs[1]), ln(b.outputs[0], p.inputs["Emission Strength"])
+    p.inputs["Emission Color"].default_value, rim.outputs[0].default_value, rim.name = (1.0, 0.36, 0.14, 1), 0.0, "rim"
     return m, va.outputs[0]
 
 
@@ -194,7 +208,7 @@ def mats():
         post=U._wood("mi_post", (0.235, 0.165, 0.112), (0.150, 0.102, 0.068), "z", 1.3, 0.6), beam=U._wood("mi_beam", (0.250, 0.175, 0.118), (0.160, 0.110, 0.072), "x", 1.3, 0.6),
         white6=U._wood("mi_white", (0.660, 0.640, 0.580), (0.540, 0.515, 0.455), "x", 1.2, 0.30), white6z=U._wood("mi_whitez", (0.660, 0.640, 0.580), (0.540, 0.515, 0.455), "z", 1.2, 0.30),
         green6=n("mi_green", (0.060, 0.150, 0.105), 0.55, (0.045, 0.118, 0.082), 6, 0.10), roof6=n("mi_roof", (0.215, 0.075, 0.050), 0.75, (0.150, 0.052, 0.036), 2.2, 0.35),
-        floor6=U._wood("mi_floor", (0.330, 0.205, 0.115), (0.245, 0.148, 0.080), "y", 1.0, 0.25), desk6=U._wood("mi_desk", (0.400, 0.245, 0.130), (0.310, 0.185, 0.095), "x", 0.9, 0.20),
+        floor6=U._wood("mi_floor", (0.330, 0.205, 0.115), (0.245, 0.148, 0.080), "y", 3.2, 0.12), desk6=U._wood("mi_desk", (0.400, 0.245, 0.130), (0.335, 0.200, 0.104), "x", 4.2, 0.06),
         brass6=BI._metal(n("mi_brass", (0.72, 0.50, 0.20), 0.28, (0.60, 0.40, 0.15), 8, 0.05), 0.92), iron6=g(n("mi_iron", (0.040, 0.042, 0.046), 0.5, (0.028, 0.030, 0.034), 8, 0.15), 0.45, 0.5),
         cloth10=n("mi_cloth10", (0.050, 0.130, 0.105), 0.8, (0.040, 0.105, 0.085), 160, 0.4), cloth9=n("mi_cloth9", (0.290, 0.130, 0.070), 0.8, (0.225, 0.098, 0.052), 160, 0.4), cloth11=n("mi_cloth11", (0.130, 0.175, 0.300), 0.8, (0.105, 0.145, 0.250), 160, 0.4),
         leaf6=n("mi_leaf", (0.760, 0.700, 0.570), 0.9, (0.690, 0.625, 0.495), 40, 0.1), edge6=VD.stripes("mi_edge", [(0.740, 0.680, 0.550), (0.560, 0.500, 0.390)], 0.0022, "Z"),
@@ -204,11 +218,14 @@ def mats():
         denim6=n("mi_denim", (0.070, 0.115, 0.205), 0.95, (0.052, 0.088, 0.165), 240, 0.4), print6=n("mi_print", (0.215, 0.140, 0.085), 1.0, (0.165, 0.105, 0.062), 20, 0.3), pencil=g(n("mi_pencil", (0.560, 0.060, 0.050), 0.35), 0.3, 0.4), lead6=n("mi_lead", (0.05, 0.05, 0.055), 0.4),
         mask6=n("mi_mask", (0.0, 0.0, 0.0), 1.0), bird6=n("mi_bird", (0.030, 0.026, 0.030), 0.8),
     )
+    m["skin6"] = RU.skin("mi_skin", (0.500, 0.305, 0.205), (0.430, 0.250, 0.165), (0.560, 0.190, 0.140), (0.240, 0.120, 0.080), 0.05)
+    m["nail6"] = n("mi_nail", (0.620, 0.400, 0.310), 0.4)
     m["mask6"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
     m["dusk"], m["duskk"], m["duskn"], m["duskc"] = dusksky()
     m["sun6"], m["sunk"] = sundisc()
     m["they"], m["theyk"] = fading("mi_they", (0.014, 0.011, 0.014))
-    m["win6"], m["win6k"] = V.emit("mi_win", (1.0, 0.70, 0.34), 0.0)
+    m["theyr"] = m["they"].node_tree.nodes["rim"].outputs[0]
+    m["win6"], m["win6k"] = V.emit("mi_win", (1.0, 0.60, 0.22), 0.0)
     m["bulb6"], m["bulb6k"] = V.emit("mi_bulb", (1.0, 0.80, 0.50), 0.0)
     m["star6"], m["star6k"] = V.emit("mi_star", (0.86, 0.90, 1.0), 0.0)
     m["fog6"] = fogmat()
@@ -317,10 +334,12 @@ class Hills:
         self.far, self.near = [], []
         a = lambda o, q: q.append(o)    # noqa: E731
 
-        def land(name, x0, x1, y0, y1, nx, ny, up=0.0, sink=0.0, bare=None, bump=0.0):
+        def land(name, x0, x1, y0, y1, nx, ny, up=0.0, sink=0.0, bare=None, bump=0.0, hole=()):
             u, v = np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, 1, ny))
             x, y = (x0 + (x1 - x0) * u).ravel(), (y0 + (y1 - y0) * v).ravel()
             z = gz(x, y) + up
+            for a0, a1, b0, b1 in hole:                         # out of the way of a finer piece lying here
+                z = z - 0.7 * ((x > a0 + 3.2) & (x < a1 - 3.2) & (y > b0 + 3.2) & (y < b1 - 3.2))
             if sink:                                            # the rim of a finer piece goes under the coarse one
                 e = np.minimum(np.minimum(u, 1 - u) * (x1 - x0), np.minimum(v, 1 - v) * (y1 - y0)).ravel()
                 z = z - sink * (1 - _sm(e / 1.2))
@@ -348,7 +367,7 @@ class Hills:
             top = 1 - _sm((np.hypot(x, y) - 3.6 - 0.8 * V.nz(x, y, 0.5, 6)) / 1.2)
             return np.maximum(np.maximum(way, crest), top)
         self.bare = bare
-        a(land("mi_land", -230, 230, -70, 250, 190, 140), self.far)
+        a(land("mi_land", -230, 230, -70, 250, 190, 140, hole=((-15, 15, RY - 17, RY + 7), (-4, 13, RY - 62, RY - 16), (-9, 9, -9, 9))), self.far)
         a(land("mi_shelf", -15, 15, RY - 17, RY + 7, 300, 240, 0.03, 0.40, bare, 0.012), self.near)
         a(land("mi_path", -4, 13, RY - 62, RY - 16, 150, 360, 0.05, 0.60, bare, 0.02), self.near)
         a(land("mi_knoll", -9, 9, -9, 9, 130, 130, 0.03, 0.40, bare, 0.015), self.far)
@@ -366,6 +385,7 @@ class Hills:
             a(spread(f"mi_gp{j}", me, (5200, 4200, 500)[j], (-5, 14, RY - 60, RY - 16), (0.7, 1.3), grass), self.near)
             a(spread(f"mi_gk{j}", me, (2600, 1800, 300)[j], (-10, 10, -10, 10), (0.7, 1.2), lambda x, y: grass(x, y) & (np.maximum(np.abs(x), np.abs(y)) > 2.3)), self.far)
             a(spread(f"mi_gc{j}", me, (2600, 1800, 500)[j], (-46, 46, RY - 3.0, RY + 3.4), (0.7, 1.4), lambda x, y: (np.abs(x) > 14) | (np.abs(y - RY - 0.2) > 1.7) & (rng.random() > -1)), self.far)
+            a(spread(f"mi_gt{j}", me, (9000, 7000, 1600)[j], (-24, 24, RY - 62, RY - 13), (1.0, 2.1), lambda x, y: grass(x, y) & (V.nz(x, y, 0.09, 31) > -0.32) & ((np.abs(x) > 14.5) | (y < RY - 15.5))), self.far)
         self.sway = [o for o in self.far + self.near if o.name.startswith("mi_g")]
         off = lambda x, y: (np.hypot(x, y) > 11) & ~((np.abs(x) < 14) & (y > RY - 17) & (y < RY + 6)) & (np.min(np.hypot(x[:, None] - px[None], y[:, None] - py[None]), 1) > 2.2) & (V.nz(x, y, 0.05, 44) > -0.12)    # noqa: E731
         for j in range(3):
@@ -402,9 +422,10 @@ class Ranges:
                 o["mix"] = k
                 self.ob.append((o, q, k))
 
-    def set(self, on, near=(0.070, 0.050, 0.075), far=(0.420, 0.230, 0.230)):
+    def set(self, on, near=(0.070, 0.050, 0.075), far=(0.420, 0.230, 0.230), front=False):
+        """front: also the ones behind the ridge; without them the ocean is there."""
         for o, q, k in self.ob:
-            o.hide_render = o.hide_viewport = not on
+            o.hide_render = o.hide_viewport = not on or (o.name.endswith("a") and not front)
             if on:
                 e = q.node_tree.nodes["Principled BSDF"].inputs
                 for l_ in list(e["Base Color"].links):
@@ -435,7 +456,7 @@ class Fog:
         self.o = bpy.data.objects.new("mi_fogsea", me)
         bpy.context.scene.collection.objects.link(self.o)
 
-    def set(self, t=None, low=(0.30, 0.20, 0.30), high=(0.95, 0.62, 0.42), glow=0.35, lift=0.0):
+    def set(self, t=None, low=(0.30, 0.20, 0.30), high=(0.95, 0.62, 0.42), glow=0.35, lift=0.0, sea=True):
         self.o.hide_render = self.o.hide_viewport = t is None
         if t is None:
             return
@@ -447,6 +468,8 @@ class Fog:
         for f, g, h, p in ((0.030, 0.012, 2.3, 0.1), (-0.018, 0.041, 1.8, 1.9), (0.067, -0.048, 1.05, 3.3), (0.052, 0.094, 0.80, 0.7), (-0.128, 0.071, 0.46, 5.0), (0.170, 0.145, 0.34, 2.2)):
             z = z + h * (1 - 2 * np.abs(np.sin(f * x2 + g * y2 + p + s * 1.7)) ** 1.25)
         z = z * np.interp(self.r, (0, 300, 1150), (1.0, 1.0, 1.6))
+        if sea:                                                 # it ends at the coast
+            z = z - 60 * _sm((y - 330 - 26 * np.sin(0.011 * x + 1.0) - 12 * np.sin(0.031 * x)) / 90)
         me = self.o.data
         me.vertices.foreach_set("co", np.stack([self.x, self.y, FOG + lift + z], 1).astype(np.float32).ravel())
         me.attributes["crest"].data.foreach_set("value", np.clip((z + 4.0) / 8.5, 0, 1).astype(np.float32))
@@ -457,20 +480,68 @@ class Fog:
         nt.nodes["glow"].inputs["Strength"].default_value = glow
 
 
+class Ocean:
+    """The open water behind the ridge, with the road of light under the sun. set(on, x of the sun, k strength, night)."""
+
+    def __init__(self, m):
+        q = bpy.data.materials.new("mi_ocean")
+        q.use_nodes = True
+        nt = q.node_tree
+        nt.nodes.clear()
+        N, ln = (lambda n: nt.nodes.new("ShaderNode" + n)), nt.links.new
+
+        def ma(op, a, b=None):
+            n = N("Math")
+            n.operation = op
+            for i, v in enumerate((a, b)):
+                if v is not None:
+                    n.inputs[i].default_value = v if isinstance(v, (int, float)) else 0
+                    if not isinstance(v, (int, float)):
+                        ln(v, n.inputs[i])
+            return n.outputs[0]
+        tc, sx, mr, rp, em, ou = N("TexCoord"), N("SeparateXYZ"), N("MapRange"), N("ValToRGB"), N("Emission"), N("OutputMaterial")
+        ln(tc.outputs["Object"], sx.inputs[0]), ln(sx.outputs["Y"], mr.inputs["Value"]), ln(mr.outputs["Result"], rp.inputs[0])
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 330, 1000
+        e = rp.color_ramp.elements
+        e[0].color, e[1].color = (0.060, 0.050, 0.115, 1), (0.560, 0.200, 0.095, 1)
+        e.new(0.35).color = (0.170, 0.085, 0.130, 1)
+        self.x, self.b, self.k, self.n = N("Value"), N("Value"), N("Value"), N("Value")
+        mp, no = N("Mapping"), N("TexNoise")
+        mp.inputs["Scale"].default_value = (0.045, 0.30, 1.0)
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.0, 4.0
+        ln(tc.outputs["Object"], mp.inputs[0]), ln(mp.outputs[0], no.inputs["Vector"])
+        d = ma("ABSOLUTE", ma("DIVIDE", ma("SUBTRACT", sx.outputs["X"], ma("ADD", self.x.outputs[0], ma("MULTIPLY", sx.outputs["Y"], self.b.outputs[0]))), ma("ADD", ma("MULTIPLY", sx.outputs["Y"], 0.045), 4.0)))
+        near = ma("SUBTRACT", 1.0, ma("MINIMUM", d, 1.0))
+        g = N("MapRange")
+        g.inputs["From Min"].default_value, g.inputs["From Max"].default_value = 0.0, 0.10
+        ln(ma("SUBTRACT", ma("ADD", no.outputs["Fac"], ma("MULTIPLY", near, 0.36)), 0.74), g.inputs["Value"])
+        mx, nx = N("MixRGB"), N("MixRGB")
+        mx.inputs[2].default_value, nx.inputs[2].default_value = (1.35, 0.62, 0.20, 1), (0.016, 0.024, 0.050, 1)
+        ln(g.outputs["Result"], mx.inputs[0]), ln(rp.outputs[0], mx.inputs[1]), ln(self.n.outputs[0], nx.inputs[0]), ln(mx.outputs[0], nx.inputs[1])
+        ln(nx.outputs[0], em.inputs["Color"]), ln(self.k.outputs[0], em.inputs["Strength"]), ln(em.outputs[0], ou.inputs[0])
+        self.o = E.solid("mi_ocean", [(-1300, 300, FOG - 4), (1300, 300, FOG - 4), (1300, 1036, FOG - 4), (-1300, 1036, FOG - 4)], [(0, 1, 2, 3)], q, None, False)
+        self.o.visible_shadow = self.o.visible_diffuse = False
+
+    def set(self, on, sun=(0.0, 900.0), cam=(0, 0, 0), k=1.0, night=0.0):
+        self.o.hide_render = self.o.hide_viewport = not on
+        b = (sun[0] - cam[0]) / (sun[1] - cam[1])
+        self.x.outputs[0].default_value, self.b.outputs[0].default_value, self.k.outputs[0].default_value, self.n.outputs[0].default_value = cam[0] - b * cam[1], b, k, night
+
+
 class Evening:
     """The painted sky, the sun and the stars. set(k strength, night, sun height above the ridge in degrees or None, cam)."""
 
     def __init__(self, m):
         self.m = m
-        xs = np.linspace(-1, 1, 41)
-        vs = [(float(1300 * S(a * 1.25)), float(1240 * C(a * 1.25) - 200), z) for a in xs for z in (-160.0, 620.0)]
-        self.card = E.solid("mi_duskcard", vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(40)], m["dusk"], None, False)
+        xs = np.linspace(-PI, PI, 121)
+        vs = [(float(1300 * S(a)), float(1240 * C(a) - 200), z) for a in xs for z in (-160.0, 2000.0)]
+        self.card = E.solid("mi_duskcard", vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(120)], m["dusk"], None, False)
         n = 72
         self.sun = E.solid("mi_sundisc", [(0, 0, 0)] + [(C(2 * PI * i / n), 0, S(2 * PI * i / n)) for i in range(n)], [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], m["sun6"], None, False)
         r = random.Random(8)
         vs, fs = [], []
-        for _ in range(420):
-            a, h, s = r.uniform(-1.2, 1.2), r.uniform(0.02, 1.0) ** 0.8, r.uniform(0.5, 1.5) ** 2 * 0.62
+        for _ in range(1100):
+            a, h, s = r.uniform(-PI, PI), r.uniform(0.02, 1.0) ** 0.8, r.uniform(0.5, 1.5) ** 2 * 0.62
             c = V3((1150 * S(a), 1150 * C(a) - 200, 24 + 560 * h))
             d = V3((C(a), -S(a), 0))
             b = len(vs)
@@ -481,7 +552,7 @@ class Evening:
             o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         self.halo = HU.halo("mi_sunhalo", (1.0, 0.46, 0.14))
 
-    def set(self, k=None, night=0.0, sun=None, cam=(0, 0, 6), at=(0.0, 900.0), r=20.0, clouds=0.65, glow=0.55, stars=None):
+    def set(self, k=None, night=0.0, sun=None, cam=(0, 0, 6), at=(0.0, 900.0), r=24.0, clouds=0.65, glow=0.30, stars=None):
         on = k is not None
         self.card.hide_render = self.card.hide_viewport = not on
         self.sun.hide_render = self.sun.hide_viewport = not on or sun is None
@@ -496,7 +567,7 @@ class Evening:
         if sun is not None:
             c = V3((at[0], at[1], cam[2] + math.tan(math.radians(sun)) * at[1]))
             self.sun.matrix_world = tr(c) @ Matrix.Diagonal((r, 1, r * 0.965, 1))
-            self.m["sunk"].default_value = 1.25 * k
+            self.m["sunk"].default_value = 1.05 * k
             self.halo(c + V3((0, 6, 0)), cam, r * 4.6, glow * k)
 
 
@@ -523,7 +594,7 @@ class Watchers:
         q, w = m["they"], g.uniform(0.94, 1.10)
         s = h / 3.0
         tab = [(0.02, 0.36, 0.26, 0.0), (0.30, 0.355, 0.25, 0.0), (0.90, 0.335, 0.235, 0.0), (1.55, 0.315, 0.215, 0.0), (2.05, 0.310, 0.190, 0.0), (2.30, 0.290, 0.165, 0.0), (2.43, 0.210, 0.135, 0.0), (2.50, 0.110, 0.100, 0.0), (2.56, 0.080, 0.080, 0.0)]
-        TI._loft(f"mi_w{k}_cape", [(z * s, a * w * (1.05 if j == 0 else 1), b * w, y) for j, (z, a, b, y) in enumerate(TI.fine(tab, 5))], q, r, 90, 0.90, 0.30, 3 + k)
+        TI._loft(f"mi_w{k}_cape", [(z * s, a * w * (1.05 if j == 0 else 1), b * w, y) for j, (z, a, b, y) in enumerate(TI.fine(tab, 5))], q, r, 90, 0.90, 0.13, 3 + k)
         lathe(f"mi_w{k}_head", [(0.0, 2.46 * s), (0.085, 2.50 * s), (0.112, 2.60 * s), (0.112, 2.72 * s), (0.08, 2.82 * s), (0.0, 2.86 * s)], q, r, (0, -0.02, 0), 32)
         b, c = g.uniform(0.30, 0.40), g.uniform(0.17, 0.27)
         hat = lathe(f"mi_w{k}_hat", [(0.118, -0.012), (0.20, -0.020), (b, -0.045 + 0.02 * (k % 3)), (b + 0.004, -0.036 + 0.02 * (k % 3)), (0.20, 0.004), (0.124, 0.014), (0.116, c * 0.7), (0.098, c), (0.0, c + 0.008)], q, r, (0, 0, 0), 48, False)
@@ -533,9 +604,11 @@ class Watchers:
             L = g.uniform(2.3, 3.3) * s
             D.tube(f"mi_w{k}_staff", [V3((sd * 0.47, -0.16, 0.0)), V3((sd * 0.46, -0.15, L * 0.5)), V3((sd * 0.475 + 0.02, -0.16, L))], 0.019, q, r)
             D.tube(f"mi_w{k}_arm", [V3((sd * 0.24, -0.02, 2.05 * s)), V3((sd * 0.38, -0.09, 1.72 * s)), V3((sd * 0.46, -0.15, 1.70 * s))], 0.055, q, r)
+            lathe(f"mi_w{k}_fist", [(0.0, -0.055), (0.036, -0.040), (0.048, 0.0), (0.036, 0.040), (0.0, 0.055)], q, r, (sd * 0.462, -0.15, 1.70 * s), 24)
 
     def _small(self, m, r, k, h, kind):
         q, s = m["they"], h / 1.80
+        lathe = lambda name, prof, *a: LATHE(name, round6(prof), *a)    # noqa: E731
         for i in (-1, 1):
             TI._loft(f"mi_w{k}_leg", [(z * s, a, b, y) for z, a, b, y in TI.fine([(0.0, 0.050, 0.115, -0.045), (0.07, 0.052, 0.105, -0.035), (0.12, 0.055, 0.062, 0.0), (0.40, 0.066, 0.070, 0.0), (0.72, 0.086, 0.092, 0.0), (0.88, 0.094, 0.110, 0.0)], 4)], q, r, 28, 0.95, 0.06, k).location = (i * 0.105, 0, 0)
         TI._loft(f"mi_w{k}_coat", [(z * s, a, b, y) for z, a, b, y in TI.fine([(0.70, 0.205, 0.145, 0.0), (0.95, 0.190, 0.132, 0.0), (1.20, 0.205, 0.135, 0.0), (1.38, 0.215, 0.120, 0.0), (1.455, 0.165, 0.095, 0.0), (1.50, 0.070, 0.070, 0.0), (1.56, 0.058, 0.058, 0.0)], 4)], q, r, 60, 0.92, 0.08, k)
@@ -551,11 +624,19 @@ class Watchers:
         elif kind == "eleven":                                  # a cap, and one arm still half up: he had come to say hello
             hat = lathe(f"mi_w{k}_hat", [(0.098, 0.0), (0.100, 0.045), (0.080, 0.095), (0.0, 0.112)], q, r, (0, 0, 0), 40, False)
             hat.location = (0, -0.010, 1.715 * s)
-            D.tube(f"mi_w{k}_peak", [V3((0, -0.08, 1.735 * s)), V3((0, -0.21, 1.715 * s))], 0.030, q, r)
+            n, vs, fs = 24, [], []
+            for zz in (0.0, 0.007):                             # the peak: a thin half moon, a little bent down
+                for u in (0.0, 0.5, 1.0):
+                    vs += [(C(a) * (0.088 + 0.004 * u), -0.045 - S(a) * (0.040 + 0.130 * u), 1.722 * s + zz - 0.030 * u * S(a) - 0.010 * C(a) ** 2) for a in (PI * i / n for i in range(n + 1))]
+            for b in (0, 3 * (n + 1)):
+                fs += [(b + g * (n + 1) + i, b + g * (n + 1) + i + 1, b + (g + 1) * (n + 1) + i + 1, b + (g + 1) * (n + 1) + i) for g in (0, 1) for i in range(n)]
+            b = 2 * (n + 1)
+            fs += [(b + i, b + i + 1, b + 3 * (n + 1) + i + 1, b + 3 * (n + 1) + i) for i in range(n)]
+            E.solid(f"mi_w{k}_peak", vs, fs, q, r, True)
         else:                                                   # me: a pack with a bedroll across the top
             TI._loft(f"mi_w{k}_pack", [(z * s, a, b, y) for z, a, b, y in TI.fine([(0.92, 0.165, 0.085, 0.20), (1.05, 0.180, 0.105, 0.21), (1.34, 0.175, 0.100, 0.21), (1.44, 0.140, 0.080, 0.20)], 4)], q, r, 48, 0.75, 0.05, 2)
             o = lathe(f"mi_w{k}_roll", [(0.0, -0.34), (0.080, -0.335), (0.092, -0.30), (0.090, 0.0), (0.092, 0.30), (0.080, 0.335), (0.0, 0.34)], q, r, (0, 0, 0), 32)
-            o.location, o.rotation_euler = (0, 0.20, 1.53 * s), (0, PI / 2, 0)
+            o.location, o.rotation_euler = (0, 0.20, 1.475 * s), (0, PI / 2, 0)
 
     def set(self, n=0, k=1.0, only=None, shadow=True):
         self.m["theyk"].default_value = k
@@ -569,6 +650,24 @@ class Watchers:
         return [o for q in self.ob for o in q]
 
 
+LATHE = lathe
+
+
+def round6(prof, k=6):
+    """A turned outline without corners: a curve through the same points (r never below nothing)."""
+    p = np.array([prof[0], *prof, prof[-1]], float)
+    out = []
+    for i in range(1, len(p) - 2):
+        a, b, c, d = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for j in range(k):
+            t = j / k
+            q = 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+            out.append((max(0.0, float(q[0])), float(q[1])))
+    out.append((float(p[-1][0]), float(p[-1][1])))
+    out[0] = (float(p[0][0]), float(p[0][1]))
+    return out
+
+
 def H_empty(name, parent=None, loc=(0, 0, 0)):
     o = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(o)
@@ -577,7 +676,7 @@ def H_empty(name, parent=None, loc=(0, 0, 0)):
 
 
 # ---------------------------------------------------------------- prints
-def soles(name, items, m):
+def soles(name, items, m, lift=0.0):
     """Boot prints pressed into the dust: a heel, a sole with its bars, a pale rim where the dust was pushed up. items: (x, y, turn, left -1 / right 1, length)."""
     vs, fs, mi = [], [], []
 
@@ -585,7 +684,7 @@ def soles(name, items, m):
         b = len(vs)
         for px, py in pts:
             p = M @ V3((px, py, 0))
-            vs.append((p.x, p.y, gz1(p.x, p.y) + 0.030 + z))
+            vs.append((p.x, p.y, gz1(p.x, p.y) + 0.030 + z + lift))
         fs.append(tuple(range(b, b + len(pts)))), mi.append(k)
     for x, y, a, s, L in items:
         M = tr((x, y, 0)) @ rot(a, 4, "Z")
@@ -620,7 +719,7 @@ class Prints:
             L = 0.435 if kind == "tall" else 0.305
             d = 0.150 if kind == "tall" else 0.115
             it = [(x + s * d, RY + 0.02 * S(3 * k + s), PI * 0 + 0.09 * s + 0.10 * S(2.3 * k + 0.4), s, L) for s in (-1, 1)]
-            (self.new if kind == "me" else self.old).append(soles(f"mi_sole{k}", it, m))
+            (self.new if kind == "me" else self.old).append(soles(f"mi_sole{k}", it, m, 0.0075 if kind == "me" else 0.0))    # the new one has no dust in it yet
 
     def set(self, old=False, new=False):
         show(self.old, old), show(self.new, new)
@@ -753,6 +852,7 @@ class Tower:
         o = lathe("mi_pkroll", [(0.0, -0.34), (0.030, -0.338), (0.080, -0.333), (0.092, -0.31), (0.090, -0.15), (0.094, 0.0), (0.090, 0.15), (0.092, 0.31), (0.080, 0.333), (0.030, 0.338), (0.0, 0.34)], m["blanket"], e, (0, 0, 0), 40)
         o.location, o.rotation_euler = (0, 0, 0.615), (0, PI / 2, 0)
         ob.append(o)
+        ob.append(D.tube("mi_pkloop", D.bez([V3((-0.075, 0.0, 0.700)), V3((-0.070, 0.0, 0.790)), V3((0.070, 0.0, 0.790)), V3((0.075, 0.0, 0.700))], 20), 0.0075, m["bootl"], e))
         for s in (-1, 1):
             q = lathe("mi_pkband", [(0.0935, -0.014), (0.0985, -0.012), (0.0985, 0.012), (0.0935, 0.014)], m["bootl"], e, (0, 0, 0), 40, False)
             q.location, q.rotation_euler = (s * 0.19, 0, 0.615), (0, PI / 2, 0)
@@ -762,7 +862,7 @@ class Tower:
         show(self.out, on), show(self.inn, on and inside), show(self.glow, on and not inside)
         if on and inside:
             show(fam(self.pack)[1:], pack)
-        self.m["win6k"].inputs["Emission Strength"].default_value = 2.4 * light + 0.012
+        self.m["win6k"].inputs["Emission Strength"].default_value = 1.15 * light + 0.006
         self.m["bulb6k"].inputs["Emission Strength"].default_value = 9.0 * light
         if on and cam is not None and light > 0.01 and not inside:
             c = V3((0, 0, FL + 1.55))
@@ -857,6 +957,27 @@ class Glasses:
             self.o.matrix_world = M @ tr((dx * half, 0, -1.0)) @ Matrix.Scale(k * half / 0.118, 4)
 
 
+class Binocs:
+    """Binoculars. They look along +Y; the eyepieces are at y = 0. set(M)."""
+
+    def __init__(self, m):
+        R = self.root = H_empty("mi_binocs")
+        for s in (-1, 1):
+            o = lathe("mi_bn", [(0.0, 0.004), (0.012, 0.004), (0.014, 0.0), (0.021, 0.0), (0.0215, 0.022), (0.017, 0.026), (0.018, 0.050), (0.027, 0.062), (0.028, 0.100), (0.0255, 0.106), (0.0255, 0.138), (0.0285, 0.142), (0.0285, 0.160), (0.025, 0.162), (0.024, 0.152), (0.0, 0.150)], m["iron6"], R, (0, 0, 0), 48)
+            o.location, o.rotation_euler = (s * 0.034, 0, 0), (-PI / 2, 0, 0)
+            q = lathe("mi_bnr", [(0.0287, 0.146), (0.0293, 0.146), (0.0293, 0.154), (0.0287, 0.154)], m["brass6"], R, (0, 0, 0), 48, False)
+            q.location, q.rotation_euler = (s * 0.034, 0, 0), (-PI / 2, 0, 0)
+        BZ.boxes("mi_bnb", [(tr((0, 0.082, 0.006)), (0.036, 0.060, 0.012)), (tr((0, 0.124, 0.002)), (0.030, 0.014, 0.014))], m["iron6"], R)
+        o = lathe("mi_bnw", [(0.0, 0.0), (0.0085, 0.0), (0.0085, 0.022), (0.0, 0.022)], m["brass6"], R, (0, 0, 0), 24)
+        o.location, o.rotation_euler = (0, 0.058, 0.012), (-PI / 2, 0, 0)
+        self.ob = [o for o in fam(R) if o.type in ("MESH", "CURVE")]
+
+    def set(self, M=None):
+        show(self.ob, M is not None)
+        if M is not None:
+            self.root.matrix_world = M
+
+
 class Raven:
     """A black bird that comes and sits down. set(M, flap 0..1, t)."""
 
@@ -887,14 +1008,15 @@ class MySleeve(ST.Sleeve):
     """My arm: a tan canvas jacket with a rust-red cuff."""
 
     def __init__(self, name, m, s):
-        super().__init__(name, dict(m, gskin=m["menail"] if "menail" in m else m["gskin"], gcoat=m["tan6"], gcape=m["tan6b"], gshirt=m["leaf6"]), s)
+        super().__init__(name, dict(m, gskin=m["skin6"], gnail=m["nail6"], gcoat=m["tan6"], gcape=m["tan6b"], gshirt=m["leaf6"]), s)
+        self.cf[0].scale = (1.14, 1.14, 1.0)                    # the sleeve stays inside its cuff
 
 
 class Boots:
     """My two boots and trouser legs, seen from above. set(M left, M right) (sole on the ground, toe to -Y); objs()."""
 
     def __init__(self, m, k=1.0):
-        self.r = []
+        self.r, self.leg = [], []
         for s in (-1, 1):
             R = H_empty(f"mi_bt{s}")
             tab = [(-0.150, 0.020, 0.030), (-0.140, 0.036, 0.046), (-0.110, 0.047, 0.060), (-0.070, 0.050, 0.074), (-0.030, 0.046, 0.092), (0.010, 0.041, 0.112), (0.045, 0.041, 0.135)]
@@ -912,14 +1034,44 @@ class Boots:
             for q in (-1, 1):
                 D.tube(f"mi_bt{s}_bow", D.bez([V3((0, 0.055, 0.158)), V3((q * 0.030, 0.030, 0.176)), V3((q * 0.050, 0.020, 0.150)), V3((q * 0.012, 0.050, 0.150))], 12), 0.0028, m["lacel"], R)
             leg = TI._loft(f"mi_bt{s}_leg", TI.fine([(0.170, 0.080, 0.088, 0.060), (0.180, 0.084, 0.092, 0.060), (0.32, 0.080, 0.088, 0.055), (0.55, 0.088, 0.094, 0.040), (0.90, 0.100, 0.108, 0.030)], 6), m["denim6"], R, 60, 0.95, 0.12, 5 + s, cap=False)
+            leg.parent = None
+            me = leg.data
+            q = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", q)
+            q = q.reshape(-1, 3)
+            self.leg.append((leg, q, np.interp(q[:, 2], (0.170, 0.55, 0.90), (0.060, 0.040, 0.030))))
             self.r.append(R)
-        self.ob = [o for R in self.r for o in fam(R) if o.type in ("MESH", "CURVE")]
+        self.ct = H_empty("mi_btcoat")                          # the hem of my jacket: without it the legs would end in the air
+        TI._loft("mi_btcoat_", TI.fine([(0.0, 0.205, 0.150, 0.0), (0.02, 0.215, 0.160, 0.0), (0.16, 0.212, 0.158, 0.0), (0.42, 0.205, 0.150, 0.03), (0.60, 0.200, 0.145, 0.06)], 6), m["tan6"], self.ct, 80, 0.88, 0.10, 6)
+        lathe("mi_btbtn", [(0.0, 0.006), (0.010, 0.005), (0.013, 0.0), (0.0, -0.002)], m["bootl"], self.ct, (0, 0, 0), 24).matrix_local = tr((0.012, -0.165, 0.16)) @ rot(PI / 2, 4, "X")
+        self.ob = [o for R in self.r + [self.ct] for o in fam(R) if o.type in ("MESH", "CURVE")] + [q[0] for q in self.leg]
 
-    def set(self, a=None, b=None):
+    def set(self, a=None, b=None, coat=None):
+        show(fam(self.ct)[1:], coat is not None)
+        if coat is not None:
+            self.ct.matrix_world = coat
         for R, M in zip(self.r, (a, b)):
             show([o for o in fam(R) if o.type in ("MESH", "CURVE")], M is not None)
             if M is not None:
                 R.matrix_world = M
+        for (o, q, yc), M, s in zip(self.leg, (a, b), (-1, 1)):   # the trouser leg runs from the ankle to the hip under my jacket; a lifted foot bends the knee forward
+            show([o], M is not None)
+            if M is None:
+                continue
+            A = np.array(M @ V3((0, 0.060, 0.170)))
+            Hp = np.array((coat or M @ tr((0, 0.06, 0.78))) @ V3((s * 0.098, 0.010, 0.150)))
+            d = float(np.linalg.norm(Hp - A))
+            K_ = (A + Hp) / 2 + np.array((0.0, -1.0, 0.0)) * (0.030 + math.sqrt(max(0.0, 0.395 ** 2 - (d / 2) ** 2)) * 0.9)
+            c = 2 * K_ - (A + Hp) / 2
+            u = np.clip((q[:, 2] - 0.170) / 0.73, 0, 1)[:, None]
+            P = (1 - u) ** 2 * A + 2 * u * (1 - u) * c + u ** 2 * Hp
+            T_ = 2 * (1 - u) * (c - A) + 2 * u * (Hp - c)
+            T_ /= np.linalg.norm(T_, axis=1)[:, None]
+            X = np.array((1.0, 0.0, 0.0)) - T_ * T_[:, :1]
+            X /= np.linalg.norm(X, axis=1)[:, None]
+            v = P + X * q[:, :1] + np.cross(T_, X) * (q[:, 1] - yc)[:, None]
+            o.data.vertices.foreach_set("co", v.ravel())
+            o.data.update()
 
     def objs(self):
         return self.ob
