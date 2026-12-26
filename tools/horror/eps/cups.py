@@ -199,7 +199,7 @@ def animate(st, f):
         return st.got[k]
 
     for a in st.area:
-        a.data.energy = 0
+        a.data.energy, a.visible_glossy = 0, False
     st.bulb.data.energy = 0
     st.m["ml_litk"].inputs["Emission Strength"].default_value = 0.0
     F = lambda k, p, q, size, e, col: fill(st, k, V3(p), V3(q), size, e, col)    # noqa: E731
@@ -224,7 +224,7 @@ def animate(st, f):
 
     # the light in the kitchen: through the window (power, colour), from behind me (power, colour), exposure, the water on the ceiling
     ROOM = dict(day=(230, (0.90, 1.0, 0.90), 54, (1.0, 0.92, 0.80), -0.42, 0.62), eve=(120, (1.0, 0.62, 0.32), 17, (0.66, 0.80, 1.0), -0.22, 0.36),
-                late=(30, (0.36, 0.70, 1.0), 3.4, (0.46, 0.70, 1.0), 0.22, 0.05), dawn=(190, (1.0, 0.80, 0.54), 38, (1.0, 0.90, 0.78), -0.18, 0.46))
+                late=(30, (0.36, 0.70, 1.0), 3.4, (0.46, 0.70, 1.0), 0.22, 0.05), dawn=(190, (1.0, 0.80, 0.54), 38, (1.0, 0.90, 0.78), -0.06, 0.46))
 
     def room(a, down=True, new=None, big=1.0, web=True, opened=0.0, ex=0.0, view=True, front=True, cups=True):
         """The kitchen. down: how the cups stand; new: the green one."""
@@ -238,6 +238,7 @@ def animate(st, f):
             need("pond").set(True)
             st.m["ml_litk"].inputs["Emission Strength"].default_value = dict(day=0.0, eve=0.7, late=1.0, dawn=0.0)[a]
         F(0, (-2.85, 0.70, 1.78), (-0.2, 0.95, 1.05), 1.25, q[0] * big, q[1])
+        st.area[0].visible_glossy = st.area[2].visible_glossy = w not in ("drip", "rules", "allup", "small1")    # porcelain shines
         if front:
             F(1, (-0.35, -1.75, 2.30), (-0.30, 1.6, 1.10), 1.5, q[2] * big, q[3])
         c = need("cups")
@@ -261,7 +262,7 @@ def animate(st, f):
             back = V3((0.10 * (1 if q > 0.5 else -1) * (1 - way) * 0.4, -0.34 * (1 - way), -0.16 * (1 - way)))
             o_ = mid + back
             h.h.set(tuple(x * (0.35 + 0.65 * grip) for x in (0.62, 0.66, 0.70, 0.74)), 0.20 + 0.35 * grip)
-            h.place(G(o_ + R @ V3((gap, -0.082, -0.002)), R @ V3((-0.10, 0.99, 0.06)).normalized(), R @ V3((-0.99, -0.10, 0.0)).normalized()), sh or L(0.27, -0.46, -0.10), Dv(0.85, -0.5, 0.1), 0.37)
+            h.place(G(o_ + R @ V3((gap, -0.082, -0.002)), R @ V3((-0.10, 0.99, 0.06)).normalized(), R @ V3((-0.99, -0.10, 0.0)).normalized()), sh or L(0.35, -0.60, -0.06), Dv(0.75, -0.65, 0.1), 0.42)
         return q
 
     def glowing(c, k, some=1.0, but=(), bright=1.0):
@@ -309,6 +310,7 @@ def animate(st, f):
     elif w == "mill":
         out("day")
         need("pond").set(True), need("mill").set(True, -0.55 * t, 0.55)
+        F(2, V3(M.WHEEL) + V3((-4.5, -5.0, 2.0)), M.WHEEL, 2.0, 420, WARM)
         hero, wide = V3((-2.4, 0.7, 1.4)), 9.0
 
     elif w in ("rules", "rule1", "nice", "ribbon"):
@@ -436,17 +438,20 @@ def animate(st, f):
         a = T("turned") - 0.02
         q = carry(c.his, (HX, EDGE, GZ), a, 1, 1.35)
         out_ = T("c4") + 0.10
-        F(2, (HX + 0.85, 0.55, 2.0), (HX, 1.75, 1.35), 0.5, 7.5, GOLD), F(3, (HX - 0.8, 0.7, 1.35), (HX, 1.75, 1.35), 0.5, 3.0, ICE)
+        dim = 1 - 0.62 * ease(t, out_ - 0.2, out_ + 0.8)             # the kitchen holds its breath
+        for a_ in st.area[:2]:
+            a_.data.energy *= dim
+        F(2, (HX + 0.85, 0.55, 2.0), (HX, 1.75, 1.35), 0.5, 7.5 * dim, GOLD), F(3, (HX - 0.8, 0.7, 1.35), (HX, 1.75, 1.35), 0.5, 3.0 * dim, ICE)
         g_ = 1.2 * (1 - ease(t, T("c4") - 0.1, T("c4") + 0.6))
         c.his.light(g_ * (0.5 + 0.5 * ease(t, t0, t0 + 0.2)), 0.0, 0.0, 0.45, q < 0.5, cam)
         if t > out_:
             v = t - out_
             r_ = 0.040 * ease(v, -0.05, 0.75)
-            need("soul").set((HX + 0.012 * S(2.6 * v), EDGE - 0.02 * v, GZ + 0.055 + 0.060 * ease(v, 0, 0.8) + 0.050 * v), max(0.004, r_), tuple(cam), t, ease(v, 0, 0.4), 0.35, 0.8 * (1 - ease(v, 0.1, 0.9)))
+            need("soul").set((HX + 0.012 * S(2.6 * v), EDGE - 0.02 * v, GZ + 0.055 + 0.060 * ease(v, 0, 0.8) + 0.050 * v), max(0.004, r_), tuple(cam), t, 1.25 * ease(v, 0, 0.4), 0.10, 0.8 * (1 - ease(v, 0.1, 0.9)))
         hero, wide = V3((HX, EDGE - 0.08, GZ + 0.05)), 2.0
 
     elif w == "out":
-        k, c = room("eve", down=True)
+        k, c = room("eve", down=True, ex=0.30)
         c.his.put(V3((HX, EDGE, GZ)), False)
         k.glass.hide_render = True
         s = ease(t, t0 - 0.55, T("window") + 0.10)
@@ -539,7 +544,7 @@ def animate(st, f):
         a = T("lit") + 0.42                                     # the match is among the wood
         on = ease(t, a - 0.05, a + 1.1)
         if t > a - 0.05:
-            need("fire")((M.FIRE.x, M.FIRE.y - 0.02, 0.325), t, tuple(cam))
+            need("fire")((M.FIRE.x, M.FIRE.y - 0.02, 0.325 - 0.24 * (1 - ease(t, a - 0.05, a + 0.60))), t, tuple(cam))
         flick = 1 + 0.10 * S(17 * t) + 0.08 * S(29 * t + 1)
         F(2, (1.70, 1.02, 0.44), (1.62, 0.1, 0.55), 0.26, 30 * on * flick, (1.0, 0.52, 0.18)), F(3, (0.95, -0.35, 1.25), (1.70, 0.95, 0.45), 0.6, 11, (0.66, 0.84, 1.0))
         p = V3(path(t, (t0 - 0.35, tuple(L(0.13, -0.24, -0.42))), (a, (1.685, 1.045, 0.405)), (a + 0.18, (1.685, 1.045, 0.405)), (a + 0.85, tuple(L(0.24, -0.46, -0.30)))))
@@ -618,9 +623,15 @@ def animate(st, f):
             q = ease(t, t0 - 0.25, T("spider") + 0.30) ** 1.3
             z = 0.88 * (1 - q) + 0.002
             c.new.put((x, y, z), True), need("bow").set(c.new.o.matrix_world)
-            wr = G((x + 0.012, y - 0.108, z + 0.122), V3((-0.05, 0.985, -0.12)).normalized(), V3((0.02, -0.12, -0.99)).normalized())
-            me.g.hands[0].set((0.20, 0.22, 0.24, 0.28), 0.30)
-            me.stand(x - 0.09, y - 0.56, PI, -0.38 - 0.10 * q, nod=0.42, lean=0.34 + 0.10 * q, hands=(wr, None), hint=(0.55, 0.30, 0.40), face=dict(lids=0.95, smile=0.25, gaze=(4, -14)))
+            F_ = V3((-0.66, 0.62, -0.38)).normalized()
+            n_ = (V3((0, 0, -1)) + F_ * F_.z).normalized()
+            wr = G(V3((x, y, z + 0.0885)) - F_ * 0.080 - n_ * 0.022, F_, n_)
+            me.g.hands[0].set((0.15, 0.16, 0.17, 0.20), 0.45)
+            Mi = (rot(PI, 4, "Z") @ rot(0.46 + 0.08 * q, 4, "X")).to_3x3().inverted()     # the elbow stays where the forearm comes from
+            sh = V3((x - 0.07, y - 0.76, -0.34 - 0.08 * q)) + Mi.inverted() @ (V3((-0.146, 0.004, me.g.zs - 0.034)) * me.k)
+            pole = Mi @ (wr.translation - F_ * 0.24 - (sh + wr.translation) * 0.5).normalized()
+            pole = (-pole.x, pole.y, pole.z)
+            me.stand(x - 0.07, y - 0.76, PI, -0.34 - 0.08 * q, nod=0.60, lean=0.46 + 0.08 * q, hands=(wr, None), hint=pole, face=dict(lids=1.0, smile=0.62, gaze=(4, -10)))
             F(3, (x - 0.5, y - 0.2, 0.25), (x - 0.2, y - 0.2, 1.1), 0.5, 5.0, WARM), F(4, (x + 0.7, y + 0.5, 1.4), (x - 0.1, y - 0.3, 1.2), 0.6, 9, (0.74, 0.88, 1.0))
             hero, wide = V3((x, y, max(0.16, z))), 4.0
         if w == "under":                                        # and what you do next
@@ -631,9 +642,9 @@ def animate(st, f):
             cx = x + 0.235 * (1 - s)
             need("card").matrix_world = tr((cx, y - 0.004, 0.0012)) @ rot(0.06, 4, "Z")
             r, l_ = need("right"), need("left")
-            r.place(M_hold(M, r.h, V3((cx + 0.074, y - 0.020, 0.003)), Dv(-0.80, 0.52, -0.28).normalized(), Dv(-0.20, -0.42, -0.88).normalized(), 0.0030), L(0.26, -0.46, -0.06), Dv(0.85, -0.5, 0.1), 0.34)
+            r.place(M_hold(M, r.h, V3((cx + 0.074, y - 0.020, 0.003)), Dv(-0.80, 0.52, -0.28).normalized(), Dv(-0.20, -0.42, -0.88).normalized(), 0.0030), L(0.30, -0.33, -0.02), Dv(0.85, -0.3, 0.3), 0.34)
             l_.h.set((0.20, 0.22, 0.24, 0.28), 0.35)
-            l_.place(G((x - 0.034, y - 0.098, 0.112 + 0.004 * knock), V3((0.32, 0.93, -0.12)).normalized(), V3((0.04, -0.13, -0.99)).normalized()), L(-0.27, -0.40, -0.04), Dv(-0.85, -0.5, 0.1), 0.34)
+            l_.place(G((x - 0.034, y - 0.098, 0.112 + 0.004 * knock), V3((0.32, 0.93, -0.12)).normalized(), V3((0.04, -0.13, -0.99)).normalized()), L(-0.30, -0.30, -0.02), Dv(-0.85, -0.3, 0.3), 0.34)
             F(3, (x - 0.5, y - 0.7, 0.9), (x, y, 0.03), 0.4, 5.5, (0.80, 0.90, 1.0))
             hero, wide = V3((x, y - 0.04, 0.05)), 2.4
 
@@ -752,11 +763,74 @@ def movers(st):
 PAIRS = (("me", "his"), ("me", "new"), ("right", "his"), ("right", "new"), ("left", "new"), ("him", "right"))
 BLACK = []
 
-CAPS = []
+CAPS = [("b3-0.17", "side+1.2", 560), ("m2-0.30", "e1-0.10", 560), ("stopped+0.95", "e3-0.10", 1640)]
 
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
-MIX = []
-SOUND = dict(drone=[("0", 0.0), ("end", 0.0)], booms=[], heart=[], sting=[])
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The waltz on the cups; bar: 0..11, a second and a quarter each."""
+    return ("waltz82", at, to, vol, dict(loop=False, start=0.02 + 1.26 * bar, fade=fade, fadein=fadein, **k))
+
+
+def rims(at, to, vol, bar=0, fade=0.9, fadein=0.12, **k):
+    return ("rims82", at, to, vol, dict(loop=False, start=0.02 + 1.827 * bar, fade=fade, fadein=fadein, **k))
+
+
+ROOM = lambda a, b, v=0.20, start=0.0, **k: ("mill82in", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+MILL = lambda a, b, v=0.34, start=0.0, **k: ("mill82", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+POND = lambda a, b, v=0.20, start=0.0, **k: ("frog_pond", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+LIGHT = lambda a, b, v=0.20, start=0.0, **k: ("float82", a, b, v, dict(LOOP, start=start, **dict(dict(fadein=0.3, fade=0.3), **k)))    # noqa: E731
+FIRE = lambda a, b, v=0.24, start=0.0, **k: ("stove_fire", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+MIX = [
+    # don't turn over the green one
+    ROOM("0", "a2-0.12", 0.22), one("taps82", "0+0.10", 1.0, 0.62, 0.03), one("taps82b", "0+1.75", 0.75, 0.55, 0.03),
+    # when I started
+    ROOM("a2-0.12", "b1-0.15", 0.16, 2.6), tune("a2-0.12", "stove1-0.10", 0.30, 0, 0.35), one("face_wipe", "a2+0.10", 1.0, 0.10), one("face_wipe", "allup-0.10", 1.0, 0.10),
+    # the mill and its rules
+    MILL("b1-0.15", "rules-0.29", 0.34, 1.0), ("mere_day", "b1-0.15", "rules-0.29", 0.14, dict(LOOP, start=1.0)), ROOM("rules-0.29", "stove1-1.31", 0.16, 6.0), ROOM("stove1-1.31", "b2-0.15", 0.26, 9.5),
+    # my favourite colour
+    ROOM("b2-0.15", "b3-0.17", 0.14, 0.5), tune("b2-0.10", "b3-0.10", 0.27, 4, 0.5), one("satin_slip", "color-0.45", 1.3, 0.22), one("satin_slip", "mygreen-0.05", 1.6, 0.36),
+    # always dripping, on one side
+    ROOM("b3-0.17", "rained-0.37", 0.22, 3.0), ("wet_steps", "b3-0.17", "rained-0.37", 0.24, dict(LOOP)),
+    *[one(f"splat82{'ab'[i % 2]}", f"b3{-0.17 - 1.5 + 0.47 * i + 0.455:+.3f}", 0.5, 0.40, 0.01) for i in range(3, 12)],
+    MILL("rained-0.37", "c1-0.20", 0.26, 5.0), ("mere_day", "rained-0.37", "c1-0.20", 0.16, dict(LOOP, start=6.0)),
+    # one of the cups was tapping
+    ROOM("c1-0.20", "k1-0.25", 0.18, 7.0), one("taps82", "c1-0.10", 1.0, 0.55, 0.03), one("taps82b", "friday+0.42", 1.0, 0.58, 0.03), one("taps82", "tapping-0.06", 0.80, 0.62, 0.03), one("taps82b", "tapping+0.75", 1.0, 0.60, 0.03),
+    one("wool_coat", "c2+0.10", 1.6, 0.12), ROOM("k1-0.25", "c3-0.24", 0.10, 8.0, lp=300), one("taps82", "k1-0.62", 1.0, 0.50, 0.03), LIGHT("k1-0.20", "c3-0.10", 0.13, 1.0, lp=2400),
+    # I turned it over
+    ROOM("c3-0.24", "across-0.10", 0.14, 9.0), one("lift82", "turned+0.10", 0.6, 0.44), one("set82a", "turned+1.13", 0.8, 0.52, 0.03), one("free82", "c4+0.10", 3.3, 0.40, 0.05),
+    # across the pond, home
+    LIGHT("bubble+0.70", "c5-0.18", 0.17, 2.0), rims("window-0.05", "d1-0.05", 0.30, 0), POND("across-0.10", "c5-0.18", 0.20, 1.0), ("clock_room", "c5-0.18", "still-0.23", 0.14, dict(LOOP)),
+    POND("still-0.23", "d1-0.20", 0.16, 6.0), LIGHT("still-0.23", "lighton+0.90", 0.16, 4.0), one("home_door", "lighton-0.38", 1.6, 0.34), one("latch_shut", "lighton+1.18", 0.9, 0.24),
+    # that's who is in the cups; and there is a new one
+    one("wake82", "d1-0.20", 3.6, 0.44, fade=0.5), ROOM("d1-0.20", "e1-0.20", 0.18, 1.0), one("set82b", "newone-0.08", 0.8, 0.40, 0.03), one("satin_slip", "green3-0.05", 1.2, 0.20),
+    one("wool_coat", "m2-0.34", 1.0, 0.18),
+    # the other rule
+    ROOM("e1-0.20", "e2-0.15", 0.16, 6.0), one("match82", "lit-0.68", 1.25, 0.46, 0.02), one("whoomp82", "lit+0.37", 2.4, 0.48, 0.03), FIRE("lit+0.40", "e2-0.15", 0.26, fadein=0.4), FIRE("e2-0.15", "f1-0.15", 0.20, 3.0),
+    one("splat82a", "e2-0.15", 0.5, 0.40, 0.01), one("splat82b", "e2+0.49", 0.5, 0.42, 0.01), one("steam82", "stopped+0.08", 1.8, 0.28),
+    # and smaller, and smaller
+    tune("smaller1-0.46", "thatnight+1.72", 0.27, 4, 0.5),
+    one("shrink82a", "smaller1-0.05", 0.8, 0.46, 0.03), one("shrink82b", "smaller1+0.62", 0.8, 0.44, 0.03), one("shrink82c", "smaller1+1.20", 0.8, 0.42, 0.03), one("shrink82d", "smaller2-0.05", 0.8, 0.40, 0.03), one("shrink82e", "smaller2+0.40", 0.8, 0.38, 0.03),
+    # as you do with a spider
+    one("dome82", "spider+0.30", 1.95, 0.38, 1.46, fade=0.1), one("card82", "f1-1.25", 1.0, 0.44, 0.02), one("taps82c", "f1-0.49", 0.36, 0.40, 0.03),
+    # all the others
+    ROOM("f1-0.15", "others+0.32", 0.12, 3.0), LIGHT("f1-0.15", "others+0.40", 0.14, 5.0),
+    *[one(f"set82{'abcde'[i]}", f"f1{-0.15 + 0.10 + 0.46 * i + 0.53:+.3f}", 0.7, 0.44, 0.03) for i in range(5)],
+    POND("others+0.32", "f2-0.19", 0.20, 3.0), rims("others+0.32", "f2-0.10", 0.30, 8, 0.6), one("homes82", "others+0.32", 2.4, 0.36), LIGHT("others+0.32", "f2-0.19", 0.16, 1.0),
+    # except one
+    ROOM("f2-0.19", "end", 0.20, 4.0), tune("f2-0.17", "except-0.15", 0.29, 8, 0.7), one("taps82", "except+0.85", 0.62, 0.60, 0.03), one("taps82b", "k2-0.55", 0.62, 0.58, 0.03),
+]
+SOUND = dict(drone=[("0", 0.10), ("a2", 0.0), ("stove1-1.3", 0.06), ("stove1", 0.34), ("b2", 0.0), ("b3-0.1", 0.12), ("side", 0.30), ("rained", 0.0), ("tapping", 0.16), ("k1", 0.34), ("c3+0.4", 0.05), ("bubble", 0.0),
+                    ("d2", 0.04), ("newone", 0.26), ("m2", 0.44), ("e1", 0.34), ("lit", 0.06), ("e2+0.5", 0.0), ("except", 0.10), ("k2", 0.32), ("end", 0.12)],
+             booms=[("stove1-0.35", 0.26), ("k1-0.22", 0.18), ("newone-0.15", 0.26), ("m2-0.33", 0.36), ("except-0.18", 0.24)], heart=[("ear+0.2", "k1"), ("m2-0.3", "other")], sting=[])
 EP = dict(
     slug="cups", look="mlyn", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, choices=[],
     spoken={},

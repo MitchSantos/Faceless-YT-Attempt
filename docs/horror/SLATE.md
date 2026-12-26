@@ -1113,3 +1113,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** the new road gets fourteen bends. One wheel is a table for bread. The highway out there is straight for a hundred miles, and a wheel is rolling on it.
 - **Colour rule:** orange belongs to Dad and makes roads. The painted red and yellow belongs to the cart. Turquoise is ours.
 - **Comment question:** "How straight is your street?"
+
+## 82 Every Cup in His Kitchen Is Upside Down (story card, told)
+
+- **Folklore:** the vodník, or hastrman, of Czech and Slovak millponds. He keeps the souls of the drowned in porcelain cups with lids on them, and he is proud of his collection. When a lid is lifted, the soul goes free as a bubble. On land he passes for a gentleman, but water always drips from his coat-tail. He is strong in his pond and weak on dry land, and he hangs coloured ribbons by the water to lure people. Sources: [Vodyanoy](https://en.wikipedia.org/wiki/Vodyanoy), [Expats.cz](https://www.expats.cz/czech-news/article/czech-myths), [Gods and Monsters](https://godsandmonsters.info/vodyanoy/), [Atlas Obscura](https://atlasobscura.com/articles/monster-mythology-vodyanoy), [Charles University, thesis](https://dspace.cuni.cz/bitstream/20.500.11956/148277/1/130314132.pdf) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** cups upside down instead of lids, the cleaning job, the two rules, the favourite colour, the stove that dries him, the shrinking, the postcard, Mrs. Hale and her lamp.
+- **Handled with care:** no country is named and nobody has an accent. The boy is only ever a voice, a small hand and a light that goes home. He is a friendly tall gentleman, not an ugly old man. Nobody is hurt, not even him: he gets what you give a spider.
+- **No gore:** nothing under water is shown. A summer photo with a swim ring says all of it.
+- **Hook:** a green cup, upside down on a postcard, at the end of a shelf full of cups the right way up. Something taps inside. "Don't turn over the green cup."
+- **Fair clues:** the green cup stands on a postcard, and its puddle is on one side only, like the drops from his coat. It wears the green ribbon. "He even asked me my favorite color." The stove has a cobweb over its door. His coat drips on one side, and it hasn't rained in weeks. The sailboat on the boy's shirt is the sailboat on his cup.
+- **The turn:** the new cup is green, the right way up, and empty. It is for me.
+- **The end:** every cup in the kitchen stands the right way up now, except one. It taps, and it asks in the boy's voice: "Is it morning yet?" The answer is the first sentence of the video.
+- **Colour rule:** green belongs to him: coat, ribbon, cup. Nothing else in the kitchen is green. Yellow gloves are mine. Warm light is a soul.
+- **Comment question:** "If a cup asked you, would you turn it over?"
