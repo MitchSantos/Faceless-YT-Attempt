@@ -1619,3 +1619,28 @@ def encanta(a):
     a = a - 0.18 * np.clip(a - 0.74, 0, 1)
     a = a + 0.40 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.003, 0.007, 0.010]), 0.32), 0.025, 9)
+
+
+def vitrine(a):
+    """EP80: a rainy street that has gone a little milky, like glass someone breathed on. Turquoise paint and orange wool keep their colour; skin and plastic stay two different things."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.16 * np.clip(glow - 0.36, 0, 1) * np.array([0.98, 1.00, 1.00])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:3]
+    warm = np.clip((r - b) / hi * 1.6 - 0.30, 0, 1)
+    turq = np.clip((np.minimum(g, b) - r) / hi * 2.0 - 0.30, 0, 1)
+    m = np.clip((lum - 0.05) * 1.7, 0, 1)
+    pale = (lum + (a - lum) * 0.84) * (np.array([0.84, 1.00, 1.08]) * (1 - m) + np.array([1.005, 1.005, 0.985]) * m)
+    wool = (lum + (a - lum) * 1.12) * np.array([1.045, 0.985, 0.90])
+    paint = (lum + (a - lum) * 1.10) * np.array([0.94, 1.01, 1.02])
+    q = pale * (1 - warm) + wool * warm
+    a = np.clip(q * (1 - turq) + paint * turq, 0, None)
+    a = a - 0.16 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.46 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.002, 0.005, 0.007]), 0.30), 0.024, 9)

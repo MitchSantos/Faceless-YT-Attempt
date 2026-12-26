@@ -6,7 +6,7 @@ import random
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector as V3
+from mathutils import Matrix, Vector as V3, noise
 
 import barbe as A
 import basso as BS
@@ -382,7 +382,7 @@ class Long:
     """What reaches up: a long grey arm with one elbow too low, and a hand that learns. set(hand matrix, where it comes from, elbow)."""
 
     def __init__(self, m, name, size=1.12):
-        self.h = Sign(name + "_h", m["vi_grey"], m["vi_gnail"], s=1, size=size, long=1.26, thin=0.84, knob=0.17, arm=0.10)
+        self.h = Sign(name + "_h", m["vi_grey"], m["vi_gnail"], s=1, size=size, long=1.26, thin=0.84, knob=0.17, arm=0.0)
         self.a = Tube(name + "_a", m["vi_grey"], 56, 26)
         self.set()
 
@@ -390,7 +390,7 @@ class Long:
         self.h.place(M)
         if M is None:
             return self.a.set()
-        w = M @ V3((0, 0, -0.075 * self.h.size))
+        w = M @ V3((0, 0, -0.018 * self.h.size))
         w2 = M @ V3((0, 0, -0.20))
         r, e = V3(root), V3(elbow)
         self.a.set([r, r.lerp(e, 0.55), e + (e - w2).normalized() * -0.02, e.lerp(w2, 0.5), w2, w], [q * k for q in (0.034, 0.030, 0.027, 0.028, 0.040, 0.034, 0.030, 0.027, 0.0235, 0.022)], self.h, M, 0.045, 1.7)
@@ -961,3 +961,53 @@ class Reach:
 
     def objs(self):
         return [o for g in self.q for o in g.objs()]
+
+
+class Damp:
+    """The lower half of the glass has misted over on the outside: it is colder in there than it should be.
+    set(how thick, wiped): wiped = lines of (x, z) a sleeve has gone over, with how wide it cleans."""
+    TOP = 1.262
+
+    def __init__(self, m, nx=170, nz=74):
+        mt = bpy.data.materials.new("vi_damp")
+        mt.use_nodes = True
+        nt = mt.node_tree
+        nt.nodes.clear()
+        a, no, mr, mu, d, e, ad, t, mx, ou = (nt.nodes.new("ShaderNode" + q) for q in ("Attribute", "TexNoise", "MapRange", "Math", "BsdfDiffuse", "Emission", "AddShader", "BsdfTransparent", "MixShader", "OutputMaterial"))
+        a.attribute_name, mu.operation, no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = "a", "MULTIPLY", 26.0, 5
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.30, 0.64, 0.74, 1.0
+        d.inputs["Color"].default_value, e.inputs["Color"].default_value, e.inputs["Strength"].default_value = (0.31, 0.375, 0.40, 1), (0.50, 0.64, 0.70, 1), 0.10
+        ln = nt.links.new
+        ln(no.outputs["Fac"], mr.inputs["Value"]), ln(mr.outputs[0], mu.inputs[0]), ln(a.outputs["Fac"], mu.inputs[1]), ln(mu.outputs[0], mx.inputs[0])
+        ln(d.outputs[0], ad.inputs[0]), ln(e.outputs[0], ad.inputs[1]), ln(t.outputs[0], mx.inputs[1]), ln(ad.outputs[0], mx.inputs[2]), ln(mx.outputs[0], ou.inputs["Surface"])
+        self.glow = e.inputs["Strength"]
+        o = self.o = V.grid("vi_dampp", nx, nz, lambda u, v: (WX0 + (WX1 - WX0) * u, 0 * u - 0.0075, 0.352 + (self.TOP + 0.16 - 0.352) * v), mt)
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+        self.P = np.array([tuple(v.co) for v in o.data.vertices])
+        x, z = self.P[:, 0], self.P[:, 2]
+        self.n = np.array([noise.noise((p[0] * 7, 3.1, p[2] * 7)) + 0.6 * noise.noise((p[0] * 23, 8.1, p[2] * 23)) for p in self.P])
+        top = self.TOP + 0.018 * np.sin(3.1 * x + 0.7) + 0.045 * self.n
+        run = np.zeros(len(x))                                  # drops that have run down and drawn a clear line
+        r = np.random.default_rng(5)
+        for _ in range(15):
+            x0, z0, z1 = r.uniform(WX0 + 0.1, WX1 - 0.1), r.uniform(0.9, 1.25), r.uniform(0.42, 0.85)
+            run = np.maximum(run, np.exp(-((x - x0 - 0.006 * np.sin(31 * z)) / 0.0075) ** 2) * (z > z1) * (z < z0))
+        self.a0 = np.clip((top - z) / 0.11, 0, 1) ** 1.3 * (0.77 + 0.06 * self.n) * (1 - 0.60 * run)
+        self.at = o.data.attributes.new("a", "FLOAT", "POINT")
+        self.set()
+
+    def set(self, k=0.0, wiped=(), wide=0.10, glow=0.06):
+        self.o.hide_render = self.o.hide_viewport = k < 0.01
+        if k < 0.01:
+            return
+        a = self.a0 * k
+        x, z = self.P[:, 0], self.P[:, 2]
+        for ps in wiped:
+            d = np.full(len(x), 9.0)
+            for (x0, z0), (x1, z1) in zip(ps, ps[1:]):
+                q = np.clip(((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / max(1e-6, (x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
+                d = np.minimum(d, np.hypot(x - x0 - q * (x1 - x0), z - z0 - q * (z1 - z0)))
+            streak = 0.10 * (0.5 + 0.5 * np.sin(95 * z + 9 * x)) * (0.5 + 0.5 * self.n)
+            a = np.minimum(a, np.clip((d - wide - 0.020 * self.n) / 0.022, 0, 1) * a + streak * k * 0.8)
+        self.glow.default_value = glow
+        self.at.data.foreach_set("value", a.astype(np.float32)), self.o.data.update()
