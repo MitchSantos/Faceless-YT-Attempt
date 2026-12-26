@@ -911,10 +911,92 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), mom=ok(g["mom"].objs()), mina=ok(g["mina"].objs()), nb=ok(g["nb"].objs()), uncle=ok(g["uncle"].objs()), hand=ok(g["hand"].obs), ear=ok(g["ear"].obs), ear2=ok(g["ear2"].obs), cliff=ok(g["cliff"].all), kit=ok(g["kit"].all), vil=ok(g["vil"].all),
                 cake=ok(g["cake"].obs), bike=ok(M.fam(g["bike"].root)), rail=ok(M.fam(g["rail"])), armr=ok(g["armr"].objs()), arml=ok(g["arml"].objs())), ("vr_rain", "vr_fl", "vr_crown", "vr_cl", "vf_ring", "vge_h")
 
-CAPS = []
-RIDE = []
-MIX = []
-SOUND = dict(drone=[("0", 0.0), ("end", 0.0)], booms=[], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
+CAPS = [("24.97", "27.165", 1060), ("128.32", "129.995", 1010)]
+RIDE = [("ran-0.40", "mom2-0.24", 0.45)]
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The village's tune; bar: 0..11, 1.435 s each."""
+    return ("dulc85", at, to, vol, dict(loop=False, start=0.02 + 1.435 * bar, fade=fade, fadein=fadein, **k))
+
+
+def slow(at, to, vol, bar=0, fade=0.8, fadein=0.05, **k):
+    """The same, one hammer, at night; bar: 0..6, 2.296 s each."""
+    return ("low85", at, to, vol, dict(loop=False, start=0.02 + 2.296 * bar, fade=fade, fadein=fadein, **k))
+
+
+DAY = lambda a, b, v=0.20, start=0.0, **k: ("day85", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+NIGHT = lambda a, b, v=0.20, start=0.0, **k: ("night85", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+AIR = lambda a, b, v=0.22, start=0.0, **k: ("edge85", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+ROOM = lambda a, b, v=0.20, start=0.0, **k: ("kitchen_clock", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+MIX = [
+    # she hopes I never come home
+    DAY("0", "a2-0.14", 0.22), tune("0", "loves-0.25", 0.27, 0, 0.3), one("thumb85", "loves+0.10", 0.40, 0.16, 0.05), tune("loves+0.45", "a2-0.20", 0.24, 6, 0.2),
+    # everyone talks like that
+    DAY("a2-0.14", "b1-0.14", 0.20, 4.0), tune("a2-0.10", "outside-0.20", 0.24, 4, 0.10), one("thumb85", "a2+0.40", 0.36, 0.40, 0.05), one("thumb85", "village+0.66", 0.42, 0.40, 0.42),
+    # something on the mountain
+    DAY("b1-0.14", "wish1-0.80", 0.14, 7.0), one("breath85", "mountain+0.30", 4.2, 0.34, 0.10, fade=0.6), slow("b1-0.05", "wish1-0.85", 0.16, 0, 0.5),
+    # it does the opposite
+    DAY("wish1-0.80", "b2-0.14", 0.18, 1.0), one("puff85", "wish1-0.05", 1.0, 0.34, 0.02), one("stuck85", "opposite-0.02", 1.1, 0.62, 0.24), one("ear85a", "opposite+0.52", 1.0, 0.10, 0.30, lp=1400),
+    # beg for sun
+    DAY("b2-0.14", "sun+0.45", 0.20, 5.0), tune("b2-0.10", "beg-0.15", 0.22, 8, 0.2), one("beg85", "beg-0.10", 2.6, 0.42, 0.10, fade=0.9), one("thunder85", "sun+0.48", 3.2, 0.72, 0.02, fade=0.9),
+    ("rain_out", "sun+0.60", "b3-0.14", 0.40, dict(LOOP, fadein=0.35, fade=0.08)), one("brolly85", "sun+1.05", 1.25, 0.40, 0.04),
+    # my uncle's leg
+    DAY("b3-0.14", "d1-0.15", 0.17, 2.0), one("crutch85", "uncle+0.10", 1.1, 0.36, 0.04), ("queue85", "forty-0.20", "dancing-0.20", 0.24, dict(LOOP, fade=0.10)), tune("b3-0.10", "dancing-0.22", 0.18, 2, 0.05), one("dance85", "dancing-0.14", 2.4, 0.60, 0.02, fade=0.3),
+    tune("dancing-0.14", "b4-0.35", 0.34, 4, 0.2, rate=1.17),
+    # not out loud
+    tune("b4-0.10", "loud1-0.15", 0.17, 8, 0.5), one("bikebell85", "loud1+0.62", 1.5, 0.24, 0.02), one("sniff85", "loud1+0.95", 1.2, 0.14, 0.10, lp=700),
+    # late, and cold
+    NIGHT("d1-0.15", "d2-0.12", 0.22), slow("d1-0.05", "said1-0.10", 0.18, 2, 0.9), ("steps_shingle", "d1-0.15", "said1-0.45", 0.20, dict(LOOP)), one("ear85b", "home1+0.62", 1.3, 0.22, 0.30, lp=1800),
+    # one of the hills
+    NIGHT("d2-0.12", "d3-0.12", 0.18, 6.0), one("turn85", "turned-0.35", 3.2, 0.70, 0.10, fade=0.9),
+    # by my backpack
+    NIGHT("d3-0.12", "backpack+0.55", 0.16, 8.0), one("rings85a", "picked-0.15", 1.7, 0.30, 0.02), one("pinch85", "backpack+0.00", 1.9, 0.60, 0.02, fade=0.4), ("fly85", "backpack+0.45", "d4-0.12", 0.40, dict(LOOP, fadein=0.25)),
+    # to the edge
+    AIR("d4-0.12", "v1-0.12", 0.30), slow("d4-0.05", "asked-0.10", 0.16, 4, 0.5), one("rings85b", "d4+0.05", 1.6, 0.16, 0.02), one("ear85a", "asked-0.10", 1.4, 0.36, 0.30),
+    # the rocks? the lake?
+    AIR("v1-0.12", "c1", 0.24, 3.0), one("rings85a", "rocks1+0.55", 1.2, 0.10, 0.02), one("ear85b", "c1-0.25", 1.3, 0.24, 0.30),
+    AIR("c1", "w1-0.10", 0.16, 6.0),
+    # the lake, please
+    AIR("w1-0.10", "got1+1.60", 0.22, 1.0, fade=0.03), one("ear85a", "please1+0.45", 1.3, 0.24, 0.30), one("sniff85", "got1-0.30", 1.0, 0.22, 0.0), one("drop85", "got1+0.10", 1.50, 0.78, 0.02, fade=0.03),
+    ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
+    # I love rocks
+    AIR("rw1+1.5", "e1_e+0.55", 0.20, 4.0), one("ear85b", "love1+0.60", 1.2, 0.24, 0.30), one("rings85b", "e1_e-0.55", 1.0, 0.26, 0.02), one("drop85", "e1_e-0.02", 0.66, 0.46, 0.02, fade=0.05), one("splash85", "e1_e+0.62", 3.2, 0.90, 0.02, fade=1.0),
+    # happy and wet
+    AIR("e1_e+0.55", "f1-0.12", 0.12, 8.0, lp=1200), ("water_glide", "e2-0.15", "f1-0.12", 0.24, dict(loop=False, start=0.2, fade=0.2, fadein=0.2)), tune("e2-0.05", "f1-0.20", 0.24, 4, 0.2),
+    # three hours
+    NIGHT("f1-0.12", "f2-0.12", 0.18, 2.0), ("sand_run", "f1-0.12", "mom2-0.24", 0.38, dict(LOOP)), tune("f1-0.10", "mom2-0.30", 0.26, 0, 0.05, rate=1.2), one("ear85a", "ran+0.50", 1.2, 0.16, 0.30, lp=1600), slow("mom2-0.15", "f2-0.20", 0.18, 5, 0.5),
+    # and I saw the window
+    ROOM("f2-0.12", "c2", 0.18), tune("f2-0.05", "mouth1-0.15", 0.17, 6, 0.4, lp=2600), one("ear85b", "window1-0.20", 1.4, 0.34, 0.30, lp=1500), one("breath85", "window1+0.10", 2.2, 0.18, 0.0, lp=420, fade=0.6),
+    ROOM("c2", "m1-0.10", 0.12, 4.0),
+    # never leave me again
+    ROOM("m1-0.10", "got2+0.05", 0.18, 6.0, fade=0.02), one("ear85a", "leave+0.20", 1.2, 0.22, 0.30, lp=1500), one("roof85", "got2+0.05", 1.55, 0.92, 0.02, fade=0.03), one("rings85a", "got2+1.00", 0.60, 0.34, 0.02, fade=0.03),
+    ("vhs_rewind", "rw2", "rw2+1.6", 0.5, ONE),
+    # my hand over her mouth
+    ROOM("rw2+1.5", "m2-0.12", 0.17, 1.0), one("hush85", "hand1+0.16", 0.7, 0.50, 0.03), one("sniff85", "pointed+0.60", 1.6, 0.16, 0.10, lp=420), ("breath_in", "breath-0.10", "breath+1.40", 0.46, dict(loop=False, start=0.05, fade=0.25, fadein=0.05)),
+    # you're late!
+    ROOM("m2-0.12", "g3-0.13", 0.14, 3.0), one("ear85b", "late2+0.25", 1.2, 0.26, 0.30, lp=1500), one("sulk85", "forever-0.10", 2.7, 0.50, 0.10, fade=0.7),
+    # the nicest thing
+    ROOM("g3-0.13", "h1-0.15", 0.16, 7.0), tune("g3-0.08", "h1-0.25", 0.22, 6, 0.3, lp=4200),
+    # very patient
+    NIGHT("h1-0.15", "h2-0.13", 0.20, 4.0), one("sit85", "away+0.10", 2.2, 0.55, 0.10, fade=0.6), one("breath85", "patient-0.25", 1.75, 0.30, 0.0, fade=0.3), slow("h1-0.05", "h2-0.20", 0.15, 0, 0.4),
+    # the cake
+    ROOM("h2-0.13", "end", 0.15, 2.0), one("lamp_off", "lights+0.02", 0.9, 0.52, 0.03), ("cake85", "cake-0.70", "end", 0.24, dict(LOOP, fadein=0.3, fade=0.02)), tune("cake-0.10", "s1-0.12", 0.18, 8, 0.2, lp=3600), one("ear85a", "cake+0.45", 1.2, 0.26, 0.30, lp=1500),
+    # ...
+    one("breath85", "wish3+0.45", 1.2, 0.20, 0.0, lp=500, fade=0.2), one("ear85b", "end-0.62", 0.62, 0.30, 0.30, fade=0.03),
+]
+SOUND = dict(drone=[("0", 0.0), ("b1", 0.0), ("something", 0.12), ("wish1-0.8", 0.05), ("opposite", 0.0), ("b4", 0.0), ("loud1", 0.10), ("d1", 0.05), ("cold", 0.12), ("home1", 0.18), ("d2", 0.22), ("d3", 0.14), ("d4", 0.12), ("asked", 0.18), ("v1", 0.16), ("c1", 0.20),
+                    ("w1", 0.12), ("got1", 0.22), ("rw1", 0.0), ("e1", 0.10), ("e1_e+0.4", 0.10), ("e2", 0.0), ("f1", 0.06), ("mom2", 0.0), ("mouth1", 0.06), ("window1", 0.20), ("c2", 0.20), ("m1", 0.08), ("got2", 0.24), ("rw2", 0.0), ("g1", 0.12), ("g2", 0.12),
+                    ("m2", 0.08), ("m2_e", 0.0), ("h1", 0.06), ("patient", 0.12), ("h2", 0.0), ("cake", 0.08), ("s1", 0.14), ("tip", 0.20), ("end", 0.20)],
+             booms=[("turned-0.05", 0.30), ("got1+0.12", 0.30), ("e1_e+0.64", 0.26), ("window1+0.05", 0.22), ("got2+0.10", 0.32), ("away+0.20", 0.24)], heart=[("c1", "c1_e"), ("c2", "c2_e")], sting=[])
 EP = dict(
     slug="getlost", look="varun", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=CHOICES,
     pairs=PAIRS, black=BLACK, mute=MUTE,

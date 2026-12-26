@@ -1154,3 +1154,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** half a sandwich under a pebble. He doesn't show it things anymore; he stands there and lets it go first. The first look at him is from behind her. The last picture is the first one: she lifts her arm.
 - **Colour rule:** red is only the hat; gold is the sun and the yellow house; everything of his is grey stone, lichen and moss.
 - **Comment question:** What would you leave on the rock?
+
+## 85 My Mom Hopes I Never Come Home. She Loves Me Very Much (story card, decision)
+
+- **Folklore:** the div of Persian legend does the opposite of what it is asked. In the Shahnameh, the giant Akvan lifts the sleeping hero Rostam, ground and all, and asks where he should throw him: at the mountains or into the sea. Rostam knows what divs are like, asks for the mountains, lands in the water and swims home. Sources: [Encyclopaedia Iranica, div](https://www.iranicaonline.org/?p=8373), [Encyclopaedia Iranica, Akvan](https://iranicaonline.org/articles/akvan-e-div-the-demon-akvan-who-was-killed-by-rostam), [Wikipedia, Akvan Div](https://en.wikipedia.org/wiki/Akvan_Div), [Wikipedia, Div](https://en.wikipedia.org/wiki/Div_(mythology)), [The Met](https://metmuseum.org/art/collection/search/452642), [Aga Khan Museum](https://remastered.agakhanmuseum.org/agakhan/AKM162/A.html) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the village that says everything the wrong way round as long as it is outdoors, the uncle's leg, the birthday, the hill with ears, the ear at the kitchen window, the cake.
+- **Handled with care:** no country is named, nobody has an accent, no religion, no costume: knitwear, work jackets, jeans. Nobody is made fun of. The big one is no devil and no caricature of anybody: we only ever see ears, a hand with three gold rings and a back like a blue hill, never a face.
+- **No gore:** the picture goes black before anybody lands. Both times.
+- **Hook:** a warm morning, a woman in the doorway who waves with all her heart. "Every morning, my mom tells me she hopes I never come home. She loves me very much."
+- **Choice 1:** WHAT DO I SHOUT? A The lake! (wrong) / B The rocks!
+- **Choice 2:** MOM IS ABOUT TO SPEAK. A Hug her (wrong: "Never leave me again", and the roof comes off) / B Cover her mouth.
+- **Fair clues:** 1: the rule is said out loud, and shown three times: the dandelion, the rain, the uncle. 2: a blue ear against the glass, right behind her, while everybody looks at her arms. The ending: "it was my birthday", a balloon on the chair, something under a cover on the table.
+- **The loop:** "Make a wish!" And nobody in this house may say a word. The next morning she stands in the door again: "Every morning, my mom tells me she hopes I never come home."
+- **The end:** candles, my lips shut tight, and an ear at the window behind me.
+- **Colour rule:** turquoise belongs only to it. In every picture of the village one of the hills is blue, and it is never the same one. The people are ochre, rust, saffron and pomegranate, and there is no blue pane in any window.
+- **Comment question:** "Say something nice in the comments. You know how."

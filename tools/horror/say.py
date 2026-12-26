@@ -85,6 +85,9 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "miss": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.34, similarity_boost=0.8, style=0.50, speed=0.80)),    # EP72: our teacher, very quietly
     "dee": ("hpp4J3VqNfWAUOO0d1Us", dict(stability=0.38, similarity_boost=0.8, style=0.45, speed=0.84)),     # EP73: my aunt, who drives a taxi
     "contrary": ("nPczCjzI2devNBz1zQrb", dict(stability=0.52, similarity_boost=0.8, style=0.30, speed=0.80)),   # EP85: as big as a hill, and it is only asking
+    "glaz": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.60, similarity_boost=0.8, style=0.12, speed=0.86)),     # EP86: a glazier with pins in his mouth
+    "glaz2": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.60, similarity_boost=0.8, style=0.12, speed=0.86)),    # the same, remembered
+    "olek": ("bIHbv24MWmeRgasZH58o", dict(stability=0.26, similarity_boost=0.8, style=0.60, speed=1.06)),     # the boy, in the middle of his sentence
     "mehri": ("hpp4J3VqNfWAUOO0d1Us", dict(stability=0.34, similarity_boost=0.8, style=0.45, speed=0.84)),      # EP85: Mom, who has waited for three hours
     "mehri2": ("hpp4J3VqNfWAUOO0d1Us", dict(stability=0.28, similarity_boost=0.8, style=0.70, speed=0.96)),     # and as loud as she can
     "mina": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.98)),       # my little sister, five
@@ -197,6 +200,9 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "miss": "highpass=f=110,asetrate=44100*0.94,aresample=44100,aecho=0.9:0.28:37|83|151:0.16|0.10|0.05,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "dee": "highpass=f=100,asetrate=44100*0.93,aresample=44100,aecho=0.9:0.25:9|19:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
     "contrary": "asetrate=44100*0.70,aresample=44100,atempo=1.28,highpass=f=40,bass=g=6:f=105,aecho=0.9:0.5:170|360|640:0.30|0.22|0.15,acompressor=threshold=0.1:ratio=3,volume=2.70,alimiter=limit=0.8:level=0",
+    "glaz": "highpass=f=85,bass=g=2:f=130,aecho=0.9:0.25:27|49:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=3.5,alimiter=limit=0.8:level=0",
+    "glaz2": "highpass=f=260,lowpass=f=2600,aecho=0.9:0.6:120|260|410:0.38|0.28|0.18,acompressor=threshold=0.1:ratio=3,volume=2.7,alimiter=limit=0.8:level=0",
+    "olek": "asetrate=44100*1.20,aresample=44100,atempo=0.833333,highpass=f=140,aecho=0.9:0.42:61|127|210:0.22|0.15|0.09,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "mehri": "highpass=f=110,aecho=0.9:0.25:11|23:0.11|0.06,acompressor=threshold=0.1:ratio=3,volume=4.4,alimiter=limit=0.8:level=0",
     "mehri2": "highpass=f=120,aecho=0.9:0.28:13|29:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.9,alimiter=limit=0.8:level=0",
     "mina": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
