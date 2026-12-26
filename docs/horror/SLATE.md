@@ -1182,3 +1182,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** one stone bird on each side of the bakery door, and everybody who has a picture taken makes the peace sign. This morning there was an egg between them, and it is warm. So: "They gave me a coat made of mirrors."
 - **Colour rule:** sulphur yellow belongs only to eyes that aren't ours.
 - **Comment question:** Did you count the eyes in the photo?
+
+## 87 Drop Bears Aren't Real. So Why Is Our Guide Wearing Forks? (story card, decision)
+
+- **Folklore:** the drop bear, a joke that Australians tell to visitors with a straight face: a big, heavy cousin of the koala that lets itself fall out of trees onto people. The advice belongs to the joke: forks in the hair, or something strong-smelling behind the ears. The Australian Museum plays along with a deadpan entry in its own animal list. Sources (read as search summaries only, the pages themselves could not be opened from here): [Wikipedia](https://en.wikipedia.org/wiki/Drop_bear), [Australian Museum](https://australian.museum/learn/animals/mammals/drop-bear/), [Australian Geographic](https://australiangeographic.com.au/?p=227374), [HowStuffWorks](https://science.howstuffworks.com/science-vs-myth/strange-creatures/drop-bears-australia.htm). Koalas sleep about 18 to 22 hours a day: [National Geographic](https://www.nationalgeographic.com/animals/mammals/k/koala/), [IFAW](https://www.ifaw.org/animals/koalas).
+- **Ours:** the night walk, the rule about "cute", the other four hours, the bear that says "Ow", the proud growl, Dad's fork at the dinner table.
+- **Handled with care:** the guide is the calmest and cleverest person in the story; no jokes about accents, nothing borrowed from Aboriginal stories, no brand names, no real park. The joke stays the one Australians tell themselves. The bear isn't hurt: it lands, says "Ow" and rubs the spot.
+- **No gore:** the picture goes black before anybody is touched. Both times.
+- **Hook:** a guide with a torch under his chin and four forks in his hat; two eyes open behind him. "Drop bears aren't real. Our guide told us so himself."
+- **Choice 1:** IT'S RIGHT ABOVE DAD! A Shout "Look up!" (wrong: everybody looks up) / B My fork on his hat.
+- **Choice 2:** WHAT DO I SAY? A "You're so cute!" (wrong) / B "You're terrifying".
+- **Fair clues:** all three rules are said out loud before the walk, and everybody laughs: fork up, don't look up, never say cute. "Everybody looks up" is shown on the first try. In the row of hats one fork is missing, because Dad used his for the sausages.
+- **The turn:** the most dangerous animal in the forest only wants one thing, to be taken seriously. "If I'd said they were real, would you have worn the fork?"
+- **The end:** Dad still wears his, indoors, and there are two eyes in the kitchen window. I'm the guide now, and I tell everybody the same thing. So: "Drop bears aren't real."
+- **Colour rule:** only two things shine in this forest: a fork and an eye. The eyes are hot orange and nothing else in the trees is.
+- **Comment question:** "Australians: please tell everyone it's just a joke."

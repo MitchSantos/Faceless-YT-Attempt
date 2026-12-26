@@ -68,6 +68,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "ines": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.32, similarity_boost=0.8, style=0.60, speed=1.02)),    # EP81: ten, helmet on, scared of nothing
     "baker": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP81: up since three in the morning
     "roadie": ("cjVigY5qzO86Huf0OWal", dict(stability=0.36, similarity_boost=0.8, style=0.55, speed=1.00)),  # EP81: Dad, on his own road
+    "biskid": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.40, similarity_boost=0.8, style=0.35, speed=0.86)),    # EP88: nine, polite to whatever is under her bed
+    "biskid2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.84)),   # the same, very relieved
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
     "nina2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.52, speed=0.98)),   # the same girl, from the other side of the door
     "coach": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.45, similarity_boost=0.8, style=0.30, speed=0.92)),   # EP69: skating coach, a thermos, no doubts
@@ -211,6 +213,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "olek": "asetrate=44100*1.20,aresample=44100,atempo=0.833333,highpass=f=140,aecho=0.9:0.42:61|127|210:0.22|0.15|0.09,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "mehri": "highpass=f=110,aecho=0.9:0.25:11|23:0.11|0.06,acompressor=threshold=0.1:ratio=3,volume=4.4,alimiter=limit=0.8:level=0",
     "mehri2": "highpass=f=120,aecho=0.9:0.28:13|29:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.9,alimiter=limit=0.8:level=0",
+    "biskid": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
+    "biskid2": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mina": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
     "wren": "asetrate=44100*1.18,aresample=44100,atempo=0.90,highpass=f=180,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.40,alimiter=limit=0.8:level=0",
     "vera": "asetrate=44100*1.06,aresample=44100,atempo=0.943396,highpass=f=170,treble=g=2:f=5200,aecho=0.9:0.36:53|97|151:0.24|0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=3.0,alimiter=limit=0.8:level=0",

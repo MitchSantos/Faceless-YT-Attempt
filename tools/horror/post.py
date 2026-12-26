@@ -1777,6 +1777,28 @@ def bazyl(a):
     return grain(vignette(a + np.array([0.004, 0.005, 0.009]), 0.30), 0.022, 9)
 
 
+def biscuit(a):
+    """EP88: a child's bedroom out of an old picture book. Ink blue in the shadows, lamp light like honey, a soft bloom, the grain of the paper."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = 1 - (1 - np.clip(a, 0, 1)) * (1 - 0.22 * np.clip(glow, 0, 1) * np.array([1.06, 0.96, 0.84]))
+    a = np.clip(a, 0, None) ** 0.84
+    lum = a.mean(2, keepdims=True)
+    m = np.clip((lum - 0.08) * 1.8, 0, 1)
+    a = (lum + (a - lum) * 1.13) * (np.array([0.82, 0.97, 1.22]) * (1 - m) + np.array([1.035, 0.995, 0.930]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.26 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.36 * (a - 0.33) * np.clip(1 - np.abs(a - 0.35) * 1.8, 0, 1)
+    h, w = a.shape[:2]
+    r = np.random.default_rng(88)
+    pap = np.asarray(Image.fromarray((r.random((h // 3 + 2, w // 3 + 2)) * 255).astype("uint8")).resize((w, h), Image.BICUBIC)).astype(np.float32)[..., None] / 255 - 0.5
+    a = a * (1 + 0.045 * pap)
+    return grain(vignette(a + np.array([0.004, 0.006, 0.013]), 0.32), 0.018, 9)
+
+
 def gumnut(a):
     """EP87: a gum forest at night. Blue green like the leaves in the shadows, torchlight the colour of tea; what shines (steel, eyes) keeps shining."""
     small = a[::8, ::8]

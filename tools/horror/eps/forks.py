@@ -937,8 +937,8 @@ def movers(st):
     out.update(hold=ok(g["hold"].o), stick=ok(g["stick"].all), saus=ok(M.fam(g["saus"])), can=ok(M.fam(g["can"])), rug=ok([g["rug"].o]), bough=ok([g["bough"].o]), din=ok(g["din"].all))
     return out, ("gn_eyes", "gn_drift", "gn_dust", "gn_lit", "gn_clit", "gn_leaves", "gn_boughl", "gn_strips", "gn_crownl", "gn_under", "gn_wool", "al_tdisc", "sa_glint", "c_moon")
 
-CAPS = []
-RIDE = [("row0", "row1", 0.6)] if False else []
+CAPS = [("18.235", "19.530", 1690)]
+RIDE = []
 CHOICES = [dict(id="c1", title="IT'S RIGHT ABOVE DAD!", a="SHOUT \"LOOK UP!\"", b="MY FORK ON HIS HAT", wrong="a", rewind="rw1", again="e1-0.15"),
            dict(id="c2", title="WHAT DO I SAY?", a="\"YOU'RE SO CUTE!\"", b="\"YOU'RE TERRIFYING\"", wrong="a", rewind="rw2", again="g1-0.15")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]
