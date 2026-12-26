@@ -7159,11 +7159,324 @@ GAZERSET = dict(pan_tune=(pan_tune, 0.80), pan_tune2=(pan_tune2, 0.80), rice_nig
                 taxi_go=(taxi_go, 0.80), knob73=(knob73, 0.80), push_roll=(push_roll, 0.50), moon_hum=(moon_hum, 0.60), lid_shut=(lid_shut, 0.85), eye_near=(eye_near, 0.85), hat_plop=(hat_plop, 0.80))
 
 
+# ---------------------------------------------------------------- EP74: a beach before a storm, and somebody who is only wind
+Q74 = 0.29
+TUNE74 = [(0, 62, .8), (2, 65, .6), (3, 69, .9), (5, 67, .6), (6, 69, .9), (8, 72, .7), (9, 74, 1.0), (12, 72, .9), (14, 69, .6), (15, 67, .8), (17, 65, .6), (18, 67, .9), (20, 62, .6), (21, 64, .8),
+          (24, 62, .8), (26, 65, .6), (27, 69, .9), (29, 72, .7), (30, 74, .9), (32, 77, .8), (33, 76, 1.0), (36, 72, .9), (38, 69, .6), (39, 67, .8), (41, 64, .6), (42, 62, 1.0), (45, 69, .4), (47, 74, .45)]
+
+
+def shore_tune(secs=17.0):
+    """Ours: a small tune in six-eight on a mountain dulcimer, two strings always humming under it."""
+    x = np.zeros(int(SR * (secs + 4)))
+    r = np.random.default_rng(7401)
+    for i, (b, m, g) in enumerate(TUNE74):
+        put(x, _pluck(m, 2.6, 0.80 * g, 7410 + i, 0.62), 0.02 + b * Q74 + r.uniform(0, 0.012))
+    for k in range(8):
+        for j, (m, d) in enumerate(((50, 0.0), (57, 0.03), (62, 0.06))):
+            put(x, _pluck(m, 3.0, 0.34 if j else 0.5, 7450 + 3 * k + j, 0.74), 0.02 + k * 6 * Q74 + d)
+        put(x, _pluck(57, 1.6, 0.18, 7490 + k, 0.74), 0.02 + (k * 6 + 3) * Q74)
+    return inside(x[:int(SR * secs)], 2.0, 3600, 0.34, 7402)
+
+
+def shore_wind(secs=17.0):
+    """The same tune, but nobody plays it: wind over the neck of a bottle."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+
+    def one(r):
+        y = np.zeros(n)
+        for i, (b, m, g) in enumerate(TUNE74):
+            if b % 3 == 2:
+                continue
+            at, long = 0.02 + b * Q74, 1.35
+            k = int(SR * long)
+            if int(at * SR) + k > n:
+                k = n - int(at * SR)
+            e = np.sin(np.pi * np.linspace(0, 1, k)) ** 1.4
+            hz = 440 * 2 ** ((m - 69) / 12)
+            q = band(r.normal(size=k), hz * 0.985, hz * 1.015) * 9 + band(r.normal(size=k), hz * 1.97, hz * 2.03) * 2.4 + 0.10 * band(r.normal(size=k), 400, 2200)
+            put(y, q * e * g, at)
+        return y + 0.10 * band(r.normal(size=n), 90, 420) * (0.6 + 0.4 * np.sin(2 * np.pi * v / 7.0 + r.uniform(0, 6)))
+    x = wide(one, (7421, 7422))
+    return x
+
+
+def _breaker(r, secs=4.6, force=1.0):
+    """One long roller: it draws breath, falls over from one end to the other, and hisses up the sand."""
+    n = int(SR * secs)
+    v = np.linspace(0, 1, n)
+    low = band(r.normal(size=n), 45, 260) * np.interp(v, (0, 0.20, 0.30, 0.55, 1), (0, 0.35, 1.0, 0.35, 0)) ** 1.3 * 3.0
+    mid = band(r.normal(size=n), 260, 1500) * np.interp(v, (0, 0.22, 0.33, 0.60, 1), (0, 0.10, 1.0, 0.45, 0)) ** 1.4 * 1.5
+    fizz = band(r.normal(size=n), 1800, 7500) * np.interp(v, (0, 0.28, 0.46, 0.72, 1), (0, 0.10, 0.75, 0.45, 0)) ** 1.5 * 0.7
+    return (low + mid + fizz) * force
+
+
+def rollers74(secs=14.03):
+    """A wide open beach with long rollers."""
+    def one(r):
+        x = np.zeros(int(SR * (secs + 6)))
+        at = r.uniform(0, 0.8)
+        while at < secs:
+            put(x, _breaker(r, r.uniform(4.0, 5.4), r.uniform(0.6, 1.0)), at)
+            at += r.uniform(2.1, 3.3)
+        return x[:int(SR * secs)] + 0.12 * band(r.normal(size=int(SR * secs)), 70, 600)
+    return loop(wide(one, (7431, 7432)))
+
+
+def hush74(secs=7.0):
+    """Two last rollers, each smaller than the one before. Then the sea has nothing more to say."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n + SR * 5)
+        put(x, _breaker(r, 3.6, 1.0), 0.0)
+        put(x, _breaker(r, 3.0, 0.50), 1.45)
+        put(x, _breaker(r, 2.4, 0.20), 2.70)
+        x = x[:n]
+        return x * np.interp(np.arange(n) / SR, (0, 3.4, 5.0, secs), (1, 0.9, 0.25, 0.0))
+    return wide(one, (7441, 7443))
+
+
+def calm74(secs=13.03):
+    """The evening after the sea has stopped: almost nothing. A wire that ticks against a flagpole, far away."""
+    def one(r):
+        n = int(SR * secs)
+        x = 0.30 * band(r.normal(size=n), 60, 240) + 0.030 * band(r.normal(size=n), 900, 3000)
+        for at in np.arange(1.2, secs - 1.0, 2.9):
+            put(x, modes([(2210, 1.0, 9), (3680, 0.5, 14), (5120, 0.2, 20)], 0.5, 0.5, 0.0, int(at * 100)), at + r.uniform(-0.1, 0.4), 0.05 * r.uniform(0.4, 1))
+        return x
+    return loop(wide(one, (7451, 7452)))
+
+
+def flock74(secs=4.6):
+    """A hundred birds go over, low and in a hurry."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.interp(v, (0, 0.9, 1.9, 2.8, secs), (0.10, 0.55, 1.0, 0.55, 0.0)) ** 1.5
+
+    def one(r):
+        x = np.zeros(n + SR)
+        for _ in range(420):                                    # wings
+            at = r.uniform(0, secs - 0.15)
+            m = int(SR * r.uniform(0.035, 0.06))
+            put(x, band(r.normal(size=m), 380, 2600) * np.hanning(m), at, r.uniform(0.2, 1.0) * 0.55)
+        for _ in range(26):                                     # short calls
+            at, hz = r.uniform(0.2, secs - 0.5), r.uniform(1500, 2500)
+            m = int(SR * r.uniform(0.09, 0.17))
+            q = np.arange(m) / SR
+            ph = 2 * np.pi * np.cumsum(hz * (1 + 0.16 * np.sin(np.pi * q / q[-1]) + 0.02 * np.sin(2 * np.pi * 55 * q))) / SR
+            put(x, (np.sin(ph) + 0.35 * np.sin(2 * ph)) * np.hanning(m), at, 0.16 * r.uniform(0.3, 1))
+        return x[:n] * e
+    return wide(one, (7461, 7462))
+
+
+def puff74(secs=0.9, at=0.10):
+    """A hand that knocks and only moves the air."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR - at
+
+    def one(r):
+        e = np.where(v < 0, np.exp(v * 26), np.exp(-v * 9))
+        return band(r.normal(size=n), 110, 520) * e * 2.0 + band(r.normal(size=n), 700, 2100) * e ** 2 * 0.30
+    return wide(one, (7471, 7472))
+
+
+def shout74(secs=2.6, at=0.10):
+    """He shouts with all he has. It is a gust with the shape of a voice in it: two vowels, no word."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.interp(v, (0, at, at + 0.16, at + 0.75, at + 1.3, secs), (0, 0.15, 1.0, 0.85, 0.30, 0.0))
+    k = np.interp(v, (0, at + 0.2, at + 1.0, secs), (0, 0, 1, 1))
+
+    def one(r):
+        w = r.normal(size=n)
+        a = band(w, 640, 820) * 3.2 + band(w, 1080, 1280) * 2.2 + band(w, 2500, 2800) * 0.6
+        b = band(w, 380, 500) * 3.4 + band(w, 780, 920) * 1.8 + band(w, 2400, 2700) * 0.4
+        return (a * (1 - k) + b * k) * e + band(r.normal(size=n), 90, 420) * e * 1.6 + band(r.normal(size=n), 2600, 7000) * e ** 2 * 0.25
+    return wide(one, (7481, 7482))
+
+
+def grill74(secs=2.4, at=0.10):
+    """A match, and the charcoal goes up."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+
+    def one(r):
+        e = np.interp(v, (0, at, at + 0.10, at + 0.35, at + 1.0, secs), (0, 0.05, 1.0, 0.8, 0.3, 0.0))
+        g = 1 + 0.5 * np.interp(v, np.arange(0, secs + 0.06, 0.05), r.normal(size=len(np.arange(0, secs + 0.06, 0.05))))
+        x = band(r.normal(size=n), 60, 380) * e * g * 3.0 + band(r.normal(size=n), 380, 1900) * e * 0.8
+        for _ in range(26):
+            m = int(SR * 0.012)
+            put(x, band(r.normal(size=m), 900, 5200) * np.exp(-np.arange(m) / SR * 420), r.uniform(at + 0.2, secs - 0.1), r.uniform(0.4, 2.2))
+        return x
+    return wide(one, (7491, 7492))
+
+
+def keys74(secs=1.7, at=0.06):
+    """Keys with a cork fish come off a brass hook."""
+    r = np.random.default_rng(7501)
+    x = np.zeros(int(SR * (secs + 1)))
+    for i, d in enumerate((0, 0.045, 0.10, 0.17, 0.26, 0.31, 0.44, 0.60, 0.83)):
+        hz = r.uniform(3100, 5200)
+        put(x, modes([(hz, 1.0, 22), (hz * 1.52, 0.6, 30), (hz * 2.13, 0.3, 40)], 0.4, 1.0, 0.3, 7510 + i), at + d, (0.9, 0.5, 0.7, 0.45, 0.5, 0.35, 0.3, 0.2, 0.12)[i])
+    put(x, modes([(420, 1.0, 45), (690, 0.5, 60)], 0.2, 1.0, 0.4, 7530), at + 0.12, 0.7)
+    return inside(x[:int(SR * secs)], 0.7, 4200, 0.22, 7531)
+
+
+def surge74(secs=5.4):
+    """The sea comes up a street: a low roar that grows, water between posts, things that knock against each other."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.interp(v, (0, 1.2, 3.4, secs), (0.12, 0.45, 1.0, 0.9))
+
+    def one(r):
+        x = band(r.normal(size=n), 38, 190) * 3.0 * e + band(r.normal(size=n), 190, 1100) * 1.0 * e * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * v + r.uniform(0, 6))) + band(r.normal(size=n), 1500, 6000) * 0.35 * e ** 1.6
+        x += 0.8 * _surf(r, secs, 1.4, 120, 900) * e
+        for at in r.uniform(0.6, secs - 0.5, 7):
+            put(x, _wood(r, 1.0, r.uniform(0.5, 0.9), 0.35), at, 0.9 * r.uniform(0.3, 1.0) * np.interp(at, (0, secs), (0.4, 1.0)))
+        return x[:n]
+    return wide(one, (7541, 7542))
+
+
+def gale74(secs=13.03):
+    """Rain on roofs, and a wind that howls round the corners of wooden houses."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        g = _gust(r, n, 0.35)
+        x = band(r.normal(size=n), 60, 300) * 2.2 * g + band(r.normal(size=n), 1300, 6500) * (0.30 + 0.16 * g)
+        for hz, a in ((330, 0.8), (415, 0.55), (560, 0.35)):
+            sw = hz * (1 + 0.10 * (np.interp(v, np.arange(0, secs + 2, 1.7), r.uniform(-1, 1, len(np.arange(0, secs + 2, 1.7))))))
+            m = band(r.normal(size=n), 2, 16)
+            x += a * np.sin(2 * np.pi * np.cumsum(sw) / SR) * m / (np.abs(m).max() + 1e-6) * g ** 2 * 0.55
+        return x
+    return loop(wide(one, (7551, 7552)))
+
+
+def crack74(secs=5.0, at=0.05):
+    """Lightning not far away."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR - at
+
+    def one(r):
+        on = v >= 0
+        u = np.maximum(v, 0)
+        x = band(r.normal(size=n), 900, 6500) * np.exp(-u * 9) * on * 0.9 + band(r.normal(size=n), 160, 1100) * np.exp(-u * 3.2) * on * 1.6
+        roll = np.interp(u, (0, 0.15, 0.6, 1.1, 1.7, 2.6, secs), (0, 1.0, 0.55, 0.9, 0.45, 0.35, 0.0))
+        return x + band(r.normal(size=n), 28, 150) * roll * on * 4.2
+    return wide(one, (7561, 7562))
+
+
+def parted74(secs=5.03):
+    """The water goes round: loud on both sides, and a strange quiet in the middle."""
+    def one(r):
+        n = int(SR * secs)
+        x = band(r.normal(size=n), 45, 240) * 2.2 + band(r.normal(size=n), 240, 900) * 0.8 * (0.8 + 0.2 * np.sin(np.arange(n) / SR * 2 * np.pi * 0.8 + r.uniform(0, 6))) + 0.6 * _surf(r, secs, 1.2, 150, 1000)
+        return x[:n]
+    return loop(wide(one, (7571, 7572)), 0.6)
+
+
+def dawn74(secs=13.03):
+    """The morning after: small clean waves, two gulls, one towel that moves."""
+    n = int(SR * secs)
+
+    def one(r):
+        x = np.zeros(n + SR * 6)
+        at = r.uniform(0, 0.8)
+        while at < secs:
+            put(x, _breaker(r, r.uniform(3.2, 4.2), r.uniform(0.25, 0.45)), at)
+            at += r.uniform(2.6, 3.8)
+        x = x[:n]
+        for at0, hz in ((2.2, 1320), (7.9, 1180)):              # a gull laughs
+            for j in range(4):
+                m = int(SR * (0.34 if j == 0 else 0.20))
+                q = np.linspace(0, 1, m)
+                f = hz * (1 + 0.32 * np.sin(np.pi * q ** 0.7)) * (1 - 0.03 * j)
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                put(x, (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph)) * np.hanning(m), at0 + 0.30 * j + (0.16 if j else 0), 0.055)
+        return x
+    return loop(wide(one, (7581, 7582)))
+
+
+def towels74(secs=5.03):
+    """Wet towels on a line, in no hurry."""
+    n = int(SR * secs)
+
+    def one(r):
+        x = np.zeros(n + SR)
+        at = r.uniform(0, 0.3)
+        while at < secs - 0.5:
+            put(x, _flap(r, r.uniform(0.3, 1.0), r.uniform(0.25, 0.5)), at)
+            at += r.uniform(0.35, 1.0)
+        return x[:n] + 0.05 * band(r.normal(size=n), 200, 1400)
+    return loop(wide(one, (7591, 7592)), 0.5)
+
+
+def marsh74(secs=13.03):
+    """A salt marsh two hundred years ago, in the evening: reeds, one marsh hen far off, mud that ticks."""
+    n = int(SR * secs)
+
+    def one(r):
+        g = _gust(r, n, 0.3)
+        x = band(r.normal(size=n), 1100, 5200) * 0.30 * g + band(r.normal(size=n), 90, 420) * 0.35
+        for at in r.uniform(0, secs - 0.2, 46):
+            put(x, modes([(r.uniform(900, 2300), 1.0, 90)], 0.06, 1.0, 0.3, int(at * 1000)), at, 0.10 * r.uniform(0.2, 1))
+        for at0 in (3.1, 9.4):
+            for j in range(6):
+                m = int(SR * 0.07)
+                q = np.arange(m) / SR
+                put(x, np.sign(np.sin(2 * np.pi * (760 - 22 * j) * q)) * np.hanning(m), at0 + 0.16 * j * (1 - 0.05 * j), 0.040 * (1 - 0.1 * j))
+        return x[:n]
+    return loop(wide(one, (7601, 7602)))
+
+
+def steps74(secs=3.0):
+    """Boots in soft ground: every step a little deeper, and a little harder to take back."""
+    r = np.random.default_rng(7611)
+    x = np.zeros(int(SR * (secs + 1)))
+    for i, at in enumerate((0.05, 0.62, 1.28, 2.05)):
+        m = int(SR * (0.30 + 0.07 * i))
+        q = np.linspace(0, 1, m)
+        put(x, band(r.normal(size=m), 90, 620 - 70 * i) * np.sin(np.pi * q ** 0.55) * 3.4, at, 0.8 + 0.12 * i)
+        put(x, _bubbles(r, 0.32, 26, 170, 520), at + 0.10, 0.45 + 0.15 * i)
+    return inside(x[:int(SR * secs)], 0.8, 2200, 0.14, 7612)
+
+
+def posy74(secs=2.6):
+    """Flowers fall on black water. One bubble."""
+    r = np.random.default_rng(7621)
+    x = np.zeros(int(SR * (secs + 1)))
+    m = int(SR * 0.22)
+    put(x, band(r.normal(size=m), 500, 2600) * np.exp(-np.arange(m) / SR * 22) * 2.2, 0.03)
+    put(x, _drop(7622, 520, 0.4), 0.05, 0.8)
+    for at, hz, g in ((0.55, 300, 0.6), (0.92, 250, 0.8), (1.5, 210, 0.9)):
+        put(x, _drop(int(hz), hz, 0.3), at, g)
+    return inside(x[:int(SR * secs)], 1.6, 2400, 0.30, 7623)
+
+
+def years74(secs=3.6):
+    """Two hundred years in three seconds: day, night, day, night, like a card in the spokes of a wheel."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    k = 0.5 + 0.5 * np.cos(2 * np.pi * 4 * v / 3.35)
+
+    def one(r):
+        x = band(r.normal(size=n), 300, 2400) * k ** 3 * 0.8 + band(r.normal(size=n), 60, 240) * (1 - k) ** 2 * 1.6
+        for i, m in enumerate((50, 57, 62, 64)):
+            hz = 440 * 2 ** ((m - 69) / 12)
+            x += 0.20 * np.sin(2 * np.pi * hz * v * (1 + 0.0015 * i) + r.uniform(0, 6)) * (0.35 + 0.65 * k) * np.minimum(1, v / 0.3)
+        return x * np.interp(v, (0, 0.25, secs - 0.5, secs), (0, 1, 0.8, 0))
+    return wide(one, (7631, 7632))
+
+
+SQUALLSET = dict(shore_tune=(shore_tune, 0.80), shore_wind=(shore_wind, 0.60), rollers74=(rollers74, 0.70), hush74=(hush74, 0.75), calm74=(calm74, 0.40), flock74=(flock74, 0.75), puff74=(puff74, 0.70), shout74=(shout74, 0.85), grill74=(grill74, 0.80), keys74=(keys74, 0.80),
+                 surge74=(surge74, 0.85), gale74=(gale74, 0.70), crack74=(crack74, 0.90), parted74=(parted74, 0.70), dawn74=(dawn74, 0.60), towels74=(towels74, 0.60), marsh74=(marsh74, 0.50), steps74=(steps74, 0.75), posy74=(posy74, 0.75), years74=(years74, 0.75))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

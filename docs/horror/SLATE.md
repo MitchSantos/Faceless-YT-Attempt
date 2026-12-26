@@ -1000,3 +1000,16 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** I switch on my round night-light. The next night there is no moon at all, and one lit window. "There are two new trees outside my window." They bend a little: the knees of the first line.
 - **Colour rule:** white is only the moon, or something that looks at you.
 - **Comment question:** "Which one did you pick?"
+
+## 74 Nobody Looks Up (story card, told)
+
+- **Folklore:** the Gray Man of Pawleys Island, South Carolina: a figure in gray who is seen on the beach before a great storm. Whoever sees him and leaves comes home to a house without a scratch; in one telling he is gone the moment somebody waves at him. The best-known story of who he was: a young man in a hurry to reach the girl he was going to marry, who took a short way through the marsh and never arrived. Other tellings make him a sailor or one of the first owners of the island. Sources: [Wikipedia, The Gray Man (ghost)](https://en.wikipedia.org/wiki/The_Gray_Man_(ghost)), [Atlas Obscura](https://atlasobscura.com/articles/south-carolina-hurricane-ghost), [SCETV](https://www.scetv.org/stories/2018/ghosts-and-legends-gray-man-and-hurricanes), [Garden & Gun](https://gardenandgun.com/who-is-the-gray-man-get-to-know-hurricane-seasons-friendliest-ghost) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** he tells it himself, he knocks on every door, his shout is only wind, the sweaters, the girl on the steps, the flowers, the water that goes round one house.
+- **Handled with care:** no real storm, year, island or person is named in the video. Some tellings put him in a Confederate uniform; ours is a traveller with a long cloak, a scarf and a bunch of flowers, and nothing on him belongs to an army. The mother is the clever one: she does not laugh, she takes the keys.
+- **No gore:** the marsh is told with a hand that lets go of its flowers. Nobody is hurt in the storm on screen.
+- **Hook:** a gray fist on a bright door, a family at supper behind the glass, an empty chair. "I've knocked on every door on this beach. Nobody looks up."
+- **Fair clues:** the glass shows the clouds and the sea but not the one who knocks; the knocks make no sound, only a puff of wind; he has no shadow; everything in this place has a colour except his sleeve.
+- **The turn:** "At the last house, a little girl looks right at me. And she waves." Her mother doesn't laugh. "Because on this beach, everybody knows what it means if you can see me."
+- **The end:** "I came here once to marry a girl. I took the short way." His sleeve was blue once, and the flowers were yellow. Two hundred years go by over the water. "If you ever see a gray man on the beach, don't wave. Pack." Then the fist goes up again, and for a moment the boy at the table looks at us: the last picture is the first one.
+- **Colour rule:** everything has a colour except me.
+- **Comment question:** "Would you have packed?"

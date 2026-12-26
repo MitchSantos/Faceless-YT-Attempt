@@ -1486,3 +1486,25 @@ def gazer(a):
     a = a - 0.10 * np.clip(a - 0.76, 0, 1)
     a = a + 0.36 * (a - 0.33) * np.clip(1 - np.abs(a - 0.37) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.003, 0.008, 0.015]), 0.34), 0.026, 9)
+
+
+def squall(a):
+    """EP74: the evening before a storm. Apricot and violet, sea green, painted wood; every colour a little too good. Whatever is grey stays plain grey."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * np.clip(glow - 0.50, 0, 1) * np.array([1.08, 0.96, 0.86])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    sat = (hi - a.min(2, keepdims=True)) / hi
+    k = 1.0 + 0.30 * np.clip((sat - 0.12) / 0.25, 0, 1)         # colours up, greys untouched
+    a = lum + (a - lum) * k
+    m = np.clip((lum - 0.05) * 1.8, 0, 1)
+    a = a * (np.array([0.94, 0.99, 1.08]) * (1 - m) + np.array([1.03, 1.00, 0.97]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.12 * np.clip(a - 0.78, 0, 1)
+    a = a + 0.34 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.30), 0.024, 9)
