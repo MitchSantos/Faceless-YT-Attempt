@@ -1013,3 +1013,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** "I came here once to marry a girl. I took the short way." His sleeve was blue once, and the flowers were yellow. Two hundred years go by over the water. "If you ever see a gray man on the beach, don't wave. Pack." Then the fist goes up again, and for a moment the boy at the table looks at us: the last picture is the first one.
 - **Colour rule:** everything has a colour except me.
 - **Comment question:** "Would you have packed?"
+
+## 75 There's Nothing on This Road (story card, decision)
+
+- **Folklore:** the nurikabe of northern Kyushu, Japan. Somebody walks a road at night, and suddenly the road ahead is a wall that can't be seen, can't be climbed and has no end on either side. The folklorist Kunio Yanagita wrote it down in the 1930s from the coast of Onga. The advice that goes with it: don't hit it high, sweep along the bottom with a stick, and it goes away. In a telling from Oita it is an animal's trick. Sources: [Wikipedia, Nurikabe](https://en.wikipedia.org/wiki/Nurikabe), [Bakemono, BYU](https://bakemono.lib.byu.edu/yokai/nurikabe), [Tofugu](https://www.tofugu.com/japan/nurikabe/), [A Book of Creatures](https://abookofcreatures.com/2015/05/06/nurikabe/), [yokai.jp](https://yokai.jp/en/yokai/nurikabe), [Ancient Pages](https://ancientpages.com/2019/10/21/nurikabe-trickster-that-manifests-itself-as-invisible-impassable-wall-in-japanese-old-beliefs) (read as search summaries only, the pages themselves could not be opened from here).
+- **Ours:** the rain that makes it visible, the feet, that it has its back to us, that it is afraid, whoever comes along the road behind it, the drum lesson, the rice ball.
+- **Handled with care:** no real place is named in the video. It is water and nothing else: not the wall with eyes and little arms that a famous comic made of it. The teacher is a drum master in her work clothes, not a wise old sage; nobody puts on an accent. In one telling a smoke makes it go; we leave the tobacco out.
+- **No gore:** both wrong answers end in black before anything touches anybody.
+- **Hook:** first person, a red umbrella in the rain, an empty road with lamps. The umbrella bends against nothing, and a hand lies flat on the air. "There's nothing on this road. And I can't get past it."
+- **Choice 1:** WHERE DO YOU TAP IT? A Up high (wrong: it leans down to see who that was) / B Down low.
+- **Choice 2:** TAP IT AGAIN? A One more tap (wrong: "And the road was free. For everybody.") / B Leave it alone.
+- **Fair clues:** 1: the teacher says "Don't be rude", and the rain runs down two huge heels at the bottom. 2: those are heels, not toes: it has its back to us. It took a step back, toward us, and it is shaking.
+- **The turn:** somebody knocks from the other side, and the lamps go out one by one.
+- **The end:** in the morning the footprints point away from us. "It never stood in our way. It stood in front of us." They leave it a rice ball every Thursday, and in the morning it's gone. Last week it was still there. "And tonight, there's nothing on this road." The first words are the last ones, and this time the hand goes through.
+- **Colour rule:** warm light means somebody is home, and it goes out one by one.
+- **Comment question:** "Would you have tapped again?"

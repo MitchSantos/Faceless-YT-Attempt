@@ -1508,3 +1508,24 @@ def squall(a):
     a = a - 0.12 * np.clip(a - 0.78, 0, 1)
     a = a + 0.34 * (a - 0.36) * np.clip(1 - np.abs(a - 0.40) * 1.8, 0, 1)
     return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.30), 0.024, 9)
+
+
+def thinair(a):
+    """EP75: a farm road in the rain. Deep green-blue evening, lamps the colour of persimmons; yellow and red stay loud."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-4, 5)) / 9
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.28 * np.clip(glow - 0.36, 0, 1) * np.array([1.05, 1.00, 0.94])
+    a = np.clip(a, 0, None) ** 0.90
+    lum = a.mean(2, keepdims=True)
+    hi = np.maximum(a.max(2, keepdims=True), 0.04)
+    warm = np.clip((a[..., :1] - a[..., 2:3]) / hi * 2.0 - 0.30, 0, 1)
+    m = np.clip((lum - 0.05) * 1.9, 0, 1)
+    cool = (lum + (a - lum) * 1.02) * (np.array([0.80, 1.00, 1.04]) * (1 - m) + np.array([0.94, 1.02, 1.02]) * m)
+    gold = (lum + (a - lum) * 1.14) * np.array([1.06, 0.98, 0.90])
+    a = np.clip(cool * (1 - warm) + gold * warm, 0, None)
+    a = a - 0.12 * np.clip(a - 0.78, 0, 1)
+    a = a + 0.38 * (a - 0.34) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.008, 0.011]), 0.32), 0.025, 9)

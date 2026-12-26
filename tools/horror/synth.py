@@ -7472,11 +7472,342 @@ SQUALLSET = dict(shore_tune=(shore_tune, 0.80), shore_wind=(shore_wind, 0.60), r
                  surge74=(surge74, 0.85), gale74=(gale74, 0.70), crack74=(crack74, 0.90), parted74=(parted74, 0.70), dawn74=(dawn74, 0.60), towels74=(towels74, 0.60), marsh74=(marsh74, 0.50), steps74=(steps74, 0.75), posy74=(posy74, 0.75), years74=(years74, 0.75))
 
 
+# ---------------------------------------------------------------- EP75: a farm road in the rain, and something soft that stands in it
+Q75 = 0.32
+TUNE75 = [(0, 74, 3, .9), (3, 76, 1, .5), (4, 79, 3, 1.0), (7, 76, 1, .5), (8, 74, 2, .8), (10, 71, 2, .7), (12, 69, 4, .9), (16, 71, 2, .7), (18, 74, 2, .8), (20, 76, 3, .9), (23, 74, 1, .5), (24, 71, 4, .8), (28, 69, 2, .6), (30, 71, 2, .6),
+          (32, 74, 3, .9), (35, 76, 1, .5), (36, 79, 3, 1.0), (39, 81, 1, .6), (40, 79, 2, .8), (42, 76, 2, .7), (44, 74, 6, .9)]
+
+
+def _don75(r, force=1.0, hz=62.0, secs=1.5):
+    """A big drum with a cowhide: the skin, the barrel, the room."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    f = hz * (1 + 0.55 * np.exp(-v * 26))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-v * 4.6) + 0.45 * np.sin(2 * np.pi * np.cumsum(f * 1.59) / SR) * np.exp(-v * 9) + 0.22 * np.sin(2 * np.pi * np.cumsum(f * 2.6) / SR) * np.exp(-v * 15)
+    k = int(SR * 0.05)
+    x[:k] += band(r.normal(size=k), 300, 2600) * np.exp(-np.arange(k) / SR * 130) * 1.5
+    return x * force
+
+
+def fue75(secs=17.0):
+    """Ours: a little tune for a bamboo flute, five notes, the kind children walk home to."""
+    note = [(0.02 + a * Q75, long * Q75 * 0.96, 440 * 2 ** ((m - 69) / 12)) for a, m, long, g in TUNE75]
+    x = np.asarray(_pipe(note, secs, 0.30, 7701), float)
+    x = x.mean(1) if x.ndim == 2 else x
+    n = int(SR * secs)
+    x = np.pad(x, (0, max(0, n - len(x))))[:n]
+    r = np.random.default_rng(7702)
+    y = np.zeros(n + 2 * SR)
+    for a, g in ((0, .8), (12, .45), (16, .6), (24, .5), (32, .8), (44, .6), (47, .3)):
+        put(y, _don75(r, g, 58.0), 0.02 + a * Q75, 0.55)
+    return inside(x / (np.abs(x).max() + 1e-9) + y[:n], 2.4, 3200, 0.36, 7703)
+
+
+def taiko75(secs=3.6):
+    """Two children on one big drum: seven strokes, one every 0.30 s, the first at 0.02."""
+    r = np.random.default_rng(7711)
+    x = np.zeros(int(SR * (secs + 2)))
+    for i, g in enumerate((1.0, 0.55, 0.70, 1.0, 0.55, 0.75, 1.1)):
+        put(x, _don75(r, g, 66.0 if i % 2 else 63.0), 0.02 + 0.30 * i)
+    return inside(x[:int(SR * secs)], 1.3, 2600, 0.30, 7712)
+
+
+def two75(secs=1.8):
+    """She shows it: two strokes you would hardly wake a cat with. 0.02 and 0.36."""
+    r = np.random.default_rng(7716)
+    x = np.zeros(int(SR * (secs + 2)))
+    put(x, _don75(r, 0.55, 64.0), 0.02), put(x, _don75(r, 0.42, 64.0), 0.36)
+    return inside(x[:int(SR * secs)], 1.3, 1900, 0.30, 7717)
+
+
+def rain75(secs=14.03):
+    """Steady rain on earth and on standing water: a hiss with thousands of small round drops in it."""
+    def one(r):
+        n = int(SR * secs)
+        x = band(r.normal(size=n), 1500, 8000) * 0.34 * (0.85 + 0.15 * _gust(r, n, 0.5)) + band(r.normal(size=n), 220, 900) * 0.16
+        for at in r.uniform(0, secs - 0.12, 900):
+            m = int(SR * r.uniform(0.012, 0.035))
+            q = np.arange(m) / SR
+            f = r.uniform(900, 3400)
+            put(x, np.sin(2 * np.pi * (f * q + f * 5.0 * q ** 2)) * np.exp(-q * 110), at, 0.30 * r.uniform(0.05, 1) ** 1.6)
+        return x[:n]
+    return loop(wide(one, (7721, 7722)))
+
+
+def brolly75(secs=8.03):
+    """Under an umbrella: every drop is a finger on tight cloth."""
+    def one(r):
+        n = int(SR * secs)
+        x = 0.10 * band(r.normal(size=n), 300, 2400)
+        for at in r.uniform(0, secs - 0.1, 330):
+            m = int(SR * 0.045)
+            q = np.arange(m) / SR
+            f = r.uniform(210, 420)
+            put(x, (np.sin(2 * np.pi * f * q) * np.exp(-q * 85) + 0.5 * band(r.normal(size=m), 700, 3800) * np.exp(-q * 240)), at, r.uniform(0.10, 1) ** 1.8)
+        return x[:n]
+    return loop(wide(one, (7731, 7732)))
+
+
+def skin75(secs=9.03):
+    """Water that runs down something soft and very big. Somewhere inside it, very slowly, breath."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        x = 0.30 * _surf(r, secs, 1.1, 500, 2600)[:n] + 0.22 * band(r.normal(size=n), 900, 4200)
+        for at in r.uniform(0, secs - 0.4, 34):
+            put(x, _drop(int(at * 977) + 3, r.uniform(420, 1300), 0.3), at, 0.30 * r.uniform(0.2, 1))
+        br = np.clip(np.sin(2 * np.pi * v / 4.5), 0, 1) ** 1.6
+        return x[:n] + band(r.normal(size=n), 45, 190) * br * 1.9
+    return loop(wide(one, (7741, 7742)), 0.6)
+
+
+def bump75(secs=1.5, at=0.06):
+    """An umbrella walks into nothing: cloth that flattens, ribs that ping, a low soft give."""
+    r = np.random.default_rng(7751)
+    n = int(SR * (secs + 1))
+    x = np.zeros(n)
+    m = int(SR * 0.5)
+    q = np.arange(m) / SR
+    put(x, np.sin(2 * np.pi * (92 * q + 34 * np.sin(q * 21) / 21)) * np.exp(-q * 9), at, 1.0)
+    put(x, band(r.normal(size=m), 260, 2200) * np.exp(-q * 26) * 3.0, at, 0.9)
+    for i, d in enumerate((0.02, 0.05, 0.11, 0.16)):
+        put(x, modes([(r.uniform(1500, 2600), 1.0, 26), (r.uniform(3000, 4600), 0.4, 40)], 0.3, 1.0, 0.2, 7752 + i), at + d, 0.20)
+    return inside(x[:int(SR * secs)], 0.7, 3600, 0.20, 7756)
+
+
+def soft75(secs=1.4, at=0.02, hz=118.0, seed=7761):
+    """A stick against wet jelly the size of a house. Two taps, 0.30 s apart."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * (secs + 1)))
+    m = int(SR * 0.7)
+    q = np.arange(m) / SR
+    for i in range(2):
+        put(x, np.sin(2 * np.pi * (hz * q + hz * 0.30 * np.sin(2 * np.pi * 6.5 * q) / (2 * np.pi * 6.5))) * np.exp(-q * 7.5), at + 0.30 * i, 1.0)
+        put(x, band(r.normal(size=m), 380, 1900) * np.exp(-q * 60) * 3.2, at + 0.30 * i, 0.8)
+        put(x, _bubbles(r, 0.4, 20, 400, 1200), at + 0.05 + 0.30 * i, 0.22)
+    return inside(x[:int(SR * secs)], 0.9, 2600, 0.20, seed + 1)
+
+
+def low75():
+    """The same stick, down at the heel: deeper, and something answers."""
+    return soft75(1.4, 0.02, 66.0, 7766)
+
+
+def lean75(secs=3.6):
+    """Something as high as a house bends over you. It has never needed to hurry."""
+    n = int(SR * secs)
+    v = np.linspace(0, 1, n)
+
+    def one(r):
+        f = np.interp(v, (0, 0.5, 1), (74, 52, 43)) * (1 + 0.02 * np.sin(2 * np.pi * 3.1 * v * secs))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        g = np.interp(v, (0, 0.12, 0.6, 1), (0, 0.6, 1, 0))
+        x = (np.sin(ph) + 0.6 * np.sin(2.01 * ph) + 0.35 * np.sin(3.02 * ph) + 0.18 * np.sin(5.0 * ph)) * g * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * v * secs) * v)
+        x += band(r.normal(size=n), 500, 3800) * np.interp(v, (0, 0.4, 0.8, 1), (0.05, 0.4, 0.8, 0.1)) * 0.75
+        for at in r.uniform(0.6, secs - 0.4, 26):
+            put(x, _drop(int(at * 733) + 1, r.uniform(500, 1500), 0.3), at, 0.30 * r.uniform(0.2, 1))
+        return x[:n]
+    return wide(one, (7771, 7772))
+
+
+def eyes75(secs=1.0):
+    """Two holes open in standing water. 0.05 and 0.17."""
+    r = np.random.default_rng(7776)
+    x = np.zeros(int(SR * (secs + 1)))
+    for d, hz in ((0.05, 260), (0.17, 225)):
+        put(x, _drop(int(hz), hz, 0.1), d, 1.0)
+        put(x, _bubbles(r, 0.3, 24, 240, 620), d + 0.02, 0.5)
+    return inside(x[:int(SR * secs)], 0.8, 2400, 0.24, 7777)
+
+
+def rush75(secs=2.4, top=1.70):
+    """It comes at you: a wave with no sea. Loudest at 1.70, then nothing."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.where(v < top, (np.minimum(v / top, 1)) ** 2.6, np.exp(-np.maximum(v - top, 0) * 40))
+
+    def one(r):
+        return (band(r.normal(size=n), 40, 240) * 3.6 + band(r.normal(size=n), 240, 1500) * 1.5 + band(r.normal(size=n), 1500, 7000) * 0.6) * e
+    return wide(one, (7781, 7782))
+
+
+def hop75(secs=2.6, at=0.04, air=0.44):
+    """Two huge feet come out of the mud together, and go back in 0.44 s later."""
+    r = np.random.default_rng(7791)
+    x = np.zeros(int(SR * (secs + 2)))
+    m = int(SR * 0.26)
+    q = np.linspace(0, 1, m)
+    put(x, band(r.normal(size=m), 160, 900) * np.sin(np.pi * q ** 0.5) * 2.4, at, 0.7)
+    put(x, _bubbles(r, 0.35, 40, 160, 520), at, 0.6)
+    for d, g in ((0.0, 1.0), (0.035, 0.8)):
+        put(x, _don75(r, g, 41.0, 1.3), at + air + d, 1.3)
+        k = int(SR * 0.9)
+        z = np.arange(k) / SR
+        put(x, (band(r.normal(size=k), 300, 1800) * 2.4 + band(r.normal(size=k), 1800, 7000) * 0.9) * np.exp(-z * 6) * np.minimum(1, z / 0.012), at + air + d, 0.9)
+    for d in r.uniform(at + air + 0.2, secs - 0.4, 26):
+        put(x, _drop(int(d * 911), r.uniform(700, 2200), 0.3), d, 0.35 * r.uniform(0.1, 1))
+    return inside(x[:int(SR * secs)], 1.2, 3600, 0.20, 7792)
+
+
+def step75(secs=2.0, at=0.30):
+    """One step: the heel comes up out of the mud and the whole thing comes down again, at 0.30."""
+    r = np.random.default_rng(7796)
+    x = np.zeros(int(SR * (secs + 2)))
+    m = int(SR * 0.28)
+    put(x, band(r.normal(size=m), 120, 700) * np.sin(np.pi * np.linspace(0, 1, m) ** 1.4) * 2.2, 0.0, 0.6)
+    put(x, _don75(r, 1.0, 37.0, 1.4), at, 1.4)
+    k = int(SR * 0.8)
+    z = np.arange(k) / SR
+    put(x, (band(r.normal(size=k), 220, 1500) * 2.6 + band(r.normal(size=k), 1500, 6000) * 0.7) * np.exp(-z * 6.5) * np.minimum(1, z / 0.015), at, 0.9)
+    return inside(x[:int(SR * secs)], 1.2, 2800, 0.20, 7797)
+
+
+def tremble75(secs=6.03):
+    """It is shaking: water that shivers, like a bowl on a table when a train goes by."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        k = 0.55 + 0.45 * np.sin(2 * np.pi * 10.2 * v + 0.8 * np.sin(2 * np.pi * 0.9 * v))
+        x = band(r.normal(size=n), 60, 260) * k ** 2 * 1.9 + band(r.normal(size=n), 1100, 4200) * k ** 3 * 0.55
+        for at in np.arange(0.05, secs - 0.2, 0.098):
+            put(x, _drop(int(at * 1000), r.uniform(900, 1700), 0.4), at, 0.10 * r.uniform(0.2, 1))
+        return x[:n]
+    return loop(wide(one, (7801, 7802)), 0.5)
+
+
+def other75(secs=1.6, at=0.02):
+    """A knock from the other side. Knuckles, a lot of water in between."""
+    r = np.random.default_rng(7811)
+    x = np.zeros(int(SR * (secs + 1)))
+    put(x, _don75(r, 1.0, 84.0, 0.7), at, 1.0)
+    put(x, modes([(196, 1.0, 20), (331, 0.6, 30), (512, 0.3, 42)], 0.4, 1.0, 0.2, 7812), at, 0.7)
+    m = int(SR * 0.7)
+    q = np.arange(m) / SR
+    put(x, band(r.normal(size=m), 700, 3000) * np.sin(2 * np.pi * 8 * q) ** 2 * np.exp(-q * 6) * 0.9, at + 0.02, 0.5)
+    return inside(x[:int(SR * secs)], 1.5, 1500, 0.34, 7813)
+
+
+def lampout75(secs=1.3, at=0.03):
+    """A street lamp a long way off: clack, and the hum lies down."""
+    r = np.random.default_rng(7821)
+    n = int(SR * (secs + 1))
+    x = np.zeros(n)
+    m = int(SR * 0.9)
+    q = np.arange(m) / SR
+    put(x, modes([(730, 1.0, 34), (1490, 0.7, 48), (2630, 0.35, 70)], 0.35, 1.0, 0.6, 7822), at, 1.0)
+    ph = 2 * np.pi * np.cumsum(100 * np.exp(-q * 1.1)) / SR
+    put(x, (np.sin(ph) + 0.7 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph)) * np.exp(-q * 5.5), at + 0.01, 0.55)
+    return inside(x[:int(SR * secs)], 1.6, 2600, 0.34, 7823)
+
+
+def buzz75(secs=8.03):
+    """Lamps on poles along a road, and a machine that sells cold tea to nobody."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        x = sum(a * np.sin(2 * np.pi * 100 * k * v + r.uniform(0, 6)) for k, a in ((1, 1.0), (2, 0.7), (3, 0.35), (4, 0.25), (6, 0.12))) * (0.92 + 0.08 * np.sin(2 * np.pi * 0.25 * v))
+        return x * 0.5 + band(r.normal(size=n), 90, 420) * 0.35
+    return loop(wide(one, (7831, 7832)), 0.5)
+
+
+def fall75(secs=2.8, at=0.02):
+    """A wall of water lets go. All of it, straight down. Then the road is only a road."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.interp(v, (0, at, at + 0.22, at + 0.42, at + 0.9, secs), (0, 0.10, 0.75, 1.0, 0.30, 0.0)) ** 1.2
+
+    def one(r):
+        x = (band(r.normal(size=n), 45, 260) * 2.6 + band(r.normal(size=n), 260, 1700) * 1.5 + band(r.normal(size=n), 1700, 7500) * 0.8) * e
+        put(x, _don75(r, 0.9, 44.0, 1.2), at + 0.34, 1.0)
+        for d in r.uniform(at + 0.7, secs - 0.3, 30):
+            put(x, _drop(int(d * 877), r.uniform(700, 2400), 0.3), d, 0.4 * r.uniform(0.1, 1))
+        return x[:n]
+    return wide(one, (7841, 7842))
+
+
+def dark75(secs=7.03):
+    """The other one. No breath, no feet. It sounds like wet paper that is being unrolled."""
+    def one(r):
+        n = int(SR * secs)
+        v = np.arange(n) / SR
+        g = 0.35 + 0.65 * np.clip(np.sin(2 * np.pi * v / 2.34 + r.uniform(0, 0.4)), 0, 1) ** 2
+        x = band(r.normal(size=n), 700, 3400) * g * 0.55 + band(r.normal(size=n), 34, 95) * 2.4
+        for at in r.uniform(0, secs - 0.1, 150):
+            m = int(SR * r.uniform(0.004, 0.016))
+            put(x, band(r.normal(size=m), 900, 5200) * np.hanning(m), at, r.uniform(0.2, 1.6) * np.interp(at, v, g))
+        return x[:n]
+    return loop(wide(one, (7851, 7852)), 0.5)
+
+
+def reach75(secs=2.4, top=1.55):
+    """It has seen that nobody is in the way any more. Loudest at 1.55."""
+    n = int(SR * secs)
+    v = np.arange(n) / SR
+    e = np.where(v < top, (np.minimum(v / top, 1)) ** 2.0, np.exp(-np.maximum(v - top, 0) * 40))
+
+    def one(r):
+        x = (band(r.normal(size=n), 34, 130) * 4.2 + band(r.normal(size=n), 800, 4200) * 0.8 * (0.6 + 0.4 * np.sin(2 * np.pi * (5 + 6 * v) * v))) * e
+        for at in np.sort(r.uniform(0.1, top, 70)):
+            m = int(SR * 0.012)
+            put(x, band(r.normal(size=m), 900, 5200) * np.hanning(m), at, 2.2 * (at / top) ** 2)
+        return x[:n]
+    return wide(one, (7861, 7862))
+
+
+def palms75(secs=8.03):
+    """Wet palms along the other side of a wall. Set down, drag, let go. Set down."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n + SR)
+        for i, at in enumerate(np.arange(0.10, secs - 0.9, 0.56)):
+            m = int(SR * 0.10)
+            q = np.arange(m) / SR
+            put(x, band(r.normal(size=m), 140, 1300) * np.exp(-q * 40) * 3.0, at, 0.9 if i % 2 else 0.7)
+            k = int(SR * 0.42)
+            z = np.linspace(0, 1, k)
+            f = r.uniform(330, 470) * (1 + 0.12 * np.sin(np.pi * z))
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            put(x, (0.10 * np.sin(ph) * (0.5 + 0.5 * np.sin(2 * np.pi * 31 * z * 0.42)) + band(r.normal(size=k), 500, 2600) * 0.45) * np.sin(np.pi * z) ** 1.2, at + 0.07, 0.8)
+        return x[:n]
+    return loop(wide(one, (7871, 7872)), 0.4)
+
+
+def field75(secs=12.03):
+    """Early morning on the rice fields: water finds its way from one field to the next, sparrows, two frogs that are still up."""
+    def one(r):
+        n = int(SR * secs)
+        x = 0.10 * band(r.normal(size=n), 700, 3600) + np.asarray(_sparrows(r, n, 16, 0.5), float)[:n] * 0.55
+        for at in r.uniform(0, secs - 0.3, 60):
+            put(x, _drop(int(at * 997), r.uniform(500, 1300), 0.3), at, 0.20 * r.uniform(0.2, 1))
+        for at0, hz in ((1.4, 1180), (6.7, 1050)):               # a tree frog
+            for j in range(9):
+                m = int(SR * 0.085)
+                q = np.arange(m) / SR
+                put(x, np.sin(2 * np.pi * hz * q) * (0.5 + 0.5 * np.sin(2 * np.pi * 62 * q)) * np.hanning(m), at0 + 0.19 * j, 0.10)
+        return x[:n]
+    return loop(wide(one, (7881, 7882)))
+
+
+def rice75(secs=1.0, at=0.06):
+    """A rice ball is set down on a leaf."""
+    r = np.random.default_rng(7891)
+    x = np.zeros(int(SR * (secs + 1)))
+    m = int(SR * 0.16)
+    q = np.arange(m) / SR
+    put(x, band(r.normal(size=m), 1200, 5200) * np.exp(-q * 30) * 1.2, at - 0.02, 0.6)
+    put(x, band(r.normal(size=m), 90, 480) * np.exp(-q * 42) * 4.0, at, 1.0)
+    return inside(x[:int(SR * secs)], 0.4, 3200, 0.12, 7892)
+
+
+TAMBOSET = dict(fue75=(fue75, 0.75), taiko75=(taiko75, 0.88), two75=(two75, 0.80), rain75=(rain75, 0.55), brolly75=(brolly75, 0.55), skin75=(skin75, 0.55), bump75=(bump75, 0.82), soft75=(soft75, 0.80), low75=(low75, 0.84), lean75=(lean75, 0.82), eyes75=(eyes75, 0.75), rush75=(rush75, 0.88), hop75=(hop75, 0.90), step75=(step75, 0.90),
+                tremble75=(tremble75, 0.60), other75=(other75, 0.86), lampout75=(lampout75, 0.80), buzz75=(buzz75, 0.45), fall75=(fall75, 0.88), dark75=(dark75, 0.65), reach75=(reach75, 0.88), palms75=(palms75, 0.65), field75=(field75, 0.50), rice75=(rice75, 0.70))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

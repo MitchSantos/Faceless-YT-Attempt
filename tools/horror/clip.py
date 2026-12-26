@@ -2,6 +2,7 @@
     python tools/horror/clip.py wolf [step] [t0 t1]      (parts can run side by side)
 Moving things are tested against the scenery (stems, statues, house, gate, rocks), each other, and the road."""
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
@@ -28,6 +29,8 @@ dg = bpy.context.evaluated_depsgraph_get()
 fam = lambda o: [o] + [x for c in o.children for x in fam(c)]    # noqa: E731
 if "movers" in m.EP:                                       # an episode can name its own moving things and what they may touch
     moving, free = m.EP["movers"](st)
+    if os.environ.get("CLIP_ALL"):                          # the whole set counts, whatever the episode asks to leave out (more false alarms, nothing missed)
+        free = tuple(q for q in os.environ["CLIP_ALL"].split(",") if q not in ("", "1")) or ("\0",)
     mine = {o.name for v in moving.values() for o in v} | {o.name for o in bpy.data.objects if o.name.startswith(free)}
 else:
     moving = {"wolf": [st.wolf.ob], "lantern": st.ch.parts, "tall": [o for o in fam(st.tall)[1:]]}
@@ -60,7 +63,10 @@ if "road" in bpy.data.objects:
     road = bpy.data.objects["road"]
     rm = road.evaluated_get(dg).to_mesh()
     rv = np.array([tuple(road.matrix_world @ x.co) for x in rm.vertices])
-print(len(solid), "solid things", flush=True)
+every = sum(1 for o in bpy.data.objects if o.type in ("MESH", "CURVE") and not o.name.startswith(SKIP) and o.name not in {q.name for v in moving.values() for q in v})
+print(len(solid), "solid things of", every, flush=True)
+if len(solid) < 0.6 * every:
+    print("WARNING: most of the set is left out of this test. Run it again with CLIP_ALL=1", flush=True)
 bad = {}
 for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st.n_frames, max(1, int(step * 24))):
     f = st.F[i]
