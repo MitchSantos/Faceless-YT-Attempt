@@ -218,7 +218,7 @@ def animate(st, f):
     def kid_off(q):
         q.hide()
         M.BC.legs(q, True)
-    away = dict(car=none, claw=none, home=off_, look=off_, shorel=off_, shorew=off_, road=off_, shed=none, rip=none, me=kid_off, dee=kid_off, mom=hide, walt=hide, cup=far, pour=none, paw=none, hump=none, torch=far, streak=hide,
+    away = dict(car=none, claw=none, home=lambda q: (off_(q), [setattr(o, "matrix_world", M.FAR) for o in q.fly]), look=off_, shorel=off_, shorew=off_, road=off_, shed=none, rip=none, me=kid_off, dee=kid_off, mom=hide, walt=hide, cup=far, pour=none, paw=none, hump=none, torch=far, streak=hide,
                 stars=lambda q: setattr(q, "hide_render", True), puf=hide)
     for k, q in st.got.items():
         away[k](q)

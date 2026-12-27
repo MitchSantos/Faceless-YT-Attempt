@@ -1777,6 +1777,26 @@ def bazyl(a):
     return grain(vignette(a + np.array([0.004, 0.005, 0.009]), 0.30), 0.022, 9)
 
 
+def huldra(a):
+    """EP91: an old school photograph from the edge of a forest. Moss in the shadows, cream in the light, everything a little pale except the green, a soft bloom at the windows, fine grain."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = 1 - (1 - np.clip(a, 0, 1)) * (1 - 0.24 * np.clip(glow, 0, 1) * np.array([1.00, 1.03, 0.84]))
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    gr = np.clip((a[..., 1:2] - np.maximum(a[..., 0:1], a[..., 2:3])) * 5.0, 0, 1)      # only the green keeps its strength
+    a = lum + (a - lum) * (0.86 + 0.30 * gr)
+    m = np.clip((lum - 0.07) * 1.8, 0, 1)
+    a = a * (np.array([0.86, 1.05, 0.98]) * (1 - m) + np.array([1.045, 1.005, 0.895]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.28 * np.clip(a - 0.75, 0, 1)
+    a = a + 0.38 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.007, 0.012, 0.006]), 0.34), 0.020, 9)
+
+
 def drivein(a):
     """EP90: slide film from a drive-in summer. Navy in the shadows, red that stays red, warm lamps with a red ring of light round them, coarse grain."""
     hot = np.clip(a - 0.62, 0, 1)
