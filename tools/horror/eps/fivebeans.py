@@ -923,7 +923,7 @@ def animate(st, f):
             b = ease(t, T("thought") + 1.15, T("thought") + 1.5)
             scr = 0.010 * S(13 * t)
             if q > 0.02:                                        # he scratches his beard
-                h0 = M._hold(AT(hx.x, hx.y, a_, z0, da.k), da.k, (0.085 + scr, -0.205, 1.265 + scr), (-0.42, 0.30, 0.86), (-0.35, 0.90, -0.30))
+                h0 = M._hold(AT(hx.x, hx.y, a_, z0, da.k), da.k, (0.080 + scr, -0.215, 1.330 + scr), (-0.42, 0.30, 0.86), (-0.35, 0.90, -0.30))
                 p = H_[1].translation.lerp(h0.translation, q) + P(0.10 * S(PI * q), -0.10 * S(PI * q), 0)
                 R = H_[1].to_quaternion().slerp(h0.to_quaternion(), q).to_matrix().to_4x4()
                 H_[1] = tr(p) @ R

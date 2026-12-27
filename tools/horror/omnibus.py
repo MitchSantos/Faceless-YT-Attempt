@@ -102,10 +102,10 @@ def fogmat(m):
         at[k] = a.outputs["Fac"]
     y, z = sx.outputs["Y"], sx.outputs["Z"]
     d = _math(N, L, "SQRT", _math(N, L, "ADD", _math(N, L, "MULTIPLY", y, y), _math(N, L, "MULTIPLY", _math(N, L, "MULTIPLY", z, z), 0.80)))
-    d = _math(N, L, "MULTIPLY_ADD", _math(N, L, "SUBTRACT", no.outputs["Fac"], 0.5), 0.045, d)
+    d = _math(N, L, "MULTIPLY_ADD", _math(N, L, "SUBTRACT", no.outputs["Fac"], 0.5), 0.026, d)
     ho = N("MapRange")
     ho.interpolation_type = "SMOOTHSTEP"
-    L(d, ho.inputs["Value"]), L(_math(N, L, "SUBTRACT", at["spot"], 0.008), ho.inputs["From Min"]), L(_math(N, L, "ADD", at["spot"], 0.012), ho.inputs["From Max"])
+    L(d, ho.inputs["Value"]), L(_math(N, L, "SUBTRACT", at["spot"], 0.013), ho.inputs["From Min"]), L(_math(N, L, "ADD", at["spot"], 0.019), ho.inputs["From Max"])
     hole = ho.outputs[0]                                        # 0 in the clear spot
     dr = N("MapRange")                                          # drops have run down from it
     dr.interpolation_type = "SMOOTHSTEP"
@@ -141,7 +141,7 @@ def fogmat(m):
     vl.outputs[0].default_value = 0.0
     m["_fogl"] = vl.outputs[0]
     L(_math(N, L, "MULTIPLY", lamp, vl.outputs[0]), el.inputs[1])
-    df.inputs[0].default_value = tl.inputs[0].default_value = (0.34, 0.36, 0.40, 1)
+    df.inputs[0].default_value = tl.inputs[0].default_value = (0.105, 0.130, 0.180, 1)
     mxd = N("MixShader")
     mxd.inputs[0].default_value = 0.5
     L(df.outputs[0], mxd.inputs[1]), L(tl.outputs[0], mxd.inputs[2])
@@ -233,7 +233,7 @@ def mats():
     m["om_dial"], q = V.emit("om_dial", (1.0, 0.60, 0.22), 0.5)
     m["om_heat"], q = V.emit("om_heat", (1.0, 0.36, 0.06), 0.8)
     m["_heat"] = q.inputs["Emission Strength"]
-    m["om_red"], q = V.emit("om_red", (1.0, 0.020, 0.012), 0.10)
+    m["om_red"], q = V.emit("om_red", (0.86, 0.010, 0.008), 0.05)
     q.inputs["Base Color"].default_value, q.inputs["Roughness"].default_value = (0.560, 0.012, 0.010, 1), 0.30
     m["_red"] = q.inputs["Emission Strength"]
     m["om_redl"], q = V.emit("om_redl", (1.0, 0.030, 0.018), 0.0)
@@ -253,6 +253,12 @@ def mats():
     m["om_print"] = n("om_print", (0.170, 0.215, 0.330), 0.95, (0.140, 0.180, 0.290), 22, 0.3)
     m["om_flake"] = n("om_flake", (0.800, 0.840, 0.900), 0.9)
     m["ri_flake"] = m["om_flake"]
+    for k, c, e in (("om_flake", (0.52, 0.64, 0.90), 0.30), ("mbr0", (0.10, 0.15, 0.30), 0.075), ("mbr1", (0.10, 0.16, 0.30), 0.085), ("mbr2", (0.11, 0.15, 0.30), 0.065), ("mstone", (0.12, 0.17, 0.30), 0.10), ("mstone2", (0.12, 0.17, 0.30), 0.10), ("mcorn", (0.12, 0.17, 0.30), 0.10), ("mframe", (0.12, 0.17, 0.30), 0.10)):
+        if k in m:                                              # a night in town is never quite black
+            for q in m[k].node_tree.nodes:
+                if q.type == "BSDF_PRINCIPLED":
+                    q.inputs["Emission Color"].default_value, q.inputs["Emission Strength"].default_value = (*c, 1), e
+    m["_win"].inputs["Emission Strength"].default_value = 1.15
     m["om_lamp"], q = V.emit("om_lamp", (0.74, 0.85, 1.0), 6.0)
     m["_lamp"] = q.inputs["Emission Strength"]
     m["om_sgn"] = n("om_sgn", (0.480, 0.500, 0.500), 0.5)
@@ -265,7 +271,7 @@ def mats():
         m["om_" + k] = n("om_" + k, a, 0.95, tuple(q * 0.78 for q in a), 220, 0.35)
     m["om_leath"] = n("om_leath", (0.095, 0.052, 0.028), 0.5, (0.070, 0.038, 0.020), 26, 0.2)
     m["om_ivory"] = n("om_ivory", (0.520, 0.480, 0.400), 0.45)
-    m["om_tin"] = BI._metal(n("om_tin", (0.420, 0.480, 0.520), 0.36, (0.360, 0.420, 0.460), 22, 0.1), 1.0)
+    m["om_tin"] = BI._metal(n("om_tin", (0.420, 0.500, 0.560), 0.42, (0.350, 0.430, 0.490), 22, 0.1), 0.35)
     m["ti_oat"] = m["om_ivory"]
     return m
 
@@ -412,6 +418,9 @@ class Seats:
             if j != self.k[i]:
                 self.k[i] = j
                 self.c[i].data, self.b[i].data = self.cu[j], self.ba[j]
+            z = 0.20 * max(0.0, -v)                             # it hops off its board
+            if abs(self.c[i].location.z - (FL + ZT - 0.115 + z)) > 1e-6:
+                self.c[i].location.z = FL + ZT - 0.115 + z
 
 
 class Bus:
@@ -681,7 +690,7 @@ class Bus:
         if self.dust.get("wipe") != wipe:
             self.dust["wipe"] = float(wipe)
             self.dust.update_tag()
-        self.m["_red"].default_value, self.m["_redl"].default_value, self.rl.data.energy = 0.10 + 1.6 * lit, 4.2 * lit, 5.0 * lit
+        self.m["_red"].default_value, self.m["_redl"].default_value, self.rl.data.energy = 0.05 + 0.85 * lit, 4.2 * lit, 5.0 * lit
 
 
 # ---------------------------------------------------------------- the street
@@ -756,12 +765,12 @@ class Street:
         bx("om_stt", (0, 0, 1.55), (0.30, 0.025, 0.42), m["om_teal"], e, 0.01), bx("om_stt", (0, 0, 1.55), (0.25, 0.031, 0.37), m["om_sgn"], e, 0.004)
         CN.heap("om_scap", m["om_snow"], w, (STOP.x, STOP.y, STOP.z + 2.735), (0.16, 0.055, 0.050), 1.0)
         # a bench against the wall side
-        e = H.empty("om_ben", r, (-3.35, -8.2, WALK))
+        e = H.empty("om_ben", r, (-3.95, -11.3, WALK))
         for i in range(4):
             bx("om_bpl", (-0.17 + 0.115 * i, 0, 0.44), (0.095, 1.55, 0.035), m["bz_wood"], e, 0.006)
         for s in (-1, 1):
             bx("om_ble", (0, s * 0.62, 0.21), (0.42, 0.05, 0.42), m["miron"], e, 0.01)
-        CN.heap("om_bca", m["om_snow"], w, (-3.35, -8.2, WALK + 0.455), (0.26, 0.80, 0.105), 4.0)
+        CN.heap("om_bca", m["om_snow"], w, (-3.95, -11.3, WALK + 0.455), (0.26, 0.80, 0.105), 4.0)
         # snow on the roof of the bus (it belongs to the bus)
         rows = []
         for y in np.linspace(YF + 0.25, YR - 0.25, 40):
@@ -879,6 +888,9 @@ class Folk:
     def __init__(self, m, n=26):
         z = np.load(FOLKF)
         look_ = {q.name.split(".")[0]: q for q in m.values() if isinstance(q, bpy.types.Material)}
+        for k, c in (("omf1", (0.470, 0.280, 0.200)), ("omf2", (0.230, 0.130, 0.085)), ("omf7", (0.500, 0.310, 0.225))):
+            look_[k + "_skin"] = D.mat(k + "_skn", c, 0.5, tuple(0.82 * q for q in c), 26, 0.06)
+        look_["fu_jeand"], look_["fu_bark"] = D.mat("om_jeand", (0.050, 0.075, 0.120), 0.95, (0.036, 0.054, 0.090), 240, 0.35), D.mat("om_bark", (0.120, 0.082, 0.052), 0.95, (0.070, 0.048, 0.032), 22, 0.7)
         nm = [str(q) for q in z["names"]]
         self.z = []
         q = random.Random(8)
