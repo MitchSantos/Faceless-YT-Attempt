@@ -88,6 +88,11 @@ def shot(T, t):
     return next(((n, T(a), T(b)) for a, b, n in SHOTS if T(a) <= t < T(b)))
 
 
+def coming(T, t):
+    """How far behind the doorstep Mom still is: the door has to swing past her first."""
+    return 0.85 * (1 - ease(t, T("m1") - 0.10, T("m1") + 1.10))
+
+
 def size(T, t):
     """How big he is: a lie makes him grow, the truth makes him shrink."""
     s = 1.0
@@ -212,6 +217,7 @@ def animate(st, f):
         need("orch").set(True, hero=not taken)
     if lane:
         need("lane").set(True)
+        st.got["lane"].gaps.hide_render = w not in ("wall1", "wall2")
         need("glow").set(cam, 1.0, 90 if w not in ("wall1", "wall2") else 30, t)
     if front or table:
         h_ = need("haus")
@@ -451,7 +457,9 @@ def animate(st, f):
         fill(st, 0, L_(0.3, 0.2, 0.2), L_(0, -0.15, -0.3), 0.2, 0.8, warm), fill(st, 1, (HX - 2.0, -3.0, 2.8), (HX, 0, 1.4), 1.0, 60, ice)
         if t > T("m1") - 0.9:
             mo = need("mom")
-            mo.pose(tr((HX - 0.04, 0.72, FL)), dict(smile=0.2, lids=0.9 * blink))
+            mo.pose(tr((HX - 0.04, 0.72 + coming(T, t), FL)), dict(smile=0.2, lids=0.9 * blink))
+            e_ = mo.eye.copy()
+            fill(st, 2, e_ + V3((0.65, -1.05, -0.10)), e_, 0.6, 14 * ease(t, T("m1") - 0.62, T("m1") - 0.20), warm)
     # ------------------------------------------------ Mom at the door
     if w in ("ask2", "fine", "ohboy", "under", "truth", "know"):
         mo = need("mom")
@@ -469,7 +477,12 @@ def animate(st, f):
             fc.update(smile=0.3, yaw=0.0)
         fc["nod"] += 0.17
         fc.setdefault("gaze", (0, -7))
-        mo.pose(tr((HX - 0.04, 0.72, FL)), fc, hands=(None, None))
+        go = coming(T, t)
+        if go > 0:                                              # she comes to the door
+            n_ = ease(t, T("m1") - 0.10, T("m1") + 0.10) * (1 - ease(t, T("m1") + 0.72, T("m1") + 1.08))
+            sd = M.BT.stride(0.85 - go, 1.0, long=0.55)         # small steps, under the apron
+            kw = dict(drop=0.0, lean=0.3 * sd["lean"] * n_, twist=sd["twist"] * n_, feet=[(x, 0.55 * y * n_, 0.12 * z * n_, 0.2 * r * n_) for x, y, z, r in sd["feet"]])
+        mo.pose(tr((HX - 0.04, 0.72 + go, FL)), fc, hands=(None, None), **kw)
         e_ = mo.eye.copy()
         if w == "know":
             mo.hide()

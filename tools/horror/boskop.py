@@ -540,12 +540,16 @@ class Lane:
         pls, tbs = ("pl0", "pl4", "pl2", "pl1", "pl3"), ("tb0", "tb1", "tb0")
         for s in (-1, 1):
             y, k = -11.0, 0
+            gap = [] if s < 0 else gap
             while y < 40:
                 wd = q.choice((3.9, 4.4, 4.7))
                 M = tr((-2.95, y, 0)) @ rot(PI / 2, 4, "Z") if s < 0 else tr((2.95, y + wd, 0)) @ rot(-PI / 2, 4, "Z")
                 HA.gable(r, m, M, wd, 1 + (k + (s > 0)) % 2, pls[(k * 2 + (s > 0)) % 5], tbs[(k + (s > 0)) % 3], 21 + k * 7 + (s > 0) * 3, -9 if s < 0 and 1.0 < y + wd and y < 10.5 else k % 2, ((1, 1),) if (k + (s > 0)) % 4 == 1 else (), 5.0)
+                if s < 0:
+                    gap.append((tr((-3.06, y + wd + 0.06, 2.9)), (0.14, 0.135, 5.8)))
                 y += wd + 0.12
                 k += 1
+        self.gaps = BZ.boxes("ln_gap", gap, m["tb0"], r)       # no sky between the houses where our shadows walk
         self.lit = [SO.lamppost(r, m, p) for p in self.LAMPS]
         self.church = CN.steeple(dict(m, lamp=m["dimw"], snowt=m["tile"]), r, -3.0, 62.0, -2.0)
         self.obs = [o for o in bpy.data.objects if o not in n0 and o.type != "EMPTY"]
