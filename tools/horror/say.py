@@ -76,6 +76,11 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "biskid2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.84)),   # the same, very relieved
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
     "nina2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.52, speed=0.98)),   # the same girl, from the other side of the door
+    "hush94": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.46, similarity_boost=0.8, style=0.12, speed=0.78)),  # EP94: a whisper on the telephone that could be anybody
+    "kid94w": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.35, speed=0.84)),  # EP94: the same whisper, now you know how old it is
+    "kid94": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.36, similarity_boost=0.8, style=0.40, speed=0.94)),   # EP94: six, over a mug, not sorry
+    "op94": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.44, similarity_boost=0.8, style=0.35, speed=0.98)),    # EP94: the operator, chewing gum
+    "mom94": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=1.00)),   # EP94: their real mother, from a phone booth
     "wap93s": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.34, similarity_boost=0.8, style=0.52, speed=0.92)),  # EP93: a very polite gentleman the size of a bottle
     "wap93b": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.50, similarity_boost=0.8, style=0.30, speed=0.84)),  # EP93: the same gentleman, as tall as the church
     "unc92": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.56, similarity_boost=0.8, style=0.16, speed=0.84)),  # EP92: my uncle, who has drummed for this street for thirty years and does not raise his voice
@@ -222,6 +227,11 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "mehri2": "highpass=f=120,aecho=0.9:0.28:13|29:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.9,alimiter=limit=0.8:level=0",
     "biskid": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mom90": "highpass=f=120,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:13|29:0.10|0.05,volume=2.6,alimiter=limit=0.8:level=0",
+    "hush94": "highpass=f=200,afftfilt=real='hypot(re,im)*cos((random(0)*2-1)*2*3.14)':imag='hypot(re,im)*sin((random(1)*2-1)*2*3.14)':win_size=512:overlap=0.75,highpass=f=420,lowpass=f=3600,treble=g=5:f=2200,acompressor=threshold=0.06:ratio=4,aecho=0.9:0.25:7|15:0.16|0.10,volume=11.5,alimiter=limit=0.8:level=0",
+    "kid94w": "asetrate=44100*1.17,aresample=44100,atempo=0.90,asplit[a][b];[a]afftfilt=real='hypot(re,im)*cos((random(0)*2-1)*2*3.14)':imag='hypot(re,im)*sin((random(1)*2-1)*2*3.14)':win_size=512:overlap=0.75,volume=1.5[w];[b]volume=0.34[v];[w][v]amix=inputs=2:normalize=0,volume=0.24,highpass=f=400,lowpass=f=3800,treble=g=4:f=2400,acompressor=threshold=0.06:ratio=4,volume=5.0,alimiter=limit=0.8:level=0",
+    "kid94": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=180,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.15,alimiter=limit=0.8:level=0",
+    "op94": "highpass=f=420,lowpass=f=3300,treble=g=3:f=1800,acompressor=threshold=0.08:ratio=4,volume=2.1,alimiter=limit=0.8:level=0",
+    "mom94": "highpass=f=380,lowpass=f=3500,treble=g=3:f=1900,acompressor=threshold=0.08:ratio=4,volume=2.0,alimiter=limit=0.8:level=0",
     "wap93s": "asetrate=44100*1.42,aresample=44100,atempo=0.80,highpass=f=300,treble=g=2:f=4200,aecho=0.85:0.3:11|23:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=4.4,alimiter=limit=0.8:level=0",
     "wap93b": "asetrate=44100*0.68,aresample=44100,atempo=1.32,highpass=f=48,bass=g=5:f=120,aecho=0.9:0.45:110|260|470:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=4.6,alimiter=limit=0.8:level=0",
     "unc92": "highpass=f=80,bass=g=1.5:f=150,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.18:19|41:0.09|0.05,volume=4.6,alimiter=limit=0.8:level=0",

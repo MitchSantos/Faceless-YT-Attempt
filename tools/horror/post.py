@@ -1797,6 +1797,27 @@ def huldra(a):
     return grain(vignette(a + np.array([0.007, 0.012, 0.006]), 0.34), 0.020, 9)
 
 
+def aspen(a):
+    """EP94: a holiday slide from 1974. Honey and rust where the lamp is, teal in the shadows, blue snow, blacks a little milky, soft light round everything that shines; yellow stays loud."""
+    hot = np.clip(a - 0.56, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.34 * glow * np.array([1.08, 0.82, 0.55])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    yel = np.clip(np.minimum(a[..., 0:1], 1.35 * a[..., 1:2]) - 1.15 * a[..., 2:3] - 0.10, 0, 1)
+    a = lum + (a - lum) * (0.80 + 0.55 * np.clip(yel * 2.2, 0, 1))
+    m = np.clip((lum - 0.10) * 1.6, 0, 1)
+    a = a * (np.array([0.86, 1.02, 1.12]) * (1 - m) + np.array([1.04, 1.00, 0.90]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.26 * np.clip(a - 0.78, 0, 1)
+    a = a + 0.24 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a * 0.975 + np.array([0.020, 0.022, 0.026]), 0.24), 0.024, 9)
+
+
 def vlaams(a):
     """EP93: an old Flemish panel. Umber and amber where the lamps are, deep teal in the dusk, varnish over everything, soft edges round the lights; orange stays loud."""
     hot = np.clip(a - 0.58, 0, 1)
