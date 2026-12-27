@@ -1330,3 +1330,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "Last night, it snowed again." Every roof in town has footprints.
 - **Colour rule:** terracotta red is the thing on our roof and nothing else.
 - **Comment question:** What do you think is lying on our roof?
+
+## 97 Our Beanstalk Is Growing Down. Something Is Climbing Up (story card, decision)
+
+- **Folklore:** Jack and the Beanstalk, from the other end. The English tale was first printed in 1734 as "The Story of Jack Spriggins and the Enchanted Bean", became famous with Tabart in 1807 and is mostly told today as Joseph Jacobs wrote it down in 1890. With it a nod to the Green Children of Woolpit in Suffolk: two chronicles from around 1189 and 1220 tell of two children with green skin who were found by a pit, ate nothing but raw beans, and came from a land where the sun never shone. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Jack_and_the_Beanstalk, https://surlalunefairytales.com/h-r/jack-beanstalk/jack-beanstalk-history.html, https://sites.pitt.edu/~dash/type0328jack.html, https://en.wikipedia.org/wiki/Green_children_of_Woolpit, https://www.thecollector.com/green-children-woolpit-mystery/, https://www.historic-uk.com/CultureUK/The-Green-Children-of-Woolpit/
+- **Ours:** the beanstalk grows down, and for the people underneath we are the giants. Gold is Dad's watch, the hen is our hen, the harp that sings by itself is Grandma's radio. They have an axe as well. In the end the sky has a hole, and somebody up there has planted beans too.
+- **Handled with care:** the little ones are ordinary round-eared people, no elves, no goblin noses, no leprechauns; they are frightened thieves, not strangers to be afraid of. What the chronicle says about the death of the boy is left out. No film or picture book is copied.
+- **No gore:** nobody is hurt. Behind the wrong answers there are string, a hooray, and an axe heard from above.
+- **Hook:** a green stalk grows out of the ground, bends over, and goes down into a hole in the lawn.
+- **Choice 1:** WHAT DO YOU DO? Grab it (wrong: it screams for help, and help comes: "We caught one!") / don't move.
+- **Choice 2:** WHAT DO YOU DO? Go after Dad (wrong: the axe) / call him back.
+- **Fair clues:** five beans; the watch, the hen, the radio, in the order of the tale; the old book on the blanket; the glow in the hole; "That's what giants do."
+- **The turn:** "Dad! What happens to the giant?" He stops. He thinks about it.
+- **The end:** a very long fall, a thump, and a very small cheer. Down there our watch is the sun. We fill in the hole.
+- **The loop:** "But this morning, the sun didn't come up. So I looked up." / "There's a beanstalk in our garden. It's growing down."
+- **Colour rule:** green is theirs. Gold is what they want. Nothing else of ours is green or gold.
+- **Comment question:** Who do you think planted the one from the sky?
