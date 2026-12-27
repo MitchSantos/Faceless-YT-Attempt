@@ -14785,11 +14785,285 @@ SOAPSET95 = dict(glass95=(glass95, 0.80), low95=(low95, 0.80), kit95=(kit95, 0.6
                  choc95=(choc95, 0.80), lens95=(lens95, 0.90), open95=(open95, 0.88), slam95=(slam95, 0.92), melt95=(melt95, 0.78), dot95=(dot95, 0.78), bar95=(bar95, 0.76), lather95=(lather95, 0.70), hands95=(hands95, 0.82), drip95=(drip95, 0.70))
 
 
+# ---------------------------------------------------------------- EP96: every roof has footprints, except ours
+B96 = 0.50
+# (beat, length, midi, force): eight bars of four, a clarinet on its toes
+TUNE96 = [(0, .45, 69, .8), (1, .45, 72, .6), (1.5, .45, 71, .5), (2, .45, 69, .7), (3, .45, 64, .6), (4, .45, 68, .8), (5, .45, 71, .6), (5.5, .45, 69, .5), (6, 1.5, 68, .7),
+          (8, .45, 69, .8), (9, .45, 72, .6), (9.5, .45, 74, .5), (10, .45, 76, .8), (11, .45, 72, .6), (12, .45, 71, .7), (12.5, .45, 72, .5), (13, .45, 71, .6), (14, 1.6, 68, .8),
+          (16, .45, 65, .8), (17, .45, 69, .6), (17.5, .45, 72, .5), (18, .45, 77, .8), (19, .45, 76, .6), (20, .45, 74, .7), (21, .45, 72, .6), (21.5, .45, 71, .5), (22, 1.5, 72, .7),
+          (24, .45, 71, .7), (25, .45, 68, .6), (25.5, .45, 71, .5), (26, .45, 74, .7), (27, .45, 71, .6), (28, 2.6, 69, .8)]
+BASS96 = [(45, 52, 57), (40, 52, 56), (45, 52, 57), (40, 50, 56), (41, 53, 57), (43, 50, 55), (40, 50, 56), (45, 52, 57)]
+
+
+def _clar96(midi, secs, force, seed, dark=1.0):
+    """A clarinet in its low register: only the odd partials, a soft tongue, a little air."""
+    r = np.random.default_rng(seed)
+    n = int(SR * (secs + 0.10))
+    t = np.arange(n) / SR
+    f = 440 * 2 ** ((midi - 69) / 12) * (1 - 0.010 * np.exp(-t * 34)) * (1 + 0.0022 * np.sin(2 * PI * 4.9 * t + r.uniform(0, 6)) * np.minimum(1, t / 0.4))
+    ph = 2 * PI * np.cumsum(f) / SR
+    a = np.minimum(1, t / 0.022) ** 1.3 * np.minimum(1, np.maximum(0, secs - t) / 0.075) ** 1.2 * (0.72 + 0.28 * np.exp(-t * 7))
+    x = sum(g * a ** (0.7 + 0.12 * k) * np.sin(k * ph + 0.3 * k) for k, g in ((1, 1.0), (2, 0.05), (3, 0.42), (5, 0.20 * dark), (7, 0.11 * dark), (9, 0.05 * dark)))
+    return (x * a ** 0.4 + 0.05 * band(r.normal(size=n), 1200, 5200) * a) * force
+
+
+def tune96(secs=16.6):
+    """Eight bars of 2.0 s from 0.02: the clarinet walks on its toes, a plucked bass steps in between."""
+    n = int(SR * secs)
+    x, z = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    for i, (a, d, k, g) in enumerate(TUNE96):
+        put(x, _clar96(k, d * B96, g, 21600 + i), 0.02 + a * B96, 0.26)
+    for i, (b, *c) in enumerate(BASS96):
+        put(z, _pizz78(b, 0.9, 21640 + i), 0.02 + 4 * i * B96, 0.34), put(z, _pizz78(c[0], 0.6, 21650 + i), 0.02 + (4 * i + 2) * B96, 0.24)
+        for q in (1, 3):
+            for j, m in enumerate(c[1:] + [c[0] + 12]):
+                put(z, _pizz78(m, 0.4, 21660 + 4 * i + j + 40 * q), 0.02 + (4 * i + q) * B96 + 0.010 * j, 0.10)
+    return room(x[:n] + z[:n], 1.1, 4600, 0.36, 21800)[:n]
+
+
+def low96(secs=16.8):
+    """The same under the snow: four bars of 4.0 s from 0.02. A bass clarinet, a bow, now and then one pluck."""
+    n = int(SR * secs)
+    x = np.zeros(n + 8 * SR)
+    for i, (a, d, k, g) in enumerate(((0, 3.4, 45, .8), (2.0, 1.2, 52, .4), (4, 3.4, 44, .8), (6.4, 1.0, 50, .4), (8, 3.4, 41, .8), (10.0, 1.2, 48, .4), (12, 2.0, 40, .8), (14.0, 1.9, 46, .7))):
+        put(x, _clar96(k, d, g, 21810 + i, 0.55), 0.02 + a, 0.32)
+    for i, b in enumerate((33, 32, 29, 28)):
+        put(x, _bow91(b + 12, 3.9, 0.6, 21820 + i, 1.4), 0.02 + 4 * i, 0.15), put(x, _pizz78(b + 12, 0.9, 21830 + i), 0.02 + 4 * i, 0.30), put(x, _pizz78(b + 25, 0.35, 21840 + i), 3.02 + 4 * i, 0.16)
+    return room(x[:n], 1.8, 2800, 0.48, 21850)[:n]
+
+
+def still96(secs=14.0):
+    """A town under new snow, at night: a very thin wind, far off the sea, a tick of frost."""
+    def f(r):
+        n = int(SR * (secs + 1))
+        g = _gust(r, n, 0.15)
+        x = 0.20 * band(r.normal(size=n), 180, 620) * g + 0.045 * band(r.normal(size=n), 900, 2400) * g ** 2 + 0.16 * band(r.normal(size=n), 50, 160) * (0.6 + 0.4 * np.sin(2 * PI * np.arange(n) / SR / 7.0))
+        for at in r.uniform(0, secs + 0.6, 9):
+            put(x, modes([(r.uniform(2600, 5200), 1.0, 90), (r.uniform(700, 1300), 0.5, 60)], 0.08, r.uniform(0.05, 0.22), 0.4, int(r.integers(1 << 30))), at, 0.4)
+        return x
+    return loop(wide(f, (21860, 21861)), 1.0)
+
+
+def dawn96(secs=13.0):
+    """The morning after: everything muffled, two gulls a long way off, someone's shovel."""
+    def f(r):
+        n = int(SR * (secs + 1))
+        x = 0.16 * band(r.normal(size=n), 120, 520) * _gust(r, n, 0.35) + 0.030 * band(r.normal(size=n), 1200, 3600)
+        return x
+    y = loop(wide(f, (21862, 21863)), 1.0)
+    r = np.random.default_rng(21864)
+    z = np.zeros(len(y))
+    for at, f0, g in ((2.1, 1250, .8), (2.62, 1190, .7), (3.05, 1130, .5), (8.4, 1400, .5), (8.8, 1330, .45)):
+        q = int(SR * 0.34)
+        t = np.arange(q) / SR
+        w = f0 * (1 + 0.30 * np.sin(PI * np.minimum(1, t / 0.30)) ** 2)
+        ph = 2 * PI * np.cumsum(w) / SR
+        put(z, (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * np.sin(PI * np.minimum(1, t / 0.33)) ** 1.2, at, 0.040 * g)
+    for at in (5.2, 6.35, 10.3, 11.5):
+        put(z, band(r.normal(size=int(SR * 0.42)), 700, 3000) * np.sin(PI * np.linspace(0, 1, int(SR * 0.42))) ** 0.7, at, 0.030), put(z, _iron(r, 0.3, 0.3, 1.2), at + 0.30, 0.018)
+    y[:, 0] += z * 0.9
+    y[:, 1] += np.roll(z, 300) * 0.7
+    return y
+
+
+def breath96(secs=5.6):
+    """Something as big as a house sleeps: out from 0.0 s, a rest, in from 3.1 s. One loop is one breath."""
+    r = np.random.default_rng(21865)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    out = np.interp(t, (0, .25, .9, 2.2, 2.7, 5.6), (0, .8, 1, .25, 0, 0))
+    inn = np.interp(t, (0, 3.1, 3.8, 4.8, 5.3, 5.6), (0, 0, .6, .75, .1, 0))
+    x = 0.8 * band(r.normal(size=n), 70, 420) * out + 0.30 * band(r.normal(size=n), 420, 1500) * out ** 2
+    x += 0.5 * band(r.normal(size=n), 110, 640) * inn + 0.16 * band(r.normal(size=n), 700, 2100) * inn ** 2
+    w = 2 * PI * np.cumsum(23 + 3 * np.sin(2 * PI * t / secs)) / SR
+    x += 0.55 * band(np.maximum(0, np.sin(w)) ** 6, 45, 420) * out * 1.2          # it rumbles a little
+    y = np.stack([x, np.roll(x, 420)], 1)
+    k = int(SR * 0.02)
+    y[:k] *= np.linspace(0, 1, k)[:, None]
+    y[-k:] *= np.linspace(1, 0, k)[:, None]
+    return y
+
+
+def hoof96(secs=0.4):
+    """One small hoof goes into deep snow, on tiptoe. At 0.03 s."""
+    r = np.random.default_rng(21866)
+    x = np.zeros(int(SR * secs))
+    put(x, _crust(r, 0.8, 0.22), 0.03, 0.8), put(x, _thud(r, 0.5, 0.25), 0.035, 3.0), put(x, modes([(410, 1.0, 60), (900, 0.4, 80)], 0.12, 0.5, 0.4, 21867), 0.03, 0.35)
+    return inside(x, 0.4, 3800, 0.22, 21868)
+
+
+def slate96(secs=0.45):
+    """The same on a roof: under the snow there are slates. At 0.03 s."""
+    r = np.random.default_rng(21869)
+    x = np.zeros(int(SR * secs))
+    put(x, _crust(r, 0.6, 0.18), 0.03, 0.6), put(x, modes([(1240, 1.0, 48), (2150, 0.7, 60), (3380, 0.4, 80), (300, 0.6, 34)], 0.25, 0.8, 0.5, 21870), 0.034, 0.6), put(x, _thud(r, 0.4, 0.3), 0.03, 2.4)
+    return inside(x, 0.5, 4200, 0.35, 21871)
+
+
+def boots96(secs=0.5):
+    """A child's boot in new snow. At 0.03 s."""
+    r = np.random.default_rng(21872)
+    x = np.zeros(int(SR * secs))
+    put(x, _crust(r, 1.0, 0.36), 0.03, 0.9), put(x, _creak(r, 0.10, 620), 0.07, 0.22), put(x, _thud(r, 0.5, 0.3), 0.03, 2.6)
+    return inside(x, 0.4, 4200, 0.2, 21873)
+
+
+def powder96(secs=1.3):
+    """Snow bursts up and comes down again. At 0.05 s."""
+    r = np.random.default_rng(21874)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 400, 4600) * np.interp(t, (0, .04, .07, .35, .75, 1.3), (0, 0, 1, .28, .22, 0)) * 0.6
+    put(x, _thud(r, 1.0, 0.45), 0.05, 6.0), put(x, _crust(r, 1.0, 0.3), 0.05, 0.7)
+    for at in r.uniform(0.45, 1.05, 34):
+        put(x, band(r.normal(size=380), 1200, 5600) * np.linspace(1, 0, 380) ** 2, at, r.uniform(0.03, 0.12))
+    return inside(x, 0.5, 4600, 0.28, 21875)
+
+
+def pipe96(secs=2.5):
+    """Something far too big goes through a drainpipe, politely. Out at 1.95 s."""
+    r = np.random.default_rng(21876)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for i, at in enumerate((0.05, 0.42, 0.80, 1.14, 1.42, 1.64, 1.80)):
+        put(x, _iron(r, 0.35 + 0.05 * i, 0.4, 0.8 + 0.09 * i), at, 0.35), put(x, _squash(r, 0.24, 0.6), at + 0.05, 0.40)
+        put(x, _slip95(r, 0.20, 190 + 30 * i, 260 + 44 * i, 0.7, 26), at + 0.06, 0.40)
+    y = shaft(x, 0.85, 0.7, 2600, 21877)[:n] if False else inside(x, 0.7, 2600, 0.9, 21877)
+    z = np.zeros(n)
+    q = int(SR * 0.11)
+    t = np.arange(q) / SR
+    put(z, np.sin(2 * PI * (230 * t + 2600 * t * t)) * np.exp(-t * 26), 1.95, 0.9), put(z, _crust(r, 0.8, 0.25), 2.02, 0.5)
+    return y + inside(z, 0.5, 4200, 0.25, 21878)
+
+
+def hay96(secs=1.7):
+    """Into the haystack: straw closes behind it."""
+    r = np.random.default_rng(21879)
+    n = int(SR * secs)
+    x = _straws(r, secs, 210, 0.9)[:n] * np.interp(np.arange(n) / SR, (0, .08, .5, 1.1, 1.7), (0, 1, .9, .3, 0))
+    x += 0.35 * band(r.normal(size=n), 500, 3200) * np.interp(np.arange(n) / SR, (0, .06, .4, 1.0, 1.7), (0, 1, .5, .1, 0))
+    return inside(x, 0.4, 5200, 0.2, 21880)
+
+
+def hayout96(secs=1.5):
+    """And out at the back, all at once. At 0.05 s."""
+    r = np.random.default_rng(21881)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    x += _straws(r, secs, 260, 1.0)[:n] * np.interp(t, (0, .04, .07, .5, 1.5), (0, 0, 1, .35, .0)) + 0.6 * band(r.normal(size=n), 300, 3000) * np.interp(t, (0, .045, .06, .3, 1.5), (0, 0, 1, .12, 0))
+    put(x, _thud(r, 0.9, 0.4), 0.05, 5.0)
+    return inside(x, 0.4, 5200, 0.22, 21882)
+
+
+def straw96(secs=0.9):
+    """One last straw falls. The haystack is fine."""
+    r = np.random.default_rng(21883)
+    x = np.zeros(int(SR * secs))
+    for at, f in ((0.03, 2600), (0.11, 3300), (0.16, 2900)):
+        put(x, modes([(f, 1.0, 120), (f * 0.42, 0.5, 90)], 0.06, 0.7, 0.8, 21884 + int(at * 100)), at, 0.5)
+    return inside(x, 0.4, 5600, 0.3, 21900)
+
+
+def news96(secs=1.1):
+    """A newspaper is shaken open. The crack at 0.34 s."""
+    r = np.random.default_rng(21901)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.35 * band(r.normal(size=n), 900, 6500) * np.interp(t, (0, .1, .30, .36, .6, 1.1), (0, .4, .9, .6, .12, 0)) * (0.55 + 0.45 * np.sin(2 * PI * 17 * t))
+    put(x, band(r.normal(size=int(SR * 0.05)), 700, 7000) * np.exp(-np.arange(int(SR * 0.05)) / SR * 90), 0.34, 1.0), put(x, _thud(r, 0.4, 0.3), 0.34, 2.0)
+    return inside(x, 0.35, 6000, 0.18, 21902)
+
+
+def board96(secs=0.6):
+    """A finger taps the blackboard, twice. At 0.03 and 0.19 s."""
+    r = np.random.default_rng(21903)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 0.8, 1.25, 0.3), 0.03, 0.8), put(x, _wood(r, 0.65, 1.3, 0.3), 0.19, 0.7)
+    return inside(x, 0.6, 3800, 0.45, 21904)
+
+
+def press96(secs=1.9):
+    """A weight is moved from one foot to the other: snow gives way slowly, and complains. From 0.05 s."""
+    r = np.random.default_rng(21905)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    put(x, _creak(r, 0.9, 520), 0.05, 0.55), put(x, _creak(r, 0.7, 790), 0.16, 0.30)
+    for i in range(26):
+        put(x, _crust(r, r.uniform(0.2, 0.6), 0.10), 0.05 + 0.9 * (i / 26) ** 0.8, 0.35)
+    put(x, _thud(r, 0.8, 0.6), 0.05, 5.0)
+    return inside(x, 0.5, 3600, 0.28, 21906)
+
+
+def look96(secs=3.2):
+    """It does not look at me. It looks above me: one long note climbs out of the bass, whole at 1.1 s."""
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for i, (k, at, d, g) in enumerate(((40, .02, 3.0, .8), (46, .30, 2.7, .7), (52, .55, 2.4, .6), (58, .80, 2.2, .55), (64, 1.05, 1.9, .5), (65, 1.10, 1.8, .4))):
+        put(x, _clar96(k, d, g, 21907 + i, 0.6) * np.minimum(1, np.arange(int(SR * (d + 0.10))) / SR / 0.5), at, 0.24)
+    return room(x[:n], 1.5, 3000, 0.45, 21915)[:n]
+
+
+def lid96(secs=3.4):
+    """A lid as long as a window goes up under the tiles: they lean and click; it is open at 1.1 s; then nothing breathes."""
+    r = np.random.default_rng(21916)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.8 * band(r.normal(size=n), 45, 300) * np.interp(t, (0, .1, .9, 1.2, 3.4), (0, .5, 1, .1, 0))
+    for at in np.sort(0.08 + 1.05 * r.uniform(0, 1, 46) ** 0.8):
+        put(x, modes([(r.uniform(900, 1500), 1.0, 60), (r.uniform(1900, 2900), 0.6, 80), (r.uniform(320, 480), 0.4, 50)], 0.14, r.uniform(0.15, 0.7), 0.7, int(r.integers(1 << 30))), at, 0.32)
+    put(x, _lick88(r, 0.40, 90, 900, 1.2), 0.72, 1.3), put(x, _squash(r, 0.35, 0.9), 0.78, 0.5)
+    for i, k in enumerate((28, 35, 41, 47)):
+        put(x, _bow91(k + 12, 2.2, 0.8, 21917 + i, 0.9), 1.02, 0.20)
+    return room(x, 1.4, 3400, 0.42, 21925)[:n]
+
+
+def settle96(secs=2.8):
+    """The roof lies down again: tiles, one after the other, and one that is late (2.1 s)."""
+    r = np.random.default_rng(21926)
+    x = np.zeros(int(SR * secs))
+    for i, at in enumerate(np.concatenate([np.linspace(0.05, 1.1, 22) + r.uniform(-0.02, 0.02, 22), [2.1]])):
+        put(x, modes([(r.uniform(850, 1400), 1.0, 55), (r.uniform(1900, 2900), 0.6, 75), (380, 0.4, 50)], 0.16, r.uniform(0.3, 0.8), 0.7, 21930 + i), max(0.01, at), 0.4)
+    put(x, _wood(r, 0.8, 0.6, 0.5), 0.9, 0.7)
+    return inside(x, 0.6, 3800, 0.35, 21960)
+
+
+def eek96(secs=0.7):
+    """It has seen what it has seen: the smallest possible sound of fright. At 0.03 s."""
+    x = np.zeros(int(SR * secs))
+    put(x, _cry88(0.17, 760, 1500, 980, 21961, 0.35), 0.03, 0.9)
+    return inside(x, 0.5, 4600, 0.35, 21962)
+
+
+def warm96(secs=13.0):
+    """Our room in the evening: no wind at all, wood that ticks because it is warm."""
+    def f(r):
+        n = int(SR * (secs + 1))
+        x = 0.05 * band(r.normal(size=n), 90, 600) + 0.010 * band(r.normal(size=n), 1200, 4200)
+        for at in r.uniform(0, secs + 0.6, 7):
+            put(x, _wood(r, r.uniform(0.08, 0.22), r.uniform(1.0, 1.7), 0.3), at, 0.45)
+        return x
+    return loop(wide(f, (21963, 21964)), 1.0)
+
+
+def cap96(secs=0.6):
+    """Two fingers to the peak of a cap, and a satchel that swings. At 0.03 s."""
+    r = np.random.default_rng(21965)
+    x = np.zeros(int(SR * secs))
+    put(x, _wood(r, 0.35, 1.5, 0.3), 0.03, 0.5), put(x, band(np.random.default_rng(21966).normal(size=int(SR * 0.3)), 300, 1800) * np.sin(PI * np.linspace(0, 1, int(SR * 0.3))), 0.05, 0.25), put(x, _iron(r, 0.2, 0.3, 1.8), 0.22, 0.25)
+    return inside(x, 0.4, 4200, 0.2, 21967)
+
+
+RIMESET96 = dict(tune96=(tune96, 0.80), low96=(low96, 0.80), still96=(still96, 0.60), dawn96=(dawn96, 0.60), breath96=(breath96, 0.75), hoof96=(hoof96, 0.75), slate96=(slate96, 0.75), boots96=(boots96, 0.75), powder96=(powder96, 0.80),
+                 pipe96=(pipe96, 0.80), hay96=(hay96, 0.75), hayout96=(hayout96, 0.80), straw96=(straw96, 0.60), news96=(news96, 0.80), board96=(board96, 0.75), press96=(press96, 0.80), look96=(look96, 0.75), lid96=(lid96, 0.85),
+                 settle96=(settle96, 0.75), eek96=(eek96, 0.70), warm96=(warm96, 0.60), cap96=(cap96, 0.65))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

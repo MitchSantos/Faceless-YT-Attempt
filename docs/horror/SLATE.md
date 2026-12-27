@@ -1316,3 +1316,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "Hands? Would you let me in, please?"
 - **Colour rule:** white is hers. Red jam is ours.
 - **Comment question:** What is the last thing in your house you would want her to wash?
+
+## 96 Every Roof in Town Has Footprints. Except Ours (story card, told)
+
+- **Folklore:** the Devil's Footprints of Devon, England. After heavy snow in the night of February 8 to 9, 1855, people in many towns found one line of small hoof-like marks that was said to run straight over walls, roofs and haystacks and even through a drainpipe. The papers and the learned blamed badgers, an escaped kangaroo and hopping mice. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Devil%27s_Footprints, https://www.mentalfloss.com/history/mystery/ongoing-mystery-devils-footprints, https://www.discoveryuk.com/mysteries/the-mystery-of-the-devils-footprints/, https://skeptoid.com/episodes/31, https://mysteriousbritain.co.uk/?p=62
+- **Ours:** it walked on tiptoe because it was afraid; it stopped at our gate, went from one foot to the other and ran; our roof is the only one without snow and without prints, because it was taken; what lies there, with tiles for scales and a second drainpipe for a tail; the chimney we don't have.
+- **Handled with care:** the devil is not named in the film and only the description says what people called the prints. The walker has the laid-back ears of a hare, never horns. No joke about church people (in 1855 it was a vicar who thought of the kangaroo; here it is a teacher). No place is named.
+- **No gore:** nobody is touched. The thing on the roof is never shown whole.
+- **Hook:** a pink morning, a town under snow, one straight line of small prints over every roof. One roof is red and bare.
+- **Fair clues (all in the first picture):** no snow on our roof, no chimney, little clouds that come and go like breath, two drainpipes, a round window that looks sleepy.
+- **The turn:** "That night, it came back. It stood at our gate, and it looked at me. No. It looked above me."
+- **The end:** it is always nice and warm in our house. Dad says that's the chimney. We don't have a chimney.
+- **The loop:** "Last night, it snowed again." Every roof in town has footprints.
+- **Colour rule:** terracotta red is the thing on our roof and nothing else.
+- **Comment question:** What do you think is lying on our roof?

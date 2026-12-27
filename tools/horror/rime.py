@@ -275,7 +275,7 @@ def on(p, f, n):
 class Dent:
     """A patch of deep snow with real hollows. set(M, [(x, y, turn, size, depth)...]): own frame, z up. Lies on the ground and thins out at its edge."""
 
-    def __init__(self, m, name="ri_dent", hx=0.55, hy=0.75, step=0.0075, tall=0.075, seed=3, mat="ri_near"):
+    def __init__(self, m, name="ri_dent", hx=0.80, hy=0.95, step=0.0085, tall=0.046, seed=3, mat="ri_near"):
         nx, ny = int(2 * hx / step) + 1, int(2 * hy / step) + 1
         X, Y = np.meshgrid(np.linspace(-hx, hx, nx), np.linspace(-hy, hy, ny))
         g = np.random.default_rng(seed)
@@ -285,8 +285,8 @@ class Dent:
             Z += s * 0.0085 / (1 + 0.14 * w) * np.sin(w * (X * C(a) + Y * S(a)) + p)
         r = np.maximum(np.abs(X) / hx, np.abs(Y) / hy)
         r = np.maximum(r, ((np.abs(X) / hx) ** 3 + (np.abs(Y) / hy) ** 3) ** (1 / 3))
-        self.fade = 1 - sm((r - 0.70) / 0.29)
-        self.X, self.Y, self.Z0, self.tall = X, Y, (Z + tall) * self.fade - 0.012 * (1 - self.fade), tall
+        self.fade = 1 - sm((r - 0.42) / 0.57)
+        self.X, self.Y, self.Z0, self.tall = X, Y, (Z + tall) * self.fade - 0.010 * (1 - sm((1 - r) / 0.12)), tall
         self.o = SA.gridfast(name, X, Y, self.Z0, m[mat])
         self.hide()
 
@@ -1144,7 +1144,7 @@ class Paper:
 
     def __init__(self, m):
         n, k = 26, 20
-        P = [[((u - 0.5) * 0.42, 0.030 * (2 * u - 1) ** 2 - 0.010 * S(5 * v_ + 3 * u) - 0.05 * max(0.0, v_ - 0.75) ** 1.5, (v_ - 0.5) * 0.56) for u in np.linspace(0, 1, k)] for v_ in np.linspace(0, 1, n)]
+        P = [[((u - 0.5) * 0.42, 0.030 * (2 * u - 1) ** 2 - 0.030 - 0.010 * S(5 * v_ + 3 * u) * (1 - (2 * u - 1) ** 2) - 0.05 * max(0.0, v_ - 0.75) ** 1.5, (v_ - 0.5) * 0.56) for u in np.linspace(0, 1, k)] for v_ in np.linspace(0, 1, n)]
         UV = [[(u, v_) for u in np.linspace(0, 1, k)] for v_ in np.linspace(0, 1, n)]
         import belle as BL
         self.o = BL.sheet("rp_news", P, UV, m["ri_news"])
@@ -1152,23 +1152,27 @@ class Paper:
         for h in self.hands:
             for q in h.nob if isinstance(h.nob, (list, tuple)) else [h.nob]:
                 q.hide_render = q.hide_viewport = True
+        self.arms = [A.lathe(f"rp_sl{i}", [(0.0001, -0.030), (0.036, -0.030), (0.043, -0.034), (0.045, -0.046), (0.044, -0.075), (0.047, -0.16), (0.053, -0.30), (0.058, -0.52), (0.0001, -0.52)], m["ri_green"], None, (0, 0, 0), 30) for i in range(2)]
         self.set()
 
     def objs(self):
-        return [self.o] + [h.ob for h in self.hands]
+        return [self.o] + [h.ob for h in self.hands] + self.arms
 
     def set(self, M=None):
         self.o.matrix_world = FAR if M is None else M
         for i, h in enumerate(self.hands):
             if M is None:
                 h.place(None)
+                self.arms[i].matrix_world = FAR
                 continue
             s = (1, -1)[i]
-            h.set((0.42, 0.50, 0.58, 0.68), 0.80)
+            h.set((0.05, 0.04, 0.05, 0.08), 0.42)                # the fingers behind the page, the thumb in front
             R = M.to_3x3()
-            F_ = (R @ V3((-s * 0.86, 0.10, 0.42))).normalized()
-            n = (R @ V3((-s * 0.10, -1.0, 0.0))).normalized()
-            h.place(TG.world(Matrix.Identity(4), 1.0, tuple(M @ V3((s * 0.262, 0.052, -0.115))), tuple(F_), tuple(n)) if False else B.grip(M @ V3((s * 0.205, 0.028, -0.085)), F_, n))
+            F_ = (R @ V3((-s * 0.86, 0.0, 0.50))).normalized()
+            n = (R @ V3((-s * 0.04, -1.0, 0.02))).normalized()
+            G_ = B.grip(M @ V3((s * 0.268, 0.030, -0.075)), F_, n)
+            h.place(G_)
+            self.arms[i].matrix_world = G_
 
 
 class School:
@@ -1288,11 +1292,11 @@ def objs_(p):
 class Snowing:
     """Flakes round the camera. set(cam matrix, t, how many)."""
 
-    def __init__(self, m, n=1500):
+    def __init__(self, m, n=2600):
         self.n, g = n, np.random.default_rng(9)
         self.b, self.w = g.random((n, 3)), g.uniform(0, 6.3, (n, 2))
         self.sp = g.uniform(0.75, 1.25, n)
-        self.f = BA.Flocks("ri_flk", n, m["ri_flake"], 0.013, 6)
+        self.f = BA.Flocks("ri_flk", n, m["ri_flake"], 0.017, 6)
         self.o = self.f.o
         self.f.set()
 

@@ -105,6 +105,8 @@ for i in range(span[0] if span else 0, min(st.n_frames, span[1]) if span else st
             if LIVE:
                 if o.hide_render or o.matrix_world.translation.length > 290:
                     continue
+                if abs(o.matrix_world.determinant()) < 1e-12:    # shrunk to nothing: not in the picture
+                    continue
                 inv, loc = o.matrix_world.inverted(), o.matrix_world.translation
             if (np.array(loc) - c)[0:2] @ (np.array(loc) - c)[0:2] > (rad + r + 0.2) ** 2:
                 continue

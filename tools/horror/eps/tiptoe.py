@@ -55,9 +55,9 @@ def _camera():
     T = Clock(dict(slug="tiptoe"))
     A = dict(
         hook=[("0", *HOOK), ("1", (6.8, -46.5, 14.6), (0.6, -2.5, 4.0), 28)],
-        night=[("0", (7.7, -74.6, 1.75), (9.7, -66.4, 1.25), 25), ("1", (7.9, -73.6, 1.55), (9.6, -66.4, 1.35), 26)],
+        night=[("0", (8.35, -75.6, 1.55), (9.65, -68.3, 0.55), 25), ("1", (8.45, -74.7, 1.40), (9.6, -67.6, 0.62), 26)],
         line=[("0", (9.0, -58.5, 31.0), (9.0, -50.5, 4.0), 27), ("1", (9.0, -50.5, 30.0), (9.0, -42.5, 4.0), 27)],
-        small=[("0", (7.02, -7.62, 0.62), (7.15, -7.04, 0.02), 36), ("1", (7.05, -7.55, 0.55), (7.15, -7.04, 0.02), 38)],
+        small=[("0", (4.32, -7.72, 0.64), (4.47, -7.10, 0.02), 34), ("1", (4.35, -7.65, 0.57), (4.47, -7.10, 0.02), 36)],
         up=[("0", (8.0, -72.6, 1.9), (9.4, -66.3, 2.0), 23), ("upone+0.35", (8.0, -72.6, 2.4), (9.4, -66.3, 2.6), 23), ("over+0.25", (8.0, -71.6, 9.2), (9.4, -63.6, 5.8), 24), ("1", (8.2, -70.2, 10.6), (9.4, -61.2, 5.6), 24)],
         down=[("0", (10.9, -1.7, 3.0), (9.2, -7.6, 2.35), 25), ("1", (10.6, -1.9, 2.2), (9.0, -7.0, 1.0), 25)],
         pipe=[("0", (WX + 0.85, -2.65, 1.15), (WX - 0.05, 0.0, 0.38), 26), ("1", (WX + 0.30, -1.45, 0.56), (WX, 0.0, 0.20), 30)],
@@ -65,29 +65,29 @@ def _camera():
         hay=[("0", (FX + 2.9, -8.6, 2.5), (FX - 0.05, 0.0, 1.40), 26), ("1", (FX + 2.5, -7.9, 2.3), (FX - 0.05, 0.0, 1.45), 27)],
         out=[("0", (FX + 3.4, 8.3, 2.4), (FX + 0.05, 0.4, 1.35), 26), ("1", (FX + 3.0, 8.7, 2.5), (FX + 0.05, 0.6, 1.30), 26)],
         fine=[("0", (FX, -7.7, 1.60), (FX, 0.0, 1.62), 27), ("1", (FX, -7.7, 1.60), (FX, 0.0, 1.62), 27)],
-        news=[("0", (-2.0, -9.0, 1.40), (-1.98, -8.55, 0.98), 26), ("1", (-2.0, -8.97, 1.38), (-1.98, -8.55, 0.98), 28)],
-        roo=[("0", (FX + 0.25, -203.3, 1.52), (FX + 0.02, -200.0, 1.62), 24), ("1", (FX + 0.32, -202.9, 1.56), (FX + 0.18, -200.0, 1.70), 26)],
+        news=[("0", (-2.0, -9.0, 1.40), (-1.98, -8.55, 0.98), 20.5), ("1", (-2.0, -8.98, 1.39), (-1.98, -8.55, 0.98), 21.5)],
+        roo=[("0", (FX - 0.30, -203.6, 1.50), (FX - 0.22, -200.0, 1.62), 22), ("1", (FX - 0.22, -203.2, 1.52), (FX - 0.12, -200.0, 1.66), 23)],
         tip=[("0", (4.55, -9.45, 0.92), (4.60, -7.05, 0.66), 34), ("1", (4.57, -9.30, 0.92), (4.60, -7.05, 0.67), 34)],
-        follow=[("0", (1.55, -33.0, 1.22), (4.30, -38.0, 1.95), 22), ("1", (1.55, -29.9, 1.22), (4.30, -34.9, 1.95), 22)],
+        follow=[("0", (1.65, -35.6, 0.98), (3.28, -38.6, 1.52), 23), ("1", (1.65, -33.0, 0.98), (3.28, -36.0, 1.52), 23)],
         street=[("0", (4.4, -43.0, 10.4), (9.2, -31.5, 5.6), 24), ("1", (4.4, -31.0, 10.0), (9.2, -19.5, 5.6), 24)],
         gate=[("0", (5.6, -14.6, 6.8), (5.2, -7.4, 1.4), 24), ("1", (2.1, -12.2, 3.0), (0.6, -6.9, 0.45), 25)],
-        stopped=[("0", (0.50, -9.35, 1.25), (0.02, -5.9, 0.55), 26), ("1", (0.40, -8.95, 1.10), (0.02, -6.1, 0.45), 27)],
+        stopped=[("0", (0.42, -9.15, 1.28), (0.02, -6.35, 0.42), 27), ("1", (0.30, -8.65, 1.12), (0.02, -6.55, 0.24), 30)],
         stood=[("0", (0.95, -8.75, 0.78), (0.0, -6.75, 0.36), 27), ("1", (0.80, -8.45, 0.70), (0.0, -6.75, 0.32), 28)],
         weight=[("0", (0.30, -7.42, 0.50), (0.0, -6.82, 0.05), 36), ("1", (0.20, -7.36, 0.47), (0.0, -6.82, 0.05), 38)],
         turned=[("0", (0.34, -7.62, 0.74), (0.0, -6.93, 0.04), 32), ("1", (0.40, -7.66, 0.80), (0.0, -6.96, 0.04), 31)],
         ran=[("0", (-0.62, -5.55, 1.95), (0.05, -9.8, 0.25), 24), ("1", (-0.50, -5.20, 2.35), (0.10, -15.5, 0.50), 24)],
-        lucky=[("0", (0.85, -3.75, 1.42), (1.95, -7.0, 1.32), 30), ("1", (0.90, -3.95, 1.42), (1.95, -7.0, 1.34), 31)],
-        why=[("0", (2.95, -10.2, 0.78), (-0.35, -4.2, 2.72), 20), ("1", (2.85, -9.9, 0.76), (-0.30, -4.2, 2.86), 20)],
+        lucky=[("0", (1.10, -4.55, 1.72), (1.95, -7.0, 1.58), 29), ("1", (1.15, -4.70, 1.71), (1.95, -7.0, 1.60), 30)],
+        why=[("0", (2.10, -9.75, 0.72), (0.05, -4.2, 2.55), 21), ("1", (2.02, -9.55, 0.70), (0.05, -4.2, 2.66), 21)],
         snowed=[("0", (3.4, -66.0, 15.5), (4.6, -44.0, 3.2), 24), ("1", (3.0, -53.0, 13.5), (4.2, -31.0, 3.4), 24)],
         skip=[("0", (-1.4, -13.4, 3.9), (0.15, 1.5, 4.7), 21), ("1", (-1.2, -12.2, 3.9), (0.15, 1.8, 4.9), 21)],
         taken=[("0", (-6.4, -7.4, 10.2), (0.35, 2.4, 5.5), 25), ("1", (-5.6, -7.7, 9.7), (0.30, 2.2, 5.6), 26)],
-        came=[("0", (-1.0, -20.0, 6.2), (9.0, -20.6, 6.7), 27), ("1", (-0.4, -17.2, 6.2), (9.0, -17.0, 6.7), 28)],
+        came=[("0", (0.6, -25.4, 5.9), (8.6, -25.3, 7.0), 25), ("1", (0.6, -21.8, 5.9), (8.6, -22.0, 7.2), 25)],
         gate2=[("0", (3.0, -10.4, 1.25), (0.0, -6.75, 1.12), 30), ("1", (2.75, -10.1, 1.25), (0.0, -6.75, 1.16), 31)],
         atme=[("0", (2.2, -0.35, 3.75), (0.0, -6.85, 1.42), 44), ("1", (2.1, -0.60, 3.68), (0.0, -6.85, 1.62), 74)],
         no=[("0", (1.45, -2.60, 2.55), (0.0, -6.85, 1.88), 92), ("1", (1.45, -2.60, 2.55), (0.0, -6.85, 1.92), 96)],
         above=[("0", (-1.05, -9.35, 1.62), (1.35, 0.0, 3.35), 24), ("above+0.02", (-1.05, -9.30, 1.62), (1.25, 0.0, 3.55), 24), ("1", (-1.05, -9.20, 1.70), (0.35, 1.2, 5.35), 24)],
-        eye=[("0", (-1.4, -8.8, 3.3), (0.12, 1.5, 5.05), 24), ("1", (-0.9, -7.2, 3.6), (0.10, 1.5, 5.10), 25)],
-        flee=[("0", (2.9, 8.4, 10.9), (0.1, -7.5, 1.6), 23), ("1", (2.9, 8.2, 11.3), (0.1, -9.5, 1.4), 23)],
+        eye=[("0", (-1.2, -7.6, 3.7), (0.10, 1.5, 5.10), 27), ("1", (-0.7, -5.6, 4.2), (0.08, 1.5, 5.20), 30)],
+        flee=[("0", (2.6, 8.4, 11.2), (0.1, -9.0, 1.6), 30), ("1", (2.6, 8.2, 11.8), (0.1, -15.0, 1.2), 32)],
         warm=[("0", (2.05, 3.30, 3.78), (2.28, 0.4, 3.52), 22), ("1", (2.08, 3.12, 3.76), (2.28, 0.4, 3.54), 23)],
         dad=[("0", (2.30, 0.95, 3.92), (1.22, 3.6, 3.93), 27), ("1", (2.26, 1.08, 3.92), (1.22, 3.6, 3.95), 28)],
         nochim=[("0", (-3.2, -16.6, 5.4), (0.5, 2.5, 6.4), 23), ("1", (-3.9, -15.6, 6.6), (0.4, 2.5, 6.6), 23)],
@@ -188,6 +188,7 @@ def focus(st, f):
 
 
 SUNNY, ICE, LAMP = (1.0, 0.88, 0.78), (0.55, 0.72, 1.0), (1.0, 0.72, 0.44)
+LOW, LOWM = (-0.05, 0.86, -0.38), (-0.10, 0.80, -0.46)           # sun and moon along the street
 AT_GATE = (0.0, -6.85)                                          # here it stood
 STAND = ((-0.056, 0.055, 0.03), (0.058, 0.020, -0.04))          # its left and its right hoof, toes toward the gate
 TURN = ((-0.120, -0.215, 3.30), (0.095, -0.255, 3.05))          # and turned round
@@ -240,12 +241,12 @@ def animate(st, f):
     mix = lambda a, b, k: tuple(x + (y - x) * k for x, y in zip(a, b))    # noqa: E731
 
     # ---- the light
-    def light(d=1.0, e=None, amb=None, x=None):
+    def light(d=1.0, e=None, amb=None, x=None, v=None):
         """d: 0 a moonlit night, 1 the pink morning after."""
         st.sky(mix((0.075, 0.120, 0.230), (1.00, 0.60, 0.48), d), mix((0.012, 0.024, 0.066), (0.24, 0.36, 0.60), d), 1.0), BI.mist(mix((0.050, 0.085, 0.165), (0.72, 0.52, 0.50), d))
         L = st.sun.data
         L.energy, L.color, L.angle = (1.1 + 3.7 * d if e is None else e), mix((0.55, 0.70, 1.0), (1.0, 0.66, 0.42), d), 0.012
-        v = V3(mix((-0.62, 0.45, -0.64), (-0.80, 0.30, -0.42), d))
+        v = V3(v or mix((-0.62, 0.45, -0.64), (-0.80, 0.30, -0.42), d))
         st.sun.matrix_world = v.to_track_quat("-Z", "Y").to_matrix().to_4x4()
         st.amb.default_value, sc.view_settings.exposure = (0.42 + 0.02 * d if amb is None else amb), (0.45 - 0.42 * d if x is None else x)
         m["_lit"].default_value = 1.15 - 0.75 * d
@@ -274,7 +275,7 @@ def animate(st, f):
             p = P(-4.35 - 1.25 * life ** 0.8 - 0.05 * i, 3.0 + 0.10 * S(9 * i), 7.02 + 0.95 * life + 0.12 * S(5 * i))
             q.set(i, p, cam, r, 0.30 * k * v * min(1.0, life / 0.06), mix((0.15, 0.20, 0.33), (0.98, 0.80, 0.74), d), 0.4 * tt + 3 * i)
 
-    def prints(size=1.0, upto=1e9, frm=-1.0, k=1.0, gate=True):
+    def prints(size=1.0, upto=1e9, frm=-1.0, k=1.0, gate=True, pair=False):
         """The line as far as it has come (metres)."""
         L = []
         for s, M_, wh in st.route:
@@ -284,6 +285,8 @@ def animate(st, f):
             if gate and abs(p.x) < 0.42 and abs(p.y - AT_GATE[1]) < 0.62:
                 continue
             L.append((M_, size * k))
+        if pair:                                                # in the morning: the two it stood in
+            L += [(M.on((AT_GATE[0] + x, AT_GATE[1] + y, G0(AT_GATE[0] + x, AT_GATE[1] + y) + 0.004), (-S(a), C(a), 0), (0, 0, 1)), size * k) for x, y, a in STAND]
         need("hoofs").set(L[-330:])
 
     def stood(d=(0.026, 0.026), d2=(0.0, 0.0), size=1.0):
@@ -398,10 +401,10 @@ def animate(st, f):
         prints(2.0)
         hero, wide = (9.4, -46.0, 5.0), 0.3
     elif w == "small":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, smoke=False, puff=False)
         prints(1.0)
-        near = min((q for q in st.route if q[2] == "g"), key=lambda q: (q[1].translation - P(7.15, -7.05, 0)).length)[1]
+        near = min((q for q in st.route if q[2] == "g"), key=lambda q: (q[1].translation - P(4.42, -7.10, 0)).length)[1]
         p = near.translation
         k = ease(u, 0.02, 0.42)
         q = need("arm")
@@ -440,7 +443,7 @@ def animate(st, f):
             F(0, (FX + 5.0, 8.0, 5.0), (FX, 0.8, 1.2), 3.0, 330, (0.84, 0.88, 1.0))
         hero, wide = (FX, -1.4 if w != "out" else 1.4, 1.5), 0.6
     elif w == "news":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, smoke=False, puff=False)
         k = ease(u, 0.0, 0.34)
         sh = 0.004 * S(5.1 * t)
@@ -463,7 +466,7 @@ def animate(st, f):
         F(0, A_ + P(1.4, -4.2, 3.2), A_ + P(-0.1, 0, 1.5), 1.6, 105, (1.0, 0.86, 0.70)), F(1, A_ + P(-2.6, -2.6, 2.2), A_ + P(-0.95, -0.4, 1.5), 0.8, 26, (0.80, 0.88, 1.0))
         hero, wide = tuple(A_ + P(0.2, -0.05, 1.7)), 0.5
     elif w == "tip":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, puff=False)
         prints(1.0)
         k = ease(t, T("k1") + 0.02, T("k1") + 0.42)
@@ -474,7 +477,7 @@ def animate(st, f):
         hero, wide = (4.62, -7.10, 1.0), 0.8
     # ---- we follow
     elif w == "follow":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, puff=False)
         prints(1.6)
         v = 1.12
@@ -497,20 +500,18 @@ def animate(st, f):
         F(0, (0.4, -33.0 + v * u, 2.4), (2.8, -38.3 + v * u, 1.1), 1.4, 95, SUNNY)
         hero, wide = (2.8, ys["me"], 1.1), 0.5
     elif w in ("street", "gate"):
-        light(1.0)
+        light(1.0, v=LOW if w == "gate" else None)
         town(1.0, smoke=w == "street", puff=False)
-        prints(1.8 if w == "street" else 1.4)
-        if w == "gate":
-            stood()
+        prints(1.8 if w == "street" else 1.4, pair=w == "gate")
         hero, wide = ((9.4, cam.y + 11.0, 6.0) if w == "street" else (2.0, -7.2, 0.2)), 0.4
     elif w == "stopped":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, smoke=False, puff=False)
-        prints(1.0), stood((0.030, 0.030), size=1.0)
+        prints(1.25, pair=True)
         hero, wide = (0.0, -6.85, 0.05), 0.7
     # ---- it stood there for a while
     elif w in ("stood", "weight", "turned"):
-        light(0.0, e=2.2, amb=0.34, x=0.62)
+        light(0.0, e=2.2, amb=0.34, x=0.62, v=LOWM)
         town(0.0, smoke=w == "stood")
         prints(1.0)
         L = 0.012 + 0.006 * ease(t, T("stood") - 0.05, T("stood") + 0.10)
@@ -526,7 +527,7 @@ def animate(st, f):
         F(0, (-1.8, -8.6, 1.5), (0, -6.9, 0.1), 0.8, 7.0, ICE)
         hero, wide = (0.0, -6.88, 0.06), 0.8
     elif w == "ran":
-        light(0.0, e=2.2, amb=0.34, x=0.62)
+        light(0.0, e=2.2, amb=0.34, x=0.62, v=LOWM)
         town(0.0, puff=False)
         n0 = T("ran") - 0.12
         L, Q = [], []
@@ -542,7 +543,7 @@ def animate(st, f):
         stood((0.036, 0.036), (0.036, 0.036))
         hero, wide = (0.05, -10.5, 0.2), 0.5
     elif w == "lucky":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0, smoke=True)
         q = need("post")
         x, y = 1.98, -7.05
@@ -550,11 +551,11 @@ def animate(st, f):
         k = ease(t, T("lucky") - 0.18, T("lucky") + 0.14)
         R_ = hand(MM, V3((-0.262, -0.03, 0.80)).lerp(V3((-0.315, -0.300, 1.600)), k), V3((0.05, -0.12, -0.99)).lerp(V3((-0.12, -0.22, 0.97)), k), V3((0.98, 0.05, -0.05)).lerp(V3((0.35, -0.92, -0.16)), k))
         q.g.hands[0].set((0.03, 0.4 + 0.65 * k, 0.45 + 0.62 * k, 0.5 + 0.6 * k), 0.3 + 0.45 * k)
-        q.pose(MM, dict(lids=1 - blink(1.0), smile=0.62, jaw=0.55 * lips("m1"), gaze=(-0.05, 0.22 * k)), hat=None, hands=(R_, None), hint=(0.75, 0.35, -0.60))
-        F(0, (0.2, -4.2, 2.6), (1.98, -7.0, 1.4), 1.0, 60, SUNNY)
+        q.pose(MM, dict(lids=1 - blink(1.0), smile=0.62, jaw=0.55 * lips("m1"), gaze=(-0.05, 0.22 * k)), hat=True, hands=(R_, None), hint=(0.75, 0.35, -0.60))
+        F(0, (0.2, -4.2, 2.6), (1.98, -7.0, 1.4), 1.0, 115, SUNNY)
         hero, wide = (1.98, -7.15, 1.6), 0.8
     elif w == "why":
-        light(1.0)
+        light(1.0, v=LOW)
         town(1.0)
         prints(1.0)
         k = ease(t, T("why") - 0.05, T("why") + 0.30)
@@ -597,7 +598,7 @@ def animate(st, f):
         tops = [(M.FIRST - M.PITCH * i) for i in range(9)]
 
         def at(s):
-            y = -25.2 + s
+            y = -26.6 + s
             h, sl = -9.0, 0.0
             for c in tops:
                 a_ = abs(y - c)
@@ -612,10 +613,10 @@ def animate(st, f):
         s = 1.75 * u + 0.3
         q = walker(s, smooth_at, 0.62, 0.20, ears=0.10 + 0.25 * max(0, S(2.2 * t)), look=(3.0, -8.0, 7.0), head=(0.0, 0.10, 0.0))
         L = []
-        y = -29.0
+        y = -29.6
         i = 0
-        while y < -25.2 + s - 0.25:
-            x_, y_, z_, sl = smooth_at(y + 25.2)
+        while y < -26.6 + s - 0.25:
+            x_, y_, z_, sl = smooth_at(y + 26.6)
             L.append((M.on((x_ + 0.03 * (-1) ** i, y_, z_ + 0.02), (0, 1, math.tan(sl)), (0, -math.tan(sl), 1)), 1.0))
             y, i = y + 0.62, i + 1
         prints(1.0)
@@ -625,7 +626,7 @@ def animate(st, f):
         hero, wide = tuple(p + P(0, 0, 0.4)), 0.4
     elif w in ("gate2", "atme", "no", "above", "eye", "flee"):
         d = dict(gate2=0.0, atme=0.0, no=0.0, above=0.0, eye=0.0, flee=0.0)[w]
-        light(d, e=1.9, x=0.55)
+        light(d, e=1.9, x=0.55, v=LOWM)
         op = ease(t, T("eye") + 0.10, T("eye") + 1.15) if w in ("eye", "flee") else 0.0
         fl = 0.10 * (1 if w == "eye" else 0) * max(0, 1 - abs(t - T("eye") - 1.55) / 0.10)
         town(0.0, 0.05, smoke=w not in ("no",), rise=0.10 * op, lids=(-0.06 + 0.70 * op - 0.55 * fl, -0.12 - 0.44 * op), slit=0.34 - 0.24 * ease(t, T("eye") + 1.0, T("eye") + 1.35), gaze=(0.05 * op, -0.22 * op), glow=0.30 * op, tail=0.3 * op)
@@ -633,7 +634,7 @@ def animate(st, f):
         if w != "flee":
             stood((0.020, 0.020))
         if w in ("gate2", "atme", "above"):                     # my window: I am standing there
-            need("room").set(t, 0.05, 26)
+            need("room").set(t, 0.05, 80)
             m["_globe"].default_value = 1.2
             kid("men", M.MYX + 0.02, 0.86, 0.0, z=M.RM[4], face=dict(lids=1.05, smile=-0.05, gaze=(-0.25, -0.30)), head=-0.22, nod=0.10)
         q = need("walker")
@@ -663,7 +664,7 @@ def animate(st, f):
             F(0, (-2.5, -6.0, 7.5), (0, 1.2, 5.8), 1.0, 90 + 170 * op, (1.0, 0.72, 0.45))
             hero, wide = (0.0, 1.0, 5.2), 0.5
         else:                                                   # it runs as it ran before
-            F(0, (-2.5, -6.0, 9.5), (0, 1.6, 6.4), 1.2, 170, (1.0, 0.72, 0.45))
+            F(0, (3.6, 10.5, 13.5), (0.4, 3.6, 6.8), 1.2, 330, (1.0, 0.74, 0.50))    # our side of the roof, from behind us
             n0 = T("eye") + 2.12
             j = (t - n0) / 0.245
             L, Q = [], []
@@ -722,10 +723,10 @@ def animate(st, f):
             q = need("dad")
             MM = tr((1.20, 3.46, zf)) @ rot(0.33, 4, "Z")
             k = ease(t, T("dad") + 0.05, T("dad") + 0.38)
-            G_ = hand(MM, (-0.175, -0.330, 1.105), (0.62, -0.72, 0.10), (0.72, 0.62, 0.0))
-            L_ = hand(MM, V3((0.262, -0.03, 0.80)).lerp(V3((0.300, -0.285, 1.52)), k), V3((-0.05, -0.12, -0.99)).lerp(V3((0.06, -0.10, 0.99)), k), V3((-0.98, 0.05, -0.05)).lerp(V3((-0.35, -0.93, 0.0)), k))
-            q.g.hands[0].set((0.98, 1.02, 1.06, 1.10), 0.80), q.g.hands[1].set((0.03, 0.4 + 0.65 * k, 0.45 + 0.62 * k, 0.5 + 0.6 * k), 0.3 + 0.45 * k)
-            q.pose(MM, dict(lids=1 - blink(0.2), smile=0.55, jaw=0.10 * abs(S(9 * t)) * (t > T("dad") + 0.25) * (t < T("chim1") + 0.4), gaze=(0.05, 0.05)), hat=None, hands=(G_, L_), hint=(0.75, 0.30, -0.62), tilt=0.05)
+            G_ = hand(MM, (0.175, -0.330, 1.105), (-0.62, -0.72, 0.10), (-0.72, 0.62, 0.0))
+            L_ = hand(MM, V3((-0.262, -0.03, 0.80)).lerp(V3((-0.300, -0.285, 1.52)), k), V3((0.05, -0.12, -0.99)).lerp(V3((-0.06, -0.10, 0.99)), k), V3((0.98, 0.05, -0.05)).lerp(V3((0.35, -0.93, 0.0)), k))
+            q.g.hands[1].set((0.98, 1.02, 1.06, 1.10), 0.80), q.g.hands[0].set((0.03, 0.4 + 0.65 * k, 0.45 + 0.62 * k, 0.5 + 0.6 * k), 0.3 + 0.45 * k)
+            q.pose(MM, dict(lids=1 - blink(0.2), smile=0.55, jaw=0.10 * abs(S(9 * t)) * (t > T("dad") + 0.25) * (t < T("chim1") + 0.4), gaze=(0.05, 0.05)), hat=None, hands=(L_, G_), hint=(0.75, 0.30, -0.62), tilt=0.05)
             up_ = MM.to_3x3().normalized() @ V3((0, 0, 1))
             c = G_ @ V3((0.0, -0.046, 0.088))
             need("mug").matrix_world = tr(c - up_ * 0.045) @ rot(0.33 + PI, 4, "Z")
@@ -759,8 +760,95 @@ def movers(st):
     return dict({k: ok(M.objs_(g[k])) for k in ("me", "sis", "men", "sisn", "post", "dad", "miss")}, walker=ok(g["walker"].objs()), mug=fam(g["mug"]), lol=[o for q in g["lol"] for o in fam(q)], paper=ok(g["paper"].objs()),
                 lamp=fam(g["room"].lamp), gate=fam(g["home"].gate)), ("fill", "pt96", "ri_flk", "ri_pow", "ri_puf", "ri_smk", "af_tracks", "ri_hoofs", "ri_dent", "rm_light")
 
-CAPS, RIDE, PAIRS, BLACK, MIX = [], [], [], [], []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+CAPS = []
+RIDE = [("street-0.35", "gate1-0.95", 0.15)]
+BLACK = []
+PAIRS = (("me", "sis"), ("me", "gate"), ("sis", "gate"), ("walker", "gate"), ("post", "gate"), ("dad", "lamp"), ("men", "lol"), ("sisn", "lol"), ("men", "sisn"), ("dad", "mug"))
+
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+import dstage as _DS    # noqa: E402
+_CK = _DS.Clock(dict(slug="tiptoe"))
+_T = lambda s: _CK(s)    # noqa: E731
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def sec(name, t, long, vol, hit=0.0, **k):
+    """The same, at a second of the film."""
+    return (name, f"{t - hit:.3f}", f"{t - hit + long:.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The clarinet on its toes; bar 0..7, 2.0 s each."""
+    return ("tune96", at, to, vol, dict(loop=False, start=0.02 + 2.0 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.8, fadein=0.05, **k):
+    """The same under the snow; bar 0..3, 4.0 s each."""
+    return ("low96", at, to, vol, dict(loop=False, start=0.02 + 4.0 * bar, fade=fade, fadein=fadein, **k))
+
+
+def SLEEP(at, to, vol, back=0.0, **k):
+    """The big breath, always in time with the little clouds over our roof."""
+    return ("breath96", at, to, vol, dict(dict(LOOP, fade=0.25, fadein=0.20, start=round((_T(at) - back - 2.912) % 5.6, 4)), **k))
+
+
+COLD = lambda a, b, v=0.20, start=0.0, **k: ("still96", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+MORN = lambda a, b, v=0.18, start=0.0, **k: ("dawn96", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+HUSH = lambda a, b, v=0.16, start=0.0, **k: ("snow_hush", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+COSY = lambda a, b, v=0.16, start=0.0, **k: ("warm96", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+_E = _T("end")
+
+_ni = [_T("night1") - 0.10 + 0.205 * i for i in range(14) if _T("night1") - 0.10 + 0.205 * i < _T("line-0.30")]
+_c0, _c1 = _T("f1-0.30"), _T("gate2-1.00")
+_cm = [_c0 + (0.62 * (0.5 + n) - 0.3) / 1.75 for n in range(12) if 0.02 < (0.62 * (0.5 + n) - 0.3) / 1.75 < _c1 - _c0 - 0.10]
+_rn = [_T("ran") - 0.12 + 0.245 * i for i in range(7)]
+_fl = [_T("eye") + 2.12 + 0.245 * i for i in range(1, 8)]
+_fo = [_T("c1-0.20") + 0.36 * i for i in range(20) if _T("c1-0.20") + 0.36 * i < _T("street-0.40")]
+_ag = [_T("h1-0.40") + 0.30 + 0.85 * (i / 17) ** 0.85 * (_E - _T("h1-0.40") - 0.75) for i in range(18)]
+
+MIX = [
+    # every roof has footprints. except ours
+    MORN("0", "a2-0.25", 0.20, 1.2), tune("0", "except1-0.12", 0.24, 0, 0.12), SLEEP("except1-0.30", "a2-0.30", 0.36),
+    # they came in the night
+    COLD("a2-0.25", "line-0.22", 0.24, 2.0), *[sec("hoof96", t, 0.38, 0.40 + 0.05 * (i % 2), 0.03) for i, t in enumerate(_ni)], low("a2-0.30", "line-0.20", 0.20, 0, 0.5),
+    MORN("line-0.22", "b1-0.25", 0.18, 4.0), tune("line-0.20", "upone-0.30", 0.20, 3, 0.4), one("snow_hush", "small-0.05", 0.4, 0.10, fade=0.2),
+    *[one("slate96", f"upone{d:+.2f}", 0.42, 0.50, 0.03) for d in (-0.05, 0.17, 0.39, 0.61)], *[one("slate96", f"over{d:+.2f}", 0.42, 0.46, 0.03) for d in (0.0, 0.24, 0.48)],
+    one("powder96", "down1+0.42", 1.2, 0.46, 0.05), tune("upone-0.20", "b1-0.30", 0.20, 5, 0.4),
+    # a drainpipe, a haystack
+    MORN("b1-0.25", "b2-0.20", 0.14, 8.0), one("pipe96", "pipe+0.02", 2.4, 0.60), one("hay96", "into+0.02", 1.0, 0.56), one("hayout96", "back-0.10", 1.4, 0.80, 0.05), one("straw96", "fine+0.25", 0.8, 0.60, 0.03), low("into-0.30", "back-0.12", 0.14, 1, 0.1),
+    # the experts
+    MORN("b2-0.20", "teacher-0.25", 0.13, 1.0), one("news96", "b2-0.20", 1.05, 0.62), tune("news+0.10", "k1-0.20", 0.18, 0, 0.3), one("board96", "roo-0.16", 0.55, 0.60, 0.03),
+    MORN("k1-0.15", "stopped-0.75", 0.19, 3.0), one("boots96", "k1+0.06", 0.45, 0.30, 0.03), one("press96", "k1+0.10", 0.7, 0.34, 0.05, fade=0.3),
+    # we follow
+    *[sec("boots96", t, 0.45, 0.40 + 0.08 * (i % 2), 0.03) for i, t in enumerate(_fo)], tune("c1-0.20", "stopped-0.20", 0.24, 0, 0.10), MORN("stopped-0.75", "c2-0.22", 0.10, 9.0),
+    # it stood there
+    COLD("c2-0.22", "m1-0.35", 0.22, 6.0), low("c2-0.10", "ran-0.40", 0.20, 2, 0.5), one("press96", "left+0.02", 1.8, 0.90, 0.05), one("press96", "right+0.02", 1.8, 0.90, 0.05, rate=0.94), one("hoof96", "turned+0.13", 0.38, 0.62, 0.03), one("hoof96", "turned+0.65", 0.38, 0.62, 0.03),
+    *[sec("powder96", t, 0.8, 0.72 - 0.07 * i, 0.05) for i, t in enumerate(_rn)], *[sec("hoof96", t + 0.02, 0.38, 0.60 - 0.06 * i, 0.03) for i, t in enumerate(_rn)],
+    # lucky house
+    MORN("m1-0.35", "e1-0.30", 0.18, 1.5), one("cap96", "lucky-0.12", 0.55, 0.42, 0.03), tune("m1-0.30", "k2-0.10", 0.16, 6, 0.2), SLEEP("k2-0.18", "e1-0.30", 0.36),
+    # ours was taken
+    HUSH("e1-0.30", "ourroof-0.30", 0.24, 1.0), COLD("e1-0.30", "ourroof-0.30", 0.14, 3.0), low("e1-0.20", "taken-0.25", 0.19, 1, 0.3), SLEEP("skip-0.45", "taken+0.60", 0.42), one("candle_flare", "skip+0.10", 1.4, 0.14, fade=0.6, lp=2200),
+    MORN("ourroof-0.30", "f1-0.30", 0.12, 7.0), one("settle96", "taken-0.05", 2.7, 0.56),
+    # it came back
+    COLD("f1-0.30", "above-0.30", 0.22, 8.0), low("f1-0.20", "f2-0.30", 0.21, 3, 0.4), *[sec("slate96", t, 0.42, 0.52, 0.03) for t in _cm], one("hoof96", "gate2-0.30", 0.38, 0.50, 0.03), one("hoof96", "gate2-0.05", 0.38, 0.54, 0.03), SLEEP("gate2-0.90", "atme-0.40", 0.20),
+    # it looked above me
+    one("eek96", "no+0.14", 0.6, 0.10, 0.03), SLEEP("above-0.30", "eye-0.05", 0.60, fade=0.10), COLD("above-0.30", "eye-0.05", 0.12, 1.0), one("look96", "above-0.36", 2.0, 0.34, fade=0.5),
+    # and the roof looks back
+    one("lid96", "eye+0.10", 3.0, 0.62, fade=0.8), COLD("eye+1.30", "g1-0.10", 0.10, 4.0), one("eek96", "eye+2.02", 0.65, 0.72, 0.03), *[sec("powder96", t, 0.8, 0.52 - 0.05 * i, 0.05) for i, t in enumerate(_fl)],
+    # always nice and warm
+    COSY("g1-0.10", "g2-0.25", 0.18, 2.0), SLEEP("g1-0.10", "g2-0.30", 0.40, lp=900), tune("g1-0.05", "chim1+0.35", 0.20, 4, 0.12), one("lick88", "warm+0.10", 0.4, 0.10, fade=0.1),
+    # we don't have a chimney
+    MORN("g2-0.25", "h1-0.40", 0.14, 11.0), SLEEP("g2-0.20", "h1-0.35", 0.52), one("settle96", "chim2+0.10", 2.0, 0.44, fade=0.5), low("chim2+0.02", "h1-0.45", 0.17, 0, 0.3),
+    # last night it snowed again
+    COLD("h1-0.40", "again+0.35", 0.20, 9.0), HUSH("h1-0.40", "again+0.10", 0.20, 4.0), *[sec("hoof96", t, 0.38, 0.22 + 0.016 * i, 0.03) for i, t in enumerate(_ag)], MORN("again-0.10", "end", 0.16, 0.2, fadein=0.5), low("h1-0.30", "end", 0.16, 1, 0.3),
+]
+SOUND = dict(drone=[("0", 0.0), ("a2-0.25", 0.05), ("line-0.20", 0.0), ("c2-0.20", 0.07), ("ran+1.4", 0.0), ("e1", 0.05), ("ourroof", 0.0), ("f1-0.20", 0.08), ("above", 0.10), ("eye+1.9", 0.06), ("g1-0.15", 0.0), ("chim2", 0.05), ("h1", 0.0)],
+             booms=[("taken+0.02", 0.16), ("eye+1.12", 0.26), ("chim2+0.05", 0.12)], heart=[("no+0.40", "eye+0.05")], sting=[])
 EP = dict(
     slug="tiptoe", look="rime", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     gap=0.70,
