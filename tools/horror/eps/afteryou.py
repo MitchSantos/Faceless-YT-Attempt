@@ -67,7 +67,7 @@ def on_ring(s):
     return SQ[0] + R * math.cos(a), SQ[1] + R * math.sin(a), -a
 
 
-S0 = 9.55 + RUN * (2 * math.pi + 0.35)                          # where its front stands when it stops (metres along that way), a little past the right-hand side
+S0 = 10.517 + RUN * (2 * math.pi + 1.58)                         # where its front stands when it stops (metres along that way), a little past the right-hand side
 TAIL = 4.05                                                     # from its front feet to the end of its back
 
 
@@ -90,7 +90,7 @@ def _camera():
         x, y, h = on_ring(s)
         return r3(x + out * math.cos(h), y - out * math.sin(h), z)
     A = dict(
-        hook=[("0", (0.62, -7.60, 1.36), (0.06, -13.0, 0.62), 31), ("1", (0.52, -7.55, 1.30), (0.02, -12.2, 0.66), 32)],
+        hook=[("0", (0.62, -9.90, 1.22), (0.12, -13.6, 0.62), 34), ("1", (0.52, -6.95, 1.22), (0.10, -9.9, 0.66), 34)],
         aside=[("0", (2.15, -8.55, 1.12), (-0.35, -9.75, 0.62), 28), ("1", (1.95, -8.45, 1.10), (-0.55, -9.60, 0.66), 30)],
         offer=[("0", (1.35, -8.35, 1.22), (-0.80, -9.50, 0.88), 40), ("1", (1.25, -8.30, 1.20), (-0.75, -9.50, 0.86), 42)],
         away=[("0", (0.42, -12.10, 1.42), (-0.10, -7.0, 0.42), 27), ("1", (0.36, -11.75, 1.32), (-0.06, -6.4, 0.42), 28)],
@@ -122,10 +122,10 @@ def _camera():
         ask2=[("0", *ASK2), ("1", *ASK2)],
         ask2b=[("0", *ASK2), ("1", *ASK2)],
         home=[("0", H_(0.46, 3.55, 1.34), H_(-0.36, 0.2, 0.86), 25), ("1", H_(0.40, 3.45, 1.32), H_(-0.26, 0.4, 0.84), 26)],
-        lock=[("0", H_(-0.98, 1.42, 1.22), H_(-0.10, 0.24, 0.98), 34), ("1", H_(-0.92, 1.36, 1.20), H_(-0.08, 0.22, 0.98), 36)],
+        lock=[("0", H_(0.98, 1.30, 1.24), H_(0.0, 0.20, 0.98), 32), ("1", H_(0.92, 1.24, 1.22), H_(0.0, 0.18, 0.98), 34)],
         safe=[("0", H_(0.26, 2.55, 1.18), H_(0.0, 0.40, 0.90), 34), ("1", H_(0.22, 2.40, 1.16), H_(0.0, 0.40, 0.92), 35)],
         takeoff=[("0", H_(0.16, 3.95, 1.52), H_(0.0, 1.4, 0.74), 29), ("1", H_(0.10, 3.80, 1.50), H_(0.0, 1.3, 0.70), 30)],
-        got2=[("0", H_(0.34, 2.62, 0.78), H_(0.0, 0.75, 0.08), 29), ("1", H_(0.28, 2.54, 0.72), H_(0.0, 0.80, 0.08), 30)],
+        got2=[("0", H_(0.10, 3.42, 1.22), H_(0.0, 0.85, 0.16), 24), ("1", H_(0.08, 3.30, 1.14), H_(0.0, 0.85, 0.16), 24)],
         only=[("0", (0.10, 8.65, 1.14), (-0.78, 10.7, 0.98), 40), ("1", (0.0, 8.80, 1.14), (-0.80, 10.7, 0.98), 42)],
         tree=[("0", (-4.9, 25.4, 1.05), (0.9, 26.6, 1.35), 22), ("1", (-4.7, 25.6, 1.10), (2.2, 30.6, 1.75), 22)],
         around=[("0", (5.4, 23.9, 4.15), (0.2, 33.6, 0.55), 20), ("1", (4.6, 23.6, 4.15), (0.0, 33.8, 0.55), 20)],
@@ -145,7 +145,7 @@ def _camera():
         no4=[("0", (0.78, 9.25, 0.62), (-0.10, 7.62, 0.46), 32), ("1", (0.72, 9.15, 0.60), (-0.10, 7.62, 0.48), 34)],
         usboth=[("0", (0.12, 10.15, 1.06), (0.36, 7.65, 0.78), 34), ("us1", (0.10, 10.10, 1.06), (0.36, 7.65, 0.80), 35), ("1", (0.08, 10.05, 1.05), (0.36, 7.65, 0.80), 36)],
         both=[("0", (-1.85, 9.55, 0.60), (0.86, 7.65, 0.52), 30), ("1", (-1.70, 9.40, 0.56), (1.02, 7.60, 0.52), 31)],
-        loop=[("0", (0.70, -7.55, 1.46), (0.10, -13.6, 0.66), 31), ("1", (0.62, -7.60, 1.36), (0.06, -13.0, 0.62), 31)],
+        loop=[("0", (0.70, -10.65, 1.26), (0.14, -14.7, 0.62), 34), ("1", (0.62, -9.90, 1.22), (0.12, -13.6, 0.62), 34)],
     )
     out = []
     for a, b, w in SHOTS:
@@ -360,7 +360,7 @@ def animate(st, f):
             dy = y2 + 0.15
             x2, y2 = x * np.cos(b) - dy * np.sin(b), x * np.sin(b) + dy * np.cos(b) - 0.15
             fr = np.clip((1.6 - y2) / 1.9, 0, 1)
-            z2 = z2 - low * fr * fr * (3 - 2 * fr)
+            z2 = z2 - low * fr * fr * (3 - 2 * fr) * np.clip(z / 1.9, 0, 1) ** 1.5    # the hands stay above the ground
             z2 = z2 + 0.020 * np.sin(2.1 * t + 1.7 * y2)
             q = s - y2
             X, Y, h = (np.interp(q, c[0], c[i]) for i in (1, 2, 3))
@@ -369,6 +369,10 @@ def animate(st, f):
             N2 = np.stack([-N[:, 0] * np.cos(h) - N[:, 1] * np.sin(h), N[:, 0] * np.sin(h) - N[:, 1] * np.cos(h), N[:, 2]], 1)
             return W_, N2
         st.got["tall"].set(Matrix.Identity(4), fill_, off, shake, t, bend)
+
+    def wee(x, y, n=0.5, a=PI, lean=0.0, shk=0.0, hop=0.0):
+        """The small one, by the few leaves that stick to it. n: how many of them."""
+        st.got["small"].set(tr((x, y, hop)) @ rot(a, 4, "Z") @ rot(lean, 4, "X"), n, None, shk, t, still=True)
 
     def lying(k, x, y, a, tip=0.0, side=0.0):
         """A shoe among the leaves."""
@@ -388,7 +392,8 @@ def animate(st, f):
         boy(-0.14, y, PI, s=y + 20.0, head=-0.30 * nt_, nod=0.03, face=dict(lids=1.0 - blink(0.9), smile=0.30, gaze=(-22 * nt_, 0)))
         c = st.road(-0.14)
         mine(st.road(-0.14, -20.0), y + 20.0)
-        clogs(st.road(0.42), ye(y - 1.15), VW)
+        clogs(st.road(0.46), ye(y - 1.05), VW)
+        wee(0.46, y - 1.02, 0.52, hop=0.018 * abs(S(PI * (y - 1.05) / 0.5)))
         F(0, (1.6, y + 2.2, 2.0), (-0.1, y, 0.9), 0.9, 22, PALE), F(1, (-1.8, y - 3.6, 2.6), (0.2, y - 0.8, 0.3), 1.4, 34, COLD)
         hero = P(-0.14, y - 0.05, 1.10)
         wide = 1.6
@@ -411,6 +416,7 @@ def animate(st, f):
         Tk, Sk = (t0 - 5.0, a_ - 0.2, a_ + 0.75, g, g + 1.0, g + 9.0), (ye(-14.0), ye(-11.3), ye(-10.35), ye(-10.35), ye(-9.3), ye(3.5))
         s = float(np.interp(t, Tk, Sk))
         clogs(AV, s, lambda q: t - float(np.interp(q, Sk[:3] + Sk[4:], Tk[:3] + Tk[4:])) if q > Sk[2] or t < a_ + 0.75 else t - float(np.interp(q, Sk[:3], Tk[:3])), high=0.5)
+        wee(0.0, s - 60.0 + 0.04, 0.52, hop=0.018 * abs(S(PI * (s - 60.0) / 0.5)))
         F(0, (0.9, -8.0, 2.1), (x, y, 0.9), 0.9, 24, PALE), F(1, (0.6, -13.4, 2.4), (-0.2, -8.0, 0.2), 1.6, 40, COLD)
         hero, wide = (P(x, y, 1.0), 1.2) if w != "away" else (P(-0.05, -7.5, 0.2), 0.6)
     elif w == "japan":
@@ -419,6 +425,7 @@ def animate(st, f):
         boy(-0.20, y, PI, s=y + 40.0)
         mine(st.road(-0.20, -40.0), y + 40.0)
         clogs(st.road(0.30), ye(y - 1.3), VW)
+        wee(0.30, y - 1.27, 0.52)
         F(0, (1.2, y - 3.5, 2.6), (0.0, y, 0.8), 1.4, 46, PALE)
         hero, wide = P(-0.2, y, 1.0), 0.35
     elif w == "wooden":
@@ -444,6 +451,7 @@ def animate(st, f):
         boy(-0.42, y, PI, s=y + 10.0, head=-0.62 * lk, nod=0.16 * lk, face=dict(lids=1.0 - blink(1.0), smile=0.25 + 0.45 * lk, gaze=(-16 * lk, -8 * lk)))
         mine(st.road(-0.42, -10.0), y + 10.0)
         clogs(st.road(0.34), ye(y + 0.10), VW)
+        wee(0.34, y + 0.13, 0.52, hop=0.018 * abs(S(PI * (y + 0.1) / 0.5)))
         F(0, (2.0, y + 1.5, 2.0), (-0.3, y, 0.8), 0.9, 26, PALE), F(1, (-2.0, y - 2.2, 2.4), (0, y, 0.5), 1.2, 30, COLD)
         hero, wide = P(-0.35, y, 0.95), 0.9
     elif w in ("legs", "toes", "day"):
@@ -476,10 +484,11 @@ def animate(st, f):
         hero = P(-0.25, y, 1.05)
     elif w == "running":
         night(0.0, rk=0.6)
-        s = ye(-9.4) + 5.2 * u
-        clogs(AV, s, 5.2, stride=0.98, high=1.35, wide=0.10)
+        s = ye(3.70) + 5.2 * (t - T("c1"))
+        clogs(AV, s, 5.2, stride=0.98, high=1.5, wide=0.10)
+        wee(0.0, s - 60.0 + 0.05, 0.34, lean=0.30, shk=2.0, hop=0.05 * abs(S(PI * s / 0.98)))
         F(0, (1.3, 3.4, 2.2), (0, 0.0, 0.2), 1.2, 40, PALE), F(1, (-1.6, -6.0, 2.6), (0, -2.0, 0.2), 1.6, 60, COLD)
-        hero, wide = P(0, float(np.clip(-9.4 + 5.2 * u, -8, 2.0)), 0.2), 0.7
+        hero, wide = P(0, float(np.clip(s - 60.0, -8, 2.0)), 0.4), 0.7
     elif w in ("ask1", "ask1b", "hop", "past"):
         night(5.0, rk=0.5)
         y = 6.15
@@ -487,7 +496,8 @@ def animate(st, f):
             boy(-0.25, y, 0.10, head=0.22, lean=-0.06, sg=("open", "open"), arms=(((-0.300, -0.240, 1.00), (-0.20, -0.62, 0.76), (0.20, -0.76, -0.60)), ((0.300, -0.240, 1.00), (0.20, -0.62, 0.76), (-0.20, -0.76, -0.60))),
                 face=dict(lids=1.18, smile=-0.30, jaw=0.30, gaze=(0, -6)))
             s = ye(3.70) + 5.2 * (t - T("c1"))
-            clogs(AV, s, 5.2, stride=0.98, high=1.35, wide=0.10)
+            clogs(AV, s, 5.2, stride=0.98, high=1.5, wide=0.10)
+            wee(0.0, s - 60.0 + 0.05, 0.34, lean=0.30, shk=2.0, hop=0.05 * abs(S(PI * s / 0.98)))
             hero, wide = P(-0.25, y - 0.05, 1.10), 0.45
         else:
             k = ease(t, T("aside1") - 0.12, T("aside1") + 0.38)
@@ -500,7 +510,8 @@ def animate(st, f):
                 head=(-0.95 + 1.75 * hd) if w == "past" else -0.35 * of, face=dict(lids=1.10 - blink(0.1), smile=-0.10 + 0.25 * of, jaw=LIP * lips("e1") if w == "hop" else 0.25 * hd, gaze=(0, 0)))
             if w == "past":
                 s = ye(6.2) + 5.4 * (t - ps)
-                clogs(AV, min(s, ye(30)), 5.4, stride=0.98, high=1.45, wide=0.10)
+                clogs(AV, min(s, ye(30)), 5.4, stride=0.98, high=1.5, wide=0.10)
+                wee(0.0, min(s, ye(30)) - 60.0 + 0.05, 0.34, lean=0.32, shk=2.4, hop=0.05 * abs(S(PI * s / 0.98)))
                 hero, wide = P(-1.1, y, 1.0), 0.6
             else:
                 hero, wide = P(x, y, 1.02), 1.0
@@ -515,7 +526,8 @@ def animate(st, f):
             boy(-0.36, y, PI, s=sc_, fast=True, nod=-0.05, head=(-0.35 * ease(u, 0.3, 0.7) if w == "faster" else 0.0), face=dict(lids=1.15, smile=-0.25, jaw=0.40, gaze=(-18 * ease(u, 0.3, 0.7), 0) if w == "faster" else (0, 0)))
             mine(st.road(-0.36, -20.0), sc_, kk=0.55, v=VR, high=0.9)
             lag = -1.7 - 0.2 * u if w == "run" else -1.55 + 1.75 * ease(u, 0.1, 1.5) if w == "faster" else 0.15
-            clogs(st.road(0.36), ye(y + lag), 5.0, stride=0.98, high=1.2, wide=0.10)
+            clogs(st.road(0.36), ye(y + lag), 5.0, stride=0.98, high=1.4, wide=0.10)
+            wee(0.36, y + lag + 0.05, 0.34, lean=0.30, shk=2.0, hop=0.05 * abs(S(PI * (y + lag) / 0.98)))
             if w == "three":
                 near = 5.6 - 2.9 * ease(t, T("three") - 0.75, T("three") + 0.6)
                 many(AV, ye(y - near), 3.4, high=1.25)
@@ -807,6 +819,7 @@ def animate(st, f):
             boy(0.10, y, PI, s=y + 10.0, head=0.30 * lk, face=dict(lids=1.0 - blink(1.4), smile=0.30 + 0.40 * lk, gaze=(20 * lk, 0)))
             mine(st.road(0.10, -10.0), y + 10.0)
             clogs(st.road(-0.42), ye(y - 1.15), VW)
+            wee(-0.42, y - 1.12, 0.52, hop=0.018 * abs(S(PI * (y - 1.15) / 0.5)))
             hero, wide = P(0.10, y, 1.05), 1.2
             F(0, (-1.6, y + 2.2, 2.0), (0.1, y, 0.95), 0.9, 24, PALE), F(1, (1.8, y - 3.0, 2.4), (-0.2, y - 0.8, 0.3), 1.3, 34, COLD)
         else:

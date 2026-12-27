@@ -86,9 +86,12 @@ def mats():
         m.setdefault("y_" + k, v)
     n, g = D.mat, Q.gloss
     m["gk_leaf"] = fanmat("gk_leaf", GOLD)
+    m["gk_leafn"] = fanmat("gk_leafn", GOLD, 0.13)                # those that stick to somebody
     m["gk_crown"] = fanmat("gk_crown", GOLD, 0.0, 0.46)
     m["gk_ground"] = leafground("gk_ground")
     m["gk_print"] = g(n("gk_print", (0.034, 0.044, 0.072), 0.22, (0.050, 0.050, 0.060), 26, 0.30), 0.20, 0.6)
+    p_ = m["gk_print"].node_tree.nodes["Principled BSDF"].inputs    # the wet road shows the sky
+    p_["Emission Color"].default_value, p_["Emission Strength"].default_value = (0.05, 0.20, 0.78, 1), 0.20
     m["gk_bark"] = n("gk_bark", (0.155, 0.120, 0.090), 0.95, (0.085, 0.066, 0.052), 9, 0.8)
     m["gk_stone"] = n("gk_stone", (0.250, 0.250, 0.262), 0.92, (0.180, 0.182, 0.195), 5, 0.4)
     m["gk_iron"] = n("gk_iron", (0.040, 0.046, 0.056), 0.5, (0.028, 0.032, 0.040), 14, 0.15)
@@ -253,7 +256,7 @@ def flutter(P0, U, t, h, seed=3, fall=0.75, floor=ZL):
 class Kicks:
     """What flies up under every step. set([(place, seconds since, strength 0..1.5, number)...])."""
 
-    def __init__(self, m, steps=26, per=26):
+    def __init__(self, m, steps=26, per=40):
         self.k, self.per = steps, per
         self.f = Fans("gk_kick", steps * per, m["gk_leaf"], (0.058, 0.084), 5)
         self.o = self.f.o
@@ -370,7 +373,7 @@ class Marks:
                 self.was[k] = on
             if not on:
                 continue
-            for ob, p, dz in ((o, v, ZL + 0.004), (e, r, ZL)):
+            for ob, p, dz in ((o, v, ZL + 0.026), (e, r, ZL + 0.022)):
                 W_ = np.full((self.n, len(p), 3), -400.0)
                 for i, (M, s) in enumerate(it):
                     q = np.array(M)
@@ -534,37 +537,70 @@ class Shoes:
 
 # ---------------------------------------------------------------- somebody the leaves lie on
 class Nobody:
-    """Leaves that stay in the air. kind 'small': the top of a head and two shoulders, a metre high; 'tall': somebody very long who bends down.
-    set(M, fill 0..1, off 0..1, sway): fill: how many have landed; off: they are all falling to the ground."""
+    """Somebody who cannot be seen, by the leaves that stick to them. kind 'small': a metre high, a round head and narrow shoulders; 'tall': very long, it bends down, and its arms hang to the ground.
+    set(M, fill 0..1, off, shake): fill: how many have landed, the top ones first; off: they are all falling to the ground."""
 
     def __init__(self, m, kind):
         g = np.random.default_rng(12 if kind == "small" else 31)
-        if kind == "small":
-            B_ = [((0, 0, 0.90), (0.115, 0.125, 0.125), 17), ((0, 0.02, 0.70), (0.185, 0.105, 0.060), 12)]
+        if kind == "small":                                     # (a, b, radius at a, radius at b) or (middle, radii)
+            B_ = [((0, 0, 0.875), (0.125, 0.130, 0.135)), ((-0.115, 0, 0.665), (0.115, 0, 0.665), 0.072, 0.072), ((0, 0, 0.64), (0, 0, 0.36), 0.125, 0.150)] + [((q * 0.175, 0, 0.655), (q * 0.215, -0.03, 0.40), 0.050, 0.040) for q in (-1, 1)]
+            gap, low = 0.036, -0.75
         else:                                                   # it looks along -y; the head hangs forward, the back is long
-            B_ = [((0, -0.72, 2.10), (0.20, 0.26, 0.24), 74), ((0, -0.36, 2.30), (0.20, 0.34, 0.20), 40), ((0, 0.10, 2.16), (0.74, 0.40, 0.30), 150), ((-0.70, 0.02, 1.86), (0.16, 0.20, 0.30), 22), ((0.70, 0.02, 1.86), (0.16, 0.20, 0.30), 22),
-                  ((0, 0.95, 1.92), (0.46, 0.85, 0.26), 120), ((0, 2.10, 1.62), (0.40, 0.95, 0.24), 110), ((0, 3.20, 1.26), (0.30, 0.80, 0.20), 70)]
+            B_ = [((0, -0.74, 2.08), (0.215, 0.27, 0.25)), ((0, -0.62, 2.12), (0, 0.02, 2.14), 0.125, 0.20), ((0, 0.12, 2.06), (0.60, 0.42, 0.33)), ((0, 0.70, 1.90), (0.45, 0.95, 0.33)), ((0, 2.00, 1.60), (0.38, 1.05, 0.29)), ((0, 3.15, 1.24), (0.27, 0.85, 0.22))]
+            for q in (-1, 1):
+                B_ += [((q * 0.58, 0.02, 2.02), (q * 0.80, -0.20, 1.18), 0.150, 0.100), ((q * 0.80, -0.20, 1.18), (q * 0.62, -0.62, 0.42), 0.098, 0.066), ((q * 0.60, -0.70, 0.30), (0.095, 0.125, 0.120))]
+            gap, low = 0.060, -0.55
+
+        def inside(p, b, k=0.97):
+            if len(b) == 2:
+                return (((p - np.array(b[0])) / np.array(b[1])) ** 2).sum(1) < k * k
+            a_, d_ = np.array(b[0], float), np.array(b[1], float) - np.array(b[0], float)
+            u = np.clip((p - a_) @ d_ / (d_ @ d_), 0, 1)
+            return np.linalg.norm(p - a_ - u[:, None] * d_, axis=1) < k * (b[2] + (b[3] - b[2]) * u)
         P, N_ = [], []
-        for c, r, n in B_:
-            d = g.normal(size=(n * 5, 3))
-            d /= np.linalg.norm(d, axis=1)[:, None]
-            d = d[d[:, 2] > 0.12][:n]
-            p = np.array(c) + d * np.array(r)
-            ok = np.ones(len(p), bool)
-            for c2, r2, _ in B_:                                # not inside the next part
-                if c2 != c:
-                    ok &= (((p - np.array(c2)) / np.array(r2)) ** 2).sum(1) > 0.96
-            P.append(p[ok]), N_.append((d / np.array(r))[ok])
-        self.P, self.N = np.concatenate(P), np.concatenate(N_)
-        self.N /= np.linalg.norm(self.N, axis=1)[:, None]
+        for i, b in enumerate(B_):
+            if len(b) == 2:
+                c, r = np.array(b[0], float), np.array(b[1], float)
+                n = int(9 * 4 * PI * np.mean([(r[0] * r[1]) ** 1.6, (r[0] * r[2]) ** 1.6, (r[1] * r[2]) ** 1.6]) ** (1 / 1.6) / gap ** 2)
+                d = g.normal(size=(n, 3))
+                d /= np.linalg.norm(d, axis=1)[:, None]
+                q, nn = c + d * r, d / r
+            else:
+                a_, e_ = np.array(b[0], float), np.array(b[1], float)
+                ln = np.linalg.norm(e_ - a_)
+                x = (e_ - a_) / ln
+                v = np.cross(x, (0.3, 1.0, 0.1))
+                v /= np.linalg.norm(v)
+                w = np.cross(x, v)
+                n = int(9 * 2 * PI * (b[2] + b[3]) / 2 * ln / gap ** 2)
+                u, h = g.random(n), g.uniform(0, 2 * PI, n)
+                nn = np.cos(h)[:, None] * v + np.sin(h)[:, None] * w
+                q = a_ + u[:, None] * (e_ - a_) + nn * (b[2] + (b[3] - b[2]) * u)[:, None]
+            nn = nn / np.linalg.norm(nn, axis=1)[:, None]
+            ok = nn[:, 2] > low
+            for k, b2 in enumerate(B_):                         # not inside the next part
+                if k != i:
+                    ok &= ~inside(q, b2)
+            P.append(q[ok]), N_.append(nn[ok])
+        P, N_ = np.concatenate(P), np.concatenate(N_)
+        o = g.permutation(len(P))
+        P, N_ = P[o], N_[o]
+        keep = np.empty((0, 3))                                 # like tiles: never two in one place
+        ix = []
+        for i, q in enumerate(P):
+            if not len(ix) or ((keep - q) ** 2).sum(1).min() > gap * gap:
+                keep = np.vstack([keep, q])
+                ix.append(i)
+        self.P, self.N = P[ix], N_[ix]
         n = self.n = len(self.P)
-        self.a, self.w = g.uniform(0, 2 * PI, n), g.random(n)
-        self.dip = g.normal(0, 0.16, (n, 3))
-        self.f = Fans("gk_nob_" + kind, n, m["gk_leaf"], (0.062, 0.092) if kind == "tall" else (0.058, 0.078), 41)
+        z = self.P[:, 2]
+        self.a, self.w = g.uniform(0, 2 * PI, n), 0.45 * g.random(n) + 0.55 * (z.max() - z) / (z.max() - z.min())
+        self.dip = g.normal(0, 0.22, (n, 3))
+        self.f = Fans("gk_nob_" + kind, n, m["gk_leafn"], (0.080, 0.118) if kind == "tall" else (0.050, 0.070), 41)
         self.o, self.t = self.f.o, None
 
-    def set(self, M=None, fill=1.0, off=None, shake=0.0, t=0.0, bend=None):
-        """off: seconds since they let go (None: they lie still). bend: a function (P, N) -> (P, N) in its own frame."""
+    def set(self, M=None, fill=1.0, off=None, shake=0.0, t=0.0, bend=None, still=False):
+        """off: seconds since they let go (None: they lie still). bend: a function (P, N) -> (P, N) in its own frame. still: fill stays as it is, none is on its way down."""
         if M is None or fill <= 0:
             self.f.set()
             return
@@ -573,7 +609,7 @@ class Nobody:
         q = np.array(M)
         W_, NW = P @ q[:3, :3].T + q[:3, 3], (N_ + self.dip) @ q[:3, :3].T
         # still on the way down: each one stops where it touches somebody
-        k = np.clip((fill * 1.25 - self.w) / 0.25, 0, 1)
+        k = np.clip((fill * 1.25 - self.w) / 0.25, 0, 1) if not still else (self.w < fill) * 1.0
         late = k < 1
         W_[late, 2] += (1 - k[late]) * 1.7
         W_[late, 0] += 0.16 * np.sin(5 * (1 - k[late]) * 2 + self.a[late])
@@ -883,7 +919,32 @@ def me_(m):
             o.location = q_ + V3((0, 0, 0.012 * wiggle * max(0.0, S(9.0 * t + 0.9 * k))))
     p.sock, p.bare = sock, None
     sock()
+    cuffs(p, m, "gk_teal")
     return p
+
+
+def cuffs(p, m, key):
+    """A knitted cuff between the wide sleeve and the wrist, so that nobody looks into an empty sleeve."""
+    p.kn = [VI.Tube(f"{p.nm}_kc{i}", m[key], 10, 26) for i in range(2)]
+    stand, gone = p.stand, p.hide
+
+    def go(*a, **kw):
+        M = stand(*a, **kw)
+        k = p.k
+        for i in range(2):
+            Hm, el = p.g.hands[i].root.matrix_world, p.g.arms[i][1].matrix_world.translation
+            wr, wb = Hm @ V3((0, 0, 0.004)), Hm @ V3((0, 0, -0.060))
+            d = (wr - wb).normalized()
+            p.kn[i].set([wb - d * 0.010 * k, wb + d * 0.022 * k, wb + d * 0.046 * k, wr, wr + d * 0.008 * k], [v * k for v in (0.0448, 0.0444, 0.0415, 0.0345, 0.0290)], None, None, 0.02, i)
+        return M
+
+    def away():
+        gone()
+        for q in p.kn:
+            q.set()
+    p.stand, p.hide = go, away
+    old = p.objs
+    p.objs = lambda: old() + [q.o for q in p.kn]
 
 
 class Legs:

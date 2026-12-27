@@ -98,6 +98,10 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "aft99": ("nPczCjzI2devNBz1zQrb", dict(stability=0.52, similarity_boost=0.8, style=0.30, speed=0.74)),   # EP99: very polite, very tall, right behind you
     "aft99b": ("nPczCjzI2devNBz1zQrb", dict(stability=0.24, similarity_boost=0.8, style=0.62, speed=0.92)),  # EP99: the same, and now there is somebody behind HIM
     "bet99": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.34, similarity_boost=0.8, style=0.45, speed=0.84)),   # EP99: wooden shoes, whispering
+    "kid101": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.46, similarity_boost=0.8, style=0.25, speed=0.90)),  # EP101: whoever has just played, wide awake and quite sure
+    "mach101": ("onwK4e9ZLuTAKqWW03F9", dict(stability=0.70, similarity_boost=0.8, style=0.10, speed=0.86)),  # EP101: the machine, pleased with you
+    "hil100": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.50, similarity_boost=0.8, style=0.30, speed=0.84)),  # EP100: the hill, very polite, more than one of them, like cups on a shelf
+    "fin100": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.34, similarity_boost=0.8, style=0.50, speed=0.94)),  # EP100: the little brother, six, thinks about cake
     "wap93b": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.50, similarity_boost=0.8, style=0.30, speed=0.84)),  # EP93: the same gentleman, as tall as the church
     "unc92": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.56, similarity_boost=0.8, style=0.16, speed=0.84)),  # EP92: my uncle, who has drummed for this street for thirty years and does not raise his voice
     "coach": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.45, similarity_boost=0.8, style=0.30, speed=0.92)),   # EP69: skating coach, a thermos, no doubts
@@ -264,6 +268,10 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "slp98c": "highpass=f=100,aecho=0.85:0.4:95|210:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.4,alimiter=limit=0.8:level=0",
     "aft99": "asetrate=44100*0.78,aresample=44100,atempo=1.10,highpass=f=55,bass=g=3:f=120,aecho=0.9:0.40:23|47|89:0.22|0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.6,alimiter=limit=0.8:level=0",
     "aft99b": "asetrate=44100*0.92,aresample=44100,atempo=1.04,highpass=f=80,vibrato=f=6.5:d=0.18,aecho=0.9:0.32:23|47:0.16|0.09,acompressor=threshold=0.1:ratio=3,volume=2.4,alimiter=limit=0.8:level=0",
+    "kid101": "asetrate=44100*1.14,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.25,alimiter=limit=0.8:level=0",
+    "mach101": "asetrate=44100*0.93,aresample=44100,atempo=1.0,acrusher=bits=5:mix=0.55:samples=5,tremolo=f=62:d=0.55,highpass=f=210,lowpass=f=4300,aecho=0.9:0.35:11|29:0.30|0.16,acompressor=threshold=0.09:ratio=4,volume=5.2,alimiter=limit=0.8:level=0",
+    "hil100": "asplit=3[hx][hy][hz];[hx]asetrate=44100*0.90,aresample=44100,atempo=1.1111[hx1];[hy]asetrate=44100*1.14,aresample=44100,atempo=0.8772,adelay=21,volume=0.55[hy1];[hz]asetrate=44100*1.33,aresample=44100,atempo=0.7519,adelay=37,volume=0.30[hz1];[hx1][hy1][hz1]amix=inputs=3:normalize=0:duration=first,highpass=f=170,treble=g=3:f=3800,aecho=0.9:0.4:23|61|137:0.26|0.18|0.12,acompressor=threshold=0.09:ratio=3,volume=1.9,alimiter=limit=0.8:level=0",
+    "fin100": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.3,alimiter=limit=0.8:level=0",
     "bet99": "asetrate=44100*1.26,aresample=44100,atempo=0.86,highpass=f=240,afftfilt=real='hypot(re,im)*cos((random(0)*2-1)*2*3.14)':imag='hypot(re,im)*sin((random(1)*2-1)*2*3.14)':win_size=512:overlap=0.75,highpass=f=520,treble=g=4:f=2600,acompressor=threshold=0.06:ratio=4,aecho=0.9:0.25:9|19:0.18|0.10,volume=9.0,alimiter=limit=0.8:level=0",
     "wap93b": "asetrate=44100*0.68,aresample=44100,atempo=1.32,highpass=f=48,bass=g=5:f=120,aecho=0.9:0.45:110|260|470:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=4.6,alimiter=limit=0.8:level=0",
     "unc92": "highpass=f=80,bass=g=1.5:f=150,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.18:19|41:0.09|0.05,volume=4.6,alimiter=limit=0.8:level=0",
