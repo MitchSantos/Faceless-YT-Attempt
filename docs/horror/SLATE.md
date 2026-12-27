@@ -1270,3 +1270,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the last picture is the first: the two paws in the hallway, still in time.
 - **Colour rule:** red belongs to people: papers, lanterns, the drum, my hoodie, the ribbon on our lion's horn.
 - **Comment question:** How long could YOU keep drumming?
+
+## 93 He's Only as Tall as You Look. Don't Look Up (story card, decision)
+
+- **Folklore:** two old stories that know each other's trick. The Shidaidaka of the Chugoku region in Japan (many tellings from Shimane) looks like a person on the road and grows the further up you look; lower your eyes and it shrinks, until it is gone. Its relative, the Mikoshi-nyudo, starts small and grows as you look up at it. And Lange Wapper of Antwerp, a trickster in stories from the sixteenth century on, is sometimes as small as a newborn and sometimes so tall that people took him for a second tower beside the cathedral; he looks in at upstairs windows. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Shidaidaka, https://yokai.jp/en/yokai/shidai-daka, https://en.wikipedia.org/wiki/Mikoshi-ny%C5%ABd%C5%8D, https://yokai.jp/en/yokai/mikoshi-nyudo, https://en.wikipedia.org/wiki/Lange_Wapper, https://atlasobscura.com/places/lange-wapper-statue, https://www.amazingbelgium.be/2015/10/lange-wapper-legendary-giant-of-antwerp.html.
+- **Ours:** the gentleman with his manners and his orange socks, the jam jar, the baby sister, the banknote, the whole town looking up, the moon in his pocket.
+- **Handled with care:** he touches nobody. No town is named, the church is only a building, nobody prays and nobody mocks. His hat is dark slate like a spire. He does not look like the statue in Antwerp. The old stories' women and drunkards are left out.
+- **No gore:** nobody is hurt; a ceiling is.
+- **Hook:** a cathedral with one finished tower and one stump, a second spire beside it that is lifted, politely. "Our cathedral has one tower. Tonight, it has two."
+- **Choice 1:** he wants you to look up. A: run home (I look back to see if he is coming, back is up, and his hat covers the stars). B: look at his shoes (giant shoes, dad's shoes, doll shoes).
+- **Choice 2:** everybody is looking up. A: shout "Don't look at him!" (everybody looks, even the ones who hadn't). B: shout "Who dropped this money?" (every head goes down, his too).
+- **Fair clues:** Grandma says the whole rule in the first ten seconds. He says "Look at me!" when he shrinks. "Don't look up" made me look up, so shouting it can't work.
+- **The turn:** I put him where my baby sister can't reach him. "She can't reach it. But she can look."
+- **The end:** nobody saw where he went. "You're looking down, aren't you? At your phone." Somebody very small comes up at the lower edge of the picture. "Good. Don't look up."
+- **The loop:** he grows with those words; the next picture is the town with two towers.
+- **Colour rule:** orange belongs to him: socks, bow tie, hatband, handkerchief, the lining of the hat.
+- **Comment question:** Did you look up?

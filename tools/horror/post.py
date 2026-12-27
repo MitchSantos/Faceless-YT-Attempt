@@ -1797,6 +1797,27 @@ def huldra(a):
     return grain(vignette(a + np.array([0.007, 0.012, 0.006]), 0.34), 0.020, 9)
 
 
+def vlaams(a):
+    """EP93: an old Flemish panel. Umber and amber where the lamps are, deep teal in the dusk, varnish over everything, soft edges round the lights; orange stays loud."""
+    hot = np.clip(a - 0.58, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.3, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * glow * np.array([1.12, 0.78, 0.40])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    org = np.clip(a[..., 0:1] - 0.9 * a[..., 1:2], 0, 1) * np.clip(1 - 3.0 * a[..., 2:3], 0, 1)
+    a = lum + (a - lum) * (0.98 + 0.42 * np.clip(org * 3.0, 0, 1))
+    m = np.clip((lum - 0.08) * 1.7, 0, 1)
+    a = a * (np.array([0.80, 1.03, 1.12]) * (1 - m) + np.array([1.075, 0.995, 0.850]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.28 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.30 * (a - 0.33) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.010, 0.010, 0.008]), 0.28), 0.020, 9)
+
+
 def wushi(a):
     """EP92: a New Year's poster. Jade in the shadows, gold in the light, red like fresh lacquer, a soft glow round the lanterns, the grain of cheap paper."""
     hot = np.clip(a - 0.60, 0, 1)

@@ -98,8 +98,8 @@ def _camera():
         year=[("0", (RX - 0.16, 2.20, 0.50), (RX + 0.02, -1.40, 0.47), 60), ("1", *FIRST)],
     )
     b1 = T("b1") - 0.25
-    MOVE = {"follows": lambda t, t0: ((0.42, 5.10 + VS * (t - t0), 1.12), (0.10, 1.9 + VS * (t - t0), 1.02), 30),
-            "always": lambda t, t0: ((-1.75, 4.05 + VS * (t - t0), 0.30), (0.05, 3.05 + VS * (t - t0), 0.26), 27),
+    MOVE = {"follows": lambda t, t0: ((0.55, 5.25 + VS * (t - t0), 1.14), (-0.02, 1.9 + VS * (t - t0), 1.00), 27),
+            "always": lambda t, t0: ((-2.72, 2.62 + VS * (t - t0), 0.36), (0.05, 2.36 + VS * (t - t0), 0.46), 21),
             "hang": lambda t, t0: ((-1.10 - 0.12 * ease(t, t0, t0 + 2.3), 3.10, 1.50), (-2.88, 5.05, 1.50), 27 + 1.5 * ease(t, t0, t0 + 2.3)),
             "chew": lambda t, t0: ((-2.98, 3.10, 1.40), (-2.72, 5.02, 1.28), 33 + 3 * (t - t0)),
             "spit": lambda t, t0: ((-2.55 + 0.05 * (t - t0), 2.05, 1.38), (-2.52, 5.00, 1.22), 27)}
@@ -472,7 +472,7 @@ def animate(st, f):
             bb = (t - t0) * 2.1
             cu, cv = need("cua"), need("cub")
             z = 1.24 - 0.62 * bk + 0.76 * up
-            L.set(AT(X + 0.05, 0.75, 0.0), bb, 0.35 * (1 - up), at=(0, -0.34 + 0.30 * up, z), look=(0, 0.50 * bk - 0.40 * up, 0), jaw=0.10 + 0.2 * bk, lids=1 - 0.7 * bk, low=0.34 * bk, rump=(0, 1.55, 0.96), feet=((-0.12, 0.02, 0, 0), (0.12, 0.06, 0, 0), None, None) if up > 0.01 else None, step=False)
+            L.set(AT(X + 0.05, 0.75, 0.0), bb, 0.35 * (1 - up), at=(0, -0.34 + 0.30 * up, z), look=(0, 0.50 * bk - 0.40 * up, 0), jaw=0.10 + 0.2 * bk, lids=1 - 0.7 * bk, low=0.34 * bk, rump=(0, 1.55, 0.96), feet=((-0.12, 0.02, 0, 0), (0.12, 0.06, 0, 0), None, None) if up > 0.01 else None, hips=((-0.080, 0.150, 0.925), (0.080, 0.150, 0.925), None, None) if up > 0.25 else None, step=False)
             if up > 0.25:
                 G_ = lambda s: M.B.grip((X + 0.05 + s * 0.235, 0.75 - 0.06, z - 0.285), (s * 0.10, 0.05, 1), (0, -1, 0.05))    # noqa: E731
                 cu.stand(X + 0.05, 0.80, 0.0, -0.05 * (1 - up), hands=(G_(-1), G_(1)), hint=(0.8, 0.1, -0.4), face=dict(lids=1 - blink(0.2), smile=0.85, jaw=0.30))
@@ -507,14 +507,14 @@ def animate(st, f):
                 F(0, (0.6, yl + 5.0, 2.6), (0, yl + 1.4, 1.0), 1.2, 95, DAYL)
                 hero, wide = P(0, yl + 1.9, 1.0), 8.0
             else:                                               # boots, and behind them two pairs of shoes
-                F(0, (-2.3, yl + 1.6, 1.3), (0, yl + 0.8, 0.2), 1.0, 60, DAYL)
-                hero, wide = P(-0.05, yl + 0.9, 0.12), 12.0
+                F(0, (-2.4, yl + 1.2, 1.5), (0, yl + 0.4, 0.3), 1.0, 90, DAYL)
+                hero, wide = P(-0.05, yl + 0.3, 0.12), 14.0
         elif w == "two":
             up = 1 - ease(t, T("one1") - 0.30, T("one1") + 0.10)
             z = 1.24 + 0.76 * up
             X0, Y0 = 0.05, 6.05
             cx, cy = 0.50 * up, 0.66 + 0.80 * (1 - up)
-            L.set(AT(X0, Y0, PI), b, 0.85 * (1 - up), at=(0, -0.34 + 0.30 * up, z), look=(0, -0.36 * up, 0.05 * S(3 * t) * up), rump=(0, 1.50, 0.97), jaw=0.18 if up > 0.5 else None, lids=1 - 1.0 * max(0.0, 1 - abs(t - T("one1") - 0.42) / 0.14), feet=((-0.12, 0.02, 0, 0), (0.12, 0.05, 0, 0), (cx - 0.12, cy, 0, 0), (cx + 0.12, cy - 0.04, 0, 0)) if up > 0.01 else None, step=up < 0.5, hips=((cx - 0.085, cy + 0.07, 0.735), (cx + 0.085, cy + 0.07, 0.735)) if up > 0.01 else None)
+            L.set(AT(X0, Y0, PI), b, 0.85 * (1 - up), at=(0, -0.34 + 0.30 * up, z), look=(0, -0.36 * up, 0.05 * S(3 * t) * up), rump=(0, 1.50, 0.97), jaw=0.18 if up > 0.5 else None, lids=1 - 1.0 * max(0.0, 1 - abs(t - T("one1") - 0.42) / 0.14), feet=((-0.12, 0.02, 0, 0), (0.12, 0.05, 0, 0), (cx - 0.12, cy, 0, 0), (cx + 0.12, cy - 0.04, 0, 0)) if up > 0.01 else None, step=up < 0.5, hips=((-0.080, 0.150, 0.925), (0.080, 0.150, 0.925), (cx - 0.080, cy + 0.120, 0.925), (cx + 0.080, cy + 0.120, 0.925)) if up > 0.01 else None)
             if up > 0.22:
                 cu, cv = need("cua"), need("cub")
                 Mw = AT(X0, Y0, PI)
@@ -631,7 +631,7 @@ def animate(st, f):
                 Lw.set(Mw, b, 0.8, at=(0, -0.38, 1.04), look=(0, 0.02, 0))
                 k = ease(t, T("cousins2") + 0.40, T("cousins2") + 1.10)
                 cousins()
-                F(0, (-0.8, 12.6, 2.4), (-3.0, 11.5, 0.8), 1.0, 60, DAYL)
+                F(0, (-0.8, 12.6, 2.4), (-3.0, 11.5, 0.8), 1.0, 60, DAYL), F(1, (3.2, 11.6, 2.2), (1.6, Y, 1.1), 0.9, 58, DAYL)
                 hero, wide = P(1.0, 13.2, 1.1).lerp(P(-2.95, 11.55, 0.85), k), 8.0
         elif w == "eating":
             cousins(1.0, ease(t, T("eating") + 0.30, T("eating") + 0.65), True)
@@ -862,7 +862,7 @@ MIX = [
     DRUM("b3-0.30", "didnt-0.15", 0.32), CLAP("b3-0.30", "didnt-0.30", 0.12), PAWS("b3-0.30", "didnt-0.15", 0.20), one("chew92", "last1+0.62", 0.75, 0.40, 0.05, fade=0.12),
     DRUM("didnt-0.15", "looked-0.06", 0.20, lp=700), DAY("didnt-0.15", "c1-0.20", 0.07, 5.0, lp=500), one("hush92", "didnt+0.25", 2.0, 0.34, 0.86), one("wet92", "didnt+0.72", 0.7, 0.36, 0.05), one("gulp92", "swallow-0.02", 1.6, 0.78, 0.10),
     # no shoes
-    one("huff92", "looked+0.10", 1.8, 0.28, 0.05, fade=0.4), PAWS("looked", "cousins2-0.10", 0.62), one("rise92", "noshoes-0.10", 2.0, 0.30, 0.0, fade=0.5), DAY("c1-0.20", "c2-0.20", 0.05, 8.0, lp=400),
+    one("huff92", "looked+0.10", 1.8, 0.28, 0.05, fade=0.4), PAWS("looked", "cousins2-0.10", 0.40), one("rise92", "noshoes-0.10", 2.0, 0.20, 0.0, fade=0.5), DAY("c1-0.20", "c2-0.20", 0.05, 8.0, lp=400),
     # eating dumplings
     DAY("c2-0.20", "d1-0.20", 0.17, 2.0), one("eat92", "eating-0.25", 2.2, 0.46, 0.05),
     # so I kept drumming
@@ -887,7 +887,7 @@ MIX = [
     PAWS("leave-0.30", "g2-0.20", 0.26), DRUM("g2-0.20", "end", 0.32), PAWS("g2-0.20", "end", 0.26), low("g1-0.15", "end", 0.24, 0, 0.6), one("year92", "means+0.30", 2.4, 0.30, 0.01, fade=0.5),
 ]
 SOUND = dict(drone=[("0", 0.05), ("a2-0.20", 0.0), ("didnt-0.10", 0.10), ("c2-0.20", 0.0), ("looked2-0.10", 0.08), ("sped-0.10", 0.0), ("broke", 0.09), ("three1-0.20", 0.0), ("played1", 0.08), ("gone-0.30", 0.0), ("went-0.10", 0.10), ("g1", 0.04), ("end", 0.05)],
-             booms=[("swallow+0.90", 0.30), ("noshoes", 0.34), ("went+0.36", 0.36), ("k3_e-0.10", 0.40)], heart=[("broke+0.90", "three1-0.30")], sting=[])
+             booms=[("swallow+0.90", 0.30), ("noshoes", 0.26), ("went+0.36", 0.36), ("k3_e-0.10", 0.30)], heart=[("broke+0.90", "three1-0.30")], sting=[])
 EP = dict(
     slug="noshoes", look="wushi", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     spoken={"Nian": "Nyen"}, gap=0.66,

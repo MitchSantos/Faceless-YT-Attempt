@@ -605,7 +605,7 @@ class Lion:
         self.set()
 
     def set(self, M=None, b=0.0, e=1.0, at=None, look=(0, 0, 0), jaw=None, lids=None, ear=None, gaze=(0, 0), rump=None, feet=None, wag=0.0, legs=True, sway=1.0, step=True, tail=0.0, path=None, cyc=4.0, low=0.0, gulp=None, hips=None):
-        """M: where it stands. b: the beat it has reached. e: how much it dances (0 stands still). at: the head (own metres); look: head yaw, nod, tilt; rump: (x, y, z); feet: four (x, y, z, pitch) or None. path(b) -> M at another beat: the feet then stand where they came down. cyc: beats between two steps of one foot. low: it goes down in front. gulp: 0..1, how far down a lump has got. hips: where the two hind legs begin, if not under the back."""
+        """M: where it stands. b: the beat it has reached. e: how much it dances (0 stands still). at: the head (own metres); look: head yaw, nod, tilt; rump: (x, y, z); feet: four (x, y, z, pitch) or None. path(b) -> M at another beat: the feet then stand where they came down. cyc: beats between two steps of one foot. low: it goes down in front. gulp: 0..1, how far down a lump has got. hips: where the four legs begin, if not there (None: there)."""
         if M is None:
             self.h.set(), self.b.set(), self.t.set()
             for q in self.legs:
@@ -678,8 +678,8 @@ class Lion:
                 continue
             sd = (-1, 1, -1, 1)[i]
             hip = (V3((sd * 0.155, at.y + 0.42, 0.72 - low)) if i < 2 else V3((rp.x + sd * 0.150, rp.y - 0.08, 0.70))) if w else (V3((at.x * 0.6 + sd * 0.105, at.y + 0.40, 0.86 - low)) if i < 2 else V3((rp.x + sd * 0.105, rp.y - 0.10, 0.84)))
-            if hips is not None and i > 1:
-                hip = V3(hips[i - 2])
+            if hips is not None and hips[i] is not None:
+                hip = V3(hips[i])
             if feet is not None and feet[i] is not None:
                 x, y, z, pi_ = feet[i]
                 ft = V3((x, y, z))
