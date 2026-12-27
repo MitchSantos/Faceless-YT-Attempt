@@ -1377,6 +1377,89 @@ class Above:
         self.stalk.rt.matrix_world = FAR
 
 
+# ---------------------------------------------------------------- small things for the end
+def kneel(p, m, jean, boot):
+    """Legs that kneel: adds p.kneel(x, y, turn, z=floor, **stand keywords); p.stand gives the standing legs back."""
+    R, k = p.g.root, p.k
+    own = []
+    for s in (-1, 1):
+        P = [V3((s * 0.076, 0.020, 0.690)), V3((s * 0.082, -0.030, 0.560)), V3((s * 0.088, -0.075, 0.390)), V3((s * 0.090, -0.050, 0.312)), V3((s * 0.090, 0.080, 0.308)), V3((s * 0.088, 0.300, 0.312))]
+        c = D.bez(P, 60)
+        rows = []
+        for j, q in enumerate(c):
+            d = (c[min(j + 1, 60)] - c[max(j - 1, 0)]).normalized()
+            n_, u = V3((1, 0, 0)).cross(d).normalized(), j / 60
+            r = float(np.interp(u, (0, 0.30, 0.52, 0.66, 1), (0.078, 0.070, 0.064, 0.060, 0.054)))
+            rows.append([tuple(q + V3((1, 0, 0)) * (C(a) * r * (1 + 0.03 * S(3 * a + 20 * u))) + n_ * (S(a) * r)) for a in [2 * PI * i / 36 for i in range(36)]])
+        own.append(D.loft(p.nm + "_kn", rows, m[jean], R))
+        rows = [[(s * 0.088 + C(a) * w, y, 0.312 + dz + S(a) * h) for a in [2 * PI * i / 32 for i in range(32)]] for y, w, h, dz in
+                ((0.090, 0.0001, 0.0001, 0), (0.090, 0.066, 0.066, 0), (0.200, 0.062, 0.062, 0), (0.330, 0.058, 0.060, 0.002), (0.400, 0.060, 0.080, -0.006), (0.440, 0.060, 0.096, -0.020), (0.462, 0.048, 0.080, -0.026), (0.468, 0.0001, 0.0001, -0.03))]
+        own.append(D.loft(p.nm + "_knb", rows, m[boot], R))
+    legs = [o for lg in p.g.legs for o in fam(lg) if o.type in ("MESH", "CURVE")]
+    stand, old = p.stand, p.hide
+
+    def up_(*a, **kw):
+        M = stand(*a, **kw)
+        show(own, False), show(legs, True)
+        return M
+
+    def kn(x=0, y=0, turn=0.0, z=0.0, **kw):
+        M = stand(x, y, turn, z=z - 0.248 * k, **kw)
+        show(own, True), show(legs, False)
+        return M
+
+    def gone():
+        old()
+        show(own, False), show(legs, True)
+    p.stand, p.kneel, p.hide = up_, kn, gone
+    show(own, False)
+    return p
+
+
+def plug(m):
+    """The hole, filled in: a low heap of dark earth. Lies on the origin."""
+    na, P = 140, []
+    rr = np.concatenate([np.linspace(0.0, 1.0, 34), [1.06, 1.12]])
+    for q in rr:
+        for i in range(na):
+            a = 2 * PI * i / na
+            r = rim(a) * 1.20 * q + 1e-4
+            x, y = r * C(a), r * S(a)
+            h = 0.170 * max(0.0, 1 - q * q) ** 0.8 * (1 + 0.35 * noise.noise((2.6 * x, 2.6 * y, 5.0)))
+            P.append((x, y, gz(x, y) - 0.05 * max(0, q - 0.98) / 0.14 + h + (0.030 * noise.noise((9 * x, 9 * y, 1.0)) + 0.016 * noise.noise((23 * x, 23 * y, 4.0))) * min(1, (1.12 - q) * 6)))
+    o = E.solid("hc_plug", P, [(j * na + i, (j + 1) * na + i, (j + 1) * na + (i + 1) % na, j * na + (i + 1) % na) for j in range(len(rr) - 1) for i in range(na)], m["hc_soil"], None)
+    g, it = random.Random(9), []
+    for _ in range(420):                                        # clods
+        a, q = g.uniform(0, 2 * PI), math.sqrt(g.random()) * 1.12
+        r = rim(a) * 1.20 * q
+        x, y = r * C(a), r * S(a)
+        h = 0.170 * max(0.0, 1 - q * q) ** 0.8 * (1 + 0.35 * noise.noise((2.6 * x, 2.6 * y, 5.0)))
+        it.append((x, y, gz(x, y) + h + 0.004, g.uniform(0.008, 0.030), g.uniform(0, 6.3), g.uniform(0, 1.0)))
+    q = D.merged("hc_clod", pebble(8, m["hc_soil"], 2), it)
+    q.parent = o
+    e = H.empty("hc_plug_e")
+    o.parent = e
+    e.matrix_world = FAR
+    return e
+
+
+def packet(m):
+    """The packet the beans came in: 0.085 wide, 0.125 high, the picture to -Y, its middle at the origin."""
+    e = H.empty("hc_packet")
+    n = D.mat
+    w, h = 0.0425, 0.0625
+    rows = [[(x * k, y * t, z) for x, y in ((-w, -1), (0, -1.25), (w, -1), (w, 1), (0, 1.25), (-w, 1))] for z, t, k in ((-h, 0.0007, 1.0), (-h * 0.90, 0.0045, 1.0), (0.0, 0.0085, 0.985), (h * 0.70, 0.0040, 1.0), (h * 0.84, 0.0010, 1.0), (h, 0.0007, 1.0))]
+    D.loft("hc_pk", rows, n("hc_pkm", (0.560, 0.520, 0.440), 0.8, (0.500, 0.460, 0.385), 30, 0.10), e)
+    bx("hc_pkb", (0, -0.0100, 0.028), (0.074, 0.0006, 0.030), n("hc_pkr", (0.300, 0.050, 0.050), 0.7), e, 0.0)
+    K.text("hc_pkt", "MAGIC", 0.0170, m["hc_white"], (0, -0.0108, 0.0345), (PI / 2, 0, 0), e, 0.0003)
+    K.text("hc_pkt", "BEANS", 0.0170, m["hc_white"], (0, -0.0108, 0.0200), (PI / 2, 0, 0), e, 0.0003)
+    for i, (x, z, a) in enumerate(((-0.020, -0.012, 0.5), (0.004, -0.006, -0.4), (0.022, -0.020, 1.1), (-0.008, -0.028, 0.0))):
+        b = bean(m, "hc_pkbn")
+        b.parent, b.matrix_local = e, tr((x, -0.0108, z)) @ rot(a, 4, "Y") @ Matrix.Scale(1.35, 4)
+    e.matrix_world = FAR
+    return e
+
+
 if __name__ == "__main__":
     import sys
     sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "explainer")]

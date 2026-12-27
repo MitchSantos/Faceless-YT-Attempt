@@ -228,8 +228,11 @@ def animate(st, f):
                 hoofs=lambda q: q.set(), dent=lambda q: q.hide(), walker=lambda q: q.hide(), tracks=lambda q: q.set(), me=off, sis=off, men=off, sisn=off, post=off, dad=off, miss=off,
                 mug=lambda q: setattr(q, "matrix_world", M.FAR), lol=lambda q: [setattr(o, "matrix_world", M.FAR) for o in q], arm=lambda q: q.place(), smoke=lambda q: q.hide(), snow=lambda q: q.set(),
                 pow=lambda q: q.set(), puffs=lambda q: q.hide())
+    for k in ("town", "home", "guest", "room", "field", "school"):      # all of them stand there from the first picture on
+        need(k)
     for k, q in st.got.items():
         away[k](q)
+    M.show([o for o in M.fam(st.got["room"].root) if o.type != "EMPTY"], w in ("gate2", "atme", "above", "warm", "dad") or bool(__import__("os").environ.get("ROOM96")))
     for q in st.area:
         q.data.energy, q.visible_glossy = 0.0, False
     st.pt.data.energy = 0.0
