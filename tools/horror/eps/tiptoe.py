@@ -152,9 +152,9 @@ def build(st):
         me=lambda: M.me_(m), sis=lambda: M.sis_(m), men=lambda: seated(M.men_(m), "ri_pyj"), sisn=lambda: seated(M.sisn_(m), "ri_pyjv"),
         post=lambda: M.post_(m), dad=lambda: M.dad_(m), miss=lambda: M.miss_(m), mug=lambda: M.mug_(m), lol=lambda: [M.lolly(m, f"rg_lol{i}") for i in range(2)],
         arm=lambda: WD.Sleeve("ri_arm", dict(m, boyskin=m["ri_mitt"], nnail=m["ri_mitt"], pyj=m["ri_green"], pyja=m["ri_green"], band_=m["ri_greend"]), 1),
-        smoke=lambda: M.Smoke(m, st.chim), snow=lambda: M.Snowing(m), pow=lambda: M.BA.Flocks("ri_pow", 260, m["ri_flake"], 0.018, 8), puffs=lambda: M.E.Puffs("ri_puf", 12, True))
+        smoke=lambda: M.Smoke(m, st.chim), snow=lambda: M.Snowing(m), pow=lambda: M.dust(m), puffs=lambda: M.E.Puffs("ri_puf", 12, True))
     st.route = M.route()
-    st.rng = np.random.default_rng(12).random((260, 4))
+    st.rng = np.random.default_rng(12).random((1600, 4))
     st.area = [M.BZ.lamp(f"fill{k}", "AREA", (1, 1, 1), 0.0, 1.0) for k in range(4)]
     for q in st.area:
         q.visible_glossy = False
@@ -303,17 +303,17 @@ def animate(st, f):
     def powder(L):
         """L: [(seconds since it burst, place, direction)...], the last four of them."""
         q = need("pow")
-        X = np.full((260, 3), (0.0, 0.0, -500.0))
+        X = np.full((1600, 3), (0.0, 0.0, -500.0))
         for i, (a, p, d) in enumerate(L[-4:]):
             if a <= 0 or a > 1.1:
                 continue
-            r = st.rng[65 * i:65 * i + 65]
+            r = st.rng[400 * i:400 * i + 400]
             an, v = r[:, 0] * 2 * PI, 0.5 + 1.0 * r[:, 1]
             vx, vy = v * np.cos(an) * 0.55 + d[0] * (0.5 + r[:, 3]), v * np.sin(an) * 0.55 + d[1] * (0.5 + r[:, 3])
             z = (0.9 + 1.9 * r[:, 2]) * a - 4.9 * a * a
             Q = np.stack([p[0] + vx * a, p[1] + vy * a, p[2] + 0.02 + z], 1)
             Q[z < 0] = (0, 0, -500)
-            X[65 * i:65 * i + 65] = Q
+            X[400 * i:400 * i + 400] = Q
         q.set(X)
 
     # ---- people

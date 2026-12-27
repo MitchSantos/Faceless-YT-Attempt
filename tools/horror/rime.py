@@ -49,6 +49,7 @@ def mats():
     m["ri_snow"] = air(n("ri_snow", (0.600, 0.640, 0.720), 0.8, (0.530, 0.580, 0.680), 0.8, 0.25))
     m["ri_cap"] = air(n("ri_cap", (0.620, 0.650, 0.720), 0.8, (0.550, 0.590, 0.680), 2.2, 0.20))
     m["ri_near"] = n("ri_near", (0.600, 0.640, 0.720), 0.8, (0.550, 0.595, 0.690), 9.0, 0.35)
+    m["ri_dentm"] = pressed(n("ri_dentm", (0.600, 0.640, 0.720), 0.8, (0.550, 0.595, 0.690), 9.0, 0.35))
     for k, c in (("0", (0.170, 0.290, 0.360)), ("1", (0.215, 0.360, 0.300)), ("2", (0.520, 0.440, 0.290)), ("3", (0.300, 0.270, 0.390))):
         d = tuple(q * 0.80 for q in c)
         m["ri_w" + k] = air(n("ri_w" + k, c, 0.9, d, 1.6, 0.12))
@@ -93,6 +94,20 @@ def mats():
     m["ri_brass"] = BI._metal(n("ri_brass", (0.700, 0.460, 0.160), 0.28), 1.0)
     m["ri_flake"] = n("ri_flake", (0.800, 0.840, 0.900), 0.9)
     m["ri_smoke"], m["_smoke"], m["_smokew"], m["_smokec"] = smokemat()
+    return m
+
+
+def pressed(m):
+    """Snow that gets blue and dark where the attribute "deep" says it has been trodden down."""
+    nt = m.node_tree
+    p, at, mx = nt.nodes["Principled BSDF"], nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeMixRGB")
+    at.attribute_name = "deep"
+    nt.links.new(p.inputs["Base Color"].links[0].from_socket, mx.inputs["Color1"])
+    mx.inputs["Color2"].default_value = (0.030, 0.050, 0.110, 1)
+    nt.links.new(at.outputs["Fac"], mx.inputs["Fac"]), nt.links.new(mx.outputs[0], p.inputs["Base Color"])
+    al = nt.nodes.new("ShaderNodeAttribute")
+    al.attribute_name = "fade"
+    nt.links.new(al.outputs["Fac"], p.inputs["Alpha"])          # its edge melts into the street
     return m
 
 
@@ -275,7 +290,7 @@ def on(p, f, n):
 class Dent:
     """A patch of deep snow with real hollows. set(M, [(x, y, turn, size, depth)...]): own frame, z up. Lies on the ground and thins out at its edge."""
 
-    def __init__(self, m, name="ri_dent", hx=0.80, hy=0.95, step=0.0085, tall=0.046, seed=3, mat="ri_near"):
+    def __init__(self, m, name="ri_dent", hx=0.80, hy=0.95, step=0.0085, tall=0.046, seed=3, mat="ri_dentm"):
         nx, ny = int(2 * hx / step) + 1, int(2 * hy / step) + 1
         X, Y = np.meshgrid(np.linspace(-hx, hx, nx), np.linspace(-hy, hy, ny))
         g = np.random.default_rng(seed)
@@ -287,14 +302,15 @@ class Dent:
         r = np.maximum(r, ((np.abs(X) / hx) ** 3 + (np.abs(Y) / hy) ** 3) ** (1 / 3))
         self.fade = 1 - sm((r - 0.42) / 0.57)
         self.X, self.Y, self.Z0, self.tall = X, Y, (Z + tall) * self.fade - 0.010 * (1 - sm((1 - r) / 0.12)), tall
-        self.o = SA.gridfast(name, X, Y, self.Z0, m[mat])
+        self.o = SA.gridfast(name, X, Y, self.Z0, m[mat], dict(deep=np.zeros_like(X), fade=np.clip(1 - sm((r - 0.30) / 0.60), 0, 1)))
+        self.o.visible_shadow = False
         self.hide()
 
     def hide(self):
         self.o.matrix_world = FAR
 
     def set(self, M, prints=()):
-        Z = self.Z0.copy()
+        Z, K = self.Z0.copy(), np.zeros_like(self.X)
         for x, y, a, s, d in prints:
             if d <= 0.0005:
                 continue
@@ -307,8 +323,10 @@ class Dent:
             tilt = 1 + 0.45 * np.clip(v / 0.05, -1, 1)           # the toe goes deeper: it walks on tiptoe
             rim = np.exp(-(((r - 1.30) / 0.17) ** 2)) * 0.22
             Z += (-deep * tilt * d + rim * d) * self.fade
+            K = np.maximum(K, (1 - sm((r - 0.84) / 0.20)) * (1 - 0.85 * notch) * min(1.0, 0.30 + d / 0.036))
+        Z = np.where(K > 0, np.maximum(Z, 0.007 + 0.004 * (1 - K)), Z)    # never through the street below
         c = np.stack([self.X, self.Y, np.maximum(Z, -0.02)], -1).astype(np.float32)
-        self.o.data.vertices.foreach_set("co", c.ravel()), self.o.data.update()
+        self.o.data.vertices.foreach_set("co", c.ravel()), self.o.data.attributes["deep"].data.foreach_set("value", K.astype(np.float32).ravel()), self.o.data.update()
         self.o.matrix_world = M
 
 
@@ -1283,6 +1301,13 @@ def lolly(m, name="rg_lol"):
     bx(name + "_s", (0, 0, 0.012), (0.010, 0.0026, 0.075), m["ri_stick"], e, 0.001)
     e.matrix_world = FAR
     return e
+
+
+def dust(m, n=1600):
+    """What flies up when somebody steps into fresh snow: fine, and too light for a shadow."""
+    q = BA.Flocks("ri_pow", n, m["ri_flake"], 0.0052, 8)
+    q.o.visible_shadow = False
+    return q
 
 
 def objs_(p):
