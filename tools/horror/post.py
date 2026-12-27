@@ -1777,6 +1777,24 @@ def bazyl(a):
     return grain(vignette(a + np.array([0.004, 0.005, 0.009]), 0.30), 0.022, 9)
 
 
+def hosadu(a):
+    """EP89: a stairwell at midnight, painted in cinema-poster colours. Teal and bottle green in the shadows, lamp light like turmeric, a soft bloom round the bulb, fine grain."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = 1 - (1 - np.clip(a, 0, 1)) * (1 - 0.20 * np.clip(glow, 0, 1) * np.array([1.08, 0.94, 0.72]))
+    a = np.clip(a, 0, None) ** 0.82
+    lum = a.mean(2, keepdims=True)
+    m = np.clip((lum - 0.07) * 1.9, 0, 1)
+    a = (lum + (a - lum) * 1.16) * (np.array([0.80, 1.06, 1.12]) * (1 - m) + np.array([1.045, 1.000, 0.905]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.28 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.40 * (a - 0.34) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.003, 0.009, 0.010]), 0.30), 0.020, 9)
+
+
 def biscuit(a):
     """EP88: a child's bedroom out of an old picture book. Ink blue in the shadows, lamp light like honey, a soft bloom, the grain of the paper."""
     small = a[::8, ::8]
