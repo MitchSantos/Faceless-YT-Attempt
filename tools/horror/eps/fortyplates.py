@@ -310,7 +310,7 @@ def animate(st, f):
     if w in ("hook", "truth"):
         dusk(0.48, 0.85)
         tt = t if w == "hook" else t - T("end")                 # the last picture is the first one
-        op = ease(t, T("brought1") - 0.10, T("thirty1") - 0.35) if w == "hook" else 0.0
+        op = ease(t, T("brought") - 0.10, T("thirty1") - 0.35) if w == "hook" else 0.0
         hill.set(True, op if op > 0 else None)
         c = (0.0, -0.335, 1.035 - 0.05 * (1 - ease(tt, -1.6, -0.5)))
         up = 0.15 * op
@@ -803,8 +803,73 @@ CAPS = []
 RIDE = []
 BLACK = []
 PAIRS = (("me", "stone"), ("me", "chi"), ("me", "finn"), ("me", "mom"), ("me", "kettle"), ("mom", "chi"), ("groom", "bride"), ("chi", "table"), ("me", "table"), ("me", "chair0"), ("finn", "chair1"), ("mom", "table"))
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.5, fadein=0.01, **k):
+    """The waltz on plates, bars 0..7 of 1.8 s."""
+    return ("tune100", at, to, vol, dict(loop=False, start=0.02 + 1.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The same at dusk, bars 0..3 of 3.6 s."""
+    return ("low100", at, to, vol, dict(loop=False, start=0.02 + 3.6 * bar, fade=fade, fadein=fadein, **k))
+
+
+HILL = lambda a, b, v=0.20, start=0.0, **k: ("hill100", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+DEWY = lambda a, b, v=0.20, start=0.0, **k: ("dew100", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+FEST = lambda a, b, v=0.30, start=0.0, **k: ("wed100", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+ROOM = lambda a, b, v=0.13, start=0.0, **k: ("clock_room", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+DRIP = lambda a, b, v=0.22, start=0.0, **k: ("drips100", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+LAY = ("laya100", "layb100", "layc100")
+
+MIX = [
+    # forty plates; thirty-nine
+    HILL("0", "b1-0.25", 0.20, 1.0), tune("0", "brought-0.15", 0.16, 0, 0.3), one("open100", "brought-0.15", 2.7, 0.52, 0.05), tune("thirty1-0.10", "b1-0.10", 0.20, 4, 0.4), one("glint100", "0.14", 1.7, 0.16, 0.05),
+    # a stone
+    HILL("b1-0.25", "b2-0.20", 0.24, 5.0), low("b1-0.10", "knock1-0.10", 0.20, 0, 0.4), *[one("knock100", f"knock1+{0.35 + 0.44 * i:.2f}", 1.5, 0.92, 0.03) for i in range(3)], low("sayneed-0.10", "b2-0.10", 0.15, 1, 0.6),
+    # in the morning, washed
+    DEWY("b2-0.20", "b3-0.20", 0.26, 1.0), tune("b2-0.10", "b3-0.25", 0.22, 0, 0.4), DRIP("washed1-0.25", "b3-0.20", 0.24, 0.5), one("glint100", "washed1+0.16", 1.5, 0.46, 0.05),
+    # one rule
+    HILL("b3-0.20", "c1-0.25", 0.24, 8.0), low("b3-0.10", "exactly1-0.30", 0.20, 2, 0.4), one("set100", "exactly1+0.10", 1.4, 0.62, 0.05), one("set100", "exactly1+1.62", 1.0, 0.20, 0.05, rate=1.3),
+    # the wedding
+    FEST("c1-0.25", "midnight-0.25", 0.46, 0.02), FEST("midnight-0.25", "c2-0.25", 0.13, 3.0, lp=1200), *[one(LAY[i % 3], f"midnight{0.02 + 0.30 * i:+.2f}", 0.65, 0.42, 0.03) for i in range(5)],
+    # number forty
+    ROOM("c2-0.25", "ours1-0.65", 0.12, 1.0), one("crash100", "dropped+0.42", 2.9, 0.95, 0.05, fade=0.6), low("tell1+0.10", "ours1-0.60", 0.16, 3, 0.3), one("creak99", "tell1+0.45", 0.95, 0.20, 0.05),
+    FEST("ours1-0.65", "d1-0.25", 0.09, 7.0, lp=900), one("push100", "ours1+0.06", 1.3, 0.72, 0.04), one("laya100", "pile+0.40", 0.65, 0.46, 0.03),
+    # three knocks
+    ROOM("d1-0.25", "k1-0.35", 0.14, 3.0), *[one(("kdoor100", "kdoorb100")[i % 2], f"knocked1+{0.10 + 0.40 * i:.2f}", 0.95, 0.80, 0.03) for i in range(3)], *[one(("kdoor100", "kdoorb100")[i % 2], f"three1+{0.22 + 0.42 * i:.2f}", 0.95, 0.98, 0.03) for i in range(3)],
+    ROOM("k1-0.35", "d2-0.20", 0.10, 0.0), one("flap100", "k1-0.62", 1.0, 0.56, 0.04), ("near100", "k1-0.90", "d2-0.30", 0.17, dict(loop=False, fade=0.4, fadein=0.3)), one("flapd100", "k1_e+0.40", 0.85, 0.52, 0.04),
+    # washed again
+    DEWY("d2-0.20", "d3-0.20", 0.22, 4.0), one("home_door", "d2+0.05", 2.2, 0.36), tune("d2+0.60", "d3-0.25", 0.18, 4, 0.4), DRIP("washed2-0.70", "d3-0.20", 0.24, 2.0), one("glint100", "washed2+0.16", 1.4, 0.44, 0.05),
+    # the week
+    ROOM("d3-0.20", "wednesday-0.25", 0.13, 5.0), one("gone100", "d3-0.20", 1.1, 0.42, 0.10), tune("tuesday-0.05", "wednesday-0.27", 0.15, 0, 0.05), one("gone100", "wednesday-0.25", 1.1, 0.60, 0.10), ROOM("wednesday-0.25", "thursday-0.25", 0.13, 1.0),
+    tune("wednesday+0.10", "thursday-0.27", 0.15, 2, 0.05), one("gone100", "thursday-0.25", 1.1, 0.70, 0.10), one("draft100", "thursday-0.20", 3.4, 0.22, 0.0, fade=1.2), HILL("thursday-0.25", "d4-0.25", 0.16, 2.0), low("thursday+0.10", "d4-0.20", 0.15, 1, 0.5),
+    # nothing left to knock on
+    HILL("d4-0.25", "e1-0.15", 0.20, 4.0), one("near100", "friday+0.30", 4.9, 0.38, 0.0), low("d4-0.10", "k2-0.30", 0.16, 2, 0.5), ("near100", "k2-0.50", "k3-0.30", 0.30, dict(loop=False, start=1.2, fade=0.5, fadein=0.3)),
+    ("near100", "k3-0.45", "e1-0.15", 0.24, dict(loop=False, start=1.4, fade=0.7, fadein=0.2)), one("draft100", "cake1+0.55", 1.6, 0.24, 0.0, fade=0.6), one("glint100", "cake1+0.95", 0.9, 0.14, 0.05),
+    # ten fingers, ten toes
+    DEWY("e1-0.15", "e2-0.20", 0.18, 6.0), low("e1-0.05", "fingers-0.20", 0.15, 0, 0.4), DRIP("e1-0.15", "counted2-0.75", 0.22, 3.0), *[one(LAY[i % 3], f"counted2+{0.02 + 0.21 * i:.2f}", 0.4, 0.17, 0.03, rate=1.5 + 0.02 * i) for i in range(10)],
+    *[one("gluea100", f"toes+{0.02 + 0.10 * i:.2f}", 0.35, 0.20, 0.03, rate=1.0 + 0.03 * i) for i in range(10)], one("glint100", "washed3+0.20", 1.6, 0.52, 0.05), DRIP("washed3-0.30", "e2-0.20", 0.18, 1.0),
+    # very careful
+    ROOM("e2-0.20", "cake2-0.95", 0.13, 2.0), *[one(("toea100", "toeb100")[i % 2], f"e2{-0.20 - 0.10 + 0.62 * (i + 0.95):+.3f}", 0.75, 0.66, 0.03) for i in range(3)], one("creak99", "careful+0.10", 0.9, 0.18, 0.05),
+    ROOM("cake2-0.95", "f1-0.25", 0.13, 6.0), one("shove100", "cake2-0.05", 1.1, 0.34, 0.03), low("cake2-0.60", "touched-0.10", 0.13, 3, 0.4), one("ring100", "e2_e+0.12", 4.4, 0.78, 0.04, fade=1.6),
+    # one of theirs
+    DEWY("f1-0.25", "gave-0.70", 0.16, 9.0), one("glint100", "ours2+0.05", 1.3, 0.18, 0.05), ROOM("gave-0.70", "f2-0.25", 0.12, 1.0), low("f1-0.05", "f2-0.30", 0.18, 0, 0.5),
+    # all night
+    ROOM("f2-0.25", "g1-0.20", 0.18, 4.0), *[one(("gluea100", "glueb100", "gluec100")[i % 3], f"f2{0.02 + 0.335 * i:+.2f}", 0.55, 0.40, 0.03) for i in range(8)], tune("f2-0.10", "g1-0.20", 0.17, 4, 0.4),
+    # and told the truth
+    HILL("g1-0.20", "end", 0.22, 3.0), ("up100", "g1-0.20", "knocked2-0.20", 0.44, dict(LOOP, start=0.02)), tune("g1-0.10", "knocked2-0.15", 0.17, 6, 0.3), *[one("knock100", f"knocked2+{0.12 + 0.36 * i:.2f}", 1.4, 0.85, 0.03) for i in range(3)], tune("told-0.10", "end", 0.15, 0, 0.05),
+]
+SOUND = dict(drone=[("0", 0.05), ("b1", 0.08), ("b2", 0.03), ("b3", 0.08), ("c1", 0.02), ("c2", 0.06), ("d1", 0.09), ("d2", 0.03), ("d3", 0.06), ("d4", 0.12), ("k3", 0.09), ("e1", 0.06), ("e2", 0.08), ("f1", 0.10), ("f2", 0.05), ("g1", 0.05)],
+             booms=[("three1+1.06", 0.20), ("wednesday-0.25", 0.16), ("thursday-0.25", 0.22), ("nothing1-0.10", 0.26), ("k2-0.40", 0.22), ("e2_e+0.14", 0.16), ("theirs-0.05", 0.26)], heart=[], sting=[])
 EP = dict(
     slug="fortyplates", look="delft", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     gap=0.66,

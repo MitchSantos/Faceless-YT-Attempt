@@ -1376,3 +1376,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "After you," I say to the wooden shoes. "No," they whisper. "There's something behind us." So we both step aside. "Because" / "If something walks behind you at night, let it pass."
 - **Colour rule:** violet is the straps of the wooden shoes, nothing else. Gold is leaves, blue is night.
 - **Comment question:** Would you have looked behind you?
+
+## 100 We Borrowed 40 Plates From the Hill. We Brought Back 39 (story card, told)
+
+- **Folklore:** hidden people who lend. On Pulau Konet in Malaysia, the orang bunian are said to have lent villagers plates and bowls for wedding feasts, to be given back afterwards; some weren't, and some came back broken, and so they stopped. At Frensham in Surrey, England, people whispered at a boulder what they needed and when they would bring it back; a cauldron that came back late is still in the church, and John Aubrey wrote it down in 1673. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://www.bharian.com.my/amp/bhplus-old/2015/08/72442/bhplus, https://en.wikipedia.org/wiki/Mother_Ludlam%27s_Cave, https://www.historic-uk.com/CultureUK/The-Legend-of-Mother-Ludlam-Surrey-Witch/
+- **Ours:** the hill borrows back. The plate I swapped, the brother they swapped, and the glue.
+- **Handled with care:** no country and no people named. Nobody from the hill is ever seen, only voices and long shadows. Nobody "tests" a child: the spoon is an accident, and my little brother has a lovely week with cake.
+- **No gore:** the only thing that breaks is a plate.
+- **Hook:** a girl holds out a plate that has been glued together from forty-one pieces, and next to her stands a small boy made of china.
+- **Fair clues:** the rule "you give back exactly what you borrowed"; "I just put one of ours in the pile"; everything they return has been washed; he is careful on the stairs, he doesn't like cake.
+- **The turn:** "And when I touched him with a spoon," he rings.
+- **The end:** "I'd given them one of ours. So they gave us one of theirs." It takes all night to glue the plate.
+- **The loop:** she knocks three times and tells the truth: "We borrowed forty plates from the hill. We brought back thirty-nine." And only the second time do we see the door open and my brother come out with cake on his face.
+- **Colour rule:** a thin cobalt line on white belongs to the hill. Nothing of ours is blue.
+- **Comment question:** Would you have told anybody about the plate?

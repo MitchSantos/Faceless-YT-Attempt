@@ -864,12 +864,38 @@ class Hall:
         o.visible_shadow = False
         self.l = BZ.lamp("gk_hl", "POINT", (1.0, 0.70, 0.40), 0.0, 0.16)
         self.l.parent, self.l.location = r, (0, 1.55, h - 0.30)
+        self._yard(m, r)
         self.objs = [o for o in fam(r) if o.type not in ("EMPTY", "LIGHT")]
         self.w = w
         self.on = None
         self.set(False)
 
+    def _yard(self, m, r):
+        """What one sees through the open door: leaves on the ground, a low wall with a gap, the house across the lane, a lamp over the door."""
+        E.solid("gk_yg", np.array([(-7.0, -13.0, -0.012), (7.0, -13.0, -0.012), (7.0, -0.05, -0.012), (-7.0, -0.05, -0.012)]), [(0, 1, 2, 3)], m["gk_ground"], r, False)
+        q = random.Random(12)
+        sp = [[], []]
+        for x in np.arange(-3.6, 3.7, 1.02):
+            for y in np.arange(-7.4, -0.6, 1.02):
+                sp[q.randrange(2)].append((x + q.uniform(-0.2, 0.2), y, q.uniform(-0.020, -0.012), q.uniform(0.95, 1.05), q.uniform(0, 0.35)))
+        for i in range(2):
+            W.scatter(f"gk_yc{i}", _heap(f"gk_yh{i}", 520, 1.20, m["gk_leaf"], 40 + i, (0.004, ZL), 0.26, (0.066, 0.098)), sp[i]).parent = r
+        y_ = {k[2:]: v for k, v in m.items() if k.startswith("y_")}
+        for x0, x1 in ((-6.0, -1.55), (0.35, 6.0)):
+            bx("gk_yw", ((x0 + x1) / 2, -3.9, 0.55), (x1 - x0, 0.14, 1.10), y_["block"], r, 0.004), bx("gk_ywc", ((x0 + x1) / 2, -3.9, 1.125), (x1 - x0 + 0.02, 0.21, 0.06), y_["lid"], r, 0.006)
+        up, MA.up = MA.up, (lambda y: 0.0)
+        try:
+            h = MA.House(y_, 1, 0, 6.6, 95, wall="plaster", roof="tileb", lit=("winy", None, "winw", None))
+        finally:
+            MA.up = up
+        h.root.location, h.root.rotation_euler, h.root.parent = (-1.2, -9.6, 0), (0, 0, PI / 2), r
+        self.yl = [BZ.lamp("gk_yl", "POINT", (1.0, 0.72, 0.42), 0.0, 0.12), BZ.lamp("gk_yl2", "POINT", (1.0, 0.72, 0.42), 0.0, 0.25)]
+        for l, at in zip(self.yl, ((-0.62, -0.75, 2.45), (1.9, -6.2, 4.2))):
+            l.parent, l.location = r, at
+
     def set(self, on=True, open_=0.0, lamp=1.0, lock=0.0):
+        for l, e in zip(self.yl, (26.0, 170.0)):
+            l.data.energy = e if on and open_ > 0.001 else 0.0
         if on != self.on:
             show(self.objs, on)
             self.on = on
