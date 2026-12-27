@@ -1,1 +1,1 @@
-{"script": "../horror/eps/thursday", "overlay": "../horror/eps/thursday", "frames": 1983, "end": 82.64, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_80_thursday.mp4", "music": "assets/horror/thursday_bed.mp3", "rev": 2}
+{"script": "../horror/eps/thursday", "overlay": "../horror/eps/thursday", "frames": 1983, "end": 82.64, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_80_thursday_v2.mp4", "music": "assets/horror/thursday_bed.mp3", "rev": 3, "only": ["1212-1244", "1245-1277", "1278-1310", "1311-1344"], "from_run": "52143551166"}
