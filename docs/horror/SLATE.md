@@ -1210,3 +1210,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** both dogs growl, not at her, at the closet. The closet door closes, very quietly, from the inside. "Good boys." So: "I have two dogs."
 - **Colour rule:** whatever belongs to the second dog is cold, blue-grey and wet.
 - **Comment question:** When did you notice the legs of the bed?
+
+## 89 Our Door Says COME TOMORROW. It's 11:58 and It Just Sat Down (story card, decision)
+
+- **Folklore:** Naale Ba, "come tomorrow" in Kannada, an urban legend from Karnataka in the south of India that ran through Bengaluru in the 1990s. Something knocks at night. People wrote the two words on their doors and walls; it reads them, goes away, comes back the next night and reads them again. Sources (read as search summaries only, the pages themselves could not be opened from here): [Wikipedia](https://en.wikipedia.org/wiki/Naale_Ba), [Homegrown](https://homegrown.co.in/amp/story/homegrown-voices/naale-baa-the-spooky-history-of-karnatakas-very-own-witch-that-wanders), [Mythlok](https://mythlok.com/urban-legends/naale-ba/).
+- **Ours:** that it does what every door says (pull, wipe your feet, no dogs), 11:58 and the watch, both new signs, the neighbors who hang their coats on it, the ticket with the number 1, the word nobody can say.
+- **Handled with care:** no witch, no woman, no veil, no religion, no accents. The visitor isn't a person: its head is a little painted door with a spy-hole. The legend's borrowed voices of relatives and its deaths are left out. The two words stand on our door in Kannada too, because that is where they come from. The film made from the legend isn't quoted.
+- **No gore:** the picture goes black before anybody is touched. Both times.
+- **Hook:** a long finger follows chalk letters on a door. "Our door says: come tomorrow. Every night, something climbs the stairs, reads it, and goes home."
+- **Choice 1:** IT'S 11:58. WHAT DO YOU DO? A Turn back the clock (wrong: it wears a watch) / B Write it a new sign.
+- **Choice 2:** WHAT DO YOU WRITE? A Please wait / B Come yesterday (wrong).
+- **Fair clues:** three doors show that it takes every sign at its word: it wiped its feet for an hour, it carries a cat up to the NO DOGS sign to check. It looks at its own watch before the question comes. And it takes a number.
+- **The turn:** "Come yesterday." It went away. "Then a chair creaked in our kitchen. It had been there since yesterday."
+- **The end:** "Please wait." It has been sitting on our stairs since October, with a wool hat on and a cat in its lap. There is one word nobody can say anymore, and my little brother has just finished his turn. "Next!" So now, our door says: come tomorrow.
+- **Colour rule:** chalk white belongs to words, and to the tip of the finger that reads them.
+- **Comment question:** What would YOU write on our door?

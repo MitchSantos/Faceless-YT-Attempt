@@ -615,8 +615,10 @@ def animate(st, f):
             nn = V3((S(op), C(op), 0))                           # into the room
             come = ease(t, T("got1") + 0.52, T("got1") + 1.35)
             M_ = at(-0.10 - 0.02 * come, 0.18 + 0.30 * come, PI + 0.06)
-            Hr = G(tuple(ed + V3((0, 0, 1.52)) - nn * 0.045 + dr * 0.020 - dr * 0.10), tuple(dr * 0.80 + nn * 0.55 + V3((0, 0, 0.05))), tuple(nn * 0.80 - dr * 0.55))
-            q, H_ = vis(M_, (((0.55, 0.62, 0.70, 0.78), 0.10), SOFT), hip=(0, 0.16, 1.12), lean=0.62, curl=0.50, head=(0.10, 0.05, 0.28 * come), hands=(Hr, None), look=tuple(cam), eye=ease(t, T("got1") + 1.05, T("got1") + 1.22), hint=((-0.8, 0.3, -0.5), (0.8, 0.5, -0.5)), hour=24.0)
+            k2_ = ease(t, T("got1") + 0.64, T("got1") + 0.86)
+            k_ = ease(t, T("got1") + 0.48, T("got1") + 0.78)     # the hand waits behind the door until there is a gap
+            Hr = G(tuple(ed + V3((0, 0, 1.52)) - nn * (0.045 + 0.060 * (1 - k2_)) - dr * (0.080 + 0.30 * (1 - k_))), tuple((dr * (0.98 - 0.18 * k2_) + nn * (0.55 * k2_ - 0.06) + V3((0, 0, 0.05))).normalized()), tuple((nn * (1.0 - 0.20 * k2_) - dr * 0.55 * k2_).normalized()))
+            q, H_ = vis(M_, ((tuple(c * (0.25 + 0.75 * k2_) for c in (0.55, 0.62, 0.70, 0.78)), 0.10), SOFT), hip=(0, 0.16, 1.12), lean=0.62, curl=0.50, head=(0.10, 0.05, 0.28 * come), hands=(Hr, None), look=tuple(cam), eye=ease(t, T("got1") + 1.05, T("got1") + 1.22), hint=((-0.8, 0.3, -0.5), (0.8, 0.5, -0.5)), hour=24.0)
             F(0, (0.8, 3.2, 2.2), (-0.2, 1.7, 1.7), 0.5, 9, PALE), F(1, (-0.7, 2.7, 1.2), (-0.1, 1.2, 1.3), 0.4, 12, ICE)
             hero, wide = V3((-0.15, 1.62, 1.75)), 3.0
         else:
@@ -894,7 +896,7 @@ MIX = [
     # our clock, and its watch
     FLAT("w1-0.10", "w2-0.12", 0.12, 3.0), one("turn89", "turned-0.02", 1.40, 0.42, 0.0, rate=1.33, fade=0.15), STAIR("w2-0.12", "got1-0.12", 0.18, 4.0), ("tiny89", "w2-0.12", "our2+0.20", 0.40, dict(LOOP, start=0.4)), one("jump89", "our2+0.24", 1.9, 0.52, 0.02, fade=0.5),
     one("lens89", "our2+0.70", 0.5, 0.44, 0.02),
-    FLAT("got1-0.12", "got1+1.60", 0.14, 5.0), one("handle89", "got1+0.02", 0.34, 0.36, 0.0, start=0.50, fade=0.1), one("open89", "got1+0.30", 1.32, 0.70, 0.02, fade=0.04), one("four89", "got1+0.58", 0.8, 0.44, 0.02), one("eye89", "got1+1.10", 0.52, 0.90, 0.16, fade=0.04), ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
+    FLAT("got1-0.12", "got1+1.60", 0.14, 5.0), one("handle89", "got1+0.02", 0.34, 0.36, 0.0, start=0.50, fade=0.1), one("open89", "got1+0.30", 1.32, 0.70, 0.02, fade=0.04), one("four89", "got1+0.70", 0.8, 0.44, 0.02), one("eye89", "got1+1.10", 0.52, 0.90, 0.16, fade=0.04), ("vhs_rewind", "rw1", "rw1+1.6", 0.5, ONE),
     # a new sign
     FLAT("e1-0.10", "c2-0.26", 0.13, 6.0), CLOCK("e1-0.10", "c2-0.26", 0.22), one("write89", "e1-0.05", 1.45, 0.34, 0.0, fade=0.1), one("slide89", "pushed-0.10", 1.4, 0.48, 0.02), tune("e1-0.05", "c2-0.30", 0.18, 6, 0.4),
     FLAT("c2-0.26", "w3-0.10", 0.14, 8.0), CLOCK("c2-0.26", "w3-0.10", 0.30), low("c2-0.20", "w3-0.12", 0.22, 5, 0.3),

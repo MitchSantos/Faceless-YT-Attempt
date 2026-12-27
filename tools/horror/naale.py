@@ -502,6 +502,10 @@ class Landing:
                 bx("na_sub", (0.68, y, z - RISE - 0.09), (1.24, RUN + 0.024, 0.20), m["na_ceil"], e, 0.0)
             z = -RISE * (i + 1)
             bx("na_sd", (-0.68, y, z - 0.16), (1.24, RUN + 0.022, 0.32), ox, e, 0.006)
+            bx("na_ss", (0, y, z - 0.38), (0.135, RUN + 0.030, 0.70), m["na_oxd"], e, 0.0)         # nobody sees the sky between the flights
+            if i < 2:
+                bx("na_st", (0.022, y, RISE * (i + 1) - 0.20), (0.070, RUN + 0.030, 0.36), m["na_oxd"], e, 0.0)
+        bx("na_fr", (0, Y0 + 0.070, -0.17), (2.6, 0.10, 0.12), m["na_oxd"], e, 0.0)
         for z in (top, -top):
             bx("na_pl", (0, ym - 0.57, z - 0.08), (2 * W, 1.16, 0.16), ox, e, 0.006)
         bx("na_wb", (0, ym - 1.20, (top - top) / 2 + 0.0), (2 * W, 0.10, 2 * top), w, e, 0.0)
