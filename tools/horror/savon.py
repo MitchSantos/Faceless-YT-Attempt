@@ -2,6 +2,7 @@
 The kitchen stands at x -2.1..2.1, y -3.0..1.8 (sink, window and back door in the wall y = YB, the hall behind the wall y = YF); outside is y > YB. Metres.
 White belongs to her and to whatever she has washed. No horns, no veil, no broom to ride on; nobody is hurt."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -45,6 +46,8 @@ TB = V3((-0.62, -0.62, 0.74))                                   # the table
 CH = ((-1.36, -0.70, PI / 2 + 0.10), (-0.55, -1.38, PI - 0.10), (0.16, -0.52, -PI / 2 + 0.12))    # the chairs: x, y, which way they face
 RX0, RX1, RY0, RY1 = 0.30, 1.86, 0.50, 1.24                     # the rug before the door
 SOAP = (0.700, 0.705, 0.690)
+SPOT = (-0.870, 1.440)                                          # what she has missed: on the pane, outside
+DBG = bool(os.environ.get("SVDBG"))
 PIC = str(D.__file__).replace("tools/horror/detail.py", "assets/horror/")
 
 
@@ -225,6 +228,11 @@ def mats():
     m["sv_dark"] = n("sv_dark", (0.010, 0.013, 0.020), 0.9)
     m["sv_glass"], m["sv_glassk"] = Q.pane("sv_glass", 0.10)
     m["sv_water"], m["sv_waterk"] = Q.pane("sv_water", 0.22)
+    d = m["sv_drop"] = bpy.data.materials.new("sv_drop")        # a drop: dark below, bright at its edge
+    d.use_nodes = True
+    p = _tree(d)[1]
+    p.inputs["Base Color"].default_value, p.inputs["Alpha"].default_value, p.inputs["Roughness"].default_value = (0.30, 0.42, 0.55, 1), 0.42, 0.04
+    p.inputs["Emission Color"].default_value, p.inputs["Emission Strength"].default_value = (0.55, 0.75, 1.0, 1), 0.10
     # what she washes
     m["_plate"] = wash(m.setdefault("sv_plate", picture("sv_plate", "washed_plate.jpg", "object", 0.270, 0.16, False, 0.6)), "object", "X", 1, 0.010, 0.012)
     m["_rack"] = wash(m.setdefault("sv_plater", picture("sv_plater", "washed_plate.jpg", "object", 0.270, 0.16, False, 0.6)), "world", "Z")
@@ -248,6 +256,7 @@ def mats():
     m["sv_lid"] = VD.stripes("sv_lid", ((0.480, 0.040, 0.030), (0.640, 0.560, 0.420)), 0.020, "X", 0.05, 0.0, "Object")
     m["sv_mug"] = g(n("sv_mug", (0.070, 0.300, 0.140), 0.3, (0.060, 0.260, 0.120), 9), 0.24, 0.5)
     m["sv_mud"] = n("sv_mud", (0.055, 0.028, 0.014), 0.6, (0.040, 0.020, 0.010), 40, 0.3)
+    m["sv_spotm"] = n("sv_spotm", (0.62, 0.45, 0.24), 0.7, (0.48, 0.32, 0.15), 60, 0.3)
     # who we are
     m["sv_knit"], m["sv_knitd"] = VD.stripes("sv_knit", ((0.560, 0.180, 0.022), (0.560, 0.180, 0.022), (0.075, 0.150, 0.105)), 0.120, "Z", 0.5, 0.003, "Object"), n("sv_knitd", (0.075, 0.150, 0.105), 0.95, (0.055, 0.115, 0.080), 260, 0.3)
     m["sv_pyj"], m["sv_pyjd"] = VD.stripes("sv_pyj", ((0.060, 0.170, 0.360), (0.330, 0.470, 0.560)), 0.052, "X", 0.2, 0.002, "Object"), n("sv_pyjd", (0.040, 0.110, 0.260), 0.95, (0.032, 0.090, 0.215), 260, 0.2)
@@ -416,10 +425,78 @@ class Things:
             x, y, z = x + k * 0.5, y + k * 0.5, z + k
         return x, y, z
 
-    def put(self, nm, M=None):
+    def put(self, nm, M=None, dots=False):
         e = self.o[nm]
         show([o for o in fam(e) if o.type != "EMPTY"], M is not None)
+        if nm == "sponge" and not dots:
+            show(fam(self.dots)[1:], False)
         e.matrix_world = M if M is not None else FAR
+
+
+class Petals:
+    """The flowers, once they are no longer on the plate: set(i, matrix or None); they lie in their own x, y."""
+    N = 5
+
+    def __init__(self, m, s=0.105):
+        self.o = []
+        for i in range(self.N):
+            a, b, h = i / 5 + 0.004, (i + 1) / 5 - 0.004, s / 2
+            self.o.append(BL.sheet(f"sv_petal{i}", [[(-h, -h, 0), (h, -h, 0)], [(-h, h, 0), (h, h, 0)]], [[(a, 0), (b, 0)], [(a, 1), (b, 1)]], m["sv_decal"], None))
+        self.hide()
+
+    def set(self, i, M=None):
+        show([self.o[i]], M is not None)
+        self.o[i].matrix_world = M if M is not None else FAR
+
+    def hide(self):
+        for i in range(self.N):
+            self.set(i)
+
+
+class Drops:
+    """Rain on the pane of the back door, in the door's own frame: some stay, some run. set(k 0..1, t)."""
+
+    def __init__(self, m, house, n=150, run=16):
+        self.h, self.n, self.r = house, n, run
+        q = self.q = np.random.default_rng(31).random((n + run, 4))
+        G = house.G
+        self.G = G
+        V_, F = [], []
+        a = [2 * PI * i / 10 for i in range(10)]
+        for i in range(n + run):
+            b = len(V_)
+            V_ += [(0, 0, 0)] * 31
+            for j in range(2):
+                F += [(b + 10 * j + i_, b + 10 * j + (i_ + 1) % 10, b + 10 * (j + 1) + (i_ + 1) % 10, b + 10 * (j + 1) + i_) for i_ in range(10)]
+            F += [(b + 20 + i_, b + 20 + (i_ + 1) % 10, b + 30) for i_ in range(10)]
+        self.ca, self.sa = np.cos(a), np.sin(a)
+        self.o = E.solid("sv_drops", V_, F, m["sv_drop"], house.dor)
+        self.o.visible_shadow = False
+        self.set()
+
+    def set(self, k=0.0, t=0.0):
+        show([self.o], k > 0.01)
+        if k <= 0.01:
+            return
+        q, G = self.q, self.G
+        N = self.n + self.r
+        x, z = G[0] + 0.01 + (G[1] - G[0] - 0.02) * q[:, 0], G[2] + 0.01 + (G[3] - G[2] - 0.02) * q[:, 1]
+        s = 0.0022 + 0.0042 * q[:, 2] ** 2
+        s = s * np.clip(k * 1.6 - q[:, 3] * 0.6, 0, 1)
+        tall = np.full(N, 1.1)
+        i = np.arange(self.n, N)
+        u = np.mod(q[i, 1] + t * (0.16 + 0.22 * q[i, 2]) + 0.03 * np.sin(5 * t + 9 * q[i, 3]), 1.0)
+        z[i] = G[3] - 0.01 - (G[3] - G[2] - 0.03) * u
+        x[i] += 0.006 * np.sin(24 * u + 6 * q[i, 3])
+        s[i], tall[i] = 0.0052 * min(1.0, k), 2.6
+        P = np.empty((N, 31, 3))
+        for j, (r, d) in enumerate(((1.0, 0.0), (0.80, 0.55), (0.42, 0.88))):
+            P[:, 10 * j:10 * j + 10, 0] = x[:, None] + s[:, None] * r * self.ca
+            P[:, 10 * j:10 * j + 10, 2] = z[:, None] + (s * tall)[:, None] * r * (self.sa + 0.35 * np.clip(self.sa, 0, 1) * (tall[:, None] > 2))
+            P[:, 10 * j:10 * j + 10, 1] = 0.0015 + 0.55 * d * s[:, None]
+        P[:, 30, 0], P[:, 30, 1], P[:, 30, 2] = x, 0.0015 + 0.55 * s, z
+        self.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+        self.o.data.update()
 
 
 # ---------------------------------------------------------------- the kitchen
@@ -508,7 +585,7 @@ class Broom:
 
 
 class Kitchen:
-    """set(on, lamp, night, day, door, key, tap, water, rug (crawl 0..1), day): the whole room, its door and what is on its walls. .splats: list to fill with things thrown."""
+    """set(on, lamp, ceil, night, porch, day, door (it opens outward: below 0), key (its turn), tap, water, suds, spot, note, front (the wall to the hall), yard, puddle): the whole room, its door and what is on its walls."""
 
     def __init__(self, m, sc):
         self.m = m
@@ -598,7 +675,8 @@ class Kitchen:
         o = SA.BY_ring("sv_kbow", 0.0150, 0.0036, m["sv_steel"], k, 36, 12)
         o.location, o.rotation_euler = (0, -0.049, 0), (0, 0, PI / 2)
         lathe("sv_kcol", [(0.0036, 0.0), (0.0062, 0.001), (0.0062, 0.005), (0.0036, 0.006)], m["sv_steel"], k, (0, 0, 0), 20, False).matrix_local = tr((0, -0.026, 0)) @ rot(PI / 2, 4, "X")
-        D.tube("sv_krib", [V3((0, -0.062, -0.002)), V3((0.004, -0.066, -0.030)), V3((-0.003, -0.064, -0.062)), V3((0.002, -0.066, -0.085))], 0.0030, m["sv_yel"], k)
+        self.rib = H.empty("sv_kribe", k)                       # its ribbon always hangs down
+        D.tube("sv_krib", [V3((0, -0.062, -0.002)), V3((0.004, -0.066, -0.030)), V3((-0.003, -0.064, -0.062)), V3((0.002, -0.066, -0.085))], 0.0030, m["sv_yel"], self.rib)
 
     def _window(self, m, e):
         xm, zm = (WX0 + WX1) / 2, (WZ0 + WZ1) / 2
@@ -611,7 +689,7 @@ class Kitchen:
         for s, x0, x1 in ((-1, WX0 + 0.01, WX0 + 0.25), (1, WX1 - 0.25, WX1 - 0.01)):
             K.sheet("sv_cur", lambda u, v, a=x0, b=x1: (a + (b - a) * u, YB + 0.018 + 0.016 * np.sin(u * 30), WZ1 + 0.015 - (WZ1 - WZ0 - 0.06) * v), 60, 14, m["sv_curt"], e, 0.003)
         D.tube("sv_rod", [V3((WX0 - 0.06, YB + 0.010, WZ1 + 0.012)), V3((WX1 + 0.06, YB + 0.010, WZ1 + 0.012))], 0.007, m["sv_brass"], e)
-        self.spot = splat("sv_spot", m["sv_mud"], 0.024, 12, 0.10, 6, 5, e)
+        self.spot = splat("sv_spot", m["sv_spotm"], 0.027, 12, 0.10, 6, 5, e)
 
     def _stuff(self, m, e):
         # calendar beside the door, dad's note over the tap
@@ -696,12 +774,12 @@ class Kitchen:
         if not on:
             return
         self.dor.rotation_euler = (0, 0, door)
-        self.key.rotation_euler = (0, key, 0)
+        self.key.rotation_euler, self.rib.rotation_euler = (0, key, 0), (0, -key, 0)
         show([self.jet], tap > 0.01), show([self.wat], bool(water)), show([self.suds], suds > 0.01), show([self.note], bool(note)), show(self.front, bool(front)), show([self.pud], puddle is not None)
         self.jet.scale = (max(0.05, tap), max(0.05, tap), 1)
         if puddle is not None:
             self.pud.location, self.pud.scale = puddle[:3], (puddle[3], puddle[3], 1)
-        self.spot.matrix_world = onto((-0.80, YB + 0.0845, 1.52), (0, 1, 0), 0.4) if spot else FAR
+        self.spot.matrix_world = onto((*SPOT[:1], YB + 0.0845, SPOT[1]), (0, 1, 0), 0.4) if spot else FAR
         if not yard:
             show([q for q in self.all if q not in self.inn], False)
 
@@ -754,7 +832,7 @@ WA, NK, HS = 1.150, 1.735, 1.18                                 # where she bend
 
 class Tuesday:
     """Two metres and a quarter of soap. Origin on the floor, she faces -Y.
-    set(M, bow (she bends forward), side, turn (her body on her hips), face(yaw, nod, tilt, lids, jaw, smile, gaze), hands (world matrices or None), hint, t, thin (1 = whole, less = washed away), sway)."""
+    set(M, bow (she bends forward), lift (her neck comes up again), twist (her body on her hips), face(yaw, nod, tilt, lids, jaw, smile, gaze), hands (world matrices or None), hint, t, thin (1 = whole, less = washed away), sway)."""
 
     def __init__(self, m, name="tu"):
         self.m, self.nm = m, name
@@ -808,15 +886,18 @@ class Tuesday:
         p, k = V3((0, 0, WA)), 0.0
         for i in range(n):
             q = WA + (z - WA) * (i + 0.5) / n
-            k = self.bow * sm((q - WA) / 0.42)
+            k = self.lean_(q)
             p = p + V3((0, -S(k), C(k))) * ((z - WA) / n)
-        return p, self.bow * sm((z - WA) / 0.42)
+        return p, self.lean_(z)
 
-    def set(self, M, bow=0.0, twist=0.0, face=None, hands=(None, None), hint=((-0.55, 0.30, -0.70), (0.55, 0.30, -0.70)), t=0.0, thin=1.0, sway=0.0, curls=((0.10, 0.14, 0.18, 0.24), (0.10, 0.14, 0.18, 0.24)), thumb=(0.30, 0.30), hem=0.0):
+    def lean_(self, z):
+        return self.bow * sm((z - WA) / 0.42) - self.lift * sm((z - 1.590) / 0.14)
+
+    def set(self, M, bow=0.0, lift=0.0, twist=0.0, face=None, hands=(None, None), hint=((-0.55, 0.30, -0.70), (0.55, 0.30, -0.70)), t=0.0, thin=1.0, sway=0.0, curls=((0.10, 0.14, 0.18, 0.24), (0.10, 0.14, 0.18, 0.24)), thumb=(0.30, 0.30), hem=0.0):
         show(self.objs(), True)
         self.root.matrix_world = M
         k = M.to_scale().x
-        self.bow = bow
+        self.bow, self.lift = bow, lift
         P = self.P.copy()
         w = 1.0 - (1.0 - thin) * (0.55 + 0.45 * np.sin(5.0 * P[..., 2] + 3 * np.arctan2(P[..., 1], P[..., 0])) ** 2)     # washed away in runnels
         P[..., 0], P[..., 1] = P[..., 0] * w, P[..., 1] * w
@@ -857,6 +938,8 @@ class Tuesday:
             back = wr - H_.to_3x3() @ V3((0, 0, 0.030 * k))
             el, end = GN.Drop._bend(sh, back, L1, L2, M.to_3x3() @ V3(hint[i]))
             if (end - back).length > 1e-4:                      # out of reach: the hand comes with the arm
+                if DBG and (end - back).length > 0.012:
+                    print(f"REACH {'rl'[i]} {(end - back).length:.3f}", tuple(round(q, 2) for q in wr))
                 H_ = tr(end - back) @ H_
                 back = end
             h = self.hand[i]
@@ -913,27 +996,42 @@ def _cheeks(h, n, seed):
 
 
 class Freckles:
-    """The ones he was born with (.set(k): k of them are there) and the raspberry ones (.jam(k))."""
+    """The ones he was born with, from his right cheek to his left: set(k): the first k are there. jam: raspberry ones, set(k, order)."""
 
     def __init__(self, m, p, n=30, seed=2, jam=False):
         self.L = []
-        for i, (at, nn) in enumerate(_cheeks(p.h, n, seed)):
+        C_ = _cheeks(p.h, n, seed)
+        if jam:                                                 # none on the tip of the nose: he is no clown
+            C_ = []
+            for s in (-1, 1):
+                for a, e in ((0.33, -0.33), (0.47, -0.42), (0.52, -0.27), (0.64, -0.36), (0.40, -0.52), (0.60, -0.50), (0.76, -0.45)):
+                    a, e = s * a + 0.03 * S(9 * a + s), e + 0.02 * C(17 * a * s)
+                    d = V3((S(a) * C(e), -C(a) * C(e), S(e)))
+                    q, nn, _, _ = p.h.tree.ray_cast(V3(RU.SKULL) + d * 0.4, -d)
+                    if q is not None:
+                        C_.append((q, nn if nn.dot(d) > 0 else -nn))
+        for i, (at, nn) in enumerate(sorted(C_, key=lambda q: q[0].x)):
             if jam:
-                o = splat(f"sv_rf{i}", m["sv_jam"], 0.0056 + 0.0010 * S(7 * i), 40 + i, 0.26, 0, 0)
+                o = splat(f"sv_rf{i}", m["sv_jam"], 0.0044 + 0.0009 * S(7 * i), 40 + i, 0.26, 0, 0)
             else:
                 o = lathe(f"sv_fr{i}", [(0.0001, 0.0005), (0.0014, 0.0004), (0.0021, 0.0001), (0.0023, -0.0006)], m["sv_frk"], None, (0, 0, 0), 12, False)
             o.parent = p.h.head
             self.L.append((o, onto(at + nn * 0.0004, nn, 1.3 * i), 1.0 if jam else 0.75 + 0.45 * abs(S(3.1 * i))))
         self.set(n)
 
-    def set(self, k=99.0):
+    def set(self, k=99.0, order=None):
         for i, (o, M, s) in enumerate(self.L):
-            u = min(1.0, max(0.0, k - i))
+            u = min(1.0, max(0.0, k - (order.index(i) if order else i)))
             show([o], u > 0.02)
             o.matrix_basis = M @ Matrix.Scale(max(1e-3, s * u * (1 + 0.5 * S(PI * u))), 4)
 
     def objs(self):
         return [o for o, _, _ in self.L]
+
+    def at(self, i):
+        """Where one of them is in the world, and which way the skin looks there."""
+        M = self.L[i][0].parent.matrix_world @ self.L[i][1]
+        return M.translation, (M.to_3x3() @ V3((0, 0, 1))).normalized()
 
 
 def me_(m):
@@ -1012,6 +1110,34 @@ class Mess:
             u = min(1.0, max(0.0, k - i))
             show([o], u > 0.02)
             o.matrix_world = onto(p, n, a, u * (1 + 0.35 * S(PI * u))) if u > 0.02 else FAR
+
+
+class Dirt:
+    """What has landed on me: jumper and cheeks. set(k)."""
+
+    def __init__(self, m, p, tab, seed=3):
+        self.L = []
+        for i, (a, z, r, key) in enumerate(((-0.30, 1.14, 0.034, "sv_jam"), (0.42, 1.02, 0.028, "sv_must"), (-0.62, 0.92, 0.030, "sv_choc"), (0.18, 0.86, 0.036, "sv_jam"), (0.75, 1.18, 0.022, "sv_choc"))):
+            q = V3([float(c) for c in VI._round(tab, a, z)])
+            n = V3((S(a), -C(a), 0.0))
+            o = splat(f"{p.nm}_dirt{i}", m[key], r, seed + i, 0.12, 7, 4)
+            o.parent = p.g.root
+            self.L.append((o, onto(q + n * 0.004, n, 1.7 * i)))
+        ck = sorted(_cheeks(p.h, 30, seed + 40), key=lambda q: q[0].z)
+        for i, (at, nn) in enumerate((ck[4], ck[9])):
+            o = splat(f"{p.nm}_dirtc{i}", m[("sv_jam", "sv_must")[i]], 0.0085, seed + 20 + i, 0.20, 0, 2)
+            o.parent = p.h.head
+            self.L.append((o, onto(at + nn * 0.0006, nn, 2.0 * i)))
+        self.set(0)
+
+    def objs(self):
+        return [o for o, _ in self.L]
+
+    def set(self, k=0.0):
+        for i, (o, M) in enumerate(self.L):
+            u = min(1.0, max(0.0, k - i))
+            show([o], u > 0.02)
+            o.matrix_basis = M @ Matrix.Scale(max(1e-3, u), 4)
 
 
 class Lines:

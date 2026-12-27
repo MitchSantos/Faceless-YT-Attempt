@@ -805,7 +805,7 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), sis=ok(g["sis"].objs()), bro=ok(g["bro"].objs()), dad=ok(g["dad"].objs()), mum=ok(g["mum"].objs()), tel=ok(g["tel"].all), ext=ok(g["tel2"].all), mugs=[o for q in g["mugs"] for o in M.fam(q) if o.type != "EMPTY"],
                 door=[o for o in M.fam(H_.door) if o.type != "EMPTY"], clo=[o for o in M.fam(H_.clo) if o.type != "EMPTY"], bowl=[o for o in M.fam(H_.bowl) if o.type != "EMPTY"]), ("fill", "lamp", "af_l_", "af_stm", "af_flk", "af_tracks", "af_puddle", "al_torch")
 
-CAPS = []
+CAPS = [("14.64", "17.675", 1010), ("24.35", "26.30", 1580), ("47.34", "50.57", 1640), ("101.68", "103.10", 1600)]
 RIDE = []
 BLACK = []
 PAIRS = (("me", "tel"), ("sis", "ext"), ("bro", "ext"), ("me", "mugs"), ("sis", "mugs"), ("bro", "mugs"), ("me", "bowl"), ("dad", "mum"), ("dad", "door"), ("mum", "door"), ("sis", "clo"), ("bro", "clo"), ("me", "sis"), ("me", "bro"), ("sis", "bro"))
@@ -843,7 +843,7 @@ def SNORE(at, to, vol, **k):
 
 
 ROOM = lambda a, b, v=0.20, start=0.0, **k: ("room94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
-LOFT = lambda a, b, v=0.20, start=0.0, **k: ("loft94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+UPST = lambda a, b, v=0.20, start=0.0, **k: ("loft94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
 OUT = lambda a, b, v=0.24, start=0.0, **k: ("wind94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
 LINE = lambda a, b, v=0.13, start=0.0, **k: ("line94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
 
@@ -876,9 +876,9 @@ MIX = [
     ROOM("0", "a1-0.25", 0.16, 1.0), LINE("0", "a1-0.10", 0.17, 0.5), SNORE("child1-0.50", "a1-0.25", 0.30), low("0", "a1-0.10", 0.20, 0, 0.4), one("quilt94", "child1-0.35", 1.2, 0.16, 0.48),
     # I'm the babysitter
     ROOM("a1-0.25", "know-0.25", 0.20, 3.0), one("pop94", "a1-0.15", 1.4, 0.24, 0.06), one("pop94", "sitter+0.75", 1.0, 0.18, 0.06, fade=0.3), tune("a1-0.20", "checked1-0.25", 0.26, 0, 0.5), OUT("know-0.25", "checked1-0.30", 0.26, 2.0),
-    LOFT("checked1-0.30", "a2-0.22", 0.16, 1.0), *[sec("step94", t, 0.6, 0.42, 0.03) for t in _hd], tune("checked1-0.10", "b1-0.35", 0.20, 2, 0.6),
+    UPST("checked1-0.30", "a2-0.22", 0.16, 1.0), *[sec("step94", t, 0.6, 0.42, 0.03) for t in _hd], tune("checked1-0.10", "b1-0.35", 0.20, 2, 0.6),
     # both asleep
-    LOFT("a2-0.22", "b1-0.30", 0.17, 3.0), SNORE("checked1-0.30", "snoring-0.20", 0.40), SNORE("snoring-0.20", "b1-0.30", 0.62), one("quilt94", "blankets-0.10", 1.1, 0.18, 0.48),
+    UPST("a2-0.22", "b1-0.30", 0.17, 3.0), SNORE("checked1-0.30", "snoring-0.20", 0.40), SNORE("snoring-0.20", "b1-0.30", 0.62), one("quilt94", "blankets-0.10", 1.1, 0.18, 0.48),
     # at nine
     ROOM("b1-0.30", "b3-0.25", 0.18, 5.0), *rings("b1-0.05", "nine+1.45", 0.50), one("lift94", "k2-0.22", 0.8, 0.44, 0.03), LINE("k2-0.20", "hung-0.10", 0.17, 1.0), low("k2-0.20", "b2-0.10", 0.20, 1, 0.4), SNORE("k2+0.60", "hung-0.28", 0.07, lp=1400),
     one("hang94", "hung+0.08", 1.6, 0.86, 0.05), tune("hung+0.30", "o1-0.30", 0.22, 4, 0.5),
@@ -887,21 +887,21 @@ MIX = [
     # of course they are
     ROOM("b4-0.22", "b5-0.22", 0.17, 1.0), LINE("b4-0.22", "b5-0.22", 0.10, 2.0), tune("b4+0.95", "b5-0.10", 0.17, 6, 0.4),
     # the other telephone
-    LOFT("b5-0.22", "k3-0.25", 0.20, 5.0), SNORE("b5-0.22", "k3-0.25", 0.22), low("b5-0.10", "k3+0.05", 0.22, 0, 0.5), one("torch94", "closet+0.77", 0.45, 0.46, 0.02), one("step94", "cord+0.05", 0.6, 0.10, 0.03),
+    UPST("b5-0.22", "k3-0.25", 0.20, 5.0), SNORE("b5-0.22", "k3-0.25", 0.22), low("b5-0.10", "k3+0.05", 0.22, 0, 0.5), one("torch94", "closet+0.77", 0.45, 0.46, 0.02), one("step94", "cord+0.05", 0.6, 0.10, 0.03),
     # they're asleep!
     ROOM("k3-0.25", "k4-0.30", 0.16, 6.0), LINE("k3-0.25", "still-0.10", 0.17, 3.0), SNORE("k3-0.25", "k4-0.30", 0.13, lp=2200), low("k3-0.20", "c1-0.10", 0.18, 2, 0.3),
     # our faces
     ROOM("k4-0.30", "k5-0.25", 0.08, 11.0), low("k4-0.20", "k5-0.10", 0.26, 1, 0.5), one("our94", "our1+0.10", 3.0, 0.52, 1.10, fade=0.5), SNORE("k4-0.30", "k5-0.25", 0.10, lp=1200),
     # in the closet
-    LOFT("k5-0.25", "still-0.10", 0.10, 8.0, lp=900), SNORE("k5-0.25", "somebody-0.22", 0.16, lp=900), SNORE("somebody-0.22", "still-0.10", 0.58), low("somebody-0.30", "still-0.05", 0.20, 3, 0.10),
+    UPST("k5-0.25", "still-0.10", 0.10, 8.0, lp=900), SNORE("k5-0.25", "somebody-0.22", 0.16, lp=900), SNORE("somebody-0.22", "still-0.10", 0.58), low("somebody-0.30", "still-0.05", 0.20, 3, 0.10),
     # and it stops
     ROOM("still-0.10", "d1-0.20", 0.10, 4.0), one("sit94", "still+1.00", 2.0, 0.80, 0.0, fade=0.35), one("quilt94", "still+1.20", 1.3, 0.40, 0.30),
     # two dollars an hour
-    ROOM("d1-0.20", "went-0.20", 0.18, 2.0), LINE("d1-0.20", "dollars+0.80", 0.09, 1.0), tune("d1-0.05", "went-0.10", 0.20, 0, 0.3), LOFT("went-0.20", "d2-0.25", 0.18, 1.0), *[sec("step94", t, 0.6, 0.52, 0.03) for t in _st],
+    ROOM("d1-0.20", "went-0.20", 0.18, 2.0), LINE("d1-0.20", "dollars+0.80", 0.09, 1.0), tune("d1-0.05", "went-0.10", 0.20, 0, 0.3), UPST("went-0.20", "d2-0.25", 0.18, 1.0), *[sec("step94", t, 0.6, 0.52, 0.03) for t in _st],
     # the beds were empty
-    LOFT("d2-0.25", "window-0.25", 0.18, 2.0), OUT("d2-0.25", "window-0.25", 0.09, 1.0, lp=1400), low("d2-0.20", "e1-0.45", 0.25, 0, 0.6), one("win94", "window-0.20", 2.1, 0.52, fade=0.4), OUT("window-0.25", "prints-0.60", 0.20, 4.0), OUT("prints-0.60", "e1-0.30", 0.30, 6.0),
+    UPST("d2-0.25", "window-0.25", 0.18, 2.0), OUT("d2-0.25", "window-0.25", 0.09, 1.0, lp=1400), low("d2-0.20", "e1-0.45", 0.25, 0, 0.6), one("win94", "window-0.20", 2.1, 0.52, fade=0.4), OUT("window-0.25", "prints-0.60", 0.20, 4.0), OUT("prints-0.60", "e1-0.30", 0.30, 6.0),
     # the kids were fine
-    LOFT("e1-0.30", "cocoa-0.25", 0.18, 6.0), one("closet94", "e1-0.33", 1.5, 0.56, 0.02), one("torch94", "fine+0.85", 0.4, 0.30, 0.02), ROOM("cocoa-0.25", "opened-0.25", 0.19, 7.0), one("mug94", "cocoa+0.10", 0.9, 0.62, 0.05), tune("e1-0.10", "k6-0.10", 0.23, 0, 0.6), one("sip94", "why+0.45", 1.2, 0.34, 0.34),
+    UPST("e1-0.30", "cocoa-0.25", 0.18, 6.0), one("closet94", "e1-0.33", 1.5, 0.56, 0.02), one("torch94", "fine+0.85", 0.4, 0.30, 0.02), ROOM("cocoa-0.25", "opened-0.25", 0.19, 7.0), one("mug94", "cocoa+0.10", 0.9, 0.62, 0.05), tune("e1-0.10", "k6-0.10", 0.23, 0, 0.6), one("sip94", "why+0.45", 1.2, 0.34, 0.34),
     tune("k6-0.10", "f1-0.40", 0.20, 3, 0.4),
     # at eleven
     one("torch94", "f1-0.10", 0.4, 0.12, 0.02), low("f1-0.35", "opened+0.05", 0.18, 3, 0.4), one("front94", "opened-0.17", 4.5, 0.74, 0.05, fade=1.0), OUT("opened-0.25", "parents-0.25", 0.30, 3.0), ROOM("opened-0.25", "f2-0.22", 0.10, 3.0),
@@ -909,7 +909,7 @@ MIX = [
     # they didn't say a word
     ROOM("f2-0.22", "f3-0.25", 0.13, 9.0), low("parents+0.10", "f3-0.10", 0.24, 0, 0.6), one("drip94", "hats-0.10", 3.0, 0.44), *[one("boot94", f"word{d:+.2f}", 0.8, 0.50, 0.03) for d in (-0.62, 0.05, 0.62)],
     # they walked upstairs
-    LOFT("f3-0.25", "into-0.22", 0.13, 1.0), low("f3-0.10", "g1-0.30", 0.23, 2, 0.6), *[sec("boot94", t, 0.8, 0.52 * g, 0.03) for t, g in _up], LOFT("into-0.22", "g1-0.35", 0.18, 4.0), one("sit94", "into-0.15", 1.3, 0.22, 0.0, fade=0.3, lp=700), one("bed_creak", "into+0.50", 1.6, 0.40), one("quilt94", "pulled+0.35", 1.35, 0.60, 0.48),
+    UPST("f3-0.25", "into-0.22", 0.13, 1.0), low("f3-0.10", "g1-0.30", 0.23, 2, 0.6), *[sec("boot94", t, 0.8, 0.52 * g, 0.03) for t, g in _up], UPST("into-0.22", "g1-0.35", 0.18, 4.0), one("sit94", "into-0.15", 1.3, 0.22, 0.0, fade=0.3, lp=700), one("bed_creak", "into+0.50", 1.6, 0.40), one("quilt94", "pulled+0.35", 1.35, 0.60, 0.48),
     SNORE("blankets2+0.35", "g1-0.35", 0.46, fadein=0.5),
     # then the phone rang
     ROOM("g1-0.35", "end", 0.16, 2.0), SNORE("g1-0.35", "late-0.10", 0.14, lp=1800), *rings("rang-0.10", "m1-0.36", 0.50), one("lift94", "m1-0.33", 0.8, 0.40, 0.03), LINE("m1-0.30", "end", 0.14, 0.0), tune("hi-0.10", "late-0.30", 0.16, 4, 0.7),

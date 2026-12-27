@@ -1300,3 +1300,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "Have you checked the children?"
 - **Colour rule:** yellow belongs to the real children: telephones, cord, pyjamas. Grey belongs to the two.
 - **Comment question:** When did you know?
+
+## 95 She Can't Open the Door. So She's Asking the Furniture (story card, decision)
+
+- **Folklore:** two old tales about a helper nobody has called. In Bukovina and Maramureș (Romania) Marțolea, or Marți Seara, "Tuesday evening", forbids spinning, washing and baking on that evening and comes to the houses where somebody works all the same; the difficulty is always how to get her out. In the Irish tale of the Horned Women the uninvited helpers are tricked outside, find the door shut, and then call on the things in the house one by one: "Open, open, wood and trees and beam!" (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Mar%C8%9Bolea, https://doinarusti.ro/stire/2024/marti/en/, https://markedhistory.com/martolea/, https://vechi.muzeul-etnografic.ro/en/articles/articol-anuar/martolea-maramures-and-romanian-folklore-contributions, https://www.libraryireland.com/AncientLegendsSuperstitions/Horned-Women.php, https://www.authorama.com/celtic-fairy-tales-6.html, https://www.gutenberg.org/files/35862/35862-h/35862-h.htm
+- **Ours:** she is made of soap, what she has washed belongs to her, dirt keeps her out, the spot on the outside of the window, the brother with the clean face, the freckles of raspberry jam, the bar of soap, the washed hands.
+- **Handled with care:** no harm to women or babies as in the old tales, no blood, no horns, no goat, no "ugly old woman", no scarf and no veil: her face and her bun are always seen. Nobody makes fun of people who clean. No country is named. The children are fair and freckled; their skin never gets lighter, only the freckles go.
+- **No gore:** nobody is hurt.
+- **Hook:** a white face at the pane of the back door, and a very polite question to a broom: "Broom? Would you let me in, please?" The broom hops.
+- **Choice 1:** HOW DO YOU GET HER OUT? Tell her it's clean (wrong: "Nothing is ever clean") / she missed a spot outside.
+- **Choice 2:** WHAT DID WE FORGET? The plates (wrong) / my brother.
+- **Fair clues:** her chest says TUESDAY like a bar of soap; bubbles outside the window before she comes; the freckles are in the sponge; my brother stays clean through the whole mess and looks at the door; she gets smaller with every wash.
+- **The turn:** "I washed one more thing. And it can reach the key."
+- **The end:** in the morning nobody is there, only a bar of soap. Mom sends us to wash our hands.
+- **The loop:** "Hands? Would you let me in, please?"
+- **Colour rule:** white is hers. Red jam is ours.
+- **Comment question:** What is the last thing in your house you would want her to wash?
