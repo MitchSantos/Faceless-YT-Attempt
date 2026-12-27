@@ -1255,3 +1255,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "And he never turns his back on us." So: our new teacher never turns her back on us.
 - **Colour rule:** moss green belongs to the forest: her dress, the leaves on my pencil, and on Monday Oskar's jumper.
 - **Comment question:** What would YOU have said?
+
+## 92 If the Lion Isn't Wearing Shoes, Keep Drumming (story card, told)
+
+- **Folklore:** the Nian, from a story often told at Lunar New Year: a beast comes on the night before the new year; it is afraid of red, of fire and of noise, and so there is red paper on the doors and there are drums and firecrackers. In one telling the villagers made a costume for two people to frighten it, and that is given as a beginning of the lion dance. "Nián" is also the word for year. In a lion dance two people share one lion, the drum leads it, it bows three times at the beginning and at the end, and it "picks the greens": a lettuce hangs over the door with a red envelope, the lion chews it and throws the leaves back for luck. How old the Nian story is, is not settled by the sources, so we only say that it is often told. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Nian, https://www.theworldofchinese.com/post/nian-the-story-of-a-monster/, https://folklore.usc.edu/the-legend-of-nian/, https://www.sbs.com.au/language/chinese/en/article/lunar-new-year-the-legend-behind-the-chinese-lion-dance/w4fj8ryjd, https://www.mit.edu/~lion-dance/about/legend.html, https://www.hawaiimagazine.com/?p=40710, https://eresources.nlb.gov.sg/infopedia/articles/SIP_57_2004-12-27.html, https://www.topmarks.co.uk/chinese-new-year/lion-dance.
+- **Ours:** the rule about the shoes, the child who drums, the lion that swallows, the ending that does not end it, the hallway, the uncle.
+- **Handled with care:** a family like any other, no accents, no "wise old man"; the uncle is a tired man in a team jacket who knows more than he likes to. The dance, the lettuce and the three bows are shown as they are done, and with affection. The papers on the doors are real New Year's couplets, with the characters checked. The baby is only looked at.
+- **No gore:** it swallows a lettuce.
+- **Hook:** two enormous paws keep time in the light of a hallway. "If the lion isn't wearing shoes, keep drumming."
+- **Fair clues:** everybody's door on the street has red paper on it; at the last door the paper has come off and lies on the step (it is number 28, our own). The real one has no red on it anywhere, not even its tongue. "It follows the drum. Always."
+- **The turn:** the lion swallows. No shoes. My cousins are across the street, eating dumplings, with our lion's head between them.
+- **The second turn:** "I played the ending. It went home." It did. It follows the drum, and I had carried the drum home.
+- **The end:** it can't come into my room, there is red paper on that door. It won't leave, I've got the drum. How long do I have to keep drumming? "It's called Nian. It means year."
+- **The loop:** the last picture is the first: the two paws in the hallway, still in time.
+- **Colour rule:** red belongs to people: papers, lanterns, the drum, my hoodie, the ribbon on our lion's horn.
+- **Comment question:** How long could YOU keep drumming?
