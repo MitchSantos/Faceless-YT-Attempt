@@ -1118,7 +1118,7 @@ def animate(st, f):
         st.sun.data.energy, st.sun.data.color, st.sun.data.angle = 0.40 + 5.2 * dawn, nl((0.52, 0.68, 1.0), (1.0, 0.68, 0.40)), 0.03
         st.sun.matrix_world = V3((0.42, -0.72, -0.36)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
         H_.set(True, lamp=1.0 - 0.9 * dawn, ceil=1.0 - 0.6 * dawn, night=0.3, porch=1.3 * (1 - dawn), door=0.0, key=1.45, puddle=(1.16, 2.66, -0.0165, 0.25 + 1.0 * k))
-        chairs((0, 1)), broom(), rack()
+        rug(), chairs((0, 1)), broom(), rack()
         raining(1.0 - 0.95 * dawn), wet()
         g = 1.0 - k ** 1.15                                     # what is left of her
         if g > 0.10:
