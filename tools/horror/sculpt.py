@@ -748,6 +748,102 @@ def goatbody():
     save("goatbody", v * 0.25, f, {})
 
 
+def lionhead():
+    """EP92: the head of a dancing lion, 0.72 m wide, in two pieces (lionhead: all but the lower jaw; lionjaw: that one, hinge at 0, 0.02, -0.115). Front -Y. c = the paint, straight RGB, before any light. Stored at half its size."""
+    F = Field((-0.42, -0.50, -0.26), (0.42, 0.40, 0.66), 0.0052)
+    x, y, z = (F.P[..., i] for i in range(3))
+    ax = np.abs(x)
+    F.add(F.ell((0, 0.020, 0.075), (0.330, 0.330, 0.295)))
+    F.add(F.ell((0, -0.120, 0.225), (0.235, 0.205, 0.185)), 0.09)                                # a forehead with something in it
+    F.add(F.ell((0, -0.205, -0.055), (0.300, 0.215, 0.092)), 0.06)                               # the upper jaw, wide as a drawer
+    both(lambda s: F.add(F.ell((s * 0.262, -0.185, -0.030), (0.098, 0.120, 0.098)), 0.05))       # cheeks
+    for s in (-1, 1):                                                                           # brows that go up like roofs
+        q = [(s * 0.050, -0.325, 0.165), (s * 0.115, -0.345, 0.212), (s * 0.200, -0.310, 0.228), (s * 0.285, -0.225, 0.175)]
+        for a, b, r0, r1 in zip(q, q[1:], (0.026, 0.034, 0.036), (0.034, 0.036, 0.024)):
+            F.add(F.cap(a, b, r0, r1), 0.022)
+    F.add(F.cap((0, -0.330, 0.105), (0, -0.395, 0.000), 0.046, 0.062), 0.035)                    # the bridge of the nose
+    F.add(F.ell((0, -0.405, -0.018), (0.108, 0.070, 0.056)), 0.020)
+    both(lambda s: F.add(F.ell((s * 0.078, -0.400, -0.022), (0.048, 0.050, 0.044)), 0.014))
+    both(lambda s: F.cut(F.ell((s * 0.058, -0.462, -0.030), (0.021, 0.026, 0.017)), 0.008))
+    F.add(F.cap((0, -0.060, 0.385), (0, -0.030, 0.505), 0.052, 0.036), 0.050)                    # the horn, with a knob
+    F.add(F.ell((0, -0.026, 0.535), (0.044, 0.044, 0.040)), 0.012)
+    both(lambda s: F.cut(F.ell((s * 0.158, -0.345, 0.092), (0.092, 0.095, 0.084)), 0.014))       # where the eyes sit
+    # the mouth: hollow, open downwards and to the back; a rolled lip runs round it
+    F.cut(F.ell((0, -0.130, -0.170), (0.262, 0.282, 0.112)), 0.012)
+    F.cut(F.ell((0, 0.110, -0.020), (0.250, 0.300, 0.215)), 0.020)
+    F.cut(z + 0.128, 0.006)
+    F.cut(0.235 - y, 0.008)
+    lip = np.sqrt((np.sqrt((x / 0.292) ** 2 + ((y + 0.150) / 0.262) ** 2) - 1) ** 2 * 0.0745 + (z + 0.118 - 0.030 * np.exp(-(x / 0.10) ** 2) + 0.020 * (ax / 0.29) ** 4) ** 2) - 0.0175
+    F.add(np.where(y < 0.07, lip, 9.0), 0.010)
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ax = np.abs(x)
+    GOLD, DEEP, WHITE, INK, TEAL, LEAF, BLUE = V(0.86, 0.42, 0.040), V(0.60, 0.200, 0.012), V(0.88, 0.80, 0.64), V(0.014, 0.012, 0.014), V(0.020, 0.300, 0.290), V(0.130, 0.330, 0.045), V(0.020, 0.085, 0.330)
+    c = np.tile(GOLD, (len(v), 1))
+    st = lambda d, w=0.0045: 1 / (1 + np.exp(-np.clip(d / w * 2.2, -30, 30)))    # noqa: E731
+
+    def lay(col, k):
+        nonlocal c
+        c = c * (1 - k[:, None]) + col * k[:, None]
+    lay(DEEP, np.clip(0.55 * (0.5 + 0.5 * np.sin(z * 30 + 6 * ax)) * st(y - 0.02, 0.03), 0, 1))
+    front = st(-(y + 0.02), 0.02)
+    # flames that run back from the forehead
+    a = np.arctan2(x, z - 0.205)
+    rf = np.sqrt(x ** 2 + (z - 0.205) ** 2)
+    wav = 0.150 + 0.030 * np.abs(np.sin(a * 4.5)) ** 0.6
+    k = front * st(z - 0.10, 0.012)
+    lay(INK, k * st(wav + 0.012 - rf)), lay(WHITE, k * st(wav - rf)), lay(BLUE, k * st(wav - 0.022 - rf)), lay(INK, k * st(0.092 - rf)), lay(TEAL, k * st(0.084 - rf))
+    for j in range(12):
+        q = 2 * np.pi * j / 12
+        lay(WHITE, k * st(0.0085 - np.sqrt((x - 0.105 * np.sin(q)) ** 2 + (z - 0.205 - 0.105 * np.cos(q)) ** 2)))
+    # round the eyes
+    e = np.sqrt((ax - 0.158) ** 2 + (z - 0.092) ** 2 + 0.25 * (y + 0.300) ** 2)
+    wob = 0.010 * np.abs(np.sin(6 * np.arctan2(ax - 0.158, z - 0.092)))
+    lay(INK, front * st(0.146 + wob - e)), lay(WHITE, front * st(0.137 + wob - e)), lay(LEAF, front * st(0.118 - e)), lay(INK, front * st(0.104 - e)), lay(WHITE, front * st(0.097 - e))
+    # cheeks: a curl that winds itself up
+    dx, dz = ax - 0.285, z + 0.035
+    r, t = np.sqrt(dx ** 2 + dz ** 2 + 0.35 * (y + 0.215) ** 2), np.arctan2(dz, dx)
+    curl = np.sin(t + 2 * np.pi * r / 0.034)
+    kc = front * st(0.076 - r) * st(-0.030 - z + 0.07)
+    lay(TEAL, kc), lay(WHITE, kc * st(curl * 0.010 - 0.002)), lay(INK, front * st(0.083 - r) * st(r - 0.076))
+    # the nose, green with dots, and the lip
+    nose = st(0.118 - np.sqrt((x / 1.05) ** 2 + ((z + 0.016) / 0.62) ** 2 + ((y + 0.42) / 1.1) ** 2))
+    lay(INK, nose), lay(LEAF, st(0.106 - np.sqrt((x / 1.05) ** 2 + ((z + 0.016) / 0.62) ** 2 + ((y + 0.42) / 1.1) ** 2)))
+    lay(INK, np.exp(-((ax - 0.058) / 0.026) ** 2 - ((z + 0.030) / 0.020) ** 2) * st(-(y + 0.425), 0.006))
+    for px, pz in ((0.0, 0.032), (0.030, 0.026), (0.060, 0.018), (0.090, 0.004)):
+        lay(WHITE, st(0.0070 - np.sqrt((ax - px) ** 2 + (z - pz) ** 2)) * st(-(y + 0.36), 0.01))
+    bridge = st(0.030 - ax) * st(-(y + 0.33), 0.008) * st(z - 0.035) * st(0.150 - z)
+    lay(INK, st(0.036 - ax) * st(-(y + 0.33), 0.008) * st(z - 0.035) * st(0.156 - z)), lay(WHITE, bridge * st(np.sin(z * 260) * 0.01)), lay(BLUE, bridge * st(-np.sin(z * 260) * 0.01))
+    lipk = st(-0.094 + 0.030 * np.exp(-(x / 0.10) ** 2) - z) * st(0.05 - y, 0.01)
+    lay(INK, lipk), lay(WHITE, st(-0.104 + 0.030 * np.exp(-(x / 0.10) ** 2) - z) * st(0.05 - y, 0.01))
+    # the horn in rings
+    hr = st(z - 0.375, 0.006) * st(0.10 - np.sqrt(x ** 2 + (y + 0.045) ** 2))
+    lay(LEAF, hr), lay(INK, hr * st(np.sin((z - 0.375) * 170) * 0.012 - 0.0075)), lay(WHITE, hr * st(z - 0.500, 0.004)), lay(INK, hr * st(z - 0.555, 0.004))
+    save("lionhead", v * 0.5, f, dict(c=c))
+
+    F = Field((-0.36, -0.46, -0.32), (0.36, 0.10, -0.04), 0.0052)
+    x, y, z = (F.P[..., i] for i in range(3))
+    F.add(F.ell((0, -0.140, -0.165), (0.278, 0.262, 0.088)))
+    F.add(F.ell((0, -0.355, -0.190), (0.095, 0.052, 0.050)), 0.030)
+    F.cut(F.ell((0, -0.115, -0.105), (0.238, 0.238, 0.098)), 0.010)
+    F.cut(-(z + 0.136), 0.006)
+    F.cut(0.055 - y, 0.008)
+    rim = np.sqrt((np.sqrt((x / 0.268) ** 2 + ((y + 0.140) / 0.250) ** 2) - 1) ** 2 * 0.066 + (z + 0.138) ** 2) - 0.0165
+    F.add(np.where(y < 0.045, rim, 9.0), 0.010)
+    v, f, n = F.mesh()
+    x, y, z = v.T
+    ax = np.abs(x)
+    c = np.tile(GOLD, (len(v), 1))
+    r = np.sqrt((x / 0.268) ** 2 + ((y + 0.140) / 0.250) ** 2)
+    lay(DEEP, st(-0.205 - z, 0.02) * 0.6)
+    lay(INK, st(z + 0.163)), lay(WHITE, st(z + 0.153))
+    for j in range(-6, 7):
+        q = j / 6 * 1.35
+        lay(TEAL, st(0.021 - np.sqrt((x - 0.275 * np.sin(q)) ** 2 + (y + 0.140 + 0.255 * np.cos(q)) ** 2 + (z + 0.190) ** 2))), lay(WHITE, st(0.009 - np.sqrt((x - 0.275 * np.sin(q)) ** 2 + (y + 0.140 + 0.255 * np.cos(q)) ** 2 + (z + 0.190) ** 2)))
+    lay(V(0.035, 0.022, 0.030), st(0.900 - r, 0.02) * st(n[:, 2] - 0.1, 0.1))
+    save("lionjaw", v * 0.5, f, dict(c=c))
+
+
 def save(name, v, f, extra):
     np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
     print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")
