@@ -1346,3 +1346,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "But this morning, the sun didn't come up. So I looked up." / "There's a beanstalk in our garden. It's growing down."
 - **Colour rule:** green is theirs. Gold is what they want. Nothing else of ours is green or gold.
 - **Comment question:** Who do you think planted the one from the sky?
+
+## 98 The Last Bus Is Empty. The Driver Says It's Full (story card, told)
+
+- **Folklore:** "Room for one more." E. F. Benson's short story "The Bus-Conductor" was printed in the Pall Mall Magazine in 1906: a man sees a hearse at night, its driver says "Just room for one inside, sir", and later a bus conductor says the same words. Retold by Bennett Cerf in 1944 it turned into an urban legend that wandered from city to city. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: [Snopes](https://www.snopes.com/horrors/ghosts/onemore.asp), [Standard Ebooks: The Bus-Conductor](https://standardebooks.org/ebooks/e-f-benson/ghost-stories/text/the-bus-conductor), [Wordsworth Editions](https://wordsworth-editions.com/?p=1743), [PseudoPod](https://pseudopod.org/people/e-f-benson/).
+- **Ours:** nobody dies and nothing crashes. Whoever falls asleep on the last bus fades and rides on, snoring, for as long as nobody rings the bell. The driver really does see a full bus.
+- **Handled with care:** no hearse, no accident, no warning of a death; the driver is kind and tired; the passengers are only asleep. None of the films or series that used the line is copied. No real bus company, no brand.
+- **No gore:** the worst thing is a pair of empty sleeves, and the hands come back.
+- **Hook:** a night bus with nobody in it and round clear spots on every fogged window.
+- **Fair clues:** the clear spots at the height of a forehead, the seats that are squashed flat, the snoring, the sign PLEASE DO NOT FALL ASLEEP, the seat that pops up, the breath and the footprints that walk home.
+- **The turn:** "Then I leaned my head on the window. Just for a second. And when I looked down, I couldn't see my hands."
+- **The end:** she pushes the button. Fifty-one people wake up and get off, one by one, and can be seen again as soon as they stand in the snow. "Forty years. And nobody ever stayed awake long enough to ring the bell."
+- **The loop:** now the last bus really is empty, there is always room for her, it is warm, it is quiet, "and I'm only going to close my eyes for a" / "The last bus is empty."
+- **Colour rule:** red is the bell button and its light, nothing else. Amber is warm and sleepy, blue is cold and awake.
+- **Comment question:** Would you have stayed awake?

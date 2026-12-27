@@ -1839,6 +1839,28 @@ def rime(a):
     return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.24), 0.020, 9)
 
 
+def nachtbus(a):
+    """EP98: the last bus. Butter light inside, ink blue outside; a red button that is allowed to shout."""
+    hot = np.clip(a - 0.60, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.30 * glow * np.array([1.06, 0.88, 0.58])
+    a = np.clip(a, 0, None) ** 0.76
+    lum = a.mean(2, keepdims=True)
+    red = np.clip(a[..., 0:1] - 1.9 * np.maximum(a[..., 1:2], a[..., 2:3]), 0, 1)
+    blu = np.clip(a[..., 2:3] - 1.12 * a[..., 0:1], 0, 1)
+    a = lum + (a - lum) * (0.90 + 0.50 * np.clip(2.6 * red, 0, 1) + 0.34 * np.clip(3.0 * blu, 0, 1))
+    m = np.clip((lum - 0.07) * 1.7, 0, 1)
+    a = a * (np.array([0.90, 0.98, 1.22]) * (1 - m) + np.array([1.030, 1.000, 0.930]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.30 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.24 * (a - 0.33) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.010, 0.012, 0.022]), 0.24), 0.020, 9)
+
+
 def haricot(a):
     """EP97: colour plates in an old book of tales. Plum and ink blue in the shadows, everything of ours a little dusty, but green and gold glow as if they were painted last."""
     hot = np.clip(a - 0.62, 0, 1)
