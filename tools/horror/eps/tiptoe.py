@@ -760,7 +760,7 @@ def movers(st):
     return dict({k: ok(M.objs_(g[k])) for k in ("me", "sis", "men", "sisn", "post", "dad", "miss")}, walker=ok(g["walker"].objs()), mug=fam(g["mug"]), lol=[o for q in g["lol"] for o in fam(q)], paper=ok(g["paper"].objs()),
                 lamp=fam(g["room"].lamp), gate=fam(g["home"].gate)), ("fill", "pt96", "ri_flk", "ri_pow", "ri_puf", "ri_smk", "af_tracks", "ri_hoofs", "ri_dent", "rm_light")
 
-CAPS = []
+CAPS = [("30.524", "32.369", 1640)]
 RIDE = [("street-0.35", "gate1-0.95", 0.15)]
 BLACK = []
 PAIRS = (("me", "sis"), ("me", "gate"), ("sis", "gate"), ("walker", "gate"), ("post", "gate"), ("dad", "lamp"), ("men", "lol"), ("sisn", "lol"), ("men", "sisn"), ("dad", "mug"))

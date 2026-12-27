@@ -705,7 +705,8 @@ class Guest:
         """How much higher it is than a proper roof: x along the ridge, v 0 eaves .. 1 ridge."""
         t, br, rise = self.now
         b = 0.5 - 0.5 * np.cos(2 * PI * t / 5.6 - 0.45 * x)
-        body = np.cos(np.clip(x / (X1 + 0.7), -1, 1) * PI / 2) ** 0.7
+        v = np.clip(v, 0.0, None)
+        body = np.maximum(0.0, np.cos(np.clip(x / (X1 + 0.7), -1, 1) * PI / 2)) ** 0.7
         stat = (0.100 + 0.055 * np.sin(1.25 * x + 0.9)) * v ** 1.6 * body + 0.075 * np.sin(PI * np.clip(v, 0, 1)) * (0.7 + 0.3 * np.sin(1.9 * x + 2.0)) + 0.012 * np.sin(2.3 * x + 1)
         return stat + br * b * body * (0.18 + 0.82 * v ** 0.8) + rise * body * (0.10 + 0.90 * v)
 
