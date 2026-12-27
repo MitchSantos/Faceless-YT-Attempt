@@ -763,7 +763,7 @@ def movers(st):
 PAIRS = (("me", "his"), ("me", "new"), ("right", "his"), ("right", "new"), ("left", "new"), ("him", "right"))
 BLACK = []
 
-CAPS = [("b3-0.17", "side+1.2", 560), ("m2-0.30", "e1-0.10", 560), ("stopped+0.95", "e3-0.10", 1640)]
+CAPS = [("b3-0.17", "side+1.2", 560), ("m2-0.30", "e1-0.10", 560), ("70.655", "e3-0.10", 1640)]
 
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
