@@ -46,7 +46,7 @@ def shot(T, t):
 
 
 ME = (-0.37, -0.44, math.pi)                                    # where I stand at the telephone
-FIRST = ((-0.60, 1.28, 1.40), (-0.46, -0.50, 1.25), 48)         # the first picture, and the last one
+FIRST = ((-0.62, 1.30, 1.40), (-0.55, -0.50, 1.25), 43)         # the first picture, and the last one
 OVER = ((-0.84, 0.16, 4.40), (-0.85, -2.62, 3.10), 25)          # the two of them, from above the railing
 
 
@@ -54,7 +54,7 @@ def _camera():
     import dstage
     T = dstage.Clock(dict(slug="checked"))
     A = dict(
-        hook=[("0", *FIRST), ("child1-0.62", (-0.60, 1.24, 1.40), (-0.46, -0.50, 1.27), 49), ("child1+0.55", *OVER), ("1", (-0.84, 0.02, 4.38), (-0.85, -2.62, 3.11), 26)],
+        hook=[("0", *FIRST), ("child1-0.62", (-0.62, 1.26, 1.40), (-0.55, -0.50, 1.26), 44), ("child1+0.55", *OVER), ("1", (-0.84, 0.02, 4.38), (-0.85, -2.62, 3.11), 26)],
         sitter=[("0", (0.62, 3.62, 1.62), (-0.80, 0.95, 1.18), 30), ("1", (0.52, 3.42, 1.58), (-0.80, 0.95, 1.12), 31)],
         cabin=[("0", (3.0, 20.5, 1.9), (0.0, 0.0, 3.35), 40), ("1", (2.7, 18.8, 1.85), (0.0, 0.0, 3.35), 41)],
         headup=[("0", (0.42, -2.35, 3.02), (1.12, 0.10, 2.98), 30), ("1", (0.44, -2.42, 3.05), (1.10, 0.10, 3.02), 31)],
@@ -65,7 +65,7 @@ def _camera():
         ear=[("0", (-0.86, 0.62, 1.40), (-0.42, -0.48, 1.45), 50), ("1", (-0.82, 0.52, 1.38), (-0.41, -0.48, 1.46), 53)],
         twice=[("0", (0.10, 0.92, 1.42), (-0.42, -0.50, 1.40), 46), ("1", (0.06, 0.82, 1.42), (-0.42, -0.50, 1.41), 48)],
         hung=[("0", (-1.02, -0.12, 1.52), (-0.84, -0.92, 1.47), 38), ("1", (-1.00, -0.16, 1.50), (-0.84, -0.92, 1.46), 40)],
-        dial=[("0", (-0.98, -0.42, 1.45), (-0.86, -0.98, 1.40), 40), ("1", (-0.96, -0.46, 1.44), (-0.86, -0.98, 1.40), 43)],
+        dial=[("0", (-0.94, -0.46, 1.47), (-0.87, -0.98, 1.37), 34), ("1", (-0.93, -0.48, 1.46), (-0.87, -0.98, 1.37), 36)],
         trace=[("0", (-1.55, 1.15, 1.30), (-0.52, -0.55, 1.22), 34), ("1", (-1.42, 1.02, 1.30), (-0.52, -0.55, 1.24), 35)],
         inside=[("0", (-0.30, 4.30, 1.75), (-0.62, -0.95, 2.22), 25), ("1", (-0.36, 3.50, 1.80), (-0.64, -0.95, 2.32), 26)],
         course=[("0", (-0.06, 0.95, 1.48), (-0.40, -0.50, 1.42), 46), ("1", (-0.10, 0.86, 1.48), (-0.40, -0.50, 1.43), 48)],
@@ -96,13 +96,13 @@ def _camera():
         parents=[("0", (-2.35, 0.15, 1.58), (0.75, 3.25, 1.05), 26), ("1", (-2.28, 0.22, 1.56), (0.80, 3.25, 1.06), 27)],
         hats=[("0", (0.82, 1.98, 1.44), (1.78, 3.66, 1.58), 36), ("1", (0.88, 2.08, 1.44), (1.78, 3.66, 1.59), 38)],
         scarves=[("0", (1.16, 2.36, 1.50), (1.73, 3.42, 1.46), 46), ("1", (1.24, 2.50, 1.50), (1.73, 3.42, 1.48), 50)],
-        word=[("0", (-2.30, 2.95, 1.30), (0.50, 1.55, 1.06), 27), ("1", (-2.24, 2.92, 1.30), (0.50, 1.55, 1.08), 28)],
+        word=[("0", (2.28, 4.22, 1.58), (-0.42, 1.42, 1.06), 30), ("1", (2.16, 4.12, 1.56), (-0.40, 1.42, 1.07), 31)],
         up=[("0", (-0.45, 2.60, 1.05), (1.12, 0.55, 2.10), 27), ("1", (-0.42, 2.52, 1.10), (1.12, 0.05, 2.75), 28)],
         beds=[("0", (-0.85, -0.30, 4.20), (-0.85, -2.70, 3.10), 24), ("1", (-0.85, -0.42, 4.16), (-0.85, -2.72, 3.12), 25)],
         pulled=[("0", (-0.85, -0.40, 4.42), (-0.85, -2.90, 3.10), 24), ("1", (-0.85, -0.55, 4.34), (-0.85, -2.92, 3.13), 25)],
         ring=[("0", (-0.78, 4.10, 1.42), (-0.85, 0.10, 1.62), 25), ("1", (-0.78, 3.95, 1.42), (-0.85, 0.10, 1.66), 26)],
         mom=[("0", (-0.12, 1.02, 1.42), (-0.44, -0.50, 1.41), 42), ("1", (-0.20, 0.90, 1.42), (-0.44, -0.50, 1.42), 44)],
-        last=[("0", (-0.84, -0.04, 4.36), (-0.85, -2.62, 3.12), 26), ("have4+0.55", *OVER), ("m1_e+0.05", (-0.60, 1.30, 1.40), (-0.46, -0.50, 1.25), 48), ("1", *FIRST)],
+        last=[("0", (-0.84, -0.04, 4.36), (-0.85, -2.62, 3.12), 26), ("have4+0.55", *OVER), ("m1_e+0.05", (-0.62, 1.32, 1.40), (-0.55, -0.50, 1.25), 43), ("1", *FIRST)],
     )
     out = []
     for a, b, w in SHOTS:
@@ -314,11 +314,12 @@ def animate(st, f):
                 if clutch:                                      # they pull the blanket up themselves
                     for j, sd in ((0, -1), (1, 1)):
                         e_ = L[i].at + V3((-sd * 0.135, -tp + 0.004, L[i].MT + 0.275))
-                        hs[j] = M.B.grip(tuple(e_ + V3((0, -0.085, 0.012))), (0.0, 0.97, -0.10), (0.0, -0.10, -0.99))
+                        hs[j] = M.B.grip(tuple(e_ + V3((sd * 0.02, 0.060, -0.030))), (0.0, -0.96, 0.24), (0.0, 0.24, 0.96))
+                        q.g.hands[j].set((0.95, 1.00, 1.05, 1.10), 0.5)
                 else:
                     for j, sd in ((0, -1), (1, 1)):
                         hs[j] = world(M0, q.k, (sd * 0.170, -0.02, 0.80), (0.0, -0.06, -1.0), (-sd, 0.05, 0.0))
-                q.set(M0, hands=tuple(hs), ends=False, hint=(0.85, 0.20, -0.45), nod=0.36 + 0.02 * snore[i], feet=((-0.075, 0.0, 0.0, 0.30), (0.075, 0.0, 0.0, 0.22)))
+                q.set(M0, hands=tuple(hs), ends=False, hint=(0.95, 0.35, -0.95) if clutch else (0.85, 0.20, -0.45), nod=0.36 + 0.02 * snore[i], feet=((-0.075, 0.0, 0.0, 0.30), (0.075, 0.0, 0.0, 0.22)))
 
     def walkers(sd_, sm_, still=1.0):
         """They come in by the door and go to the stairs: metres walked, his and hers."""
@@ -496,12 +497,10 @@ def animate(st, f):
         elif w == "roof":
             prints()
             F(0, (-9.0, 1.5, 9.5), (-3.2, -2.4, 2.0), 1.5, 170, ICE)
-            flakes((-5.2, -2.0, 3.4), (3.0, 3.5, 3.4), (0.45, 0.1, -0.65), 260)
             hero, wide = P(-3.0, -2.6, 2.6).lerp(P(-4.6, -1.6, 0.0), ease(t, T("prints"), T("roof") + 0.8)), 30.0
         else:
             prints()
             F(0, (2.6, 8.6, 3.4), (1.2, 5.6, 0.0), 1.2, 60, WARM), F(1, (-8.0, 9.5, 5.0), (-1.5, 6.6, 0.0), 1.2, 110, ICE)
-            flakes((-0.2, 8.6, 2.2), (4.0, 3.6, 2.6), (0.45, 0.1, -0.65), 260)
             hero, wide = P(-1.4, 6.6, 0.1).lerp(P(1.8, 5.0, 0.8), ease(t, t0, t1)), 30.0
     # ================================================================ the couch
     elif w in ("sitter", "couch", "kept", "ring", "cocoa", "word"):
@@ -584,11 +583,11 @@ def animate(st, f):
                     M_.append(tr(mug_at(k_)) @ rot(-PI / 2, 4, "Z"))
                 hero, wide = P(-0.85, 1.2, 1.1), 14.0
             else:                                               # they go past us, and we look after them
-                s_ = 2.42 + 0.49 * u
+                s_ = 2.80 + 0.42 * u
                 walkers(s_, s_ - 0.80, 0.0)
-                for k_, y_, g_ in (("me", 0.30, 0.0), ("sis", 0.45, 0.4), ("bro", 0.25, 0.8)):
-                    yaw = -(1.10 - 0.42 * ease(t, t0, t1 + 0.4)) if k_ != "sis" else -(0.95 - 0.35 * ease(t, t0, t1 + 0.4))
-                    kid(k_, *SEATS[k_], PI, sit=True, hands=holding(k_), hint=(0.75, 0.35, -0.50), head=yaw, face=dict(lids=1.0 - blink(g_), smile=0.50 * (1 - ease(t, T("word"), T("word") + 0.8)), gaze=(-6, 4)))
+                for k_, y_, g_ in (("me", 0.72, 0.0), ("sis", 0.66, 0.4), ("bro", 0.78, 0.8)):
+                    yaw = -y_ - 0.22 * ease(t, t0, t1 + 0.4)
+                    kid(k_, *SEATS[k_], PI, sit=True, hands=holding(k_), hint=(0.75, 0.35, -0.50), head=yaw, face=dict(lids=1.0 - blink(g_), smile=0.50 * (1 - ease(t, T("word"), T("word") + 0.8)), gaze=(-4, 4)))
                     M_.append(tr(mug_at(k_)) @ rot(-PI / 2, 4, "Z"))
                 hero, wide = P(-0.6, 1.25, 1.05), 12.0
             mugs(M_)
@@ -613,7 +612,7 @@ def animate(st, f):
             def hands(Mk, k_):
                 b = X @ V3((0, 0, 0.040)) + V3((0.05, 0.10, -0.32)) * go
                 return HANG(Mk, k_, 0), TG.fist(1, tuple(b), tuple(-(X.to_3x3() @ V3((1, 0, 0)))), (0.10, -1.0, 0.10), 1.0)
-            kid("me", -0.30, -0.30, PI / 2 + 0.55 - PI, hands=hands, signs=("hang", "fist"), face=calmf, head=0.3)
+            kid("me", -0.55, -0.50, PI / 2 + 0.75 - PI, hands=hands, signs=("hang", "fist"), face=calmf, head=0.3)
             need("me").g.hands[1].sign("hang", "fist", 1 - go)
             tel(X if k < 1 else X, sag=0.22)
             hero, wide = P(-0.80, -0.80, 1.48), 4.5
@@ -631,9 +630,9 @@ def animate(st, f):
                 q = V3((0.45, -0.74, 0.35)).normalized()        # which way the finger points
                 n = V3((-0.45, -0.52, -0.70))
                 n = (n - q * n.dot(q)).normalized()
-                w_ = fin - q * 0.176
+                w_ = fin - q * 0.176 - q.cross(n) * 0.0285
                 return M.B.grip(tuple(w_), tuple(q), tuple(n)), HANG(Mk, k_, 1)
-            kid("me", -1.32, -0.10, PI / 2 - 0.55, hands=hands, signs=("point", "hang"), face=calmf, head=0.0)
+            kid("me", -0.98, -0.30, 0.0, hands=hands, signs=("point", "hang"), face=calmf, head=0.0)
             tel(tr(MP.translation + V3((0.36, 0.42, 0.06))) @ rot(1.2, 4, "Y") @ rot(0.6, 4, "Z"), dial=-d, sag=0.12)
             hero, wide = P(-0.86, -0.86, 1.40), 4.5
     # ================================================================ the loft
@@ -809,9 +808,115 @@ def movers(st):
 CAPS = []
 RIDE = []
 BLACK = []
-PAIRS = (("me", "tel"), ("sis", "ext"), ("me", "mugs"), ("sis", "mugs"), ("bro", "mugs"))
-MIX = []
-SOUND = dict(drone=[("0", 0.0)], booms=[], heart=[], sting=[])
+PAIRS = (("me", "tel"), ("sis", "ext"), ("bro", "ext"), ("me", "mugs"), ("sis", "mugs"), ("bro", "mugs"), ("me", "bowl"), ("dad", "mum"), ("dad", "door"), ("mum", "door"), ("sis", "clo"), ("bro", "clo"), ("me", "sis"), ("me", "bro"), ("sis", "bro"))
+
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+import dstage as _DS    # noqa: E402
+_CK = _DS.Clock(dict(slug="checked"))
+_T = lambda s: _CK(s)    # noqa: E731
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def sec(name, t, long, vol, hit=0.0, **k):
+    """The same, at a second of the film."""
+    return (name, f"{t - hit:.3f}", f"{t - hit + long:.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.6, fadein=0.01, **k):
+    """The electric piano; bar 0..7, 2.4 s each."""
+    return ("rhod94", at, to, vol, dict(loop=False, start=0.02 + 2.4 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The same with the lamp out; bar 0..3, 4.8 s each."""
+    return ("low94", at, to, vol, dict(loop=False, start=0.02 + 4.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+def SNORE(at, to, vol, **k):
+    """Two sleepers; always in time with the blankets."""
+    return ("snore94", at, to, vol, dict(dict(LOOP, fade=0.10, fadein=0.12, start=round(_T(at) % 3.1, 4)), **k))
+
+
+ROOM = lambda a, b, v=0.20, start=0.0, **k: ("room94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+LOFT = lambda a, b, v=0.20, start=0.0, **k: ("loft94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+OUT = lambda a, b, v=0.24, start=0.0, **k: ("wind94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+LINE = lambda a, b, v=0.13, start=0.0, **k: ("line94", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+
+def rings(a, b, vol):
+    out, t = [], _T(a)
+    while t < _T(b) - 0.2:
+        out.append(sec("bell94", t, min(2.4, _T(b) - t + 0.4), vol, 0.0, fade=0.25))
+        t += 1.9
+    return out
+
+
+def crossings(f, a, b, off=0.0):
+    """The seconds at which f(t) + off passes a whole number."""
+    out, n = [], int((b - a) * 100)
+    for i in range(n):
+        u, v = a + i / 100, a + (i + 1) / 100
+        if math.floor(f(u) + off) != math.floor(f(v) + off):
+            out.append(v)
+    return out
+
+
+_st = crossings(lambda t: 2.4 + 4.4 * ease(t, _T("went-1.10"), _T("d2+0.25")), _T("went-0.20"), _T("d2-0.25"), 0.3)
+_hd = crossings(lambda t: 5.9 + 2.5 * ease(t, _T("checked1-0.65"), _T("checked1+0.35")), _T("checked1-0.30"), _T("a2-0.22"), 0.3)
+_u0 = _T("f3-0.25")
+_up = [(t, 1.0) for t in crossings(lambda t: 3.0 + 1.55 * 1.35 * (t - _u0), _u0, _T("into-0.22"), 0.4)] + [(t, 0.8) for t in crossings(lambda t: 3.0 + 1.55 * 1.35 * (t - _u0), _u0, _T("into-0.22"), 0.8)]
+
+MIX = [
+    # have you checked the children?
+    ROOM("0", "a1-0.25", 0.16, 1.0), LINE("0", "a1-0.10", 0.17, 0.5), SNORE("child1-0.50", "a1-0.25", 0.30), low("0", "a1-0.10", 0.20, 0, 0.4), one("quilt94", "child1-0.35", 1.2, 0.16, 0.48),
+    # I'm the babysitter
+    ROOM("a1-0.25", "know-0.25", 0.20, 3.0), one("pop94", "a1-0.15", 1.4, 0.24, 0.06), one("pop94", "sitter+0.75", 1.0, 0.18, 0.06, fade=0.3), tune("a1-0.20", "checked1-0.25", 0.26, 0, 0.5), OUT("know-0.25", "checked1-0.30", 0.26, 2.0),
+    LOFT("checked1-0.30", "a2-0.22", 0.16, 1.0), *[sec("step94", t, 0.6, 0.42, 0.03) for t in _hd], tune("checked1-0.10", "b1-0.35", 0.20, 2, 0.6),
+    # both asleep
+    LOFT("a2-0.22", "b1-0.30", 0.17, 3.0), SNORE("checked1-0.30", "snoring-0.20", 0.40), SNORE("snoring-0.20", "b1-0.30", 0.62), one("quilt94", "blankets-0.10", 1.1, 0.18, 0.48),
+    # at nine
+    ROOM("b1-0.30", "b3-0.25", 0.18, 5.0), *rings("b1-0.05", "nine+1.45", 0.50), one("lift94", "k2-0.22", 0.8, 0.44, 0.03), LINE("k2-0.20", "hung-0.10", 0.17, 1.0), low("k2-0.20", "b2-0.10", 0.20, 1, 0.4), SNORE("k2+0.60", "hung-0.28", 0.07, lp=1400),
+    one("hang94", "hung+0.08", 1.6, 0.86, 0.05), tune("hung+0.30", "o1-0.30", 0.22, 4, 0.5),
+    # the operator
+    ROOM("b3-0.25", "b4-0.22", 0.17, 9.0), one("dial94", "operator-0.45", 2.5, 0.62), LINE("traced-0.30", "b4-0.22", 0.12, 4.0), SNORE("o1-0.25", "inside+0.05", 0.09, lp=1400), one("our94", "inside+0.05", 1.45, 0.34, 1.10, fade=0.25), low("inside-0.10", "b4-0.05", 0.22, 2, 0.4),
+    # of course they are
+    ROOM("b4-0.22", "b5-0.22", 0.17, 1.0), LINE("b4-0.22", "b5-0.22", 0.10, 2.0), tune("b4+0.95", "b5-0.10", 0.17, 6, 0.4),
+    # the other telephone
+    LOFT("b5-0.22", "k3-0.25", 0.20, 5.0), SNORE("b5-0.22", "k3-0.25", 0.22), low("b5-0.10", "k3+0.05", 0.22, 0, 0.5), one("torch94", "closet+0.77", 0.45, 0.46, 0.02), one("step94", "cord+0.05", 0.6, 0.10, 0.03),
+    # they're asleep!
+    ROOM("k3-0.25", "k4-0.30", 0.16, 6.0), LINE("k3-0.25", "still-0.10", 0.17, 3.0), SNORE("k3-0.25", "k4-0.30", 0.13, lp=2200), low("k3-0.20", "c1-0.10", 0.18, 2, 0.3),
+    # our faces
+    ROOM("k4-0.30", "k5-0.25", 0.08, 11.0), low("k4-0.20", "k5-0.10", 0.26, 1, 0.5), one("our94", "our1+0.10", 3.0, 0.52, 1.10, fade=0.5), SNORE("k4-0.30", "k5-0.25", 0.10, lp=1200),
+    # in the closet
+    LOFT("k5-0.25", "still-0.10", 0.10, 8.0, lp=900), SNORE("k5-0.25", "somebody-0.22", 0.16, lp=900), SNORE("somebody-0.22", "still-0.10", 0.58), low("somebody-0.30", "still-0.05", 0.20, 3, 0.10),
+    # and it stops
+    ROOM("still-0.10", "d1-0.20", 0.10, 4.0), one("sit94", "still+1.00", 2.0, 0.92, 0.0, fade=0.35), one("quilt94", "still+1.20", 1.3, 0.40, 0.30),
+    # two dollars an hour
+    ROOM("d1-0.20", "went-0.20", 0.18, 2.0), LINE("d1-0.20", "dollars+0.80", 0.09, 1.0), tune("d1-0.05", "went-0.10", 0.20, 0, 0.3), LOFT("went-0.20", "d2-0.25", 0.18, 1.0), *[sec("step94", t, 0.6, 0.52, 0.03) for t in _st],
+    # the beds were empty
+    LOFT("d2-0.25", "window-0.25", 0.18, 2.0), OUT("d2-0.25", "window-0.25", 0.09, 1.0, lp=1400), low("d2-0.20", "e1-0.45", 0.25, 0, 0.6), one("win94", "window-0.20", 2.1, 0.52, fade=0.4), OUT("window-0.25", "prints-0.60", 0.20, 4.0), OUT("prints-0.60", "e1-0.30", 0.30, 6.0),
+    # the kids were fine
+    LOFT("e1-0.30", "cocoa-0.25", 0.18, 6.0), one("closet94", "e1-0.33", 1.5, 0.56, 0.02), one("torch94", "fine+0.85", 0.4, 0.30, 0.02), ROOM("cocoa-0.25", "opened-0.25", 0.19, 7.0), one("mug94", "cocoa+0.10", 0.9, 0.62, 0.05), tune("e1-0.10", "k6-0.10", 0.23, 0, 0.6), one("sip94", "why+0.45", 1.2, 0.34, 0.34),
+    tune("k6-0.10", "f1-0.40", 0.20, 3, 0.4),
+    # at eleven
+    one("torch94", "f1-0.10", 0.4, 0.12, 0.02), low("f1-0.35", "opened+0.05", 0.18, 3, 0.4), one("front94", "opened-0.17", 4.5, 0.74, 0.05, fade=1.0), OUT("opened-0.25", "parents-0.25", 0.30, 3.0), ROOM("opened-0.25", "f2-0.22", 0.10, 3.0),
+    *[one("boot94", f"finally{d:+.2f}", 0.8, v, 0.03, lp=1500) for d, v in ((0.10, .34), (0.55, .40), (1.00, .44), (1.40, .46))], one("shut94", "parents+0.86", 1.4, 0.72, 0.40), tune("finally-0.10", "parents-0.10", 0.13, 6, 0.4),
+    # they didn't say a word
+    ROOM("f2-0.22", "f3-0.25", 0.13, 9.0), low("parents+0.10", "f3-0.10", 0.24, 0, 0.6), one("drip94", "hats-0.10", 3.0, 0.44), *[one("boot94", f"word{d:+.2f}", 0.8, 0.50, 0.03) for d in (-0.62, 0.05, 0.62)],
+    # they walked upstairs
+    LOFT("f3-0.25", "into-0.22", 0.13, 1.0), low("f3-0.10", "g1-0.30", 0.23, 2, 0.6), *[sec("boot94", t, 0.8, 0.52 * g, 0.03) for t, g in _up], LOFT("into-0.22", "g1-0.35", 0.18, 4.0), one("sit94", "into-0.15", 1.3, 0.22, 0.0, fade=0.3, lp=700), one("bed_creak", "into+0.50", 1.6, 0.40), one("quilt94", "pulled+0.35", 1.35, 0.60, 0.48),
+    SNORE("blankets2+0.35", "g1-0.35", 0.46, fadein=0.5),
+    # then the phone rang
+    ROOM("g1-0.35", "end", 0.16, 2.0), SNORE("g1-0.35", "late-0.10", 0.14, lp=1800), *rings("rang-0.10", "m1-0.36", 0.50), one("lift94", "m1-0.33", 0.8, 0.40, 0.03), LINE("m1-0.30", "end", 0.14, 0.0), tune("hi-0.10", "late-0.30", 0.16, 4, 0.7),
+    low("late-0.30", "end", 0.22, 3, 0.4), SNORE("late-0.10", "m1_e+0.05", 0.34, fade=0.4),
+]
+SOUND = dict(drone=[("0", 0.05), ("a1-0.20", 0.0), ("k2", 0.05), ("b2", 0.0), ("inside", 0.08), ("b4", 0.0), ("cord", 0.06), ("k4", 0.10), ("k5", 0.07), ("still-0.05", 0.0), ("still+0.90", 0.10), ("d1-0.15", 0.0), ("empty", 0.07), ("e1-0.30", 0.0), ("opened", 0.07), ("walked", 0.08), ("g1-0.30", 0.0), ("late", 0.06), ("end", 0.05)],
+             booms=[("inside+0.05", 0.26), ("our1+0.10", 0.34), ("still+1.95", 0.36), ("scarves+0.10", 0.24)], heart=[("k5", "still-0.20")], sting=[])
 EP = dict(
     slug="checked", look="aspen", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     gap=0.70,

@@ -1286,3 +1286,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** he grows with those words; the next picture is the town with two towers.
 - **Colour rule:** orange belongs to him: socks, bow tie, hatband, handkerchief, the lining of the hat.
 - **Comment question:** Did you look up?
+
+## 94 The Phone Keeps Asking If I've Checked the Children (story card, told)
+
+- **Folklore:** the babysitter and the man upstairs, an American legend that goes back to the 1960s: a sitter alone in the evening, a caller who keeps asking "Have you checked the children?", an operator who traces the line, and the calls come from inside the house. In some tellings it is one of the children who makes the calls, for a joke. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/The_babysitter_and_the_man_upstairs, https://www.snopes.com/horrors/madmen/babysit.asp, https://nerdbot.com/2023/11/13/urban-legend-fact-or-fiction-the-babysitter-and-the-man-upstairs/, https://chnm.gmu.edu/cyh/primary-sources/327.
+- **Ours:** a sitter who knows the story, the callers are the real children in the closet, the two in their beds, the tracks down the roof, the cocoa, the parents who say nothing, the last call.
+- **Handled with care:** no man upstairs, no murder, no real case, nothing from the films. The two are winter clothes: pompom hats and long scarves, no face, no eyes, nothing that looks like a veil or a hood. The children and the sitter are never touched.
+- **No gore:** nobody is hurt.
+- **Hook:** a girl's yellow telephone, a whisper: "Have you checked... the children?" and the picture goes up to two breathing blankets.
+- **Fair clues:** the pompoms on the pillows; "blankets up to their ears", and later "scarves up to their ears"; a wet boot; an empty doily and a yellow cord that runs under the closet door; the light behind the slats; the tracks go to the front door.
+- **The turn:** "Did you see our faces?" "Our?" "We're in the closet. There's somebody in our beds."
+- **The end:** at eleven the parents come home, walk upstairs, lie down in the kids' beds and pull up the blankets. Then the phone rings, and it is their mom.
+- **The loop:** "Have you checked the children?"
+- **Colour rule:** yellow belongs to the real children: telephones, cord, pyjamas. Grey belongs to the two.
+- **Comment question:** When did you know?

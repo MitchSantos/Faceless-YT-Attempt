@@ -790,12 +790,37 @@ def V3HANG(s, k):
 
 
 # ---------------------------------------------------------------- the children and me
+def _curls94(p, m, at, r, many, seed, name):
+    """A cap of tight curls that keeps clear of the ears and the forehead."""
+    q = np.random.default_rng(seed)
+    L, W_ = [], []
+    while len(L) < many:
+        d = q.normal(size=3)
+        d /= np.linalg.norm(d)
+        c = np.array(at) + d * r * 0.94
+        if c[2] < 0.066 + 0.030 * float(np.clip((0.062 - c[1]) / 0.05, 0, 1)):
+            continue
+        u = np.cross(d, (0.3, 0.2, 0.9))
+        u /= np.linalg.norm(u)
+        v = np.cross(d, u)
+        ph, q0, tall, sg = q.uniform(0, 2 * PI), q.uniform(0.005, 0.009), q.uniform(0.003, 0.010), q.choice((-1, 1))
+        L.append([tuple(c + u * q0 * C(ph + sg * 0.95 * k) + v * q0 * S(ph + sg * 0.95 * k) + d * tall * k / 8) for k in range(9)]), W_.append(q.uniform(0.0007, 0.0012))
+    keep = RU.SKULL
+    RU.SKULL = np.array(at)
+    try:
+        p.hair.append(RU.strands(name, L, W_, m, p.head))
+    finally:
+        RU.SKULL = keep
+    o = lathe(name + "_core", [(r * 0.95 * S(PI * i / 14), -r * 0.95 * C(PI * i / 14)) for i in range(5, 15)], m, p.head, (0, 0, 0), 28, False)
+    o.location = at
+
+
 def me_(m):
     """Me: the babysitter, sixteen, tight dark curls, a striped jumper."""
     p = SK._kid(m, "sit", 1.00, "2", "bz_hair2", "boy", "af_knit", False)
     VI._dress(p, m, "af_knit", SK.JUMP, "af_knitd", 0.0, 0.0, 1.0)
     lathe("sit_nb", [(0.060, 1.296), (0.070, 1.300), (0.074, 1.322), (0.070, 1.336), (0.062, 1.338)], m["af_knitd"], p.g.root, (0, 0.002, 0), 48, False)
-    MC.curls(p.h, m["bz_hair2"], (0, 0.030, 0.056), 0.098, 1500, 5, "sit_curl")
+    _curls94(p.h, m["bz_hair2"], (0, 0.030, 0.056), 0.098, 1700, 5, "sit_curl")
     SK.benchlegs(p, m, "bz_jean")
     return p
 
