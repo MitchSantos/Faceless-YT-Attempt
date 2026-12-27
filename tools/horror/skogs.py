@@ -44,7 +44,7 @@ WINS = ((1.10, 2.30), (3.00, 4.20), (4.90, 6.10))               # the windows, a
 CAB = (1.62, 2.62, 6.56)                                        # the cabinet: x0, x1, the plane of its glass
 DOOR = (4.55, 5.45, 2.06)                                       # the door in the wall x = 3.2
 BOARD = (-1.75, 1.15, 0.98, 2.12)                               # the blackboard
-SEATS = dict(ann=(-1.45, 4.10), cal=(1.45, 4.10), ben=(-1.45, 2.65), me=(0.0, 2.65), osk=(1.45, 2.65), eve=(-1.45, 1.20), ida=(1.45, 1.20))
+SEATS = dict(ann=(-1.45, 4.10), cal=(1.45, 4.10), ida=(-1.45, 2.65), me=(0.0, 2.65), osk=(1.45, 2.65))
 SEAT, TOP = 0.365, 0.655                                        # the bench, the desk
 
 
@@ -97,7 +97,7 @@ def barkmat(name, a, b, c, glow=None):
     e[0].color, e[1].color = (*b, 1), (*a, 1)
     ln(f, r.inputs[0])
     col = r.outputs[0]
-    for key, tint in (("mos", c), ("dep", tuple(0.10 * q for q in b))):
+    for key, tint in (("mos", c), ("dep", tuple(0.38 * q for q in b))):
         at = new("ShaderNodeAttribute")
         at.attribute_name = key
         x = new("ShaderNodeMix")
@@ -115,7 +115,14 @@ def barkmat(name, a, b, c, glow=None):
         at.attribute_name = "dep"
         k = new("ShaderNodeMath")
         k.operation = "MULTIPLY"
-        ln(at.outputs["Fac"], k.inputs[0])
+        gv = new("ShaderNodeMapRange")                          # the grooves stay dark
+        ln(f, gv.inputs["Value"])
+        for key, val in (("From Min", 0.36), ("From Max", 0.66), ("To Min", 0.10), ("To Max", 1.30)):
+            gv.inputs[key].default_value = val
+        sq = new("ShaderNodeMath")
+        sq.operation = "MULTIPLY"
+        ln(at.outputs["Fac"], sq.inputs[0]), ln(gv.outputs["Result"], sq.inputs[1])
+        ln(sq.outputs[0], k.inputs[0])
         k.inputs[1].default_value = 0.0
         p.inputs["Emission Color"].default_value = (*glow, 1)
         ln(k.outputs[0], p.inputs["Emission Strength"])
@@ -482,7 +489,7 @@ class Fru:
         self.p.pose(M, face, drop=sink, **kw)
         for th, sh, _ in self.g.leg:                            # nobody sees her knees, and they do not come through the dress
             show([o for o in fam(th) if o.type != "EMPTY" and o not in fam(sh)], False)
-            show([o for o in fam(sh) if o.type != "EMPTY"], sink < 0.10)
+            show([o for o in fam(sh) if o.type != "EMPTY"], sink < 0.030)
         self.drape(sink, 1.0)
         self.t.set(self.g.root.matrix_world, tail, swing, up, sink)
         self.m["hl_cavek"].default_value = glow
@@ -511,7 +518,7 @@ class Tail:
         a = 0.95 + 0.30 * swing                                 # which way it comes out: 0 = to her left (+X)
         out = lambda r, z, da=0.0: V3((r * S(a + da) * 1.0, 0.02 - r * C(a + da) * 0.62, z + sink))    # noqa: E731
         L = [V3((0.02, 0.10, 0.56 + sink)), out(0.12, 0.36), out(0.27, 0.115), out(0.385, 0.040), out(0.475, 0.055, 0.12), out(0.545, 0.120, 0.20)]
-        H_ = [V3((0.02, 0.10, 0.56 + sink)), out(0.12, 0.36), out(0.29, 0.150), out(0.415, 0.230), out(0.470, 0.470, 0.06), out(0.430, 0.690, 0.10)]
+        H_ = [V3((0.02, 0.10, 0.56 + sink)), out(0.12, 0.36), out(0.31, 0.150), out(0.450, 0.300), out(0.505, 0.600, 0.04), out(0.455, 0.930, 0.06)]
         P = [p.lerp(q, up) for p, q in zip(L, H_)]
         c = D.bez(P, 80)
         e = max(6, int(round(80 * (0.18 + 0.82 * k))))
@@ -822,7 +829,8 @@ class Room:
         d0, d1, dz = DOOR
         for y0, y1, z0, z1 in ((0, d0, 0, RH), (d1, RY, 0, RH), (d0, d1, dz, RH)):
             W.append((tr((3.2 + T / 2, (y0 + y1) / 2, (z0 + z1) / 2)), (T, y1 - y0, z1 - z0)))
-        W.append((tr((0, RY + T / 2, RH / 2)), (6.4 + 2 * T, T, RH))), W.append((tr((0, -T / 2, RH / 2)), (6.4 + 2 * T, T, RH)))
+        W.append((tr((0, -T / 2, RH / 2)), (6.4 + 2 * T, T, RH)))
+        BZ.boxes("hl_fwall", [(tr((0, RY + T / 2, RH / 2)), (6.4 + 2 * T, T, RH))], m["hl_wall"], r)
         BZ.boxes("hl_walls", W, m["hl_wall"], r)
         # the wooden lining, up to the window sill
         def lining(name, L, along, at, sgn, holes=()):    # noqa: E306
@@ -838,7 +846,8 @@ class Room:
         lining("hl_wa", 6.4, "x", RY - 0.008, 1), lining("hl_wb", 6.4, "x", 0.008, 1), lining("hl_wc", RY, "y", -3.192, 1), lining("hl_wd", RY, "y", 3.192, 1, ((d0 - 0.06, d1 + 0.06),))
         L = [((0, RY - 0.022, 0.935), (6.4, 0.044, 0.045)), ((0, 0.022, 0.935), (6.4, 0.044, 0.045)), ((3.178, d0 / 2 - 0.04, 0.935), (0.044, d0 - 0.10, 0.045)), ((3.178, (d1 + RY) / 2 + 0.03, 0.935), (0.044, RY - d1 - 0.08, 0.045)),
              ((0, RY - 0.018, 0.06), (6.4, 0.036, 0.12)), ((0, 0.018, 0.06), (6.4, 0.036, 0.12)), ((-3.182, RY / 2, 0.06), (0.036, RY, 0.12)), ((3.182, d0 / 2 - 0.04, 0.06), (0.036, d0 - 0.10, 0.12)), ((3.182, (d1 + RY) / 2 + 0.03, 0.06), (0.036, RY - d1 - 0.08, 0.12))]
-        BZ.boxes("hl_rails", [(tr(c), s) for c, s in L], m["hl_frame"], r)
+        BZ.boxes("hl_frail", [(tr(c), s) for c, s in (L[0], L[4])], m["hl_frame"], r)
+        BZ.boxes("hl_rails", [(tr(c), s) for c, s in L[1:4] + L[5:]], m["hl_frame"], r)
         # windows
         F, P_ = [], []
         for y0, y1 in WINS:
@@ -860,7 +869,9 @@ class Room:
         q = lathe("hl_knob", [(0.010, 0.0), (0.010, 0.030), (0.024, 0.036), (0.027, 0.048), (0.020, 0.060), (0.0001, 0.064)], m["hl_brass"], e, (0, 0, 0), 24, False)
         q.matrix_local = tr((-0.020, -(d1 - d0) + 0.075, 1.02)) @ rot(-PI / 2, 4, "Y")
         BZ.boxes("hl_dark", [(tr((4.40, 5.0, 1.5)), (0.04, 3.4, 3.2)), (tr((3.85, 3.35, 1.5)), (1.1, 0.04, 3.2)), (tr((3.85, 6.65, 1.5)), (1.1, 0.04, 3.2)), (tr((3.85, 5.0, 3.1)), (1.1, 3.4, 0.04)), (tr((3.85, 5.0, -0.02)), (1.1, 3.4, 0.04))], m["hl_wain"], r)
+        n1 = set(bpy.data.objects)
         self._board(m, r), self._cabinet(m, r), self._front(m, r)
+        self.front = [o for o in bpy.data.objects if (o not in n1 or o.name.startswith(("hl_fwall", "hl_frail", "hl_wa."))or o.name == "hl_wa") and o.type not in ("LIGHT", "EMPTY")]
         for i, (y, k) in enumerate(((0.55, "hl_plum"), (1.15, "hl_grey"), (1.75, "hl_blue"), (2.35, "hl_mus"), (2.95, "hl_rust"))):
             coat(m, r, y, k, 0.95 + 0.04 * (i % 2), i)
         bx("hl_pegb", (3.186, 1.80, 1.345), (0.028, 3.2, 0.10), m["hl_wood"], r, 0.004)
@@ -959,8 +970,11 @@ class Room:
         f = D.merged("hl_twig", GT.fir_mesh(m["hl_fir"], 5, 9.0), [(0, 0, 0, 0.050, 0.4, 0.16)])
         f.parent, f.location = r, (x + 0.02, y + 0.14, 0.83)
 
-    def set(self, on=True, lamps=0.0, door=0.0):
+    def set(self, on=True, lamps=0.0, door=0.0, front=True):
+        """front: the wall with the blackboard and everything that stands before it."""
         show(self.obs, on)
+        if on and not front:
+            show(self.front, False)
         for q in self.lamps:
             q.data.energy = 60.0 * lamps if on else 0.0
         self.m["hl_lampk"].default_value = 9.0 * lamps
@@ -1048,6 +1062,17 @@ def _leaf(L):
         for i in range(k - 1):
             f.append((j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i))
     return np.array(v), f
+
+
+class Leaf:
+    """One leaf that has come loose. set(M)."""
+
+    def __init__(self, m, L=0.055):
+        self.o = E.solid("hl_loose", *_leaf(L), m["hl_leaf"], None)
+        self.set()
+
+    def set(self, M=None):
+        self.o.matrix_world = M if M is not None else FAR
 
 
 def coil(P0, wr, ax, r=0.036, turns=1.7, seed=0.0):
@@ -1149,7 +1174,7 @@ class Sheet:
         self.k, self.w = [], []
         for i, s in enumerate(SUMS):
             mt, k = chalkmat(f"hl_sum{i}", (0.035, 0.034, 0.045), False)
-            o = K.text("hl_sumt", s, 0.030, mt, (0, 0.078 - 0.058 * i, 0.0024), (0, 0, 0), e, 0.0, font)
+            o = K.text("hl_sumt", s, 0.066, mt, (0, 0.076 - 0.066 * i, 0.0024), (0, 0, 0), e, 0.0, font)
             bpy.context.view_layer.update()
             self.w.append(o.dimensions.x)
             self.k.append(k)
@@ -1160,7 +1185,7 @@ class Sheet:
         i = min(2, int(n))
         u = min(1.0, (n - i) / 0.86)
         w = self.w[i]
-        return self.M @ V3((-w / 2 + w * u, 0.078 - 0.058 * i + 0.006 * S(n * 58) * (u < 1), 0.0026 + (0.012 * S(PI * min(1, (n - i - 0.86) / 0.14)) if n - i > 0.86 else 0.0)))
+        return self.M @ V3((-w / 2 + w * u, 0.076 - 0.066 * i + 0.008 * S(n * 58) * (u < 1), 0.0026 + (0.012 * S(PI * min(1, (n - i - 0.86) / 0.14)) if n - i > 0.86 else 0.0)))
 
     def set(self, on=True, n=0.0):
         show(self.o, on)
@@ -1258,7 +1283,7 @@ class Hall:
         BZ.boxes("hl_chl", B_, w, e)
         bx("hl_chs", (0, 0, 0.332), (0.310, 0.300, 0.022), m["hl_woodx"], e, 0.008), bx("hl_chb", (0, -0.148, 0.595), (0.300, 0.020, 0.125), m["hl_woodx"], e, 0.010)
         if mine:
-            K.text("hl_name", "ROBIN", 0.088, m["hl_stick"], (0, -0.1592, 0.594), (PI / 2, 0, 0), e)
+            self.name_ = K.text("hl_name", "ROBIN", 0.088, m["hl_stick"], (0, -0.1592, 0.594), (PI / 2, 0, 0), e)
         return e
 
     def _slate(self, m, r, font):
@@ -1294,8 +1319,9 @@ class Hall:
         self.rim.data.vertices.foreach_set("co", np.array(v, np.float32).ravel())
         self.rim.data.update()
 
-    def set(self, on=True, shut=0.0, M=None):
+    def set(self, on=True, shut=0.0, M=None, name=True):
         show(self.obs, on)
+        show([self.name_], on and name)
         self.root.matrix_world = M if M is not None else tr(IN)
         if on:
             self.gate(shut)

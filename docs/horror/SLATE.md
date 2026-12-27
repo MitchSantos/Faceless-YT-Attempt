@@ -1239,3 +1239,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the car sits low because something is lying on the roof with one paw over my open door. So: there was a hook hanging from our car door.
 - **Colour rule:** red belongs to people (the car, the mug, Walt's shirt, the torch). What is out there is only ever dark, wet, and in the way of the light.
 - **Comment question:** Would YOU have gone back to return it?
+
+## 91 Our New Teacher Never Turns Her Back on Us. I Found Out Why (story card, decision)
+
+- **Folklore:** the huldra or hulder of Norway and the skogsrå of Sweden, who looks after the forest. From the front she is lovely; under the hem hangs a cow's (or a fox's) tail; her back is hollow like an old tree. She rewards good manners and punishes bad ones. In a tale from Närke in Sweden a young man does not shout "you have a tail", he tells her politely that her petticoat is showing, and she thanks him with good fishing. In another she blows into a hunter's rifle and it never misses again. Sources (read as search summaries only, the pages themselves could not be opened from here): [Wikipedia](https://en.wikipedia.org/wiki/Hulder), [Monstropedia](https://monstropedia.org/index.php/Huldra), [Surf Legacy](https://surflegacy.net/huldra/), [Clara MacGauffin on the skogsrå](https://claramacgauffin.substack.com/p/the-swedish-skogsra), [Sherry Macbeth on the huldra](https://sherrymacbeth.substack.com/p/the-huldra-hulder-skogsra-the-hidden).
+- **Ours:** the school, the pencil that never makes a mistake, the little chairs inside, the hands that go up on their own, and Oskar.
+- **Handled with care:** she is a grown-up, buttoned-up, very correct teacher, never a temptress and never a "hag". No country named, no accents. Oskar comes back on Monday, unhurt and very polite.
+- **No gore:** wood, moss, twigs and an owl. The hollow is a hollow tree.
+- **Hook:** she writes on the board behind her without looking, then leaves the room backwards. "Our new teacher never turns her back on us."
+- **Choice 1:** her tail is showing. "Miss, you have a tail!" (wrong: every desk in our room is made of wood) or "Miss, your petticoat is showing."
+- **Choice 2:** she is looking at you. "Yes, please" (wrong: my name was already on the chair) or "No, thank you."
+- **Fair clues:** Grandma, who worked in that forest for forty years: "You can tell it anything. As long as you say it nicely." It answers both questions. The desks are wood, and so is she.
+- **The turn:** on Friday she smiles at all of us and turns around. It's bigger on the inside. There are little chairs in there. One of them is empty.
+- **The end:** "No, thank you" earns "What lovely manners", and my hand comes down. But Oskar has never said thank you in his life. On Monday he is back. He says please now. He says thank you.
+- **The loop:** "And he never turns his back on us." So: our new teacher never turns her back on us.
+- **Colour rule:** moss green belongs to the forest: her dress, the leaves on my pencil, and on Monday Oskar's jumper.
+- **Comment question:** What would YOU have said?
