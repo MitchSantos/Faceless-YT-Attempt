@@ -21,6 +21,7 @@ import ginkgo as GK
 import gott as GT
 import gumnut as GN
 import hag as H
+import haricot as HC
 import marche as MC
 import ruban as RU
 import salar as SA
@@ -72,6 +73,7 @@ def mats():
     m["dr_turf"] = turf("dr_turf")
     m["dr_blade"], m["dr_blade2"] = GN.tonemat("dr_blade", 0.7, 0.2, 0.40), n("dr_blade2", (0.070, 0.140, 0.026), 0.8, (0.045, 0.100, 0.018), 4, 0.1)
     m["dr_stone"] = SA.rockmat("dr_stone", (0.185, 0.175, 0.150), (0.330, 0.315, 0.275), (0.470, 0.430, 0.330), 2.2)
+    _worn(m["dr_stone"])
     m["dr_worn"] = g(n("dr_worn", (0.300, 0.285, 0.250), 0.35, (0.240, 0.225, 0.195), 22, 0.08), 0.30, 0.5)
     m["dr_far"], m["dr_hedge"] = n("dr_far", (0.045, 0.080, 0.030), 0.95, (0.070, 0.105, 0.036), 0.10, 0.0), n("dr_hedge", (0.020, 0.042, 0.016), 0.95, (0.012, 0.028, 0.010), 1.2, 0.5)
     m["dr_hwall"], m["dr_hroof"] = n("dr_hwall", (0.460, 0.410, 0.330), 0.95), n("dr_hroof", (0.120, 0.060, 0.036), 0.9, (0.085, 0.044, 0.028), 3, 0.2)
@@ -104,6 +106,7 @@ def mats():
     m["dr_cloth"] = n("dr_cloth", (0.800, 0.770, 0.700), 0.9, (0.760, 0.730, 0.660), 260, 0.12)
     m["dr_icing"], m["dr_cream"] = g(n("dr_icing", (0.820, 0.760, 0.640), 0.45, (0.790, 0.720, 0.600), 30, 0.10), 0.40, 0.5), g(n("dr_cream", (0.840, 0.740, 0.560), 0.35, (0.800, 0.690, 0.500), 60, 0.25), 0.3, 0.5)
     m["dr_sponge"], m["dr_jam"] = n("dr_sponge", (0.560, 0.330, 0.110), 0.95, (0.440, 0.240, 0.075), 130, 0.6), g(n("dr_jam", (0.420, 0.020, 0.030), 0.15), 0.1, 0.6)
+    m["dr_roof"], m["dr_potc"] = n("dr_roof", (0.150, 0.092, 0.070), 0.85, (0.105, 0.064, 0.050), 12, 0.3), n("dr_potc", (0.420, 0.190, 0.105), 0.8, (0.340, 0.150, 0.085), 14, 0.2)
     m["dr_black"], m["dr_rose"] = n("dr_black", (0.030, 0.026, 0.028), 0.6), n("dr_rose", (0.640, 0.200, 0.170), 0.8, (0.520, 0.140, 0.120), 40, 0.3)
     m["dr_bulb"], q = V.emit("dr_bulb", (1.0, 0.70, 0.32), 9.0)
     m["dr_suit"] = n("dr_suit", (0.045, 0.042, 0.040), 0.85, (0.032, 0.030, 0.030), 240, 0.2)
@@ -356,12 +359,26 @@ def blades(name, m, X, r, lo=0.035, hi=0.095, tone=(0.105, 0.170, 0.032), wide=1
     return o
 
 
+def _worn(m_):
+    """The stone where hands have been: smoother and darker, by the vertex attribute "worn"."""
+    nt = m_.node_tree
+    b = next(q for q in nt.nodes if q.type == "BSDF_PRINCIPLED")
+    N = lambda q: nt.nodes.new("ShaderNode" + q)    # noqa: E731
+    at, mx, k, bp = N("Attribute"), N("MixRGB"), N("Math"), next(q for q in nt.nodes if q.type == "BUMP" and q.outputs[0].is_linked)
+    at.attribute_name = "worn"
+    src = b.inputs["Base Color"].links[0].from_socket
+    nt.links.new(at.outputs["Fac"], mx.inputs[0]), nt.links.new(src, mx.inputs[1]), nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+    mx.inputs[2].default_value = (0.215, 0.200, 0.172, 1)
+    k.operation, k.inputs[1].default_value, k.inputs[2].default_value = "MULTIPLY_ADD", -bp.inputs["Strength"].default_value * 0.93, bp.inputs["Strength"].default_value
+    nt.links.new(at.outputs["Fac"], k.inputs[0]), nt.links.new(k.outputs[0], bp.inputs["Strength"])
+
+
 def stone(m, par, k=1.0, name="dr_menhir"):
     """The stone: a man high, broad at the shoulders, a smooth hollow at the height of a child's fist."""
-    nz_, na = 90, 120
+    nz_, na = 200, 264
     g = np.random.default_rng(21)
     ph = g.uniform(0, 2 * PI, (7, 3))
-    V_ = []
+    V_, wn = [], []
     for j in range(nz_ + 1):
         u = j / nz_
         z = -0.25 + 2.10 * u
@@ -375,20 +392,15 @@ def stone(m, par, k=1.0, name="dr_menhir"):
             f = sum((0.030 / (e + 1)) * S((e + 1.5) * 2.3 * z + (e + 1) * a + ph[e, 0]) * C((e + 1) * 1.1 * a - 1.7 * z + ph[e, 1]) for e in range(7))
             x, y = x * (1 + f * 1.6) + 0.05 * u * u, y * (1 + f * 1.8) + 0.03 * S(1.6 * z)
             d = math.hypot((x - KNOCK.x) / 0.062, (z - KNOCK.z) / 0.050)
+            wn.append(1 - min(1.0, max(0.0, (d - 0.55) / 0.75)) if s_ < 0 else 0.0)
             if s_ < 0 and d < 1.6:                              # flat round the hollow, and the hollow
                 y0 = KNOCK.y
                 y = y + (y0 - y) * max(0.0, 1 - max(0.0, d - 1.0) / 0.6) + 0.024 * max(0.0, 1 - d * d) ** 1.2
             V_.append((x * k, y * k, z * k))
-    F_, mi = [], []
-    for j in range(nz_):
-        for i in range(na):
-            F_.append((j * na + i, j * na + (i + 1) % na, (j + 1) * na + (i + 1) % na, (j + 1) * na + i))
-            p = np.mean([V_[v] for v in F_[-1]], 0) / k
-            mi.append(1 if p[1] < 0 and math.hypot((p[0] - KNOCK.x) / 0.062, (p[2] - KNOCK.z) / 0.050) < 1.0 else 0)
-    F_.append(tuple(nz_ * na + i for i in range(na))), mi.append(0)
+    F_ = [(j * na + i, j * na + (i + 1) % na, (j + 1) * na + (i + 1) % na, (j + 1) * na + i) for j in range(nz_) for i in range(na)]
+    F_.append(tuple(nz_ * na + i for i in range(na)))
     o = E.solid(name, np.array(V_), F_, m["dr_stone"], par, True)
-    o.data.materials.append(m["dr_worn"])
-    o.data.polygons.foreach_set("material_index", mi)
+    o.data.attributes.new("worn", "FLOAT", "POINT").data.foreach_set("value", np.array(wn, np.float32) ** 1.0)
     return o
 
 
@@ -536,8 +548,8 @@ class House:
         for a, b in ((-w, x0), (x1, w)):
             bx("dr_bb", ((a + b) / 2, 0.012, 0.06), (b - a, 0.022, 0.12), m["dr_trim"], r, 0.003)
         for s in (-1, 1):
-            bx("dr_dj", (DX + s * 0.485, -0.10, 1.02), (0.075, 0.24, 2.04), m["dr_trim"], r, 0.006), bx("dr_dk", (DX + s * 0.545, 0.010, 1.06), (0.085, 0.020, 2.12), m["dr_trim"], r, 0.006)
-        bx("dr_dj", (DX, -0.10, 2.045), (1.045, 0.24, 0.08), m["dr_trim"], r, 0.006), bx("dr_dk", (DX, 0.010, 2.150), (1.185, 0.022, 0.10), m["dr_trim"], r, 0.006), bx("dr_dt", (DX, -0.10, 0.006), (0.90, 0.26, 0.022), m["dr_wood"], r, 0.003)
+            bx("dr_dj", (DX + s * 0.485, -0.104, 1.02), (0.075, 0.238, 2.04), m["dr_trim"], r, 0.006), bx("dr_dk", (DX + s * 0.545, 0.010, 1.06), (0.085, 0.020, 2.12), m["dr_trim"], r, 0.006)
+        bx("dr_dj", (DX, -0.107, 2.045), (1.037, 0.224, 0.08), m["dr_trim"], r, 0.006), bx("dr_dk", (DX, 0.013, 2.150), (1.185, 0.022, 0.10), m["dr_trim"], r, 0.006), bx("dr_dt", (DX, -0.10, 0.006), (0.90, 0.26, 0.022), m["dr_wood"], r, 0.003)
         for x in (wx0 + 0.025, (wx0 + wx1) / 2, wx1 - 0.025):
             bx("dr_wf", (x, -0.09, (wz0 + wz1) / 2), (0.05 if x != (wx0 + wx1) / 2 else 0.034, 0.05, wz1 - wz0), m["dr_trim"], r, 0.004)
         for z in (wz0 + 0.025, (wz0 + wz1) / 2, wz1 - 0.025):
@@ -597,8 +609,22 @@ class House:
         x, y = np.meshgrid(np.linspace(-70, 70, 160), np.linspace(-120, -0.23, 160))
         zz = 15.5 * np.exp(-(np.hypot(x - 1.5, y + 52) / 17.0) ** 2) - 0.12
         SA.gridfast("dr_og", x, y, zz, m["dr_turf"], dict(pth=np.exp(-((x - DX - 0.02 * (y + 1) * 0.9) / 0.5) ** 4) * 0.6)).parent = r
+        next(o for o in fam(r) if o.name.startswith("dr_og") and not o.name.startswith("dr_ogb")).visible_shadow = False       # or the hill keeps the evening sun out of the room
+        q = bx("dr_roof", (0, 0, 0), (2 * w + 0.9, 3.4, 0.09), m["dr_roof"], r, 0.012)                       # the edge of the roof
+        q.matrix_local = tr((0, 0.90, h + 0.92)) @ rot(0.62, 4, "X")
+        bx("dr_fas", (0, -0.52, h - 0.075), (2 * w + 0.9, 0.035, 0.17), m["dr_trim"], r, 0.005), bx("dr_sof", (0, -0.37, h - 0.02), (2 * w + 0.86, 0.30, 0.03), m["dr_trim"], r, 0.0)
+        gg = np.random.default_rng(31)
+        X = np.stack([gg.uniform(-3.4, 5.4, 15000), -0.27 - 5.2 * gg.uniform(0, 1, 15000) ** 1.25], 1)
+        X = X[~((np.abs(X[:, 0] - DX) < 0.80) & (X[:, 1] > -1.06)) & (np.abs(X[:, 0] - DX) > 0.18 + 0.42 * gg.uniform(0, 1, len(X)))]
+        blades("dr_ogb", m["dr_blade"], X, gg, 0.03, 0.10, (0.100, 0.165, 0.032), 1.3, lambda a, b: 0 * a - 0.115).parent = r
+        for x_, y_, k_ in ((-0.02, -0.72, 1.0), (1.28, -0.66, 0.85)):                                      # two pots by the door
+            lathe("dr_pot", [(0.001, 0.0), (0.095, 0.0), (0.128, 0.20), (0.142, 0.20), (0.142, 0.235), (0.120, 0.235), (0.112, 0.20), (0.001, 0.19)], m["dr_potc"], r, (x_, y_, -0.006), 40).scale = (1, 1, 1)
+            for i in range(46):
+                a_, rr = gg.uniform(0, 2 * PI), 0.115 * gg.uniform(0, 1) ** 0.6
+                o = SA.BY_ball("dr_rose", 0.021 * gg.uniform(0.7, 1.15), m["dr_rose" if i % 3 else "dr_leafc"], r, 10, 7)
+                o.location = (x_ + rr * C(a_) * k_ * 1.35, y_ + rr * S(a_) * k_ * 1.35, 0.255 + 0.10 * (1 - (rr / 0.115) ** 2) + gg.uniform(-0.015, 0.02))
         o = stone(m, r, 1.75, "dr_ostone")
-        o.location = (1.5, -51.0, 15.1)
+        o.location, o.visible_shadow = (1.5, -51.0, 15.1), False
         # what they borrow
         self.t = {}
         e = H.empty("dr_tab", r, TB)
@@ -701,7 +727,7 @@ class Lent:
         for i in range(3):
             a = 2 * PI * i / 3 + 0.5
             E.tubes("dr_kel", [[V3((0.20 * C(a), 0.20 * S(a), 0.16)), V3((0.235 * C(a), 0.235 * S(a), 0.06)), V3((0.245 * C(a), 0.245 * S(a), 0.0))]], 0.026, m["dr_china"], e, 14)
-        D.tube("dr_keh", [V3((0.29 * C(q), 0, 0.52 + 0.33 * S(q))) for q in np.linspace(0.05, PI - 0.05, 30)], 0.010, m["dr_cob"], e)
+        E.tubes("dr_keh", [[V3((0.29 * C(q), 0, 0.52 + 0.33 * S(q))) for q in np.linspace(0.05, PI - 0.05, 48)]], 0.010, m["dr_cob"], e, 14)
         self.e["kettle"] = e
         e = H.empty("dr_boat")
         L_, n = 1.45, 48
@@ -844,6 +870,7 @@ def me_(m):
     p = SK._kid(m, "dme", 0.86, "3", "bz_hair", "girl", "dr_must", jean="dr_cord")
     VI._dress(p, m, "dr_must", SK.JUMP, "dr_mustd", 0.0, 0.0, 1.02)
     SK.benchlegs(p, m, "dr_cord")
+    HC.kneel(p, m, "dr_cord", "bz_boot")
     return p
 
 
@@ -896,8 +923,27 @@ def chinaboy(m):
         for j in range(6):
             a = 2 * PI * j / 6
             o = SA.BY_ball("dch_fl", 0.0052, m["dr_cheek"], p.h.head, 10, 8)
-            o.location, o.scale = (s * (0.0535 + 0.0085 * C(a)), -0.0745 - 0.004 * C(a), -0.030 + 0.0085 * S(a)), (1, 0.35, 1)
+            q, n = skin_at(p, s * 0.040 + 0.0085 * C(a), -0.027 + 0.0085 * S(a))
+            o.location, o.scale, o.rotation_euler = q, (1, 0.30, 1), n.to_track_quat("-Y", "Z").to_euler()
+    p.temple = skin_at(p, -0.050, 0.050)
     return p
+
+
+def skin_at(p, x, z):
+    """The point of the face at x, z in the frame of the head, and which way it looks there."""
+    inv = p.h.head.matrix_world.inverted()
+    best = None
+    bpy.context.view_layer.update()
+    for o in fam(p.h.head):
+        if o.type != "MESH" or len(o.data.vertices) < 3000 or not any(q and q.name.startswith("dr_cskin") for q in o.data.materials):
+            continue
+        L = o.matrix_world.inverted() @ p.h.head.matrix_world
+        ok, q, n, _ = o.ray_cast(L @ V3((x, -0.30, z)), (L.to_3x3() @ V3((0, 1, 0))).normalized())
+        if ok:
+            q, n = inv @ o.matrix_world @ q, (inv @ o.matrix_world).to_3x3() @ n
+            if best is None or q.y < best[0].y:
+                best = (q, n.normalized() if n.y < 0 else -n.normalized())
+    return best or (V3((x, -0.085, z)), V3((0, -1, 0)))
 
 
 def mom_(m):

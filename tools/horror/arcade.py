@@ -350,7 +350,7 @@ class Game:
             q.data.energy = 0.0
         if M is not None:
             X = on_screen(M)
-            self.li[0].matrix_world = X @ tr((0, -0.03, 0)) @ rot(PI / 2, 4, "X")
+            self.li[0].matrix_world = X @ tr((0, -0.03, 0)) @ rot(-PI / 2, 4, "X")
             self.li[0].data.energy = 16.0 * power * light
             self.li[1].matrix_world = M @ tr((0.0, 0.10, 0.75))
             self.li[1].data.energy = 5.0 * inside
@@ -455,9 +455,9 @@ class Room:
         m = self.m
         m["_neon"].default_value, m["_neon2"].default_value, m["_lamp"].default_value = 5.0 * neon + 0.02, 4.0 * neon + 0.02, 3.6 * lamps + 0.05
         for q in self.lp:
-            q.data.energy = 210.0 * lamps if on else 0.0
+            q.data.energy = 330.0 * lamps if on else 0.0
         for q in self.ne:
-            q.data.energy = 95.0 * neon if on else 0.0
+            q.data.energy = 150.0 * neon if on else 0.0
         a, b = np.array((0.050, 0.075, 0.210)), np.array((0.95, 0.78, 0.56))
         m["_streetc"].default_value = (*(a + (b - a) * day), 1)
         m["_street"].default_value = 0.55 + 1.6 * day

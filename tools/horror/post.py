@@ -1873,7 +1873,7 @@ def delft(a):
     lum = a.mean(2, keepdims=True)
     blu = np.clip(a[..., 2:3] - 1.16 * a[..., 0:1], 0, 1)
     wrm = np.clip(a[..., 0:1] - 1.25 * a[..., 2:3], 0, 1)
-    a = lum + (a - lum) * (0.88 + 0.55 * np.clip(3.2 * blu, 0, 1) + 0.12 * np.clip(2.0 * wrm, 0, 1))
+    a = lum + (a - lum) * (0.88 + 0.55 * np.clip(1.7 * blu, 0, 1) + 0.12 * np.clip(2.0 * wrm, 0, 1))
     m = np.clip((lum - 0.08) * 1.6, 0, 1)
     a = a * (np.array([0.93, 0.97, 1.16]) * (1 - m) + np.array([1.028, 1.004, 0.945]) * m)
     a = np.clip(a, 0, None)

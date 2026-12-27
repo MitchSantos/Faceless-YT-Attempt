@@ -853,7 +853,7 @@ def movers(st):
 CAPS = []
 RIDE = [("0", "every1-0.25", 0.0), ("cloud-0.55", "k2-0.25", 0.15), ("close-0.60", "end", 0.0)]
 BLACK = []
-PAIRS = (("me", "drv"), ("me", "bus"), ("me", "stop"), ("phone", "stop"), ("folk", "me"), ("lunch", "bus"))
+PAIRS = (("me", "drv"), ("phone", "me"), ("folk", "me"), ("lunch", "me"), ("ball", "me"), ("lunch", "drv"))
 
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 import dstage as _DS    # noqa: E402

@@ -897,7 +897,7 @@ def movers(st):
     town = [o for o in M.fam(q["town"].root) if o.type == "MESH" and o.name.startswith(("gk_tr", "gk_old", "gk_ring", "gk_pole", "gk_wall", "gk_post"))]
     return dict(me=mesh(q["me"].objs()), tall=[q["tall"].o], small=[q["small"].o], hall=mesh(M.fam(q["hall"].root)), town=town, **{"s_" + k: mesh(v) for k, v in q["shoes"].all.items()}), ("fill", "gk_rain", "gk_kick", "gk_heap", "gk_carpet", "gk_pr_", "gk_ri_", "gk_cr", "gk_floor", "gk_bed")
 
-CAPS = []
+CAPS = [("21.99", "25.10", 1650), ("128.05", "131.18", 1650)]          # below the feet: the shoes are what one looks at
 RIDE = [("w1-0.10", "got1-0.15", 0.35), ("ran2-0.30", "until1-0.30", 0.3), ("faster2-0.30", "ran3-0.25", 0.3)]
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="RUN TOO", b="LET IT PASS", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU DO?", a="RUN HOME", b="RUN ROUND THE TREE", wrong="a", rewind="rw2", again="f1-0.10")]

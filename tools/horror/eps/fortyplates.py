@@ -31,10 +31,10 @@ SHOTS = (("0", "thirty1-0.30", "hook"), ("thirty1-0.30", "b1-0.25", "reveal"), (
 HX, WX = 400.0, 800.0
 H = lambda x, y, z: (HX + x, y, z)    # noqa: E731
 P_ = lambda x, y, z: (WX + x, y, z)    # noqa: E731
-HOOK = ((0.60, 0.42, 1.13), (-0.13, -0.86, 0.95), 25)
-HOOK2 = ((0.55, 0.36, 1.14), (-0.13, -0.86, 0.97), 27)
-WEEK = (H(0.30, 4.55, 1.42), H(0.30, 1.20, 0.86), 21)
-WEEK2 = (H(0.34, 4.45, 1.42), H(0.32, 1.20, 0.86), 21.5)
+HOOK = ((1.02, 0.34, 1.17), (-0.17, -0.86, 0.95), 25)
+HOOK2 = ((0.95, 0.27, 1.18), (-0.17, -0.86, 0.97), 27)
+WEEK = (H(0.30, 4.55, 1.42), H(0.30, 1.20, 0.86), 25)
+WEEK2 = (H(0.34, 4.45, 1.42), H(0.32, 1.20, 0.86), 25.5)
 
 
 def shot(T, t):
@@ -56,7 +56,7 @@ def _camera():
         valley=[("0", (2.6, 7.4, 6.6), (-0.6, -5.5, -1.2), 23), ("1", (2.9, 8.0, 7.2), (-0.8, -6.5, -1.4), 23)],
         morning=[("0", (-2.75, -2.55, 0.80), (-0.55, -0.35, 0.62), 27), ("1", (0.15, -3.75, 1.05), (0.85, -0.55, 0.60), 25)],
         washed=[("0", (-1.42, -1.55, 0.42), (-0.90, -0.62, 0.40), 34), ("1", (-1.36, -1.47, 0.42), (-0.90, -0.62, 0.40), 37)],
-        rule=[("0", (-1.10, -2.95, 0.30), (0.10, -0.2, 1.18), 25), ("1", (-0.92, -2.55, 0.34), (0.10, -0.2, 1.16), 26)],
+        rule=[("0", (-1.10, -2.95, 0.30), (0.20, -0.4, 1.16), 25), ("1", (-0.92, -2.55, 0.34), (0.20, -0.4, 1.14), 26)],
         exact=[("0", (-1.75, -2.10, 0.92), (-0.62, -0.72, 0.50), 28), ("1", (-1.60, -1.98, 0.86), (-0.62, -0.72, 0.46), 31)],
         wedding=[("0", P_(1.15, -4.55, 1.62), P_(-0.35, 1.6, 1.12), 25), ("1", P_(1.05, -3.75, 1.50), P_(-0.45, 2.2, 1.18), 28)],
         count=[("0", P_(1.10, -5.15, 1.42), P_(0.02, -3.35, 1.02), 30), ("1", P_(0.95, -4.95, 1.38), P_(0.02, -3.35, 1.04), 33)],
@@ -65,7 +65,7 @@ def _camera():
         pile=[("0", P_(0.62, -3.98, 1.02), P_(0.02, -3.20, 0.93), 36), ("1", P_(0.56, -3.90, 1.00), P_(0.02, -3.20, 0.92), 40)],
         sunday=[("0", H(1.45, 0.45, 1.20), H(-0.02, 1.95, 0.92), 30), ("1", H(1.35, 0.55, 1.18), H(-0.02, 1.95, 0.94), 33)],
         three=[("0", H(-0.15, 2.95, 1.20), H(0.62, 0.0, 1.08), 26), ("1", H(0.20, 1.95, 1.10), H(0.62, 0.0, 1.02), 28)],
-        slot=[("0", H(0.86, 0.92, 1.03), H(0.62, 0.0, 0.985), 33), ("1", H(0.76, 0.70, 1.00), H(0.62, 0.0, 0.985), 37)],
+        slot=[("0", H(0.80, 0.86, 0.96), H(0.62, 0.0, 0.992), 33), ("1", H(0.72, 0.64, 0.95), H(0.62, 0.0, 0.990), 37)],
         chair=[("0", H(2.75, -2.75, 1.10), H(0.72, -0.45, 0.80), 27), ("1", H(2.35, -2.40, 0.98), H(0.72, -0.48, 0.70), 30)],
         tue=[("0", *WEEK), ("1", *WEEK2)], wed=[("0", *WEEK), ("1", *WEEK2)], thu=[("0", *WEEK), ("1", *WEEK2)],
         fri=[("0", H(-0.95, 4.25, 1.62), H(0.45, 0.6, 0.62), 24), ("1", H(-0.80, 3.95, 1.52), H(0.50, 0.6, 0.62), 25)],
@@ -84,7 +84,7 @@ def _camera():
         glue=[("0", H(0.62, 3.62, 1.52), H(0.05, 2.18, 0.84), 28), ("1", H(0.50, 3.50, 1.46), H(0.05, 2.18, 0.86), 30)],
         climb=[("0", (3.1, -8.6, 0.10), (0.0, -2.6, 0.55), 25), ("1", (2.9, -8.2, 0.30), (0.0, -1.9, 0.80), 25)],
         knock2=[("0", (-0.62, -0.86, 1.16), (0.06, -0.24, 0.98), 30), ("1", (-0.55, -0.80, 1.14), (0.06, -0.24, 0.98), 33)],
-        truth=[("0", (0.68, 0.50, 1.12), (-0.13, -0.86, 0.93), 24), ("0.9", *HOOK), ("1", *HOOK)],
+        truth=[("0", (1.12, 0.44, 1.15), (-0.17, -0.86, 0.93), 24), ("0.9", *HOOK), ("1", *HOOK)],
     )
     out = []
     for a, b, w in SHOTS:
@@ -215,11 +215,14 @@ def animate(st, f):
 
     # ---- the light
     def light(top, low, mist, sun, col, d, amb, x, ang=0.03):
-        st.sky(low, top, 1.0), BI.mist(mist)
+        st.sky(low, top, 1.0)
+        if getattr(st, "mst", None) != (mist, len(BI.AIR)):
+            BI.mist(mist)                                       # a hundred materials: only when the colour changes
+            st.mst = (mist, len(BI.AIR))
         st.sun.data.energy, st.sun.data.color, st.sun.data.angle = sun, col, ang
         st.sun.matrix_world = V3(d).to_track_quat("-Z", "Y").to_matrix().to_4x4()
         st.amb.default_value, sc.view_settings.exposure = amb, x
-    dusk = lambda x=0.45, amb=0.80: light((0.050, 0.085, 0.190), (0.62, 0.36, 0.20), (0.20, 0.15, 0.16), 1.9, (1.0, 0.62, 0.36), (0.75, 0.42, -0.38), amb, x)    # noqa: E731
+    dusk = lambda x=0.45, amb=0.80: light((0.120, 0.112, 0.190), (0.62, 0.36, 0.20), (0.20, 0.15, 0.16), 1.9, (1.0, 0.62, 0.36), (0.75, 0.42, -0.38), amb, x)    # noqa: E731
     dawn = lambda x=0.32, amb=0.85: light((0.22, 0.36, 0.56), (0.90, 0.66, 0.46), (0.55, 0.50, 0.46), 2.8, (1.0, 0.80, 0.56), (-0.80, 0.35, -0.36), amb, x)    # noqa: E731
     night = lambda x=0.35, amb=0.55: light((0.014, 0.022, 0.055), (0.060, 0.075, 0.150), (0.035, 0.045, 0.085), 0.55, (0.55, 0.68, 1.0), (0.45, 0.30, -0.65), amb, x)    # noqa: E731
 
@@ -238,15 +241,15 @@ def animate(st, f):
         R = Mk.to_3x3().normalized()
         return B.grip(Mk @ V3(p), (R @ V3(F_)).normalized(), (R @ V3(n)).normalized())
 
-    def kid(p, x, y, a, z=0.0, hands=None, signs=("rest", "rest"), lean=0.0, sit=False, **kw):
-        off = p.off if sit else 0.0
+    def kid(p, x, y, a, z=0.0, hands=None, signs=("rest", "rest"), lean=0.0, sit=False, knee=False, **kw):
+        off = p.off if sit else -0.248 * p.k if knee else 0.0
         Mk = tr((x, y, z + off)) @ rot(a, 4, "Z") @ rot(lean, 4, "X") @ Matrix.Scale(p.k, 4)
         for h, q in zip(p.g.hands, signs):
             h.sign(q)
         H_ = tuple(None if q is None else q if isinstance(q, Matrix) else hand(Mk, *q) for q in (hands or (None, None)))
         fc = dict(lids=1 - blink(0.4 + 1.1 * (p.k < 0.7)), smile=0.15, jaw=0.0, gaze=(0, 0))
         fc.update(kw.pop("face", {}))
-        (p.sit if sit else p.stand)(x, y, a, z=z, hands=H_, face=fc, lean=lean, **kw)
+        (p.sit if sit else p.kneel if knee else p.stand)(x, y, a, z=z, hands=H_, face=fc, lean=lean, **kw)
         if sit:                                                 # feet that do not reach the floor
             for i, lg in enumerate(p.g.legs):
                 lg.location.z += z / p.k
@@ -360,7 +363,7 @@ def animate(st, f):
         F(1, (1.6, -2.2, 1.4), (0.1, -0.6, 1.0), 0.8, 16, (0.55, 0.70, 1.0))
         hero, wide = (0.05, -0.62, 1.12), 0.8
     elif w == "valley":
-        dusk(0.42, 0.95)
+        dusk(0.80, 1.15)
         me(0.05, -0.85, PI, nod=-0.05)
         hero, wide = (0.0, -0.8, 1.0), 0.4
     elif w in ("morning", "washed"):
@@ -394,15 +397,16 @@ def animate(st, f):
         c = V3((-0.72, -0.62, M.gz1(-0.72, -0.62) + 0.20 * (1 - d)))
         K_ = tr(c) @ rot(r, 4, "Z") @ Matrix.Scale(0.62, 4)
         le.set("kettle", K_)
-        ln = 0.16 + 0.30 * d
-        Mk = tr((-0.72, -1.17, 0)) @ rot(PI, 4, "Z") @ rot(ln, 4, "X") @ Matrix.Scale(0.86, 4)
+        ln = 0.05 + 0.13 * d
+        zk = M.gz1(-0.72, -1.13) - 0.01
+        Mk = tr((-0.72, -1.13, zk - 0.248 * 0.86)) @ rot(PI, 4, "Z") @ rot(ln, 4, "X") @ Matrix.Scale(0.86, 4)
         hs_ = []
         for s in (-1, 1):                                       # both hands at the handle
             a = PI / 2 + s * 0.52
             q = K_ @ V3((0.29 * C(a), 0.0, 0.52 + 0.33 * S(a)))
             hs_.append(B.grip(q + V3((0.0, -0.062, 0.050)), V3((0.0, 0.60, -0.80)), V3((0.0, 0.80, 0.60))))
         hs_ = hs_[::1]
-        me(-0.72, -1.17, PI, M.gz1(-0.72, -1.17) * 0.5, signs=("fist", "fist"), hands=tuple(hs_), lean=ln, nod=0.15, hint=(0.75, 0.10, -0.60), face=dict(gaze=(0, -0.2), smile=0.1))
+        me(-0.72, -1.13, PI, zk, knee=True, signs=("fist", "fist"), hands=tuple(hs_), lean=ln, nod=0.20, hint=(0.75, 0.10, -0.60), face=dict(gaze=(0, -0.2), smile=0.1))
         F(0, (-2.6, -2.4, 2.4), (-0.7, -0.8, 0.6), 0.9, 34, PALE)
         F(1, (1.2, -2.6, 1.4), (-0.7, -0.9, 0.6), 0.8, 16, (0.55, 0.70, 1.0))
         hero, wide = (-0.75, -0.85, 0.55), 0.8
@@ -466,7 +470,7 @@ def animate(st, f):
 
     # ================================================================ what I did
     elif w == "drop":
-        room("night", 0.42)
+        room("night", 0.42, gone=("chair0", "chair1"))   # they would stand in the way
         a = T("dropped") + 0.02
         z0, hit = 0.92, a + 0.40
         X = tr(h_(0.95, 3.02, 0.0))
@@ -498,7 +502,7 @@ def animate(st, f):
         F(0, h_(-0.3, 4.4, 2.1), h_(0.95, 2.9, 0.5), 0.9, 24, PALE)
         hero, wide = h_(0.95, 2.95, 0.55), 0.6
     elif w == "tell":
-        room("night", 0.42)
+        room("night", 0.42, gone=("chair0", "chair1"))
         k = ease(t, T("tell1") + 0.30, T("tell1") + 0.80)
         mom(HX - 0.10, 1.20, PI - 0.55 + 0.45 * k, dict(yaw=0.30 - 0.20 * k, nod=0.10, smile=0.05), hands=(((-0.205, 0.02, 0.915), (0.55, -0.72, -0.25), (0.72, 0.60, -0.1)), ((0.205, 0.02, 0.915), (-0.55, -0.72, -0.25), (-0.72, 0.60, -0.1))), hint=(0.92, -0.30, -0.25))
         p, Mk = me(HX + 0.62, 2.95, 0.02, signs=("fist", "fist"), hands=(((-0.075, 0.205, 0.905), (0.45, 0.10, -0.88), (0.10, 0.99, 0.10)), ((0.075, 0.225, 0.880), (-0.45, 0.10, -0.88), (-0.10, 0.99, 0.10))), hint=(0.80, 0.75, -0.35), head=0.0, nod=-0.10)
@@ -528,10 +532,10 @@ def animate(st, f):
         else:
             j = 0.010 * hit if w == "three" else 0.0
             hs.leaf.rotation_euler = (0, 0, abs(j))
-            fl = ease(t, T("k1") - 0.75, T("k1") - 0.45) * 0.30
+            fl = ease(t, T("k1") - 0.75, T("k1") - 0.45) * 0.55
             if w == "slot":
-                fl = 0.30 + 0.70 * lips("k1") - 0.30 * ease(t, T("k1_e") + 0.35, T("k1_e") + 0.50)
-            hs.flap.rotation_euler = (1.15 * min(1.0, fl), 0, 0)
+                fl = 0.55 + 0.45 * lips("k1") - 0.55 * ease(t, T("k1_e") + 0.35, T("k1_e") + 0.50)
+            hs.flap.rotation_euler = (1.35 * min(1.0, fl), 0, 0)
             m["_slot"].default_value = 1.1 * min(1.0, 1.6 * fl)
             st.slotl.location = h_(0.62, 0.16, 0.95)
             st.slotl.data.energy = 0.9 * min(1.0, 1.4 * fl)
@@ -600,7 +604,7 @@ def animate(st, f):
 
     # ================================================================ Friday
     elif w in ("fri", "boy", "cake", "led"):
-        room("eve", 0.50, gone=("forks", "table", "door", "chair"), lamp=0.55)
+        room("eve", 0.62, gone=("forks", "table", "door", "chair"), lamp=0.42)
         n = ease(t, T("friday") + 0.10, T("nothing1") + 0.50) if w == "fri" else 1.0
         d = V3((-0.16, 0.95, -0.22)).normalized()
         L = []
@@ -619,13 +623,13 @@ def animate(st, f):
             s = 0.95 * (t - t0) + 0.30
             y = 0.72 - s
             finn(HX + 0.62, y, 0.0, -0.005 if y > -1.0 else -0.12, signs=("rest", "hang"), hands=(None, ((0.215, -0.03, 1.36), (0.10, -0.05, 0.98), (-0.2, 0.95, 0.05))), hint=(0.80, 0.15, 0.10), step=s, nod=-0.22, head=0.10)
-        F(0, h_(0.62, -0.7, 1.5), h_(0.1, 2.2, 0.8), 0.8, 20 if w in ("boy", "cake") else 0, (1.0, 0.66, 0.40))
-        F(1, h_(-0.6, 4.2, 2.3), h_(0.2, 1.8, 0.6), 1.2, 14, PALE)
+        F(0, h_(0.62, -0.7, 1.5), h_(0.1, 2.2, 0.8), 0.8, 34 if w in ("boy", "cake") else 0, (1.0, 0.74, 0.50))
+        F(1, h_(-0.6, 4.2, 2.3), h_(0.2, 1.8, 0.6), 1.2, 20 if w != "led" else 34, PALE)
         hero, wide = dict(fri=(h_(0.35, 1.2, 0.5), 0.45), boy=(h_(0.08, 2.0, 0.95), 0.6), cake=(h_(0.27, 1.98, 0.93), 0.8), led=(h_(0.62, -0.1, 0.7), 0.5))[w]
 
     # ================================================================ Monday
     elif w in ("back", "ten", "toes", "clean", "theirs"):
-        room("day", 0.40, gone=("door",) if w != "theirs" else ("door", "table", "forks", "chair"), lamp=0.6)
+        room("day", 0.40, gone=("door", "chair3", "chair2") if w != "theirs" else ("door", "table", "forks", "chair"), lamp=0.6)
         if w == "back":
             chi(HX + 0.62, -0.02, PI, 0.012, signs=("open", "open"), hands=(None, None), nod=-0.03)
             L = [(HX + 0.62 + x, -0.02 + 0.02, z, 0.02) for x, z in ((-0.15, 0.50), (0.15, 0.50), (-0.16, 0.52), (0.09, 0.42), (-0.06, 0.42))]
@@ -704,10 +708,8 @@ def animate(st, f):
             q = ease(t, T("touched") - 0.10, a) - 0.55 * ease(t, a + 0.25, a + 0.70)
             rg = math.exp(-2.6 * (t - a)) if t > a else 0.0
             p, Mk = chi(cx + 0.0024 * rg * S(150 * (t - a)), cy, PI, head=0.0, face=dict(gaze=(-0.55 * ease(t, a + 0.55, a + 0.75), 0.0), smile=0.42))
-            fo = Mk @ V3((0.040, -0.105, 1.500))                # his forehead, on the side of the spoon
-            fo = p.h.head.matrix_world @ V3((-0.040, -0.088, 0.058))
-            d = V3((-0.80, 0.52, 0.30)).normalized()
-            d = V3((0.80, 0.58, 0.12)).normalized()
+            hm = p.h.head.matrix_world                          # his temple, on the side of the spoon
+            fo, d = hm @ V3(p.temple[0]), V3((0.90, 0.02, 0.26)).normalized()
             tip = fo + d * (0.004 + 0.13 * (1 - q))
             z_ = -d
             x_ = V3((0, 0, 1)).cross(z_).normalized()
@@ -715,9 +717,11 @@ def animate(st, f):
             X = tr(tip - z_ * 0.053) @ R.to_4x4()
             need("spoon").matrix_world = X
             s = need("arm")
-            s.h.set((0.95, 1.05, 1.15, 1.25), 0.95)
-            G = X @ V3((0, 0, -0.095))
-            s.place(B.grip(G + d * 0.050 + V3((0.012, 0.0, -0.045)), (V3((0, 0, 0.72)) - d * 0.55).normalized(), V3((-0.55, 0.60, -0.10)).normalized()), h_(1.25, 2.35, 0.78), V3((0.5, 0.2, -0.8)), 0.27)
+            s.h.set((0.55, 0.72, 0.90, 1.00), 0.72)
+            G, F_ = X @ V3((0, 0, -0.085)), -d                  # held like a spoon: thumb and first finger, the palm down
+            n_ = (V3((0, 0.25, -1)) - F_ * F_.dot(V3((0, 0.25, -1)))).normalized()
+            wr = G - F_ * 0.104 - n_ * 0.046 - (-n_).cross(F_) * 0.033
+            s.place(B.grip(wr, F_, n_), h_(1.02, 1.72, 0.98), V3((0.3, 0.1, -0.9)), 0.27)
             F(0, h_(1.2, 2.9, 1.8), h_(0.3, 1.9, 0.9), 0.6, 14, PALE)
             hero, wide = fo, 0.9
 
@@ -734,7 +738,7 @@ def animate(st, f):
         hero, wide = (0.18, -0.90, 0.10), 0.7
     elif w == "glue":
         k = (t - t0) / (t1 - t0)
-        room("night", 0.46, gone=("door", "forks", "chair"), lamp=1.0)
+        room("night", 0.50, gone=("door", "forks", "chair"), lamp=0.50)
         dy = ease(k, 0.55, 1.0)                                 # the night goes by in the doorway
         st.sky((0.060 + 0.80 * dy, 0.080 + 0.55 * dy, 0.160 + 0.25 * dy), (0.014 + 0.20 * dy, 0.022 + 0.32 * dy, 0.055 + 0.44 * dy), 1.0)
         q = need("pcs")
@@ -758,7 +762,7 @@ def animate(st, f):
         nod = 0.36 + 0.10 * ease(k, 0.5, 0.9) * (0.5 + 0.5 * S(5 * t))
         me(HX + 0.05, 1.66, PI, lean=0.12, signs=("point", "point"), hands=(B.grip(c + V3((0.075, -0.125, 0.085 + 0.02 * w_[0])), V3((-0.35, 0.72, -0.55)), V3((-0.20, -0.62, -0.76))), B.grip(c + V3((-0.095, -0.125, 0.085 + 0.02 * w_[1])), V3((0.35, 0.72, -0.55)), V3((0.20, -0.62, -0.76)))), hint=(0.75, 0.25, -0.55), nod=nod, face=dict(gaze=(0, -0.35), lids=(0.85 - 0.30 * ease(k, 0.3, 0.8)) * (1 - blink(0.4)), smile=-0.05))
         chi(HX + 0.64, 1.80, PI + 0.55, hands=(None, None), nod=0.15, face=dict(gaze=(0.2, -0.2)))
-        F(0, h_(0.9, 3.6, 2.2), h_(0.1, 2.0, 0.9), 0.8, 16, WARM)
+        F(0, h_(0.9, 3.6, 1.9), h_(0.1, 2.0, 0.9), 0.9, 30, WARM)
         hero, wide = h_(0.05, 2.05, 0.92), 0.7
 
     # ================================================================ up the hill
