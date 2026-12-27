@@ -293,6 +293,7 @@ def animate(st, f):
         pts = np.stack([x + 0.50 + 0.10 * np.sin(5 * s_), y - 1.65 + 1.75 * s_ - 0.55, 0.205 + 0.018 * np.sin(11 * s_)], 1)
         L.b.set(pts, (0, 0, 1), np.full(n, 0.27), 0.085 + 0.018 * np.sin(17 * s_), None, 0.0, 1.0)
         a, c = need("cua"), need("cub")
+        M.BC.legs(a, True), M.BC.legs(c, True)                  # inside the lion they had none
         ln = need("lunch")
         # the one on the right of the picture eats, the other one waves with the chopsticks
         ya, yc = y - 0.66, y + 0.70
@@ -331,6 +332,7 @@ def animate(st, f):
     def home(leaf=1.0, lamp=1.0, hall=1.0, near=26.0, x=0.55):
         night(x)
         need("room").set(True, lamp, hall, leaf, 1.0, near)
+        st.m["_shade"].inputs["Emission Strength"].default_value = 4.0
 
     def out_there(y=-1.42, k=KN, at=(0, -0.34, 1.02), e=1.0, **kw):
         """In the hallway, dancing on the spot, its face to my door."""

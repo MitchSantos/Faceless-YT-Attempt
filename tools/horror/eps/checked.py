@@ -895,7 +895,7 @@ MIX = [
     # in the closet
     LOFT("k5-0.25", "still-0.10", 0.10, 8.0, lp=900), SNORE("k5-0.25", "somebody-0.22", 0.16, lp=900), SNORE("somebody-0.22", "still-0.10", 0.58), low("somebody-0.30", "still-0.05", 0.20, 3, 0.10),
     # and it stops
-    ROOM("still-0.10", "d1-0.20", 0.10, 4.0), one("sit94", "still+1.00", 2.0, 0.92, 0.0, fade=0.35), one("quilt94", "still+1.20", 1.3, 0.40, 0.30),
+    ROOM("still-0.10", "d1-0.20", 0.10, 4.0), one("sit94", "still+1.00", 2.0, 0.80, 0.0, fade=0.35), one("quilt94", "still+1.20", 1.3, 0.40, 0.30),
     # two dollars an hour
     ROOM("d1-0.20", "went-0.20", 0.18, 2.0), LINE("d1-0.20", "dollars+0.80", 0.09, 1.0), tune("d1-0.05", "went-0.10", 0.20, 0, 0.3), LOFT("went-0.20", "d2-0.25", 0.18, 1.0), *[sec("step94", t, 0.6, 0.52, 0.03) for t in _st],
     # the beds were empty
@@ -916,7 +916,7 @@ MIX = [
     low("late-0.30", "end", 0.22, 3, 0.4), SNORE("late-0.10", "m1_e+0.05", 0.34, fade=0.4),
 ]
 SOUND = dict(drone=[("0", 0.05), ("a1-0.20", 0.0), ("k2", 0.05), ("b2", 0.0), ("inside", 0.08), ("b4", 0.0), ("cord", 0.06), ("k4", 0.10), ("k5", 0.07), ("still-0.05", 0.0), ("still+0.90", 0.10), ("d1-0.15", 0.0), ("empty", 0.07), ("e1-0.30", 0.0), ("opened", 0.07), ("walked", 0.08), ("g1-0.30", 0.0), ("late", 0.06), ("end", 0.05)],
-             booms=[("inside+0.05", 0.26), ("our1+0.10", 0.34), ("still+1.95", 0.36), ("scarves+0.10", 0.24)], heart=[("k5", "still-0.20")], sting=[])
+             booms=[("inside+0.05", 0.26), ("our1+0.10", 0.34), ("still+1.95", 0.36), ("scarves+0.10", 0.12)], heart=[("k5", "still-0.20")], sting=[])
 EP = dict(
     slug="checked", look="aspen", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     gap=0.70,

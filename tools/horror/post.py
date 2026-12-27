@@ -1818,6 +1818,27 @@ def aspen(a):
     return grain(vignette(a * 0.975 + np.array([0.020, 0.022, 0.026]), 0.24), 0.024, 9)
 
 
+def savon(a):
+    """EP95: painted plates by lamplight. Reds, blues and yellows as loud as on a market stall, whites that bloom a little and lean to cold, night blue in the window."""
+    hot = np.clip(a - 0.66, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * glow * np.array([0.88, 0.96, 1.06])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    sat = np.clip(a.max(2, keepdims=True) - a.min(2, keepdims=True), 0, 1)
+    a = lum + (a - lum) * (0.96 + 0.42 * np.clip(sat * 2.0, 0, 1))
+    m = np.clip((lum - 0.10) * 1.6, 0, 1)
+    a = a * (np.array([0.88, 0.97, 1.16]) * (1 - m) + np.array([1.01, 1.00, 0.97]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.24 * np.clip(a - 0.80, 0, 1)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a * 0.98 + np.array([0.012, 0.014, 0.020]), 0.22), 0.020, 9)
+
+
 def vlaams(a):
     """EP93: an old Flemish panel. Umber and amber where the lamps are, deep teal in the dusk, varnish over everything, soft edges round the lights; orange stays loud."""
     hot = np.clip(a - 0.58, 0, 1)
