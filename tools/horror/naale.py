@@ -712,7 +712,7 @@ class Flat:
                 bx("na_tbl", (T.x + sx * 0.44, T.y + sy * 0.29, 0.36), (0.050, 0.050, 0.72), m["na_table"], e, 0.004)
         for x, y, t_ in ((T.x - 0.78, T.y - 0.10, -1.45), (T.x + 0.80, T.y + 0.04, 1.62)):
             BS.chair(m, e, (x, y, 0), t_, 0.98)
-        lathe("na_jug", [(0.0001, 0.004), (0.050, 0.004), (0.062, 0.05), (0.050, 0.12), (0.034, 0.16), (0.040, 0.185), (0.037, 0.186), (0.031, 0.16), (0.0001, 0.02)], m["na_steel"], e, (T.x - 0.33, T.y + 0.20, 0.753), 44)
+        lathe("na_jug", [(0.0001, 0.004), (0.050, 0.004), (0.062, 0.05), (0.050, 0.12), (0.034, 0.16), (0.040, 0.185), (0.037, 0.186), (0.031, 0.16), (0.0001, 0.02)], m["na_steel"], e, (T.x - 0.47, T.y - 0.10, 0.753), 44)
         self.klamp = Lamp(dict(m, na_bulb=m["na_shade"]), e, (T.x, T.y - 0.10, CEIL), 0.62)
         # the room: a lamp, a rug, a low bench with cushions, hooks beside the door
         self.lamp = Lamp(m, e, (0.0, 2.62, CEIL), 0.34)
@@ -955,9 +955,11 @@ class Head:
         A.flat(name + "_in", arch(W - 0.032, Hh - 0.034, 0.020), [], 0.004, m["na_inner"], e, 0.190, 0.0)
         A.flat(name + "_in2", arch(0.072, 0.300, 0.060), [], 0.012, wd, e, 0.180, 0.002)
         A.flat(name + "_in3", arch(0.082, 0.312, 0.052), [arch(0.072, 0.300, 0.060)], 0.020, dk, e, 0.180, 0.002)
-        self.eye2 = SA.BY_ball(name + "_eye2", 0.0170, m["na_eye"], e, 36, 24)
-        self.eye2.location = (0, 0.170, 0.205)
-        self.lid2 = lathe(name + "_lid2", [(0.0001, 0.0), (0.0200, 0.0), (0.0200, 0.004), (0.0001, 0.006)], m["na_brass"], e, (0, 0, 0), 32)
+        self.eye2 = SA.BY_ball(name + "_eye2", 0.0265, m["na_eye"], e, 40, 28)
+        self.eye2.location = (0, 0.164, 0.215)
+        r = lathe(name + "_rim2", [(0.0285, 0.002), (0.0300, 0.009), (0.0360, 0.0130), (0.0425, 0.010), (0.0450, 0.002), (0.0455, 0.0)], m["na_brass"], e, (0, 0, 0), 56, False)
+        r.matrix_local = tr((0, 0.1735, 0.215)) @ rot(PI / 2, 4, "X")
+        self.lid2 = lathe(name + "_lid2", [(0.0001, 0.0), (0.0330, 0.0), (0.0330, 0.004), (0.0001, 0.007)], m["na_brass"], e, (0, 0, 0), 40)
         # the face
         h = self.hinge = H.empty(name + "_hng", e, (W - 0.031, -0.012, 0.0))
         w_, o_ = W - 0.033, -(W - 0.031)
@@ -996,7 +998,7 @@ class Head:
         self.eye.rotation_euler = (-gaze[1], 0, gaze[0])
         self.hinge.rotation_euler.z = face
         self.flap.rotation_euler.x = -0.9 * slot
-        self.lid2.matrix_local = tr((0, 0.155, 0.205 + 0.034 * eye2)) @ rot(PI / 2, 4, "X")
+        self.lid2.matrix_local = tr((0, 0.132, 0.215 + 0.062 * eye2)) @ rot(PI / 2, 4, "X")
 
 
 class Visitor:
@@ -1100,8 +1102,8 @@ class Visitor:
         kx, ex = (kn[1] - kn[0]), (em[1] - em[0])
         XS = [sx, sx, sx, sx.lerp(rr(lean) @ V3((1, 0, 0)), 0.5), rr(lean) @ V3((1, 0, 0)), V3((C(twist), S(twist), 0)), (V3((C(twist), S(twist), 0)) + kx.normalized()) * 0.5, kx.normalized(), ex.normalized()]
         X = np.stack([np.interp(u, d, [v[i] for v in XS]) for i in range(3)], 1)
-        a = np.interp(u, d, (0.090, 0.232, 0.236, 0.205, 0.200, 0.225, 0.222 + kx.length * 0.10, kx.length / 2 + 0.122, ex.length / 2 + 0.128 + 0.05 * (1 - fwd)))
-        b = np.interp(u, d, (0.080, 0.118, 0.152 + 0.006 * breath, 0.150, 0.150, 0.172, 0.158 + 0.03 * (1 - fwd), 0.132 + 0.045 * (1 - fwd), 0.128 + 0.070 * (1 - fwd)))
+        a = np.interp(u, d, (0.090, 0.232, 0.238, 0.226, 0.224, 0.232, 0.232 + kx.length * 0.10, kx.length / 2 + 0.122, ex.length / 2 + 0.136 + 0.075 * (1 - fwd)))
+        b = np.interp(u, d, (0.080, 0.118, 0.152 + 0.006 * breath, 0.160, 0.164, 0.172, 0.160 + 0.040 * (1 - fwd), 0.134 + 0.072 * (1 - fwd), 0.130 + 0.115 * (1 - fwd)))
         a = np.convolve(np.pad(a, 3, "edge"), np.ones(7) / 7, "valid")
         b = np.convolve(np.pad(b, 3, "edge"), np.ones(7) / 7, "valid")
         t_ = self.coat.th[None, :]
@@ -1113,6 +1115,14 @@ class Visitor:
         CW = np.array([tuple(L_(v)) for v in C_])
         XW = np.array([tuple(R3 @ V3(v)) for v in X])
         self.coat.set(CW, XW, a, b, fold, Tn)
+        th_ = np.angle(np.exp(1j * (self.coat.th + PI / 2)))                       # 0 in front
+        ft = np.clip(np.cos(th_), 0, 1)
+        lap = np.clip((u - d[5] - 0.02) / max(1e-6, d[7] - d[5]), 0, 1)
+        lap, hem = lap * lap * (3 - 2 * lap), np.clip((u - d[7]) / max(1e-6, 1 - d[7]), 0, 1)
+        sag = fwd * lap[:, None] * (0.060 * np.exp(-(np.sin(th_) / 0.34) ** 2) * ft ** 0.5 + 0.020 * np.sin(9 * th_ + 5 * u[:, None]) * ft * (0.4 + hem[:, None]))[...]
+        slit = hem[:, None] ** 1.6 * np.exp(-(np.abs(th_ + 0.02) / (0.05 + 0.11 * hem[:, None])) ** 2.5) * (0.05 + 0.13 * fwd)      # the coat falls open below the last button
+        wave = hem[:, None] * (0.016 * np.sin(3 * th_ + 0.8) + 0.010 * np.sin(5 * th_ + 2.0)) * (0.5 + fwd)
+        self.coat.V += self.coat.Y[:, None] * sag[..., None] + Tn[:, None] * (wave - slit)[..., None]
         G, GR = np.concatenate([q[0] for q in legs]), np.concatenate([q[1] for q in legs]) + 0.022    # no knee ever comes through
         j0 = int(n * 0.45)
         for _ in range(3):
@@ -1142,7 +1152,7 @@ class Visitor:
         # ------- neck, collar, head
         ax = (c3 - c2).normalized()
         base = c2 + rr(lean + curl) @ up * 0.045
-        self.neck.set(*[np.array([tuple(L_(base.lerp(c3 + ax * 0.02, q))) for q in np.linspace(-0.2, 1, 10)]), np.array([tuple(R3 @ sx)] * 10)], np.full(10, 0.058), np.full(10, 0.054))
+        self.neck.set(*[np.array([tuple(L_(base.lerp(c3 - ax * 0.024, q))) for q in np.linspace(-0.2, 1, 10)]), np.array([tuple(R3 @ sx)] * 10)], np.full(10, 0.058), np.full(10, 0.054))
         Q_ = ((0.00, 0.150), (0.030, 0.118), (0.065, 0.104), (0.100, 0.110), (0.112, 0.121), (0.098, 0.140), (0.060, 0.158), (0.020, 0.172))
         v_ = np.linspace(0, 1, 14)
         hh, rd = np.interp(v_, np.linspace(0, 1, 8), [q[0] for q in Q_]) * collar, np.interp(v_, np.linspace(0, 1, 8), [q[1] for q in Q_])

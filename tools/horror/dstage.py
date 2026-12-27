@@ -304,6 +304,8 @@ def _init(ep, fd, tmp):
     nstage._finish_init(dict(ep, slug=ep["slug"]), fd, tmp)
     g = nstage.G
     g["st"], g["T"] = Stage(ep), Clock(ep)
+    for w in g["T"].words if ep.get("colon") else ():           # colon=True: a caption always ends at a colon
+        w["cut"] = w["w"].endswith(":")
     g["caps"] = nstage._chunks(g["T"].words)
     g["tape"] = Tape(g["post"].W, g["post"].H)
     g["cache"] = {}

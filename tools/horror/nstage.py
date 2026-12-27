@@ -324,7 +324,7 @@ def _chunks(words, maxw=4):
     for i, w in enumerate(words):
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
-        if len(cur) >= maxw or w["w"][-1] in ".,?!\u2026" or (nxt and nxt["s"] - w["e"] > 0.4) or (nxt and w["w"][-1] == ":" and nxt.get("id") != w.get("id")) or nxt is None:
+        if len(cur) >= maxw or (w["w"][-1] in ".,?!\u2026" and w["w"] not in ("Mr.", "Mrs.")) or (nxt and nxt["s"] - w["e"] > 0.4) or (nxt and w["w"][-1] == ":" and (w.get("cut") or nxt.get("id") != w.get("id"))) or nxt is None:
             out.append({"text": " ".join(x["w"] for x in cur).replace("...", "\u2026"), "s": cur[0]["s"],
                         "e": cur[-1]["e"]})
             cur = []
