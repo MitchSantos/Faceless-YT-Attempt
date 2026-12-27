@@ -393,11 +393,11 @@ def animate(st, f):
             H_ = M.hold_(h.h, p, a, bk.M.to_3x3() @ V3((-sd * 0.30, 0.70, -0.55)), sd > 0)
             h.place(H_, L_(sd * 0.235, -0.36, 0.06), CM @ V3((sd * 0.75, -0.55, 0.1)), 0.34)
 
-    def lad(face, raise_=0.0, gone=0.0, z=0.6, lean=0.03, turn=-0.35):
+    def lad(face, raise_=0.0, gone=0.0, z=0.6, lean=0.03, turn=-0.35, beam=1.0, e=120.0):
         """The boy beside the path, and his bike with the flat tire and the lamp that burns."""
         X_ = px(LY)
         q = need("his")
-        q.set(tr((X_ + 1.98, LY + 0.02, 0.0)) @ rot(PI - 0.38, 4, "Z"), 0.0, -0.25, 1.0, cam, kick=True, e=120.0, glow=0.55)
+        q.set(tr((X_ + 1.98, LY + 0.02, 0.0)) @ rot(PI - 0.38, 4, "Z"), 0.0, -0.25, 1.0, cam, kick=True, e=e, glow=0.55, beam=beam)
         a = need("lad")
         A = tr((X_ + 1.32, LY + 0.12, 0)) @ rot(turn, 4, "Z")
         p, dr = q.hand(1 if (q.hand(1)[0] - A.translation).length < (q.hand(-1)[0] - A.translation).length else -1)
@@ -457,7 +457,7 @@ def animate(st, f):
             c = me.eye
             fill(st, 0, B_(-1.5, 1.7, 1.9), c, 0.6, 15 if w != "after" else 30, pale), fill(st, 1, B_(1.3, -1.2, 2.3), c, 0.5, 18, ice), fill(st, 2, bk.eye + V3((0, 0.05, 0.12)), c, 0.25, 1.3 * lamp, warm)
         if w in ("stopw", "pass"):
-            a, q = lad(dict(lids=blink, smile=0.45, gaze=(4, 0)), raise_=0.0 if w == "stopw" else ease(s, 0.2, 0.7), turn=-0.35 if w == "stopw" else PI - 0.5)
+            a, q = lad(dict(lids=blink, smile=0.45, gaze=(4, 0)), raise_=0.0 if w == "stopw" else ease(s, 0.2, 0.7), turn=-0.35 if w == "stopw" else PI - 0.5, **(dict(beam=0.0, e=26.0) if w == "stopw" else {}))     # his beam must not look like mine
             st.hero = me.eye.copy()
             if w == "stopw":
                 fill(st, 3, q.eye, me.eye, 0.25, 7.0, ice)
