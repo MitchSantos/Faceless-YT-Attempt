@@ -1224,6 +1224,11 @@ def animate(st, f):
 
 def movers(st):
     """Who may not go through whom."""
+    import bpy
+    for k in st.make:                                           # everything has to be there before the test looks round
+        if k not in st.got:
+            st.got[k] = st.make[k]()
+    bpy.context.view_layer.update()
     q, G_ = st.got, {}
     mesh = lambda L: [o for o in L if o.type == "MESH"]    # noqa: E731
     fam = lambda o: _fam(o)    # noqa: E731

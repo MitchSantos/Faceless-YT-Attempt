@@ -217,8 +217,11 @@ def animate(st, f):
     F = lambda k, p, q, size, e, col=(1, 1, 1): fill(st, k, p, q, size, e, col)    # noqa: E731
     away = dict(house=lambda q: q.set(), cots=lambda q: [c.set(True, 1.0, 0.0) for c in q], tel=lambda q: q.set(), tel2=lambda q: q.set(), clock=lambda q: q.set(), stand=lambda q: q.set(), me=lambda q: q.hide(), sis=lambda q: q.hide(), bro=lambda q: q.hide(),
                 dad=lambda q: q.hide(), mum=lambda q: q.hide(), mugs=lambda q: [setattr(c, "matrix_world", M.FAR) for c in q], tracks=lambda q: q.set(), torch=lambda q: q.set(), snow=lambda q: q.set(), steam=lambda q: q.hide(), puddle=lambda q: q.set())
+    for k in ("house", "cots", "stand"):                        # the furniture is always there, whichever machine draws the picture
+        need(k)
     for k, q in st.got.items():
         away[k](q)
+    st.got["house"].bowl.matrix_world = tr((-0.62, 2.24, 0.402))
     for q in st.area:
         q.data.energy, q.visible_glossy = 0.0, False
     blink = lambda s=0.0: max(0.0, 1 - abs(((t + s) % 3.3) - 1.6) / 0.085)    # noqa: E731
