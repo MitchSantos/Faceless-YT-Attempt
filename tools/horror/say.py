@@ -90,6 +90,11 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "pip97": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.34, similarity_boost=0.8, style=0.45, speed=0.86)),   # EP97: as tall as a boot, very brave, scared stiff
     "pod97": ("EXAVITQu4vr4xnSDxMaL", dict(stability=0.32, similarity_boost=0.8, style=0.60, speed=0.98)),   # EP97: his whole village, very proud
     "dad97": ("cjVigY5qzO86Huf0OWal", dict(stability=0.34, similarity_boost=0.8, style=0.55, speed=0.94)),   # EP97: Dad, in his pajamas, across the lawn
+    "drv98": ("nPczCjzI2devNBz1zQrb", dict(stability=0.50, similarity_boost=0.8, style=0.30, speed=0.88)),   # EP98: he has driven the last bus for forty years, and he is very tired and very kind
+    "nob98": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.36, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP98: nobody
+    "slp98": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.34, similarity_boost=0.8, style=0.45, speed=0.86)),   # EP98: an old lady who has just woken up
+    "slp98b": ("SOYHLrjzK2X1ezoPC6cr", dict(stability=0.34, similarity_boost=0.8, style=0.55, speed=0.94)),  # EP98: a man who had a sandwich in 1987
+    "slp98c": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.36, similarity_boost=0.8, style=0.50, speed=0.90)),  # EP98: a man with a very big telephone
     "wap93b": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.50, similarity_boost=0.8, style=0.30, speed=0.84)),  # EP93: the same gentleman, as tall as the church
     "unc92": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.56, similarity_boost=0.8, style=0.16, speed=0.84)),  # EP92: my uncle, who has drummed for this street for thirty years and does not raise his voice
     "coach": ("CwhRBWXzGAHq8TQ4Fs17", dict(stability=0.45, similarity_boost=0.8, style=0.30, speed=0.92)),   # EP69: skating coach, a thermos, no doubts
@@ -249,6 +254,11 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "pip97": "asetrate=44100*1.40,aresample=44100,atempo=0.82,highpass=f=280,treble=g=2:f=4600,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
     "pod97": "asetrate=44100*1.42,aresample=44100,atempo=0.84,highpass=f=300,chorus=0.7:0.85:23|41|59:0.45|0.38|0.30:0.5|0.4|0.6:2.2|1.7|1.3,treble=g=2:f=4600,aecho=0.85:0.3:37|83:0.18|0.12,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
     "dad97": "highpass=f=80,bass=g=2:f=140,aecho=0.85:0.45:95|210|380:0.22|0.15|0.09,acompressor=threshold=0.1:ratio=3,volume=2.2,alimiter=limit=0.8:level=0",
+    "drv98": "highpass=f=85,bass=g=2:f=140,aecho=0.9:0.22:13|29:0.12|0.07,acompressor=threshold=0.1:ratio=3,volume=4.3,alimiter=limit=0.8:level=0",
+    "nob98": "highpass=f=220,treble=g=3:f=4200,chorus=0.8:0.6:29|47:0.25|0.18:0.4|0.3:1.6|1.2,aecho=0.85:0.5:61|127:0.25|0.16,acompressor=threshold=0.1:ratio=3,volume=2.0,alimiter=limit=0.8:level=0",
+    "slp98": "highpass=f=140,aecho=0.9:0.3:23|47:0.16|0.10,acompressor=threshold=0.1:ratio=3,volume=3.9,alimiter=limit=0.8:level=0",
+    "slp98b": "highpass=f=110,aecho=0.9:0.32:31|59:0.18|0.11,acompressor=threshold=0.1:ratio=3,volume=2.8,alimiter=limit=0.8:level=0",
+    "slp98c": "highpass=f=100,aecho=0.85:0.4:95|210:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=3.4,alimiter=limit=0.8:level=0",
     "wap93b": "asetrate=44100*0.68,aresample=44100,atempo=1.32,highpass=f=48,bass=g=5:f=120,aecho=0.9:0.45:110|260|470:0.30|0.20|0.12,acompressor=threshold=0.1:ratio=3,volume=4.6,alimiter=limit=0.8:level=0",
     "unc92": "highpass=f=80,bass=g=1.5:f=150,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.18:19|41:0.09|0.05,volume=4.6,alimiter=limit=0.8:level=0",
     "walt90": "highpass=f=80,bass=g=2:f=140,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.22:17|37:0.10|0.06,volume=2.8,alimiter=limit=0.8:level=0",

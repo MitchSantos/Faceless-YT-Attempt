@@ -885,6 +885,60 @@ def boots(p, m, key, high=0.27, k=1.0):
     MC.boots(p, m, key, high)
 
 
+def roundstripes(name, cols, n, bump=0.4, wob=0.05):
+    """n pairs of stripes that run down a sleeve, a leg or a jacket, counted round its own axis: no broad patch at the side. The way each point looks from that axis is in the attribute "round"."""
+    m = D.mat(name, cols[0], 0.95, tuple(q * 0.8 for q in cols[0]), 160, bump)
+    nt = m.node_tree
+    N, ln, p = nt.nodes.new, nt.links.new, nt.nodes["Principled BSDF"]
+    ab, tc, sp, no = N("ShaderNodeAttribute"), N("ShaderNodeTexCoord"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeTexNoise")
+    ab.attribute_name = "round"
+    at, mu, ad, fr, rp = N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeValToRGB")
+    at.operation, mu.operation, ad.operation, fr.operation = "ARCTAN2", "MULTIPLY", "MULTIPLY_ADD", "FRACT"
+    ln(ab.outputs["Vector"], sp.inputs[0]), ln(tc.outputs["Object"], no.inputs["Vector"])
+    no.inputs["Scale"].default_value = 14.0
+    ln(sp.outputs["X"], at.inputs[0]), ln(sp.outputs["Y"], at.inputs[1])
+    ln(at.outputs[0], mu.inputs[0])
+    mu.inputs[1].default_value = n / (2 * PI)
+    ln(no.outputs["Fac"], ad.inputs[0]), ln(mu.outputs[0], ad.inputs[2])
+    ad.inputs[1].default_value = wob
+    ln(ad.outputs[0], fr.inputs[0]), ln(fr.outputs[0], rp.inputs[0])
+    rp.color_ramp.interpolation = "CONSTANT"
+    e = rp.color_ramp.elements
+    e[0].position, e[0].color, e[1].position, e[1].color = 0.0, (*cols[0], 1), 0.5, (*cols[1], 1)
+    ln(rp.outputs[0], p.inputs["Base Color"])
+    return m
+
+
+def wrapped(objs, keys, cols, period, tubes=(), tube=0.044):
+    """Every sleeve, leg and jacket among objs whose cloth is one of keys (material names) gets stripes round its own axis. tubes: sleeves that are laid anew for every picture (vitrine.Tube), about that thick."""
+    got = {}
+    laid = {q.o.name: q for q in tubes}
+    for o in objs:
+        if o.type != "MESH" or not o.data.materials or o.data.materials[0] is None or o.data.materials[0].name not in keys:
+            continue
+        if o.name in laid:
+            q = laid[o.name]
+            a, rr = 2 * PI * np.tile(np.arange(q.k), q.n) / q.k, tube
+            W = np.stack([np.cos(a), np.sin(a), 0 * a], 1)
+        else:
+            P = np.empty(3 * len(o.data.vertices), np.float32)
+            o.data.vertices.foreach_get("co", P)
+            P = P.reshape(-1, 3)
+            lo, hi = P.min(0), P.max(0)
+            c, r = (lo + hi) / 2, (hi - lo) / 2
+            rr = (r[0] + r[1]) / 2
+            if r[2] < 0.8 * rr:
+                continue                                        # a collar, a cuff: left as it is
+            W = P - c
+            W[:, 2] = 0
+        o.data.attributes.new("round", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", _uni(W).astype(np.float32).ravel())
+        n = max(5, round(2 * PI * rr / period))
+        nm = keys[0] + "_r%d" % n
+        if nm not in got:
+            got[nm] = roundstripes(nm, cols, n)
+        o.data.materials[0] = got[nm]
+
+
 def me_(m):
     """The one who planted the beans: seven, dusty red striped pyjamas, blue rubber boots."""
     real = VI.VA.Head
@@ -898,6 +952,7 @@ def me_(m):
     for i in range(4):
         SA.BY_ball("pip_bt", 0.0085, m["hc_white"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
     MC.boots(p, m, "hc_boot", 0.30)
+    wrapped(p.objs(), ("hc_pyj",), ((0.300, 0.072, 0.070), (0.500, 0.450, 0.430)), 0.036, p.sl)
     return p
 
 
@@ -907,6 +962,7 @@ def dad_(m):
     BA.nohat(p)
     TG.manhair(p, m, "hc_hair", 4, 1, low=0.20)
     TK.fullbeard(p, m, "hc_hair", 5, 6400)
+    wrapped(p.objs(), ("hc_dpyj", "hc_dpyjl"), ((0.070, 0.090, 0.230), (0.470, 0.480, 0.540)), 0.040)
     return p
 
 
