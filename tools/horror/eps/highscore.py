@@ -459,8 +459,8 @@ def animate(st, f):
         nd = dict(lids=0.86 - 0.86 * blink(0.9) * (up < 0.1), smile=0.22, nod=0.40 - 0.38 * up, yaw=0.0, gaze=(0, -0.25 * (1 - up)))
         g["man"].pose(MG, nd, None, hands=hh, lean=0.03, hint=(0.80, 0.25, -0.55))
         if w == "writes":
-            F(0, (0.6, -1.5, 2.0), (-0.95, -3.4, 1.3), 0.8, 17, PALE)
-            F(1, (-2.2, -2.4, 2.1), (-0.95, -3.3, 1.4), 0.7, 22, PINK)
+            F(0, (0.6, -1.5, 2.0), (-0.95, -3.4, 1.3), 0.8, 9, PALE)
+            F(1, (-2.2, -2.4, 2.1), (-0.95, -3.3, 1.4), 0.7, 14, PINK)
             hero, wide = Mg @ V3((0.0, -0.20, 1.40)), 0.6
         else:
             X = Mg @ V3((0.03, -0.330, 1.130))
@@ -505,11 +505,11 @@ def animate(st, f):
         j = BI.talk(st.says["w1"], t) if w == "morning" and t > T("about2") - 0.55 else 0.0
         kid(me, *ME, 0.0, hands=hh, signs=sg, hint=(0.60, 0.30, -0.70), nod=0.10 * (w != "morning") + 0.10 * q * (w == "morning"), blank=w == "morning", face=dict(jaw=j, gaze=(0, -0.10 * q)))
         if d:
-            st.sun.data.energy, st.sun.data.angle, st.sun.data.color = 11.0, 0.012, (1.0, 0.74, 0.44)      # it comes in at the street door, along the floor
+            st.sun.data.energy, st.sun.data.angle, st.sun.data.color = 6.0, 0.012, (1.0, 0.74, 0.44)      # it comes in at the street door, along the floor
             st.sun.matrix_world = V3((0.05, -1.0, -0.112)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
-            F(0, (0.3, -3.3, 2.80), (-0.1, -6.6, 1.2), 1.0, 480, DAY)
+            F(0, (0.3, -3.3, 2.80), (-0.1, -6.6, 1.2), 1.0, 230, DAY)
             F(1, (2.2, GY + 2.0, 2.2), (0.0, GY + 0.6, 1.1), 1.2, 8, (0.80, 0.88, 1.0))
-            F(2, (2.5, -4.3, 2.5), (0.6, -6.6, 1.3), 0.8, 260, DAY)
+            F(2, (2.5, -4.3, 2.5), (0.6, -6.6, 1.3), 0.8, 120, DAY)
         else:
             F(0, (1.9, GY + 1.9, 2.2), (0.0, GY + 0.7, 1.1), 0.8, 20 if w != "press" else 9, PALE)
             F(1, (-1.5, GY + 2.4, 2.2), (0.0, GY + 0.8, 1.2), 0.8, 26, PINK)
@@ -703,7 +703,7 @@ def movers(st):
     return dict(me=mesh(q["me"].objs()), ka=mesh(q["ka"].objs()), kb=mesh(q["kb"].objs()), kc=mesh(q["kc"].objs()), man=list({o.name: o for o in man}.values()), arm=mesh(M.fam(q["arm"].h.root)) + [q["arm"].o],
                 game=mesh(q["game"].p)), ("fill", "ar_front", "ar_screen", "ar_coin", "ar_pg", "ar_cable", "ar_pn", "ar_pt", "ar_pe")
 
-CAPS, RIDE = [], []
+CAPS, RIDE = [("5.10", "6.80", 1690)], []
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="PRESS START", b="WALK AWAY", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU DO?", a="PULL THE PLUG", b="TURN AROUND", wrong="a", rewind="rw2", again="f1-0.10")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]

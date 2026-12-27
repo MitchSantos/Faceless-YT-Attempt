@@ -20,6 +20,7 @@ import eire as E
 import gott as GT
 import gumnut as GN
 import hag as H
+import haricot as HC
 import marche as MC
 import murmur as MU
 import salar as SA
@@ -135,6 +136,7 @@ def mats():
     m["gm_quilt"] = BC.patch("gm_quilt", ((0.105, 0.195, 0.270), (0.500, 0.470, 0.390), (0.190, 0.300, 0.250), (0.460, 0.330, 0.105), (0.060, 0.110, 0.190)))
     m["gm_treadx"], m["gm_run"] = U._wood("gm_treadx", (0.260, 0.160, 0.088), (0.160, 0.094, 0.050), "x", 4.0, 0.25), VD.stripes("gm_run", ((0.080, 0.150, 0.190), (0.080, 0.150, 0.190), (0.360, 0.320, 0.230)), 0.17, "X", 0.4, 0.002, "Object")
     m["gm_plast"] = n("gm_plast", (0.340, 0.330, 0.300), 0.95, (0.300, 0.292, 0.266), 5, 0.12)
+    m["gm_kwl"], m["gm_kcp"] = n("gm_kwl", (0.560, 0.440, 0.230), 0.9, (0.520, 0.405, 0.210), 4, 0.05), n("gm_kcp", (0.170, 0.300, 0.340), 0.5, (0.150, 0.272, 0.310), 6, 0.05)
     m["gm_night"], q = V.emit("gm_night", (0.10, 0.17, 0.34), 0.5)
     m["_night"] = q.inputs["Emission Strength"]
     m["gm_moon"], q = V.emit("gm_moon", (0.94, 0.95, 0.86), 3.0)
@@ -294,14 +296,14 @@ class Gamp:
 
 
 # ---------------------------------------------------------------- he
-LONG = ((1.312, 0.052, 0.050), (1.292, 0.078, 0.068), (1.262, 0.112, 0.088), (1.205, 0.136, 0.104), (1.120, 0.140, 0.112), (0.980, 0.128, 0.108), (0.840, 0.112, 0.098), (0.800, 0.108, 0.095), (0.700, 0.124, 0.108), (0.500, 0.146, 0.128), (0.300, 0.162, 0.142), (0.110, 0.172, 0.152))
+LONG = ((1.312, 0.052, 0.050), (1.292, 0.078, 0.068), (1.270, 0.128, 0.092), (1.235, 0.156, 0.104), (1.180, 0.162, 0.112), (1.080, 0.150, 0.114), (0.980, 0.132, 0.108), (0.840, 0.112, 0.098), (0.800, 0.108, 0.095), (0.700, 0.124, 0.108), (0.500, 0.146, 0.128), (0.300, 0.162, 0.142), (0.110, 0.172, 0.152))
 
 
 def him_(m):
     """He is rolled up like an umbrella. His eyes are always shut."""
-    k = 0.92
+    k = 0.74
     p = VI._kid(m, "umb", k, "gm_sk", "gm_sk", "gm_nl", "bz_iris", "bz_grey", "gm_coat", "gm_sock", "gm_coat", False)
-    VI._dress(p, m, "gm_coat", LONG, "gm_coatd", 0.0, 0.0, 0.86)
+    VI._dress(p, m, "gm_coat", LONG, "gm_coatd", 0.0, 0.0, 0.80)
     g = p.g.root
     for o in list(fam(g)):
         if o.name.startswith("umb_coat"):
@@ -331,15 +333,24 @@ def him_(m):
         if q.name in bpy.data.objects:
             bpy.data.objects.remove(q)
     p.h.hair = []
-    BZL.cap(m, p, "gm_coat", None, "umb_cap")                   # a tight cap that ends the way an umbrella ends
-    e = p.top = H.empty("umb_top", p.h.head)
-    e.location = (0, 0.012, 0.100)
-    rows = []
-    for u in np.linspace(0, 1, 40):
-        r = 0.066 * (1 - u) ** 1.35 + 0.0085
-        rows.append([(r * (1 + 0.16 * ((6 * i / 96 + 1.5 * u) % 1.0) ** 1.6 * (1 - u)) * C(2 * PI * i / 96), r * (1 + 0.16 * ((6 * i / 96 + 1.5 * u) % 1.0) ** 1.6 * (1 - u)) * S(2 * PI * i / 96), 0.155 * u) for i in range(96)])
-    D.loft("umb_cone", rows, m["gm_coat"], e, cap=False)
-    lathe("umb_fer", [(0.0001, 0.215), (0.0042, 0.212), (0.0060, 0.190), (0.0095, 0.150), (0.0001, 0.148)], m["gm_steel"], e, (0, 0, 0), 24)
+    e = p.top = H.empty("umb_top", p.h.head)                     # the silk goes on over his ears and ends the way an umbrella ends
+    Z_, A_, B_, Y_ = (-0.110, -0.080, -0.030, 0.020, 0.060, 0.095, 0.125, 0.150, 0.180, 0.230, 0.300, 0.370, 0.400), (0.076, 0.088, 0.101, 0.106, 0.103, 0.090, 0.071, 0.053, 0.037, 0.0235, 0.0150, 0.0092, 0.0085), (0.086, 0.100, 0.112, 0.116, 0.113, 0.101, 0.080, 0.059, 0.041, 0.0245, 0.0152, 0.0092, 0.0085), (0.022, 0.020, 0.018, 0.017, 0.016, 0.014, 0.013, 0.012, 0.012, 0.012, 0.012, 0.012, 0.012)
+    rows, n = [], 192
+    for u in np.linspace(0, 1, 80):
+        row = []
+        for i in range(n):
+            q = 2 * PI * i / n
+            d = abs((q - 1.5 * PI + PI) % (2 * PI) - PI) / 1.02                       # 0 at the front
+            lo = -0.105 + 0.176 * math.sqrt(max(0.0, 1 - d * d)) ** 0.9               # it leaves the face free
+            z = lo + (0.400 - lo) * u
+            a, b, yo = (np.interp(z, Z_, w) for w in (A_, B_, Y_))
+            f = (8 * q / (2 * PI) + 2.6 * (0.4 - z)) % 1.0
+            w = 1 + (0.085 * f ** 1.7 - 0.020) * min(1.0, u * 9) * min(1.0, (1 - u) * 6)
+            row.append((a * w * C(q), yo + b * w * S(q), z))
+        rows.append(row)
+    D.loft("umb_cap", rows, m["gm_coat"], e, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.005
+    E.tubes("umb_hem", [rows[0] + rows[0][:1]], 0.0036, m["gm_red"], e, 10)
+    lathe("umb_fer", [(0.0001, 0.475), (0.0040, 0.472), (0.0058, 0.450), (0.0098, 0.398), (0.0110, 0.385), (0.0001, 0.384)], m["gm_steel"], e, (0, 0.012, 0), 24)
     return p
 
 
@@ -352,7 +363,7 @@ class Socks:
             e = H.empty("gm_ft")
             P = [V3((0, 0.010, 0.300)), V3((0, 0.012, 0.200)), V3((0, 0.010, 0.110)), V3((0, 0.002, 0.056)), V3((0, -0.040, 0.034)), V3((0, -0.095, 0.027)), V3((0, -0.150, 0.022)), V3((0, -0.186, 0.019))]
             R = ((0.046, 0.046), (0.040, 0.040), (0.036, 0.038), (0.040, 0.046), (0.042, 0.036), (0.044, 0.028), (0.040, 0.022), (0.018, 0.012))
-            c, n = SA.catmull(P, 70), 70
+            c, n = [V3(q) for q in SA.catmull(P, 70)], 70
             rows = []
             for j in range(n):
                 d = (c[min(j + 1, n - 1)] - c[max(j - 1, 0)]).normalized()
@@ -498,13 +509,20 @@ class Cal:
         bx("gm_calb", (0, 0.010, 0.0), (0.30, 0.012, 0.36), m["gm_beam"], e, 0.006)
         bx("gm_calp", (0, -0.006, -0.020), (0.25, 0.022, 0.26), m["gm_cal"], e, 0.002)
         bx("gm_calt", (0, -0.008, 0.125), (0.26, 0.028, 0.034), m["gm_pyjd"], e, 0.004)
-        self.t = [K.text("gm_calx", w, 0.066, m["gm_ink"], (0, -0.0182, 0.030), (PI / 2, 0, 0), e, 0.0006) for w in ("MON", "FRI")] 
-        self.leaf = VI.VD.X if False else None
+        self.t = [K.text("gm_calx", w, 0.066, m["gm_ink"], (0, -0.0182, 0.030), (PI / 2, 0, 0), e, 0.0006) for w in ("MON", "TUE", "WED", "THU", "FRI")]
+        self.leaf = [bx("gm_leafp", (0, 0, 0), (0.25, 0.0012, 0.26), m["gm_cal"], None, 0.0) for _ in range(4)]      # the days that went by
         self.k = [E.tubes("gm_calq", [[(x - 0.075, -0.0185, z) for x in np.linspace(0, 0.15, 6)] for z in (-0.045, -0.075, -0.105)], 0.0022, m["gm_pyjd"], e, 6)]
         self.set()
 
-    def set(self, M=None, which=0):
+    def set(self, M=None, which=0, gone=()):
+        """gone: for each leaf how long ago it was torn off (seconds, below 0: not yet)."""
         self.e.matrix_world = FAR if M is None else M
+        for i, o in enumerate(self.leaf):
+            s = gone[i] if i < len(gone) else -1
+            if M is None or s < 0 or s > 0.9:
+                o.matrix_world = FAR
+            else:
+                o.matrix_world = M @ tr((0.10 * s * (1, -0.7, 0.5, -1.1)[i] + 0.05 * S(9 * s + i), -0.030 - 0.42 * s, -0.020 + 0.34 * s - 1.9 * s * s)) @ rot(-3.4 * s, 4, "X") @ rot((0.9, -1.3, 1.1, -0.8)[i] * s * 1.6, 4, "Z")
         for i, o in enumerate(self.t):
             o.hide_render = o.hide_viewport = i != which
 
@@ -546,6 +564,7 @@ class Stairs:
 
 
 # ---------------------------------------------------------------- the kitchen
+SITY = -0.46                                                    # where one sits
 TBL = (0.0, -1.15, 0.62)                                        # the table: its middle, its height
 
 
@@ -553,7 +572,7 @@ class Kitchen(BC.Kitchen):
     """Hers from another house, with other colours, a table, a chair, a plate of peas."""
 
     def __init__(self, m):
-        super().__init__(dict(m, bi_kwall=m["gm_plast"], bi_kcup=m["gm_door"], bi_ktop=m["gm_table"]))
+        super().__init__(dict(m, bi_kwall=m["gm_kwl"], bi_kcup=m["gm_kcp"], bi_ktop=m["gm_table"]))
         old = self.e
         for o in [q for q in fam(old) if q.name.startswith(("bi_sackm", "bi_label", "bi_bowl", "bi_tub"))]:
             bpy.data.objects.remove(o)
@@ -570,7 +589,7 @@ class Kitchen(BC.Kitchen):
                 bx("gm_cl", (a * 0.155, b, t / 2), (0.030, 0.030, t), m["gm_table"], c, 0.006)
         for z in (0.52, 0.64, 0.76):
             bx("gm_cb", (0, 0.185, z), (0.30, 0.016, 0.055), m["gm_table"], c, 0.006)
-        c.location = (x, y + 0.60, 0)
+        c.location = (x, SITY, 0)
         p = self.plate = H.empty("gm_plt", e)
         lathe("gm_pl", [(0.0001, 0.004), (0.070, 0.004), (0.082, 0.010), (0.118, 0.018), (0.121, 0.021), (0.118, 0.023), (0.080, 0.015), (0.070, 0.009), (0.0001, 0.009)], m["gm_plate"], p, (0, 0, 0), 72)
         p.location = (x, y + 0.330, h)
@@ -766,32 +785,34 @@ class Day:
             bx("gm_hsl", (c[0], -0.17, c[2] - 0.60), (1.16, 0.34, 0.07), m["gm_white"], q, 0.0)
             self.sill = M @ tr((c[0] - 0.05, -0.19, c[2] - 0.565))
 
-    def set(self, on=False, sky=0.85):
+    def set(self, on=False, sky=0.85, rib=0.85, sign=0.0):
         if on != self.v:
             show(self.all, on)
             self.v = on
-        self.m["_sky"].default_value, self.m["_rib"].default_value = sky, sky
+        self.m["_sky"].default_value, self.m["_rib"].default_value = sky, rib
+        self.sign.rotation_euler.y = sign
 
 
 class Asleep:
-    """Me, as I look from down there: enormous, in the dark, asleep. set(M, breath)."""
+    """Me, as I look from in there: enormous, in the dark, asleep. set(head at, breath)."""
+    K = 95.0
 
     def __init__(self, m):
-        e = self.e = H.empty("gm_big")
-        p = self.p = me_(m, "gib")
+        p = self.p = me_(m, "gib", self.K)
         BC.legs(p, False)
-        self.pil = H.empty("gm_bp", e)
-        o = SA.BY_ball("gm_bpl", 1.0, m["bi_sheet"], self.pil, 64, 44)
-        o.scale = (0.33, 0.22, 0.075)
+        self.pil = SA.BY_ball("gm_bpl", 1.0, m["bi_sheet"], None, 64, 44)
+        self.o = [o for o in p.objs()] + [self.pil]
         self.set()
 
-    def set(self, M=None, breath=0.0):
-        self.on = M is not None
-        if M is None:
-            self.p.stand(0, 0, 0, -300)
-            self.pil.matrix_world = FAR
+    def set(self, at=None, breath=0.0):
+        p, K = self.p, self.K
+        if at is None:
+            p.stand(0, 0, 0, -900), setattr(self.pil, "matrix_world", tr((0, 0, -900)))
             return
-        self.pil.matrix_world = M @ tr((0, 0.02, -0.115))
+        a = -0.62
+        z = 1.433 * K
+        p.stand(at[0], at[1] + z * S(a), 0.0, at[2] - z * C(a) + 0.35 * breath, lean=a, nod=0.10, tilt=0.16, head=0.12, face=dict(lids=0.0, smile=0.22, jaw=0.02 + 0.03 * breath, gaze=(0, 0)))
+        self.pil.matrix_world = tr((at[0], at[1] + 11.0, at[2] - 2.0)) @ rot(0.35, 4, "X") @ Matrix.Diagonal((23.0, 6.0, 15.0, 1))
 
 
 # ---------------------------------------------------------------- the people
@@ -808,7 +829,14 @@ def me_(m, name="rib", k=0.80):
     for i in range(4):
         SA.BY_ball(name + "_bt", 0.0085, m["gm_btn"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
     SK.benchlegs(p, m, "gm_pyj")
+    HC.kneel(p, m, "gm_pyj", "gm_pyjd")
     return p
+
+
+def sleeve(m, name, s):
+    """His arm, close by."""
+    import wadi as WD
+    return WD.Sleeve(name, dict(m, boyskin=m["gm_sk"], nnail=m["gm_nl"], pyj=m["gm_coat"], pyja=m["gm_coat"], band_=m["gm_coatd"]), s)
 
 
 def eater_(m):
