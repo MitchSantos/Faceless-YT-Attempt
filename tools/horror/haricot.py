@@ -961,7 +961,7 @@ def dad_(m):
     p = BA.man(dict(m, bz_nl=m["hc_nl"], bz_grn=m["bz_iris"], bz_boot=m["hc_dboot"]), "dad97", 1.16, (0.420, 0.262, 0.172), "hc_dpyj", "hc_dpyjl", "hc_hair", "deacon", (((0.046, -0.056, -0.034), (0.0060, -0.0030, 0.0010), 0.032), ((-0.046, -0.056, -0.034), (-0.0060, -0.0030, 0.0010), 0.032), ((0.0, -0.085, 0.036), (0, -0.0035, 0.0), 0.026)), 9)
     BA.nohat(p)
     TG.manhair(p, m, "hc_hair", 4, 1, low=0.20)
-    TK.fullbeard(p, m, "hc_hair", 5, 6400)
+    TK.fullbeard(p, m, "hc_hair", 5, 6400, low=-0.160)
     wrapped(p.objs(), ("hc_dpyj", "hc_dpyjl"), ((0.070, 0.090, 0.230), (0.470, 0.480, 0.540)), 0.040)
     return p
 

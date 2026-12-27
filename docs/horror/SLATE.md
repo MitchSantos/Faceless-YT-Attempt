@@ -1360,3 +1360,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** now the last bus really is empty, there is always room for her, it is warm, it is quiet, "and I'm only going to close my eyes for a" / "The last bus is empty."
 - **Colour rule:** red is the bell button and its light, nothing else. Amber is warm and sleepy, blue is cold and awake.
 - **Comment question:** Would you have stayed awake?
+
+## 99 If Something Walks Behind You, Let It Pass. Unless It Says No (story card, decision)
+
+- **Folklore:** Betobeto-san, told in Nara and Shizuoka in Japan. Somebody walks alone at night and hears wooden shoes behind them; there is nobody. You step aside and say "Betobeto-san, after you", and the steps go past and fade away. The older accounts give it no shape at all. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Betobeto-san, https://hyakumonogatari.com/2013/09/10/betobeto-san-the-footsteps-yokai/, https://yokai.jp/en/yokai/betobeto-san, https://mythlok.com/betobeto-san/, https://godsandmonsters.info/betobeto-san/
+- **Ours:** the second one. It walks behind people too, it is very long, every one of its feet wears somebody else's shoe, and it never lets anybody go past. The wooden shoes weren't following me. They were running away.
+- **Handled with care:** an ordinary child of today on the way home from swimming, an ordinary street. No kimono, no shrine, no accents, no wise old man, no religion. Mizuki Shigeru's drawing of Betobeto-san is his and is not shown or copied: here it is only ever prints, shoes and the leaves that lie on nobody.
+- **No gore:** it wants shoes. Nobody is touched, and everybody gets their shoe back.
+- **Hook:** a child walks home through gold leaves, and beside their own steps two rows of wooden prints press themselves into the ground.
+- **Choice 1:** WHAT DO YOU DO? Run too (wrong: "And then there were three of us," and one foot is cold) / let it pass.
+- **Choice 2:** WHAT DO YOU DO? Run home (wrong: "And behind me, somebody took off their shoes." Nine of them) / run round the tree.
+- **Fair clues:** everybody on our street is missing exactly one shoe; the wooden shoes come running for the first time; the prints that follow them are never the same shoe twice.
+- **The turn:** "It only walks behind people. So I ran around the big tree. And around. And around. Until I was behind it."
+- **The end:** nobody had ever walked behind it before. We are both very polite. It walks, then it runs, right out of its shoes, and everybody on our street has two again.
+- **The loop:** "After you," I say to the wooden shoes. "No," they whisper. "There's something behind us." So we both step aside. "Because" / "If something walks behind you at night, let it pass."
+- **Colour rule:** violet is the straps of the wooden shoes, nothing else. Gold is leaves, blue is night.
+- **Comment question:** Would you have looked behind you?

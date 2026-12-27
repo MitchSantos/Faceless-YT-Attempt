@@ -923,7 +923,7 @@ def animate(st, f):
             b = ease(t, T("thought") + 1.15, T("thought") + 1.5)
             scr = 0.010 * S(13 * t)
             if q > 0.02:                                        # he scratches his beard
-                h0 = M._hold(AT(hx.x, hx.y, a_, z0, da.k), da.k, (0.080 + scr, -0.215, 1.330 + scr), (-0.42, 0.30, 0.86), (-0.35, 0.90, -0.30))
+                h0 = M._hold(AT(hx.x, hx.y, a_, z0, da.k), da.k, (0.080 + scr, -0.215, 1.330 + scr), (-0.40, 0.02, 0.91), (-0.28, 0.94, -0.14))
                 p = H_[1].translation.lerp(h0.translation, q) + P(0.10 * S(PI * q), -0.10 * S(PI * q), 0)
                 R = H_[1].to_quaternion().slerp(h0.to_quaternion(), q).to_matrix().to_4x4()
                 H_[1] = tr(p) @ R
@@ -933,7 +933,8 @@ def animate(st, f):
             g = ease(t, T("axe2") + 0.02, T("axe2") + 0.16)
             d = ease(t, T("axe2") + 0.55, T("axe2") + 0.80)
             face = dict(nod=-0.15 + 0.55 * d, lids=1.0 + 0.32 * g, smile=-0.05 - 0.25 * g, jaw=0.10 + 0.25 * g, gaze=(0, -4 - 6 * d))
-        dad(AT(hx.x, hx.y, a_, z0), face, tuple(H_), tuple(curl), hint=(0.90, 0.15, -0.35), feet=((-0.08, -0.12, 0.14, 0.3), (0.08, -0.12, 0.10, 0.3)), knees=(0.5, 0.5))
+        dn = ease(t, T("thought") - 0.25, T("thought") + 0.15) if w == "think" else 0.0        # the elbow goes down while he thinks
+        dad(AT(hx.x, hx.y, a_, z0), face, tuple(H_), tuple(curl), hint=(0.90 - 0.45 * dn, 0.15 - 0.05 * dn, -0.35 - 0.55 * dn), feet=((-0.08, -0.12, 0.14, 0.3), (0.08, -0.12, 0.10, 0.3)), knees=(0.5, 0.5))
         F(0, tuple(cam + P(0.10, -0.05, 0.45)), (0.1, 0.2, -3.8), 0.4, 9, COLD)
         PT(2, (0.10, -0.42, -6.6), 60, (0.84, 1.0, 0.50), 0.2)
         PT(1, (-0.45, -0.30, -3.2), 7, (1.0, 0.82, 0.55), 0.15)

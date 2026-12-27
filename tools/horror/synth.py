@@ -15973,11 +15973,480 @@ NOROOMSET98 = dict(tune98=(tune98, 0.80), low98=(low98, 0.80), ride98=(ride98, 0
                    tel98=(tel98, 0.65), turn98=(turn98, 0.65), hop98=(hop98, 0.75), creep98=(creep98, 0.75), feel98=(feel98, 0.60))
 
 
+# ---------------------------------------------------------------- EP99: betobeto-san, and what it runs away from
+Q99 = 0.476                                                     # one wooden step
+# (beat, length, midi): eight bars of four, somebody walks home and somebody walks behind
+TUNE99 = [(0, 1, 62), (1, 1, 65), (2, 1, 69), (3, 1, 67), (4.5, 0.5, 65), (5, 1, 64), (6, 2, 62), (8, 1, 62), (9, 1, 65), (10, 1, 69), (11, 1, 72), (12.5, 0.5, 71), (13, 1, 69), (14, 2, 67),
+          (16, 1, 70), (17, 1, 69), (18, 1, 67), (19, 1, 65), (20.5, 0.5, 67), (21, 1, 69), (22, 2, 64), (24, 1, 65), (25, 1, 64), (26, 1, 62), (27, 1, 61), (28.5, 0.5, 64), (29, 1, 57), (30, 2, 62)]
+BASS99 = [(38, 45), (38, 43), (38, 45), (36, 43), (34, 41), (38, 45), (33, 40), (38, 45)]
+
+
+def _mar99(midi, secs, force, seed):
+    """A marimba, played with yarn: a dark bar over a tube of air."""
+    f = 440 * 2 ** ((midi - 69) / 12)
+    t = np.arange(int(SR * secs)) / SR
+    r = np.random.default_rng(seed)
+    d = 2.6 + f / 210
+    x = np.sin(2 * PI * f * t) * np.exp(-t * d) + 0.24 * np.sin(2 * PI * 3.98 * f * t + 0.4) * np.exp(-t * d * 5.5) + 0.06 * np.sin(2 * PI * 9.6 * f * t) * np.exp(-t * 60) * (f * 9.6 < 15000)
+    x += 0.10 * band(r.normal(size=len(t)), 180, 1300) * np.exp(-t * 85)
+    return force * x * np.minimum(1, t / 0.002) * np.clip((secs - t) / 0.12, 0, 1)
+
+
+def _geta99(r, force=1.0, side=0, road=1.0):
+    """A wooden shoe: two teeth come down one after the other, the board above them rings. road: how much of the asphalt is still under the leaves."""
+    hz = (1.0, 0.79)[side % 2] * r.uniform(0.985, 1.015)
+    x = np.zeros(int(SR * 0.62))
+    b = modes([(452 * hz, 1.0, 24), (1010 * hz, 0.62, 34), (1705 * hz, 0.34, 48), (2890 * hz, 0.16, 70), (188 * hz, 0.5, 30)], 0.42, force, 0.35, int(r.integers(1 << 30)))
+    put(x, b, 0.0, 0.62 * road), put(x, b, 0.052 + 0.006 * r.random(), 1.0 * road)
+    n = int(SR * 0.10)
+    put(x, band(r.normal(size=n), 700, 4200) * np.sin(PI * np.arange(n) / n) ** 2, 0.07, 0.22 * force)      # it scrapes a little
+    return x
+
+
+def _fallen99(r, secs, force=1.0, wet=0.35):
+    """A foot goes into dry fan leaves: a soft crush, then they slide back."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 1.9 * band(r.normal(size=n), 900, 5200) * np.minimum(1, t / 0.018) * np.exp(-t / 0.075) + 0.55 * band(r.normal(size=n), 2600, 9000) * np.minimum(1, t / 0.05) * np.exp(-t / 0.17)
+    for _ in range(int(16 * force) + 4):
+        k = int(SR * r.uniform(0.002, 0.008))
+        put(x, band(r.normal(size=max(k, 64)), 1800, 9000)[:k] * np.exp(-np.arange(k) / (0.3 * k)), min(secs - 0.02, r.exponential(0.09)), r.uniform(0.5, 2.2))
+    return force * (x + wet * 2.2 * band(r.normal(size=n), 60, 220) * np.exp(-t / 0.05))
+
+
+def tune99(secs=15.6):
+    """Eight bars of 1.904 s from 0.02: marimba, a plucked bass, and the wooden shoes themselves for a drum."""
+    n = int(SR * secs)
+    x, z = np.zeros(n + 6 * SR), np.zeros(n + 6 * SR)
+    r = np.random.default_rng(22800)
+    for i, (a, d, k) in enumerate(TUNE99):
+        put(x, _mar99(k, 1.1 + 0.4 * d, 0.95, 22801 + i), 0.02 + a * Q99 + r.uniform(0, 0.008), 0.44)
+        if d == 2:
+            put(x, _mar99(k + 12, 1.2, 0.5, 22850 + i), 0.02 + (a + 1) * Q99, 0.15)
+    for i, (a, b) in enumerate(BASS99):
+        for q, k, g in ((0, a, 1.0), (2, b, 0.8), (3.5, a, 0.45)):
+            put(z, _pluck98(k, 0.95, 0.9, 22880 + 3 * i + int(q)), 0.02 + (4 * i + q) * Q99, 0.50 * g)
+        for q in range(4):
+            put(z, _geta99(r, 0.5, q), 0.02 + (4 * i + q) * Q99, 0.15 if q % 2 == 0 else 0.11)
+    return room(x[:n] + z[:n], 1.2, 5200, 0.26, 22920)[:n]
+
+
+def low99(secs=15.6):
+    """The same way home, but there is one more: low bars, a bow, and steps that don't fit. Bars of 3.808 s."""
+    n = int(SR * secs)
+    x = np.zeros(n + 8 * SR)
+    r = np.random.default_rng(22930)
+    for i, c in enumerate(((38, 45, 50, 53), (37, 44, 50, 53), (36, 43, 50, 54), (37, 45, 49, 52))):
+        put(x, _bow91(c[0], 4.0, 0.7, 22931 + i, 1.4), 0.02 + 3.808 * i, 0.16), put(x, _bow91(c[2], 3.7, 0.4, 22936 + i, 1.8), 0.12 + 3.808 * i, 0.06)
+        for j, (a, k) in enumerate(((0, 0), (0.952, 2), (1.666, 3), (2.380, 1), (3.094, 2))):
+            put(x, _mar99(c[k], 1.8, 0.9, 22940 + 6 * i + j), 0.02 + 3.808 * i + a, 0.30)
+        put(x, _geta99(r, 0.5, i), 0.02 + 3.808 * i + 2.85, 0.10)
+    return room(x[:n], 1.9, 2600, 0.46, 22970)[:n]
+
+
+def after99(secs=1.7):
+    """After you: two notes up, an open hand. Hit .04/.28."""
+    x = np.zeros(int(SR * secs))
+    for i, (a, k) in enumerate(((0.04, 69), (0.28, 74), (0.285, 65))):
+        put(x, _mar99(k, 1.3, 0.9, 22980 + i), a, (0.42, 0.50, 0.24)[i])
+    return room(x, 1.0, 5200, 0.30, 22984)[:len(x)]
+
+
+def no99(secs=1.9):
+    """No. The same two notes, from far below, the other way. Hit .04/.34."""
+    x = np.zeros(int(SR * secs))
+    for i, (a, k) in enumerate(((0.04, 45), (0.34, 44), (0.345, 37))):
+        put(x, _mar99(k, 1.5, 1.0, 22986 + i), a, (0.55, 0.62, 0.40)[i])
+    return room(x, 1.4, 2600, 0.40, 22990)[:len(x)]
+
+
+def idea99(secs=1.3):
+    """Something occurs to me. Hit .04."""
+    x = np.zeros(int(SR * secs))
+    for i, k in enumerate((62, 65, 69, 74, 77)):
+        put(x, _mar99(k, 0.9, 0.8, 22992 + i), 0.04 + 0.075 * i, 0.40)
+    return room(x, 0.9, 5600, 0.28, 22998)[:len(x)]
+
+
+def night99(secs=13.4):
+    """A street of trees in November: air in dry leaves, one that ticks down now and then, a town far off, the last cricket."""
+    n = int(SR * secs)
+
+    def one_(r):
+        g = _gust(r, n, 0.30)
+        x = 0.42 * band(r.normal(size=n), 1500, 6500) * g ** 2 + 0.16 * band(r.normal(size=n), 60, 240) + 0.05 * band(r.normal(size=n), 240, 700)
+        for _ in range(26):
+            k = int(SR * r.uniform(0.004, 0.012))
+            put(x, band(r.normal(size=max(k, 80)), 1600, 7000)[:k] * np.exp(-np.arange(k) / (0.35 * k)), r.uniform(0, secs - 0.1), r.uniform(0.25, 0.9))
+        t = np.arange(n) / SR
+        on = (np.sin(2 * PI * t / 3.35 + r.uniform(0, 6)) > 0.2) * 1.0
+        on = np.convolve(on, np.ones(2205) / 2205, "same")
+        return x + 0.030 * np.sin(2 * PI * 3950 * t) * (0.5 + 0.5 * np.sin(2 * PI * 17 * t)) ** 3 * on
+    return loop(wide(one_, (23000, 23001)), 1.2)
+
+
+def wind99(secs=3.6):
+    """The whole avenue lets go of its leaves at once. Loudest at 1.2."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / 1.1) ** 1.6 * np.exp(-np.maximum(0, t - 1.2) / 0.75)
+    return wide(lambda r: e * (0.8 * band(r.normal(size=n), 1300, 7000) * (0.7 + 0.5 * np.abs(band(r.normal(size=n), 4, 18)) * 3) + 0.5 * band(r.normal(size=n), 120, 600)), (23005, 23006))
+
+
+def _steps99(times, secs, fn, seed, soft=0.0):
+    r = np.random.default_rng(seed)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i, a in enumerate(times):
+        put(x, fn(r, i), a % secs)
+    y = x[:n].copy()
+    y[:SR] += x[n:]                                             # what still rings at the end rings on at the beginning
+    return shaft(y, 0.16, 0.7, 4200, seed + 1) if soft == 0 else shaft(y, 0.26, 1.0, 3400, seed + 1)
+
+
+def clogs99(secs=11.424):
+    """Wooden shoes walk behind you through the leaves: karan, koron. A loop of 24 steps, one every .476 s."""
+    def f(r, i):
+        x = _geta99(r, r.uniform(0.85, 1.05), i)
+        put(x, _fallen99(r, 0.4, 0.5), 0.0, 0.16)
+        return x
+    return _steps99([Q99 * i for i in range(24)], secs, f, 23010)
+
+
+def clogrun99(secs=6.032):
+    """The same shoes run for their lives. A loop of 32 steps, one every .1885 s."""
+    def f(r, i):
+        x = _geta99(r, r.uniform(0.9, 1.2), i)
+        put(x, _fallen99(r, 0.4, 1.0), 0.0, 0.34)
+        return x
+    return _steps99([0.1885 * i for i in range(32)], secs, f, 23020)
+
+
+def clog99(secs=0.9):
+    """One wooden step. Hit .03."""
+    r = np.random.default_rng(23030)
+    x = np.zeros(int(SR * secs))
+    put(x, _geta99(r, 1.0, 0), 0.03), put(x, _fallen99(r, 0.4, 0.5), 0.02, 0.20)
+    return room(x, 0.7, 4200, 0.26, 23031)[:len(x)]
+
+
+def clogb99(secs=0.9):
+    """The other one. Hit .03."""
+    r = np.random.default_rng(23034)
+    x = np.zeros(int(SR * secs))
+    put(x, _geta99(r, 1.0, 1), 0.03), put(x, _fallen99(r, 0.4, 0.5), 0.02, 0.20)
+    return room(x, 0.7, 4200, 0.26, 23035)[:len(x)]
+
+
+def feet99(secs=11.81):
+    """My sneakers in the leaves, one step every .5905 s, 20 steps."""
+    return _steps99([0.5905 * i for i in range(20)], secs, lambda r, i: _fallen99(r, 0.5, r.uniform(0.75, 1.0)), 23040)
+
+
+def run99(secs=6.63):
+    """My sneakers run through the leaves, one step every .3315 s, 20 steps."""
+    return _steps99([0.3315 * i for i in range(20)], secs, lambda r, i: _fallen99(r, 0.42, r.uniform(1.0, 1.4)), 23050)
+
+
+def _sole99(r, kind, force=1.0):
+    """What one of its feet sounds like: a boot, a slipper, a swimming fin, a loafer, a roller skate, a sneaker, a high heel, a sandal."""
+    x = np.zeros(int(SR * 0.6))
+    if kind == 0:
+        put(x, _thud(r, 1.0, 0.4), 0.0, 1.6), put(x, band(r.normal(size=4000), 200, 1400) * np.exp(-np.arange(4000) / 700), 0.0, 1.6)
+    elif kind == 1:
+        put(x, band(r.normal(size=5200), 400, 2600) * np.exp(-np.arange(5200) / 620), 0.0, 2.2), put(x, band(r.normal(size=2600), 900, 4200) * np.exp(-np.arange(2600) / 260), 0.10, 1.9)
+    elif kind == 2:                                             # flap
+        n = 7000
+        put(x, band(r.normal(size=n), 160, 1900) * np.exp(-np.arange(n) / 950), 0.0, 2.6), put(x, modes([(310, 1.0, 30), (640, 0.6, 44)], 0.3, 0.8, 0.3, int(r.integers(1 << 30))), 0.0, 0.8)
+    elif kind == 3:
+        put(x, modes([(205, 1.0, 44), (520, 0.7, 70), (1240, 0.3, 90)], 0.3, 1.0, 0.5, int(r.integers(1 << 30))), 0.0, 0.8), put(x, _fallen99(r, 0.3, 0.4), 0.07, 0.25)
+    elif kind == 4:                                             # four little wheels
+        for q in range(4):
+            put(x, modes([(1480 + 90 * q, 1.0, 60), (3100 + 160 * q, 0.6, 80), (640, 0.7, 55)], 0.25, 0.8, 0.3, int(r.integers(1 << 30))), 0.016 * q, 0.40)
+        n = 9000
+        put(x, band(r.normal(size=n), 500, 2400) * np.exp(-np.arange(n) / 3000) * (0.6 + 0.4 * np.sin(2 * PI * 46 * np.arange(n) / SR)), 0.03, 0.8)
+    elif kind == 5:
+        put(x, _fallen99(r, 0.4, 0.9), 0.0, 0.7)
+    elif kind == 6:                                             # tock
+        put(x, modes([(1320, 1.0, 60), (2650, 0.6, 85), (560, 0.6, 50)], 0.25, 1.0, 0.4, int(r.integers(1 << 30))), 0.0, 0.9)
+    else:
+        put(x, band(r.normal(size=4200), 300, 2200) * np.exp(-np.arange(4200) / 520), 0.0, 2.2), put(x, band(r.normal(size=1800), 1500, 6000) * np.exp(-np.arange(1800) / 200), 0.085, 1.8)
+    put(x, _fallen99(r, 0.45, 0.6), 0.0, 0.30)
+    return force * x
+
+
+def _herd99(secs, every, seed, force=1.0):
+    k = int(round(secs / every))
+    return _steps99([every * i for i in range(k)], secs, lambda r, i: _sole99(r, (3 * i + i // 8) % 8, force * r.uniform(0.8, 1.1)), seed, 1.0)
+
+
+def many99(secs=9.6):
+    """Somebody very long walks through the leaves, and every foot wears something else: five steps a second."""
+    return _herd99(secs, 0.20, 23060)
+
+
+def manyr99(secs=6.0):
+    """The same one runs."""
+    return _herd99(secs, 0.0625, 23070)
+
+
+def boot99(secs=1.5):
+    """It puts down one foot, somewhere in the dark: a boot. Hit .05."""
+    r = np.random.default_rng(23080)
+    x = np.zeros(int(SR * secs))
+    put(x, _sole99(r, 0, 1.2), 0.05), put(x, _fallen99(r, 0.6, 1.4), 0.05, 0.60)
+    return room(x, 1.3, 2600, 0.40, 23081)[:len(x)]
+
+
+def slip99(secs=1.5):
+    """A slipper. Hit .05."""
+    r = np.random.default_rng(23084)
+    x = np.zeros(int(SR * secs))
+    put(x, _sole99(r, 1, 1.2), 0.05), put(x, _fallen99(r, 0.6, 1.4), 0.05, 0.60)
+    return room(x, 1.3, 2600, 0.40, 23085)[:len(x)]
+
+
+def flap99(secs=1.5):
+    """A swimming fin. Hit .05."""
+    r = np.random.default_rng(23088)
+    x = np.zeros(int(SR * secs))
+    put(x, _sole99(r, 2, 1.3), 0.05), put(x, _fallen99(r, 0.6, 1.5), 0.05, 0.60)
+    return room(x, 1.3, 2600, 0.40, 23089)[:len(x)]
+
+
+def _down99(kind, seed, secs=0.9):
+    """A shoe that nobody wears is put down on a stone floor. Hit .03."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(SR * secs))
+    if kind == 8:
+        put(x, _geta99(r, 1.0, 0), 0.03)
+    else:
+        y = _sole99(r, kind, 1.0)
+        put(x, y, 0.03), put(x, 0.5 * y[: SR // 4], 0.10)
+    return room(x, 0.8, 4200, 0.34, seed + 1)[:len(x)]
+
+
+def dn99a():
+    return _down99(0, 23100)
+
+
+def dn99b():
+    return _down99(1, 23102)
+
+
+def dn99c():
+    return _down99(2, 23104)
+
+
+def dn99d():
+    return _down99(3, 23106)
+
+
+def dn99e():
+    return _down99(4, 23108)
+
+
+def dn99f():
+    return _down99(5, 23110)
+
+
+def dn99g():
+    return _down99(6, 23112)
+
+
+def dn99h():
+    return _down99(7, 23114)
+
+
+def dn99i():
+    return _down99(8, 23116)
+
+
+def land99(secs=2.2):
+    """Leaves come down and stay lying on somebody: a soft, dry patter in the air."""
+    n = int(SR * secs)
+
+    def one_(r):
+        x = np.zeros(n)
+        for _ in range(60):
+            k = int(SR * r.uniform(0.006, 0.020))
+            put(x, band(r.normal(size=max(k, 200)), 900, 5200)[:k] * np.exp(-np.arange(k) / (0.3 * k)), np.clip(r.normal(0.95, 0.42), 0.02, secs - 0.05), r.uniform(0.5, 1.6))
+        return x + 0.10 * band(r.normal(size=n), 1800, 7000) * np.sin(PI * np.arange(n) / n) ** 2
+    return wide(one_, (23120, 23121))
+
+
+def letgo99(secs=1.9):
+    """It isn't there any more: all its leaves drop. Hit .05, they reach the ground at .62."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+
+    def one_(r):
+        x = 0.9 * band(r.normal(size=n), 1600, 7500) * np.minimum(1, np.maximum(0, t - 0.03) / 0.05) * np.exp(-np.maximum(0, t - 0.05) / 0.28)
+        for _ in range(46):
+            k = int(SR * r.uniform(0.005, 0.014))
+            put(x, band(r.normal(size=max(k, 200)), 1200, 6500)[:k] * np.exp(-np.arange(k) / (0.3 * k)), np.clip(r.normal(0.72, 0.16), 0.1, secs - 0.05), r.uniform(0.6, 1.7))
+        return x
+    return wide(one_, (23124, 23125))
+
+
+def rise99(secs=3.2):
+    """The leaves find out how tall it is: a rustle that climbs, and a breath of cold under it. Full at 2.3."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.clip(t / 2.3, 0, 1) ** 1.5 * np.exp(-np.maximum(0, t - 2.3) / 0.35)
+
+    def one_(r):
+        x = band(r.normal(size=n), 700, 7500) * (0.45 + np.abs(band(r.normal(size=n), 5, 22)) * 3.2)
+        return e * (0.8 * x + 2.4 * band(r.normal(size=n), 40, 160))
+    return wide(one_, (23128, 23129))
+
+
+def lean99(secs=1.8):
+    """It bends down to you: many leaves slide over each other. Most at .7."""
+    n = int(SR * secs)
+    u = np.arange(n) / n
+    e = np.sin(PI * np.clip(u, 0, 1) ** 0.8) ** 2
+    return wide(lambda r: e * (0.9 * band(r.normal(size=n), 900, 6000) * (0.4 + np.abs(band(r.normal(size=n), 9, 30)) * 3) + 1.3 * band(r.normal(size=n), 60, 260)), (23132, 23133))
+
+
+def shake99(secs=1.5):
+    """No, no: a head full of leaves is shaken. From .05."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / 0.05) * np.exp(-t / 0.55) * np.abs(np.sin(2 * PI * 2.1 * t)) ** 0.7
+    return wide(lambda r: e * band(r.normal(size=n), 1200, 7800) * (0.5 + np.abs(band(r.normal(size=n), 14, 40)) * 2.6), (23136, 23137))
+
+
+def small99(secs=1.2):
+    """The little one shivers under its leaves. From .04."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / 0.04) * np.exp(-t / 0.5) * (0.5 + 0.5 * np.sin(2 * PI * 11 * t))
+    return wide(lambda r: e * band(r.normal(size=n), 2200, 9000), (23140, 23141))
+
+
+def hop99(secs=1.1):
+    """I jump to the side: off .04, down .44."""
+    r = np.random.default_rng(23144)
+    x = np.zeros(int(SR * secs))
+    put(x, _fallen99(r, 0.4, 0.9), 0.04, 0.7), put(x, _fallen99(r, 0.6, 1.5), 0.44, 1.1), put(x, _thud(r, 0.7, 0.4), 0.44, 0.8)
+    return room(x, 0.7, 4200, 0.18, 23145)[:len(x)]
+
+
+def pass99(secs=2.6):
+    """It runs right past me: wooden shoes from the left ear to the right, and all the leaves after it. Level with me at 1.0."""
+    r = np.random.default_rng(23148)
+    n = int(SR * secs)
+    x, y = np.zeros(n + SR), np.zeros(n + SR)
+    for i in range(13):
+        a = 0.06 + 0.1815 * i
+        g = 1 / (1 + (2.6 * (a - 1.0)) ** 2)
+        p = np.clip(0.5 + 0.75 * (a - 1.0), 0.05, 0.95)
+        s = _geta99(r, 1.1, i)
+        put(s, _fallen99(r, 0.4, 1.3), 0.0, 0.40)
+        put(x, s, a, g * np.sqrt(1 - p)), put(y, s, a, g * np.sqrt(p))
+    t = np.arange(n) / SR
+    e = np.exp(-((t - 1.12) / 0.34) ** 2)
+    w = 1.2 * band(r.normal(size=n), 500, 5200) * e
+    p = np.clip(0.5 + 0.75 * (t - 1.0), 0.05, 0.95)
+    return np.stack([x[:n] + w * np.sqrt(1 - p), y[:n] + w * np.sqrt(p)], 1)
+
+
+def lost99(secs=2.0):
+    """One shoe stays behind: it turns over in the air and comes down on its teeth. Off .04, down .66, .84, .95."""
+    r = np.random.default_rng(23152)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.58)
+    u = np.arange(n) / SR
+    put(x, band(r.normal(size=n), 500, 2600) * np.abs(np.sin(2 * PI * 4.4 * u)) ** 3 * np.sin(PI * np.arange(n) / n), 0.06, 0.9)
+    put(x, _geta99(r, 0.5, 0), 0.04, 0.5), put(x, _geta99(r, 1.2, 0), 0.66), put(x, _fallen99(r, 0.5, 1.2), 0.66, 0.5), put(x, _geta99(r, 0.8, 1), 0.84, 0.5), put(x, _geta99(r, 0.6, 0), 0.95, 0.3)
+    return room(x, 0.9, 4400, 0.28, 23153)[:len(x)]
+
+
+def wear99(secs=1.5):
+    """Somebody slips into a wooden shoe and tries it: slide .05, down .70."""
+    r = np.random.default_rng(23156)
+    x = np.zeros(int(SR * secs))
+    n = int(SR * 0.42)
+    put(x, band(r.normal(size=n), 400, 2400) * np.sin(PI * np.arange(n) / n) ** 1.3, 0.05, 1.2)
+    put(x, _geta99(r, 0.35, 1), 0.16, 0.5), put(x, _geta99(r, 1.2, 1), 0.70), put(x, _fallen99(r, 0.5, 1.2), 0.70, 0.5)
+    return room(x, 1.0, 3800, 0.32, 23157)[:len(x)]
+
+
+def bang99(secs=1.8):
+    """Home: the door flies open (.03), I am in, it falls shut (1.05)."""
+    r = np.random.default_rng(23160)
+    x = np.zeros(int(SR * secs))
+    put(x, _slam99(r, 0.45), 0.03), put(x, _slam99(r, 1.3), 1.05)
+    n = int(SR * 0.9)
+    put(x, band(r.normal(size=n), 700, 4200) * np.sin(PI * np.arange(n) / n) ** 2, 0.08, 0.25)
+    return room(x, 0.9, 3200, 0.40, 23161)[:len(x)]
+
+
+def _slam99(r, force):
+    x = modes([(74, 1.0, 11), (131, 0.8, 15), (246, 0.5, 24), (520, 0.25, 40)], 0.6, force, 0.6, int(r.integers(1 << 30)))
+    n = len(x)
+    return x + force * 1.8 * band(r.normal(size=n), 150, 1700) * np.exp(-np.arange(n) / SR / 0.045)
+
+
+def lock99(secs=0.9):
+    """The lock goes round. Hit .06/.20."""
+    r = np.random.default_rng(23164)
+    x = np.zeros(int(SR * secs))
+    for a, g in ((0.06, 0.6), (0.20, 1.1)):
+        put(x, modes([(910, 1.0, 40), (1730, 0.8, 55), (3260, 0.5, 75), (290, 0.7, 34)], 0.3, g, 0.5, int(r.integers(1 << 30))), a)
+    return room(x, 0.7, 4600, 0.30, 23165)[:len(x)]
+
+
+def creak99(secs=1.0):
+    """A floor board, where nobody stands. From .05."""
+    r = np.random.default_rng(23168)
+    x = np.zeros(int(SR * secs))
+    y = _creak(r, 0.42, 210)
+    put(x, y, 0.05, 1.0)
+    return room(x, 0.8, 3000, 0.34, 23169)[:len(x)]
+
+
+def out99(secs=2.4):
+    """It runs right out of its shoes: eight laces give up one after the other, and off they fly. From .04, most at .30; in the air until .80."""
+    r = np.random.default_rng(23172)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    for i in range(9):
+        m = int(SR * 0.05)
+        put(x, band(r.normal(size=m), 200, 1500) * np.exp(-np.arange(m) / (0.18 * m)), 0.04 + 0.045 * i, 2.4)              # pop
+        k = int(SR * 0.62)
+        u = np.arange(k) / SR
+        put(x, band(r.normal(size=k), 500 + 60 * i, 2200 + 150 * i) * np.abs(np.sin(2 * PI * (3.6 + 0.3 * i) * u)) ** 3 * np.sin(PI * np.arange(k) / k), 0.08 + 0.045 * i, 0.45)
+    t = np.arange(n) / SR
+    x += 0.9 * band(r.normal(size=n), 700, 6000) * np.exp(-((t - 0.62) / 0.35) ** 2)
+    return shaft(x, 0.2, 1.0, 4600, 23173)
+
+
+def day99(secs=11.0):
+    """The same street on a Saturday: sparrows, somebody sweeps, a bicycle bell a long way off."""
+    n = int(SR * secs)
+
+    def one_(r):
+        x = 0.8 * _sparrows(r, n, 26, 0.8) + 0.10 * band(r.normal(size=n), 80, 500) + 0.10 * band(r.normal(size=n), 1500, 6000) * _gust(r, n, 0.3)
+        for a in np.arange(0.4, secs - 0.7, 1.25):
+            k = int(SR * 0.55)
+            put(x, band(r.normal(size=k), 1400, 6500) * np.sin(PI * np.arange(k) / k) ** 1.4, a, 0.22)
+        return x
+    return loop(wide(one_, (23180, 23181)), 1.0)
+
+
+AFTERSET99 = dict(tune99=(tune99, 0.80), low99=(low99, 0.80), after99=(after99, 0.75), no99=(no99, 0.80), idea99=(idea99, 0.75), night99=(night99, 0.60), wind99=(wind99, 0.75), clogs99=(clogs99, 0.80), clogrun99=(clogrun99, 0.85), clog99=(clog99, 0.85), clogb99=(clogb99, 0.85),
+                  feet99=(feet99, 0.65), run99=(run99, 0.75), many99=(many99, 0.80), manyr99=(manyr99, 0.85), boot99=(boot99, 0.88), slip99=(slip99, 0.88), flap99=(flap99, 0.88), dn99a=(dn99a, 0.80), dn99b=(dn99b, 0.75), dn99c=(dn99c, 0.80), dn99d=(dn99d, 0.75),
+                  dn99e=(dn99e, 0.75), dn99f=(dn99f, 0.70), dn99g=(dn99g, 0.75), dn99h=(dn99h, 0.75), dn99i=(dn99i, 0.80), land99=(land99, 0.60), letgo99=(letgo99, 0.75), rise99=(rise99, 0.80), lean99=(lean99, 0.75), shake99=(shake99, 0.75), small99=(small99, 0.60),
+                  hop99=(hop99, 0.80), pass99=(pass99, 0.88), lost99=(lost99, 0.85), wear99=(wear99, 0.80), bang99=(bang99, 0.88), lock99=(lock99, 0.75), creak99=(creak99, 0.70), out99=(out99, 0.85), day99=(day99, 0.60))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

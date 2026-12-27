@@ -670,8 +670,8 @@ class Stump:
         self.o = [q for q in fam(e) if q.type != "EMPTY"]
 
 
-def fullbeard(p, m, key, seed=5, n=5200):
-    """A beard that has never seen a barber, and what grows over the lip."""
+def fullbeard(p, m, key, seed=5, n=5200, low=None):
+    """A beard that has never seen a barber, and what grows over the lip. low: no hair starts lower than this on the head's own scale (it would sit on the chest)."""
     r, P, W_ = np.random.default_rng(seed), [], []
     h = p.h
     while len(P) < n:
@@ -679,6 +679,8 @@ def fullbeard(p, m, key, seed=5, n=5200):
         if e > float(np.interp(abs(a), (0, 0.32, 0.55, 0.9, 1.25, 1.55), (-0.90, -0.80, -0.52, -0.36, -0.16, 0.05))):
             continue
         q = np.array(h.on((S(a) * C(e), -C(a) * C(e), S(e)), 0.0015))
+        if low is not None and q[2] < low:
+            continue
         L = r.uniform(0.022, 0.040) * (1.25 - 0.45 * abs(a))
         d0, d1 = np.array((S(a) * 0.55, -C(a) * 0.75, -0.55)), np.array((-S(a) * 0.10, 0.12, -1.0))
         u = np.linspace(0, 1, 9)[:, None]

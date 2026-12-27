@@ -1839,6 +1839,27 @@ def rime(a):
     return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.24), 0.020, 9)
 
 
+def ginkgo(a):
+    """EP99: a street of ginkgo trees in November. Indigo like dyed cloth in the shadows, the leaves pure gold; a little of the grain of a wood block in the dark."""
+    small = a[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-5, 6)) / 11
+    glow = np.asarray(Image.fromarray((np.clip(small, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * np.clip(glow - 0.34, 0, 1) * np.array([1.10, 0.90, 0.56])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    m = np.clip((lum - 0.07) * 1.9, 0, 1)
+    gold = np.clip((np.minimum(a[..., :1], 1.25 * a[..., 1:2]) - a[..., 2:3]) * 2.6, 0, 1)         # leaves, lamps
+    a = lum + (a - lum) * (1.12 + 0.14 * gold)
+    a = a * (np.array([0.80, 0.98, 1.24]) * (1 - m) + np.array([1.030, 1.000, 0.930]) * m)
+    a = a * (1 + gold * m * np.array([0.03, 0.065, -0.05]))                                         # yellow, not brown
+    a = np.clip(a, 0, None)
+    a = a - 0.26 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.34 * (a - 0.33) * np.clip(1 - np.abs(a - 0.35) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.004, 0.008, 0.016]), 0.26), 0.020, 9)
+
+
 def nachtbus(a):
     """EP98: the last bus. Butter light inside, ink blue outside; a red button that is allowed to shout."""
     hot = np.clip(a - 0.60, 0, 1)
