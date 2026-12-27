@@ -465,6 +465,7 @@ def animate(st, f):
         hero, wide = g_, 2.0
 
     elif w == "snip":                                           # one cut, and all that hair lets go
+        need("tail")                                            # (building it hides her: before she sits down, not in the picture of the cut)
         a = T("go5") + 0.42
         g = max(0.0, t - a)
         cutg = 0.36 + 0.07 * ve.rag
