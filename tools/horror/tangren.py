@@ -1205,7 +1205,7 @@ def cousin(m, name, k, style, curls):
 UNCLE = (((0.0, -0.105, -0.020), (0, 0.007, 0.0), 0.022), ((0.050, -0.055, -0.045), (0.006, -0.002, 0.0), 0.030), ((0.0, -0.085, -0.080), (0, 0.003, 0.004), 0.026))
 
 
-def manhair(p, m, key, seed=1, part=1, n=8600):
+def manhair(p, m, key, seed=1, part=1, n=8600, low=0.0):
     """Short hair on a man, combed back and to one side, with a hairline and room for the ears."""
     h = p.h
     for o in (h.hair if isinstance(h.hair, (list, tuple)) else [h.hair]):
@@ -1225,7 +1225,7 @@ def manhair(p, m, key, seed=1, part=1, n=8600):
         i, j = x.astype(int), y.astype(int)
         u, v = (x - i)[..., None], (y - j)[..., None]
         return (G_[i, j] * (1 - u) + G_[i + 1, j] * u) * (1 - v) + (G_[i, j + 1] * (1 - u) + G_[i + 1, j + 1] * u) * v
-    line = lambda a: np.interp(np.abs(a), (0, 0.40, 0.72, 0.98, 1.16, 1.30, 1.42, 1.62, 1.86, 2.2, 2.7, PI), (0.70, 0.72, 0.66, 0.42, 0.12, -0.16, 0.06, 0.20, -0.20, -0.44, -0.56, -0.58))    # noqa: E731
+    line = lambda a: np.interp(np.abs(a), (0, 0.40, 0.72, 0.98, 1.16, 1.30, 1.42, 1.62, 1.86, 2.2, 2.7, PI), (0.70 - low, 0.72 - low, 0.66 - 0.8 * low, 0.42, 0.12, -0.16, 0.06, 0.20, -0.20, -0.44, -0.56, -0.58))    # noqa: E731
     st = 12
     a, e = r.uniform(-PI, PI, n * 2), np.arcsin(r.uniform(-0.6, 1.0, n * 2))
     ok = e > line(a) + 0.010

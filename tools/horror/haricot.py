@@ -84,7 +84,7 @@ def mats():
     # theirs
     m["hc_stalk"] = GN.tonemat("hc_stalk", 0.55, 0.35)
     m["hc_leaf"] = GN.tonemat("hc_leaf", 0.45, 0.35, 0.40)
-    m["hc_bean"] = g(n("hc_bean", (0.560, 0.480, 0.360), 0.35, (0.240, 0.090, 0.080), 60, 0.05), 0.28, 0.5)
+    m["hc_bean"] = g(n("hc_bean", (0.150, 0.430, 0.060), 0.35, (0.330, 0.560, 0.110), 60, 0.05), 0.28, 0.5)
     # what they want
     m["hc_gold"] = BI._metal(n("hc_gold", (1.0, 0.62, 0.18), 0.22, (0.90, 0.52, 0.13), 30, 0.03), 1.0)
     m["hc_face"], q = V.emit("hc_face", (1.0, 0.70, 0.26), 0.0)
@@ -573,7 +573,7 @@ class Vine:
         show(self.objs(), False)
 
     def set(self, P, s, side, grow=99.0, t=0.0, wind=0.03, thick=1.0, up=(0, 0, 1), keep=None):
-        """grow: how long the plant is now. keep(s) -> 0..1 size of the leaves there."""
+        """grow: how long the plant is now. keep(s, d) -> 0..1 size of the leaves there; d = the way each of them points."""
         show(self.objs(), True)
         P, s = np.asarray(P, float), np.asarray(s, float)
         n = self.n
@@ -603,7 +603,7 @@ class Vine:
             g = np.clip((grow - sl) / 0.75, 0, 1)
             size = kl * (g * g * (3 - 2 * g)) * ((sl >= s[0]) & (sl <= s[-1]))
             if keep is not None:
-                size = size * keep(sl)
+                size = size * keep(sl, d)
             U_ = np.asarray(up, float)
             if kind == 1:                                       # hangs
                 z = _uni(U_ + 0.10 * d + wind * np.stack([np.sin(1.3 * t + al), np.cos(1.1 * t + 2 * al), 0 * al], 1))
@@ -648,6 +648,17 @@ def line(s):
     return P
 
 
+def _clear(what, z):
+    """For Vine.set: which leaves are left out."""
+    def keep(s, d):
+        h, k = z(np.asarray(s, float)), np.ones(len(s))
+        for a, b, way, much in what:
+            w = np.array((way[0], way[1], 0.0)) / math.hypot(*way)
+            k[(h > a) & (h < b) & (d @ w > much)] = 0.0
+        return k
+    return keep
+
+
 class Stalk(Vine):
     """Ours. put(t, grow, shake, pull, deep): shake 0..1 how hard somebody chops, pull: metres of it that have already gone down the hole."""
 
@@ -669,7 +680,8 @@ class Stalk(Vine):
     def objs(self):
         return super().objs() + ([self.rt] if hasattr(self, "rt") else [])
 
-    def put(self, t=0.0, grow=99.0, shake=0.0, pull=0.0, wind=0.03, end=17.0, slack=0.0):
+    def put(self, t=0.0, grow=99.0, shake=0.0, pull=0.0, wind=0.03, end=17.0, slack=0.0, clear=()):
+        """clear: ((z from, z to, (x, y), how much), ...): no leaves between these heights that point that way (somebody hangs there, or we look through)."""
         s = np.linspace(0.0, min(end, grow + 0.05), self.n)
         P = line(s + pull)
         if shake:
@@ -678,7 +690,7 @@ class Stalk(Vine):
         if slack:
             w = np.exp(-((s + pull - S_RIM + 1.0) / 0.8) ** 2)
             P[:, 2] -= slack * 0.35 * w
-        self.set(P, s, SIDE, grow, t, wind, 1.0)
+        self.set(P, s, SIDE, grow, t, wind, 1.0, keep=_clear(clear, lambda q: line(q + pull)[:, 2]) if clear else None)
         if pull > 0.02:
             M_ = V3(P[0])
             d = V3(P[0] - P[3]).normalized()
@@ -893,7 +905,7 @@ def dad_(m):
     """Dad: big, a beard like the man in the book, striped pyjamas, boots he has not laced."""
     p = BA.man(dict(m, bz_nl=m["hc_nl"], bz_grn=m["bz_iris"], bz_boot=m["hc_dboot"]), "dad97", 1.16, (0.420, 0.262, 0.172), "hc_dpyj", "hc_dpyjl", "hc_hair", "deacon", (((0.046, -0.056, -0.034), (0.0060, -0.0030, 0.0010), 0.032), ((-0.046, -0.056, -0.034), (-0.0060, -0.0030, 0.0010), 0.032), ((0.0, -0.085, 0.036), (0, -0.0035, 0.0), 0.026)), 9)
     BA.nohat(p)
-    TG.manhair(p, m, "hc_hair", 4, 1)
+    TG.manhair(p, m, "hc_hair", 4, 1, low=0.20)
     TK.fullbeard(p, m, "hc_hair", 5, 6400)
     return p
 
@@ -1215,14 +1227,14 @@ class Deep(Vine):
     def __init__(self, m):
         super().__init__(m, "hc_w", 900, 0.070, 0.066, 82.0, 230, 0.55, 40, 40, 8, 0.45)
 
-    def put(self, t=0.0, z1=-91.5, shake=0.0):
+    def put(self, t=0.0, z1=-91.5, shake=0.0, clear=()):
         z = np.linspace(-8.0, z1, self.n)
         k = np.clip((-z - 0.6) / 2.5, 0, 1) + np.clip((-z - 16) / 30, 0, 1) * 6
         a = np.clip((-z - 16) / 30, 0, 1)
         x = (1 - a) * 0.10 * np.sin(0.75 * z + 0.4) + a * (0.9 * np.sin(0.115 * z + 0.6) + 0.25 * np.sin(0.31 * z)) + shake * 0.05 * np.sin(33 * t + 0.6 * z)
         y = (1 - a) * 0.10 * np.sin(0.58 * z + 1.9) + a * (0.9 * np.sin(0.097 * z + 2.2) + 0.25 * np.sin(0.27 * z + 1)) + shake * 0.05 * np.sin(29 * t + 0.7 * z)
         self.P = np.stack([x, y, z], 1)
-        self.set(self.P, -8.0 - z, (0.0, 1.0, 0.0), 999.0, t, 0.02, 1.0, up=(0, 0, 1))
+        self.set(self.P, -8.0 - z, (0.0, 1.0, 0.0), 999.0, t, 0.02, 1.0, up=(0, 0, 1), keep=_clear(clear, lambda q: -8.0 - q) if clear else None)
 
 
 # ---------------------------------------------------------------- their square
