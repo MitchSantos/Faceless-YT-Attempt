@@ -65,13 +65,13 @@ def _camera():
         hook=[("0", *START), ("1", (0.66, -1.05, 1.46), (0.0, GY + 0.3, 1.14), 29)],
         face=[("0", G(0.56, 0.36, 1.37), G(0.0, 0.82, 1.19), 33), ("1", G(0.50, 0.39, 1.35), G(0.0, 0.82, 1.20), 35)],
         name=[("0", G(0.66, 1.62, 1.20), G(0.0, 0.34, 1.60), 29), ("1", G(0.54, 1.46, 1.26), G(0.0, 0.34, 1.52), 31)],
-        coin=[("0", G(0.27, 0.90, 0.84), G(0.0, 0.33, 0.625), 38), ("1", G(0.21, 0.84, 0.80), G(-0.01, 0.33, 0.605), 40)],
+        coin=[("0", G(0.20, 0.98, 1.02), G(-0.03, 0.33, 0.70), 31), ("1", G(0.15, 0.90, 0.96), G(-0.035, 0.33, 0.68), 32)],
         line=[("0", G(1.08, 2.60, 1.46), G(0.0, 0.50, 1.08), 30), ("1", G(1.00, 2.42, 1.44), G(0.0, 0.50, 1.10), 31)],
         ask=[("0", G(1.26, 0.10, 1.44), G(0.05, 0.93, 1.13), 29), ("1", G(1.14, 0.16, 1.40), G(0.05, 0.92, 1.16), 31)],
         same=[("0", (0.10, 2.00, 1.18), (0.0, -0.60, 1.04), 32), ("1", (0.06, 1.62, 1.17), (0.0, -0.60, 1.06), 32)],
         kidsay=[("0", (0.05, 0.66, 1.20), (0.0, -0.60, 1.12), 33), ("1", (0.02, 0.36, 1.19), (0.0, -0.60, 1.13), 34)],
         week=[("0", (0.92, -1.60, 1.24), (0.0, 4.2, 1.10), 30), ("1", (0.80, -1.30, 1.24), (0.0, 3.6, 1.12), 31)],
-        opens=[("0", (1.92, -6.36, 1.50), (0.05, -5.86, 1.10), 26), ("1", (1.72, -6.36, 1.48), (0.05, -5.86, 1.14), 27)],
+        opens=[("0", (1.46, -6.45, 1.46), (-0.02, -5.84, 1.10), 23), ("1", (1.30, -6.46, 1.44), (-0.04, -5.80, 1.14), 23.5)],
         money=[("0", G(1.00, 1.72, 1.46), G(-0.26, 0.52, 1.20), 30), ("1", G(0.86, 1.56, 1.42), G(-0.24, 0.50, 1.17), 32)],
         writes=[("0", (-0.30, -1.72, 1.40), (-0.93, -3.40, 1.30), 32), ("1", (-0.42, -1.98, 1.42), (-0.93, -3.40, 1.34), 35)],
         fri=[("0", (0.92, 4.10, 1.62), (0.0, -3.4, 1.00), 27), ("1", (0.72, 1.60, 1.50), (0.0, -4.0, 1.05), 28)],
@@ -92,7 +92,7 @@ def _camera():
         nobody=[("0", G(0.16, 0.42, 1.40), (0.0, -3.62, 1.16), 33), ("1", G(0.10, 0.60, 1.36), (0.0, -3.62, 1.18), 36)],
         us=[("0", (0.86, -5.34, 2.66), (0.0, -2.55, 0.86), 21), ("1", (0.62, -5.12, 2.70), (0.0, -2.35, 0.90), 21)],
         ask2=[("0", *ASK2), ("1", *ASK2B)], ask2b=[("0", *ASK2B), ("1", *ASK2B)],
-        pull=[("0", (2.00, -4.42, 1.24), (0.62, -5.90, 0.80), 25), ("1", (1.92, -4.50, 1.20), (0.70, -5.90, 0.80), 27)],
+        pull=[("0", (2.00, -4.36, 1.24), (0.76, -5.90, 0.84), 24), ("1", (1.92, -4.44, 1.20), (0.80, -5.90, 0.84), 25.5)],
         tried=[("0", (1.22, -4.62, 1.30), (1.05, -5.75, 1.16), 38), ("1", (1.18, -4.74, 1.28), (1.05, -5.75, 1.15), 42)],
         sock=[("0", (1.22, -5.30, 0.86), (0.66, -6.55, 0.27), 34), ("1", (0.98, -5.66, 0.62), (0.64, -6.58, 0.28), 36)],
         got2=[("0", *scr(1.30), 50), ("1", *scr(1.02), 50)],
@@ -221,7 +221,7 @@ def animate(st, f):
         away[k](q)
     for q in st.area:
         q.data.energy, q.visible_glossy = 0.0, False
-    F = lambda k, p, q, size, e, col=(1, 1, 1): fill(st, k, p, q, size, e, col)    # noqa: E731
+    F = lambda k, p, q, size, e, col=(1, 1, 1): fill(st, k, p, q, size, e * (0.62 if col is PALE else 1.0), col)    # noqa: E731
     blink = lambda s=0.0: max(0.0, 1 - abs(((t + s) % 3.4) - 1.7) / 0.085)    # noqa: E731
     lips = lambda k: BI.talk(st.says[k], t)    # noqa: E731
     rm, gm, me = g["room"], g["game"], g["me"]
@@ -264,13 +264,15 @@ def animate(st, f):
         """The angle that looks from a place to another one."""
         return math.atan2(b[0] - a[0], a[1] - b[1])
 
-    def writing(Mg, u_, up=0.0):
+    def writing(Mg, u_, end=False):
         """He holds the notebook, and he writes."""
         X = Mg @ tr((0.03, -0.330, 1.130)) @ rot(0.75, 4, "X") @ rot(PI, 4, "Z")
         q = (u_ * 0.55) % 1.0
         ln = int(u_ * 0.55) % 2
         tip = V3((-0.030 + 0.062 * q, -0.0074 - 0.004 * (q > 0.92), -0.018 - 0.020 * ln + 0.0028 * S(31 * u_)))
-        d = V3((0.42, -0.74, -0.42)).normalized()
+        if end:                                                 # under the last word
+            tip = V3((0.018 + 0.010 * S(5.0 * u_), -0.0074, -0.0290 + 0.0012 * S(23 * u_)))
+        d = V3((0.46, -0.66, -0.60)).normalized()
         g["book"].set(X, X @ tr(tip) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4())
         P_ = X @ (tip + d * 0.040)
         man = g["man"]
@@ -317,7 +319,7 @@ def animate(st, f):
     elif w == "score":
         q = lambda a: ease(t, T(a), T(a) + 0.22)    # noqa: E731
         M.write(P, "NEW", 12, ease(t, T("m3"), T("m3") + 0.2), k=2), M.write(P, "HIGH SCORE", 32, q("score"), k=1)
-        M.write(P, "1 YOU", 48, ease(t, T("score") + 0.40, T("score") + 0.60), k=2), M.write(P, "2 YOU", 70, 0.5 * ease(t, T("score") + 0.65, T("score") + 0.85)), M.write(P, "3 YOU", 81, 0.35 * ease(t, T("score") + 0.85, T("score") + 1.05))
+        M.write(P, "1 YOU", 48, ease(t, T("score") + 0.40, T("score") + 0.60), k=2), M.write(P, "2 YOU", 70, 0.72 * ease(t, T("score") + 0.65, T("score") + 0.85)), M.write(P, "3 YOU", 81, 0.56 * ease(t, T("score") + 0.85, T("score") + 1.05))
         M.frame(P, 0.45)
     elif w in ("real1", "stop1", "hand", "nobody", "us"):       # the same thing, one inside the other
         P = M.arcade(t, 0.52, "stand", hud="LEVEL 2")
@@ -368,13 +370,18 @@ def animate(st, f):
         off = 0.0
         for a in (T("slot") + 1.72, T("slot") + 1.98):
             off = max(off, 0.018 * max(0.0, 1 - abs(t - a) / 0.09))
-        c = V3((x, GY + 0.3205 + 0.0178 + off, z))
-        g["coin"].set(tr(c) @ rot(PI / 2, 4, "Y") @ Matrix.Scale(1.45, 4))
-        s = g["arm"]
-        s.place(pinch(s.h, c + V3((0, 0.007, 0)), (0.30, -0.93, 0.16), (0.30, -0.10, -0.92)), V3((-0.42, GY + 1.16, 0.96)), V3((-0.5, 0.2, -0.8)), 0.27)
+        c = V3((x, GY + 0.3205 + 0.0220 + off, z))
+        s = g["arm"]                                            # the coin lies flat between finger and thumb, its face to us
+        F_ = V3((0.62, -0.76, 0.10)).normalized()
+        n = V3((0.50, 0.52, -0.68))
+        n = (n - F_ * n.dot(F_)).normalized()
+        W_ = pinch(s.h, c, F_, n, 0.004)
+        A_ = (B.grip(V3((0, 0, 0)), F_, n).to_3x3() @ V3((0.70, 0.33, -0.64))).normalized()
+        g["coin"].set(tr(c + (F_ - A_ * F_.dot(A_)).normalized() * 0.014) @ A_.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Scale(1.7, 4))
+        s.place(W_, V3((-0.42, GY + 1.16, 0.96)), V3((-0.5, 0.2, -0.8)), 0.27)
         F(0, (0.9, GY + 1.3, 1.3), (0.0, GY + 0.3, 0.6), 0.5, 30, PINK)
         F(1, (-0.8, GY + 1.3, 1.1), (0.0, GY + 0.3, 0.6), 0.5, 26, PALE)
-        F(2, (0.55, GY + 0.42, 0.25), (0.0, GY + 0.34, 0.62), 0.25, 5, WARM)
+        F(2, (0.55, GY + 0.62, 0.95), (0.0, GY + 0.34, 0.62), 0.25, 9, WARM)
         hero, wide = c, 0.9
     elif w == "line":                                           # by day, by night, always one
         i = int((t - t0) / 0.62)
@@ -424,7 +431,8 @@ def animate(st, f):
         g["man"].g.hands[1].set((0.45, 0.50, 0.55, 0.62), 0.30)
         g["man"].pose(X, dict(lids=0.92 - 0.9 * blink(1.0), smile=0.15, nod=0.24 * q, yaw=0.0), None, hands=(None, B.grip(wr, V3((-0.55, 0.80, 0.10)).lerp(V3((0.0, 0.1, -1.0)), a), V3((-0.60, -0.45, 0.0)).lerp(V3((0.95, 0.0, 0.0)), a))), lean=0.03 + 0.07 * q, hint=(0.75, 0.30, -0.6))
         F(0, (1.5, -5.9, 2.4), (0.1, -6.1, 1.2), 0.6, 11, PINK)
-        F(1, (1.6, -6.4, 0.9), (0.1, -6.0, 1.0), 0.5, 5, PALE)
+        F(1, (1.5, -6.45, 1.9), (0.1, -6.0, 1.2), 0.5, 7, PALE)
+        F(2, (0.0, -5.72, 1.05), (0.02, -6.12, 1.45), 0.5, 7 * q, GREEN)
         hero, wide = (0.02, -6.02, 1.35), 0.6
     elif w == "money":                                          # somebody forgot a coin; he puts it where one sees it
         light(0.66)
@@ -445,9 +453,9 @@ def animate(st, f):
         F(1, (-1.7, GY + 1.9, 2.2), (-0.6, GY + 0.7, 1.4), 0.7, 22, PINK)
         hero, wide = (-0.30, GY + 0.58, 1.20), 0.7
     elif w in ("writes", "wrote"):
-        light(0.66)
+        light(0.66 if w == "writes" else 0.56)
         up = ease(t, t1 - 0.75, t1 - 0.45) if w == "writes" else 0.0      # and then he looks at you, for a moment
-        hh = writing(Mg, t - t0 if up < 0.4 else t1 - 0.6 - t0)
+        hh = writing(Mg, t - t0 if up < 0.4 else t1 - 0.6 - t0, w == "wrote")
         nd = dict(lids=0.86 - 0.86 * blink(0.9) * (up < 0.1), smile=0.22, nod=0.40 - 0.38 * up, yaw=0.0, gaze=(0, -0.25 * (1 - up)))
         g["man"].pose(MG, nd, None, hands=hh, lean=0.03, hint=(0.80, 0.25, -0.55))
         if w == "writes":
@@ -456,8 +464,8 @@ def animate(st, f):
             hero, wide = Mg @ V3((0.0, -0.20, 1.40)), 0.6
         else:
             X = Mg @ V3((0.03, -0.330, 1.130))
-            F(0, X + V3((0.7, -0.3, 0.9)), X, 0.5, 7, PALE)
-            F(1, X + V3((-0.6, 0.5, 0.8)), X, 0.5, 4, WARM)
+            F(0, X + V3((0.7, -0.3, 0.9)), X, 0.5, 3.2, PALE)
+            F(1, X + V3((-0.6, 0.5, 0.8)), X, 0.5, 1.0, WARM)
             hero, wide = X, 0.7
     elif w == "fri":
         light(0.70)
@@ -476,7 +484,7 @@ def animate(st, f):
     # ================================================================ press start
     elif w in ("ask1", "ask1b", "press", "morning"):
         d = 1.0 if w == "morning" else 0.0
-        light(0.64 if not d else 0.70, d, 1.0 - d, 1.0 - d)
+        light(0.64 if not d else 0.52, d, 1.0 - d, 1.0 - d)
         but = V3((-0.085, GY + 0.365, 0.982))
         if w == "press":
             q = ease(t, T("pressed") - 0.12, T("pressed") + 0.14)
@@ -497,10 +505,11 @@ def animate(st, f):
         j = BI.talk(st.says["w1"], t) if w == "morning" and t > T("about2") - 0.55 else 0.0
         kid(me, *ME, 0.0, hands=hh, signs=sg, hint=(0.60, 0.30, -0.70), nod=0.10 * (w != "morning") + 0.10 * q * (w == "morning"), blank=w == "morning", face=dict(jaw=j, gaze=(0, -0.10 * q)))
         if d:
-            st.sun.data.energy, st.sun.data.angle, st.sun.data.color = 5.0, 0.012, (1.0, 0.74, 0.44)      # it comes in at the street door, along the floor
+            st.sun.data.energy, st.sun.data.angle, st.sun.data.color = 11.0, 0.012, (1.0, 0.74, 0.44)      # it comes in at the street door, along the floor
             st.sun.matrix_world = V3((0.05, -1.0, -0.112)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
-            F(0, (0.4, 1.0, 2.6), (0.0, GY + 0.4, 0.8), 2.4, 210, DAY)
-            F(1, (2.2, GY + 2.0, 2.2), (0.0, GY + 0.6, 1.1), 1.2, 34, (0.80, 0.88, 1.0))
+            F(0, (0.3, -3.3, 2.80), (-0.1, -6.6, 1.2), 1.0, 480, DAY)
+            F(1, (2.2, GY + 2.0, 2.2), (0.0, GY + 0.6, 1.1), 1.2, 8, (0.80, 0.88, 1.0))
+            F(2, (2.5, -4.3, 2.5), (0.6, -6.6, 1.3), 0.8, 260, DAY)
         else:
             F(0, (1.9, GY + 1.9, 2.2), (0.0, GY + 0.7, 1.1), 0.8, 20 if w != "press" else 9, PALE)
             F(1, (-1.5, GY + 2.4, 2.2), (0.0, GY + 0.8, 1.2), 0.8, 26, PINK)
@@ -543,8 +552,8 @@ def animate(st, f):
         q = ease(t, t0 + 0.10, t0 + 0.75)
         kid(me, 0.0, -3.62, 0.0, signs=("open" if q < 0.6 else "rest", "rest"), hands=((-0.300 + 0.038 * q, -0.20 + 0.17 * q, 1.42 - 0.62 * q), (-0.02 + 0.07 * q, -0.10, 0.99 - 1.98 * q + 0.001), (0.05 + 0.93 * q, -1 + 1.05 * q, -0.1)) and (((-0.300 + 0.038 * q, -0.20 + 0.17 * q, 1.42 - 0.62 * q), (-0.02 + 0.07 * q, -0.10, 0.99 - 1.98 * q + 0.001), (0.05 + 0.93 * q, -1 + 1.05 * q, -0.1)), None),
             hint=(0.70, 0.25, -0.70), face=dict(lids=1.10 - blink(0.9), smile=-0.12, gaze=(0, 0.04)))
-        F(0, (0.5, GY + 0.5, 1.6), (0.0, -3.6, 1.2), 0.5, 10, GREEN)
-        F(1, (1.4, GY + 0.7, 2.2), (0.0, -3.6, 1.2), 0.8, 20, PALE)
+        F(0, (0.5, GY + 0.5, 1.6), (0.0, -3.6, 1.2), 0.5, 4, GREEN)
+        F(1, (0.9, GY + 0.6, 1.8), (0.0, -3.6, 1.2), 0.8, 26, PALE)
         F(2, (-1.4, -2.2, 2.2), (0.0, -3.5, 1.2), 0.7, 24, PINK)
         kid(g["ka"], -1.72, -1.92, -PI / 2, blank=True), kid(g["kc"], 1.72, -1.06, PI / 2, blank=True)
         hero, wide = (0.0, -3.72, 1.20), 0.8
@@ -615,14 +624,14 @@ def animate(st, f):
         lk = turned(X, cam)
         lk = lk if lk > 0 else lk + 2 * PI
         kw = dict(face=dict(smile=0.0, gaze=(0, 0), lids=1.0 - blink(0.8)))
-        hh, sg, e = None, ("rest", "rest"), 12.0
+        hh, sg, e = None, ("rest", "rest"), 9.0
         if w == "turn":
             a = PI * ease(t, T("turned") - 0.05, T("turned") + 0.85)
             q = ease(t, T("saw") - 0.15, T("saw") + 0.15)
             j = lips("f1") * q
             wd = 0.9 * S(3.4 * (t - T("turned"))) * (1 - q) * ease(t, T("turned") + 0.5, T("turned") + 0.8)
             kw = dict(head=(0.55 * ease(t, T("turned") - 0.15, T("turned") + 0.25) * (1 - ease(t, T("turned") + 0.5, T("turned") + 0.95))) + 0.35 * wd, face=dict(smile=-0.08 * q, lids=1.0 + 0.16 * q - blink(0.8) * (q < 0.05), jaw=j, gaze=(0.35 * wd, 0.0)))
-            film, e = 0.55 * ease(t, T("saw") - 0.10, T("you1") + 0.30), 14.0 * ease(t, T("turned") + 0.4, T("saw"))
+            film, e = 0.55 * ease(t, T("saw") - 0.10, T("you1") + 0.30), 9.0 * ease(t, T("turned") + 0.4, T("saw"))
         elif w == "notic":
             q = ease(t, T("noticed") + 0.10, T("noticed") + 0.45)
             kw = dict(head=0.30 * (1 - q), lean=0.05 * q, face=dict(gaze=(0.4 * (1 - q), 0), lids=1.05 - blink(2.0), jaw=lips("f2"), smile=0.05))
@@ -662,8 +671,8 @@ def animate(st, f):
         kid(g["ka"], -1.02, -1.55 - s, 0.05, step=s, blank=True), kid(g["kb"], 0.92, -1.75 + s, PI, step=s, blank=True), kid(g["kc"], 0.42, 0.10 - s, -0.03, step=s, blank=True)
         X = (0.0, -3.30)
         kid(me, *X, turned(X, cam), face=dict(lids=1.06 - blink(1.0), smile=-0.05, jaw=lips("f2")))
-        F(0, cam + V3((0.10, -0.10, 0.12)), (0.0, -3.3, 1.18), 0.5, 11, GREEN)
-        F(1, (1.5, -4.7, 2.3), (0.0, -3.1, 1.1), 0.9, 24, PALE)
+        F(0, cam + V3((0.10, -0.10, 0.12)), (0.0, -3.3, 1.18), 0.5, 5, GREEN)
+        F(1, (0.9, -4.9, 1.7), (0.0, -3.1, 1.1), 0.9, 30, PALE)
         F(2, (0.0, 1.6, 2.6), (0.0, -1.4, 0.9), 1.4, 60, PINK)
         film = 0.55
         hero, wide = (0.0, -3.38, 1.20), 0.45
@@ -672,7 +681,7 @@ def animate(st, f):
         Q_ = M.blank(0.02)
         M.write(Q_, "LEVEL 2", 5, 0.85)
         M.frame(Q_, 0.5)
-        g["front"].set(CM, f["lens"], Q_[:, ::-1], 0.34 * film)
+        g["front"].set(CM, f["lens"], Q_[::-1, ::-1], 0.34 * film)
     st.hero = V3(hero)
     d = st.cam_o.data.dof
     st.f0 = st.f0 or d.aperture_fstop

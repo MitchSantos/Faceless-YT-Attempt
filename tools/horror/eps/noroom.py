@@ -263,6 +263,8 @@ def animate(st, f):
     away = dict(bus=lambda q: None, street=lambda q: q.prints.set(), me=nome, drv=gone, phone=nophone, folk=lambda q: q.set(), lunch=lambda q: setattr(q[0], "matrix_world", M.FAR), arm=noarm, arl=noarm, snow=lambda q: q.set(),
                 puffs=lambda q: q.hide(), dust=lambda q: q.set(), ball=lambda q: setattr(q, "matrix_world", M.FAR))
     b, s_ = need("bus"), need("street")
+    rung, over = t > T("button+0.05"), t > T("bell+0.3")
+    b.bell(0.0, 1.0 if rung else 0.0, 1.0 if rung and not over else 0.0)      # the red button: every picture says for itself how it looks
     for k, q in st.got.items():
         away[k](q)
     for q in (*st.area, st.pas):
