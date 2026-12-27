@@ -69,6 +69,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "baker": ("Xb7hH8MSUJpSbSDYk0k2", dict(stability=0.46, similarity_boost=0.8, style=0.35, speed=0.86)),   # EP81: up since three in the morning
     "roadie": ("cjVigY5qzO86Huf0OWal", dict(stability=0.36, similarity_boost=0.8, style=0.55, speed=1.00)),  # EP81: Dad, on his own road
     "biskid": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.40, similarity_boost=0.8, style=0.35, speed=0.86)),    # EP88: nine, polite to whatever is under her bed
+    "mom90": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.34, similarity_boost=0.8, style=0.55, speed=0.94)),  # EP90: a mother who feels sorry for a man she has never met
+    "walt90": ("nPczCjzI2devNBz1zQrb", dict(stability=0.58, similarity_boost=0.8, style=0.18, speed=0.84)),  # EP90: he fixes boats, and he has heard every joke there is
     "bub": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=1.00)),   # EP89: five, winning a board game, and he has forgotten the one word
     "biskid2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.84)),   # the same, very relieved
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
@@ -215,6 +217,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "mehri": "highpass=f=110,aecho=0.9:0.25:11|23:0.11|0.06,acompressor=threshold=0.1:ratio=3,volume=4.4,alimiter=limit=0.8:level=0",
     "mehri2": "highpass=f=120,aecho=0.9:0.28:13|29:0.14|0.08,acompressor=threshold=0.1:ratio=3,volume=2.9,alimiter=limit=0.8:level=0",
     "biskid": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
+    "mom90": "highpass=f=120,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:13|29:0.10|0.05,volume=2.6,alimiter=limit=0.8:level=0",
+    "walt90": "highpass=f=80,bass=g=2:f=140,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.22:17|37:0.10|0.06,volume=2.8,alimiter=limit=0.8:level=0",
     "bub": "asetrate=44100*1.23,aresample=44100,atempo=0.86,highpass=f=190,treble=g=1.6:f=4200,aecho=0.9:0.18:23|41:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=2.3,alimiter=limit=0.8:level=0",
     "biskid2": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mina": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",
@@ -402,6 +406,14 @@ def main(slug):
             cur, last = cur + ch, b
         if cur:
             ws.append(dict(w=cur, s=s0, e=last))
+        cuts, sh, gap = [], 0.0, e.get("gap", ep.get("gap"))      # EP["gap"]: no pause inside a line is longer than this (cut out of its middle)
+        for j in range(len(ws)):
+            hole = ws[j]["s"] - was if gap and j else 0.0
+            was = ws[j]["e"]
+            if gap and hole > gap:
+                cuts.append((ws[j]["s"] - hole + gap / 2, ws[j]["s"] - gap / 2))
+                sh += hole - gap
+            ws[j]["s"], ws[j]["e"] = ws[j]["s"] - sh, ws[j]["e"] - sh
         for a, b in spoken.items():                              # a number that is said in several words is one word again
             q = b.split()
             for j in range(len(ws) - len(q), -1, -1):
@@ -418,13 +430,14 @@ def main(slug):
             phrase, _, nth = phrase.partition("@")            # "word@2" is the second time the word is said
             j = [q for q, w in enumerate(ws) if w["w"].strip('".,?!').lower() == phrase.lower()][int(nth or 1) - 1]
             marks[k] = round(t + ws[j]["s"], 3)
-        parts.append((t, cache / f"{e['id']}.mp3", e.get("voice"), e.get("gain", 1.0)))
+        parts.append((t, cache / f"{e['id']}.mp3", e.get("voice"), e.get("gain", 1.0), cuts))
         t += ws[-1]["e"] + e.get("post", 0.25)
     end = round(t, 2)
     inp, flt = [], []
-    for k, (at, f, who, gain) in enumerate(parts):
+    for k, (at, f, who, gain, cuts) in enumerate(parts):
         inp += ["-i", str(f)]
-        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,{FX[who] + "," if who in FX else ""}{f"volume={gain}," if gain != 1.0 else ""}adelay={int(at * 1000)}:all=1[a{k}]")
+        out_ = "aselect='not(" + "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in cuts) + ")',asetpts=N/SR/TB," if cuts else ""
+        flt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,{out_}{FX[who] + "," if who in FX else ""}{f"volume={gain}," if gain != 1.0 else ""}adelay={int(at * 1000)}:all=1[a{k}]")
     flt.append("".join(f"[a{k}]" for k in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0,apad=whole_dur={end}[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(flt), "-map", "[o]", "-b:a", "160k",
                     str(OUT / f"{slug}_vo.mp3")], check=True)
