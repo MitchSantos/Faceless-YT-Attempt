@@ -1839,6 +1839,28 @@ def rime(a):
     return grain(vignette(a + np.array([0.004, 0.006, 0.012]), 0.24), 0.020, 9)
 
 
+def haricot(a):
+    """EP97: colour plates in an old book of tales. Plum and ink blue in the shadows, everything of ours a little dusty, but green and gold glow as if they were painted last."""
+    hot = np.clip(a - 0.62, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.26 * glow * np.array([1.06, 0.90, 0.60])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    grn = np.clip(a[..., 1:2] - 0.55 * a[..., 0:1] - 0.45 * a[..., 2:3], 0, 1)
+    gld = np.clip(a[..., 0:1] - 1.6 * a[..., 2:3], 0, 1) * np.clip(1 - 2.2 * np.abs(a[..., 1:2] / (a[..., 0:1] + 1e-3) - 0.72), 0, 1)
+    a = lum + (a - lum) * (0.92 + 0.62 * np.clip(3.2 * grn, 0, 1) + 0.30 * np.clip(2.5 * gld, 0, 1))
+    m = np.clip((lum - 0.08) * 1.7, 0, 1)
+    a = a * (np.array([1.00, 0.95, 1.17]) * (1 - m) + np.array([1.040, 1.005, 0.900]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.28 * np.clip(a - 0.77, 0, 1)
+    a = a + 0.28 * (a - 0.34) * np.clip(1 - np.abs(a - 0.37) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.014, 0.010, 0.016]), 0.26), 0.022, 9)
+
+
 def savon(a):
     """EP95: painted plates by lamplight. Reds, blues and yellows as loud as on a market stall, whites that bloom a little and lean to cold, night blue in the window."""
     hot = np.clip(a - 0.66, 0, 1)

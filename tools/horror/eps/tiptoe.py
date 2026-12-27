@@ -235,7 +235,7 @@ def animate(st, f):
     M.show([o for o in M.fam(st.got["room"].root) if o.type != "EMPTY"], w in ("gate2", "atme", "above", "warm", "dad") or bool(__import__("os").environ.get("ROOM96")))
     for q in st.area:
         q.data.energy, q.visible_glossy = 0.0, False
-    st.pt.data.energy = 0.0
+    st.pt.data.energy = st.got["room"].li.data.energy = 0.0
     m["_lit"].default_value, m["_glass"].default_value, m["_globe"].default_value = 0.0, 0.06, 0.4
     blink = lambda s=0.0, per=3.3: max(0.0, 1 - abs(((t + s) % per) - 1.6) / 0.085)    # noqa: E731
     lips = lambda k: BI.talk(st.says[k], t)    # noqa: E731
