@@ -892,7 +892,8 @@ def M_fam(o):
     import belfry
     return belfry.fam(o)
 
-CAPS = []
+CAPS = [("16.67", "17.605", 1640), ("19.12", "23.46", 1650), ("58.365", "60.85", 1640), ("60.86", "63.15", 1650), ("63.16", "65.02", 1720), ("65.03", "68.125", 1700), ("68.135", "71.45", 440),
+        ("111.45", "113.905", 1690), ("124.28", "127.34", 1720)]
 RIDE = [("w1-0.10", "back2-0.30", 0.45)]
 CHOICES = [dict(id="c1", title="HE WANTS YOU TO LOOK UP. WHAT DO YOU DO?", a="RUN HOME", b="LOOK AT HIS SHOES", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="EVERYBODY IS LOOKING UP. WHAT DO YOU SHOUT?", a="DON'T LOOK AT HIM!", b="WHO DROPPED THIS MONEY?", wrong="a", rewind="rw2", again="g1-0.10")]

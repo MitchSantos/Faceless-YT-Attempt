@@ -308,7 +308,7 @@ def animate(st, f):
     m["_plate"].default_value = 9.0
     m["_cc"].inputs["X"].default_value, m["_cc"].inputs["Y"].default_value, m["_cc"].inputs["Z"].default_value = 1.04, 0.88, 0.0
     m["_cr"].default_value = -9.0 if flash or t < T("chocolate") - 0.05 else 0.05 + 0.40 * ease(t, T("chocolate") - 0.05, T("chocolate") + 1.60)
-    messy = 0.0 if flash else 46 * max(0.0, min(1.0, (t - T("jam") - 0.6) / (T("best") - 0.1 - T("jam") - 0.6)))
+    messy = 0.0 if flash else 46 * max(0.0, min(1.0, ((t if w != "choc" else T("chocolate") - 0.65) - T("jam") - 0.6) / (T("best") - 0.1 - T("jam") - 0.6)))
     if messy > 0:
         need("mess").set(messy)
 
@@ -382,7 +382,7 @@ def animate(st, f):
     def rug():
         k = 0.0 if flash else ease(t, T("e4") - 0.1, T("e4") + 0.5) * (1 - ease(t, T("chocolate") + 0.25, T("chocolate") + 1.0))
         g = 0.0 if flash else ease(t, T("e4"), T("dirty"))
-        H_.crawl(k, t - T("e4"), -0.10 * g, 0.42 * g)
+        H_.crawl(k, t - T("e4"), -0.08 * g, 0.14 * g)
 
     def rack(jammed=0.0):
         for i, q in enumerate(H_.rack):
@@ -739,7 +739,7 @@ def animate(st, f):
             if w == "got1":
                 need("lens"), close_(True)
                 M.show([h.nob for h in need("her").hand], False)
-                F(1, tuple(CM @ P(0.30, 0.34, 0.12)), tuple(CM @ P(0, -0.12, -0.35)), 0.35, (0.4 + 1.0 * ease(t, T("got1"), T("got1") + 0.6)) * (1 - 0.85 * ease(t, T("got1") + 0.62, T("got1") + 1.1)), PALE)
+                F(1, tuple(CM @ P(0.30, 0.34, 0.12)), tuple(CM @ P(0, -0.12, -0.35)), 0.35, (1.3 + 1.0 * ease(t, T("got1"), T("got1") + 0.6)) * (1 - 0.85 * ease(t, T("got1") + 0.62, T("got1") + 1.1)), PALE)
             hero, wide = need("her").eye, 6.0
             if w == "got1":
                 need("lens").set(CM, ease(t, T("got1") + 0.62, T("got1") + 1.45), f["lens"])
@@ -926,7 +926,7 @@ def animate(st, f):
             h0 = lip.z - 0.012
             v0 = max(0.0, min(1.0, (t - s1) / 0.20))
             v1 = max(0.02, min(1.0, (t - s0 + 0.12) / 0.17))
-            g = lambda v: P(lip.x + (1.00 - lip.x) * v ** 0.75 * 0.55, lip.y + (0.80 - lip.y) * v ** 0.6 * 0.62, h0 + (0.012 - h0) * v ** 1.25)    # noqa: E731
+            g = lambda v: P(lip.x + (1.00 - lip.x) * v ** 0.75 * 0.55, lip.y + (0.98 - lip.y) * v ** 0.6 * 0.62, h0 + (0.012 - h0) * v ** 1.25)    # noqa: E731
             pts = [g(v0 + (v1 - v0) * i / 9) for i in range(10)]
             wb = 0.0012 * S(31 * t)
             need("pour").set(pts, [0.010, 0.0115 + wb, 0.0095, 0.0085 - wb, 0.0085, 0.0090])
@@ -1052,9 +1052,8 @@ def animate(st, f):
             F(1, (0.7, 2.7, 2.3), (1.1, 1.9, 1.5), 0.4, 14, WARM)
             need("lens"), close_(True)
             M.show([h.nob for h in need("her").hand], False)
-            F(2, tuple(CM @ P(0.30, 0.34, 0.12)), tuple(CM @ P(0, -0.12, -0.35)), 0.35, 1.2, PALE)
-            if y < 1.9:
-                glow(need("her").eye - P(0, 0, 0.12), -1, 8.0 * ease(1.9 - y, 0.0, 0.5))
+            F(2, tuple(CM @ P(0.30, 0.34, 0.12)), tuple(CM @ P(0, -0.12, -0.35)), 0.35, 2.3 - 1.4 * ease(t, T("got2") + 1.05, T("got2") + 1.5), PALE)
+            glow(need("her").eye - P(0, 0, 0.12), -1, 8.0)
             hero, wide = need("her").eye, 9.0
             need("lens").set(CM, ease(t, T("got2") + 1.05, T("got2") + 1.55), f["lens"])
     # ================================================================ raspberry
@@ -1108,7 +1107,7 @@ def animate(st, f):
                 a.h.set((0.80, 0.86, 0.95, 1.05), 0.74)
                 a.place(TG.fist(0, tuple(gp), tuple(-ax), (0.80, 0.13, 0.58), 0.80), P(0.50, 0.96, 0.60), (-0.3, 0.25, -0.9), 0.27)
                 need("dirt") if False else None
-            F(0, (0.55, 1.70, 1.80), (0.92, 0.88, 1.05), 0.4, 8.5, PALE)
+            F(0, (0.55, 1.70, 1.80), (0.92, 0.88, 1.05), 0.5, 17.0, PALE), F(1, (1.55, 1.75, 1.35), (0.95, 0.80, 1.05), 0.5, 7.0, PALE)
             hero, wide = b.h.head.matrix_world @ P(0, -0.085, 0), 6.0
     elif w == "rained":
         k = max(0.0, min(1.0, u / (t1 - t0)))
@@ -1244,7 +1243,7 @@ def _fam(o):
     import savon
     return savon.fam(o)
 
-CAPS = []
+CAPS = [("25.345", "29.965", 1660), ("124.960", "128.155", 1720)]
 RIDE = []
 CHOICES = [dict(id="c1", title="HOW DO YOU GET HER OUT?", a="TELL HER IT'S CLEAN", b="SHE MISSED A SPOT OUTSIDE", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DID WE FORGET?", a="THE PLATES", b="MY BROTHER", wrong="a", rewind="rw2", again="g1-0.10")]

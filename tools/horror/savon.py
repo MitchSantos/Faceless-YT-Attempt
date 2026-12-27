@@ -246,7 +246,7 @@ def mats():
     m["_rug"] = wash(m["sv_rug"], "uv", "X", -1, 0.03, 0.05)
     m["_cc"], m["_cr"] = stain(m["sv_rug"], (0.060, 0.022, 0.010))
     m["sv_decal"] = picture("sv_decal", "washed_flowers.png", rough=0.5, alpha=True)
-    m["sv_spg"] = n("sv_spg", (0.640, 0.650, 0.620), 0.95, (0.400, 0.420, 0.420), 95, 1.0)
+    m["sv_spg"] = n("sv_spg", (0.800, 0.720, 0.360), 0.95, (0.620, 0.520, 0.220), 150, 0.55)
     # what we have
     j = m["sv_jam"] = g(n("sv_jam", (0.420, 0.012, 0.030), 0.16, (0.250, 0.006, 0.016), 60, 0.35), 0.10, 0.7)
     p = _tree(j)[1]
