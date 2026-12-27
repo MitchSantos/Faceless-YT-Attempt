@@ -68,7 +68,7 @@ def _camera():
         slot=[("0", H(0.80, 0.86, 0.96), H(0.62, 0.0, 0.992), 33), ("1", H(0.72, 0.64, 0.95), H(0.62, 0.0, 0.990), 37)],
         chair=[("0", H(2.75, -2.75, 1.10), H(0.72, -0.45, 0.80), 27), ("1", H(2.35, -2.40, 0.98), H(0.72, -0.48, 0.70), 30)],
         tue=[("0", *WEEK), ("1", *WEEK2)], wed=[("0", *WEEK), ("1", *WEEK2)], thu=[("0", *WEEK), ("1", *WEEK2)],
-        fri=[("0", H(-0.95, 4.25, 1.62), H(0.45, 0.6, 0.62), 24), ("1", H(-0.80, 3.95, 1.52), H(0.50, 0.6, 0.62), 25)],
+        fri=[("0", H(-0.25, 4.45, 1.70), H(0.52, 0.6, 0.45), 23), ("1", H(-0.15, 4.20, 1.62), H(0.56, 0.6, 0.42), 23.5)],
         boy=[("0", H(0.85, -0.35, 0.95), H(0.05, 2.35, 0.86), 27), ("1", H(0.78, -0.05, 0.95), H(0.05, 2.35, 0.86), 29)],
         cake=[("0", H(0.62, 1.02, 0.96), H(0.26, 2.06, 0.93), 36), ("1", H(0.58, 1.12, 0.96), H(0.26, 2.06, 0.94), 40)],
         led=[("0", H(0.10, 2.75, 1.05), H(0.66, -1.2, 0.78), 25), ("1", H(0.20, 2.45, 1.05), H(0.68, -1.6, 0.76), 26)],
@@ -171,6 +171,7 @@ WARM, PALE, COLD = (1.0, 0.72, 0.42), (1.0, 0.90, 0.78), (0.62, 0.76, 1.0)
 
 
 def animate(st, f):
+    import gloam as GM
     import bpy
     import birch as BI
     import numpy as np
@@ -604,13 +605,17 @@ def animate(st, f):
 
     # ================================================================ Friday
     elif w in ("fri", "boy", "cake", "led"):
-        room("eve", 0.62, gone=("forks", "table", "door", "chair"), lamp=0.42)
+        room("eve", 0.62, gone=("forks", "table", "door", "chair"), lamp=0.42 if w != "fri" else 0.22)
+        st.sun.data.energy = 6.5
+        if w == "fri":                                          # high enough for a shadow to reach the rug with its head
+            st.sun.data.energy = 9.0
+            st.sun.matrix_world = V3((0.10, 0.95, -0.57)).to_track_quat("-Z", "Y").to_matrix().to_4x4()
         n = ease(t, T("friday") + 0.10, T("nothing1") + 0.50) if w == "fri" else 1.0
         d = V3((-0.16, 0.95, -0.22)).normalized()
         L = []
         for i, (x, y) in enumerate(((0.78, -1.05), (0.42, -1.30), (1.02, -1.45))):
             sw = 0.02 * S(1.3 * t + 2.1 * i)
-            L.append(tr(h_(x + sw, y - 4.6 * (1 - n) * (1 + 0.15 * i), -0.10)) @ rot(0.12 * S(0.9 * t + i), 4, "Z"))
+            L.append(tr(h_(x + sw, y - 4.6 * (1 - n) * (1 + 0.15 * i), -0.10)) @ rot(0.12 * S(0.9 * t + i), 4, "Z") @ Matrix.Scale(0.80, 4))
         need("they").set(L)
         if w in ("fri", "boy", "cake"):
             st_ = ease(t, T("k2") - 0.1, T("k2") + 0.3) if w != "fri" else 0.0
@@ -624,7 +629,7 @@ def animate(st, f):
             y = 0.72 - s
             finn(HX + 0.62, y, 0.0, -0.005 if y > -1.0 else -0.12, signs=("rest", "hang"), hands=(None, ((0.215, -0.03, 1.36), (0.10, -0.05, 0.98), (-0.2, 0.95, 0.05))), hint=(0.80, 0.15, 0.10), step=s, nod=-0.22, head=0.10)
         F(0, h_(0.62, -0.7, 1.5), h_(0.1, 2.2, 0.8), 0.8, 34 if w in ("boy", "cake") else 0, (1.0, 0.74, 0.50))
-        F(1, h_(-0.6, 4.2, 2.3), h_(0.2, 1.8, 0.6), 1.2, 20 if w != "led" else 34, PALE)
+        F(1, h_(-0.6, 4.2, 2.3), h_(0.2, 1.8, 0.6), 1.2, dict(fri=9, led=34).get(w, 20), PALE)
         hero, wide = dict(fri=(h_(0.35, 1.2, 0.5), 0.45), boy=(h_(0.08, 2.0, 0.95), 0.6), cake=(h_(0.27, 1.98, 0.93), 0.8), led=(h_(0.62, -0.1, 0.7), 0.5))[w]
 
     # ================================================================ Monday
@@ -717,10 +722,9 @@ def animate(st, f):
             X = tr(tip - z_ * 0.053) @ R.to_4x4()
             need("spoon").matrix_world = X
             s = need("arm")
-            s.h.set((0.55, 0.72, 0.90, 1.00), 0.72)
             G, F_ = X @ V3((0, 0, -0.085)), -d                  # held like a spoon: thumb and first finger, the palm down
             n_ = (V3((0, 0.25, -1)) - F_ * F_.dot(V3((0, 0.25, -1)))).normalized()
-            wr = G - F_ * 0.104 - n_ * 0.046 - (-n_).cross(F_) * 0.033
+            wr = GM.pinch(s.h, G, F_, n_, 0.007)
             s.place(B.grip(wr, F_, n_), h_(1.02, 1.72, 0.98), V3((0.3, 0.1, -0.9)), 0.27)
             F(0, h_(1.2, 2.9, 1.8), h_(0.3, 1.9, 0.9), 0.6, 14, PALE)
             hero, wide = fo, 0.9

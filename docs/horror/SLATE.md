@@ -1390,3 +1390,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** she knocks three times and tells the truth: "We borrowed forty plates from the hill. We brought back thirty-nine." And only the second time do we see the door open and my brother come out with cake on his face.
 - **Colour rule:** a thin cobalt line on white belongs to the hill. Nothing of ours is blue.
 - **Comment question:** Would you have told anybody about the plate?
+
+## 101 There's a New Game at Our Arcade. Nobody Remembers Playing It (story card, decision)
+
+- **Folklore:** Polybius, an urban legend about a black arcade cabinet that is said to have stood in arcades around Portland, Oregon, in 1981. Whoever played it forgot things, men in dark clothes came to read something off the machine and never took the money, and one day it was gone. The story first turns up on the internet around 2000; no newspaper or magazine of the 1980s mentions the game, and no machine has ever been found. (Read as search summaries only, the pages themselves could not be opened from here.) Sources: https://en.wikipedia.org/wiki/Polybius_(urban_legend), https://www.atlasobscura.com/articles/the-urban-legend-of-the-governments-mindcontrolling-arcade-game, https://www.mobygames.com/game/52938/polybius/trivia/
+- **Ours:** the game is this video. Its levels are the two choices, and the player is whoever is watching.
+- **Handled with care:** nothing about the real players who fell ill, no deaths, no agencies. No real game, maker or brand: every name and every sprite is our own. The screen only ever glows slowly, there is no strobing and no fast flicker. The man in the gray coat is polite and ordinary, and he touches nobody.
+- **No gore:** nobody is hurt. They only forget.
+- **Hook:** a row of children in front of a black machine without a name; the face of the one who plays is green and quite empty.
+- **Choice 1:** WHAT DO YOU DO? PRESS START (wrong: "And then it was morning. And I was just about to start.") / WALK AWAY.
+- **Choice 2:** WHAT DO YOU DO? PULL THE PLUG (wrong: "It was never plugged in.") / TURN AROUND.
+- **Fair clues:** everybody says "I was just about to start"; the man takes no money, he writes something down; the screen says LEVEL TWO right after the viewer has chosen; the kid on the screen does what the real one does, a moment later; the rewind.
+- **The turn:** "Nobody ever played that game. Somebody was playing us." The kid turns round and looks into the lens: "And I saw you."
+- **The end:** "Twice tonight, everything ran backwards. Nobody noticed but me." The page in the notebook lists what the viewer picked. NEW HIGH SCORE: 1 YOU.
+- **The loop:** "Please don't play again. Every time you do, I forget everything. And I have to start over." The face goes empty, the kid turns back to the machine: "There's a new game at our arcade."
+- **Colour rule:** green phosphor light belongs to the game and falls on whoever plays. Nothing else is green.
+- **Comment question:** How many times have you played?

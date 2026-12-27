@@ -93,6 +93,9 @@ def mats():
     m["ar_bez"], m["ar_trim"] = g(n("ar_bez", (0.014, 0.013, 0.016), 0.4), 0.30, 0.4), g(n("ar_trim", (0.030, 0.028, 0.030), 0.5), 0.35, 0.4)
     m["ar_art"], m["ar_scr"] = lit_picture("ar_art", "arcade_games.jpg", 1.5), lit_picture("ar_scr", "arcade_games.jpg", 1.7)
     m["ar_carpet"] = SV.picture("ar_carpet", "arcade_carpet.jpg", "object", 2.0, 0.95, False, 0.0)
+    for q in m["ar_carpet"].node_tree.nodes:
+        if q.type == "TEX_IMAGE":
+            q.extension = "REPEAT"
     m["ar_note"] = SV.picture("ar_note", "arcade_note.jpg", "uv", 1.0, 0.8, False, 0.0)
     for i, c in enumerate(((0.300, 0.060, 0.030), (0.040, 0.060, 0.240), (0.330, 0.150, 0.020), (0.150, 0.030, 0.190), (0.280, 0.035, 0.100))):
         m[f"ar_side{i}"] = g(n(f"ar_side{i}", c, 0.45, tuple(0.85 * q for q in c), 30, 0.05), 0.35, 0.4)
@@ -113,6 +116,8 @@ def mats():
     m["ar_sock"], m["ar_dust"] = n("ar_sock", (0.560, 0.500, 0.420), 0.45, (0.500, 0.440, 0.360), 40, 0.05), n("ar_dust", (0.330, 0.300, 0.270), 1.0, (0.260, 0.235, 0.210), 60, 0.6)
     m["ar_night"], q = V.emit("ar_night", (0.10, 0.16, 0.42), 0.5)
     m["_street"], m["_streetc"] = q.inputs["Emission Strength"], q.inputs["Emission Color"]
+    m["ar_led"], q = V.emit("ar_led", (0.10, 1.0, 0.25), 5.0)
+    m["ar_pcb"] = D.mat("ar_pcb", (0.012, 0.060, 0.030), 0.45)
     m["ar_far"], q = V.emit("ar_far", (1.0, 0.60, 0.28), 2.0)
     m["_far"] = q.inputs["Emission Strength"]
     m["ar_count"], m["ar_wood"] = n("ar_count", (0.300, 0.120, 0.060), 0.6, (0.250, 0.095, 0.048), 12, 0.2), n("ar_wood", (0.340, 0.185, 0.080), 0.6, (0.270, 0.140, 0.060), 9, 0.2)
@@ -121,7 +126,7 @@ def mats():
     m["ar_hood"], m["ar_hoodd"], m["ar_pack"], m["ar_packd"] = k("ar_hood", (0.640, 0.175, 0.030)), k("ar_hoodd", (0.500, 0.130, 0.024)), k("ar_pack", (0.700, 0.440, 0.050), 180), k("ar_packd", (0.110, 0.080, 0.060), 180)
     m["ar_plum"], m["ar_plumd"], m["ar_rust"], m["ar_rustd"] = k("ar_plum", (0.170, 0.055, 0.150)), k("ar_plumd", (0.120, 0.038, 0.105)), k("ar_rust", (0.420, 0.070, 0.045)), k("ar_rustd", (0.320, 0.052, 0.034))
     m["ar_navy"], m["ar_navyd"], m["ar_cordu"] = k("ar_navy", (0.050, 0.070, 0.180)), k("ar_navyd", (0.036, 0.050, 0.130)), k("ar_cordu", (0.190, 0.120, 0.070))
-    m["ar_gray"], m["ar_grayd"], m["ar_grayt"] = k("ar_gray", (0.255, 0.250, 0.245), 420), k("ar_grayd", (0.190, 0.186, 0.182), 420), k("ar_grayt", (0.085, 0.082, 0.080), 420)
+    m["ar_gray"], m["ar_grayd"], m["ar_grayt"] = k("ar_gray", (0.150, 0.152, 0.162), 420), k("ar_grayd", (0.105, 0.106, 0.114), 420), k("ar_grayt", (0.055, 0.054, 0.056), 420)
     m["ar_paper"], m["ar_leath"] = n("ar_paper", (0.700, 0.640, 0.520), 0.9), n("ar_leath", (0.060, 0.034, 0.022), 0.6, (0.045, 0.026, 0.017), 60, 0.3)
     return m
 
@@ -326,6 +331,12 @@ class Game:
         bx("ar_gdoor", (-0.324, 0.0, 0.88), (0.640, 0.016, 1.735), m["ar_black"], self.hin, 0.003)
         for z in (1.45, 1.50, 1.55):
             bx("ar_gvent", (-0.324, 0.010, z), (0.30, 0.004, 0.012), m["ar_glass"], self.hin, 0.0)
+        bx("ar_pcb", (0, 0.030, 0.84), (0.520, 0.010, 0.92), m["ar_pcb"], e, 0.0)          # what is in it: a board, and something that is awake
+        r = np.random.default_rng(101)
+        BZ.boxes("ar_chip", [(tr((r.uniform(-0.21, 0.21), 0.043, 0.44 + 0.80 * (i + r.uniform(0, 0.8)) / 22)), (r.choice((0.030, 0.052, 0.086)), 0.016, r.choice((0.016, 0.024)))) for i in range(22)], m["ar_blackg"], e)
+        BZ.boxes("ar_chipg", [(tr((-0.235 + 0.0094 * i, 0.037, 0.41)), (0.0048, 0.006, 0.026)) for i in range(51)], m["ar_gold"], e)
+        BZ.boxes("ar_led", [(tr((x, 0.044, z)), (0.012, 0.016, 0.012)) for x, z in ((-0.20, 1.27), (-0.17, 1.27), (-0.14, 1.27), (0.19, 1.22), (0.08, 0.70), (-0.06, 0.92))], m["ar_led"], e)
+        E.tubes("ar_wire", [[V3((x, 0.05, 1.28)), V3((x + 0.02, 0.10, 1.36)), V3((x * 0.6, 0.08, 1.47)), V3((x * 0.4, 0.0, 1.56))] for x in (-0.08, -0.06, -0.04, 0.10, 0.12)], 0.0035, m["ar_rust"], e, 6)
         bx("ar_gin", (0, -0.292, 0.40), (0.640, 0.006, 0.78), m["ar_wood"], e, 0.0), bx("ar_gin", (0, 0.02, 0.010), (0.640, 0.62, 0.014), m["ar_wood"], e, 0.0)
         for s in (-1, 1):
             bx("ar_gin", (s * 0.3215, 0.03, 0.78), (0.004, 0.60, 1.50), m["ar_wood"], e, 0.0)
@@ -351,9 +362,9 @@ class Game:
         if M is not None:
             X = on_screen(M)
             self.li[0].matrix_world = X @ tr((0, -0.03, 0)) @ rot(-PI / 2, 4, "X")
-            self.li[0].data.energy = 16.0 * power * light
+            self.li[0].data.energy = 8.0 * power * light
             self.li[1].matrix_world = M @ tr((0.0, 0.10, 0.75))
-            self.li[1].data.energy = 5.0 * inside
+            self.li[1].data.energy = 9.0 * inside
 
 
 # ---------------------------------------------------------------- the room
@@ -410,7 +421,8 @@ class Room:
         # the street: a house front with windows, one lamp
         q = bx("ar_out", (0, Y1 + 9.0, 3.0), (26, 0.1, 9), m["ar_night"], e, 0.0)
         L = [(tr((x, Y1 + 8.9, z)), (0.9, 0.04, 1.2)) for x, z in ((-6.2, 1.6), (-4.1, 1.6), (-1.3, 3.6), (1.2, 1.5), (3.0, 3.7), (5.4, 1.6), (6.9, 3.7), (-3.2, 3.7))]
-        BZ.boxes("ar_outw", L, m["ar_far"], e)
+        q.visible_shadow = False                                # the morning sun comes over it
+        BZ.boxes("ar_outw", L, m["ar_far"], e).visible_shadow = False
         bx("ar_pave", (0, Y1 + 4.6, -0.06), (26, 9, 0.10), m["ar_wall2"], e, 0.0)
         # a counter with prizes at the front left, a change machine at the front right
         bx("ar_ct", (-2.45, 4.55, 0.48), (0.62, 2.3, 0.96), m["ar_count"], e, 0.008), bx("ar_ct", (-2.45, 4.55, 0.985), (0.70, 2.4, 0.04), m["ar_wood"], e, 0.006)
