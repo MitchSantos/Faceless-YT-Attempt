@@ -71,6 +71,7 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "biskid": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.40, similarity_boost=0.8, style=0.35, speed=0.86)),    # EP88: nine, polite to whatever is under her bed
     "mom90": ("XrExE9yKIg1WjnnlVkGX", dict(stability=0.34, similarity_boost=0.8, style=0.55, speed=0.94)),  # EP90: a mother who feels sorry for a man she has never met
     "walt90": ("nPczCjzI2devNBz1zQrb", dict(stability=0.58, similarity_boost=0.8, style=0.18, speed=0.84)),  # EP90: he fixes boats, and he has heard every joke there is
+    "skog": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.46, similarity_boost=0.8, style=0.38, speed=0.86)),  # EP91: a teacher with lovely manners, and nothing behind them
     "bub": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.60, speed=1.00)),   # EP89: five, winning a board game, and he has forgotten the one word
     "biskid2": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.42, similarity_boost=0.8, style=0.30, speed=0.84)),   # the same, very relieved
     "nina": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.58, speed=1.00)),    # EP70: eight, has waited for this all year
@@ -219,6 +220,7 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "biskid": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mom90": "highpass=f=120,treble=g=1:f=5000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.25:13|29:0.10|0.05,volume=2.6,alimiter=limit=0.8:level=0",
     "walt90": "highpass=f=80,bass=g=2:f=140,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.22:17|37:0.10|0.06,volume=2.8,alimiter=limit=0.8:level=0",
+    "skog": "highpass=f=110,treble=g=1.5:f=5200,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.30:19|43|71:0.10|0.07|0.04,volume=5.0,alimiter=limit=0.8:level=0",
     "bub": "asetrate=44100*1.23,aresample=44100,atempo=0.86,highpass=f=190,treble=g=1.6:f=4200,aecho=0.9:0.18:23|41:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=2.3,alimiter=limit=0.8:level=0",
     "biskid2": "asetrate=44100*1.17,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.5,alimiter=limit=0.8:level=0",
     "mina": "asetrate=44100*1.19,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.6,alimiter=limit=0.8:level=0",

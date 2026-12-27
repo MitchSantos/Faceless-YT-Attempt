@@ -12212,11 +12212,427 @@ DOORSET = dict(climb89=(climb89, 0.62), low89=(low89, 0.62), stair89=(stair89, 0
                hang89=(hang89, 0.6), ticket89=(ticket89, 0.6), token89=(token89, 0.6), rip89=(rip89, 0.7), shut89=(shut89, 0.75))
 
 
+# ---------------------------------------------------------------- EP90: the hook on the car door
+S90 = 0.265
+# (eighth, length, midi, force): eight to the bar, eight bars; a guitar with a wobble in it, at a drive-in after the last film
+TUNE90 = [(0, 3, 64, .9), (3, 1, 67, .6), (4, 2, 71, .9), (6, 2, 70, .7), (8, 3, 67, .8), (11, 1, 64, .6), (12, 4, 66, .8),
+          (16, 3, 64, .8), (19, 1, 60, .6), (20, 2, 64, .8), (22, 2, 67, .7), (24, 6, 63, .9),
+          (32, 3, 64, .9), (35, 1, 67, .6), (36, 2, 71, .9), (38, 2, 74, .8), (40, 3, 72, .9), (43, 1, 71, .6), (44, 4, 67, .8),
+          (48, 2, 66, .8), (50, 2, 69, .7), (52, 2, 71, .8), (54, 2, 63, .7), (56, 7, 64, .9)]
+BASS90 = [(40, 47, 52), (40, 47, 50), (45, 52, 48), (47, 54, 51), (40, 47, 52), (45, 52, 48), (47, 51, 54), (40, 47, 52)]
+
+
+def _surf90(midi, secs, force, seed, wob=5.6):
+    """One note of an electric guitar through a wobbling amplifier."""
+    n = int(SR * (secs + 1.6))
+    t = np.arange(n) / SR
+    f = 440 * 2 ** ((midi - 69) / 12) * (1 + 0.010 * np.exp(-t / 0.035) + 0.0016 * np.sin(2 * PI * 5.0 * t) * np.clip(t - 0.25, 0, 1))
+    ph = 2 * PI * np.cumsum(f) / SR
+    y = sum(np.sin(h * ph + 0.7 * h) * np.sin(PI * h * 0.17) / h ** 0.92 * np.exp(-t * (0.9 + 0.42 * h)) for h in range(1, 17) if h * 440 * 2 ** ((midi - 69) / 12) < 9000)
+    r = np.random.default_rng(seed)
+    y = y * (1 - 0.42 * (0.5 + 0.5 * np.sin(2 * PI * wob * t + r.uniform(0, 1)))) + 0.10 * band(r.normal(size=n), 1800, 5200) * np.exp(-t / 0.006)
+    return np.tanh(1.5 * y * force) * np.minimum(1, t / 0.002) * np.where(t < secs, 1.0, np.exp(-(t - secs) / 0.14))
+
+
+def _brush90(seed, force, long=False):
+    r = np.random.default_rng(seed)
+    n = int(SR * (0.30 if long else 0.12))
+    t = np.arange(n) / SR
+    return band(r.normal(size=n), 1800, 7800) * force * (np.sin(PI * t / t[-1]) ** 2 if long else np.exp(-t / 0.028))
+
+
+def surf90(secs=17.0):
+    """Eight bars of 2.12 s from 0.02: guitar, plucked bass, brushes."""
+    n = int(SR * secs)
+    x = np.zeros(n + 6 * SR)
+    for i, (a, d, k, g) in enumerate(TUNE90):
+        put(x, _surf90(k, d * S90 * 0.96, g, 17800 + i), 0.02 + a * S90, 0.20)
+    for i, b in enumerate(BASS90):
+        for h, k, g in ((0, b[0], 1.0), (3, b[1], 0.55), (4, b[2] - 12, 0.85), (6, b[1], 0.50)):
+            put(x, _pizz78(k, g, 17840 + 8 * i + h), 0.02 + (8 * i + h) * S90, 0.90)
+        for h in range(8):
+            put(x, _brush90(17910 + 8 * i + h, 0.35 if h % 4 == 2 else 0.16, h % 4 == 2), 0.02 + (8 * i + h) * S90, 0.16)
+    return room(np.tanh(0.95 * x[:n]), 1.9, 3600, 0.34, 17980)[:n]
+
+
+def low90(secs=34.0):
+    """The same tune an octave down and half as fast (bars of 4.24 s), out over the water."""
+    n = int(SR * secs)
+    x = np.zeros(n + 8 * SR)
+    q = S90 * 2
+    for i, (a, d, k, g) in enumerate(TUNE90):
+        put(x, _surf90(k - 12, d * q * 0.98, g, 17990 + i, 3.1), 0.02 + a * q, 0.19)
+    for i, b in enumerate(BASS90):
+        m = int(SR * 4.6)
+        t = np.arange(m) / SR
+        f = 440 * 2 ** ((b[0] - 12 - 69) / 12)
+        y = sum(np.sin(2 * PI * f * h * t + h) / h ** 1.25 for h in range(1, 12)) * (0.75 + 0.25 * np.sin(2 * PI * 3.1 * t))
+        put(x, y * np.minimum(1, t / 0.9) * np.clip((4.5 - t) / 0.7, 0, 1), 0.02 + i * 8 * q, 0.080)
+    return room(np.tanh(1.0 * x[:n]), 3.2, 2400, 0.46, 18030)[:n]
+
+
+def lake90(secs=14.0):
+    """A lake at night: crickets near and far, small water on a shore, one frog. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        x = band(r.normal(size=n), 60, 420) * 0.35 * _gust(r, n, 0.4)
+        for hz, rate, g in ((4150, 17, 0.040), (4620, 23, 0.026), (3700, 13, 0.018)):
+            x += g * _chirr(r, secs + 1.0, hz, rate, 0.5)[:n]
+        x += 0.16 * _lap(r, secs + 1.0, 2.6)[:n]
+        for at in r.uniform(1, secs - 2, 2):
+            m = int(SR * 0.30)
+            t = np.arange(m) / SR
+            put(x, np.sin(2 * PI * (310 - 80 * t) * t) * np.maximum(0, np.sin(2 * PI * 34 * t)) * np.sin(PI * t / 0.30) ** 2, at, 0.030)
+        return loop(x, 1.0)
+    return wide(one, (18040, 18041))
+
+
+def drive90(secs=8.0):
+    """Inside the old car on a small road. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = band(r.normal(size=n), 45, 260) * 1.0 + band(r.normal(size=n), 400, 1500) * 0.07
+        ph = 2 * PI * np.cumsum(47 + 1.5 * np.sin(2 * PI * 0.21 * t)) / SR
+        x += 0.40 * np.sin(ph) + 0.24 * np.sin(2 * ph + 0.4) + 0.12 * np.sin(3.5 * ph)
+        for at in np.arange(0.4, secs, 0.86):
+            put(x, _thud(r, 0.35, 0.22), at + r.uniform(-0.05, 0.05), 1.6)
+        return loop(x, 1.0)
+    return wide(one, (18045, 18046))
+
+
+def swing90(secs=3.4):
+    """The claw swings on the handle: horn on chrome at each end of the swing, less and less. First knock at 0.05."""
+    r = np.random.default_rng(18050)
+    x = np.zeros(int(SR * secs))
+    for k in range(7):
+        g = np.exp(-0.26 * k)
+        put(x, modes([(2350 + 60 * (k % 2), 0.8, 26), (4180, 0.6, 34), (1240, 0.7, 40), (640, 0.6, 60)], 0.4, g, 0.25, 18051 + k), 0.05 + 0.490 * k, 0.5)
+        put(x, _creak(r, 0.24, 620)[: int(SR * 0.30)] * np.hanning(int(SR * 0.30)), 0.17 + 0.490 * k, 0.16 * g)
+    return room(x, 0.8, 5200, 0.16, 18060)[: int(SR * secs)]
+
+
+def slam90(secs=1.6):
+    """A heavy old car door; the claw is caught in the handle. The door shuts at 0.10."""
+    r = np.random.default_rng(18061)
+    x = np.zeros(int(SR * secs))
+    put(x, _thud(r, 1.0, 0.5), 0.10, 9.0), put(x, _iron(r, 0.9, 0.5, 0.7), 0.10, 0.9), put(x, _thud(r, 0.6, 0.3), 0.13, 5.0)
+    put(x, modes([(2350, 0.9, 24), (4180, 0.6, 30), (1240, 0.8, 34)], 0.4, 1.0, 0.3, 18063), 0.17, 0.42)
+    return room(x, 0.9, 3400, 0.22, 18064)[: int(SR * secs)]
+
+
+def pin90(secs=0.5):
+    """The little lock pin goes down."""
+    r = np.random.default_rng(18065)
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(1900, 0.8, 45), (3300, 0.6, 60), (760, 0.8, 50)], 0.2, 0.7, 0.5, 18066), 0.05), put(x, _thud(r, 0.4, 0.14), 0.055, 5.0)
+    return room(x, 0.6, 4200, 0.10, 18067)[: int(SR * secs)]
+
+
+def star90(secs=2.6):
+    """Two falling stars: nearly nothing."""
+    def one(r):
+        n = int(SR * secs)
+        x = np.zeros(n)
+        for at, hz, g in ((0.05, 3300, 1.0), (0.72, 4100, 0.6), (1.22, 3700, 0.5)):
+            m = int(SR * 0.9)
+            t = np.arange(m) / SR
+            y = (np.sin(2 * PI * (hz * t - 700 * t ** 2)) * 0.5 + np.sin(2 * PI * (hz * 1.5 * t - 900 * t ** 2)) * 0.25 + 0.5 * band(r.normal(size=m), 3000, 9000)) * np.minimum(1, t / 0.10) * np.exp(-t / 0.20)
+            put(x, y, at, 0.3 * g)
+        return x
+    return np.stack([room(one(np.random.default_rng(k)), 2.4, 7000, 0.6, k)[: int(SR * secs), i] for i, k in enumerate((18070, 18071))], 1)
+
+
+def _wav90(r, n, rate):
+    """0..1, a new value `rate` times a second."""
+    m = int(n / SR * rate) + 4
+    return np.interp(np.arange(n) / SR * rate, np.arange(m), r.uniform(0.0, 1.0, m))
+
+
+def _drag90(r, secs, lo, hi, stick=38):
+    """Something hard and pointed drawn along a sheet: hiss, a squeal that wanders, and small stops."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    v = 0.6 + 0.4 * _wav90(r, n, 1.6)
+    x = band(r.normal(size=n), lo, hi) * 1.6 * v
+    f = 1450 + 260 * np.sin(2 * PI * 0.7 * t + r.uniform(0, 6)) + 90 * np.sin(2 * PI * 3.3 * t)
+    ph = 2 * PI * np.cumsum(f) / SR
+    gate = np.clip(0.55 + 0.6 * np.sin(2 * PI * np.cumsum(stick * (0.7 + 0.5 * v)) / SR), 0, 1)
+    return x * (0.45 + 0.55 * gate) + 0.16 * (np.sin(ph) + 0.6 * np.sin(2.76 * ph)) * gate * v ** 2
+
+
+def scratch90(secs=6.2):
+    """From the back all the way to the front, along the outside of our car: it starts behind us and ends beside my ear."""
+    n = int(SR * secs)
+    out = np.zeros((n, 2))
+    t = np.arange(n) / SR
+    near = np.clip(t / (secs - 0.4), 0, 1)
+    for k in range(5):
+        r = np.random.default_rng(18080 + k)
+        y = _drag90(r, secs, 900 + 150 * k, 3600 + 300 * k, 30 + 5 * k) * np.minimum(1, t / 0.25) * np.clip((secs - 0.05 - t) / 0.12, 0, 1)
+        out[:, 0] += y * 0.35 * (0.35 + 0.65 * near)
+        out[:, 1] += y * 0.35 * (0.50 + 0.50 * near) * (0.7 + 0.1 * k)
+    body = np.zeros(n)
+    r = np.random.default_rng(18090)
+    for at in np.arange(0.1, secs - 0.3, 0.31):
+        put(body, _iron(r, 0.25, 0.4, 0.55), at + r.uniform(0, 0.1), 0.5 * (0.3 + 0.7 * at / secs))
+    x = out + np.stack([body[:n], body[:n]], 1)
+    return np.stack([room(x[:, i], 0.7, 3600, 0.14, 18092 + i)[:n, i] for i in (0, 1)], 1)
+
+
+def away90(secs=2.9):
+    """She turns the key at 0.05, it catches, the wheels spin backwards on gravel from 0.75."""
+    r = np.random.default_rng(18095)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k in range(3):
+        put(x, _thud(r, 0.8, 0.12) * 5 + np.pad(_iron(r, 0.3, 0.12, 0.6), (0, 0)) * 0.4, 0.05 + 0.11 * k, 0.6)
+    rev = np.clip((t - 0.34) / 0.08, 0, 1)
+    f = 34 + 70 * np.clip((t - 0.60) / 1.3, 0, 1) ** 0.7
+    ph = 2 * PI * np.cumsum(f) / SR
+    x += rev * (np.tanh(2.2 * (np.sin(ph) + 0.6 * np.sin(2 * ph + 1) + 0.4 * np.sin(3 * ph) + 0.25 * np.sin(5.5 * ph))) * 0.34 + band(r.normal(size=n), 60, 500) * 0.8)
+    x += np.clip((t - 0.74) / 0.10, 0, 1) * np.clip((secs - t) / 0.9, 0, 1) * band(r.normal(size=n), 700, 4600) * 1.3 * (0.6 + 0.4 * _wav90(r, n, 3))
+    for at in np.sort(r.uniform(0.76, 2.2, 60)):
+        put(x, modes([(r.uniform(900, 3600), 0.7, 60), (r.uniform(400, 900), 0.5, 70)], 0.08, 1.0, 0.4, int(at * 9999)), at, 0.10)
+    return room(np.tanh(x), 0.8, 3200, 0.16, 18097)[:n]
+
+
+def skid90(secs=2.6):
+    """The car comes home: it is there from 0.0, brakes at 0.55, stands at 1.02 and rocks on its springs."""
+    r = np.random.default_rng(18100)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    go = np.clip(1 - (t - 0.50) / 0.55, 0, 1)
+    ph = 2 * PI * np.cumsum(38 + 62 * go) / SR
+    x = np.tanh(2 * (np.sin(ph) + 0.5 * np.sin(2 * ph + 1) + 0.3 * np.sin(3 * ph))) * 0.30 * (0.35 + 0.65 * go) * np.clip(t / 0.15, 0, 1) + band(r.normal(size=n), 60, 700) * 0.9 * go
+    sq = np.clip((t - 0.35) / 0.08, 0, 1) * np.clip((1.04 - t) / 0.05, 0, 1)
+    ps = 2 * PI * np.cumsum(820 + 130 * np.sin(2 * PI * 2.1 * t) - 160 * t) / SR
+    x += sq * (0.30 * (np.sin(ps) + 0.5 * np.sin(2.01 * ps) + 0.35 * np.sin(3.1 * ps)) + 0.8 * band(r.normal(size=n), 700, 2600))
+    put(x, _thud(r, 1.0, 0.4), 1.03, 6.0)
+    for k in range(4):
+        put(x, _creak(r, 0.26, 330 + 40 * (k % 2)), 1.10 + 0.33 * k, 0.34 * 0.7 ** k)
+    x *= np.clip((secs - t) / 0.5, 0, 1)
+    return room(np.tanh(x), 1.1, 3000, 0.22, 18103)[:n]
+
+
+def tip90(secs=1.8):
+    """The mug goes over on the claw (0.05) and the coffee lands on the drive (0.42)."""
+    r = np.random.default_rng(18110)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for at, g in ((0.05, 0.8), (0.24, 0.6), (0.43, 0.35), (0.80, 0.25)):
+        put(x, modes([(1480, 0.8, 14), (2930, 0.6, 18), (4700, 0.4, 24), (610, 0.4, 30)], 0.5, g, 0.2, int(18111 + 100 * at)), at, 0.42)
+    w = np.clip((t - 0.42) / 0.05, 0, 1) * np.clip((1.12 - t) / 0.25, 0, 1)
+    x += w * (band(r.normal(size=n), 500, 2600) * 0.9 * (0.6 + 0.4 * _wav90(r, n, 8)) + band(r.normal(size=n), 3000, 8000) * 0.25)
+    for at in r.uniform(1.05, 1.6, 6):
+        put(x, _drop(int(at * 9999), 900, 0.4), at, 0.25)
+    return room(x, 0.9, 4600, 0.18, 18118)[:n]
+
+
+def pass90(secs=4.4):
+    """Our car comes along the forest road from far away."""
+    r = np.random.default_rng(18120)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    g = 0.06 + 0.94 * (t / secs) ** 2.4
+    ph = 2 * PI * np.cumsum(52 + 3 * t) / SR
+    x = g * (np.tanh(1.6 * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph))) * 0.35 + band(r.normal(size=n), 80, 900) * 0.9 + band(r.normal(size=n), 900, 3800) * 0.35 * (t / secs))
+    return room(x * np.clip((secs - t) / 0.25, 0, 1) * np.clip(t / 0.3, 0, 1), 1.8, 2400, 0.35, 18122)[:n]
+
+
+def shed90(secs=13.0):
+    """Inside the boathouse: water under the boards, wood that works, the lamp. Loop."""
+    def one(r):
+        n = int(SR * (secs + 1.0))
+        t = np.arange(n) / SR
+        x = 0.30 * _lap(r, secs + 1.0, 1.9)[:n] + band(r.normal(size=n), 60, 340) * 0.35 * _gust(r, n, 0.4)
+        x += 0.030 * np.sin(2 * PI * 120 * t) + 0.012 * np.sin(2 * PI * 360 * t + 1)
+        for at in r.uniform(0.6, secs - 1.5, 4):
+            put(x, _creak(r, 0.7, r.uniform(120, 210)), at, 0.10)
+        for at in r.uniform(0.6, secs - 1.5, 3):
+            put(x, _wood(r, 0.25, 0.7), at, 0.25)
+        return loop(x, 1.0)
+    return wide(one, (18130, 18131))
+
+
+def ting90(secs=2.0):
+    """Steel on enamel, or steel on wood: it rings."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(2210, 1.0, 3.2), (3540, 0.7, 4.2), (5980, 0.5, 6.0), (1320, 0.4, 7.0), (8100, 0.25, 9.0)], 1.8, 0.9, 0.25, 18140), 0.03)
+    return room(x, 1.1, 6000, 0.24, 18141)[: int(SR * secs)]
+
+
+def tock90(secs=1.6):
+    """The claw on the bench, three times (0.05, 0.40, 0.75): horn, and no ring at all."""
+    r = np.random.default_rng(18145)
+    x = np.zeros(int(SR * secs))
+    for k in range(3):
+        put(x, modes([(430, 1.0, 46), (870, 0.7, 60), (1510, 0.35, 90)], 0.25, 1.0, 0.35, 18146 + k), 0.05 + 0.35 * k, 0.9), put(x, _thud(r, 0.6, 0.16), 0.05 + 0.35 * k, 4.0)
+    return room(x, 0.6, 2600, 0.14, 18150)[: int(SR * secs)]
+
+
+def trace90(secs=1.7):
+    """The steel hook goes along one scratch, politely."""
+    r = np.random.default_rng(18152)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    y = _drag90(r, secs, 2200, 6500, 22) * 0.35 * np.minimum(1, t / 0.2) * np.clip((secs - 0.1 - t) / 0.3, 0, 1)
+    return room(y, 0.7, 5200, 0.14, 18153)[:n]
+
+
+def grav90(secs=2.4):
+    """Three people walk on gravel."""
+    r = np.random.default_rng(18155)
+    x = np.zeros(int(SR * (secs + 0.4)))
+    for at, g in ((0.05, 1.0), (0.22, 0.45), (0.56, 0.95), (0.70, 0.40), (0.93, 0.35), (1.07, 1.0), (1.30, 0.42), (1.58, 0.95), (1.71, 0.40), (1.98, 0.38)):
+        put(x, _gravel84(r, g, 0.30), at, 1.0)
+    return room(x[: int(SR * secs)], 0.8, 4200, 0.16, 18157)[: int(SR * secs)]
+
+
+def pat90(secs=0.6):
+    """A small hand on a big scratch."""
+    r = np.random.default_rng(18160)
+    x = np.zeros(int(SR * secs))
+    put(x, _thud(r, 0.7, 0.20), 0.05, 6.0), put(x, _wood(r, 0.25, 1.2), 0.05, 0.5)
+    return room(x, 0.7, 3200, 0.14, 18161)[: int(SR * secs)]
+
+
+def glow90(secs=3.0):
+    """The light goes through it."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    y = sum(np.sin(2 * PI * f * t * (1 + 0.0007 * np.sin(k)) + k) * g * np.clip(t / (0.35 + 0.12 * k), 0, 1) ** 1.5 for k, (f, g) in enumerate(((329.6, 1.0), (392.0, 0.7), (493.9, 0.7), (739.9, 0.45), (1318.5, 0.22), (1975.5, 0.12))))
+    return room(y * (0.85 + 0.15 * np.sin(2 * PI * 4.3 * t)) * np.clip((secs - t) / 1.1, 0, 1) * 0.3, 2.2, 5200, 0.45, 18165)[:n]
+
+
+def wall90(secs=3.2):
+    """Something leans along the outside of the boards: they take the weight one by one."""
+    r = np.random.default_rng(18170)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 60, 380) * 1.4 * np.sin(PI * np.clip(t / secs, 0, 1)) ** 0.7
+    for k in range(9):
+        at = 0.25 + 0.30 * k + r.uniform(-0.05, 0.05)
+        if at < secs - 0.4:
+            put(x, _wood(r, 0.55, 0.55 + 0.1 * r.random()), at, 0.8), put(x, _creak(r, 0.32, r.uniform(110, 190)), at + 0.05, 0.26)
+    x += _drag90(r, secs, 300, 1500, 16) * 0.30 * np.clip(t / 1.2, 0, 1)
+    return room(x * np.clip((secs - t) / 0.3, 0, 1), 0.9, 2200, 0.26, 18172)[:n]
+
+
+def rip90(secs=3.7):
+    """Four claws come through the boards and go along the wall. The points are through at 0.10."""
+    n = int(SR * secs)
+    out = np.zeros((n, 2))
+    t = np.arange(n) / SR
+    env = np.clip((t - 0.06) / 0.05, 0, 1) * np.clip((3.35 - t) / 0.12, 0, 1)
+    for i in (0, 1):
+        r = np.random.default_rng(18180 + i)
+        x = _drag90(r, secs, 260, 2400, 21) * 0.55 * env + band(r.normal(size=n), 2200, 6000) * 0.13 * env * (0.5 + 0.5 * _wav90(r, n, 5))
+        q = np.random.default_rng(18185)
+        for k in range(4):
+            put(x, _wood(q, 1.0, 0.8 + 0.15 * k), 0.08 + 0.022 * k, 1.1)
+        for at in np.arange(0.25, 3.3, 0.105):
+            at = at + q.uniform(-0.03, 0.03)
+            put(x, _wood(q, q.uniform(0.4, 1.0), q.uniform(0.8, 1.7), 0.2), at, 0.8 * (0.8 + 0.4 * (i == int(at > 1.6)))), put(x, modes([(q.uniform(700, 2400), 1, 50)], 0.06, q.uniform(0.3, 0.9), 0.8, int(at * 9999)), at + 0.02, 0.5)
+        out[:, i] = room(np.tanh(1.1 * x[:n]), 1.0, 3200, 0.20, 18190 + i)[:n, i]
+    return out
+
+
+def chips90(secs=1.6):
+    """The last splinters fall, and the wind has found the holes."""
+    r = np.random.default_rng(18195)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 520, 1100, 3) * 0.5 * np.sin(PI * t / secs) ** 1.0
+    for at in (0.05, 0.13, 0.30, 0.34, 0.52, 0.80, 1.05):
+        put(x, modes([(r.uniform(1100, 2600), 0.8, 55), (r.uniform(500, 900), 0.6, 60)], 0.12, 0.8, 0.4, int(at * 9999)), at, 0.40)
+    return room(x, 1.1, 4200, 0.26, 18196)[:n]
+
+
+def door90(secs=2.6):
+    """The iron latch (0.05), and the door comes in a little, with all it has to say (0.45 to 1.9)."""
+    r = np.random.default_rng(18200)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    put(x, _iron(r, 0.8, 0.5, 1.1), 0.05, 0.9), put(x, _wood(r, 0.5, 0.6), 0.07, 0.8)
+    y = _hinge(r, 1.55, 160, 260, 1.0)
+    put(x, y, 0.42, 0.75)
+    return room(x[:n], 1.1, 3000, 0.26, 18202)[:n]
+
+
+def nail90(secs=1.4):
+    """Horn on an iron nail; it swings twice."""
+    x = np.zeros(int(SR * secs))
+    for at, g in ((0.05, 1.0), (0.42, 0.45), (0.86, 0.25)):
+        put(x, modes([(1240, 0.9, 32), (2350, 0.6, 28), (3900, 0.3, 40), (520, 0.7, 50)], 0.4, g, 0.3, int(18205 + 10 * at)), at, 0.6)
+    return room(x, 0.9, 4200, 0.22, 18209)[: int(SR * secs)]
+
+
+def paw90(secs=3.0):
+    """Wet fur comes down past the roof (0 to 0.9), two points meet very softly (1.02)."""
+    r = np.random.default_rng(18210)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = (band(r.normal(size=n), 250, 2600) * 0.9 + band(r.normal(size=n), 60, 240) * 0.9) * (0.5 + 0.5 * _wav90(r, n, 4)) * np.interp(t, [0, 0.35, 0.9, 1.3, 2.0, secs], [0, 0.8, 0.35, 0.12, 0.35, 0])
+    put(x, modes([(980, 1.0, 40), (1730, 0.6, 46), (3000, 0.3, 60)], 0.25, 0.8, 0.3, 18212), 1.02, 0.5), put(x, modes([(1120, 0.7, 44), (2100, 0.4, 50)], 0.25, 0.5, 0.3, 18213), 1.10, 0.4)
+    for at in r.uniform(0.4, 2.8, 7):
+        put(x, _drop(int(at * 9999) + 3, r.uniform(500, 900), 0.6), at, 0.22)
+    return room(x, 1.2, 2800, 0.28, 18214)[:n]
+
+
+def thanks90(secs=2.4):
+    """A very large throat, very quietly: it has its claw back."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(18220)
+    f = 41 + 9 * np.sin(PI * t / secs) - 4 * t
+    ph = 2 * PI * np.cumsum(f) / SR
+    pul = np.maximum(0, np.sin(ph)) ** 3
+    x = sum(band(pul * (1 + 0.3 * r.normal(size=n)), a, b) * g for a, b, g in ((70, 160, 1.0), (240, 420, 0.8), (620, 980, 0.35)))
+    return room(x * np.sin(PI * np.clip(t / secs, 0, 1)) ** 0.8 * 2.0, 1.8, 1500, 0.36, 18222)[:n]
+
+
+def wade90(secs=3.2):
+    """Out in the fog something the size of the boathouse walks along in the shallow water."""
+    r = np.random.default_rng(18230)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for at, g in ((0.10, 0.8), (1.30, 1.0), (2.45, 0.9)):
+        put(x, _thud(r, 1.0, 0.7), at, 7.0 * g)
+        m = int(SR * 1.0)
+        put(x, _slosh(m, r, 160, 900, 1.3)[:m] * np.hanning(m), at + 0.05, 0.8 * g)
+    return room(x[:n], 2.4, 1300, 0.45, 18232)[:n]
+
+
+def roof90(secs=3.0):
+    """The springs of a car that carries much more than two."""
+    r = np.random.default_rng(18240)
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for k, at in enumerate((0.10, 0.62, 1.20, 1.74, 2.32)):
+        put(x, _creak(r, 0.42, 210 + 50 * (k % 2)), at, 0.55), put(x, _thud(r, 0.5, 0.25), at + 0.10, 2.2)
+    return room(x[:n], 0.8, 2400, 0.18, 18242)[:n]
+
+
+def torch90(secs=0.5):
+    """The switch of a torch."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(1500, 0.8, 50), (2900, 0.7, 65), (620, 0.5, 60)], 0.15, 0.8, 0.5, 18245), 0.04)
+    return room(x, 0.6, 4200, 0.12, 18246)[: int(SR * secs)]
+
+
+HOOKSET = dict(surf90=(surf90, 0.62), low90=(low90, 0.62), lake90=(lake90, 0.5), drive90=(drive90, 0.6), swing90=(swing90, 0.6), slam90=(slam90, 0.85), pin90=(pin90, 0.7), star90=(star90, 0.5), scratch90=(scratch90, 0.7), away90=(away90, 0.85), skid90=(skid90, 0.85),
+               tip90=(tip90, 0.7), pass90=(pass90, 0.7), shed90=(shed90, 0.5), ting90=(ting90, 0.6), tock90=(tock90, 0.8), trace90=(trace90, 0.55), grav90=(grav90, 0.65), pat90=(pat90, 0.7), glow90=(glow90, 0.55), wall90=(wall90, 0.75), rip90=(rip90, 0.9), chips90=(chips90, 0.65),
+               door90=(door90, 0.75), nail90=(nail90, 0.65), paw90=(paw90, 0.7), thanks90=(thanks90, 0.7), wade90=(wade90, 0.8), roof90=(roof90, 0.7), torch90=(torch90, 0.6))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**HOOKSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

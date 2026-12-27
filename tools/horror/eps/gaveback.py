@@ -100,7 +100,7 @@ def _camera():
         one=[("0", (WX + 7.66, 1.72, 0.98), (WX + 6.76, 0.83, 0.70), 44), ("1", (WX + 7.62, 2.00, 0.96), (WX + 6.76, 1.12, 0.70), 46)],
         five=[("0", (WX + 7.62, 0.80, 0.84), (WX + 6.72, 0.06, 0.66), 52), ("1", (WX + 7.72, 0.90, 0.88), (WX + 6.72, 0.06, 0.66), 42)],
         tap=[("0", (WX + 0.70, 3.30, 1.26), (WX + 0.15, 2.20, 1.17), 35), ("1", (WX + 0.66, 3.22, 1.26), (WX + 0.17, 2.18, 1.19), 36.5)],
-        amber=[("0", (WX + 0.05, 1.66, 1.50), (WX + 0.01, 3.10, 1.72), 26), ("1", (WX + 0.05, 1.72, 1.50), (WX + 0.02, 3.10, 1.74), 27.5)],
+        amber=[("0", (WX + 0.03, 1.60, 1.50), (WX + 0.12, 3.10, 1.72), 25), ("1", (WX + 0.03, 1.66, 1.50), (WX + 0.13, 3.10, 1.73), 26)],
         wall=[("0", (WX + 1.75, 3.10, 1.70), (WX - 2.6, 3.02, 1.30), 19), ("1", (WX + 1.60, 3.06, 1.68), (WX - 2.6, 2.95, 1.30), 20)],
         four=[("0", (WX - 0.72, 2.30, 1.42), (WX - 2.20, 3.72, 1.32), 26), ("1", (WX - 0.78, 2.36, 1.42), (WX - 2.20, 3.80, 1.33), 27)],
         door=[("0", (WX - 0.45, 3.05, 1.54), (WX - 1.72, 5.70, 1.34), 28), ("1", (WX - 0.55, 3.25, 1.54), (WX - 1.74, 5.70, 1.36), 30)],
@@ -646,11 +646,11 @@ def animate(st, f):
         Mc = M.clawM(ce + P(0, 0, -0.105), (0.10 + tw, 0.05, 1), (-0.98, 0.20, 0))
         need("claw").set(free=Mc, lamp=1.0 * a)
         gp = Mc @ M._pts()[2]
-        F(4, (WX - 0.15, 1.55, 1.35), tuple(gp), 0.2, 2.6, WARM)
-        walt(WX + 0.60, 1.56, PI, dict(lids=0.8), hook=((-0.170, -0.25, 0.95), (0.52, -0.80, 0.0), (0.85, 0.50, 0)), left=fist(1, gp, (0.05, 0.1, 1), (-0.45, 0.85, 0.1), KW), lshape=GRIP, mug=None, lean=0.10)
+        F(4, (WX - 0.10, 1.35, 1.55), tuple(gp), 0.2, 2.8, WARM)
+        walt(WX + 0.60, 1.56, PI, dict(lids=0.8), hook=((-0.170, -0.25, 0.95), (0.52, -0.80, 0.0), (0.85, 0.50, 0)), left=fist(1, gp, (0.05, 0.1, 1), (-0.62, 0.72, 0.1), KW), lshape=GRIP, mug=None, lean=0.10)
         g = ease(t, t0 + 0.25, t0 + 0.8)
-        kid("me", MX - 0.06, MY - 0.06, 0.40, head=0.10, nod=-0.30, face=dict(lids=1.10 - blink(0.4), smile=-0.05, jaw=0.20 * g, gaze=(0, 8)))
-        kid("dee", DX_ + 0.03, DY + 0.05, 0.28, head=0.05, nod=-0.18, face=dict(lids=1.06 - blink(1.9), smile=-0.05, jaw=0.10 * g, gaze=(0, 8)))
+        kid("me", MX + 0.14, MY - 0.06, 0.24, head=0.04, nod=-0.30, face=dict(lids=1.10 - blink(0.4), smile=-0.05, jaw=0.20 * g, gaze=(0, 8)))
+        kid("dee", DX_ + 0.12, DY + 0.05, 0.02, head=-0.02, nod=-0.18, face=dict(lids=1.06 - blink(1.9), smile=-0.05, jaw=0.10 * g, gaze=(0, 8)))
         F(2, (WX + 0.1, 2.6, 1.85), (WX - 0.2, 3.6, 1.2), 0.25, 5.0 * a + 1.5, AMB), F(3, (WX - 1.6, 2.7, 1.8), (WX - 0.2, 3.6, 1.2), 0.4, 3.5, ICE)
         hero, wide = P(ce.x, ce.y, ce.z), 5.5
     elif w in ("wall", "rip", "four"):
@@ -815,7 +815,7 @@ def animate(st, f):
         ed = P(0.90 + 1.14 * S(a), 1.0 - 1.14 * C(a), 0.965)
         y = ease(t, t0, T("got") + 0.25)
         kid("me", 1.66 + 0.10 * y, -0.52 - 0.12 * y, 0.62, hands=(None, w_(ed + P(0.0, -0.075, 0.035), (0.10, 0.85, -0.25), (0.05, -0.25, -0.95))), sign=("hang", "rest"), head=0.05, nod=0.02, face=dict(lids=0.86 - blink(1.0) * 0.8, smile=0.26, gaze=(0, 0)))
-        F(2, (3.9, -1.5, 2.3), (1.6, -0.5, 1.0), 0.6, 40, PALE), F(3, (-1.5, -3.5, 3.0), (0.3, -0.5, 1.9), 0.7, 40, ICE), F(4, (1.7, -0.9, 2.1), (0.86, 0.16, 1.36), 0.3, 13, ICE)
+        F(2, (3.9, -1.5, 2.3), (1.6, -0.5, 1.0), 0.6, 40, PALE), F(3, (-1.5, -3.5, 3.0), (0.3, -0.5, 1.9), 0.7, 40, ICE), F(4, (1.7, -0.9, 2.1), (0.86, 0.16, 1.36), 0.3, 26, ICE)
         st.area[4].visible_glossy = True
         hero, wide = P(1.66, -0.5, 1.05), 6.5
     st.hero = V3(hero)
@@ -837,12 +837,88 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), dee=ok(g["dee"].objs()), mom=ok(g["mom"].objs()), walt=ok(g["walt"].objs()), claw=[g["claw"].o], cup=ok(M.fam(g["cup"])), paw=ok(g["paw"].objs()), hump=[g["hump"].o], door=ok(M.fam(g["shed"].door)),
                 car=ok(g["car"].parts), torch=ok(M.fam(g["torch"]))), ("fill", "lamp", "hk_puf", "hk_spl", "hk_rip", "hk_fly", "c_stars", "hk_streak", "hk_pour", "hk_sglow")
 
-CAPS = []
+import json
+
+CAPS = [("38.68", "45.575", 1640), ("55.30", "57.168", 1640), ("66.535", "69.72", 1640), ("69.73", "71.95", 1700)]
 RIDE = [("back1-0.30", "b1-0.25", 0.10), ("walks-0.40", "tries-0.35", 1.0), ("from2-0.15", "four2-0.30", 0.25), ("g1-0.35", "got-0.35", 0.35)]
 BLACK = []
-PAIRS = ()
-MIX = []
-SOUND = dict(drone=[("0", 0.0)], booms=[], heart=[], sting=[])
+PAIRS = (("me", "claw"), ("me", "car"), ("dee", "car"), ("mom", "claw"), ("mom", "cup"), ("walt", "claw"), ("walt", "cup"), ("walt", "car"), ("walt", "door"), ("claw", "car"), ("claw", "door"), ("paw", "door"), ("paw", "claw"), ("paw", "car"), ("hump", "car"), ("me", "dee"), ("me", "walt"), ("dee", "walt"), ("dee", "torch"), ("paw", "walt"), ("me", "paw"))
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+_VO = json.loads((Path(__file__).resolve().parents[3] / "assets/horror/gaveback_vo.json").read_text())["marks"]
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def surf(at, to, vol, bar=0, fade=0.6, fadein=0.01, **k):
+    """The guitar at the drive-in; bar: 0..7, 2.12 s each."""
+    return ("surf90", at, to, vol, dict(loop=False, start=0.02 + 2.12 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.9, fadein=0.05, **k):
+    """The same, out over the water; bar: 0..7, 4.24 s each."""
+    return ("low90", at, to, vol, dict(loop=False, start=0.02 + 4.24 * bar, fade=fade, fadein=fadein, **k))
+
+
+NIGHT = lambda a, b, v=0.16, start=0.0, **k: ("lake90", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+SHED = lambda a, b, v=0.18, start=0.0, **k: ("shed90", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+CAR = lambda a, b, v=0.20, start=0.0, **k: ("drive90", a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+
+MIX = [
+    # there was a hook on our car door
+    NIGHT("0", "back1-0.30", 0.14, 0.5, lp=5000), one("swing90", "0+0.08", 3.1, 0.34, 0.05, start=0.30), surf("0+0.05", "b1-0.35", 0.26, 0, 0.8),
+    # we went back to return it
+    CAR("back1-0.30", "b1-0.25", 0.22, 1.0),
+    # the lake, the stars
+    NIGHT("b1-0.25", "b2-0.25", 0.26, 3.0), low("b1-0.10", "b2-0.30", 0.22, 0, 0.7), one("star90", "shooting-0.05", 2.4, 0.34, 0.05),
+    # the man with the hook
+    NIGHT("b2-0.25", "walks-0.40", 0.13, 8.0, lp=1600), one("torch90", "b2-0.10", 0.4, 0.40, 0.04), low("man1-0.10", "tries-0.40", 0.24, 4, 0.5),
+    NIGHT("walks-0.40", "tries-0.35", 0.28, 10.0), one("walk_leaves", "walks-0.15", 2.3, 0.26, 0, fade=0.4),
+    # he tries every car door: click
+    NIGHT("tries-0.35", "b3-0.30", 0.12, 1.0, lp=1400), one("pin90", "tries+1.42", 0.4, 0.62, 0.05),
+    # something scratched along our car
+    NIGHT("b3-0.30", "b4-0.20", 0.10, 4.0, lp=1000), one("scratch90", "some1-0.10", 6.15, 0.62, 0.0, fade=0.06), low("from1-0.10", "b4-0.25", 0.18, 5, 0.3),
+    # my sister isn't scared of anything
+    NIGHT("b4-0.20", "home1-1.05", 0.14, 6.0, lp=1400), one("breath_in", "b4+0.10", 1.4, 0.10), one("away90", "home1-1.70", 2.55, 0.80, 0.05, fade=0.3), NIGHT("home1-1.05", "home1-0.08", 0.14, 9.0),
+    one("skid90", "home1-0.08", 2.4, 0.74), NIGHT("home1-0.08", "c1-0.15", 0.14, 2.0),
+    # still swinging
+    NIGHT("c1-0.15", "c2-0.35", 0.18, 5.0), low("c1-0.05", "handle-0.30", 0.20, 6, 0.5), one("swing90", "there2+0.10", 2.0, 0.30, 0.05), one("swing90", "handle-0.10", 3.0, 0.40, 0.05), low("handle+0.10", "c2-0.35", 0.22, 7, 0.4),
+    # Mom
+    NIGHT("c2-0.35", "d1-0.30", 0.15, 8.0), one("home_door", "c2-0.35", 1.2, 0.20), surf("k1-0.05", "coffee1+0.05", 0.20, 4, 0.10), one("ting90", "k1-0.02", 1.2, 0.26, 0.03, lp=5000), one("tip90", "coffee1+0.28", 1.7, 0.66, 0.05),
+    # there's only one man at the lake with a hook
+    one("pass90", "d1-0.30", 4.0, 0.44, 0, fade=0.12), surf("d1-0.10", "d2-0.40", 0.20, 0, 0.5),
+    NIGHT("walt1-0.35", "d2-0.35", 0.18, 11.0), one("door90", "boats-0.42", 1.9, 0.30, 0.05), one("grav90", "walt1-0.10", 2.3, 0.26),
+    # he was holding his coffee
+    SHED("d2-0.35", "d3-0.30", 0.22, 0.5), one("ting90", "holding+0.02", 1.9, 0.42, 0.03),
+    SHED("d3-0.30", "k2-0.20", 0.22, 3.0), one("ting90", "ours-0.30", 1.4, 0.34, 0.03, lp=4200), one("tock90", "ours+0.32", 0.30, 0.40, 0.05, fade=0.06),
+    SHED("k2-0.20", "d4-0.20", 0.22, 6.0),
+    # one hook makes one scratch; we had five
+    NIGHT("d4-0.20", "d5-0.35", 0.18, 1.5), one("grav90", "d4-0.15", 1.7, 0.38), low("walked-0.10", "d5-0.40", 0.20, 0, 0.5), one("trace90", "one2-0.05", 1.6, 0.52), one("pat90", "five-0.02", 0.55, 0.52, 0.05),
+    # it didn't ring
+    SHED("d5-0.35", "e1-0.35", 0.18, 8.0), one("tock90", "tapped+0.12", 1.4, 0.78, 0.05),
+    # that's not a hook
+    one("glow90", "k3-0.38", 2.9, 0.48, 0, fade=0.5), low("nota-0.05", "e1-0.40", 0.18, 3, 0.4),
+    # something scratched along the wall outside
+    SHED("e1-0.35", "e2-0.25", 0.18, 2.0), one("wall90", "some2-0.10", 2.75, 0.74, 0, fade=0.15), one("rip90", "from2-0.05", 3.65, 0.82, 0.10, fade=0.2), one("chips90", "four2-0.32", 1.6, 0.50), low("four2-0.10", "e2-0.30", 0.24, 6, 0.6),
+    # Walt opened the door, just a little
+    SHED("e2-0.25", "hung-0.45", 0.17, 7.0), one("door90", "opened-0.22", 2.5, 0.58, 0.05), low("opened+0.40", "k4-0.25", 0.22, 7, 0.5),
+    NIGHT("hung-0.45", "e3-0.75", 0.20, 5.0, lp=3000), one("nail90", "hung+0.36", 1.2, 0.62, 0.05), ("breath88", "k4-0.25", "e3-0.75", 0.22, dict(LOOP, start=0.4, fadein=0.3, fade=0.3)),
+    # something took it, very gently
+    NIGHT("e3-0.75", "f1-0.35", 0.12, 9.0, lp=1500), one("paw90", "took-1.00", 3.0, 0.72), one("thanks90", "gently-0.30", 2.3, 0.40, fade=0.4), low("took-0.60", "f1-0.35", 0.18, 4, 0.5),
+    # people say it's him
+    NIGHT("f1-0.35", "lets-0.30", 0.26, 2.0), low("f1-0.25", "lets-0.35", 0.26, 0, 0.4), NIGHT("lets-0.30", "nobody-0.35", 0.22, 6.0), surf("lets-0.25", "nobody-0.40", 0.24, 4, 0.4),
+    NIGHT("nobody-0.35", "g1-0.35", 0.22, 9.0), one("wade90", "nobody-0.20", 3.0, 0.62, 0, fade=0.4), low("nobody-0.10", "g1-0.35", 0.18, 6, 0.4),
+    # slowly
+    CAR("g1-0.35", "got-0.35", 0.24, 4.0), one("roof90", "drove-0.10", 2.6, 0.56), surf("g1-0.20", "closed+0.38", 0.22, 6, 0.10),
+    # and I closed my door
+    NIGHT("got-0.35", "end", 0.16, 11.0, lp=5000, fade=0.1), one("car_latch90x", "got-0.10", 0.9, 0.0), one("slam90", "closed+0.45", 1.3, 0.95, 0.10), one("swing90", "closed+0.62", 1.35, 0.36, 0.05, fade=0.02),
+]
+MIX = [q for q in MIX if q[0] != "car_latch90x"]
+SOUND = dict(drone=[("0", 0.0), ("some1-0.2", 0.10), ("from1", 0.22), ("b4-0.2", 0.0), ("handle", 0.12), ("c2-0.35", 0.0), ("some2", 0.14), ("from2", 0.26), ("four2", 0.14), ("opened", 0.18), ("took", 0.22), ("f1-0.35", 0.0), ("nobody", 0.14), ("g1", 0.05), ("got", 0.0)],
+             booms=[("from2-0.02", 0.60), ("closed+0.45", 0.30)], heart=[("from1-0.2", "b4-0.25"), ("opened+0.4", "hung-0.45")], sting=[])
 EP = dict(
     slug="gaveback", look="drivein", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     spoken={}, gap=0.66,

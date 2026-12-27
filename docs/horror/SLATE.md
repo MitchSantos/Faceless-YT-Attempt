@@ -1225,3 +1225,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The end:** "Please wait." It has been sitting on our stairs since October, with a wool hat on and a cat in its lap. There is one word nobody can say anymore, and my little brother has just finished his turn. "Next!" So now, our door says: come tomorrow.
 - **Colour rule:** chalk white belongs to words, and to the tip of the finger that reads them.
 - **Comment question:** What would YOU write on our door?
+
+## 90 We Found a Hook on Our Car Door. So We Went Back to Return It (story card, told)
+
+- **Folklore:** The Hook, the campfire story American teenagers were telling each other by the 1950s: a parked car, a scratching sound, a quick drive home, and a hook hanging from the door handle. The first known print is a letter to Dear Abby on November 8, 1960. Sources (read as search summaries only, the pages themselves could not be opened from here): [Wikipedia](https://en.wikipedia.org/wiki/The_Hook), [Snopes](https://www.snopes.com//fact-check/the-hook/), [SleuthSayers](https://sleuthsayers.org/2015/10/the-legends-of-october.html), [USC Digital Folklore Archives](https://folklore.usc.edu/muscle-white/).
+- **Ours:** everything after the handle. Mom's coffee mug, the trip back to return it, Walt and his boats, five scratches, the claw that glows under the lamp, the nail on the outside of the door, and what rides home on our roof.
+- **Handled with care:** the old story makes a monster of a man with an artificial hand. Here he is the calmest and kindest person in it, he works with his hook, drinks with his hook, and the story about him is wrong. No asylum, no "madman", no murder, no couple in the car. The claw is one that was shed, the way a cat sheds them. Nobody is hurt.
+- **No gore:** four claws go through a wooden wall. Nothing else is touched.
+- **Hook:** a black hook swings from the door handle of a red station wagon. "There was a hook hanging from our car door. So we went back to return it."
+- **Fair clues:** five scratches in the very first picture, and one hook makes one scratch. The sound went all along the car, from the back to the front. His steel hook rings on the mug, ours goes "tock" on the bench. "Four scratches, this time": one claw is missing.
+- **The turn:** "That's not mine." Then: "That's not a hook." And something scratches along the wall outside.
+- **The end:** Walt opens the door just a little and hangs it on the outside. "You dropped this." Something takes it, very gently. People say it's him out there at night. He lets them; that way, nobody goes looking. We drove home. Slowly. I got out, and I closed my door.
+- **The loop:** the car sits low because something is lying on the roof with one paw over my open door. So: there was a hook hanging from our car door.
+- **Colour rule:** red belongs to people (the car, the mug, Walt's shirt, the torch). What is out there is only ever dark, wet, and in the way of the light.
+- **Comment question:** Would YOU have gone back to return it?
