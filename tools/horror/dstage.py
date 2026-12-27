@@ -379,6 +379,20 @@ def _card(img, c, t, T, mode, k=1.0):
     return Image.alpha_composite(img, lay)
 
 
+def cap_height(ep, T, caps, j, t):
+    """How high caption j stands at t. EP["cap_y"] says it by time; but one caption never changes its height within one shot: the height it has most of the time wins."""
+    R = ep.get("cap_y", [])
+    if not R:
+        return 1400
+    R = [(T(p), T(q), h) for p, q, h in R]
+    cuts = [T(k[0]) for k in ep.get("camera", []) if k[-1] == "cut" or isinstance(k[1], str)]
+    lo = max([caps[j]["s"] - 0.04] + ([caps[j - 1]["e"]] if j else []) + [c for c in cuts if c <= t + 1e-6])
+    hi = min([caps[j]["e"]] + [c for c in cuts if c > t + 1e-6])
+    n = [q / 24 for q in range(math.ceil(lo * 24 - 1e-6), int(hi * 24) + 2) if q / 24 < hi - 1e-9] or [t]
+    y = [next((h for p, q, h in R if p <= v < q), 1400) for v in n]
+    return max(reversed(y), key=y.count)
+
+
 def _frame(i):
     from PIL import Image, ImageDraw
     g = nstage.G
@@ -437,12 +451,12 @@ def _frame(i):
     if (not card or card[1] == "late") and not (tape and tape[1] == "rew"):
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
-        for c in g["caps"]:
+        for j, c in enumerate(g["caps"]):
             if c["s"] - 0.04 <= t < c["e"]:
                 k, sz = min(1.0, (t - c["s"] + 0.04) / 0.10), 74
                 while d.textlength(c["text"], font=g["font"](sz)) > post.W - 150:
                     sz -= 3
-                y = next((h for p, q, h in ep.get("cap_y", []) if T(p) <= t < T(q)), 1400)      # out of the way of something to read
+                y = cap_height(ep, T, g["caps"], j, t)          # out of the way of something to read
                 d.text((post.W / 2, y), c["text"], font=g["font"](sz), fill=(244, 240, 232, int(255 * k)), anchor="mm", stroke_width=6,
                        stroke_fill=(0, 0, 0, int(200 * k)))
                 break
