@@ -203,7 +203,7 @@ def mats():
     m["hk_hair"] = n("hk_hair", (0.360, 0.155, 0.052), 0.55, (0.250, 0.098, 0.032), 90, 0.2)
     m["hk_robe"], m["hk_robed"] = n("hk_robe", (0.250, 0.375, 0.420), 1.0, (0.200, 0.310, 0.355), 170, 0.9), n("hk_robed", (0.460, 0.500, 0.480), 1.0, (0.380, 0.420, 0.410), 170, 0.9)
     m["hk_curl"] = n("hk_curl", (0.620, 0.260, 0.300), 0.6, (0.520, 0.210, 0.250), 60, 0.3)
-    return m
+    return setmats(m)
 
 
 # ---------------------------------------------------------------- the thing on the door
@@ -876,3 +876,606 @@ class Hump:
 
     def set(self, M=None):
         self.o.matrix_world = M if M is not None else FAR
+
+
+# ---------------------------------------------------------------- places
+def setmats(m):
+    n, g, met = D.mat, Q.gloss, BI._metal
+    m["hk_clap"], m["hk_trim"] = n("hk_clap", (0.360, 0.375, 0.300), 0.8, (0.310, 0.325, 0.262), 3, 0.06), n("hk_trim", (0.560, 0.545, 0.480), 0.6, (0.500, 0.486, 0.425), 8, 0.05)
+    m["hk_conc"] = n("hk_conc", (0.240, 0.235, 0.215), 0.92, (0.165, 0.162, 0.150), 5, 0.3)
+    m["hk_lawn"], m["hk_blade"] = n("hk_lawn", (0.050, 0.095, 0.032), 1.0, (0.032, 0.066, 0.022), 24, 0.8), n("hk_blade", (0.070, 0.140, 0.040), 0.8, (0.110, 0.150, 0.050), 6)
+    m["hk_shing"] = n("hk_shing", (0.085, 0.075, 0.068), 0.95, (0.055, 0.050, 0.046), 40, 0.6)
+    m["hk_fir"] = BI.air(n("hk_fir", (0.020, 0.040, 0.030), 0.95, (0.012, 0.026, 0.020), 3), 0.0085, 0.93)
+    m["hk_trunk"] = BI.air(n("hk_trunk", (0.095, 0.066, 0.048), 0.95, (0.045, 0.032, 0.025), 14, 0.9), 0.0085, 0.93)
+    m["hk_grav"] = BI.air(n("hk_grav", (0.205, 0.180, 0.145), 0.98, (0.110, 0.096, 0.078), 55, 0.9), 0.0085, 0.93)
+    m["hk_verge"] = BI.air(n("hk_verge", (0.060, 0.070, 0.034), 1.0, (0.036, 0.042, 0.022), 18, 0.9), 0.0085, 0.93)
+    m["hk_hill"] = BI.air(n("hk_hill", (0.022, 0.036, 0.034), 1.0), 0.0042, 0.90)
+    import khlong as KH
+    m["hk_water"], m["hk_waterw"], m["hk_waterr"] = KH.water("hk_water", 0.055)
+    m["hk_plank"] = U._wood("hk_plank", (0.165, 0.118, 0.080), (0.082, 0.056, 0.037), "z", 3.0, 0.35)
+    m["hk_planky"], m["hk_plankx"] = U._wood("hk_planky", (0.150, 0.104, 0.068), (0.078, 0.052, 0.034), "y", 3.0, 0.35), U._wood("hk_plankx", (0.230, 0.150, 0.088), (0.130, 0.080, 0.046), "x", 4.0, 0.25)
+    m["hk_gray"] = BI.air(U._wood("hk_gray", (0.205, 0.230, 0.235), (0.120, 0.132, 0.132), "z", 3.0, 0.35), 0.0085, 0.93)
+    m["hk_floorb"] = BC.boards("hk_floorb", (0.190, 0.128, 0.080), (0.110, 0.070, 0.042), 0.16)
+    m["hk_jet"] = BI.air(U._wood("hk_jet", (0.205, 0.175, 0.140), (0.115, 0.095, 0.075), "x", 3.0, 0.35), 0.0085, 0.93)
+    m["hk_dusk"], m["hk_duskk"] = veil("hk_dusk", (0.36, 0.62, 0.78), 0.0, 0.50)
+    m["hk_sign"] = VD.printed("hk_sign", "gaveback_sign.jpg")[0]
+    m["hk_hull"], m["hk_hullb"] = g(n("hk_hull", (0.480, 0.470, 0.420), 0.45, (0.400, 0.392, 0.350), 5, 0.1), 0.4, 0.4), g(n("hk_hullb", (0.055, 0.125, 0.165), 0.45, (0.045, 0.105, 0.140), 5, 0.1), 0.4, 0.4)
+    m["hk_oran"], m["hk_rope"] = n("hk_oran", (0.560, 0.200, 0.040), 0.7, (0.480, 0.165, 0.032), 12, 0.1), n("hk_rope", (0.330, 0.265, 0.165), 0.95, (0.240, 0.190, 0.115), 120, 0.8)
+    m["hk_iron"], m["hk_can"] = met(n("hk_iron", (0.120, 0.125, 0.130), 0.45, (0.080, 0.084, 0.088), 20, 0.2), 0.8), met(n("hk_can", (0.420, 0.420, 0.410), 0.35, (0.320, 0.320, 0.312), 20, 0.1), 0.8)
+    m["hk_raw"] = n("hk_raw", (0.480, 0.300, 0.150), 0.9, (0.380, 0.225, 0.105), 80, 0.4)
+    m["hk_shade"] = g(n("hk_shade", (0.055, 0.115, 0.090), 0.3), 0.24, 0.5)
+    m["hk_curt"] = n("hk_curt", (0.480, 0.330, 0.150), 0.95)
+    return m
+
+
+class Place:
+    def _done(self):
+        self.all = [o for o in fam(self.root) if o.type not in ("EMPTY", "LIGHT")]
+        self.set(False)
+
+    def set(self, on=True):
+        show(self.all, on)
+
+
+def firs(name, m, par, spots, seed=1):
+    """(x, y, z, height)."""
+    out = []
+    for k in range(3):
+        L = [q for i, q in enumerate(spots) if i % 3 == k]
+        if L:
+            r = random.Random(seed + k)
+            o = D.merged(name, GT.fir_mesh(m["hk_fir"], seed + k, 9.0), [(x, y, z, h / 9.0, r.uniform(0, 6.28), 0.0) for x, y, z, h in L])
+            o.parent = par
+            out.append(o)
+    return out
+
+
+def boards(name, m, key, par, x0, x1, z0, z1, y, wd=0.185, gap=0.004, th=0.026, along="x", seed=1, holes=(), top=None):
+    """A wall of upright boards from x0 to x1 (along x at depth y, or along y at x = y). holes: (x0, x1, z0, z1)."""
+    r, it = random.Random(seed), []
+    x = x0
+    while x < x1 - 0.01:
+        w = min(wd * r.uniform(0.92, 1.06), x1 - x)
+        c = x + w / 2
+        zt = z1 if top is None else top(c)
+        cut = [(z0, zt)]
+        for a, b, p, q in holes:
+            if a - 0.02 < c < b + 0.02:
+                cut = [s for u, v in cut for s in ((u, min(v, p)), (max(u, q), v)) if s[1] - s[0] > 0.03]
+        for u, v in cut:
+            d = r.uniform(-0.003, 0.003)
+            M = tr((c, y + d, (u + v) / 2)) if along == "x" else tr((y + d, c, (u + v) / 2)) @ rot(PI / 2, 4, "Z")
+            it.append((M, (w - gap, th, v - u)))
+        x += w
+    return BZ.boxes(name, it, m[key], par)
+
+
+class Home(Place):
+    """Our driveway at night: the garage in front of the car, the porch on the left."""
+
+    def __init__(self, m):
+        e = self.root = H.empty("hk_home")
+        self.m = m
+        r = random.Random(4)
+        for x0, x1, y0, y1 in ((-2.0, 2.5, -14.0, -9.5), (-2.0, 2.5, -9.5, -5.0), (-2.0, 2.5, -5.0, -0.5), (-2.0, 2.5, -0.5, 6.2)):       # slabs
+            bx("hk_slab", ((x0 + x1) / 2, (y0 + y1) / 2, -0.04), (x1 - x0 - 0.02, y1 - y0 - 0.02, 0.10), m["hk_conc"], e, 0.006)
+        Q.plane("hk_lawn", -26, 26, -40, 30, -0.030, m["hk_lawn"], 2, 2, e)
+        me = D.tuft(r, m["hk_blade"], 12, 0.075, 0.5)
+        sp = [(r.uniform(2.52, 5.5), r.uniform(-6, 7), -0.03, r.uniform(0.6, 1.3), r.uniform(0, 6.28), 0) for _ in range(2600)] + [(r.uniform(-3.4, -2.03), r.uniform(-6, 7), -0.03, r.uniform(0.6, 1.3), r.uniform(0, 6.28), 0) for _ in range(900)]
+        D.merged("hk_grass", me, sp).parent = e
+        # the garage
+        clap = lambda nm, x0, x1, z0, z1, y, holes=(): self._clap(nm, x0, x1, z0, z1, y, holes)    # noqa: E731
+        clap("hk_gar", -2.6, 3.1, 0.0, 3.0, 6.30, ((-1.7, 2.2, -1, 2.35),))
+        bx("hk_gdoor", (0.25, 6.36, 1.16), (3.84, 0.05, 2.32), m["hk_trim"], e, 0.0)
+        for i in range(4):
+            for j in range(4):
+                bx("hk_gpan", (-1.20 + 0.965 * i, 6.330, 0.32 + 0.56 * j), (0.84, 0.03, 0.42), m["hk_trim"], e, 0.012)
+        for x, z, a, b in ((-1.75, 1.17, 0.10, 2.40), (2.25, 1.17, 0.10, 2.40), (0.25, 2.40, 4.10, 0.12)):
+            bx("hk_gtr", (x, 6.27, z), (a, 0.05, b), m["hk_trim"], e, 0.006)
+        self._gable(-2.9, 3.4, 6.05, 3.0, 1.5)
+        self.lamp(e, (0.25, 6.24, 2.72))
+        # the house: a long wall that looks at us from the left, with the porch
+        q = H.empty("hk_hw", e)
+        q.matrix_local = tr((-5.60, 0, 0)) @ rot(PI / 2, 4, "Z")    # its x runs along +Y, its front looks to +X
+        self._clap("hk_wal", -11.0, 6.3, 0.35, 3.3, 0.0, ((1.0, 2.0, 0, 2.55), (-2.6, -1.0, 1.15, 2.45), (-7.2, -5.6, 1.15, 2.45)), q)
+        for x in (-1.8, -6.4):
+            bx("hk_wing", (x, 0.05, 1.80), (1.56, 0.02, 1.26), m["hk_win"], q, 0.0)
+            for s in (-1, 1):
+                BL_curtain(m, q, x + s * 0.62, x + s * 0.12, 0.030, 1.18, 2.42)
+            for a, b, c, d_ in ((x, 1.12, 1.76, 0.09), (x, 2.48, 1.76, 0.09), (x - 0.82, 1.80, 0.09, 1.40), (x + 0.82, 1.80, 0.09, 1.40), (x, 1.80, 0.045, 1.30), (x, 1.80, 1.60, 0.040)):
+                bx("hk_wtr", (a, -0.035, b), (c, 0.05, d_), m["hk_trim"], q, 0.006)
+        bx("hk_hdr", (1.5, 0.030, 1.44), (0.94, 0.05, 2.14), m["hk_hullb"], q, 0.006), bx("hk_hdrw", (1.5, 0.0, 1.95), (0.50, 0.012, 0.60), m["hk_win"], q, 0.0)
+        for a, b, c, d_ in ((1.0, 1.45, 0.09, 2.2), (2.0, 1.45, 0.09, 2.2), (1.5, 2.56, 1.10, 0.09)):
+            bx("hk_wtr", (a, -0.035, b), (c, 0.05, d_), m["hk_trim"], q, 0.006)
+        self._lamp2(q, (2.35, -0.07, 2.05))
+        bx("hk_por", (1.0, -0.95, 0.30), (5.6, 1.86, 0.10), m["hk_planky"], q, 0.006), bx("hk_porb", (1.0, -1.02, 0.10), (5.5, 1.66, 0.34), m["hk_trim"], q, 0.0)
+        for i in range(2):
+            bx("hk_stp", (1.5, -2.02 - 0.27 * i, 0.21 - 0.12 * i), (1.5, 0.30, 0.09), m["hk_planky"], q, 0.006)
+        for x in (-1.7, 0.45, 2.55, 3.7):
+            bx("hk_post", (x, -1.80, 1.60), (0.11, 0.11, 2.52), m["hk_trim"], q, 0.010)
+        for a, b in ((-1.7, 0.45), (2.55, 3.7)):
+            bx("hk_ral", ((a + b) / 2, -1.80, 1.16), (b - a, 0.06, 0.05), m["hk_trim"], q, 0.008), bx("hk_ral", ((a + b) / 2, -1.80, 0.50), (b - a, 0.05, 0.05), m["hk_trim"], q, 0.008)
+            for x in np.arange(a + 0.14, b - 0.05, 0.13):
+                bx("hk_bal", (float(x), -1.80, 0.83), (0.030, 0.030, 0.62), m["hk_trim"], q, 0.0)
+        o = bx("hk_proof", (1.0, -0.95, 2.98), (6.0, 2.10, 0.09), m["hk_shing"], q, 0.006)
+        o.matrix_local = tr((1.0, -0.95, 2.98)) @ rot(0.12, 4, "X") @ tr((-1.0, 0.95, -2.98)) @ o.matrix_local if False else o.matrix_local
+        bx("hk_pfas", (1.0, -1.98, 2.90), (6.02, 0.05, 0.16), m["hk_trim"], q, 0.006)
+        o = bx("hk_rof", (-2.3, 1.2, 4.0), (18.0, 3.6, 0.10), m["hk_shing"], q, 0.0)
+        o.rotation_euler = (0.62, 0, 0)
+        # what stands around it
+        firs("hk_hfir", m, e, [(-16 + 3.1 * i + r.uniform(-1, 1), 15 + r.uniform(0, 8), 0, r.uniform(9, 15)) for i in range(12)] + [(-20 + r.uniform(-4, 3), -34 + 5 * i, 0, r.uniform(8, 13)) for i in range(9)] + [(11 + r.uniform(0, 6), -24 + 4.5 * i, 0, r.uniform(7, 12)) for i in range(9)] + [(-14 + 4 * i, -36 + r.uniform(-4, 3), 0, r.uniform(8, 13)) for i in range(8)], 3)
+        T = lambda n, P, q_, mt: D.tube(n, [V3(p) for p in P], q_, mt, e)    # noqa: E731
+        bx("hk_mpost", (3.4, -9.0, 0.55), (0.09, 0.09, 1.1), m["hk_trim"], e, 0.006)
+        o = D.loft("hk_mbox", [[(3.4 + 0.095 * x, -9.0 + y, 1.10 + z) for x, z in [(-1, 0), (1, 0), (1, 0.12)] + [(C(a), 0.12 + 0.095 * S(a)) for a in np.linspace(0.15, PI - 0.15, 12)] + [(-1, 0.12)]] for y in (-0.24, 0.24)], m["hk_iron"], e)
+        _sharp(o)
+        self.fly = [SA.BY_ball("hk_fly", 0.011, m["hk_fly"], None, 10, 8) for _ in range(16)]
+        self._done()
+
+    def _clap(self, nm, x0, x1, z0, z1, y, holes=(), par=None):
+        """Lapped boards; the front looks to -Y."""
+        it = []
+        z = z0
+        while z < z1:
+            cut = [(x0, x1)]
+            for a, b, p, q in holes:
+                if p < z + 0.07 < q:
+                    cut = [s for u, v in cut for s in ((u, min(v, a)), (max(u, b), v)) if s[1] - s[0] > 0.02]
+            for u, v in cut:
+                it.append((tr(((u + v) / 2, y, z + 0.075)) @ rot(-0.075, 4, "X"), (v - u, 0.018, 0.162)))
+            z += 0.140
+        BZ.boxes(nm, it, self.m["hk_clap"], par or self.root)
+        for u, v, p, q in self._solid(x0, x1, z0, z1, holes):
+            bx(nm + "b", ((u + v) / 2, y + 0.06, (p + q) / 2), (v - u, 0.08, q - p), self.m["hk_black"], par or self.root, 0.0)
+
+    def _solid(self, x0, x1, z0, z1, holes):
+        X = sorted({x0, x1, *(q for h in holes for q in h[:2])})
+        for a, b in zip(X, X[1:]):
+            h = [q for q in holes if q[0] <= a and q[1] >= b]
+            if not h:
+                yield a, b, z0, z1
+            else:
+                if h[0][2] > z0:
+                    yield a, b, z0, h[0][2]
+                yield a, b, h[0][3], z1
+
+    def _gable(self, x0, x1, y, z, h):
+        m, e = self.m, self.root
+        c = (x0 + x1) / 2
+        E.solid("hk_gab", [(x0 + 0.3, y + 0.26, z), (x1 - 0.3, y + 0.26, z), (c, y + 0.26, z + h - 0.15)], [(0, 1, 2)], m["hk_clap"], e, False)
+        for s, x in ((-1, x0), (1, x1)):
+            a = math.atan2(h, c - x if s < 0 else x - c)
+            L = math.hypot(h, c - x)
+            o = bx("hk_groof", (0, 0, 0), (L + 0.1, 3.4, 0.09), m["hk_shing"], e, 0.0)
+            o.matrix_local = tr(((x + c) / 2, y + 1.55, z + h / 2)) @ rot(s * a if s > 0 else -a, 4, "Y")
+            o = bx("hk_gfas", (0, 0, 0), (L + 0.1, 0.04, 0.15), m["hk_trim"], e, 0.0)
+            o.matrix_local = tr(((x + c) / 2, y - 0.17, z + h / 2 - 0.02)) @ rot(s * a if s > 0 else -a, 4, "Y")
+
+    def lamp(self, par, at):
+        """A round shade on a bent arm."""
+        m = self.m
+        D.tube("hk_larm", D.bez([V3(at), V3(at) + V3((0, -0.16, 0.12)), V3(at) + V3((0, -0.34, 0.08)), V3(at) + V3((0, -0.36, -0.02))], 14), 0.011, m["hk_iron"], par)
+        q = lathe("hk_lshade", [(0.020, 0.060), (0.030, 0.055), (0.050, 0.020), (0.150, -0.045), (0.154, -0.050), (0.146, -0.046), (0.046, 0.012)], m["hk_shade"], par, (0, 0, 0), 40, False)
+        q.location = V3(at) + V3((0, -0.36, -0.03))
+        o = SA.BY_ball("hk_lbulb", 0.036, m["hk_porch"], par, 20, 14)
+        o.location = V3(at) + V3((0, -0.36, -0.055))
+        o.visible_shadow = False
+
+    def _lamp2(self, par, at):
+        """The lantern beside the door."""
+        m = self.m
+        c = V3(at)
+        bx("hk_lnb", tuple(c + V3((0, 0.03, 0.02))), (0.09, 0.03, 0.20), m["hk_iron"], par, 0.004), D.tube("hk_lna", [c + V3((0, 0.02, 0.10)), c + V3((0, -0.06, 0.13)), c + V3((0, -0.11, 0.10))], 0.008, m["hk_iron"], par)
+        o = lathe("hk_lng", [(0.0001, -0.10), (0.042, -0.10), (0.050, 0.055), (0.0001, 0.056)], m["hk_porch"], par, (0, 0, 0), 6)
+        o.location = c + V3((0, -0.11, 0))
+        o.visible_shadow = False
+        for z, a, b in ((0.055, 0.066, 0.015), (-0.115, 0.050, 0.044)):
+            q = lathe("hk_lnt", [(0.0001, 0.050 if z > 0 else 0.0), (b, 0.030 if z > 0 else 0.0), (a, 0.0 if z > 0 else 0.016), (0.0001, 0.0 if z > 0 else 0.016)], m["hk_iron"], par, (0, 0, 0), 6)
+            q.location = c + V3((0, -0.11, z))
+
+    PORCH = V3((-5.60 + 0.16, 2.35, 2.05))                      # where that light is, in the world
+    GARAGE = V3((0.25, 5.86, 2.62))
+
+    def flies(self, t, k=1.0):
+        """Fireflies over the lawn."""
+        self.m["hk_flyk"].default_value = 26.0 * k
+        for i, o in enumerate(self.fly):
+            r = random.Random(50 + i)
+            x, y = r.uniform(-4.4, -2.4) if i % 3 else r.uniform(3.0, 5.0), r.uniform(-7, 5)
+            a, b, c = (r.uniform(0.25, 0.7) for _ in range(3))
+            on = k > 0 and S(t * r.uniform(1.5, 2.4) + 6 * r.random()) > 0.15
+            o.matrix_world = tr((x + 0.5 * S(a * t + i), y + 0.6 * S(b * t + 2 * i), 0.75 + 0.45 * r.random() + 0.2 * S(c * t + 3 * i))) if on else FAR
+
+
+def BL_curtain(m, par, x0, x1, y, z0, z1):
+    """Half a curtain, folded."""
+    a, b = min(x0, x1), max(x0, x1)
+    K.sheet("hk_cur", lambda u, v: (a + (b - a) * u, y + 0.014 * np.sin(u * 34) * (0.5 + 0.5 * v), z0 + (z1 - z0) * v), 46, 6, m["hk_curt"], par)
+
+
+class Shore(Place):
+    """The lake: water from y0 on, the far side with its forest, hills in the haze. (Put at LX and at WX.)"""
+
+    def __init__(self, m, X, y0=9.0, z=-2.0, seed=1, name="hk_lake"):
+        e = self.root = H.empty(name, None, (X, 0, 0))
+        r = random.Random(seed)
+        Q.plane(name + "w", -420, 420, y0, 460, z, m["hk_water"], 2, 2, e)
+        firs(name + "f", m, e, [(-330 + 3.5 * i + r.uniform(-2, 2), 262 + 26 * S(i * 0.05 + seed) + r.uniform(0, 14), z, r.uniform(11, 21)) for i in range(190)], 5 + seed)
+        for j, (y, h) in enumerate(((330, 30), (430, 58))):
+            xs = np.linspace(-620, 620, 260)
+            zz = h * (0.55 + 0.45 * np.sin(xs * 0.0061 + j + seed) * np.sin(xs * 0.0023 + 2 * j) + 0.10 * np.sin(xs * 0.031 + j) + 0.03 * np.sin(xs * 0.13 + 2 * j))
+            n = len(xs)
+            E.solid(name + "h", [(float(x), y, float(a)) for x, a in zip(xs, zz)] + [(float(x), y, z) for x in xs], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], m["hk_hill"], e, False)
+        self._done()
+        for o in self.all:
+            o.visible_shadow = False
+
+
+class Lookout(Place):
+    """Gravel, a log so that nobody drives into the lake, pines. The car stands at x = LX, y = 0."""
+
+    def __init__(self, m):
+        e = self.root = H.empty("hk_look", None, (LX, 0, 0))
+        r = random.Random(7)
+
+        def zf(x, y):
+            x, y = np.asarray(x, float), np.asarray(y, float)
+            return 0.012 * np.sin(1.9 * x + 0.7 * y) * np.sin(1.3 * y) - 2.6 * np.clip((y - 6.0) / 6.0, 0, 1) ** 1.5 + 1.6 * np.clip((np.abs(x) - 7) / 9, 0, 1) ** 1.4 * np.clip((12 - y) / 10, 0, 1)
+        self.zf = zf
+        V_ = SA.gridfast("hk_lgr", *(lambda X, Y: (X, Y, zf(X, Y)))(*np.meshgrid(np.linspace(-34, 34, 150), np.linspace(-44, 16, 150))), m["hk_grav"], {})
+        V_.parent = e
+        for x in (-3.0, 3.0):
+            bx("hk_bpost", (x, 5.0, 0.22), (0.20, 0.20, 0.64), m["hk_trunk"], e, 0.02)
+        rows = [[(x, 5.0 + 0.150 * (1 + 0.04 * S(3 * a + x)) * C(a), 0.44 + 0.150 * (1 + 0.04 * S(3 * a + x)) * S(a)) for a in [2 * PI * i / 28 for i in range(28)]] for x in np.linspace(-3.7, 3.7, 30)]
+        _sharp(D.loft("hk_log", rows, m["hk_trunk"], e), 0.8)
+        side = [(s * r.uniform(6.5, 22), r.uniform(-32, 6), r.uniform(9, 17)) for s in (-1, 1) for _ in range(44)] + [(r.uniform(-24, 24), r.uniform(-44, -26), r.uniform(10, 17)) for _ in range(26)]
+        firs("hk_lfir", m, e, [(x, y, float(zf(x, y)) - 0.2, h) for x, y, h in side], 11)
+        me = D.tuft(r, m["hk_verge"], 14, 0.30, 0.7)
+        D.merged("hk_ltuf", me, [(x, y, float(zf(x, y)) - 0.01, r.uniform(0.5, 1.4), r.uniform(0, 6.28), 0) for x, y in ((r.choice((-1, 1)) * r.uniform(3.6, 12), r.uniform(-14, 7)) for _ in range(900))]).parent = e
+        self._done()
+
+
+class Road(Place):
+    """The road through the forest, along +Y."""
+
+    def __init__(self, m):
+        e = self.root = H.empty("hk_road", None, (RX, 0, 0))
+        r = random.Random(9)
+        cx = self.cx = lambda y: 0.0 * np.asarray(y, float)     # noqa: E731
+
+        def zf(x, y):
+            x = np.asarray(x, float)
+            a = np.abs(x)
+            return 0.035 * np.exp(-(a / 0.35) ** 2) - 0.018 * np.exp(-((a - 0.80) / 0.22) ** 2) + 0.55 * np.clip((a - 2.6) / 4.5, 0, 1) ** 1.3 + 0.02 * np.sin(2.3 * x + 0.8 * np.asarray(y, float))
+        X, Y = np.meshgrid(np.concatenate([np.linspace(-30, -3, 24), np.linspace(-2.9, 2.9, 59), np.linspace(3, 30, 24)]), np.linspace(-70, 110, 220))
+        V_ = SA.gridfast("hk_rgr", X, Y, zf(X, Y), m["hk_grav"], {})
+        V_.parent = e
+        P = [(s * (4.6 + 14 * r.random() ** 1.6), r.uniform(-66, 108), r.uniform(10, 18)) for s in (-1, 1) for _ in range(150)]
+        firs("hk_rfir", m, e, [(x, y, float(zf(x, y)) - 0.2, h) for x, y, h in P], 21)
+        me = D.tuft(r, m["hk_verge"], 14, 0.32, 0.7)
+        D.merged("hk_rtuf", me, [(x, y, float(zf(x, y)) - 0.01, r.uniform(0.5, 1.5), r.uniform(0, 6.28), 0) for x, y in ((r.choice((-1, 1)) * (2.3 + 3.5 * r.random() ** 1.5), r.uniform(-26, 46)) for _ in range(2400))]).parent = e
+        self._done()
+
+
+DHX, DFX, DZ = -1.05, -2.00, 2.12                               # the boathouse door: hinge, free edge, height
+NAIL = V3((-1.70, 0.028, 1.50))                                 # from the door's own frame (x as in the room, y from its middle)
+TAB = (-0.75, 1.25, 2.30, 3.08, 0.86)                           # the bench
+
+
+class Shed(Place):
+    """Walt's boathouse, inside and out. parts: inside and outside are shown apart. set(inside, outside, door, swing of the lamp)."""
+
+    def __init__(self, m):
+        self.m = m
+        e = self.root = H.empty("hk_shed", None, (WX, 0, 0))
+        i_, o_ = self.inn, self.out = H.empty("hk_inn", e), H.empty("hk_out", e)
+        T = lambda n, P, q, mt, par: D.tube(n, [V3(p) for p in P], q, mt, par)    # noqa: E731
+        hole = ((DFX - 0.01, DHX + 0.01, -1, DZ + 0.02), (0.55, 1.75, 1.15, 2.05))
+        # ---- inside
+        bx("hk_sfl", (0, 3.0, -0.03), (5.3, 6.1, 0.06), m["hk_floorb"], i_, 0.0)
+        boards("hk_sl", m, "hk_plank", i_, 0.0, 6.0, 0.0, 3.05, -2.60, 0.185, 0.013, 0.026, "y", 3)          # the wall with the light between the boards
+        boards("hk_sr", m, "hk_plank", i_, 0.0, 6.0, 0.0, 3.05, 2.60, 0.185, 0.0005, 0.026, "y", 4), boards("hk_sb", m, "hk_plank", i_, -2.6, 2.6, 0.0, 4.5, 0.0, 0.185, 0.0005, 0.026, "x", 5)
+        boards("hk_sf", m, "hk_plank", i_, -2.6, 2.6, 0.0, 4.5, 5.985, 0.185, 0.0005, 0.026, "x", 6, hole)
+        for x, z, a, b in ((DFX - 0.075, 1.09, 0.19, 2.20), (DHX + 0.075, 1.09, 0.19, 2.20), ((DFX + DHX) / 2, DZ + 0.078, 1.24, 0.21), (1.15, 1.08, 1.48, 0.15), (1.15, 2.12, 1.48, 0.15), (0.50, 1.60, 0.14, 1.0), (1.80, 1.60, 0.14, 1.0), (1.15, 1.60, 0.035, 0.92), (1.15, 1.60, 1.24, 0.035)):
+            bx("hk_ifr", (x, 5.958, z), (a, 0.030, b), m["hk_plankx"], i_, 0.004)
+        for y in (0.06, 2.0, 4.0, 5.93):                        # posts and rafters
+            for s in (-1, 1):
+                bx("hk_spo", (s * 2.53, y, 1.52), (0.10, 0.10, 3.04), m["hk_plank"], i_, 0.006)
+                T("hk_raf", [(s * 2.66, y, 2.98), (0, y, 4.36)], 0.060, m["hk_plankx"], i_)
+            bx("hk_tie", (0, y, 3.02), (5.2, 0.10, 0.14), m["hk_plankx"], i_, 0.006)
+        for z in (0.55, 2.42):                                  # rails along the wall with the gaps
+            bx("hk_srl", (-2.565, 3.0, z), (0.035, 5.9, 0.10), m["hk_planky"], i_, 0.004)
+        for s in (-1, 1):
+            o = bx("hk_sro", (0, 0, 0), (3.10, 6.4, 0.05), m["hk_planky"], i_, 0.0)
+            o.matrix_local = tr((s * 1.36, 3.0, 3.76)) @ rot(s * 0.478, 4, "Y")
+        self.glow = Q.plane("hk_sglow", -0.1, 6.1, 0.0, 3.05, 0.0, m["hk_dusk"], 2, 2, i_)
+        self.glow.matrix_local = tr((-2.72, 0, 0)) @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+        self._bench(i_), self._things(i_)
+        # ---- outside
+        boards("hk_of", m, "hk_gray", o_, -2.72, 2.72, -0.30, 3.05, 6.045, 0.20, 0.006, 0.022, "x", 8, hole, lambda x: 3.02 + 1.44 * (1 - abs(x) / 2.72))
+        for s in (-1, 1):
+            boards("hk_os", m, "hk_gray", o_, -0.05, 6.05, -0.30, 3.05, s * 2.72, 0.20, 0.004, 0.022, "y", 9 + s)
+            o = bx("hk_oro", (0, 0, 0), (3.34, 6.9, 0.07), m["hk_shing"], o_, 0.0)
+            o.matrix_local = tr((s * 1.44, 3.0, 3.86)) @ rot(s * 0.478, 4, "Y")
+            bx("hk_ocr", (s * 2.74, 6.06, 1.38), (0.12, 0.05, 3.36), m["hk_trim"], o_, 0.004)
+        for x, z, a, b in ((DFX - 0.05, 1.06, 0.10, 2.16), (DHX + 0.05, 1.06, 0.10, 2.16), ((DFX + DHX) / 2, DZ + 0.07, 1.06, 0.12), (1.15, 1.10, 1.36, 0.08), (1.15, 2.10, 1.36, 0.08), (0.52, 1.60, 0.08, 1.0), (1.78, 1.60, 0.08, 1.0), (1.15, 1.60, 0.04, 0.92)):
+            bx("hk_ofr", (x, 6.075, z), (a, 0.05, b), m["hk_trim"], o_, 0.004)
+        self.win = bx("hk_owin", (1.15, 5.99, 1.60), (1.20, 0.010, 0.90), m["hk_win"], o_, 0.0)
+        s_ = VD.leaflet("hk_osign", [V3((1.30, 6.125, 2.52)), V3((-1.30, 6.125, 2.52)), V3((-1.30, 6.125, 3.27)), V3((1.30, 6.125, 3.27))], [(0, 0), (1, 0), (1, 1), (0, 1)], m["hk_sign"], o_)
+        bx("hk_osb", (0, 6.10, 2.895), (2.64, 0.035, 0.79), m["hk_trim"], o_, 0.004)
+        Home._lamp2(self, o_, (0, 0, 0)) if False else None
+        c = V3((-0.72, 6.09, 2.02))
+        T("hk_olna", [c, c + V3((0, 0.10, 0.10)), c + V3((0, 0.20, 0.06))], 0.009, m["hk_iron"], o_)
+        q = lathe("hk_olng", [(0.0001, -0.12), (0.040, -0.12), (0.058, -0.06), (0.052, 0.0), (0.030, 0.03), (0.0001, 0.03)], m["hk_porch"], o_, (0, 0, 0), 24)
+        q.location = c + V3((0, 0.20, 0.0))
+        q.visible_shadow = False
+        q = lathe("hk_olnt", [(0.0001, 0.060), (0.020, 0.055), (0.085, 0.030), (0.086, 0.026), (0.0001, 0.030)], m["hk_iron"], o_, (0, 0, 0), 24)
+        q.location = c + V3((0, 0.20, 0.0))
+        # the ground, the jetty
+
+        def zf(x, y):
+            x, y = np.asarray(x, float), np.asarray(y, float)
+            return -0.02 + 0.012 * np.sin(1.9 * x + 0.7 * y) * np.sin(1.3 * y) - 1.6 * np.clip((y - 6.0) / 5.0, 0, 1) ** 1.2 + 1.4 * np.clip((-6 - x) / 9, 0, 1) ** 1.3 + 1.2 * np.clip((x - 13) / 9, 0, 1) ** 1.3
+        self.zf = zf
+        X, Y = np.meshgrid(np.linspace(-34, 38, 160), np.linspace(-44, 15, 140))
+        g = SA.gridfast("hk_ogr", X, Y, zf(X, Y), m["hk_grav"], {})
+        g.parent = o_
+        r = random.Random(13)
+        BZ.boxes("hk_ojet", [(tr((-1.35, 6.30 + 0.165 * i, -0.02)) @ rot(r.uniform(-.012, .012), 4, "Z"), (1.70, 0.150, 0.040)) for i in range(58)], m["hk_jet"], o_)
+        for i in range(6):
+            for s in (-1, 1):
+                lathe("hk_ojp", [(0.0001, -2.4), (0.075, -2.4), (0.070, 0.42), (0.0001, 0.44)], m["hk_trunk"], o_, (-1.35 + s * 0.90, 7.0 + 1.75 * i, 0), 16)
+        trees = [(-s_x, r.uniform(-34, 4), r.uniform(10, 17)) for s_x in (r.uniform(7.5, 26) for _ in range(40))] + [(r.uniform(14, 34), r.uniform(-34, 4), r.uniform(10, 17)) for _ in range(34)] + [(r.uniform(-16, 26), r.uniform(-40, -9), r.uniform(10, 18)) for _ in range(46)]
+        firs("hk_ofir", m, o_, [(x, y, float(zf(x, y)) - 0.2, h) for x, y, h in trees], 31)
+        me = D.tuft(r, m["hk_verge"], 14, 0.30, 0.7)
+        D.merged("hk_otuf", me, [(x, y, float(zf(x, y)) - 0.01, r.uniform(0.5, 1.4), r.uniform(0, 6.28), 0) for x, y in ((r.choice((-1, 1)) * r.uniform(3.0, 14) + (0 if r.random() < .5 else 4), r.uniform(-12, 7)) for _ in range(900)) if not (3.6 < x < 9.6 and y > -8)]).parent = o_
+        # ---- the door belongs to both
+        h = self.door = H.empty("hk_sdoor", e, (DHX, 6.0, 0))
+        q = H.empty("hk_sdg", h, (-DHX, 0, 0))
+        w = (DHX - DFX - 0.012) / 5
+        for k in range(5):
+            bx("hk_sdb", (DFX + 0.006 + w * (k + 0.5), 0, DZ / 2), (w - 0.005, 0.036, DZ - 0.02), m["hk_plank"], q, 0.003)
+        for z in (0.35, 1.05, 1.80):
+            bx("hk_sdr", ((DFX + DHX) / 2, -0.032, z), (0.90, 0.026, 0.13), m["hk_planky"], q, 0.004)
+        for z in (0.35, 1.80):
+            bx("hk_sdh", (DHX - 0.20, 0.0215, z), (0.42, 0.006, 0.045), m["hk_iron"], q, 0.002)
+        T("hk_sdp", [(DFX + 0.09, -0.045, 0.95), (DFX + 0.09, -0.085, 0.97), (DFX + 0.09, -0.085, 1.10), (DFX + 0.09, -0.045, 1.12)], 0.009, m["hk_iron"], q)
+        o = lathe("hk_nail", [(0.0001, 0.075), (0.0085, 0.074), (0.0085, 0.069), (0.0042, 0.067), (0.0042, -0.01)], m["hk_iron"], q, (0, 0, 0), 14)
+        o.matrix_local = tr(NAIL - V3((0, 0.012, 0))) @ rot(-PI / 2, 4, "X")
+        self.dor = [o for o in fam(h) if o.type != "EMPTY"]
+        self.ins, self.outs = [o for o in fam(i_) if o.type not in ("EMPTY", "LIGHT")], [o for o in fam(o_) if o.type not in ("EMPTY", "LIGHT")]
+        self.all = self.ins + self.outs + self.dor
+        self.set()
+
+    def _bench(self, e):
+        m = self.m
+        x0, x1, y0, y1, z = TAB
+        for i in range(4):
+            w = (y1 - y0) / 4
+            bx("hk_bt", ((x0 + x1) / 2, y0 + w * (i + 0.5), z - 0.030), (x1 - x0, w - 0.004, 0.060), m["hk_plankx"], e, 0.006)
+        for x in (x0 + 0.12, x1 - 0.12):
+            for y in (y0 + 0.08, y1 - 0.08):
+                bx("hk_bl", (x, y, (z - 0.06) / 2), (0.09, 0.09, z - 0.06), m["hk_plank"], e, 0.006)
+        bx("hk_bs", ((x0 + x1) / 2, (y0 + y1) / 2, 0.24), (x1 - x0 - 0.2, y1 - y0 - 0.1, 0.03), m["hk_plankx"], e, 0.004)
+        # a vice, a jar with brushes, tins, a rag
+        q = H.empty("hk_vice", e, (x1 - 0.24, y0 + 0.20, z))
+        lathe("hk_v0", [(0.0001, 0.0), (0.085, 0.0), (0.085, 0.020), (0.050, 0.035), (0.045, 0.080), (0.0001, 0.082)], m["hk_iron"], q, (0, 0, 0), 32)
+        bx("hk_v1", (0, 0.03, 0.115), (0.10, 0.16, 0.075), m["hk_iron"], q, 0.012), bx("hk_v1", (0, -0.035, 0.165), (0.130, 0.030, 0.075), m["hk_iron"], q, 0.006), bx("hk_v1", (0, -0.095, 0.150), (0.130, 0.034, 0.105), m["hk_iron"], q, 0.008)
+        D.tube("hk_v2", [V3((0, -0.10, 0.115)), V3((0, -0.20, 0.115))], 0.012, m["hk_can"], q), D.tube("hk_v3", [V3((-0.085, -0.19, 0.095)), V3((0.085, -0.19, 0.135))], 0.0065, m["hk_can"], q)
+        lathe("hk_jar", [(0.0001, 0.004), (0.040, 0.004), (0.044, 0.010), (0.044, 0.105), (0.041, 0.112), (0.041, 0.016), (0.0001, 0.012)], m["hk_can"], e, (x1 - 0.40, y1 - 0.14, z), 32, False)
+        for i in range(5):
+            a = 1.2 * i + 0.4
+            p, t_ = V3((x1 - 0.40 + 0.012 * C(a), y1 - 0.14 + 0.012 * S(a), z + 0.02)), V3((x1 - 0.40 + 0.055 * C(a), y1 - 0.14 + 0.055 * S(a), z + 0.215 + 0.02 * (i % 3)))
+            D.tube("hk_br", [p, t_], 0.0055, m[("hk_raw", "hk_hullb", "hk_oran")[i % 3]], e)
+            D.tube("hk_brt", [t_, t_ + (t_ - p).normalized() * 0.045], 0.011, m["hk_rope"], e)
+        for i, (x, y, k) in enumerate(((x1 - 0.12, y1 - 0.13, "hk_hullb"), (x1 - 0.25, y1 - 0.11, "hk_oran"))):
+            lathe("hk_tin", [(0.0001, 0.0), (0.052, 0.0), (0.052, 0.115), (0.0535, 0.118), (0.050, 0.121), (0.0001, 0.119)], m[k], e, (x, y, z), 32)
+        # the lamp over it
+        L = self.lampe = H.empty("hk_blamp", e, ((x0 + x1) / 2, (y0 + y1) / 2 - 0.02, 3.02))
+        D.tube("hk_bcord", [V3((0, 0, 0)), V3((0, 0, -0.95))], 0.0050, m["hk_black"], L)
+        lathe("hk_bshd", [(0.022, -0.900), (0.030, -0.905), (0.045, -0.935), (0.120, -0.975), (0.200, -1.035), (0.205, -1.040), (0.198, -1.034), (0.116, -0.968), (0.040, -0.928)], m["hk_shade"], L, (0, 0, 0), 48, False)
+        o = SA.BY_ball("hk_bbulb", 0.040, m["hk_bulb"], L, 24, 16)
+        o.location, o.visible_shadow = (0, 0, -1.018), False
+
+    LAMP = V3((0.25, 2.67, 3.02))
+
+    def _things(self, e):
+        """A rowing boat upside down, oars, a ring, ropes, an engine, shelves."""
+        m = self.m
+        q = H.empty("hk_boat", e, (1.78, 3.45, 0.78))
+        rows = []
+        for y in np.linspace(-1.70, 1.70, 40):
+            u = abs(y) / 1.70
+            w, h = 0.60 * (1 - u ** 2.6) ** 0.7 * (1.0 if y < 0 else 1.0) + 0.020, 0.44 + 0.10 * u ** 2
+            rows.append([(w * math.copysign(abs(C(a)) ** 0.72, C(a)), y, h * S(a) ** 0.80 - 0.10 * u ** 3) for a in np.linspace(0.0, PI, 33)])
+        D.loft("hk_hull", rows, m["hk_hull"], q, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.018
+        for s in (-1, 1):
+            D.tube("hk_gun", [V3((s * (0.615 * (1 - (abs(y) / 1.72) ** 2.6) ** 0.7 + 0.024), y, -0.10 * (abs(y) / 1.7) ** 3 + 0.01)) for y in np.linspace(-1.69, 1.69, 26)], 0.020, m["hk_hullb"], q)
+        D.tube("hk_keel", [V3((0, y, 0.452 + 0.02 * (abs(y) / 1.7) ** 2)) for y in np.linspace(-1.6, 1.6, 12)], 0.018, m["hk_hullb"], q)
+        for y in (2.55, 4.35):                                  # trestles
+            bx("hk_tr", (1.78, y, 0.735), (1.25, 0.08, 0.07), m["hk_plankx"], e, 0.004)
+            for s in (-1, 1):
+                for d in (-0.20, 0.20):
+                    D.tube("hk_trl", [V3((1.78 + s * 0.48, y, 0.71)), V3((1.78 + s * 0.58, y + d, 0.0))], 0.026, m["hk_plank"], e)
+        for i, x in enumerate((-1.75, -1.48)):                  # oars on the back wall
+            D.tube("hk_oar", [V3((x, 0.075, 0.75)), V3((x, 0.075, 2.55))], 0.020, m["hk_raw"], e)
+            o = D.loft("hk_oarb", [[(x + w * C(a), 0.075 + 0.010 * S(a), z) for a in [2 * PI * k / 20 for k in range(20)]] for w, z in ((0.020, 0.82), (0.060, 0.66), (0.072, 0.40), (0.060, 0.22), (0.010, 0.20))], m["hk_hullb"], e)
+        for i in range(8):                                      # a ring, orange and white
+            a0 = PI * i / 4
+            D.loft("hk_ring", [[((0.27 + 0.062 * C(b_)) * C(a) - 0.40, 0.085 + 0.052 * S(b_), (0.27 + 0.062 * C(b_)) * S(a) + 2.05) for b_ in [2 * PI * k / 20 for k in range(20)]] for a in np.linspace(a0, a0 + PI / 4, 8)], m["hk_oran" if i % 2 else "hk_hull"], e, cap=False)
+        for x, z, R in ((0.62, 1.95, 0.17), (1.10, 2.02, 0.15)):  # coils of rope
+            for k in range(5):
+                r = random.Random(k + int(100 * x))
+                o = B.torus("hk_coil", R + 0.012 * k, 0.0095, 0.0, m["hk_rope"], e, 1.35 - 0.02 * k)
+                o.matrix_local = tr((x + 0.010 * r.random(), 0.058 + 0.013 * k, z - 0.012 * k * r.random())) @ rot(PI / 2, 4, "X") @ rot(0.05 * (r.random() - 0.5), 4, "Z")
+        q = H.empty("hk_eng", e, (1.50, 0.50, 0.0))            # an outboard engine on its stand
+        bx("hk_es", (0, 0, 0.80), (0.50, 0.05, 0.16), m["hk_plankx"], q, 0.004)
+        for s in (-1, 1):
+            D.tube("hk_el", [V3((s * 0.20, 0.0, 0.86)), V3((s * 0.24, 0.26, 0.0))], 0.024, m["hk_plank"], q), D.tube("hk_el", [V3((s * 0.20, 0.0, 0.86)), V3((s * 0.24, -0.20, 0.0))], 0.024, m["hk_plank"], q)
+        N.pillow("hk_eh", [((0, 0.10, 0.90), 0.120, 0.170, "z"), ((0, 0.10, 0.94), 0.135, 0.190, "z"), ((0, 0.10, 1.16), 0.130, 0.185, "z"), ((0, 0.09, 1.23), 0.095, 0.140, "z")], m["hk_hullb"], q), bx("hk_ew", (0, 0.10, 1.045), (0.274, 0.386, 0.030), m["hk_hull"], q, 0.01)
+        D.tube("hk_esh", [V3((0, 0.12, 0.90)), V3((0, 0.12, 0.22))], 0.036, m["hk_iron"], q), D.tube("hk_eg", [V3((0, 0.02, 0.20)), V3((0, 0.28, 0.20))], 0.042, m["hk_iron"], q)
+        for k in range(3):
+            a = 2 * PI * k / 3
+            o = SA.BY_ball("hk_ep", 0.062, m["hk_can"], q, 18, 12)
+            o.matrix_local = tr((0.075 * C(a), 0.29, 0.20 + 0.075 * S(a))) @ rot(-a, 4, "Y") @ rot(0.5, 4, "X") @ Matrix.Diagonal((1.0, 0.13, 0.55, 1))
+        for j, z in enumerate((1.45, 1.95)):                    # shelves on the right, over the boat
+            bx("hk_sh", (2.42, 1.35, z), (0.28, 1.9, 0.03), m["hk_plankx"], e, 0.004)
+            r = random.Random(30 + j)
+            y = 0.50
+            while y < 2.20:
+                w = r.uniform(0.035, 0.065)
+                lathe("hk_st", [(0.0001, 0), (w, 0), (w, 1.9 * w + 0.03), (w * 0.94, 1.9 * w + 0.036), (0.0001, 1.9 * w + 0.034)], m[r.choice(("hk_can", "hk_hullb", "hk_oran", "hk_hull", "hk_iron", "hk_shade"))], e, (2.42 + r.uniform(-.04, .04), y + w, z + 0.015), 24)
+                y += 2 * w + r.uniform(0.02, 0.10)
+
+    def nail(self):
+        """Where it hangs on the outside of the door (its flat side along the door)."""
+        bpy.context.view_layer.update()
+        return self.door.matrix_world @ tr((-DHX, 0, 0)) @ tr(NAIL + V3((0, 0.030, 0.0042))) @ rot(PI / 2, 4, "Z")
+
+    def set(self, inside=False, outside=False, door=0.0, swing=(0.0, 0.0)):
+        show(self.ins, inside), show(self.outs, outside), show(self.dor, inside or outside)
+        self.door.rotation_euler.z = door
+        self.lampe.rotation_euler = (swing[0], swing[1], 0)
+
+    def bulb(self):
+        bpy.context.view_layer.update()
+        return self.lampe.matrix_world @ V3((0, 0, -1.018))
+
+
+class Rip:
+    """Four claws come through the boards and go along the wall. set(y0, y1): cut open from y0 to y1 (None: nothing yet); t for the splinters."""
+    Z = (1.62, 1.50, 1.38, 1.26)
+
+    def __init__(self, m):
+        self.m, self.n = m, 220
+        n = self.n
+        self.o = [E.solid(f"hk_rip{i}", np.zeros((2 * n, 3)), [(j, j + 1, n + j + 1, n + j) for j in range(n - 1)], m[k], None, False) for k in ("hk_raw", "hk_dusk") for i in range(4)]
+        self.c = [clawmesh(f"hk_rc{i}", "hk_horn2", m) for i in range(4)]
+        r = np.random.default_rng(5)
+        k = 150
+        self.sp = [E.solid(f"hk_spl{i}", [(-0.5, 0, 0), (0.5, 0.02, 0), (0.42, 0.10, 0.03), (-0.4, 0.07, 0.02)], [(0, 1, 2, 3)], m["hk_raw"], None, False) for i in range(k)]
+        self.r = r.random((k, 8))
+        self.set()
+
+    def line(self, i, y):
+        return self.Z[i] + 0.012 * np.sin(2.3 * y + 1.7 * i) + 0.005 * np.sin(11 * y + i)
+
+    def set(self, y0=None, y1=None, t=0.0, when=None):
+        """when(y) -> the second at which the claws passed y: the splinters fly from there."""
+        for i, o in enumerate(self.o):
+            j = i % 4
+            o.hide_render = o.hide_viewport = y0 is None or y1 - y0 < 0.004
+            if y0 is None:
+                continue
+            lag = 0.05 * (0.4, 0.0, 0.25, 0.9)[j]
+            y = np.linspace(y0, max(y0 + 0.003, y1 - lag), self.n)
+            w = (0.0125 if i < 4 else 0.0062) * (0.8 + 0.35 * np.sin(37 * y + 2 * j) * np.sin(13 * y + j)) * np.clip((y - y0) / 0.10, 0, 1) * np.clip((y1 - lag - y) / 0.03, 0.12, 1)
+            z, x = self.line(j, y), -2.5835 if i < 4 else -2.5815
+            P = np.concatenate([np.stack([np.full(self.n, WX + x), y, z - w * 0.9], 1), np.stack([np.full(self.n, WX + x), y, z + w * 1.1], 1)])
+            o.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+            o.data.update()
+        for i, c in enumerate(self.c):                          # only the points of them are inside
+            if y0 is None or when is None:
+                c.matrix_world = FAR
+                continue
+            y = y1 - 0.05 * (0.4, 0.0, 0.25, 0.9)[i]
+            R = Matrix(((0, 0, 0), (0, 0, 0), (0, 0, 0)))
+            tip = V3((0, *self._tip()))
+            M = rot(PI / 2 + 0.25, 4, "Z") @ rot(0.55, 4, "X")
+            c.matrix_world = tr(V3((WX - 2.470, y, float(self.line(i, y)))) - (M @ tip)) @ M
+        for i, o in enumerate(self.sp):
+            q = self.r[i]
+            if y0 is None or when is None:
+                o.matrix_world = FAR
+                continue
+            y = y0 + (q[0] * 1.02) * 5.4
+            a = t - when(y)
+            if a < 0 or a > 1.6 or y > y1:
+                o.matrix_world = FAR
+                continue
+            z0 = float(self.line(int(q[1] * 4), y))
+            z = z0 + (0.9 * q[2] - 0.2) * a - 4.6 * a * a
+            fl = z < 0.01
+            if fl:
+                z = 0.012
+                a = (0.9 * q[2] - 0.2 + math.sqrt((0.9 * q[2] - 0.2) ** 2 + 18.4 * z0)) / 9.2
+            L = 0.025 + 0.055 * q[3]
+            o.matrix_world = tr((WX - 2.56 + (0.5 + 1.3 * q[4]) * a, y + (0.3 + 1.5 * q[5]) * a, z)) @ rot(7 * q[6] + 9 * a * (q[7] - 0.4), 4, "Z") @ rot(0 if fl else 11 * a * q[6], 4, "Y") @ Matrix.Scale(L, 4)
+
+    def _tip(self):
+        u, P, O, r = _claw()
+        R = np.array(((C(CLA), -S(CLA)), (S(CLA), C(CLA))))
+        return P[-1] @ R.T - CLP
+
+
+def torch_(m, par=None):
+    """My sister's torch: red, with a bulb that is too strong. It shines along +Z; origin where the glass is."""
+    e = H.empty("hk_tor", par)
+    lathe("hk_torb", [(0.0001, -0.190), (0.015, -0.190), (0.0165, -0.186), (0.0165, -0.060), (0.0185, -0.050), (0.030, -0.020), (0.032, 0.0), (0.0305, 0.004), (0.028, 0.0), (0.0001, -0.004)], m["hk_mug"], e, (0, 0, 0), 32)
+    lathe("hk_torl", [(0.0001, 0.0005), (0.0275, 0.0005)], m["hk_torchl"], e, (0, 0, 0), 32, False)
+    bx("hk_tors", (0, -0.018, -0.110), (0.010, 0.006, 0.026), m["hk_chrome"], e, 0.002)
+    return e
+
+
+# ---------------------------------------------------------------- holding it
+def _pts():
+    u, P, O, r = _claw()
+    R = np.array(((C(CLA), -S(CLA)), (S(CLA), C(CLA))))
+    Q_ = P @ R.T - CLP
+    return V3((0, *Q_[-1])), V3((0, *Q_[0])), V3((0, *Q_[14]))   # point, thick end, where one holds it
+
+
+def clawM(at, toward, side, by="grip"):
+    """Where the claw is when its point, its thick end or its grip is at `at`, the way from the thick end to the point is `toward` and its round back looks to `side`."""
+    tip, base, grip = _pts()
+    z0 = (tip - base).normalized()
+    b = (V3((0, 0, 0)) - (tip + base) * 0.5)
+    y0 = (b - z0 * b.dot(z0)).normalized()                      # the round back
+    z1 = V3(toward).normalized()
+    y1 = (V3(side) - z1 * V3(side).dot(z1)).normalized()
+    A_, B_ = Matrix((y0.cross(z0), y0, z0)).transposed(), Matrix((y1.cross(z1), y1, z1)).transposed()
+    R = B_ @ A_.inverted()
+    return tr(V3(at) - R @ dict(tip=tip, base=base, grip=grip)[by]) @ R.to_4x4()
+
+
+class Streak:
+    """A shooting star. set(head, tail, width) in the sky; None: gone."""
+
+    def __init__(self, m, n=3):
+        self.o = [E.solid("hk_streak", [(0, 0, 0)] * 4, [(0, 1, 2, 3)], m["hk_star"], None, False) for _ in range(n)]
+        for o in self.o:
+            o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+        self.hide()
+
+    def hide(self):
+        for o in self.o:
+            o.hide_render = o.hide_viewport = True
+
+    def set(self, i, a, b, w, cam):
+        a, b = V3(a), V3(b)
+        s = (b - a).cross(V3(cam) - a).normalized() * w
+        o = self.o[i]
+        o.data.vertices.foreach_set("co", np.array([tuple(q) for q in (a, a + (b - a) * 0.12 + s, b, a + (b - a) * 0.12 - s)], np.float32).ravel())
+        o.data.update()
+        o.hide_render = o.hide_viewport = False
+
+
+class Pour:
+    """Coffee on its way to the ground."""
+
+    def __init__(self, m):
+        self.o = D.tube("hk_pour", [V3((0, 0, 0)), V3((0, 0, -0.33)), V3((0, 0, -0.66)), V3((0, 0, -1))], 0.0050, m["hk_coffee"], None)
+        self.set()
+
+    def set(self, a=None, b=None):
+        if a is None or V3(a).z - V3(b).z < 0.01:
+            self.o.matrix_world = FAR
+            return
+        a, b = V3(a), V3(b)
+        d = b - a
+        self.o.matrix_world = tr(a) @ (-d).to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((1, 1, d.length, 1))
+
+
+def crook():
+    """A finger that plays a hook."""
+    c, t = VI.SHAPES["point"]
+    VI.SHAPES["crook"] = (((0.18, 1.25, 1.05, 0.02),) + tuple(c[1:]), t)
