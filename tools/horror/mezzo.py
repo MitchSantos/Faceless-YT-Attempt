@@ -437,7 +437,7 @@ class Room:
         for z in (z0 + 0.026, zc, z1 - 0.024):
             bx("mz_wsh", (RX0 - 0.0803, yc, z), (0.041, y1 - y0, 0.048), m["mz_wood"], e, 0.003)
         bx("mz_wsm", (RX0 - 0.0805, yc, zc), (0.030, 0.020, z1 - z0), m["mz_wood"], e, 0.002)
-        self.gl = bx("mz_glass", (RX0 - 0.083, yc, zc), (0.004, y1 - y0 - 0.06, z1 - z0 - 0.06), _pane("mz_pane", 0.04), e, 0.0)
+        self.gl = bx("mz_glass", (RX0 - 0.083, yc, zc), (0.004, y1 - y0 - 0.06, z1 - z0 - 0.06), _pane("mz_pane", 0.0), e, 0.0)
         self.gl.visible_shadow = False
         # the bathroom door stands open, there is light in there
         x0, x1, h = BATH

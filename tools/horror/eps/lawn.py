@@ -248,9 +248,9 @@ def animate(st, f):
         d = V3(d).normalized()
         return tr(V3(P) - d * k) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
 
-    def penhand(h, at, d, thumb):
-        """The way a hand holds a pencil: d from its point to its end, thumb: where the thumb's side looks."""
-        a = V3((-0.10, -0.465, -0.88)).normalized()
+    def penhand(h, at, d, thumb, roll=0.0):
+        """The way a hand holds a pencil: d from its point to its end, thumb: where the thumb's side looks, roll: turned between finger and thumb."""
+        a = rot(roll, 3, V3((0.70, 0.33, -0.64)).normalized()) @ V3((-0.10, -0.465, -0.88)).normalized()
         b = (V3((1, 0, 0)) - a * a.x).normalized()
         A_ = Matrix((a, b, a.cross(b)))                         # rows: hand frame -> pencil frame
         d = V3(d).normalized()
@@ -260,10 +260,10 @@ def animate(st, f):
         F_, n = R @ V3((0, 0, 1)), R @ V3((0, -1, 0))
         return B.grip(GM.pinch(h, V3(at), F_, n, 0.008), F_, n)
 
-    def myhand(at, d, thumb=(-0.55, 0.10, 0.83), sh=(0.30, -0.42, -0.36), hint=(0.8, -0.45, -0.3), L=0.27):
+    def myhand(at, d, thumb=(-0.55, 0.10, 0.83), sh=(0.30, -0.42, -0.36), hint=(0.8, -0.45, -0.3), L=0.27, roll=0.0):
         """My own right hand, as I see it."""
         h = g["arm"].h
-        X = penhand(h, at, d, thumb)
+        X = penhand(h, at, d, thumb, roll)
         g["arm"].place(X, cam + V3(sh), hint, L)
 
     paper = lambda a, b, lift=0.0: M.Picture.HOME @ M.on_paper(a, b, lift)    # noqa: E731
@@ -448,8 +448,8 @@ def animate(st, f):
         d = V3((0.34, -0.22, -0.91)).normalized()               # the point looks up, the rubber down
         P_ = V3((0.052, -0.450, 1.478))
         g["pen"].set(axis(P_, d))
-        myhand(P_ + d * 0.078, d, thumb=(-0.90, -0.30, -0.25), sh=(0.30, -0.10, -0.42), hint=(0.8, -0.3, -0.5))
-        state, hero, wide = "door", tuple(paper(0.39, 0.55)), 1.8
+        myhand(P_ + d * 0.078, d, thumb=(-0.90, -0.30, -0.25), sh=(0.30, -0.10, -0.42), hint=(0.8, -0.3, -0.5), roll=-0.7)
+        state, hero, wide = "door", (0.03, -0.20, 1.40), 3.0
     elif w == "rub":
         night()
         k = max(0.0, min(1.0, (t - T("rubbed") + 0.20) / (t1 - 0.12 - T("rubbed") + 0.20)))
