@@ -218,9 +218,10 @@ def animate(st, f):
 
     def need(k):
         if k not in st.got:
+            had = "una" in st.got                               # building the lone hat may build her too; never hide her once she stands in the picture
             q = st.make[k]()
             st.got[k] = q
-            for j in ("una", k):
+            for j in ((k,) if had else ("una", k)):
                 if j in st.got:
                     away[j](st.got[j])
             calm()

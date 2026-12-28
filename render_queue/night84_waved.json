@@ -1,1 +1,16 @@
-{"script": "../horror/eps/waved", "overlay": "../horror/eps/waved", "frames": 2122, "end": 88.43, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_84_waved_v2.mp4", "music": "assets/horror/waved_bed.mp3", "rev": 3, "only": ["877-895,1340-1348,1457-1474", "1500-1513,1645-1656"], "from_run": "52168967104"}
+{
+ "script": "../horror/eps/waved",
+ "overlay": "../horror/eps/waved",
+ "frames": 2122,
+ "end": 88.43,
+ "res": "720x1280",
+ "samples": 12,
+ "chunks": 36,
+ "out": "nightmare_84_waved_v3.mp4",
+ "music": "assets/horror/waved_bed.mp3",
+ "rev": 4,
+ "only": [
+  "1345-1347"
+ ],
+ "from_run": "52168967104,52201300646"
+}
