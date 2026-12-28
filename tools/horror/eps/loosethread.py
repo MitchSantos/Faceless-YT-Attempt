@@ -88,7 +88,7 @@ def _camera():
         tied2=[("0", (0.55, 1.10, 1.28), (0.05, 2.60, 0.98), 31), ("1", (0.50, 1.22, 1.24), (0.05, 2.60, 0.98), 32)],
         end=[("0", (0.12, 1.40, 1.18), (0.05, 2.30, 0.98), 37), ("when1-1.30", (0.12, 1.50, 1.17), (0.05, 2.30, 0.98), 38), ("1", (0.12, 1.42, 1.18), (0.05, 2.30, 0.92), 36)],
         when=[("0", (0.62, 3.05, 1.12), (-0.42, 5.45, 0.66), 26), ("1", (0.60, 3.15, 1.10), (-0.42, 5.45, 0.66), 26)],
-        itself=[("0", (OX + 0.10, -4.75, 1.50), (OX + 0.72, -1.2, 0.80), 25), ("1", (OX + 0.20, -4.45, 1.45), (OX + 0.80, -1.2, 0.80), 26)],
+        itself=[("0", (OX - 0.62, -0.30, 1.72), (OX - 0.02, -2.9, 0.98), 21), ("1", (OX - 0.50, -0.42, 1.66), (OX - 0.02, -2.9, 0.98), 22)],
         clever2=[("0", (0.24, 4.55, 0.98), (0.0, 5.6, 0.89), 38), ("1", (0.12, 4.85, 0.95), (0.0, 5.6, 0.89), 42)],
         week=[("0", (0.10, -0.55, 1.32), (0.12, 2.9, 0.86), 24), ("1", (0.12, -0.30, 1.30), (0.12, 2.9, 0.86), 24)],
         new=[("0", (RX + 0.02, -0.55, 1.24), (RX + 0.0, 1.2, 0.95), 32), ("1", (RX + 0.03, -0.42, 1.24), (RX + 0.02, 1.2, 0.97), 33)],
@@ -940,22 +940,27 @@ def animate(st, f):
             hero, wide = ((-0.1, 5.0, 0.4), 2.4) if w == "when" else ((0.0, 5.56, 0.90), 1.6)
     elif w == "itself":
         night()
-        tug = S(6.2 * (t - t0))
-        ou.set(True, 0.0, 0.55 + 0.1 * S(8 * t), 1.0, 0.6 * tug + 0.4 * S(23 * t))
+        tug = S(6.2 * (t - t0))                                 # four sleeves against four sleeves
+        ou.set(True, 0.0, 0.45 + 0.35 * abs(tug), 1.0, 0.0)
         V_ = lambda x, y, z: V3((M.OX + x, y, z))    # noqa: E731
-        re = [None] * 8
-        un = 0.94 - 0.50 * ease(t, t0, t1 + 0.4)                # its own sleeve is getting shorter
-        for i in range(4):
-            s = tug * (0.13 if i == 0 else -0.10) + 0.03 * S(11 * t + 2 * i)
-            re[i] = [V_(1.60 + 0.22 * i, -1.95 - 0.05 * i, 0.55 + 0.07 * i), V_(1.12 + 0.10 * i + 0.5 * s, -2.00 - 0.10 * i, 0.72 + 0.12 * i), V_(0.66 - 0.10 * i + 0.8 * s, -1.78 + 0.10 * i, 0.84 + 0.07 * (i % 2)), V_(0.36 - 0.10 * i + s, -1.48 + 0.24 * i, 0.86 - 0.06 * (i % 2))]
-        gu.set(None, re)
-        gu.sleeve(0, re[0], 1.0, un)
-        ti = gu.tip
-        sl = V_(-0.0, -0.05, 0.895)
-        wire(0, [sl + V3((-0.06, 0.08, 0)), sl + V3((-0.06, -0.02, 0)), V3(ti[3]), V3(ti[2]), V3(ti[1]), V3(ti[1]).lerp(V3(ti[0]), 0.5) + V3((0, 0, -0.03)), V3(ti[0])], 2.0 * u)
-        wire(1, [sl + V3((0.06, 0.08, 0)), sl + V3((0.06, -0.02, 0)), V3(ti[3]) + V3((0.02, 0, -0.03)), V3(ti[2]) + V3((0.02, 0, -0.03))], 2.0 * u)
-        F(0, (M.OX - 1.6, -3.6, 2.4), (M.OX + 0.7, -1.7, 0.8), 0.9, 40, PALE)
-        hero, wide = (M.OX + 0.5, -1.6, 0.85), 2.4
+        Mg = tr(V_(-0.05 + 0.05 * tug, -3.05, -0.18)) @ rot(PI + 0.24 * tug, 4, "Z") @ rot(-0.10, 4, "X")
+        re, tips = [], {}
+        for i in range(8):
+            a, b = gu.shoulder(Mg, i)
+            s, j = (1 if i % 2 == 0 else -1), i // 2            # it looks at the door: its sides are the other way round
+            sl = V_(0.065 * s, -0.05, 0.895)
+            back = V_(0.36 * s, -2.62 - 0.24 * tug * s, 1.06)
+            tip = sl.lerp(back, 0.55 + 0.135 * (3 - j)) + V3((0.03 * s, 0, 0.012 * S(11 * t + 2 * i)))
+            tips[i] = tip
+            mid = b.lerp(tip, 0.48) + V3((s * (0.20 + 0.05 * j), 0, -0.10 - 0.03 * j))
+            re.append([a, b, mid, tip.lerp(mid, 0.35) + V3((s * 0.03, -0.02, 0)), tip])
+        gu.set(Mg, re, tug)
+        for k, s in ((0, 1), (1, -1)):
+            sl = V_(0.065 * s, -0.05, 0.895)
+            far = V3(gu.tip[0 if s > 0 else 1])
+            wire(k, [sl + V3((0, 0.12, 0)), sl, *[V3(gu.tip[q]) for q in ((6, 4, 2, 0) if s > 0 else (7, 5, 3, 1))], far + V3((0.02 * s, -0.10, -0.25)), V_(0.50 * s, -2.55, -0.10), V_(0.78 * s, -2.50, -0.165)], 0.4 * tug * s)
+        F(0, (M.OX + 1.1, -0.5, 2.5), (M.OX - 0.0, -2.9, 1.1), 0.8, 26, PALE), F(1, (M.OX - 1.7, -5.0, 2.6), (M.OX + 0.0, -3.0, 1.4), 0.9, 60, PALE)
+        hero, wide = (M.OX - 0.05, -2.5, 1.2), 2.6
     st.hero = V3(hero)
     d = st.cam_o.data.dof
     st.f0 = st.f0 or d.aperture_fstop
@@ -977,7 +982,7 @@ def movers(st):
     return dict(me=mesh(q["me"].objs()), bro=mesh(q["bro"].objs()), dad=mesh(q["dad"].objs()), mom=mesh(BF.objs_(q["mom"])), guest=mesh(q["guest"].objs()), couch=[q["couch"].o], man=mesh(M.fam(q["man"].e)), spider=mesh(M.fam(q["sp"].e)),
                 sci=mesh(M.fam(q["sci"].e)), bowl=mesh(M.fam(q["cer"][0])), spoon=mesh(M.fam(q["cer"][1])), lamp=mesh(M.fam(q["lamp"].e))), ("fill", "yn_ty", "yn_tw", "yn_tie", "yn_knot", "yn_sw", "yn_sb", "yn_wat", "yn_fall", "yn_fo", "yn_dr")
 
-CAPS = []
+CAPS = [("v2-0.10", "g1-0.25", 1650)]
 RIDE = []
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="CUT IT", b="TIE IT TO THE COUCH", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO WE DO?", a="HOLD ON TIGHT", b="TIE THE ENDS TOGETHER", wrong="a", rewind="rw2", again="f1-0.10")]
@@ -1026,7 +1031,7 @@ MIX = [
     FALL("e2-0.14", "e3-0.23", 0.28, 5.0), tune("e2-0.05", "stump1-0.15", 0.17, 0, fade=0.3), one("wool_coat", "did1+0.70", 0.8, 0.20), one("stump109", "whole1-1.20", 3.5, 0.80), one("ring109", "v1-0.66", 1.8, 0.62), low("down1-1.10", "e3-0.30", 0.20, 3, fade=0.3),
     # that was the mail slot
     HOME("e3-0.22", "c2-0.28", 0.20, 6.0), low("wasnt1+0.60", "slot2-0.05", 0.22, 0, fade=0.05), one("flap109", "slot2+0.08", 0.55, 0.74),
-    one("more109", "e4-0.22", 1.55, 0.72), GOES("flaps109", "e4-0.21", "c2-0.30", 0.22), one("lamp109", "lamp1+0.06", 1.0, 0.56), one("fridge109", "fridge1+0.10", 1.1, 0.60), one("slide109", "bro1+0.04", 1.15, 0.54), low("e4+0.90", "c2-0.32", 0.18, 1, fade=0.2),
+    one("more109", "e4-0.22", 1.55, 0.58), GOES("flaps109", "e4-0.21", "c2-0.30", 0.22), one("lamp109", "lamp1+0.06", 1.0, 0.56), one("fridge109", "fridge1+0.10", 1.1, 0.60), one("slide109", "bro1+0.04", 1.15, 0.54), low("e4+0.90", "c2-0.32", 0.18, 1, fade=0.2),
     HOME("c2-0.29", "w2-0.10", 0.15, 3.0), tune("c2-0.27", "w2-0.10", 0.24, 0),
     # so we held on
     HOME("w2-0.10", "rw2", 0.16, 7.0), low("w2-0.05", "won1-0.28", 0.20, 2, fade=0.05), GOES("flaps109", "w2-0.10", "won1-0.28", 0.20), GOES("rope109", "pulled2-1.12", "won1-0.22", 0.60),
@@ -1074,7 +1079,7 @@ EP = dict(
         dict(id="rw2", hold=1.7),
         dict(id="f1", text="I tied them all together. This end, to that end. ... So now, whenever it pulls, it's pulling on itself.", post=0.40, marks={"tied2": "tied", "end1": "end", "when1": "whenever", "itself1": "itself"}),
         dict(id="v2", voice="weave109", text="Clever! ... Clever! ... Clever!", post=0.45, marks={"clever2": "Clever"}),
-        dict(id="g1", text="It's been at it all week.", post=0.55, marks={"week1": "week"}),
+        dict(id="g1", text="It's been at it all week.", post=0.55, gain=0.7, marks={"week1": "week"}),
         dict(id="g2", text="Mom got me a new sweater. ... It has a loose thread. And I know. I know. But", post=0.02, marks={"new1": "new", "loose1": "loose", "know1": "know", "but1": "But"}),
         dict(id="tip", hold=0.05),
     ],
