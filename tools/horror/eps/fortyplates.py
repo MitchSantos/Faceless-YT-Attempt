@@ -348,10 +348,10 @@ def animate(st, f):
         dusk(0.48, 0.85)
         a = T("knock1") + 0.35 if w == "knock" else T("knocked2") + 0.12
         d = knuckles(a, 3, 0.44 if w == "knock" else 0.36)
-        p, Mk = me(0.16, -0.80, PI, signs=("fist", "open"), hands=None, nod=0.02, head=0.10)
-        p, Mk = me(0.16, -0.80, PI, signs=("fist", "open"), hands=(fist(Mk, d, 0.86), None), nod=0.04, head=0.10, hint=(0.60, 0.20, -0.75), face=dict(smile=0.05 if w == "knock" else -0.15, gaze=(0.15, -0.05)))
+        p, Mk = me(0.12, -0.66, PI, signs=("fist", "open"), hands=None, nod=0.02, head=0.10, lean=0.10)     # near enough for the arm to reach the hollow
+        p, Mk = me(0.12, -0.66, PI, signs=("fist", "open"), hands=(fist(Mk, d, 0.86), None), nod=0.04, head=0.10, lean=0.10, hint=(0.60, 0.20, -0.75), face=dict(smile=0.05 if w == "knock" else -0.15, gaze=(0.15, -0.05)))
         if w == "knock2":
-            need("pcs").set(tr((0.02, -0.86, 0.80)) @ rot(-0.3, 4, "Z") @ rot(1.35, 4, "X") @ rot(0.4, 4, "Z"))
+            need("pcs").set(tr((-0.02, -0.72, 0.80)) @ rot(-0.3, 4, "Z") @ rot(1.35, 4, "X") @ rot(0.4, 4, "Z"))
         F(0, (-1.7, -1.5, 1.9), (0.05, -0.4, 1.0), 0.8, 24, PALE)
         F(1, (1.9, -1.9, 1.4), (0.1, -0.6, 1.0), 0.8, 16, (0.55, 0.70, 1.0))
         hero, wide = (0.04, -0.30, 0.98), 0.9
