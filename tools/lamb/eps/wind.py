@@ -75,7 +75,7 @@ EP = dict(
         marks={"in": "And it was inside", "sud": "And suddenly", "filled": "And it filled", "fire": "And they saw fire", "every": "on every one", "nobody": "And nobody got", "lang": "In languages", "world": "from all over", "heard": "And they heard the noise", "mine": "\"And that's mine", "how": "\"How do they", "wine": "\"They drank", "nine": "\"It's nine", "peter": "said Peter", "same": "And that same day", "three": "about three thousand", "his": "But he spoke", "say": "how do you say", "your": "in your language"},
         hold=3.6),
     music=dict(sad="b1", resolve="b7"),
-    endcard_at="b9-0.1",
+    endcard_at="b9-0.1", card_y=150,
     push=False, hands=False, each=machinery,
     mood=[("0", "night", 0.04), ("m:lang-0.12", "firstlight", 0.04), ("b4-0.10", "morning", 0.04), ("b6-0.10", "morning", 0.04), ("b8-0.10", "story", 0.04)],
     tags=[("m:world+0.2", "m:heard-0.15", "e1", "EGYPT", 62), ("m:world+0.5", "m:heard-0.15", "r1", "ROME", 62), ("m:world+0.8", "m:heard-0.15", "l1", "LIBYA", 62), ("m:world+1.1", "m:heard-0.15", "c1", "CRETE", 62)],
@@ -120,7 +120,7 @@ EP = dict(
         # but he spoke theirs
         *place("b8-0.10", "city", "e1", "r1", "l1", "c1"), *city("b8-0.10"), *who("b8-0.10", "e1", -0.84, 0.10, 0.2), *who("b8-0.10", "r1", -0.29, 0.10, 0.05), *who("b8-0.10", "l1", 0.29, 0.10, -0.05), *who("b8-0.10", "c1", 0.84, 0.10, -0.2), *thing("m:his+0.0", "heartA", 0.0, 0.05, 0.0, 0.05, 1.50), ("m:his+0.05", "heartA", dict(s=1.1), 0.3), *[(f"m:his+{0.1 + 0.08 * i:.2f}", n, dict(joy=1.0, armL=(-1.9, -0.32)), 0.35) for i, n in enumerate(("e1", "r1", "l1", "c1"))],
         # how do you say "God loves you" in your language?
-        *place("b9-0.10", "city", "pip"), *city("b9-0.10"), *pip("b9-0.10", 0.0, -0.30, 0.5, s=0.75), ("b9+0.6", "pip", dict(face=0.0), 0.3), *thing("m:say+0.4", "heartA", 0.0, -0.20, 0.0, 0.05, 1.05), ("m:say+0.45", "heartA", dict(s=0.9), 0.3), *hop("m:your+0.1", "pip", 2, 0.10, 0.16),
+        *place("b9-0.10", "city", "pip"), *city("b9-0.10"), *pip("b9-0.10", 0.0, -0.30, 0.5, s=0.75), ("b9+0.6", "pip", dict(face=0.0), 0.3), *thing("m:say+0.4", "heartA", 0.0, -0.20, 0.0, 0.05, 0.98), ("m:say+0.45", "heartA", dict(s=0.8), 0.3), *hop("m:your+0.1", "pip", 2, 0.10, 0.16),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.1, 1.06), -90, 5, 5.7, 45, 0.06),
