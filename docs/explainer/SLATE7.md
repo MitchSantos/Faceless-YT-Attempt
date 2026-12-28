@@ -78,14 +78,16 @@ https://www.discoverwildlife.com/animal-facts/birds/do-ostriches-really-bury-the
 **162 molhado**: water fills the little air pockets between the threads; light that used to bounce back now goes deeper in and is swallowed.
 The dye does not change. https://www.livescience.com/62604-why-wet-fabric-is-darker.html,
 https://www.sciencefocus.com/science/why-do-clothes-get-darker-when-wet
+Wet sand: the same, water between the grains. https://www.hko.gov.hk/en/education/earth-science/optical-phenomena/00362-why-does-wet-sand-look-darker-than-dry-sand.html
 
 **163 panela**: on a very hot pan the underside of the drop turns to steam at once, and the drop floats on that cushion. It forms at about 240 °C
 and holds down to about 140 °C (Emory, 2021). https://news.emory.edu/features/2021/09/esc-leidenfrost-effect-harvey-burton/index.html,
-https://en.wikipedia.org/wiki/Leidenfrost_effect
+https://en.wikipedia.org/wiki/Leidenfrost_effect (also: on the very hot pan the drop lasts longer than on a cooler one)
 
 **164 passaros**: each wing leaves a swirl; just outside the wingtip the air goes up, and the bird behind rides on it. 2001: pelicans in a V had
 a lower heart rate. 2026 model: about 11 % less effort for a bald ibis. https://www.npr.org/2014/01/15/262607399/the-science-behind-flying-in-v-formation,
 https://link.springer.com/article/10.1038/35099670, https://www.brown.edu/news/2026-07-21/birds-v-formation
+They take turns at the front (bald ibis, 2015). https://www.ox.ac.uk/node/29050
 
 **165 vela**: the wick does not burn alone: melted wax climbs up it, turns to vapour, and that vapour burns: it leaves as water vapour and
 carbon dioxide. https://indianapublicmedia.org/amomentofscience/where-does-candle-wax-go.php,
