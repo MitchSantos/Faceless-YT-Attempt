@@ -379,15 +379,18 @@ def animate(st, f):
         for k, (dt, x0, sp) in enumerate(((0.95, 0.20, 2.45), (1.42, -0.20, 2.25))):       # and two children after it
             q = need("ole" if k == 0 else "zos")
             s = (t - T("b1") - dt) * sp
-            y = -4.75 + s
-            if s > -0.35 and y < 1.9:
-                x = x0 + (0.34 if k == 0 else -0.52) * M.sm((y + 1.5) / 2.2)
+            y = max(-5.10, -4.75 + s)
+            en = t - T("b1") - dt + 0.35 / sp                     # they run in from the side of the door, they do not appear in it
+            if en > -0.42 and y < 1.9:
+                side, away_ = 1 if k == 0 else -1, 1 - ease(en, -0.42, 0.16)
+                x = x0 + (0.34 if k == 0 else -0.52) * M.sm((y + 1.5) / 2.2) + side * 1.05 * away_
+                a_ = PI + side * 0.5 * PI * away_ ** 0.6
                 z = max(0.0, min(2.0, (-1.62 - y) / 0.28 * 0.20 + 0.06)) if y < -1.56 else 0.0
                 hop = 0.030 * abs(S(PI * s / 0.30))
-                M0 = tr((x, y, z + hop)) @ rot(PI, 4, "Z")
+                M0 = tr((x, y, z + hop)) @ rot(a_, 4, "Z")
                 ph = S(PI * s / 0.30)
                 hs = tuple(own(M0, q.k, (sd * 0.225, -0.10 - 0.15 * ph * sd, 0.98 + 0.10 * ph * sd), (-sd * 0.12, -0.70, 0.60 + 0.30 * ph * sd), (-sd * 0.95, 0.05, -0.20)) for sd in (-1, 1))
-                q.stand(x, y, PI, z=z + hop, step=s, lean=0.12, hands=hs, hint=(0.18, 0.80, -0.55), face=dict(lids=1.0, smile=0.75, jaw=0.45), nod=0.12 if y < -1.6 else 0.0)
+                q.stand(x, y, a_, z=z + hop, step=s, lean=0.12, hands=hs, hint=(0.18, 0.80, -0.55), face=dict(lids=1.0, smile=0.75, jaw=0.45), nod=0.12 if y < -1.6 else 0.0)
                 if k == 0:
                     q.g.hands[0].sign("fist")
         F(0, (0.8, 1.0, 1.6), (0.0, -1.2, 0.8), 0.8, 26, ICE)
