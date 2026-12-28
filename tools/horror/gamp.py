@@ -143,7 +143,7 @@ def mats():
     m["_moon"] = q.inputs["Emission Strength"]
     m["gm_shade"], q = V.emit("gm_shade", (1.0, 0.62, 0.28), 2.0)
     m["_shade"] = q.inputs["Emission Strength"]
-    m["gm_blue"] = g(n("gm_blue", (0.030, 0.095, 0.340), 0.2, (0.024, 0.078, 0.290), 10, 0.03), 0.14, 0.55)
+    m["gm_blue"] = g(n("gm_blue", (0.014, 0.048, 0.185), 0.2, (0.011, 0.038, 0.150), 10, 0.03), 0.14, 0.55)
     m["gm_clay"] = n("gm_clay", (0.560, 0.520, 0.450), 0.9)
     m["gm_pea"], m["gm_plate"] = g(n("gm_pea", (0.170, 0.380, 0.050), 0.35, (0.130, 0.310, 0.040), 90, 0.05), 0.30, 0.4), g(n("gm_plate", (0.600, 0.590, 0.560), 0.2), 0.15, 0.5)
     m["gm_table"], m["gm_cal"] = U._wood("gm_table", (0.420, 0.290, 0.165), (0.320, 0.210, 0.112), "x", 4.0, 0.15), n("gm_cal", (0.640, 0.620, 0.560), 0.9)
@@ -634,7 +634,7 @@ class Jug:
         E.tubes(name + "_h", [[tuple(q) for q in SA.catmull([V3((0.048, 0, 0.190)), V3((0.085, 0, 0.196)), V3((0.112, 0, 0.160)), V3((0.104, 0, 0.110)), V3((0.074, 0, 0.082))], 40)]], 0.0085, m["gm_blue"], e, 12)
         o = SA.BY_ball(name + "_l", 0.018, m["gm_blue"], e, 20, 14)
         o.location, o.scale = (-0.052, 0, 0.204), (1.25, 0.9, 0.42)
-        E.tubes(name + "_r", [[(0.0785 * C(a), 0.0785 * S(a), 0.084) for a in np.linspace(0, 2 * PI, 60)]], 0.0016, m["gm_white"], e, 6)
+        E.tubes(name + "_r", [[((0.0535 - 0.0035 * k) * C(a), (0.0535 - 0.0035 * k) * S(a), 0.190 - 0.006 * k) for a in np.linspace(0, 2 * PI, 60)] for k in (0, 1)] + [[(0.0785 * C(a), 0.0785 * S(a), 0.084) for a in np.linspace(0, 2 * PI, 60)]], 0.0013, m["gm_white"], e, 6)
         self.set()
 
     def set(self, M=None):
@@ -642,18 +642,26 @@ class Jug:
 
 
 def shard(m):
-    """A piece of it, as big as a hand is wide: the lip, a bit of the neck. Its middle is the origin, the blue side looks to -Y."""
+    """A piece of it, as big as a hand is wide: the lip, a bit of the neck, the painted ring. Its middle is the origin, the blue side looks to -Y."""
     rd = random.Random(12)
-    O = [(-0.045, 0.036), (-0.012, 0.041), (0.024, 0.038), (0.050, 0.030), (0.040, 0.004), (0.052, -0.016), (0.022, -0.030), (0.006, -0.052), (-0.016, -0.028), (-0.040, -0.034), (-0.034, -0.002), (-0.052, 0.012)]
+    O = [(-0.046, 0.036), (-0.015, 0.038), (0.018, 0.038), (0.050, 0.036), (0.043, 0.010), (0.049, -0.012), (0.024, -0.026), (0.010, -0.050), (-0.012, -0.030), (-0.036, -0.036), (-0.036, -0.004), (-0.050, 0.012)]
+    P = []
+    for k, (a, b) in enumerate(zip(O, O[1:] + O[:1])):           # the broken edges are not straight
+        for t in np.linspace(0, 1, 7, endpoint=False):
+            w = 0.0 if k < 3 else 0.0016 * (1 if 0 < t else 0)
+            P.append((a[0] + (b[0] - a[0]) * t + rd.uniform(-w, w), a[1] + (b[1] - a[1]) * t + rd.uniform(-w, w)))
     e = H.empty("gm_shard")
-    R = 0.075
-    f = lambda x, z, d: ((R + d) * S(x / R), -(R + d) * C(x / R) + R, z)    # noqa: E731
-    n = len(O)
-    V_ = [f(x, z, 0.0) for x, z in O] + [f(x * 0.98, z * 0.98, -0.0065) for x, z in O] + [f(0, 0, 0.0), f(0, 0, -0.0065)]
-    F = [(i, (i + 1) % n, 2 * n) for i in range(n)]
-    o = E.solid("gm_sha", V_, F, m["gm_blue"], e, False)
-    o2 = E.solid("gm_shb_", V_, [((i + 1) % n + n, i + n, 2 * n + 1) for i in range(n)] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], m["gm_clay"], e, False)
-    del rd, o, o2
+    R, n = 0.058, len(P)
+    f = lambda x, z, d: ((R + d + 0.10 * abs(z - 0.036) ** 1.2) * S(x / R), -(R + d + 0.10 * abs(z - 0.036) ** 1.2) * C(x / R) + R, z)    # noqa: E731
+    ks = (1.0, 0.985, 0.90, 0.75, 0.60, 0.45, 0.30, 0.15, 0.03)
+    V_ = [f(x * k, z * k, -0.0010 if k == 1.0 else 0.0) for k in ks for x, z in P]
+    F = [(r * n + i, (r + 1) * n + i, (r + 1) * n + (i + 1) % n, r * n + (i + 1) % n) for r in range(len(ks) - 1) for i in range(n)] + [tuple(range((len(ks) - 1) * n, len(ks) * n))]
+    E.solid("gm_sha", V_, F, m["gm_blue"], e, True)
+    B_ = [f(x, z, -0.0010) for x, z in P] + [f(x * 0.98, z * 0.98, -0.0062) for x, z in P] + [f(x * 0.5, z * 0.5, -0.0062) for x, z in P] + [f(0, 0, -0.0062)]
+    E.solid("gm_shb_", B_, [(r * n + i, r * n + (i + 1) % n, (r + 1) * n + (i + 1) % n, (r + 1) * n + i) for r in range(2) for i in range(n)] + [(2 * n + i, 2 * n + (i + 1) % n, 3 * n) for i in range(n)], m["gm_clay"], e, False)
+    E.tubes("gm_shl", [[f(x, 0.0365, -0.0022) for x in np.linspace(-0.0455, 0.0490, 26)]], 0.0040, m["gm_blue"], e, 12)     # the lip
+    E.tubes("gm_shr", [[f(x, 0.0145, 0.0003) for x in np.linspace(-0.0478, 0.0425, 26)], [f(x, 0.0085, 0.0003) for x in np.linspace(-0.0430, 0.0412, 26)]], 0.0010, m["gm_white"], e, 6)
+    E.tubes("gm_shd", [[f(x + 0.0050 * C(a), -0.0085 + 0.0062 * S(a), 0.0003) for a in np.linspace(0, 2 * PI, 13)] for x in (-0.024, -0.006, 0.012, 0.030)], 0.0009, m["gm_white"], e, 6)
     e.matrix_world = FAR
     return e
 
@@ -783,7 +791,7 @@ class Day:
                 for b in (-1, 1):
                     bx("gm_hwp", (c[0] + a * 0.20, -0.056, c[2] + b * 0.245), (0.34, 0.02, 0.43), m["gm_pane"], q, 0.0)
             bx("gm_hsl", (c[0], -0.17, c[2] - 0.60), (1.16, 0.34, 0.07), m["gm_white"], q, 0.0)
-            self.sill = M @ tr((c[0] - 0.05, -0.19, c[2] - 0.565))
+            self.sill = tr((WX, 0, 0)) @ M @ tr((c[0] - 0.05, -0.19, c[2] - 0.565))
 
     def set(self, on=False, sky=0.85, rib=0.85, sign=0.0):
         if on != self.v:

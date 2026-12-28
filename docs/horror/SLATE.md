@@ -1406,3 +1406,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "Please don't play again. Every time you do, I forget everything. And I have to start over." The face goes empty, the kid turns back to the machine: "There's a new game at our arcade."
 - **Colour rule:** green phosphor light belongs to the game and falls on whoever plays. Nothing else is green.
 - **Comment question:** How many times have you played?
+
+## 102 Somebody Opens an Umbrella Over My Bed Every Night. I Hope It's the One With Pictures (story card, told)
+
+- **Folklore:** Ole Lukøje, the Danish "eye-closer", who comes up the stairs in his socks when children are in bed. In Hans Christian Andersen's telling of 1841 he carries two umbrellas: one with pictures on it, which he opens over good children so that they dream the most beautiful stories all night, and one with nothing on it at all, under which one sleeps and has dreamt nothing in the morning. The figure is older than Andersen in Danish and Swedish folk belief. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Ole_Luk%C3%B8je), [Store norske leksikon](https://snl.no/Ole_Lukk%C3%B8ye), [H.C. Andersen homepage](https://www.hcandersen-homepage.dk/?p=1940). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** whoever lies under the empty umbrella is simply gone for those days, and something polite with closed eyes gets up in their place; and the one with the pictures has to be closed again.
+- **Handled with care:** nothing about his brother (Death), and no moral about naughty children: telling the truth is what gets the child caught. He is not a little old man with a pointed cap and a beard; he looks like a rolled umbrella, his face is open and calm, his eyes are always shut. He touches nobody.
+- **No gore:** nobody is hurt. A child sleeps, and a child eats peas.
+- **Hook:** a child in an attic bed, a narrow figure standing on the quilt, and an umbrella that opens and throws its pictures onto the child's face.
+- **Fair clues:** his red striped socks on the stairs, and again on me at the kitchen table; at the table my eyes are shut in every picture; eight thin lines run across the sky of the best day from its first picture on; the bird there sings the very same thing every two seconds; a giant red hook stands in the middle of the square; I never get out of my pyjamas.
+- **The turn:** "Then I looked up. The sky has eight lines in it. And they all meet in the middle. And it has a handle."
+- **The end:** "I've been here for three weeks now. I don't think he ever closed it." From the edge of the cloth sky one sees me, enormous, asleep in a dark room. "And at home, somebody's eating my peas. And saying thank you."
+- **The loop:** the kitchen goes dark, and somebody opens an umbrella over my bed.
+- **Colour rule:** vermilion is his: the handles, the tips of the ribs, the socks. The hook in the square is vermilion too.
+- **Comment question:** Would you want him to close it?
