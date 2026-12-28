@@ -1927,6 +1927,29 @@ def clover(a):
     return grain(vignette(a + np.array([0.012, 0.010, 0.020]), 0.24), 0.021, 9)
 
 
+def tweed(a):
+    """EP111: at your feet. Lamp light on brown wool: amber, umber, moss and rust, soft blacks, and periwinkle blue for the coat alone."""
+    hot = np.clip(a - 0.62, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.20 * glow * np.array([1.12, 0.94, 0.72])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:]
+    peri = np.clip((b - 1.12 * np.maximum(r, g)) * 6, 0, 1)
+    a = lum + (a - lum) * (0.84 - 0.10 * peri)
+    m = np.clip((lum - 0.08) * 1.7, 0, 1)
+    warm = np.array([1.08, 0.98, 0.88]) * (1 - m) + np.array([1.024, 1.002, 0.944]) * m
+    a = a * (warm * (1 - peri) + np.array([1.06, 0.98, 1.08]) * peri)
+    a = np.clip(a, 0, None)
+    a = a - 0.36 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.018, 0.011, 0.007]), 0.25), 0.022, 9)
+
+
 def kaki(a):
     """EP110: nobody. Persimmon, brick and old varnish, the colours of a Greek jar, and one clear sea green that belongs to somebody else."""
     hot = np.clip(a - 0.62, 0, 1)

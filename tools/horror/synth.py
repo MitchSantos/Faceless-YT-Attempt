@@ -20664,11 +20664,394 @@ NOSET110 = dict(tune110=(tune110, 0.70), low110=(low110, 0.70), day110=(day110, 
                 sign110=(sign110, 0.6), card110=(card110, 0.6), lampb110=(lampb110, 0.65))
 
 
+# ---------------------------------------------------------------- EP111: a coat in my size
+BEAT111 = 0.54                                                  # a tailor's waltz whose last bar asks a question and never gets an answer
+TUNE111 = (((0, 2, 76), (2, 1, 74)), ((0, 2, 72), (2, 1, 71)), ((0, 1, 69), (1, 1, 74), (2, 1, 77)), ((0, 3, 76),), ((0, 2, 74), (2, 1, 71)),
+           ((0, 1, 68), (1, 1, 71), (2, 1, 74)), ((0, 2, 72), (2, 1, 69)), ((0, 1, 69), (1, 1, 72), (2, 1, 77)), ((0, 2, 76), (2, 1, 74)), ((0, 3, 71),))
+BASS111 = ((45, (60, 64)), (40, (60, 64)), (38, (62, 65)), (45, (62, 65)), (40, (59, 62)), (44, (59, 62)), (45, (60, 64)), (41, (60, 65)), (40, (62, 68)), (40, (62, 68)))
+
+
+def _wool111(r, secs, force=1.0, slow=6.0):
+    """A heavy wool coat moves: low air, and a nap that brushes over itself."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    e = np.clip(np.interp(t, np.linspace(0, secs, int(slow * secs) + 3), r.uniform(0.15, 1.0, int(slow * secs) + 3)), 0, 1) * np.sin(PI * np.clip(t / secs, 0, 1)) ** 0.7
+    return force * e * (3.2 * band(r.normal(size=n), 160, 900) + 1.5 * band(r.normal(size=n), 900, 3800))
+
+
+def _board111(r, force=1.0, big=1.0):
+    """A leather sole and a lot of weight on old floor boards. big > 1: a longer man."""
+    x = np.zeros(int(SR * 0.62))
+    put(x, modes([(74 / big, 1.0, 17), (133 / big, 0.6, 24), (290 / big, 0.22, 44)], 0.5, 1.0, 0.10, int(r.integers(1 << 30))), 0.0, 1.0)
+    put(x, 1.6 * _thud(r, 1.0, 0.20), 0.0, 0.8)
+    put(x, modes([(118 / big, 0.6, 28), (420, 0.18, 60)], 0.2, 1.0, 0.2, int(r.integers(1 << 30))), 0.115, 0.55)
+    return force * x
+
+
+def _iron111(r, force=1.0, hz=1.0):
+    """The wire hook of a hanger."""
+    return force * modes([(1830 * hz, 1.0, 24), (2960 * hz, 0.7, 30), (4720 * hz, 0.4, 44), (930 * hz, 0.3, 30)], 0.35, 1.0, 0.2, int(r.integers(1 << 30)))
+
+
+def tune111(secs=16.24):
+    """Ten bars of three from 0.02: a small accordion, a nylon guitar, a double bass."""
+    n = int(SR * secs)
+    x = np.zeros(n + 4 * SR)
+    for i, (m, (b, c)) in enumerate(zip(TUNE111, BASS111)):
+        at = 0.02 + 3 * BEAT111 * i
+        for a, q, k in m:
+            y = _reed(k, BEAT111 * q * 0.96, 0.9, 0.8, 30000 + 8 * i + a)
+            put(x, y, at + BEAT111 * a, 0.34), put(x, _nylon(k + 12, 0.7, 0.5, 30100 + 8 * i + a), at + BEAT111 * a, 0.20)
+        put(x, _pluck98(b, 1.3, 0.95, 30200 + i), at, 0.62)
+        for j in (1, 2):
+            for h, k in enumerate(c):
+                put(x, _nylon(k, 0.55, 0.62, 30220 + 6 * i + 2 * j + h), at + BEAT111 * j + 0.012 * h, 0.42)
+    return room(band(x, 40, 8200)[:n], 1.1, 3400, 0.20, 30290)[:n]
+
+
+def low111(secs=15.4):
+    """Four bars of 3.8 s: one long breath of the accordion, and three beats of a waltz that somebody only taps."""
+    n = int(SR * secs)
+    x = np.zeros(n + 5 * SR)
+    for i, (a, b, m) in enumerate(((33, 45, 57), (38, 45, 57), (40, 44, 56), (40, 47, 56))):
+        at = 0.02 + 3.8 * i
+        put(x, _bow91(a, 3.9, 0.9, 30300 + i, 0.6), at, 0.42), put(x, _bow91(b, 3.6, 0.6, 30310 + i, 0.6), at + 0.10, 0.22)
+        y = _reed(m, 3.5, 0.6, 0.35, 30320 + i)
+        put(x, y * np.sin(PI * np.linspace(0, 1, len(y))) ** 0.8, at + 0.2, 0.13)
+        for j in range(3):
+            put(x, _pluck98((a + 12, b + 12, b + 12)[j], 0.8, 0.6, 30340 + 4 * i + j), at + 0.72 * j, (0.30, 0.17, 0.17)[j])
+    return room(band(x, 34, 4800)[:n], 2.0, 2000, 0.36, 30390)[:n]
+
+
+def room111(secs=12.0):
+    """A bedroom at night: the lamp hums, an old house stretches twice, snow leans on the window."""
+    n = int(SR * secs) + int(0.6 * SR)
+
+    def one(r):
+        t = np.arange(n) / SR
+        x = 0.030 * np.sin(2 * PI * 120 * t) + 0.014 * np.sin(2 * PI * 240 * t + 1) + 0.9 * band(r.normal(size=n), 70, 420) * _gust(r, n, 0.35)
+        for at in (r.uniform(1.5, 4.5), r.uniform(6.5, 10.0)):
+            put(x, _wood(r, 0.5, r.uniform(0.5, 0.8), 0.25), at, 0.16)
+        return x
+    return _far110(secs, one, (30400, 30401))
+
+
+def hook111(secs=1.3):
+    """A coat on its hanger is held out: the hook ticks, the wool swings after it."""
+    r = np.random.default_rng(30410)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 1.05, 0.9), 0.0), put(x, _iron111(r, 0.55), 0.10), put(x, _iron111(r, 0.30, 1.05), 0.62)
+    return room(x, 0.6, 3600, 0.16, 30411)[:int(SR * secs)]
+
+
+def step111(secs=1.1):
+    """One step of a very long man."""
+    r = np.random.default_rng(30420)
+    x = np.zeros(int(SR * secs))
+    put(x, _board111(r, 1.0, 1.25), 0.02), put(x, _creak(r, 0.32, 210), 0.10, 0.18)
+    return room(x, 0.7, 2400, 0.22, 30421)[:int(SR * secs)]
+
+
+def coming111(secs=2.7):
+    """Four slow steps, each a little nearer."""
+    r = np.random.default_rng(30430)
+    x = np.zeros(int(SR * secs))
+    for i in range(4):
+        put(x, _board111(r, 0.55 + 0.15 * i, 1.22), 0.03 + 0.66 * i)
+    return room(band(x, 40, 5200), 0.8, 2200, 0.26, 30431)[:int(SR * secs)]
+
+
+def duck111(secs=2.4):
+    """The door, a sole on the sill, a waistcoat that has to bend."""
+    r = np.random.default_rng(30440)
+    x = np.zeros(int(SR * secs))
+    put(x, _hinge(r, 0.75, 170, 235, 0.6), 0.0, 0.45), put(x, _board111(r, 0.9, 1.22), 0.42), put(x, _wool111(r, 0.9, 0.55), 0.55), put(x, _board111(r, 1.0, 1.22), 1.32), put(x, _creak(r, 0.30, 240), 1.42, 0.16)
+    return room(x, 0.7, 2800, 0.20, 30441)[:int(SR * secs)]
+
+
+def tape111(secs=0.9):
+    """A tape measure runs out along a door frame, and a flat hand lands on somebody's hair."""
+    r = np.random.default_rng(30450)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 3.6 * band(r.normal(size=n), 1500, 6500) * np.clip(t / 0.03, 0, 1) * np.clip((0.40 - t) / 0.05, 0, 1) * (0.6 + 0.4 * np.sin(2 * PI * 46 * t))
+    put(x, _iron111(r, 0.5, 1.3), 0.40), put(x, 5 * _thud(r, 1.0, 0.18), 0.50, 0.5)
+    return room(x, 0.6, 4600, 0.12, 30451)[:n]
+
+
+def sew111(secs=3.8096):
+    """Four stitches, one every 0.952 s: the needle goes in, the thread runs after it. A loop."""
+    m = int(SR * secs)
+
+    def one(r):
+        x = np.zeros(m)
+        for i in range(4):
+            at = 0.952 * i
+            put(x, _stitch109(r, 0.8, 1.2), at + 0.02), put(x, _stitch109(r, 0.35, 1.7), at + 0.07)
+            q = int(SR * 0.34)
+            v = np.arange(q) / q
+            y = 2.6 * band(r.normal(size=q), 1100, 5200) * np.sin(PI * v) ** 0.8 * (0.55 + 0.45 * np.sin(2 * PI * (34 + 30 * v) * v * 0.34))
+            put(x, y, at + 0.12, 0.75)
+        return x
+    return wide(one, (30460, 30461))[:m]
+
+
+def watch111(secs=3.6):
+    """A pocket watch: its lid springs open, and five ticks a second."""
+    r = np.random.default_rng(30470)
+    x = np.zeros(int(SR * secs))
+    put(x, _iron111(r, 0.8, 1.5), 0.02), put(x, modes([(2400, 1.0, 40), (3900, 0.5, 60)], 0.2, 1.0, 0.3, 30471), 0.02, 0.6)
+    for i in range(17):
+        put(x, modes([((4100, 3700)[i % 2], 1.0, 170), (6300, 0.5, 240), (1500, 0.4, 130)], 0.06, 1.0, 0.4, 30472 + i), 0.30 + 0.2 * i, 0.55 if i % 2 else 0.42)
+    return room(x, 0.6, 7000, 0.08, 30473)[:int(SR * secs)]
+
+
+def nine111(secs=1.6):
+    """The hour is full: one small steel note."""
+    x = np.zeros(int(SR * secs))
+    put(x, modes([(1318, 1.0, 4.2), (2637, 0.35, 6), (3951, 0.18, 9), (660, 0.3, 5)], 1.5, 1.0, 0.05, 30480), 0.01)
+    return room(x, 0.9, 6000, 0.24, 30481)[:int(SR * secs)]
+
+
+def party111(secs=3.2):
+    """Nine candles that nobody blows out, a balloon that turns on its string."""
+    n = int(SR * secs)
+
+    def one(r):
+        x = 0.0
+        t = np.arange(n) / SR
+        x = 1.6 * band(r.normal(size=n), 120, 700) * np.clip(np.interp(t, np.linspace(0, secs, 40), r.uniform(-0.3, 1.0, 40)), 0, 1)
+        for i in range(12):
+            put(x, modes([(r.uniform(2200, 4200), 1.0, 220)], 0.04, 1.0, 0.6, int(r.integers(1 << 30))), r.uniform(0, secs - 0.1), 0.12)
+        q = int(SR * 0.42)
+        v = np.arange(q) / q
+        f = 620 + 240 * v + 30 * np.sin(2 * PI * 5 * v)
+        put(x, 0.16 * np.sign(np.sin(2 * PI * np.cumsum(f) / SR)) * np.sin(PI * v) * (0.6 + 0.4 * np.sin(2 * PI * 31 * v)), 1.65)
+        return band(x, 90, 5200)
+    return wide(one, (30490, 30491))[:n]
+
+
+def slip111(secs=2.6):
+    """Mom crosses the room in slippers. She sees nobody."""
+    r = np.random.default_rng(30500)
+    x = np.zeros(int(SR * secs))
+    for i in range(4):
+        q = int(SR * 0.16)
+        put(x, 3.0 * band(r.normal(size=q), 300, 2600) * np.sin(PI * np.linspace(0, 1, q)), 0.02 + 0.60 * i, 0.45), put(x, _board111(r, 0.42, 0.85), 0.13 + 0.60 * i)
+    return room(x, 0.6, 3200, 0.18, 30501)[:int(SR * secs)]
+
+
+def bounce111(secs=2.5):
+    """Somebody who was sick a minute ago jumps on the bed. One landing every 0.60 s."""
+    r = np.random.default_rng(30510)
+    x = np.zeros(int(SR * secs))
+    for i in range(4):
+        at = 0.01 + 0.60 * i
+        put(x, 6 * _thud(r, 1.0, 0.25), at, 0.6), put(x, _spring98(r, 300 + 25 * (i % 2), 0.42, 0.55), at + 0.02, 0.30), put(x, _spring98(r, 410, 0.3, 0.4), at + 0.07, 0.18)
+    return room(x, 0.6, 3600, 0.16, 30511)[:int(SR * secs)]
+
+
+def collar111(secs=2.0):
+    """Two long hands set a collar straight."""
+    r = np.random.default_rng(30520)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 0.9, 0.9, 9), 0.0), put(x, _wool111(r, 0.35, 0.8, 9), 1.02), put(x, 4 * _thud(r, 1.0, 0.16), 1.14, 0.35), put(x, _wool111(r, 0.30, 0.6, 9), 1.42), put(x, 4 * _thud(r, 1.0, 0.16), 1.52, 0.30)
+    return room(x, 0.6, 3800, 0.14, 30521)[:int(SR * secs)]
+
+
+def snow111(secs=2.6):
+    """Two people walk away through new snow: long steps, and short ones beside them."""
+    r = np.random.default_rng(30530)
+    x = np.zeros(int(SR * secs))
+    for i in range(4):
+        put(x, 2.2 * _crust(r, 0.9, 0.34), 0.05 + 0.64 * i, 0.8), put(x, 2.0 * _crust(r, 0.6, 0.24), 0.30 + 0.62 * i, 0.55)
+    return room(x, 0.8, 4200, 0.14, 30531)[:int(SR * secs)]
+
+
+def piano111(secs=3.4):
+    """My lesson, on an upright that nobody has tuned for years. Two fingers, one note every 0.4 s. Then one that is wrong."""
+    x = np.zeros(int(SR * secs) + 3 * SR)
+    for i, m in enumerate((64, 67, 64, 67, 64, 67, 63)):
+        for d, g in ((0.0, 1.0), (0.11, 0.6), (-0.07, 0.5)):
+            put(x, _felt103(m + d, 1.6 if i < 6 else 2.4, 0.85, 0.15), 0.02 + 0.4 * i, 0.5 * g)
+        put(x, _felt103(m - 12.05, 1.2, 0.5, 0.2), 0.02 + 0.4 * i, 0.35)
+        put(x, _wood(np.random.default_rng(30540 + i), 0.4, 1.4, 0.06), 0.02 + 0.4 * i, 0.10)
+    return room(band(x, 60, 7000)[:int(SR * secs)], 0.8, 3600, 0.20, 30549)[:int(SR * secs)]
+
+
+def stuff111(secs=3.0):
+    """A coat goes into a piano. The strings do not like it, and the lid does not shut."""
+    r = np.random.default_rng(30550)
+    x = np.zeros(int(SR * secs) + 2 * SR)
+    put(x, _wool111(r, 1.1, 1.0, 9), 0.0)
+    for i, at in enumerate((0.10, 0.22, 0.30, 0.44, 0.60, 0.68, 0.90, 1.06)):
+        put(x, _felt103(float(r.choice((38, 41, 43, 46, 50, 53, 55, 58, 61))) + r.uniform(-0.2, 0.2), 1.8, 0.7, 0.1), at, 0.30)
+    for i in range(3):
+        put(x, _wood(r, 1.0 - 0.2 * i, 0.62, 0.3), 0.70 + 0.349 * i, 0.8), put(x, modes([(58, 1.0, 7), (87, 0.7, 8), (131, 0.4, 10)], 0.9, 1.0, 0.0, 30552 + i), 0.70 + 0.349 * i, 0.30)
+    return room(band(x, 40, 6500)[:int(SR * secs)], 0.9, 3200, 0.22, 30559)[:int(SR * secs)]
+
+
+def another111(secs=1.6):
+    """He takes one more from behind his back."""
+    r = np.random.default_rng(30560)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 0.80, 1.1, 5), 0.0), put(x, _iron111(r, 0.7), 0.74), put(x, _iron111(r, 0.35, 1.04), 0.98), put(x, _wool111(r, 0.5, 0.4, 5), 0.85)
+    return room(x, 0.6, 3800, 0.16, 30561)[:int(SR * secs)]
+
+
+def fit111(secs=1.2):
+    """A coat is laid against my shoulders. Both hands, very gently."""
+    r = np.random.default_rng(30570)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 0.45, 0.9, 8), 0.0), put(x, 5 * _thud(r, 1.0, 0.22), 0.40, 0.6), put(x, 5 * _thud(r, 1.0, 0.22), 0.455, 0.45), put(x, _wool111(r, 0.5, 0.35, 8), 0.50)
+    return room(x, 0.6, 3000, 0.16, 30571)[:int(SR * secs)]
+
+
+def roll111(secs=2.9):
+    """An iron bed is pushed all the way round on four small wheels that would rather go somewhere else."""
+    r = np.random.default_rng(30580)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    go = np.clip(t / 0.35, 0, 1) * np.clip((2.35 - t) / 0.30, 0, 1)
+    x = go * (2.6 * band(r.normal(size=n), 70, 420) * (0.7 + 0.3 * np.sin(2 * PI * 9.5 * t)) + 0.9 * band(r.normal(size=n), 420, 1700))
+    for at, a, b in ((0.18, 620, 760), (0.92, 700, 560), (1.55, 590, 820)):
+        put(x, _hinge(r, 0.42, a, b, 0.5), at, 0.40)
+    for i in range(9):
+        put(x, _iron(r, 0.4, 0.2, r.uniform(0.8, 1.3)), 0.25 + 0.24 * i + r.uniform(-0.05, 0.05), 0.22)
+    put(x, _wood(r, 1.0, 0.45, 0.35), 2.36, 0.9), put(x, _iron(r, 0.8, 0.4, 0.8), 2.37, 0.4)
+    return room(x, 0.8, 3200, 0.18, 30589)[:n]
+
+
+def soup111(secs=2.4):
+    """A spoon, a bowl, somebody who is hungry again."""
+    r = np.random.default_rng(30600)
+    x = np.zeros(int(SR * secs))
+    for at, g, h in ((0.05, 0.9, 1.0), (0.42, 0.5, 1.12), (0.78, 0.65, 0.95), (1.62, 0.8, 1.05)):
+        put(x, modes([(1480 * h, 1.0, 13), (2510 * h, 0.6, 18), (3890 * h, 0.35, 26), (740 * h, 0.35, 16)], 0.6, 1.0, 0.18, 30601 + int(100 * at)), at, 0.6 * g)
+    q = int(SR * 0.34)
+    v = np.arange(q) / q
+    put(x, 4 * band(r.normal(size=q), 900, 4200) * np.sin(PI * v) ** 1.5 * (0.5 + 0.5 * np.sin(2 * PI * 38 * v)), 1.12, 0.45)
+    return room(x, 0.6, 5200, 0.14, 30609)[:int(SR * secs)]
+
+
+def fever111(secs=3.0):
+    """Me, with a fever: short warm breaths."""
+    n = int(SR * secs)
+    r = np.random.default_rng(30610)
+    t = np.arange(n) / SR
+    c = (t / 0.98) % 1.0
+    e = np.where(c < 0.42, np.sin(PI * c / 0.42) ** 1.2, 0.75 * np.sin(PI * np.clip((c - 0.50) / 0.46, 0, 1)) ** 1.1)
+    x = 3 * e * np.where(c < 0.42, band(r.normal(size=n), 900, 4200), band(r.normal(size=n), 380, 1900))
+    return room(x * np.clip((secs - t) / 0.2, 0, 1), 0.6, 3600, 0.10, 30611)[:n]
+
+
+def quilt111(secs=1.5):
+    """A quilt is pushed back in a hurry; springs under it."""
+    r = np.random.default_rng(30620)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 0.85, 1.0, 10), 0.0), put(x, 1.5 * band(r.normal(size=int(SR * 0.6)), 2000, 7000) * np.sin(PI * np.linspace(0, 1, int(SR * 0.6))) ** 2, 0.08, 0.7), put(x, _spring98(r, 260, 0.5, 0.5), 0.34, 0.25)
+    return room(x, 0.6, 4200, 0.14, 30621)[:int(SR * secs)]
+
+
+def little111(secs=2.6):
+    """Three small notes for a very small coat."""
+    x = np.zeros(int(SR * secs) + SR)
+    for i, m in enumerate((76, 72, 68)):
+        put(x, _cel102(m, 1.8, 0.8, 0.6), 0.02 + 0.36 * i, 0.6), put(x, _cel102(m - 12, 1.8, 0.4, 0.7), 0.02 + 0.36 * i, 0.3)
+    return room(x[:int(SR * secs)], 1.4, 4200, 0.34, 30630)[:int(SR * secs)]
+
+
+def around111(secs=1.9):
+    """I turn round in bed as fast as I can."""
+    r = np.random.default_rng(30640)
+    x = np.zeros(int(SR * secs))
+    for i in range(4):
+        put(x, _wool111(r, 0.42, 1.0, 10), 0.02 + 0.30 * i), put(x, _spring98(r, 280 + 30 * (i % 2), 0.35, 0.5), 0.10 + 0.30 * i, 0.22)
+    put(x, 6 * _thud(r, 1.0, 0.25), 1.32, 0.6)
+    return room(x, 0.6, 3800, 0.14, 30641)[:int(SR * secs)]
+
+
+def so_did111(secs=1.7):
+    """Three long steps round the bed, a floor board, and he stands there again."""
+    r = np.random.default_rng(30650)
+    x = np.zeros(int(SR * secs))
+    for i in range(3):
+        put(x, _board111(r, 0.75 + 0.15 * i, 1.22), 0.02 + 0.33 * i)
+    put(x, _creak(r, 0.30, 190), 0.80, 0.22), put(x, _iron111(r, 0.45), 0.92), put(x, _iron111(r, 0.2, 1.04), 1.14)
+    return room(x, 0.7, 2600, 0.20, 30651)[:int(SR * secs)]
+
+
+def sit111(secs=2.5):
+    """A very long man lets himself down on a very small chair."""
+    r = np.random.default_rng(30660)
+    x = np.zeros(int(SR * secs))
+    put(x, _wool111(r, 0.9, 0.5, 5), 0.0), put(x, _creak(r, 0.85, 330), 0.55, 0.55), put(x, _wood(r, 0.8, 0.9, 0.25), 1.18, 0.7), put(x, 5 * _thud(r, 1.0, 0.25), 1.18, 0.6)
+    put(x, _creak(r, 0.35, 410), 1.52, 0.30), put(x, _creak(r, 0.18, 370), 2.02, 0.22)
+    return room(x, 0.6, 3600, 0.16, 30661)[:int(SR * secs)]
+
+
+def hm111(secs=1.7):
+    """He laughs, for the first time in a long while: three low ones through the nose."""
+    x = np.zeros(int(SR * secs))
+    for i, (at, f, g) in enumerate(((0.02, 112, 0.7), (0.30, 122, 1.0), (0.56, 108, 0.75), (0.84, 98, 0.4))):
+        put(x, _voice110(0.24, ((0, f * 1.10), (0.24, f * 0.90)), ((0, 330, 980), (0.24, 280, 900)), g, 30670 + i, 0.20), at, 0.8)
+    return room(band(x, 70, 2600), 0.6, 2200, 0.14, 30679)[:int(SR * secs)]
+
+
+def years111(secs=1.3):
+    """The thread runs, and some years are gone."""
+    r = np.random.default_rng(30680)
+    n = int(SR * secs)
+    x = np.zeros(n)
+    q = int(SR * 0.62)
+    v = np.arange(q) / q
+    ph = 2 * PI * np.cumsum(26 + 90 * v) / SR
+    put(x, 3.0 * band(r.normal(size=q), 1000 , 6200) * v ** 1.2 * (0.5 + 0.5 * np.sin(ph)), 0.0, 0.7)
+    put(x, _cel102(81, 0.7, 0.8, 0.4), 0.60, 0.5), put(x, _stitch109(r, 0.8, 1.1), 0.60)
+    return room(x, 0.9, 5600, 0.22, 30681)[:n]
+
+
+def snip111(secs=0.8):
+    """Big shears bite through wool."""
+    r = np.random.default_rng(30690)
+    x = np.zeros(int(SR * secs))
+    q = int(SR * 0.20)
+    v = np.arange(q) / q
+    put(x, 4 * band(r.normal(size=q), 1800, 7500) * v ** 0.8 * np.clip((1 - v) / 0.08, 0, 1), 0.02, 0.8), put(x, _iron111(r, 0.8, 0.9), 0.21), put(x, _wool111(r, 0.3, 0.5, 8), 0.24)
+    return room(x, 0.6, 6000, 0.12, 30691)[:int(SR * secs)]
+
+
+def lean111(secs=1.6):
+    """The small chair, when he leans in to hear better."""
+    r = np.random.default_rng(30700)
+    x = np.zeros(int(SR * secs))
+    put(x, _creak(r, 0.55, 360), 0.03, 0.6), put(x, _wool111(r, 0.6, 0.35, 5), 0.10), put(x, _creak(r, 0.16, 420), 0.92, 0.3)
+    return room(x, 0.6, 3800, 0.16, 30701)[:int(SR * secs)]
+
+
+def stare111(secs=3.6):
+    """A very long time: a watch far down in a pocket, a floor that waits."""
+    r = np.random.default_rng(30710)
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = 0.16 * np.sin(2 * PI * 49 * t) * np.sin(PI * t / secs) + 0.05 * np.sin(2 * PI * 98.6 * t) * np.sin(PI * t / secs)
+    for i in range(7):
+        put(x, modes([((620, 540)[i % 2], 1.0, 60), (1900, 0.4, 120)], 0.12, 1.0, 0.3, 30711 + i), 0.05 + 0.5 * i, 0.5)
+    put(x, _creak(r, 0.3, 200), 1.85, 0.16)
+    return room(x, 1.1, 2600, 0.30, 30719)[:n]
+
+
+SIZESET111 = dict(tune111=(tune111, 0.70), low111=(low111, 0.70), room111=(room111, 0.45), hook111=(hook111, 0.65), step111=(step111, 0.75), coming111=(coming111, 0.7), duck111=(duck111, 0.7), tape111=(tape111, 0.6),
+                  sew111=(sew111, 0.6), watch111=(watch111, 0.6), nine111=(nine111, 0.6), party111=(party111, 0.5), slip111=(slip111, 0.6), bounce111=(bounce111, 0.7), collar111=(collar111, 0.6), snow111=(snow111, 0.65),
+                  piano111=(piano111, 0.7), stuff111=(stuff111, 0.75), another111=(another111, 0.7), fit111=(fit111, 0.7), roll111=(roll111, 0.75), soup111=(soup111, 0.6), fever111=(fever111, 0.5), quilt111=(quilt111, 0.65),
+                  little111=(little111, 0.6), around111=(around111, 0.7), so_did111=(so_did111, 0.75), sit111=(sit111, 0.7), hm111=(hm111, 0.65), years111=(years111, 0.6), snip111=(snip111, 0.6), lean111=(lean111, 0.6), stare111=(stare111, 0.6))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**NOSET110, **WOOLSET109, **HEARTSET108, **CROOKSET107, **GOODSET106, **SODSET105, **MOUSESET104, **PICTURESET103, **GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SIZESET111, **NOSET110, **WOOLSET109, **HEARTSET108, **CROOKSET107, **GOODSET106, **SODSET105, **MOUSESET104, **PICTURESET103, **GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
