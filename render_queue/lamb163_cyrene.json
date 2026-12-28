@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/cyrene",
+ "overlay": "../lamb/eps/cyrene",
+ "frames": 1407,
+ "end": 58.63,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_163_cyrene.mp4",
+ "music": "assets/lamb/cyrene_music.mp3",
+ "rev": 1
+}

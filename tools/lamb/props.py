@@ -5314,16 +5314,19 @@ def p_ironchain(m, rng, W, kit, n, L=0.62, cuffs=True):
     return o
 
 
-def p_guests(m, rng, W, kit, n, rows=((0.0, 5), (0.44, 6), (0.88, 5), (1.32, 6)), s=0.78, gap=0.50):
+def p_guests(m, rng, W, kit, n, rows=((0.0, 5), (0.44, 6), (0.88, 5), (1.32, 6)), s=0.78, gap=0.50, mix=2):
     """A room full of people on a level floor. guests_pose() makes them cheer."""
     base = [_folk(m, W, f"{n}_base{i}", i) for i in range(6)]
     out, j = [], 0
     for r, (y, k) in enumerate(rows):
         for i in range(k):
-            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_g{r}{i}")
+            o = _again(base[(i * 5 + r * mix) % 6], f"{n}_g{r}{i}")
             o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap + rng.uniform(-0.04, 0.04), y, 0), (0, 0, rng.uniform(-0.2, 0.2)), (s,) * 3
             o["ph"] = rng.random()
             out.append(o)
+    for b in base:                     # a look nobody in this group has would stand at the origin
+        if not b.get("used"):
+            bpy.data.objects.remove(b)
     return out
 
 
@@ -5365,7 +5368,7 @@ def p_posse(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)),
     out = []
     for r, (y, k) in enumerate(rows):
         for i in range(k):
-            o = _again(base[(i * 5 + r * 2) % 6], f"{n}_g{r}{i}")
+            o = _again(base[(i * 5 + r * mix) % 6], f"{n}_g{r}{i}")
             o.location, o.rotation_euler, o.scale = ((i - (k - 1) / 2) * gap + rng.uniform(-0.05, 0.05), y, slope * y), (0, 0, rng.uniform(-0.15, 0.15)), (s,) * 3
             o["ph"], o["z0"], o["r0"] = rng.random(), slope * y, o.rotation_euler.z
             out.append(o)
@@ -7236,3 +7239,361 @@ def housefront_pose(root, u):
         if "hx" in o:
             x, y = o["hx"], o["hy"]
             o.location.x, o.location.y, o.rotation_euler.z = -o["dw"] / 2 + x * math.cos(a) - y * math.sin(a), 0.06 + x * math.sin(a) + y * math.cos(a), a
+
+
+# ---------------------------------------------------------------- EP143 to EP163: frogs, dry bones, two cows and a cart, a coin with a face, a worm, a plant for Jonah
+def p_frogs(m, rng, W, kit, n, count=16, w=2.4, d=1.7, s=1.0, spots=None):
+    """Many frogs sitting about on the ground (or on spots [(x, y, z, turn), ...]). frogs_pose() makes them hop."""
+    b = _merge(W, n + "_one", p_frog(m, rng, W, kit, n + "_f"))
+    q = list(spots or [])
+    k = 0
+    while not spots and len(q) < count and k < 4000:
+        k += 1
+        x, y = rng.uniform(-w / 2, w / 2), rng.uniform(-d / 2, d / 2)
+        if all((x - a[0]) ** 2 + (y - a[1]) ** 2 > (0.27 * s) ** 2 for a in q):
+            q.append((x, y, 0.0, rng.uniform(-0.8, 0.8)))
+    o = []
+    for i, (x, y, z, a) in enumerate(q):
+        f = _again(b, f"{n}_g{i}")
+        f.location, f.rotation_euler, f.scale = (x, y, z), (0, 0, a), (s * rng.uniform(0.85, 1.15),) * 3
+        f["z0"], f["ph"] = z, rng.random()
+        o.append(f)
+    return o
+
+
+def frogs_pose(root, t, hop=1.0):
+    for o in root.children:
+        if "z0" in o:
+            u = (t * 0.95 + o["ph"]) % 1.0
+            o.location.z = o["z0"] + hop * 0.17 * max(0.0, math.sin(math.pi * u / 0.36) if u < 0.36 else 0.0)
+
+
+def _bone_mesh(W, n, L, r, mat):
+    """One friendly clay bone along Z, its middle at the origin."""
+    q = [_tubes(W, n + "_t", [((0, 0, -L / 2), (0, 0, L / 2), r)], mat, 14), _balls(W, n + "_e", [((sx * r * 0.95, 0, sz * L / 2), (r * 1.35, r * 1.25, r * 1.25), None) for sx in (-1, 1) for sz in (-1, 1)], mat, 14, 9)]
+    return _merge(W, n, q)
+
+
+def p_bonefield(m, rng, W, kit, n, men=((-0.62, 0.0), (0.62, 0.05), (0.0, 0.75)), extra=0, w=3.4, d=2.6, y0=0.4):
+    """Dry clay bones lying about. bonefield_pose(u) sends every bone to its own place: at u = 1 they stand there as whole (smiling) skeletons."""
+    iv, dk = W.M("boneclay", (0.86, 0.80, 0.66), rough=0.75), W.M("bonedark", (0.20, 0.15, 0.13))
+    base = {k: _bone_mesh(W, f"{n}_b{k}", *v, iv) for k, v in dict(leg=(0.205, 0.024), arm=(0.165, 0.019), back=(0.30, 0.026), rib=(0.21, 0.017), hip=(0.17, 0.024)).items()}
+    head = _merge(W, n + "_head0", [W.ball((0, 0, 0.012), 0.118, iv, scale=(1.0, 0.98, 0.96), name=n + "_hd"), W.ball((0, -0.028, -0.078), 0.070, iv, scale=(1.05, 0.95, 0.70), name=n + "_jaw")] + [W.ball((sx * 0.044, -0.104, 0.012), 0.027, dk, scale=(0.9, 0.45, 1.15), name=n + "_eye") for sx in (-1, 1)]
+                  + [_tubes(W, n + "_smile", [((0.036 * math.sin(a), -0.094 - 0.006 * math.cos(a), -0.052 - 0.030 * math.cos(a)), (0.036 * math.sin(b), -0.094 - 0.006 * math.cos(b), -0.052 - 0.030 * math.cos(b)), 0.0045) for a, b in ((-1.2 + 0.3 * i, -0.9 + 0.3 * i) for i in range(8))], dk, 8)])
+    X = math.pi / 2
+    plan = [("leg", (sx * 0.085, 0, z), (0, 0, 0)) for sx in (-1, 1) for z in (0.145, 0.385)] + [("hip", (0, 0, 0.520), (0, X, 0)), ("back", (0, 0.012, 0.715), (0, 0, 0)), ("rib", (0, -0.02, 0.665), (0, X, 0)), ("rib", (0, -0.02, 0.735), (0, X, 0)), ("rib", (0, -0.02, 0.805), (0, X, 0)), ("hip", (0, 0, 0.885), (0, X, 0))]
+    plan += [("arm", (sx * 0.165, 0, z), (0, -sx * 0.10, 0)) for sx in (-1, 1) for z in (0.790, 0.590)] + [("head", (0, -0.01, 1.045), (0, 0, 0))]
+    o = []
+
+    def lie():
+        return Matrix.Translation((rng.uniform(-w / 2, w / 2), y0 + rng.uniform(-d / 2, d / 2), 0.030)) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Rotation(X, 4, "Y")
+    for j, (mx, my) in enumerate(men):
+        for i, (k, p, r) in enumerate(plan):
+            q = _again(head if k == "head" else base[k], f"{n}_bn{j}_{i}")
+            A = lie() if k != "head" else Matrix.Translation((mx * 0.75 + rng.uniform(-0.25, 0.25), y0 + rng.uniform(-0.7, 0.2), 0.115)) @ Matrix.Rotation(rng.uniform(-0.6, 0.6), 4, "Z") @ Matrix.Rotation(rng.uniform(-0.5, 0.5), 4, "Y")
+            B = Matrix.Translation((mx, my, 0)) @ Matrix.Translation(p) @ Euler(r).to_matrix().to_4x4()
+            q["A"], q["B"], q["ph"] = [c for row in A for c in row], [c for row in B for c in row], (0.10 * j + 0.9 * i / len(plan)) / (0.10 * len(men) + 0.9)
+            o.append(q)
+    for i in range(extra):
+        q = _again(base[("leg", "arm", "rib", "back", "hip")[i % 5]], f"{n}_bx{i}")
+        q["A"], q["ph"] = [c for row in lie() for c in row], rng.random()
+        o.append(q)
+    for b in list(base.values()) + [head]:
+        if not b.get("used"):
+            bpy.data.objects.remove(b)
+    return o
+
+
+def bonefield_pose(root, t, u=0.0, rattle=0.0):
+    """u 0..1: from lying about to standing there; rattle 0..1: they hop and click on the ground."""
+    for o in root.children:
+        if "A" not in o:
+            continue
+        ph = o["ph"]
+        A = Matrix([o["A"][4 * i:4 * i + 4] for i in range(4)])
+        k = rattle * max(0.0, math.sin(17.0 * t + 40.0 * ph))
+        A = Matrix.Translation((0, 0, 0.055 * k)) @ A @ Matrix.Rotation(0.30 * k * math.sin(9.0 * t + 20 * ph), 4, "X")
+        if "B" in o:
+            q = min(1.0, max(0.0, (u * 1.45 - ph) / 0.45))
+            q = q * q * (3 - 2 * q)
+            B = Matrix([o["B"][4 * i:4 * i + 4] for i in range(4)])
+            r = A.to_quaternion().slerp(B.to_quaternion(), q)
+            A = Matrix.Translation(A.translation.lerp(B.translation, q) + Vector((0, 0, 0.30 * math.sin(math.pi * q)))) @ r.to_matrix().to_4x4()
+        o.matrix_local = A
+
+
+def p_risers(m, rng, W, kit, n, spots=((-0.80, 0.0), (0.0, -0.05), (0.80, 0.0), (-0.42, 0.75), (0.42, 0.78), (-1.20, 0.85), (1.20, 0.85), (-0.82, 1.55), (0.0, 1.55), (0.82, 1.55)), s=0.80):
+    """People lying on their backs, asleep. risers_pose(u) lets them stand up, one after the other, awake."""
+    o = []
+    for i in range(min(6, len(spots))):
+        for wake in (0, 1):
+            f = _folk(m, W, f"{n}_fk{i}_{wake}", i)
+            if not wake:                                       # eyes shut: the eyes go, two dark lines come
+                o.append(("A", i, f))
+            else:
+                o.append(("B", i, f))
+    base = {(a, i): f for a, i, f in o}
+    pup = {m[k].name for k in ("pupil", "spark") if k in m}
+    for (a, i), f in base.items():
+        if a == "A":
+            keep = [j for j, q in enumerate(f.data.materials) if q and q.name in pup]
+            f.data.materials.append(W.M("lidline", (0.22, 0.13, 0.09)))
+            last = len(f.data.materials) - 1
+            for p in f.data.polygons:
+                if p.material_index in keep:
+                    p.material_index = last
+    out = []
+    for i, (x, y) in enumerate(spots):
+        for a in ("A", "B"):
+            q = _again(base[(a, i % 6)], f"{n}_{a}{i}")
+            q["px"], q["py"], q["k"], q["ph"], q["wake"] = x, y, s, ((i * 7) % 10) / 10, float(a == "B")
+            out.append(q)
+    return out
+
+
+def risers_pose(root, t, u=0.0):
+    for o in root.children:
+        if "wake" in o:
+            q = min(1.0, max(0.0, (u * 1.6 - 0.6 * o["ph"]) / 1.0))
+            e = q * q * (3 - 2 * q)
+            on = (o["wake"] > 0.5) == (q > 0.35)
+            o.matrix_local = Matrix.Translation((o["px"], o["py"] + 0.42 * (1 - e), 0.17 * (1 - e) + 0.10 * math.sin(math.pi * q))) @ Matrix.Rotation(-math.pi / 2 * (1 - e), 4, "X") @ Matrix.Translation((0, -0.0, 0)) @ Matrix.Scale(o["k"] if on else 0.0001, 4)
+
+
+def p_cowcart(m, rng, W, kit, n, k=0.80):
+    """Two mother cows side by side in front of a new cart (they look to -Y; the bed of the cart at y 1.0 to 2.05, z 0.44). cowcart_pose() lets them walk."""
+    wd = W.M("newwood", (0.72, 0.50, 0.28))
+    o = []
+    for tag, x, col in (("P", -0.33, (0.72, 0.46, 0.26)), ("Q", 0.33, (0.40, 0.25, 0.17))):
+        c = _merge(W, f"{n}_cow{tag}", p_ox(m, rng, W, kit, f"{n}{tag}_x", col=col))
+        c.location, c.scale, c["cx"], c["ph"] = (x, 0, 0), (k, k, k), x, 0.0 if tag == "P" else 0.45
+        o.append(c)
+    o += [kit.box(n + "_plank", (-0.27 + 0.18 * i, 1.52, 0.42), (0.165, 1.10, 0.045), wd, 0.010) for i in range(4)] + [kit.box(n + "_beam", (0, y, 0.375), (0.74, 0.07, 0.05), wd, 0.010) for y in (1.09, 1.94)]
+    o += [W.rod((0, 1.05, 0.40), (0, -0.24, 0.72), 0.026, wd, name=n + "_pole"), W.rod((-0.56, -0.24, 0.755), (0.56, -0.24, 0.755), 0.030, wd, name=n + "_yoke"), W.rod((-0.44, 1.52, 0.33), (0.44, 1.52, 0.33), 0.022, wd, name=n + "_axle")]
+    for i, x in enumerate((-0.44, 0.44)):
+        parts = [_ring(W, f"{n}_rm{i}", (0, 0, 0), 0.295, 0.034, wd, rot=(0, math.pi / 2, 0), n=44, k=12), W.ball((0, 0, 0), 0.066, wd, scale=(0.8, 1, 1), name=f"{n}_hb{i}")]
+        parts += [W.rod((0, 0, 0), (0, 0.29 * math.cos(a), 0.29 * math.sin(a)), 0.020, wd, name=f"{n}_sp{i}") for a in (2 * math.pi * q / 6 for q in range(6))]
+        bpy.context.view_layer.update()
+        w = _merge(W, f"{n}_roll{i}", parts)
+        w.location = (x, 1.52, 0.330)
+        o.append(w)
+    return o
+
+
+def cowcart_pose(root, t, walk=1.0):
+    for o in root.children:
+        if "cx" in o:
+            a = 6.2 * t + 6.28 * o["ph"]
+            o.location.z = 0.020 * walk * abs(math.sin(a))
+            o.rotation_euler = (0.022 * walk * math.sin(a), 0.022 * walk * math.cos(a), 0)
+        elif "_roll" in o.name:
+            o.rotation_euler.x = 2.2 * t * walk
+
+
+def p_facecoin(m, rng, W, kit, n, r=0.30, gold=False):
+    """One big coin standing up, facing -Y: a man's head in profile with a wreath, and the word CAESAR."""
+    A = W.M("coinA" + str(gold), (0.84, 0.60, 0.20) if gold else (0.62, 0.65, 0.70), rough=0.32, clay=0.05)
+    B = W.M("coinB" + str(gold), (0.60, 0.38, 0.10) if gold else (0.36, 0.39, 0.45), rough=0.42, clay=0.05)
+    o = [W.cone((0, 0, 0), r, r, 0.045, A, rot=(math.pi / 2, 0, 0), name=n + "_c", bevel=0.008), _ring(W, n + "_rim", (0, -0.020, 0), r * 0.93, r * 0.055, A, rot=(math.pi / 2, 0, 0), n=72, k=12)]
+    P = [(-0.30, -0.40), (-0.22, -0.30), (-0.17, -0.12), (-0.20, 0.02), (-0.31, 0.14), (-0.355, 0.32), (-0.30, 0.50), (-0.16, 0.615), (0.02, 0.625), (0.15, 0.56), (0.215, 0.455), (0.225, 0.385), (0.205, 0.335), (0.240, 0.285), (0.315, 0.175), (0.300, 0.150), (0.225, 0.140), (0.235, 0.100), (0.262, 0.075), (0.235, 0.050), (0.250, 0.020), (0.225, -0.010), (0.232, -0.065), (0.190, -0.120), (0.085, -0.118), (0.045, -0.140), (0.055, -0.260), (0.135, -0.350), (0.215, -0.40), (0.0, -0.465)]
+    cu = bpy.data.curves.new(n + "_prof", "CURVE")
+    cu.dimensions, cu.fill_mode, cu.extrude, cu.bevel_depth, cu.bevel_resolution = "2D", "BOTH", 0.012, 0.010, 4
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(P) - 1)
+    sp.use_cyclic_u, sp.resolution_u = True, 6
+    for q, (x, z) in zip(sp.bezier_points, P):
+        q.co, q.handle_left_type, q.handle_right_type = (x * r, z * r, 0), "AUTO", "AUTO"
+    tmp = bpy.data.objects.new(n + "_tmp", cu)
+    bpy.context.scene.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    me.materials.clear()
+    me.materials.append(B)
+    f = bpy.data.objects.new(n + "_face", me)
+    f.location, f.rotation_euler = (0, -0.024, 0), (math.pi / 2, 0, 0)
+    bpy.context.scene.collection.objects.link(f)
+    y = -0.046
+    o += [f, _balls(W, n + "_eye", [((0.135 * r, y, 0.300 * r), (0.042 * r, 0.006, 0.020 * r), (0, 0.15, 0)), ((-0.075 * r, y, 0.215 * r), (0.036 * r, 0.008, 0.066 * r), (0, 0.2, 0)), ((0.140 * r, y, 0.352 * r), (0.070 * r, 0.006, 0.013 * r), (0, -0.12, 0))], A, 16, 9)]
+    lf = []
+    for i in range(10):
+        u = i / 9
+        x, z, g = -0.29 + 0.46 * u, 0.20 + 0.52 * u - 0.21 * u * u - 0.02, 0.85 - 0.55 * u
+        lf += [((x * r, y, (z + 0.030) * r), (0.062 * r, 0.009, 0.022 * r), (0, -g - 0.45, 0)), (((x + 0.02) * r, y, (z - 0.030) * r), (0.062 * r, 0.009, 0.022 * r), (0, -g + 0.45, 0))]
+    o += [_balls(W, n + "_leaf", lf, A, 14, 9)]
+    return o + [_words(W, n + "_txt", "CAESAR", r * 0.23, B, (0, -0.028, -r * 0.68), deep=0.008)]
+
+
+def p_worm(m, rng, W, kit, n, count=11, r=0.036):
+    """One little pink worm with a face, crawling to +X. worm_pose() bends it."""
+    c, c2 = W.M("wormA", (0.92, 0.50, 0.46), rough=0.6), W.M("wormB", (0.84, 0.40, 0.40), rough=0.6)
+    wh, bk = W.M("wormeye", (0.98, 0.97, 0.94), rough=0.4), W.M("wormpupil", (0.05, 0.04, 0.05), rough=0.3)
+    o = []
+    for i in range(count):
+        e = r * (0.62 + 0.38 * min(1.0, i / 3)) * (1.25 if i == count - 1 else 1.0)
+        b = W.ball((0, 0, 0), e, c if i % 2 == 0 else c2, scale=(1.05, 1, 1), seg=24, name=f"{n}_sg{i}")
+        b["i"], b["N"] = i, count
+        o.append(b)
+    for sx in (-1, 1):
+        for mat_, q, dy in ((wh, 0.0135, 0.0), (bk, 0.0068, -0.010)):
+            b = W.ball((0, 0, 0), q, mat_, seg=16, name=f"{n}_ey")
+            b["i"], b["N"], b["ex"], b["ey"], b["ez"] = count - 1, count, 0.026 + 0.012 * (sx > 0), -0.034 + dy, 0.016
+            b["sx"] = sx
+            o.append(b)
+    return o
+
+
+def worm_pose(root, t, go=1.0, up=0.0):
+    """go: the hump that runs along it; up: it lifts its head and looks at us."""
+    for o in root.children:
+        if "i" in o:
+            i, N = o["i"], o["N"]
+            u = i / (N - 1)
+            x = 0.046 * (i - (N - 1) / 2) * (1.0 - 0.10 * go * math.sin(5.0 * t))
+            z = 0.036 + 0.065 * go * max(0.0, math.sin(5.0 * t - 5.2 * u)) + 0.17 * up * max(0.0, u - 0.45) ** 1.2 * 1.9
+            if "ex" in o:
+                o.location = (x + 0.020 * o["sx"] + 0.004, o["ey"], z + o["ez"])
+            else:
+                o.location = (x, 0, z)
+
+
+def p_shadeplant(m, rng, W, kit, n, dry=False):
+    """The plant that grew up over Jonah: a stem at x 0.62 that bends over to x -0.55 at 1.55 high, with big round leaves. dry=True: brown, bent and bare."""
+    st, lf, l2 = W.M("shst" + str(dry), (0.40, 0.27, 0.14) if dry else (0.34, 0.46, 0.18)), W.M("shlf" + str(dry), (0.50, 0.35, 0.17) if dry else (0.26, 0.50, 0.17)), W.M("shl2" + str(dry), (0.42, 0.28, 0.14) if dry else (0.38, 0.60, 0.23))
+    P = [Vector(p) for p in (((0.62, 0.32, 0.0), (0.66, 0.32, 0.50), (0.62, 0.30, 0.98), (0.42, 0.26, 1.40), (0.05, 0.20, 1.58), (-0.32, 0.14, 1.56), (-0.62, 0.10, 1.40)) if not dry else ((0.62, 0.32, 0.0), (0.68, 0.32, 0.42), (0.62, 0.30, 0.76), (0.42, 0.24, 0.86), (0.22, 0.18, 0.70), (0.12, 0.14, 0.44), (0.10, 0.12, 0.26)))]
+    C = []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        for j in range(6):
+            u = j / 6
+            C.append(0.5 * ((2 * b) + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+    C.append(P[-1])
+    seg = [(C[i], C[i + 1], 0.034 - 0.022 * i / len(C)) for i in range(len(C) - 1)]
+    a_, b_ = [], []
+    for i in range(3 if dry else 5, len(C), 4 if dry else 1):
+        for s in (-1, 1):
+            e = C[i] + Vector((0.16 * math.sin(2.4 * i + s), 0.17 * s, (-0.12 if dry else 0.05) + 0.03 * math.sin(3.1 * i)))
+            seg.append((C[i], e, 0.009))
+            q = 0.12 + 0.05 * ((i * 5) % 7) / 7
+            (a_ if (i + (s > 0)) % 2 else b_).append((e, (q, q * 0.90, 0.016) if not dry else (0.035, 0.020, 0.085), (0.35 * s, 0.25 * math.sin(i), 0.8 * i)))
+    return [_tubes(W, n + "_stem", seg, st, 12), _balls(W, n + "_lvA", a_, lf, 22, 12), _balls(W, n + "_lvB", b_, l2, 22, 12)]
+
+
+def p_carrycross(m, rng, W, kit, n, L=2.05):
+    """One wooden cross to be carried: origin where the two beams meet, the long end down (tilt it with ry)."""
+    w = W.M("crosswood2", (0.36, 0.23, 0.14), rough=0.95)
+    return [kit.box(n + "_post", (0, 0, 0.36 - L / 2), (0.120, 0.095, L), w, 0.014), kit.box(n + "_bm", (0, -0.006, 0), (1.05, 0.105, 0.115), w, 0.014)]
+
+
+def p_onelamp(m, rng, W, kit, n, h=0.62):
+    """A tall wooden stand with one small clay lamp on top (put a flame at z = h + 0.09)."""
+    c, w = W.M("lampclay", (0.70, 0.42, 0.27)), m["wood"]
+    o = [W.cone((0, 0, 0.022), 0.135, 0.115, 0.044, w, name=n + "_ft", bevel=0.01), W.rod((0, 0, 0.03), (0, 0, h), 0.026, w, name=n + "_st"), W.cone((0, 0, h + 0.010), 0.095, 0.105, 0.026, w, name=n + "_tp", bevel=0.006)] if h > 0.05 else []
+    z = h + 0.022 if h > 0.05 else 0.0
+    return o + [_lathe(W, n + "_dish", [(0.045, z), (0.082, z + 0.022), (0.086, z + 0.044), (0.062, z + 0.056), (0.024, z + 0.058), (0.022, z + 0.040)], c, 36), W.ball((0, -0.090, z + 0.042), 0.030, c, scale=(0.9, 1.5, 0.75), name=n + "_sp"), W.rod((0, -0.098, z + 0.045), (0, -0.104, z + 0.078), 0.007, m["pupil"], name=n + "_wk")]
+
+
+def p_coverbowl(m, rng, W, kit, n, r=0.20):
+    """A clay bowl turned upside down; origin in the middle of its rim."""
+    c, b = W.M("bowlclay", (0.74, 0.42, 0.26)), W.M("bowlband", (0.36, 0.44, 0.52))
+    k = r / 0.20
+    pts = [(0.200, 0.0), (0.206, 0.012), (0.196, 0.075), (0.166, 0.140), (0.110, 0.182), (0.075, 0.192), (0.074, 0.214), (0.0005, 0.214)]
+    return [_lathe(W, n + "_bw", [(a * k, z * k) for a, z in pts], c, 48), _ring(W, n + "_bd", (0, 0, 0.040 * k), 0.2035 * k, 0.0075 * k, b, n=60, k=10)]
+
+
+def p_wristrope(m, rng, W, kit, n):
+    """A rope wound three times round two wrists; origin in its middle."""
+    return [_ring(W, f"{n}_w{i}", (0, 0, -0.022 + 0.022 * i), 0.088, 0.0125, m["straw"], rot=(0.10 * (i - 1), 0.06, 0), stretch=1.0, n=40, k=10) for i in range(3)] + [_tubes(W, n + "_tail", [((0.06, -0.06, 0.0), (0.10, -0.10, -0.10), 0.011), ((0.10, -0.10, -0.10), (0.09, -0.10, -0.24), 0.010)], m["straw"], 10)]
+
+
+def p_clayoven(m, rng, W, kit, n):
+    """A round clay oven with a dark mouth looking to -Y (its floor at z 0.16)."""
+    c, d = W.M("ovenclay", (0.74, 0.52, 0.36)), W.M("ovendark", (0.10, 0.06, 0.05), rough=1.0)
+    return [W.ball((0, 0, 0.10), 0.46, c, scale=(1.0, 0.92, 1.18), seg=56, name=n + "_dome"), W.ball((0, -0.325, 0.27), 0.20, d, scale=(1.0, 0.55, 0.92), seg=36, name=n + "_mouth"), _ring(W, n + "_lip", (0, -0.395, 0.27), 0.185, 0.034, c, rot=(math.pi / 2 - 0.18, 0, 0), stretch=1.0, n=44, k=12), W.cone((0, 0.05, 0.655), 0.10, 0.085, 0.09, c, name=n + "_top", bevel=0.01),
+            kit.box(n + "_sill", (0, -0.44, 0.075), (0.46, 0.22, 0.07), m["rock"], 0.02)]
+
+
+def p_splitheart(m, rng, W, kit, n):
+    """The clay heart, one half warm and red, the other half cold and grey."""
+    o = p_heart(m, rng, W, kit, n)
+    me = o[0].data
+    me.materials.append(W.M("heartcold", (0.24, 0.29, 0.38), rough=0.6))
+    for p in me.polygons:
+        if sum(me.vertices[i].co.x for i in p.vertices) / len(p.vertices) > 0 and len(p.vertices) == 4:
+            p.material_index = 1
+    return o
+
+
+def p_tussle(m, rng, W, kit, n, r=0.55, count=20, cols=((0.62, 0.36, 0.20), (0.90, 0.87, 0.80))):
+    """Two people wrestling in the dust: a rolling ball of dust, arms and feet in two colours. scuffle_pose() turns it."""
+    o, d = [], W.M("scuffdust2", (0.72, 0.64, 0.54), rough=1.0)
+    for k in range(count):
+        z = 1 - 2 * (k + 0.5) / count
+        a, q = 2.39996 * k, math.sqrt(max(0.0, 1 - z * z))
+        b = W.ball((0, 0, 0), 1.0, d, scale=(0.26 * r / 0.62,) * 3, seg=26, name=f"{n}_sc{k:02d}")
+        b["a"], b["q"], b["zz"], b["ph"] = a, q * r, z * 0.52 * r / 0.62, rng.random() * 6.28
+        o.append(b)
+    hand = W.M("scuffhand", (0.60, 0.40, 0.26))
+    for k in range(6):
+        a, up = 2 * math.pi * k / 6 + 0.3, 0.05 + 0.85 * rng.random()
+        v = Vector((math.cos(a) * math.cos(up), 0.55 * math.sin(a) * math.cos(up) - 0.25, math.sin(up))).normalized() * (r / 0.62)
+        g = [W.rod(v * 0.40, v * 0.92, 0.050, W.M(f"tus{k % 2}{n}", cols[k % 2]), name=n + "_scarm"), W.ball(tuple(v * 0.97), 0.062, hand, name=n + "_schand")]
+        bpy.context.view_layer.update()
+        e = _merge(W, f"{n}_st{k}", g)
+        e["ph"] = rng.random() * 6.28
+        o.append(e)
+    return o
+
+
+def p_liftbasket(m, rng, W, kit, n):
+    """A basket big enough for a man, on four ropes that meet at z = 1.50; origin under its middle."""
+    o = p_openbasket(m, rng, W, kit, n)
+    bpy.context.view_layer.update()
+    b = _merge(W, n + "_big", o)
+    b.scale = (2.0, 2.0, 2.3)
+    return [b, _tubes(W, n + "_ropes", [((0.39 * math.cos(a), 0.39 * math.sin(a), 0.37), (0.03 * math.cos(a), 0.03 * math.sin(a), 1.50), 0.014) for a in (0.785 + math.pi / 2 * i for i in range(4))], m["straw"], 10), W.ball((0, 0, 1.50), 0.045, m["straw"], name=n + "_knot")]
+
+
+def p_ravennest(m, rng, W, kit, n):
+    """A nest with three hungry raven chicks, their beaks wide open."""
+    k, y, r = W.M("ravenk", (0.075, 0.075, 0.095), rough=0.6), W.M("ravenbk", (0.90, 0.56, 0.16), rough=0.5), W.M("raventh", (0.78, 0.26, 0.20))
+    o = p_nest(m, rng, W, kit, n)
+    for i, (x, dy, a, h) in enumerate(((-0.085, 0.0, 0.25, 0.0), (0.005, 0.035, 0.0, 0.045), (0.090, 0.0, -0.25, 0.010))):
+        z = 0.115 + h
+        o += [W.ball((x, dy, z), 0.056, k, scale=(1, 1, 1.15), seg=26, name=f"{n}_ch{i}"), W.ball((x, dy - 0.012, z + 0.072), 0.045, k, seg=24, name=f"{n}_hd{i}"), W.ball((x, dy - 0.046, z + 0.100), 0.021, r, scale=(1, 0.7, 1), seg=16, name=f"{n}_th{i}"),
+              W.cone((x, dy - 0.062, z + 0.126), 0.021, 0.002, 0.055, y, rot=(0.85, 0, a), name=f"{n}_up{i}", bevel=0), W.cone((x, dy - 0.078, z + 0.082), 0.019, 0.002, 0.048, y, rot=(1.75, 0, a), name=f"{n}_lo{i}", bevel=0)]
+        o += [W.ball((x + s * 0.026, dy - 0.040, z + 0.084 + 0.012), 0.0095, W.M("wormeye", (0.98, 0.97, 0.94), rough=0.4), seg=12, name=f"{n}_ew{i}") for s in (-1, 1)] + [W.ball((x + s * 0.028, dy - 0.048, z + 0.097), 0.0050, m["pupil"], seg=10, name=f"{n}_ep{i}") for s in (-1, 1)]
+    return o
+
+
+def p_snowshelf(m, rng, W, kit, n):
+    """Where the snow is kept: a wooden shelf with jars and heaps of it, 1.3 wide and 1.35 high."""
+    w, s, b = m["wood"], W.M("snowstore", (0.90, 0.93, 0.98), rough=0.9), W.M("snowjar", (0.42, 0.54, 0.66))
+    o = [kit.box(n + "_brd", (0, 0, z), (1.30, 0.32, 0.045), w, 0.010) for z in (0.10, 0.50, 0.90, 1.32)] + [kit.box(n + "_sd", (sx * 0.65, 0, 0.71), (0.05, 0.33, 1.30), w, 0.010) for sx in (-1, 1)]
+    q = []
+    for z, xs in ((0.122, (-0.42, 0.02, 0.44)), (0.522, (-0.44, -0.02, 0.42)), (0.922, (-0.40, 0.04, 0.45))):
+        for i, x in enumerate(xs):
+            if (i + int(z * 10)) % 2:
+                o.append(_lathe(W, f"{n}_jr{int(z * 10)}{i}", [(0.070, z), (0.110, z + 0.05), (0.115, z + 0.12), (0.080, z + 0.17), (0.088, z + 0.185), (0.070, z + 0.180)], b, 30))
+                q += [((x + 0.05 * math.sin(2.4 * j), 0.05 * math.cos(2.4 * j), z + 0.19 + 0.022 * (j % 3)), (0.045, 0.045, 0.040), None) for j in range(6)]
+                o[-1].location.x = x
+            else:
+                q += [((x + 0.035 * (5 - r_) * math.sin(2.4 * j + r_) * 0.75, 0.02 * (5 - r_) * math.cos(2.4 * j + r_), z + 0.040 + 0.048 * r_), (0.052, 0.050, 0.048), None) for r_ in range(5) for j in range(6 - r_)]
+    return o + [_balls(W, n + "_snow", q, s, 16, 10)]
+
+
+def p_clothbands(m, rng, W, kit, n, rows=((0.24, 0.030), (0.40, -0.035), (0.55, 0.030), (0.66, -0.020))):
+    """Strips of cloth wound close round a grown-up's robe (worn: the origin is at the feet)."""
+    c, k, vs, fs = m["cloth2"], 72, [], []
+    for q, (z0, t) in enumerate(rows):
+        b, w = len(vs), 0.030
+        prof = [(-w, 0.001), (-w, 0.010), (w, 0.010), (w, 0.001)]
+        for i in range(k):
+            a = 2 * math.pi * i / k
+            zc = z0 + t * math.sin(a + 1.3 * q) + 0.004 * math.sin(3 * a + q)
+            for dz, e in prof:
+                z = zc + dz
+                r = 0.300 - 0.130 * z / 0.85 + e
+                vs.append((r * math.cos(a), r * math.sin(a), z))
+        fs += [(b + 4 * i + j, b + 4 * ((i + 1) % k) + j, b + 4 * ((i + 1) % k) + (j + 1) % 4, b + 4 * i + (j + 1) % 4) for i in range(k) for j in range(4)]
+    return [_mesh(W, n + "_bands", vs, fs, c)]

@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/caesar",
+ "overlay": "../lamb/eps/caesar",
+ "frames": 1374,
+ "end": 57.24,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_147_caesar.mp4",
+ "music": "assets/lamb/caesar_music.mp3",
+ "rev": 1
+}
