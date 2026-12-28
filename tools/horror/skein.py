@@ -450,6 +450,7 @@ class Living:
         frame(m, e, -dx, dx, 2.05, FY)
         self.door = Door(m, e, (dx, FY + 0.012, 0))
         window(m, e, -1.50, -0.86, 1.05, 2.05, FY), window(m, e, 1.05, 2.15, 0.95, 2.05, FY)
+        flat_("yn_porch", -1.6, 1.6, FY + 0.03, FY + 3.2, -0.02, m["yn_path"], e)
         bx("yn_mat", (0, 5.22, 0.007), (0.74, 0.44, 0.014), m["yn_rug"], e, 0.004)
         for x, s in ((0.86, 1), (2.34, -1)):
             BL.curtain("yn_cur", x, x + s * 0.30, FY - 0.10, 0.30, 2.22, m["yn_g6"] if False else m["yn_teed"], e)
@@ -518,6 +519,19 @@ def cush(c, size, r, k=12, puff=0.0):
     return np.concatenate(P), np.concatenate(F)
 
 
+def squeeze(P, M, pull):
+    """Points of the couch (its own frame) when `pull` metres of it have been drawn towards the slot: what comes near the slot gets as narrow as the slot."""
+    R, t = np.array(M.to_3x3()), np.array(M.translation)
+    X = P @ R.T + t
+    a = SLOT.y - 0.02 - X[:, 1] - pull                          # metres before the door
+    f = sm(a / 1.15)
+    q = X.copy()
+    q[:, 0] = SLOT.x + (X[:, 0] - SLOT.x) * (0.22 + 0.78 * f)
+    q[:, 2] = SLOT.z + (X[:, 2] - 0.42) * (0.050 + 0.95 * f) - (SLOT.z - 0.42) * f
+    q[:, 1] = np.minimum(SLOT.y - 0.02 - a, SLOT.y + 0.10)
+    return (q - t) @ R
+
+
 class Couch:
     """It looks to -Y, 1.95 wide, its middle on the floor is the origin. set(M, pull): pull metres of it have gone towards the slot (straight along +Y of the world)."""
 
@@ -552,17 +566,7 @@ class Couch:
         o.matrix_world = M
         if pull <= 0.0 and self.flat:
             return
-        P = self.P
-        if pull > 0.0:
-            R, t = np.array(M.to_3x3()), np.array(M.translation)
-            X = P @ R.T + t
-            a = SLOT.y - 0.02 - X[:, 1] - pull                  # metres before the door
-            f = sm(a / 1.15)
-            q = X.copy()
-            q[:, 0] = SLOT.x + (X[:, 0] - SLOT.x) * (0.22 + 0.78 * f)
-            q[:, 2] = SLOT.z + (X[:, 2] - 0.42) * (0.050 + 0.95 * f) - (SLOT.z - 0.42) * f
-            q[:, 1] = np.minimum(SLOT.y - 0.02 - a, SLOT.y + 0.10)
-            P = (q - t) @ R
+        P = squeeze(self.P, M, pull) if pull > 0.0 else self.P
         self.flat = pull <= 0.0
         o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()), o.data.update()
 
@@ -963,9 +967,12 @@ class Guest:
             self.end[i].hide_render = self.end[i].hide_viewport = True
             return
         R = [q * r for q in (R or (0.085 * thin, 0.082 * thin, 0.076 * thin, 0.068 * thin, 0.062, 0.057, 0.053, 0.050))]
-        self.sl[i].lay(P, R, 0.0, 0.93, 0.035, 1.7 * i)
+        self.sl[i].lay(P, R, 0.0, 0.93 * min(1.0, u1), 0.035, 1.7 * i, 0.007 if u1 < 0.98 else 0.0)
         self.cu[i].lay(P, [q * r for q in (0.050,) * 24 + (0.0465, 0.0450, 0.0455, 0.0475)], 0.90, 1.0)
-        Y, a, b, w, u = along(P, 24)
+        self.cu[i].o.hide_render = self.cu[i].o.hide_viewport = u1 < 0.98
+        Y, a, b, w, u = along(P, 24, 0.0, 1.0 if u1 >= 0.98 else 0.93 * u1)
+        self.tip = getattr(self, "tip", [None] * 8)
+        self.tip[i] = V3(Y[-1])
         t = Y[-1] - Y[-2]
         t /= np.linalg.norm(t)
         e = self.end[i]
@@ -992,27 +999,38 @@ class Guest:
 
 
 class Tie:
-    """My thread round the arm of the couch, with a bow on it. set(the couch's matrix, how much of it is wound)"""
+    """My thread round the arm of the couch, with a bow on it. set(the couch's matrix, pull): it goes where the couch goes."""
 
     def __init__(self, m):
-        e = self.e = H.empty("yn_tie")
-        self.w = []
+        e = H.empty("yn_tie0")
+        L = []
         q = lambda v, p: math.copysign(abs(v) ** p, v)    # noqa: E731
         for i in range(4):
             y, d = -0.345 + 0.013 * i, 0.007 * S(2.1 * i)
-            self.w.append(E.tubes(f"yn_tw_{i}", [[(-0.96 + 0.107 * q(C(b), 0.42), y + d * S(b), 0.36 + 0.257 * q(S(b), 0.42)) for b in 2 * PI * np.arange(41) / 40]], 0.0048, m["yn_yarn"], e, 8))
-        self.b = bow(m, "yn_tb", 2.1)
-        self.b.parent, self.b.matrix_local = e, tr((-0.96, -0.352, 0.640)) @ rot(-0.25, 4, "X")
+            L.append(E.tubes(f"yn_tw_{i}", [[(-0.96 + 0.107 * q(C(b), 0.42), y + d * S(b), 0.36 + 0.257 * q(S(b), 0.42)) for b in 2 * PI * np.arange(41) / 40]], 0.0048, m["yn_yarn"], e, 8))
+        b = bow(m, "yn_tb", 2.1)
+        b.parent, b.matrix_local = e, tr((-0.96, -0.352, 0.640)) @ rot(-0.25, 4, "X")
+        bpy.context.view_layer.update()
+        L += [o for o in fam(b) if o.type != "EMPTY"]
+        me = MC.bake("yn_tie", L)
+        for n in [o.name for o in (*L, b, e)]:
+            bpy.data.objects.remove(bpy.data.objects[n])
+        self.o = MC.put("yn_tie", me, Matrix.Identity(4), None)
+        self.P = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", self.P)
+        self.P = self.P.reshape(-1, 3).astype(float)
         self.set()
 
-    def set(self, M=None, k=1.0):
-        self.e.matrix_world = FAR if M is None else M
-        for i, o in enumerate(self.w):
-            o.hide_render = o.hide_viewport = i >= 4 * k
-        show([o for o in fam(self.b) if o.type != "EMPTY"], k >= 1.0)
+    def set(self, M=None, pull=0.0):
+        o = self.o
+        o.hide_render = o.hide_viewport = M is None
+        self.M = o.matrix_world = FAR if M is None else M
+        if M is not None:
+            o.data.vertices.foreach_set("co", (squeeze(self.P, M, pull) if pull > 0 else self.P).astype(np.float32).ravel()), o.data.update()
+            self.at = self.M @ V3(squeeze(np.array(((-0.985, -0.340, 0.625),)), M, pull)[0] if pull > 0 else (-0.985, -0.340, 0.625))
 
     def end(self):
-        return self.e.matrix_world @ V3((-0.985, -0.340, 0.625))
+        return self.at
 
 
 class StumpTie:
@@ -1139,6 +1157,7 @@ def bro_(m, k=0.98):
     VI._dress(p, m, "yn_bro", SK.JUMP, "yn_brod", 0.0, 0.0, 1.03)
     lathe("ynb_nb", [(0.060, 1.292), (0.078, 1.296), (0.084, 1.312), (0.078, 1.330), (0.066, 1.334)], m["yn_brod"], p.g.root, (0, 0.002, 0), 48, False)
     GK.cuffs(p, m, "yn_brod")
+    SK.benchlegs(p, m, "yn_jean"), HC.kneel(p, m, "yn_jean", "bz_boot")
     e = p.phones = H.empty("ynb_ph", p.h.head)
     E.tubes("ynb_bd", [[(0.112 * S(a), 0.012, 0.022 + 0.128 * C(a)) for a in np.linspace(-1.50, 1.50, 34)]], 0.0085, m["yn_cup"], e, 12)
     for s in (-1, 1):
