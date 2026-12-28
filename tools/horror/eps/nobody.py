@@ -178,6 +178,7 @@ def animate(st, f):
         for k in st.make:
             if k not in st.got:
                 st.got[k] = st.make[k]()
+    if not hasattr(st, "says"):
         calm()
         st.says = {k: BI.words("nobody", [k]) for k in ("d2", "o5", "g2", "v1", "v2", "v3", "v4", "v5", "v6")}
     g, m = st.got, st.m

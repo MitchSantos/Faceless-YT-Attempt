@@ -1526,3 +1526,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "But" runs into "I pulled a loose thread on my sweater."
 - **Colour rule:** MUSTARD is the wool of my sweater and nothing else; the story's thread is white; the world is teal, slate and blue.
 - **Comment question:** What would you have tied it to?
+
+## 110 Nobody Lives in the House Next Door (story card, told)
+
+- **Folklore:** the oldest name trick there is. In the ninth book of the Odyssey, Odysseus tells the giant Polyphemus that his name is "Nobody", so that when the giant calls for help and says who did it, no one comes. Its small sister is "My Own Self", a fairy story from Rothley in Northumberland, sent in by Mrs. Balfour and printed by Joseph Jacobs in 1894: the hurt fairy tells her mother that "my own self" did it, and is told to stop making a fuss. Sources: [Polyphemus](https://en.wikipedia.org/wiki/Polyphemus), [My Own Self](https://www.wikipedia.org/wiki/My_Own_Self), [a 1925 study of the name in the folktales](https://digi.ub.uni-heidelberg.de/diglit/cook1925bd2_2/0150). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** that he could not give the name back afterwards, that he still lives next door, that a lie hands the name on, the three plates, and that owning up undoes it.
+- **Handled with care:** in the old story the giant is blinded. That is left out completely: here only his cheese is gone, and he is a comic giant on a painted jar. The neighbor is an ordinary friendly old sailor with a face, nobody's caricature. The family never means it, and the hug at the end is the biggest moment of the film.
+- **No gore:** a broken cup, a broken lamp, and an empty chair.
+- **Hook:** "Nobody lives in the house next door. He waved at me this morning."
+- **Fair clues:** every sentence about him works both ways from the first line; he tells the boy that somebody has to take the name; "Who did this?" gets the very answer that hands it over; and the way back is the question at the door, answered properly.
+- **The turn:** "I did it. So if I did it, and Nobody did it ... then."
+- **The end:** "So now the house next door is empty. Really empty. But my little sister just broke the lamp." Mom: "Who did this?"
+- **The loop:** the answer to Mom's question is the first word of the film.
+- **Colour rule:** SEA GREEN belongs to whoever is Nobody; the rest is brick, apricot, cream and brown.
+- **Comment question:** What did you break and never own up to?
