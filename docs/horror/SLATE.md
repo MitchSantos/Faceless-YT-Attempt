@@ -1467,3 +1467,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** from the kitchen without a door back to the field without a gate.
 - **Colour rule:** RED is the way out: the gate, and her shoes. Nothing else is red.
 - **Comment question:** Who would you have asked?
+
+## 106 I've Cried Wolf Three Times. I Wasn't Lying Once (story card, told)
+
+- **Folklore:** two fables of Aesop's tradition. The Boy Who Cried Wolf (Perry 210, in English since Caxton's "Of the child whiche kepte the sheep", 1484): he lies until nobody comes. And The Wolf and the Shepherd: a wolf follows a flock for a long time and does no harm, until the shepherd takes him for a guard and leaves the sheep in his care. Sources: [The Boy Who Cried Wolf](https://en.wikipedia.org/wiki/The_Boy_Who_Cried_Wolf), [The Wolf and the Shepherd, Library of Congress](https://read.gov/aesop/086.html), [Aesop at sacred-texts](https://sacred-texts.com/cla/aesop/aes201.htm). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** both fables at once: the child who tells the truth, the wolf who works on her good name instead of on the sheep, the baker, and the deal at the end.
+- **Handled with care:** no country named, no moral about lying children. She is right from the first minute on.
+- **No gore:** no sheep and no dog is hurt, nobody is bitten or touched. The wolf only ever stands there.
+- **Hook:** a girl at a fire, a pan and a spoon, a town that is tired of her. "I've cried wolf three times. I wasn't lying once."
+- **Fair clues:** the dog is in every shot except the ones with the wolf; then his round of flattened grass and his tin bowl are empty. On the second night she puts a pink flower behind his ear, and on the third night the wolf next to Kevin has it. The baker: "At least you've got a good dog."
+- **The turn:** "He's not mine. I thought he was yours."
+- **The point:** it never wanted the sheep. It wanted her to yell until nobody comes any more.
+- **The end:** as long as she says it, he is a dog. "Good dog." He wags. The baker yells in town, and no door opens.
+- **The loop:** the last look at the dog runs back to the fire and "I've cried wolf three times".
+- **Colour rule:** PINK is that one flower and nothing else.
+- **Comment question:** When did you know?

@@ -149,7 +149,7 @@ def _noise(p, f, seed):
 
 
 class Wolf:
-    def __init__(self, sc, fur=60000, seed=4, coat=None, hair=1.0):
+    def __init__(self, sc, fur=60000, seed=4, coat=None, hair=1.0, throat=0.0):
         """coat: (dark, middle, light) colours; hair: length of the fur, 1 for a winter wolf, about 0.35 for a village dog."""
         rng = np.random.default_rng(seed)
         v, f = _body()
@@ -183,6 +183,9 @@ class Wolf:
         L[eye < 0.030] = 0.004
         ruff = (near == "head") & (p[:, 0] < 0.60) & ~ear
         L[ruff], back[ruff] = 0.060, (-0.8, 0, -0.5)
+        if throat:                                            # seen from the front when he sits up
+            q = (p[:, 0] > 0.49) & (p[:, 0] < 0.70) & (p[:, 2] < 0.872) & ~ear & np.isin(near, ("head", "jaw", "neck"))
+            L[q], back[q] = throat, (-0.45, 0, -0.95)
         back[:, 1] += np.sign(p[:, 1]) * 0.25 * (np.abs(p[:, 1]) > 0.03)
         t = back - (back * n).sum(1)[:, None] * n
         t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
@@ -261,10 +264,10 @@ class Wolf:
 
     # ------------------------------------------------ posing
     def pose(self, x, y, heading, dist=0.0, gait="walk", sit=0.0, look=(0.0, 0.0), low=0.0, crouch=0.0, jaw=0.0, eyes=1.0, s=1.0, t=0.0,
-             z=0.0, pitch=0.0, lie=0.0):
+             z=0.0, pitch=0.0, lie=0.0, wag=None, tail=0.0):
         """dist: metres covered so far (drives the legs). look: (yaw, pitch) of the head in degrees. low: head carried low
         (stalking) 0..1. sit 0..1. crouch: body lowered in metres."""
-        M = {}
+        M, swing = {}, wag
         ry = lambda a: np.array(((math.cos(a), 0, -math.sin(a)), (0, 1, 0), (math.sin(a), 0, math.cos(a))))    # + lifts the front  # noqa: E731
         rz = lambda a: np.array(((math.cos(a), -math.sin(a), 0), (math.sin(a), math.cos(a), 0), (0, 0, 1)))    # noqa: E731
 
@@ -291,7 +294,9 @@ class Wolf:
         M["head"] = M["neck"] @ tf(rz(yaw * 0.5) @ ry(0.72 * low - 0.32 * k + 0.72 * lz + pit * 0.7), H["head"])
         M["jaw"] = M["head"] @ tf(ry(-jaw), H["jaw"])
         wag = 0.10 * math.sin(2 * math.pi * ph * 1.0 + 0.6) * mv + 0.05 * math.sin(t * 1.3)
-        M["tail1"] = M["pelvis"] @ tf(rz(wag + 0.7 * lz) @ ry(-0.55 * k + 0.55 * lz), H["tail1"])
+        if swing is not None:                                 # a friendly tail
+            wag = swing
+        M["tail1"] = M["pelvis"] @ tf(rz(wag + 0.7 * lz) @ ry(-0.55 * k + 0.55 * lz - tail), H["tail1"])
         M["tail2"] = M["tail1"] @ tf(rz(wag * 1.4) @ ry(0.95 * k), H["tail2"])
         off = {"walk": dict(HL=0.0, FL=0.25, HR=0.5, FR=0.75), "trot": dict(HL=0.0, FR=0.02, HR=0.5, FL=0.52),
                "run": dict(HL=0.0, HR=0.12, FL=0.5, FR=0.62)}.get(gait, dict(HL=0, FL=0.25, HR=0.5, FR=0.75))
