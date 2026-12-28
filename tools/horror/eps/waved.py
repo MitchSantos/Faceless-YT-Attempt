@@ -239,6 +239,8 @@ def animate(st, f):
         st.sun.data.energy, st.sun.data.color, st.sun.data.angle = e, col, ang
         st.sun.matrix_world = V3(d).to_track_quat("-Z", "Y").to_matrix().to_4x4()
 
+    lies = lambda e: min(e, 0.80) if e < 0.93 else e          # the snow never lies level with the moss: that comes through in stripes  # noqa: E731
+
     def morn(ex=0.0, amb=0.42, sun=1.0, high=0.75, side=0.0, snow=0.0, disc=True, r=24.0, k=1.0, fogk=1.0):
         """Sunrise on the top. high: the sun's height in degrees above my eyes; side: how far it stands to the right."""
         need("top").set(True, t)
@@ -602,7 +604,7 @@ def animate(st, f):
         k = u / (t1 - t0)
         d = (k * 5.5) % 1.0                                     # days go by
         lgt = max(0.0, S(PI * d)) ** 0.6
-        morn(-0.25 + 0.30 * lgt, 0.30 + 0.35 * lgt, 0.35 + 0.65 * lgt, 0.1 + 3.4 * S(PI * d), 100 * (d - 0.5) * 2, ease(k, 0.10, 0.62), True, 24.0, 0.45 + 0.55 * lgt)
+        morn(-0.25 + 0.30 * lgt, 0.30 + 0.35 * lgt, 0.35 + 0.65 * lgt, 0.1 + 3.4 * S(PI * d), 100 * (d - 0.5) * 2, lies(ease(k, 0.10, 0.62)), True, 24.0, 0.45 + 0.55 * lgt)
         hero, wide = P(0, 0, 0.5), 9.0
     elif w == "still":
         morn(0.0, 0.70, 0.9, 1.0, snow=1.0)

@@ -8,9 +8,9 @@
  "chunks": 36,
  "out": "nightmare_84_waved_v3.mp4",
  "music": "assets/horror/waved_bed.mp3",
- "rev": 4,
+ "rev": 5,
  "only": [
-  "1345-1347"
+  "1345-1347,1751-1753"
  ],
  "from_run": "52168967104,52201300646"
 }
