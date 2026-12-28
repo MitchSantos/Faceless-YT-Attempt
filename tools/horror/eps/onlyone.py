@@ -330,10 +330,10 @@ def animate(st, f):
         H_ = [B.grip(Mc @ V3((s * (wide / 2 + 0.044), 0.024, -0.080)), (R @ V3((-s * 0.86, 0.0, 0.50))).normalized(), (R @ V3((-s * 0.04, -1.0, 0.02))).normalized()) for s in (1, -1)]
         return Mc, H_
 
-    def before(c, dist=0.46, down=-0.03, side=0.0, turn=0.0, hands=(1, 1)):
+    def before(c, dist=0.46, down=-0.03, side=0.0, turn=0.0, hands=(1, 1), k_=1.0):
         """A card in my own hands, from my side."""
         Mc = tr(cam + R3 @ V3((side, down, -dist))) @ R3.to_4x4() @ rot(-G2 + 0.10, 4, "X") @ rot(turn, 4, "Y")
-        c.matrix_world = Mc
+        c.matrix_world = Mc @ Matrix.Diagonal((k_, k_, k_, 1))
         R = Mc.to_3x3()
         for k, s, on in (("ar", 1, hands[0]), ("arl", -1, hands[1])):
             if on:
@@ -682,7 +682,7 @@ def animate(st, f):
                 v = ease(t, t0 - 0.05, t0 + 0.45)
                 b5.set(Xb, 0.55 + 0.45 * v, False)
                 g["fluff"].matrix_world = Xb @ tr((0, 0, 0.325 + 0.012 * v)) @ rot(-0.6, 4, "Z")
-                Mc = before(g["c3"], 0.54, -0.175, -0.070, -0.05 + 0.02 * S(1.1 * t), (0, 1))
+                Mc = before(g["c3"], 0.447, -0.145, -0.058, -0.05 + 0.02 * S(1.1 * t), (0, 1), 0.828)     # near enough that no flap of the box reaches it
                 F(0, cam + V3((0.35, -0.10, 0.35)), Mc.translation, 0.4, 2.6, PALE)
                 F(1, cam + V3((-0.45, -0.3, 0.55)), Xb @ V3((0, 0, 0.35)), 0.4, 5.0, PALE)
                 hero, wide = tuple(Mc.translation.lerp(Xb @ V3((0, 0, 0.42)), 0.4)), 2.2
@@ -755,8 +755,66 @@ def movers(st):
 CAPS, RIDE, STILL = [], [], [("o2-0.15", "p1-0.12")]
 BLACK = []
 PAIRS = [("me", "b1"), ("me", "bed"), ("me", "b5"), ("me", "card"), ("me", "egg"), ("duk", "egg"), ("duk", "bed"), ("ar", "card"), ("arl", "card"), ("ar", "timer"), ("mom", "pail"), ("pail", "bed")]
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.4, fadein=0.01, **k):
+    """The thumb piano, bars 0..9 of 1.514 s (two beats of the heart each)."""
+    return ("tune108", at, to, vol, dict(loop=False, start=0.02 + 1.51416 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.6, fadein=0.05, **k):
+    """Somebody very large breathes, bars 0..3 of 3.8 s."""
+    return ("low108", at, to, vol, dict(loop=False, start=0.02 + 3.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+AIR = lambda n, a, b, v, start=0.0, **k: (n, a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+_FAST = [q for q in BEATS if q < 4.0]
+_LATE = [q for q in BEATS if q > 80]
+
+_ALL = [
+    # still beating
+    AIR("well108", "0", "b1-0.10", 0.20), *[one("beat108", f"0+{q:.3f}", 1.1, 0.62, 0.0) for q in _FAST], tune("0", "b1-0.15", 0.22, 0),
+    # on the doorstep
+    AIR("winter108", "b1-0.10", "b2-0.12", 0.22), one("home_door", "door1-0.45", 1.5, 0.30, 0.0), one("open108", "egg1-1.00", 1.25, 0.52, 0.0), one("card108", "card1-0.30", 0.65, 0.46, 0.0), tune("b1-0.05", "v1-0.25", 0.17, 3, 0.5),
+    low("v1-0.10", "b2-0.20", 0.30, 0, 0.5), one("card108", "only1+0.75", 0.6, 0.30, 0.0, rate=0.9),
+    # a chick
+    AIR("room108", "b2-0.12", "timer1+0.35", 0.18), tune("b2-0.05", "lamp1+0.10", 0.22, 4, 0.5), one("straw107", "chick1+0.10", 0.5, 0.0, 0.0),
+    # the bigger, the slower
+    AIR("mouse108", "mouse1-0.24", "eleph1-0.34", 0.42, fade=0.12, loop=False), one("eleph108", "eleph1-0.12", 1.98, 0.74, 0.0, fade=0.05), one("eleph108", "eleph1+1.88", 2.4, 0.66, 0.0), low("bigger1-0.30", "mouse1-0.40", 0.13, 1, 0.5, fadein=0.5),
+    # one minute
+    AIR("room108", "timer1+0.35", "0+33.13", 0.10, 4.0), one("start108", "timer1+0.42", 0.65, 0.50, 0.07), ("count108", "minute1+0.45", "0+33.12", 0.30, dict(loop=False, start=0.79, fade=0.02, fadein=0.02)),
+    one("huge108", "0+33.17", 4.2, 1.05, 0.02), one("done108", "0+33.55", 0.85, 0.20, 0.02),
+    # thank you, but
+    AIR("room108", "n1-0.15", "keep1-0.05", 0.16, 6.0), AIR("pen108", "wrote1-0.10", "keep1-0.15", 0.30, loop=False), AIR("winter108", "keep1-0.05", "lake1-0.15", 0.24, 5.0), one("step108", "n2-0.30", 3.6, 0.58, 0.30, fade=0.8),
+    # a lake
+    AIR("lake108", "lake1-0.15", "n3-0.15", 0.30, 0.5), tune("lake1-0.10", "v2-0.10", 0.20, 5, 0.3), low("v2-0.10", "n3-0.20", 0.30, 1, 0.4),
+    # a church
+    AIR("room108", "n3-0.15", "church1-0.45", 0.14, 2.0), one("wool_coat", "church1-0.95", 0.9, 0.30, 0.0), AIR("nave108", "church1-0.45", "n4-0.15", 0.34, 0.5), one("church_bell", "church1-0.40", 2.6, 0.22, 0.3, fade=1.2), low("v3-0.10", "n4-0.25", 0.30, 2, 0.4),
+    # a well
+    AIR("room108", "n4-0.15", "floor1+0.10", 0.16, 1.0), one("floor108", "gone1-0.55", 3.3, 0.66, 0.34, fade=0.5), AIR("well108", "floor1+0.10", "o2-0.15", 0.26, 1.5), tune("well1-0.40", "mom1-0.20", 0.19, 2, 0.3), one("pail108", "bucket1-0.06", 2.3, 0.44, 1.50),
+    # the giant with no heart in his chest
+    low("old1-0.20", "chest1-1.10", 0.22, 3, 0.4), tune("chest1-1.30", "o2-0.25", 0.18, 6, 0.4),
+    # egg, duck, well, church, island, lake
+    AIR("well108", "o2-0.15", "church2-0.25", 0.22, 6.0, fade=0.4), AIR("nave108", "church2-0.35", "island1-0.10", 0.24, 4.0, fade=0.5, fadein=0.3), AIR("far108", "island1-0.60", "p1-0.12", 0.34, 0.5, fade=0.1, fadein=0.6),
+    *[one("layer108", f"{q}-0.04", 2.3 / k, 0.42, 0.42 / k, rate=k) for q, k in (("egg2", 1.0), ("duck1", 1.1225), ("well2", 1.2599), ("church2", 1.3348), ("island1", 1.4983), ("lake2", 1.6818))],
+    one("step108", "far1+0.55", 3.2, 0.22, 0.30, lp=420, fade=0.9), one("step108", "far1+1.75", 1.7, 0.26, 0.30, lp=420, fade=0.4),
+    # where is the duck?
+    AIR("well108", "p1-0.12", "q1-0.20", 0.26, 3.0), tune("p1-0.05", "duck2-0.10", 0.20, 0, 0.15), one("pail108", "p2+0.15", 1.35, 0.36, 0.05, fade=0.3), low("v4-0.12", "q1-0.40", 0.28, 0, 0.4), one("squeak108", "fit1+0.52", 0.75, 0.50, 0.03),
+    # somebody finds out
+    AIR("well108", "q1-0.20", "end", 0.20, 7.0), AIR("swim108", "q1-0.20", "q1+1.55", 0.40), *[one("beat108", f"0+{q:.3f}", 1.1, 0.60, 0.0) for q in _LATE if q < 90.4],
+    one("eye108", "q1+1.57", 1.85, 0.62, 0.0, fade=0.12), one("lid108", "somebody1+0.62", 0.65, 0.56, 0.18),
+    tune("end-3.028", "end", 0.22, 8, 0.05), AIR("swim108", "q2-0.15", "end", 0.18, 1.0),
+]
+MIX = [q for q in _ALL if q[3] > 0]
+SOUND = dict(drone=[("0", 0.0), ("v1", 0.06), ("b2", 0.0), ("k1", 0.04), ("minute1+0.4", 0.10), ("33.12", 0.0), ("n1", 0.0), ("n2-0.4", 0.07), ("lake1", 0.0), ("v2", 0.06), ("n3", 0.0), ("v3", 0.06), ("n4", 0.0), ("old1", 0.06), ("o2", 0.05), ("p1", 0.0), ("v4", 0.06), ("q1", 0.0), ("q1+1.55", 0.12), ("q2-0.1", 0.03)],
+             booms=[("33.17", 0.34), ("lake1-0.1", 0.16), ("church1-0.40", 0.24), ("gone1-0.5", 0.18), ("far1+0.6", 0.14), ("q1+1.95", 0.26)], heart=[], sting=[])
 EP = dict(
     slug="onlyone", look="hjerte", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[], still=STILL,
     gap=0.55,

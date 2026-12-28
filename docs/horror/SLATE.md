@@ -1497,3 +1497,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "So whatever you do," runs into "Don't tilt your phone."
 - **Colour rule:** PLUM is his: his coat, his hat band, his cat's ribbon, his mouse's vest.
 - **Comment question:** Did you tilt it?
+
+## 108 I Got a Real Heart for Valentine's Day (story card, told)
+
+- **Folklore:** "The Giant Who Had No Heart in His Body", the Norwegian tale collected by Asbjørnsen and Moe, in Dasent's English version (*Popular Tales from the Norse*, tale type ATU 302). The hiding place, word for word: "Far, far away in a lake lies an island; on that island stands a church; in that church is a well; in that well swims a duck; in that duck there is an egg, and in that egg there lies my heart." Sources: [The Giant Who Had No Heart in His Body](https://en.wikipedia.org/wiki/The_Giant_Who_Had_No_Heart_in_His_Body), [Dasent's text, Project Gutenberg](https://gutenberg.org/files/8933/8933-h/8933-h.htm). The quotation was read in a copy of the Gutenberg text; the encyclopedia page only as a search summary.
+- **Ours:** he sends it to somebody by post, and then the rest of the hiding place, parcel by parcel, around the child who has it. In the tale a princess finds the heart and a prince breaks it; here nobody does.
+- **Handled with care:** the giant is never a monster who does harm: he is worried. The church is a building and nothing more. No country named. Mom is there the whole time and sends lunch down in a bucket.
+- **No gore:** the heart is a warm light in an egg.
+- **Hook:** a child in a duck costume down in a well holds a glowing egg. "I got a real heart for Valentine's Day. It's still beating."
+- **Fair clues:** "PARCEL 1 OF 5" on the first box; the bigger the animal, the slower the heart, and this one beats once a minute; the lake has five small ponds in front of it, and there are more such lakes on the way to the hills.
+- **The turn:** the old story, told outward from the egg to the lake, while the camera flies out of the child's own room through every layer of it. "And I know what you're thinking. Where's the duck?"
+- **The end:** "There was another box this morning. This should fit."
+- **The loop:** "So please. Don't tell anyone that" runs into "I got a real heart for Valentine's Day."
+- **Colour rule:** CORAL RED is his: the light in the egg, the ribbons and the seals. YELLOW is the duck and nothing else.
+- **Comment question:** Would you keep it safe?
