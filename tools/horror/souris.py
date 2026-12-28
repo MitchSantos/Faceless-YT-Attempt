@@ -373,7 +373,7 @@ class Mouse:
                 W_.append([(s * 0.040, -0.218, -0.050 + 0.010 * u), (s * 0.150, -0.235 + 0.02 * rg.normal(), -0.045 + 0.050 * u), (s * 0.250, -0.190 + 0.03 * rg.normal(), -0.070 + 0.110 * u)])
         E.tubes(n + "_wh", np.array(W_), 0.0014 if not lite else 0.0026, m["ra_paper"], h, 4)
         if visor:                                               # a clerk's green eyeshade
-            rows = [[(C(a) * w, y + S(a) * d, z) for a in np.linspace(PI * 1.06, PI * 1.94, 30)] for w, d, y, z in ((0.150, 0.150, 0.020, 0.112), (0.200, 0.252, 0.020, 0.104))]
+            rows = [[(C(a) * w, y + S(a) * d, z) for a in np.linspace(PI * 1.06, PI * 1.94, 30)] for w, d, y, z in ((0.150, 0.150, 0.020, 0.114), (0.205, 0.262, 0.020, 0.088))]
             o = D.loft(n + "_vi", rows, m["ra_visor"], h, cap=False, closed=False)
             o.modifiers.new("t", "SOLIDIFY").thickness = 0.006
             o.visible_shadow = False
@@ -616,6 +616,8 @@ class Crowd:
 class Cart:
     """The lid of a shoe box on four cotton reels. Life size; rolls towards -Y. set(M, metres, load 0..1)"""
 
+    big = 1 / 0.62                                              # the cart is used at 0.62, the dentures stay as large as they are
+
     def __init__(self, m):
         e = self.root = H.empty("ra_cart")
         w, l_, h = 0.105, 0.17, 0.034
@@ -662,7 +664,7 @@ class Cart:
         self.root.matrix_basis = FAR if M is None else M
         for q in self.wh:
             q.rotation_euler.x = dist / 0.021
-        self.den.pose(tr((0.0, 0.012, 0.100)) @ rot(-0.10, 4, "X"), clack)
+        self.den.pose(tr((0.0, 0.012, 0.098)) @ rot(-0.10, 4, "X") @ Matrix.Scale(self.big, 4), clack)
 
 
 class Denture:
@@ -708,6 +710,77 @@ def coin(m, r=0.0125):
     for nm in [o.name for o in fam(e)]:
         bpy.data.objects.remove(bpy.data.objects[nm])
     return me
+
+
+class Hoard:
+    """What the mice paid: my bed under gold, and beside it down to the floor. set(on)"""
+
+    @staticmethod
+    def z(x, y):
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        on = BC.cover(np.minimum(x, 0.50), y) + 0.010
+        k = np.clip((y - 0.16) / 0.30, 0, 1) * np.clip((1.52 - y) / 0.16, 0, 1) * np.clip((x + 0.50) / 0.22, 0, 1)
+        k = k * k * (3 - 2 * k)
+        hill = on + k * (0.045 + 0.115 * np.exp(-((x - 0.26) / 0.34) ** 2 - ((y - 0.86) / 0.42) ** 2))
+        edge = 0.575 + 0.120 * k
+        side = edge * (1 - np.clip((x - 0.50) / (0.56 + 0.10 * np.sin(3.0 * y)), 0, 1) ** 0.80)
+        w = np.clip((x - 0.42) / 0.10, 0, 1)
+        return np.where(k > 0.02, hill * (1 - w) + side * w * np.clip((y - 0.10) / 0.35, 0, 1) * np.clip((1.62 - y) / 0.25, 0, 1), np.where(x > 0.5, 0.0, on - 0.03))
+
+    def __init__(self, m, me):
+        X, Y = np.meshgrid(np.linspace(-0.48, 1.16, 90), np.linspace(0.10, 1.64, 80), indexing="ij")
+        self.o = SA.gridfast("ra_hoard", X, Y, self.z(X, Y) - 0.014, m["ra_brass"], {})
+        r = random.Random(12)
+        L = []
+        while len(L) < 3000:
+            x, y = r.uniform(-0.46, 1.12), r.uniform(0.14, 1.58)
+            h = float(self.z(x, y))
+            if h < 0.012 or (x < 0.5 and h - float(BC.cover(x, y)) < 0.016):
+                continue
+            e = 0.01
+            n = V3((-(float(self.z(x + e, y)) - h) / e, -(float(self.z(x, y + e)) - h) / e, 1.0))
+            n = V3((max(-2.0, min(2.0, n.x)) + r.gauss(0, 0.16), max(-2.0, min(2.0, n.y)) + r.gauss(0, 0.16), 1.0))
+            L.append(place((x, y, h - 0.003 + r.uniform(0, 0.009)), n, (r.gauss(0, 1), r.gauss(0, 1), 0), 1.45))
+        self.sw = Swarm("ra_hoards", me, len(L))
+        self.L, self.v = L, None
+        self.set(True), self.set()
+
+    def set(self, on=False):
+        if on != self.v:
+            show([self.o], on)
+            self.sw.set(self.L if on else ())
+            self.v = on
+
+
+class Loupe:
+    """What one sees in the reading glass: a round piece of a letter. set(M (the glass's own frame), key)"""
+
+    def __init__(self, m, r=0.0345):
+        self.o = {}
+        for k in ("l1", "l2"):
+            P, UV = [], []
+            for q in np.linspace(0.001, 1, 9):
+                P.append([(r * q * C(a), -0.0022 * (1 - q * q), r * q * S(a)) for a in np.linspace(0, 2 * PI, 49)])
+                UV.append([(0.5 + 0.525 * q * C(a), 0.5 + 0.525 * q * S(a)) for a in np.linspace(0, 2 * PI, 49)])
+            self.o[k] = BL.sheet("ra_lo_" + k, P, UV, m["ra_p_" + k], None)
+        self.set()
+
+    def set(self, M=None, key="l1"):
+        for k, o in self.o.items():
+            show([o], M is not None and k == key)
+            o.matrix_basis = FAR if M is None else M
+
+
+def bike(m, sc):
+    """THE COMET, 129 dollars."""
+    import heath as HT
+    q = HT.mats()
+    k = dict(m)
+    for nm in ("rubb", "chr_", "alu", "amberb", "flowh", "redr", "sadl", "stemh"):
+        k[nm] = q[nm]
+    k["whit"] = k["postw"] = m["ra_pyjd"]
+    k["ra_comet"] = Q.gloss(D.mat("ra_comet", (0.620, 0.120, 0.012), 0.25), 0.20, 0.6)
+    return HT.Bike(k, sc, "ra_bk", "ra_comet", True)
 
 
 # ---------------------------------------------------------------- things with teeth
@@ -1024,7 +1097,7 @@ class Room:
             SA.BY_ball("ra_pin", 0.0075, m["ra_brass"], e, 14, 10).location = (x, y, z)
         # a rug, a shelf with books, a ball, a chair with my jacket
         o = Q.plane("ra_rg", 0.62 - 0.62, 0.62 + 0.62, 0.30 - 0.80, 0.30 + 0.80, 0.006, m["ra_rug"], 2, 2, e, True)
-        o.location = (1.18 - 0.62, -0.62 - 0.30, 0.0)
+        o.location = (0.90 - 0.62, -1.20 - 0.30, 0.0)
         r = random.Random(6)
         bx("ra_shf", (RX1 - 0.13, -1.25, 1.36), (0.25, 1.10, 0.028), m["ra_trimy"], e, 0.004)
         y = -1.74
@@ -1235,10 +1308,10 @@ class Shed:
         e = self.e = H.empty("ra_shedr")
         for i in range(17):
             bx("sh_b", (SX - 1.36 + 0.170 * i, 0.012 + 0.004 * (i % 3), 1.2), (0.164, 0.024, 2.6), m["ra_shed"], e, 0.003)
-        for z in (0.62, 1.92):
+        for z in (0.62, 1.27, 1.92):
             bx("sh_r", (SX, -0.022, z), (2.9, 0.045, 0.085), m["ra_trimx"], e, 0.004)
         bx("sh_f", (SX, -0.8, -0.02), (3.4, 1.9, 0.04), m["ra_dust"], e, 0.0)
-        for x, z in ((0.268, 1.560), (-0.10, 1.560), (-0.09, 1.965), (0.09, 1.965)):
+        for x, z in ((0.268, 1.480), (-0.10, 1.480), (-0.09, 1.965), (0.09, 1.965)):
             E.tubes("sh_n", [[(SX + x, 0.0, z), (SX + x, -0.075, z + 0.012)]], 0.0036, m["ra_iron"], e, 8)
         # a tin, a coil of rope on the lower rail
         lathe("sh_t", [(0.0001, 0.665), (0.050, 0.665), (0.050, 0.775), (0.046, 0.775), (0.046, 0.672), (0.0001, 0.672)], m["ra_rake"], e, (SX - 0.42, -0.060, 0), 36)
@@ -1368,3 +1441,16 @@ def opa_(m):
     for nm in [o.name for o in fam(p.h.head) if "_teeth" in o.name]:
         bpy.data.objects.remove(bpy.data.objects[nm])
     return p
+
+
+def pad(m):
+    """A small pillow for a front wheel. Its middle at the origin."""
+    o = SA.BY_ball("ra_pad", 1.0, m["ra_sheet"], None, 32, 20)
+    V_ = np.zeros(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("co", V_)
+    V_ = V_.reshape(-1, 3)
+    V_ = np.sign(V_) * np.abs(V_) ** np.array((0.62, 0.62, 1.0)) * np.array((0.21, 0.15, 0.052))
+    V_[:, 2] -= 0.030 * np.exp(-(V_[:, 0] / 0.05) ** 2) * (V_[:, 2] > 0)                                   # the wheel lies in it
+    o.data.vertices.foreach_set("co", V_.astype(np.float32).ravel())
+    o.data.update()
+    return o
