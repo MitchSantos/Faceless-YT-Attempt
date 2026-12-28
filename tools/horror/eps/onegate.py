@@ -254,8 +254,9 @@ def animate(st, f):
         for k in st.make:
             if k not in st.got:
                 st.got[k] = st.make[k]()
-        st.says = {k: BI.words("onegate", [k]) for k in ("s1", "s2", "s3", "s4")}
         calm()
+    if not hasattr(st, "says"):
+        st.says = {k: BI.words("onegate", [k]) for k in ("s1", "s2", "s3", "s4")}
     g = st.got
     me, si, two, fl, hu, kit, mo = g["me"], g["sis"], g["pair"], g["field"], g["humps"], g["kit"], g["mom"]
     # ---- everything away, everything as it was made
@@ -307,6 +308,7 @@ def animate(st, f):
         st.amb.default_value = 0.9
         sun(0.0, (1, 1, 1), (0, 0, -1))
         sc.view_settings.exposure = x + 0.16
+        haze((0.054, 0.046, 0.098))
 
     def key(k, q, e, side=0.7, up=0.7, dist=1.9, size=0.7, col=PALE):
         """A lamp beside the camera: side in radians (+ to the camera's right)."""
@@ -807,7 +809,7 @@ def movers(st):
     return dict(me=mesh(q["me"].objs()) + [o for s in q["me"].shoe for o in s.obs], sis=mesh(q["sis"].objs()) + [o for s in q["sis"].shoe for o in s.obs], legs=mesh(q["sis"].robs), leaf=mesh(M.fam(q["field"].leaf)), al=mesh(M.fam(q["al"].h.root)) + [q["al"].o], ar=mesh(M.fam(q["ar"].h.root)) + [q["ar"].o]), (
         "fill", "le_gr", "le_pg", "le_rg", "le_sod", "le_tuft", "le_spr", "le_steam", "le_puff", "sa_glint", "le_qg", "le_us", "le_ours", "le_root")
 
-CAPS, RIDE = [("left1+0.10", "e2-0.25", 1715), ("still2-0.35", "h1-0.25", 1680)], []
+CAPS, RIDE = [("stepped1-0.12", "c1-0.20", 1700), ("left1+0.10", "e2-0.25", 1715), ("still2-0.35", "h1-0.25", 1680)], []
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="CLIMB THE WALL", b="SWAP YOUR SHOES", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU DO?", a="RUN TO THE LIGHT", b="ASK YOUR SISTER", wrong="a", rewind="rw2", again="f1-0.10")]
 BLACK = [("got1+1.60", "rw1"), ("got2+2.10", "rw2")]
