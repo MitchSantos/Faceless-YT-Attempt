@@ -1,1 +1,1 @@
-{"script": "../horror/eps/noroom", "overlay": "../horror/eps/noroom", "frames": 2536, "end": 105.67, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_98_noroom.mp4", "music": "assets/horror/noroom_bed.mp3", "rev": 2}
+{"script": "../horror/eps/noroom", "overlay": "../horror/eps/noroom", "frames": 2536, "end": 105.67, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_98_noroom_v2.mp4", "music": "assets/horror/noroom_bed.mp3", "rev": 3, "only": ["1532-1536", "1590-1594"], "from_run": "52290074099"}

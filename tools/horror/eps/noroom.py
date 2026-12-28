@@ -816,6 +816,10 @@ def animate(st, f):
     st.f0 = st.f0 or d.aperture_fstop
     d.aperture_fstop = st.f0 * 1.5 / wide
     d.focus_distance = focus(st, f)
+    if s_.sn and s_.sn[1]:                                      # where the camera rides along outside, the street lamps stand
+        for o in s_.far:
+            if o.name.startswith("sl_post"):
+                o.hide_render = o.hide_viewport = w == "lean"
 
 
 _WAYS = {}
