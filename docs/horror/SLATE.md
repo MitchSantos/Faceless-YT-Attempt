@@ -1420,3 +1420,20 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the kitchen goes dark, and somebody opens an umbrella over my bed.
 - **Colour rule:** vermilion is his: the handles, the tips of the ribs, the socks. The hook in the square is vermilion too.
 - **Comment question:** Would you want him to close it?
+
+## 103 Somebody Is Crawling Across Our Lawn. But Only in the Picture (story card, decision)
+
+- **Folklore:** the picture that changes when nobody looks is an old ghost-story motif. Its best-known telling is M. R. James's short story "The Mezzotint" (1904): a museum buys an engraving of a house, and every time somebody comes back to it, a figure on the lawn has moved. It is in the public domain in the United States. Sources: [The Mezzotint](https://en.wikipedia.org/wiki/The_Mezzotint), [Ghost Stories of an Antiquary](https://www.gutenberg.org/ebooks/8486). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** it is our own house, seen by a girl with two puffs, a toothbrush and a pencil behind her ear; the week in three evenings; turning it to the wall; the sneeze; the pencil with two ends; the dog she cannot draw; and Mom at the window.
+- **Handled with care:** nothing of James's plot is used: no carried child, no revenge, no hanged man, no white cross, no Anningley. No statues that move (that belongs to a television series). He is never seen clearly: a coat, a hat, knees and long fingers, never a face, and never a person of any kind in particular.
+- **No gore:** nobody is touched and nobody disappears. All he ever leaves are the prints of his hands, and all he ever loses is a piece of his coat.
+- **Formal rule:** the viewer never sees him move either. He only changes across a cut, or while the girl's head is in front of him.
+- **Hook:** "There's a picture of our house in the hall. And somebody is crawling across the lawn."
+- **Choice 1:** TURN IT TO THE WALL (wrong: now nobody is looking, so he has all the time in the world, and our front door is open) or KEEP LOOKING (right).
+- **Choice 2:** RUB HIM OUT (wrong: it works, and now we can't see him any more, only hear him) or DRAW A DOG (right, and then the hardest part: looking away).
+- **Fair clues:** "He only moves when nobody's looking" is said before the first choice; the pencil sits behind her ear from the first picture on, and it has two ends.
+- **The turn:** what is true for him is true for everything in the picture, also for the dog.
+- **The end:** the lawn in the picture is empty this morning. Mom: "Honey? What is that on our lawn?" Five legs, one eye beside the head and far too many teeth, at the window.
+- **The loop:** back to the hall in the evening, over her shoulder.
+- **Colour rule:** the house is dark green, the picture is black and white, she is raspberry. YELLOW belongs to the pencil and to what it draws.
+- **Comment question:** What would you have drawn?

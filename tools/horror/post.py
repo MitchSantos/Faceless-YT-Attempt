@@ -1882,6 +1882,27 @@ def delft(a):
     return grain(vignette(a + np.array([0.013, 0.013, 0.020]), 0.22), 0.020, 9)
 
 
+def mezzotint(a):
+    """EP103: a hall with green wallpaper, seen the way an old print sees it: deep blacks, silver lights, rose lamps. The pencil's yellow is the only thing that shouts."""
+    hot = np.clip(a - 0.58, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-6, 7)) / 13
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.16 * glow * np.array([1.05, 0.95, 0.88])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    yel = np.clip(np.minimum(a[..., 0:1], a[..., 1:2] * 1.25) - 1.9 * a[..., 2:3], 0, 1)
+    a = lum + (a - lum) * (0.90 + 0.55 * np.clip(2.4 * yel, 0, 1))
+    m = np.clip((lum - 0.07) * 1.7, 0, 1)
+    a = a * (np.array([0.95, 1.00, 1.09]) * (1 - m) + np.array([1.020, 1.000, 0.965]) * m)
+    a = np.clip(a, 0, None)
+    a = a - 0.32 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.30 * (a - 0.34) * np.clip(1 - np.abs(a - 0.37) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.010, 0.012, 0.016]), 0.26), 0.021, 9)
+
+
 def parapluie(a):
     """EP102: the umbrella over my bed. Ink blue nights and a painted noon, gouache warm; vermilion stays the loudest thing in every picture."""
     hot = np.clip(a - 0.58, 0, 1)

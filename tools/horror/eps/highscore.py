@@ -227,6 +227,8 @@ def animate(st, f):
     rm, gm, me = g["room"], g["game"], g["me"]
     GMX = tr((0, GY, 0)) @ rot(PI, 4, "Z")
     side = w in ("real1", "stop1", "hand")                      # the camera stands where three of the other games are
+    if rm.was is None:                                          # the room's first set() shows everything there is: before anything is hidden
+        rm.set(True)
     if st.right != side:
         for c in rm.cab[9:13]:
             M.show([o for o in M.fam(c) if o.type != "EMPTY"], not side)

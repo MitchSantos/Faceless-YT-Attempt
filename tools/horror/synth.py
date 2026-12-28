@@ -17534,11 +17534,379 @@ GAMPSET102 = dict(tune102=(tune102, 0.62), day102=(day102, 0.62), low102=(low102
                   lines102=(lines102, 0.7), hook102=(hook102, 0.8), glow102=(glow102, 0.55), kitch102=(kitch102, 0.45))
 
 
+# ---------------------------------------------------------------- EP103: the picture in our hall
+Q103 = 0.30                                                     # an eighth
+# a figure of six notes that never moves while one listens: but every time it comes back, one note is somewhere else
+CREEP103 = [(62, 69, 65, 69, 64, 69), (62, 69, 65, 69, 64, 70), (62, 69, 66, 69, 64, 70), (61, 69, 66, 69, 64, 70), (61, 69, 66, 68, 64, 70), (61, 68, 66, 68, 64, 70), (61, 68, 66, 68, 63, 70), (61, 68, 66, 67, 63, 71)]
+BASS103 = [38, 38, 38, 37, 37, 37, 36, 35]
+
+
+def _felt103(midi, secs=2.6, force=1.0, soft=0.4):
+    """An old upright with a strip of felt over its strings: the hammer, the wood, not quite in tune."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24200 + int(midi))
+    f = 440 * 2 ** ((midi - 69 + r.uniform(-0.07, 0.07)) / 12)
+    x = np.zeros(n)
+    for k in range(1, 9):
+        fk = f * k * math_sqrt103(1 + 0.00045 * k * k)
+        if fk > 7000:
+            break
+        g = (1.0, 0.62, 0.34, 0.22, 0.12, 0.08, 0.05, 0.03)[k - 1] * (1 - 0.5 * soft) ** (k - 1)
+        for d in (-0.35, 0.35):                                 # two strings to a note
+            x += 0.5 * g * np.sin(2 * PI * (fk + d) * t + r.uniform(0, 6)) * np.exp(-t * (0.9 + 0.55 * k) * (f / 220) ** 0.30)
+    m = int(0.05 * SR)
+    x[:m] += 0.75 * band(r.normal(size=n), 90, 520)[:m] * np.exp(-t[:m] * 90)
+    x[:m] += 0.05 * band(r.normal(size=n), 1500, 4200)[:m] * np.exp(-t[:m] * 160)
+    return force * x * np.minimum(1, t / 0.004) * np.clip((secs - t) / 0.10, 0, 1)
+
+
+def math_sqrt103(x):
+    return float(np.sqrt(x))
+
+
+def _kazoo103(midi, secs, force=1.0, seed=0, slide=0.0):
+    """A kazoo, played by somebody who means it."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24240 + seed)
+    f = 440 * 2 ** ((midi - 69 + 0.22 * np.sin(2 * PI * 6.1 * t + seed) * np.minimum(1, t / 0.12) - 0.9 * np.exp(-t * 45) + slide * t / secs) / 12)
+    ph = np.cumsum(f) / SR
+    x = np.tanh(2.6 * np.sin(2 * PI * ph) + 0.8 * np.sin(4 * PI * ph + 0.6))
+    b = x * (0.55 + 0.45 * np.abs(np.sin(PI * ph)))              # the paper rattles once in every wave
+    y = 0.50 * band(b, 300, 900) + 0.85 * band(b, 1100, 2600) + 0.45 * band(b + 0.25 * r.normal(size=n) * np.abs(x), 3000, 6800)
+    return force * y * np.minimum(1, t / 0.018) * np.clip((secs - t) / 0.035, 0, 1)
+
+
+def _scrib103(r, secs, rate=9.0, force=1.0, lo=1500, hi=6500):
+    """A pencil on paper: to and fro."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    ph = np.cumsum(rate * (1 + 0.25 * band(r.normal(size=n), 0.5, 4) / 0.02 * 0.02)) / SR
+    e = np.abs(np.sin(PI * ph)) ** 0.7 * (0.7 + 0.3 * np.sin(2 * PI * ph * 0.5 + 1))
+    x = band(r.normal(size=n), lo, hi) * e + 0.35 * band(r.normal(size=n), 260, 800) * e
+    return force * x * np.minimum(1, t / 0.010) * np.clip((secs - t) / 0.03, 0, 1)
+
+
+def tune103(secs=14.8):
+    """Eight bars of 1.8 s from 0.02: one note further each time."""
+    n = int(SR * secs)
+    x = np.zeros(n + 4 * SR)
+    for i, bar in enumerate(CREEP103):
+        for j, k in enumerate(bar):
+            new = i > 0 and CREEP103[i - 1][j] != k
+            put(x, _felt103(k, 2.0, 0.95 if new else 0.72, 0.15 if new else 0.55), 0.02 + (6 * i + j) * Q103 + 0.006 * ((3 * i + j) % 3), 0.50)
+        put(x, _felt103(BASS103[i], 3.0, 0.9, 0.5), 0.02 + 6 * i * Q103, 0.62), put(x, _felt103(BASS103[i] + 12, 2.4, 0.6, 0.7), 0.02 + (6 * i + 3) * Q103, 0.30)
+    return room(band(x, 40, 7000)[:n], 1.3, 3600, 0.26, 24210)[:n]
+
+
+def low103(secs=15.0):
+    """The same creeping at the bottom of the piano, four bars of 3.6 s, and a string that is only leaned on."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    x = np.zeros(n + 4 * SR)
+    for i, bar in enumerate((CREEP103[0], CREEP103[2], CREEP103[4], CREEP103[7])):
+        for j, k in enumerate((bar[0], bar[2], bar[4])):
+            put(x, _felt103(k - 24, 3.4, 1.0, 0.45), 0.02 + 3.6 * i + 1.2 * j, 0.66)
+        put(x, _felt103(BASS103[2 * i] - 0, 3.6, 0.9, 0.3), 0.02 + 3.6 * i, 0.5)
+    r = np.random.default_rng(24215)
+    f = 440 * 2 ** ((50 - 69 + 0.10 * np.sin(2 * PI * 0.21 * t) + 0.9 * np.clip(t / secs, 0, 1)) / 12)
+    ph = 2 * PI * np.cumsum(f) / SR
+    s = sum(np.sin(k * ph + k) / k ** 1.4 for k in range(1, 8)) * (0.6 + 0.4 * _gust(r, n, 0.2))
+    x = x[:n] + 0.13 * band(s + 0.4 * r.normal(size=n), 120, 2400) * np.minimum(1, t / 1.5)
+    return room(x, 1.8, 2600, 0.34, 24216)[:n]
+
+
+def dog103(secs=6.4):
+    """My dog has a march. It is played on a kazoo, and the drum is a pencil."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    b = 0.24
+    N = [(0, 1, 69), (1, 0.5, 69), (1.5, 0.5, 71), (2, 1, 73), (3, 1, 74), (4, 1, 78), (5, 0.5, 76), (5.5, 0.5, 74), (6, 2, 73), (8, 1, 71), (9, 0.5, 71), (9.5, 0.5, 73), (10, 1, 74), (11, 1, 76), (12, 1, 81), (13, 0.5, 79), (13.5, 0.5, 78), (14, 1, 76), (15, 1, 75),
+         (16, 1, 74), (17, 1, 69), (18, 1, 66), (19, 1, 69), (20, 3, 74)]
+    for i, (a, d, k) in enumerate(N):
+        put(x, _kazoo103(k, d * b * 0.90, 0.9, i, -1.6 if k == 75 else 0.0), 0.02 + a * b, 0.34)
+    for i in range(23):
+        r = np.random.default_rng(24260 + i)
+        put(x, _scrib103(r, 0.11, 13, 1.0 if i % 2 == 0 else 0.6), 0.02 + i * b, 0.62)
+        if i % 2 == 0:
+            put(x, _thud(r, 0.8, 0.18), 0.02 + i * b, 0.55), put(x, _felt103((38, 45)[(i // 2) % 2], 0.5, 0.8, 0.5), 0.02 + i * b, 0.40)
+    return room(x[:n], 0.7, 5200, 0.16, 24212)[:n]
+
+
+def hall103(secs=12.0):
+    """The hall at night: the clock over the table, a pipe, wood that settles."""
+    def f(r):
+        n = int(SR * (secs + 1))
+        x = 0.75 * band(r.normal(size=n), 55, 240) * (0.7 + 0.3 * _gust(r, n, 0.3)) + 0.10 * band(r.normal(size=n), 400, 1300)
+        for i in range(int(secs) + 1):
+            q = np.random.default_rng(24220 + i % 2)
+            put(x, _wood(q, 0.6, 1.55 if i % 2 else 1.75, 0.10), i + 0.25, 0.60), put(x, modes([(3100, 1, 120), (4700, 0.5, 170)], 0.05, 0.5, 0.2, 3), i + 0.25, 0.12)
+        put(x, _creak(r, 0.30, 180), 6.6, 0.10)
+        return x
+    return loop(wide(f, (24221, 24222)), 1.0)
+
+
+def morn103(secs=12.0):
+    """A morning like any other: sparrows, a car far off, the clock."""
+    def f(r):
+        n = int(SR * (secs + 1))
+        x = 0.35 * band(r.normal(size=n), 70, 380) * _gust(r, n, 0.4) + 0.05 * band(r.normal(size=n), 1500, 5000) * _gust(r, n, 0.2) + 0.55 * _sparrows(r, n, 16, 0.55)
+        for i in range(int(secs) + 1):
+            put(x, _wood(np.random.default_rng(24220 + i % 2), 0.6, 1.55 if i % 2 else 1.75, 0.10), i + 0.25, 0.30)
+        return x
+    return loop(wide(f, (24223, 24224)), 1.0)
+
+
+def shift103(secs=0.9):
+    """He is somewhere else now: a corner of paper, and one low note."""
+    n = int(SR * secs)
+    r = np.random.default_rng(24225)
+    x = np.zeros(n + SR)
+    m = int(0.045 * SR)
+    put(x, band(r.normal(size=m), 1800, 7800) * np.exp(-np.arange(m) / SR * 95), 0.02, 1.0), put(x, band(r.normal(size=m), 900, 5200) * np.exp(-np.arange(m) / SR * 60), 0.055, 0.55)
+    put(x, _felt103(37, 0.85, 1.0, 0.2), 0.02, 0.75), put(x, _felt103(44, 0.85, 0.7, 0.4), 0.025, 0.40)
+    return room(x[:n], 0.9, 4200, 0.24, 24226)[:n]
+
+
+def _slip103(r, force=1.0):
+    """A small slipper on boards."""
+    m = int(0.16 * SR)
+    u = np.arange(m) / SR
+    return force * (4.0 * band(r.normal(size=m), 70, 420) * np.exp(-u * 40) + 0.40 * band(r.normal(size=m), 1400, 5200) * np.exp(-u * 55) + 0.5 * _wood(r, 0.5, 0.75, 0.16)[:m])
+
+
+def pass103(secs=1.9):
+    """I walk past."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i in range(4):
+        r = np.random.default_rng(24230 + i)
+        put(x, _slip103(r, (0.6, 1.0, 1.0, 0.6)[i]), 0.06 + 0.44 * i, 1.0)
+    return inside(x[:n], 0.5, 3000, 0.30, 24231)[:n]
+
+
+def run103(secs=1.3):
+    """And back, much faster; the slippers slide the last bit."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i in range(6):
+        r = np.random.default_rng(24234 + i)
+        put(x, _slip103(r, 0.55 + 0.11 * i), 0.02 + 0.135 * i, 1.0)
+    r = np.random.default_rng(24241)
+    m = int(0.34 * SR)
+    u = np.arange(m) / m
+    put(x, band(r.normal(size=m), 700, 3800) * np.sin(PI * u) * (1 - u), 0.82, 0.8)
+    return inside(x[:n], 0.5, 3000, 0.30, 24242)[:n]
+
+
+def brush103(secs=2.5):
+    """Teeth, as quickly as possible."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24243)
+    p = np.sin(2 * PI * 4.6 * t)
+    v = np.abs(np.cos(2 * PI * 4.6 * t))
+    x = band(r.normal(size=n), 1800, 6800) * v * (0.75 + 0.25 * np.sign(p)) + 0.55 * band(r.normal(size=n), 500, 1500) * v * (p > 0) + 0.12 * _bubbles103(r, n)
+    return inside(x * np.minimum(1, t / 0.03) * np.clip((secs - t) / 0.05, 0, 1), 0.5, 5200, 0.30, 24244)[:n]
+
+
+def _bubbles103(r, n):
+    x = np.zeros(n)
+    for _ in range(int(26 * n / SR)):
+        put(x, _drop(int(r.integers(1 << 30)), r.uniform(900, 2200), 0.6), r.uniform(0, max(0.01, n / SR - 0.2)), r.uniform(0.3, 1.0))
+    return x
+
+
+def turn103(secs=1.9):
+    """The frame comes off its nail: wire, wood, the air it pushes; and then the nail again (at 1.45)."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24245)
+    x = np.zeros(n + SR)
+    put(x, _pluck(43, 0.9, 0.5) if False else modes([(196, 1, 7), (393, 0.6, 9), (592, 0.4, 13), (1180, 0.2, 22)], 0.9, 0.5, 0.3, 5), 0.03, 0.30)
+    put(x, _wood(r, 0.8, 0.9, 0.2), 0.04, 0.9)
+    e = np.exp(-((t - 0.72) / 0.26) ** 2)
+    x[:n] += 0.55 * band(r.normal(size=n), 200, 1300) * e
+    put(x, _creak(r, 0.4, 260), 0.40, 0.10)
+    put(x, _wood(r, 1.0, 0.75, 0.25), 1.45, 1.3), put(x, _thud(r, 0.6, 0.3), 1.45, 0.7), put(x, _wood(r, 0.5, 1.1, 0.2), 1.56, 0.6)
+    put(x, modes([(196, 1, 9), (393, 0.6, 12), (592, 0.4, 16)], 0.4, 0.4, 0.2, 6), 1.46, 0.18)
+    return inside(x[:n], 0.6, 3400, 0.30, 24246)[:n]
+
+
+def rattle103(secs=1.0):
+    """Behind the picture something is very busy, for half a second."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    r = np.random.default_rng(24247)
+    for i in range(9):
+        put(x, _wood(r, 0.9 - 0.06 * i, 1.0 + 0.2 * r.random(), 0.10), 0.02 + 0.043 * i + 0.006 * r.random(), 0.8)
+    put(x, _scrib103(r, 0.42, 16, 1.0, 900, 4200), 0.02, 0.8)
+    return inside(x[:n], 0.6, 3200, 0.28, 24248)[:n]
+
+
+def door103(secs=2.6):
+    """The front door stands open: it moves a little on its hinges, and the night comes in."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24249)
+    x = np.zeros(n + SR)
+    put(x, _hinge(r, 1.5, 180, 300, 1.0), 0.05, 0.55)
+    x[:n] += 0.60 * band(r.normal(size=n), 120, 700) * np.minimum(1, t / 0.5) * _gust(r, n, 0.4)
+    for i in range(int(secs / 0.21)):                           # one cricket
+        m = int(0.10 * SR)
+        u = np.arange(m) / SR
+        if i % 3 != 2:
+            put(x, np.sin(2 * PI * 4300 * u) * np.abs(np.sin(2 * PI * 34 * u)) * np.sin(PI * u / 0.10), 0.21 * i, 0.05)
+    return inside(x[:n], 0.7, 4200, 0.26, 24250)[:n]
+
+
+def _palm103(r, force=1.0):
+    """A hand as dry as paper, put down on wood."""
+    m = int(0.22 * SR)
+    u = np.arange(m) / SR
+    x = 3.6 * band(r.normal(size=m), 90, 560) * np.exp(-u * 48) + 0.9 * band(r.normal(size=m), 1200, 5600) * np.exp(-u * 70)
+    for j in range(5):                                          # the fingers, one after the other
+        k = int((0.012 + 0.011 * j) * SR)
+        x[k:] += 0.8 * band(r.normal(size=m), 1600, 7000)[:m - k] * np.exp(-u[:m - k] * 190)
+    return force * x
+
+
+def hands103(secs=1.8, every=0.155, seed=24252, bright=3600):
+    """Hand, hand, hand, over the floor and nearer."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i in range(9):
+        put(x, _palm103(np.random.default_rng(seed + i), 0.45 + 0.07 * i), 0.02 + every * i, 1.0)
+    return inside(x[:n], 0.6, bright, 0.30, seed + 20)[:n]
+
+
+def ceil103():
+    """The same, but above us: hollow, and a little dust."""
+    n = int(SR * 1.8)
+    y = hands103(1.8, 0.150, 24280, 2400)
+    x = np.zeros(n + SR)
+    for i in range(9):
+        put(x, _thud(np.random.default_rng(24290 + i), 0.4 + 0.06 * i, 0.25), 0.02 + 0.150 * i, 0.8)
+    z = inside(x[:n], 0.6, 1400, 0.35, 24299)[:n]
+    return y + z
+
+
+def clock103(secs=1.7):
+    """Two hours, quickly."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    a = 0.02
+    i = 0
+    while a < secs - 0.12:
+        put(x, _wood(np.random.default_rng(24220 + i % 2), 0.6, 1.55 if i % 2 else 1.75, 0.08), a, 0.8)
+        u = a / secs
+        a += 0.13 - 0.095 * np.sin(PI * min(1, u * 1.02)) ** 0.8 if 0 < u < 1 else 0.13
+        i += 1
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24302)
+    x[:n] += 0.30 * band(r.normal(size=n), 400, 2200) * np.sin(PI * np.clip(t / secs, 0, 1)) ** 2
+    return inside(x[:n], 0.5, 4200, 0.26, 24303)[:n]
+
+
+def pen103(secs=0.7):
+    """Out of my hair: a pencil."""
+    n = int(SR * secs)
+    r = np.random.default_rng(24304)
+    x = np.zeros(n + SR)
+    m = int(0.20 * SR)
+    u = np.arange(m) / m
+    put(x, band(r.normal(size=m), 1500, 6000) * np.sin(PI * u) ** 2, 0.02, 0.45), put(x, _wood(r, 0.6, 2.2, 0.10), 0.25, 0.8), put(x, modes([(1880, 1, 60), (3200, 0.5, 90)], 0.15, 0.5, 0.2, 8), 0.25, 0.25)
+    return inside(x[:n], 0.4, 5200, 0.22, 24305)[:n]
+
+
+def rub103(secs=2.2):
+    """The rubber, eight rows of it, and it squeaks at the end of each."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24306)
+    q = 1.68 / 8
+    u = (t / q) % 1.0
+    e = np.sin(PI * u) ** 0.6 * (t < 1.68)
+    x = band(r.normal(size=n), 500, 2600) * e + 0.5 * band(r.normal(size=n), 120, 500) * e
+    f = 620 + 260 * np.sin(PI * u) + 40 * np.floor(t / q) % 90
+    ph = 2 * PI * np.cumsum(f * (1 + 0.05 * band(r.normal(size=n), 20, 90))) / SR
+    x += 0.10 * (np.sin(ph) + 0.6 * np.sin(2 * ph)) * np.clip((u - 0.62) / 0.2, 0, 1) * np.clip((1 - u) / 0.1, 0, 1) * (t < 1.68)
+    return inside(x * np.minimum(1, t / 0.02), 0.4, 5200, 0.20, 24307)[:n]
+
+
+def blow103(secs=0.8):
+    """Off with the crumbs."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24308)
+    e = np.minimum(1, t / 0.05) * np.exp(-np.maximum(0, t - 0.10) * 9)
+    x = (band(r.normal(size=n), 500, 2400) + 0.5 * band(r.normal(size=n), 2600, 7800)) * e
+    return inside(x, 0.4, 5200, 0.18, 24309)[:n]
+
+
+def draw103(secs=2.2):
+    """Very fast, very badly: a dog."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    a = 0.02
+    for i, (d, q) in enumerate(((0.22, 5), (0.16, 7), (0.12, 11), (0.20, 13), (0.13, 9), (0.16, 6), (0.13, 9), (0.12, 12), (0.14, 6), (0.30, 17))):
+        r = np.random.default_rng(24310 + i)
+        put(x, _scrib103(r, d, q, 1.0), a, 1.0), put(x, _wood(r, 0.5, 1.9, 0.06), a, 0.30)
+        a += d + 0.018
+    return inside(x[:n], 0.4, 6200, 0.16, 24321)[:n]
+
+
+def rip103(secs=0.8):
+    """That was his coat."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24322)
+    x = np.zeros(n)
+    a = 0.02
+    while a < 0.42:
+        m = int(0.012 * SR)
+        put(x, band(r.normal(size=m + 400), 900, 7600)[:m] * np.exp(-np.arange(m) / SR * 260), a, 0.7 + 0.6 * r.random())
+        a += r.uniform(0.003, 0.010)
+    x += 0.45 * band(r.normal(size=n), 700, 5200) * np.exp(-((t - 0.24) / 0.15) ** 2)
+    return inside(x, 0.5, 5200, 0.22, 24323)[:n]
+
+
+def yap103(secs=0.9):
+    """He barks the way he is drawn."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for i, (a, k, d) in enumerate(((0.02, 62, 0.15), (0.24, 60, 0.17), (0.47, 64, 0.30))):
+        put(x, _kazoo103(k, d, 1.2, 31 + i, -7.0), a, 0.55), put(x, _scrib103(np.random.default_rng(24330 + i), d, 21, 1.0, 700, 5200), a, 0.60)
+    return inside(x[:n], 0.5, 5200, 0.22, 24334)[:n]
+
+
+def scrape103(secs=1.9):
+    """A pencil nose on window glass."""
+    n = int(SR * secs)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(24335)
+    f = 1150 + 420 * np.sin(2 * PI * 0.8 * t + 0.4) + 160 * np.sin(2 * PI * 2.7 * t)
+    ph = 2 * PI * np.cumsum(f * (1 + 0.03 * band(r.normal(size=n), 30, 120))) / SR
+    g = np.clip(band(r.normal(size=n), 1.0, 9.0) * 14 + 0.6, 0, 1)
+    x = 0.20 * (np.sin(ph) + 0.5 * np.sin(2.01 * ph)) * g + 0.9 * band(r.normal(size=n), 1800, 7000) * (0.25 + 0.75 * g)
+    x *= np.minimum(1, t / 0.02) * np.clip((secs - t) / 0.3, 0, 1)
+    y = np.zeros(n + SR)
+    y[:n] = x
+    put(y, modes([(690, 1, 16), (1320, 0.7, 22), (2210, 0.4, 30)], 0.6, 0.8, 0.4, 11), 0.02, 0.8), put(y, _thud(r, 0.7, 0.4), 0.02, 0.6)
+    return inside(y[:n], 0.6, 5200, 0.22, 24336)[:n]
+
+
+PICTURESET103 = dict(tune103=(tune103, 0.62), low103=(low103, 0.62), dog103=(dog103, 0.62), hall103=(hall103, 0.5), morn103=(morn103, 0.5), shift103=(shift103, 0.75), pass103=(pass103, 0.7), run103=(run103, 0.75),
+                     brush103=(brush103, 0.6), turn103=(turn103, 0.75), rattle103=(rattle103, 0.75), door103=(door103, 0.65), hands103=(hands103, 0.75), ceil103=(ceil103, 0.75), clock103=(clock103, 0.7), pen103=(pen103, 0.65),
+                     rub103=(rub103, 0.6), blow103=(blow103, 0.6), draw103=(draw103, 0.65), rip103=(rip103, 0.75), yap103=(yap103, 0.75), scrape103=(scrape103, 0.65))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**PICTURESET103, **GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():

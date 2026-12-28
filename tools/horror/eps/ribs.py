@@ -712,8 +712,8 @@ def movers(st):
     g = st.got
     ok = lambda L: [o for o in L if o.type in ("MESH", "CURVE")]    # noqa: E731
     fam = lambda q: ok(M.fam(q))    # noqa: E731
-    return dict(me=ok(g["me"].objs()), him=ok(g["him"].objs()), eat=ok(g["eat"].objs()), mom=ok(BE.objs_(g["mom"])), pup=ok(g["pup"].objs()) if hasattr(g["pup"], "objs") else fam(g["pup"].root), u1=ok(g["g1"].o), u2=ok(g["g2"].o),
-                fork=fam(g["kit"].fork), arm=fam(g["arm"].h.root) + [g["arm"].o], shard=ok([g["shard"]])), ("fill", "gm_peas", "gm_on3", "gm_cloth", "gm_night", "gib", "gm_bpl", "gm_grass", "gm_tuft", "gm_pics", "sa_glint")
+    return dict(me=ok(g["me"].objs()), him=ok(g["him"].objs()), eat=ok(g["eat"].objs()), mom=ok(BE.objs_(g["mom"])), pup=ok(g["pup"].objs()) if hasattr(g["pup"], "objs") else fam(g["pup"].root), u1=ok(g["g1"].obs), u2=ok(g["g2"].obs),
+                fork=fam(g["kit"].fork), arm=fam(g["arm"].h.root) + [g["arm"].o], shard=fam(g["shard"])), ("fill", "gm_peas", "gm_on3", "gm_cloth", "gm_night", "gib", "gm_bpl", "gm_grass", "gm_tuft", "gm_pics", "sa_glint")
 
 CAPS = []
 RIDE = []

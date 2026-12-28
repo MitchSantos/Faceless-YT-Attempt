@@ -115,7 +115,10 @@ def mats():
     n, g, met = D.mat, Q.gloss, BI._metal
     for q in STATES:
         m["mz_p_" + q] = SV.picture("mz_p_" + q, f"mezzo_{q}.jpg", "uv", 1.0, 0.82, False, 0.0)
-    m["mz_hand"] = SV.picture("mz_hand", "mezzo_hand.png", "uv", 1.0, 0.9, True, 0.0)
+    m["mz_hand"], m["mz_handp"] = SV.picture("mz_hand", "mezzo_hand.png", "uv", 1.0, 0.9, True, 0.0), SV.picture("mz_handp", "mezzo_hand.png", "uv", 1.0, 0.9, True, 0.0)
+    b = m["mz_handp"].node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+    m["mz_handp"].node_tree.links.remove(b.links[0])
+    b.default_value = (0.42, 0.43, 0.44, 1)
     m["mz_wall"] = paperwall("mz_wall", (0.020, 0.062, 0.050), (0.300, 0.330, 0.310), (0.060, 0.130, 0.100))
     m["mz_wood"], m["mz_wood2"] = n("mz_wood", (0.480, 0.470, 0.450), 0.55, (0.430, 0.420, 0.400), 9, 0.05), n("mz_wood2", (0.400, 0.390, 0.372), 0.55, (0.350, 0.340, 0.325), 9, 0.05)
     m["mz_floor"], m["mz_ceil"] = BC.boards("mz_floor", (0.150, 0.056, 0.030), (0.090, 0.032, 0.017)), n("mz_ceil", (0.420, 0.415, 0.405), 0.95, (0.380, 0.375, 0.365), 3, 0.1)
@@ -309,21 +312,71 @@ class Pencil:
 
 
 class Marks:
-    """The prints of long gray fingers, one after the other. set([(matrix, size)...]): each hand lies in the plane of its matrix, fingers to +Y."""
+    """The prints of long fingers, one after the other. set([(matrix, size)...], "ink" or "pale"): each hand lies in the plane of its matrix, fingers to +Y."""
 
-    def __init__(self, m, n=12):
-        self.q = []
-        for i in range(n):
-            s = -1 if i % 2 else 1
-            o = BL.sheet(f"mz_mark{i}", [[(-0.5 * s, -0.625, 0), (0.5 * s, -0.625, 0)], [(-0.5 * s, 0.625, 0), (0.5 * s, 0.625, 0)]], [[(0, 0), (1, 0)], [(0, 1), (1, 1)]], m["mz_hand"], None)
-            o.visible_shadow = False
-            self.q.append(o)
-        self.o = self.q
+    def __init__(self, m, n=10):
+        self.q = {}
+        for key, mt in (("ink", m["mz_hand"]), ("pale", m["mz_handp"])):
+            L = self.q[key] = []
+            for i in range(n):
+                s = -1 if i % 2 else 1
+                o = BL.sheet(f"mz_mark_{key}{i}", [[(-0.5 * s, -0.625, 0), (0.5 * s, -0.625, 0)], [(-0.5 * s, 0.625, 0), (0.5 * s, 0.625, 0)]], [[(0, 0), (1, 0)], [(0, 1), (1, 1)]], mt, None)
+                o.visible_shadow = False
+                L.append(o)
+        self.o = self.q["ink"] + self.q["pale"]
         self.set()
 
-    def set(self, L=()):
-        for i, o in enumerate(self.q):
-            o.matrix_world = L[i][0] @ Matrix.Scale(L[i][1], 4) if i < len(L) else FAR
+    def set(self, L=(), key="ink"):
+        for k, q in self.q.items():
+            for i, o in enumerate(q):
+                o.matrix_world = L[i][0] @ Matrix.Scale(L[i][1], 4) if k == key and i < len(L) else FAR
+
+
+class Wipe:
+    """What the rubber leaves behind, row by row over the place where he kneels. set(matrix of the picture, how far); where(k): the rubber on the paper."""
+    U0, U1, V0, V1, NX, NY = 0.322, 0.482, 0.442, 0.628, 14, 8
+
+    def __init__(self, m):
+        g = np.random.default_rng(3)
+        self.v, uv, fs = [], [], []
+        du, dv = (self.U1 - self.U0) / self.NX, (self.V1 - self.V0) / self.NY
+        for j in range(self.NY):
+            for i in range(self.NX):
+                i_ = i if j % 2 == 0 else self.NX - 1 - i
+                a, b = self.U0 + i_ * du, self.V0 + j * dv
+                c = [(a - g.uniform(0, 0.4) * du, b - g.uniform(0, 0.15) * dv), (a + (1 + g.uniform(0, 0.4)) * du, b - g.uniform(0, 0.15) * dv), (a + (1 + g.uniform(0, 0.4)) * du, b + (1 + g.uniform(0, 0.15)) * dv), (a - g.uniform(0, 0.4) * du, b + (1 + g.uniform(0, 0.15)) * dv)]
+                k = len(self.v)
+                self.v += [tuple(on_paper(x, y, 0.0006 + 0.000004 * len(fs))) for x, y in c]
+                uv += [(x, 1 - y / 1.25) for x, y in c]
+                fs.append((k, k + 1, k + 2, k + 3))
+        self.v = np.array(self.v)
+        me = bpy.data.meshes.new("mz_wipe")
+        me.from_pydata([tuple(q) for q in self.v], [], fs)
+        L = me.uv_layers.new(name="UVMap")
+        for q in me.loops:
+            L.data[q.index].uv = uv[q.vertex_index]
+        me.materials.append(m["mz_p_smudge"])
+        self.o = bpy.data.objects.new("mz_wipe", me)
+        bpy.context.scene.collection.objects.link(self.o)
+        self.o.visible_shadow = False                           # the strokes lie on top of each other
+        self.n = None
+        self.set()
+
+    def where(self, k):
+        r = min(self.NY - 1e-6, max(0.0, k) * self.NY)
+        j, x = int(r), r % 1.0
+        x = x if j % 2 == 0 else 1 - x
+        return self.U0 + (self.U1 - self.U0) * x, self.V0 + (self.V1 - self.V0) * (j + 0.5) / self.NY
+
+    def set(self, M=None, k=0.0):
+        self.o.matrix_world = FAR if M is None else M
+        n = int(max(0.0, min(1.0, k)) * self.NX * self.NY)
+        if n != self.n:
+            self.n = n
+            v = self.v.copy()
+            v[4 * n:] = v[0]
+            self.o.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
+            self.o.data.update()
 
 
 # ---------------------------------------------------------------- the hall
@@ -384,7 +437,7 @@ class Room:
         for z in (z0 + 0.026, zc, z1 - 0.024):
             bx("mz_wsh", (RX0 - 0.0803, yc, z), (0.041, y1 - y0, 0.048), m["mz_wood"], e, 0.003)
         bx("mz_wsm", (RX0 - 0.0805, yc, zc), (0.030, 0.020, z1 - z0), m["mz_wood"], e, 0.002)
-        self.gl = bx("mz_glass", (RX0 - 0.083, yc, zc), (0.004, y1 - y0 - 0.06, z1 - z0 - 0.06), _pane("mz_pane", 0.35), e, 0.0)
+        self.gl = bx("mz_glass", (RX0 - 0.083, yc, zc), (0.004, y1 - y0 - 0.06, z1 - z0 - 0.06), _pane("mz_pane", 0.04), e, 0.0)
         self.gl.visible_shadow = False
         # the bathroom door stands open, there is light in there
         x0, x1, h = BATH
@@ -432,8 +485,8 @@ class Room:
         st_ = self.stool = H.empty("mz_stool", e, (0, -1.02, 0))
         lathe("mz_sts", [(0.0001, 0.352), (0.150, 0.350), (0.165, 0.340), (0.166, 0.322), (0.150, 0.314), (0.0001, 0.312)], m["mz_waln"], st_, (0, 0, 0), 44)
         E.tubes("mz_stl", [[V3((0.10 * C(a), 0.10 * S(a), 0.318)), V3((0.155 * C(a), 0.155 * S(a), 0.0))] for a in (PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4)], 0.0125, m["mz_wal"], st_, 12)
-        o = Q.plane("mz_rg", -0.80, 0.80, -0.55, 0.55, 0.006, m["mz_rug"], 2, 2, e, True)
-        o.location, o.scale = (0.05, -1.35, 0.0), (1.0, 1.0, 1.0)
+        o = Q.plane("mz_rg", 0.62 - 0.80, 0.62 + 0.80, 0.30 - 0.55, 0.30 + 0.55, 0.006, m["mz_rug"], 2, 2, e, True)
+        o.location = (0.05 - 0.62, -1.35 - 0.30, 0.0)
         self.sto = [o for o in fam(st_) if o.type != "EMPTY"]
         self.obs = [o for o in fam(e) if o.type in ("MESH", "CURVE", "FONT")]
         self.v = None
@@ -444,7 +497,7 @@ class Room:
             show(self.obs, on)
             self.v = on
         show(self.sto, on and stool)
-        self.lt.data.energy, self.m["_shade"].default_value = (8.5 * lamp, 0.25 + 1.9 * lamp) if on else (0.0, 0.0)
+        self.lt.data.energy, self.m["_shade"].default_value = (24.0 * lamp, 0.12 + 1.0 * lamp) if on else (0.0, 0.0)
         self.lb.data.energy = 26.0 * bath if on else 0.0
         self.dor.rotation_euler.z = door
         self.go(hour)
@@ -505,21 +558,32 @@ class Yard:
         W.scatter("mz_tf", D.tuft(rng, m["mz_blade"], 9, 0.15, 0.55), sp).parent = e
         for i, (w_, x) in enumerate(((1.30, -1.94), (1.70, -2.16))):     # two steps
             bx("mz_st", (x, -0.95, -0.075 - 0.10 * i - 0.05), (0.42, w_, 0.10 + 0.10 * (1 - i)), m["mz_step"], e, 0.012)
-        # the tree
-        t = bpy.data.objects.new("mz_tree", RA.oak(random.Random(12), dict(m, bark=m["mz_bark"], leaf=m["mz_leaf"], oleaf=m["mz_leaf"], bark_=m["mz_bark"], leaf_=m["mz_leaf"]), 4.6, 2.7, 6800))
+        # the tree: the same round crown as in the picture
+        b = MA.bush(random.Random(7), dict(leaf=m["mz_hedge"]), 1500, (0.62, 0.52, 0.62))
+        lf = b.copy()
+        lf.materials.clear(), lf.materials.append(m["mz_leaf"])
+        t = bpy.data.objects.new("mz_tree", RA.oak(random.Random(12), dict(m, bark=m["mz_bark"], leafx=m["mz_leaf"]), 4.2, 2.3, 40))
         bpy.context.scene.collection.objects.link(t)
         t.parent, t.location = e, TREE
-        V_ = t.data.vertices
-        tm = np.array([tuple(V_[i].co) for i in range(len(V_) - 6800 * 4, len(V_), 4)]) + np.array(TREE)
-        low = [p for p in tm if p[2] > 1.4]
-        rng.shuffle(low)
-        me = MA_ball(0.042, m["mz_apple"])
-        D.merged("mz_app", me, [(p[0], p[1], p[2] - 0.10, rng.uniform(0.85, 1.2), 0, 0) for p in low[:70]]).parent = e
+        q = random.Random(5)
+        cr, core, ap = [], [], []
+        for i in range(34):
+            a, h = 2 * PI * (i * 0.618 % 1), -1 + 2 * (i + 0.5) / 34
+            r_ = math.sqrt(1 - h * h)
+            c = (TREE.x + 1.70 * r_ * C(a), TREE.y + 1.70 * r_ * S(a), TREE.z + 3.05 + 1.05 * h)
+            k = q.uniform(1.05, 1.40)
+            cr.append((*c, k, q.uniform(0, 6.28))), core.append((TREE.x + 1.35 * r_ * C(a), TREE.y + 1.35 * r_ * S(a), TREE.z + 3.05 + 0.80 * h, 1.15, 0, 0))
+            if h < 0.5:
+                for _ in range(3):
+                    u, v = q.uniform(-0.5, 0.5), q.uniform(-0.45, 0.35)
+                    ap.append((TREE.x + (1.70 * r_ + 0.60) * C(a + u * 0.6), TREE.y + (1.70 * r_ + 0.60) * S(a + u * 0.6), c[2] + v - 0.10, q.uniform(0.85, 1.2), 0, 0))
+        W.scatter("mz_crown", lf, cr).parent = e
+        D.merged("mz_core", MA_ball(0.55, m["mz_hedged"]), core).parent = e
+        me = MA_ball(0.048, m["mz_apple"])
+        D.merged("mz_app", me, ap).parent = e
         D.merged("mz_app2", me, [(TREE.x + rng.uniform(-1.8, 1.8), TREE.y + rng.uniform(-1.8, 1.8), GZ + 0.06, rng.uniform(0.85, 1.1), 0, 0) for _ in range(9)]).parent = e
         # the hedge, the gate
         gy0, gy1 = GATE.y - 0.62, GATE.y + 0.62
-        b = MA.bush(random.Random(7), m["mz_hedge"], 1500, (0.62, 0.52, 0.62))
-        b = b.data if hasattr(b, "data") else b
         sp = []
         for y0, y1 in ((-13.0, gy0 - 0.15), (gy1 + 0.15, 13.0)):
             bx("mz_hg", (GATE.x, (y0 + y1) / 2, GZ + 0.48), (0.55, y1 - y0, 0.96), m["mz_hedged"], e, 0.10)
@@ -540,9 +604,10 @@ class Yard:
             bx("mz_gk", (0.024, -0.05 - 0.134 * i, 0.60), (0.020, 0.065, 1.08), m["mz_white"], g, 0.004)
         # the road and what is behind it
         bx("mz_rd", (-17.8, 0, GZ - 0.06), (6.2, 60, 0.08), m["mz_road"], e, 0.0), bx("mz_far", (-60, 0, GZ - 0.35), (79, 160, 0.5), m["mz_far"], e, 0.0)
-        b2 = MA.bush(random.Random(11), m["mz_far"], 1400, (2.6, 2.6, 2.4))
-        b2 = b2.data if hasattr(b2, "data") else b2
-        sp = [(-26 - 9 * rng.random(), -34 + 2.3 * i + rng.uniform(-0.8, 0.8), 1.2 + rng.uniform(0, 1.5), rng.uniform(0.9, 1.7), rng.uniform(0, 6.28)) for i in range(31)]
+        b2 = b.copy()
+        b2.materials.clear(), b2.materials.append(m["mz_far"])
+        sp = [(-27 - 9 * rng.random(), -36 + 1.5 * i + rng.uniform(-0.8, 0.8), 1.3 + rng.uniform(0, 1.9), rng.uniform(4.2, 6.6), rng.uniform(0, 6.28)) for i in range(50)]
+        D.merged("mz_trc", MA_ball(0.5, m["mz_far"]), [(x, y, z, 0.95 * k, 0, 0) for x, y, z, k, _ in sp]).parent = e
         W.scatter("mz_trs", b2, sp).parent = e
         self.obs = [o for o in fam(e) if o.type in ("MESH", "CURVE")]
         self.v = None
@@ -569,6 +634,8 @@ def me_(m):
     lathe("mzk_nb", [(0.060, 1.298), (0.070, 1.302), (0.072, 1.318), (0.062, 1.324)], m["mz_pyjd"], p.g.root, (0, 0.002, 0), 48, False)
     for i in range(4):
         SA.BY_ball("mzk_bt", 0.0085, m["mz_btn"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
+    import ginkgo as GK
+    GK.cuffs(p, m, "mz_pyjd")
     SK.benchlegs(p, m, "mz_pyj")
     # toothpaste
     f = p.foam = []
@@ -585,6 +652,7 @@ def me_(m):
     p.pen = Pencil(m, "mzk_pen")
     p.pen.e.parent = p.h.head
     p.pen.e.matrix_parent_inverse = Matrix.Identity(4)
+    p.pen.e.matrix_basis = tr((-0.093, -0.062, 0.030)) @ V3((-0.10, 1.0, 0.10)).to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Scale(1.25, 4)
     return p
 
 

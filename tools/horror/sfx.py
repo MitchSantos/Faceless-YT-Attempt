@@ -164,6 +164,7 @@ SFX = {
     "rail_hands": ("Cold wet bare hands slapping down one after another onto the wooden edge of a small boat and gripping it, water dripping, wood creaking, close, night, no music, no voices", 5.0, 0.7),
     "boat_fill": ("A small wooden boat filling with water and going under: water rushing in over the side, wood groaning, then deep bubbles, night, no music, no voices", 5.0, 0.7),
     "baby_woods": ("One newborn baby crying alone outdoors in a dark forest at night, about thirty metres away: thin tired cries with short breaths between them, soft echo from the trees, no other voices, no music", 6.0, 0.7),
+    "girl_sneeze": ("A small girl sneezes once, close to the microphone in a quiet room: two quick little breaths in, then one big sudden ah-CHOO, no words, no music", 2.2, 0.7),
     "cliff_sneeze": ("One grown man sneezes once, loud and sudden: a short sharp breath in, then a big dusty ah-CHOO that echoes off the walls of a deep dry canyon at night, no words, no music", 3.0, 0.7),
     "dad_snore": ("A grown man snoring softly in deep sleep with his mouth wide open, slow and even: long rattling breath in, soft puff out, four breaths, close, quiet small room at night, no words, no music", 8.0, 0.7),
     "scream84raw": ("One young woman on an empty mountain top gets a huge fright: a sharp gasp, then one short high startled scream, comic rather than terrified, open air, close, no words, no music", 2.2, 0.7),
