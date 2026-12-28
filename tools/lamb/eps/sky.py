@@ -82,12 +82,12 @@ EP = dict(
         *place("m:l1-0.12", "hill", "pet"), *hill("m:l1-0.12"), *who("m:l1-0.12", "pet", 0.0, 0.0, 0.15, s=1.10, **UP), ("m:l1+0.1", "pet", dict(armL=(-2.35, -0.15)), 0.3),
         *place("m:l2+1.05", "hill", "tho"), *hill("m:l2+1.05"), *who("m:l2+1.05", "tho", 0.0, 0.0, -0.15, s=1.10, **UP), ("m:l2+1.4", "tho", dict(head=(-0.42, 0.14, 0)), 0.4), ("m:l2+2.0", "tho", dict(head=(-0.42, -0.14, 0)), 0.4),
         # two men in white, standing right next to them
-        *place("b5-0.10", "hill", "pet", "mar", "jon", "tho"), *hill("b5-0.10"), *friends("b5-0.10", 0.0, 0.0, 0.62, **UP), *who("m:white+0.0", "a1", -0.92, -0.15, 0.55), *who("m:white+0.0", "a2", 0.92, -0.15, -0.55), ("m:white+0.9", "a1", dict(head=(-0.38, 0, 0)), 0.4), ("m:white+1.1", "a2", dict(head=(-0.38, 0, 0)), 0.4), ("m:why-0.5", "a1", dict(head=(0, 0, 0)), 0.3), ("m:why-0.05", "a1", dict(armL=(-1.3, 0.2)), 0.3), ("m:why+0.5", "pet", dict(head=(0, 0, 0), face=-0.75), 0.25), ("m:why+0.6", "mar", dict(head=(0, 0, 0), face=-0.75), 0.25), ("m:why+0.8", "jon", dict(head=(0, 0, 0), face=0.6), 0.25), ("m:why+0.9", "tho", dict(head=(0, 0, 0), face=0.75), 0.25),
+        *place("b5-0.10", "hill", "pet", "mar", "jon", "tho"), *hill("b5-0.10"), *friends("b5-0.10", 0.0, 0.0, 0.86, **UP), *who("m:white+0.0", "a1", -1.14, -0.15, 0.55), *who("m:white+0.0", "a2", 1.14, -0.15, -0.55), ("m:white+0.9", "a1", dict(head=(-0.38, 0, 0)), 0.4), ("m:white+1.1", "a2", dict(head=(-0.38, 0, 0)), 0.4), ("m:why-0.5", "a1", dict(head=(0, 0, 0)), 0.3), ("m:why-0.05", "a1", dict(armL=(-1.3, 0.2)), 0.3), ("m:why+0.5", "pet", dict(head=(0, 0, 0), face=-0.75), 0.25), ("m:why+0.6", "mar", dict(head=(0, 0, 0), face=-0.75), 0.25), ("m:why+0.8", "jon", dict(head=(0, 0, 0), face=0.6), 0.25), ("m:why+0.9", "tho", dict(head=(0, 0, 0), face=0.75), 0.25),
         # he's coming back
         *place("b6-0.10", "hill", "a1", "a2", things=("cl1",)), *hill("b6-0.10"), *thing("b6-0.10", "cl1", 0.0, 2.6, 0.0, 0.8, 2.45), *who("b6-0.10", "a1", -0.40, 0.0, 0.2, joy=0.6), *who("b6-0.10", "a2", 0.42, 0.10, -0.2, joy=0.6), ("m:back+0.0", "a1", dict(armL=(-2.6, 0.15), head=(-0.15, 0, 0)), 0.35), ("m:same+0.0", "a2", dict(armR=(-2.6, 0.15), head=(-0.15, 0, 0)), 0.35),
         # so they went back down, and they told people, and those people told people
         *place("b7-0.10", "hill", "pet", "mar", "jon", "tho"), *hill("b7-0.10"), *[k for i, (n, x, y) in enumerate((("pet", 0.10, 0.0), ("mar", -0.45, 0.25), ("jon", -0.95, 0.0), ("tho", -1.45, 0.25))) for k in who("b7-0.10", n, x - 0.4, y, PI2 - 0.35, joy=0.8) + [("b7-0.05", n, dict(x=x + 0.9), 2.4)]],
-        *place("m:told-0.12", "town", "pet", "w1", "w2"), *town("m:told-0.12"), *who("m:told-0.12", "pet", -0.66, 0.0, PI2 - 0.55, arms=(-1.2, 0.5), joy=0.8), *who("m:told-0.12", "w1", 0.05, 0.10, -PI2 + 0.55), *who("m:told-0.12", "w2", 0.75, 0.10, 0.0), ("m:those-0.1", "w1", dict(face=PI2 - 0.55, arms=(-1.2, 0.5), joy=0.8), 0.3), ("m:those+0.1", "w2", dict(face=-PI2 + 0.6), 0.3), ("m:those+0.9", "w2", dict(joy=0.8, arms=(-0.8, 0.5)), 0.3),
+        *place("m:told-0.12", "town", "pet", "w1", "w2"), *town("m:told-0.12"), *who("m:told-0.12", "pet", -0.66, 0.0, PI2 - 0.55, arms=(-1.2, 0.5), joy=0.8), *who("m:told-0.12", "w1", 0.05, 0.10, -PI2 + 0.55), *who("m:told-0.12", "w2", 0.82, 0.10, 0.0), ("m:those-0.1", "w1", dict(face=PI2 - 0.55, arms=(-1.1, 0.35), joy=0.8), 0.3), ("m:those+0.1", "w2", dict(face=-PI2 + 0.6), 0.3), ("m:those+0.9", "w2", dict(joy=0.8, arms=(-0.8, 0.5)), 0.3),
         *place("m:you-0.12", "town", "w2", "c1"), *town("m:you-0.12"), *who("m:you-0.12", "w2", -0.36, 0.10, PI2 - 0.55, head=(0.2, 0, 0), arms=(-1.1, 0.4), joy=0.8), *who("m:you-0.12", "c1", 0.36, 0.0, -PI2 + 0.55, head=(-0.12, 0, 0)), ("m:you+0.7", "c1", dict(face=0.0, head=(0, 0, 0), joy=1.0, armL=(-1.55, 0.25)), 0.3),
         # so who told you?
         *place("b8-0.10", "town", "pip"), *town("b8-0.10"), *pip("b8-0.10", 0.0, -0.30, 0.6, s=0.75), ("m:who-0.1", "pip", dict(face=0.0), 0.25), *hop("m:who+0.3", "pip", 2, 0.10, 0.16),
@@ -101,7 +101,7 @@ EP = dict(
         ("m:l1-0.12", (0.0, 0.1, 1.16), -90, 4, 5.2, 45, 0.05),
         ("m:l2+1.05", (0.0, 0.0, 1.00), -90, 2, 3.3, 45, 0.04),
         ("b5-0.10", (0.0, 0.0, 1.06), -90, 2, 2.8, 45, 0.04),
-        ("b6-0.10", (0.0, 0.1, 0.96), -90, 6, 5.8, 45, 0.05),
+        ("b6-0.10", (0.0, 0.1, 0.98), -90, 6, 6.4, 45, 0.05),
         ("b7-0.10", (0.0, 0.1, 1.20), -90, 4, 4.8, 45, 0.05),
         ("m:told-0.12", (0.0, 0.1, 0.92), -90, 7, 5.0, 45, 0.05),
         ("m:you-0.12", (0.05, 0.1, 0.92), -90, 6, 4.6, 45, 0.05),

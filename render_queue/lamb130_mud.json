@@ -1,0 +1,12 @@
+{
+ "script": "../lamb/eps/mud",
+ "overlay": "../lamb/eps/mud",
+ "frames": 1705,
+ "end": 71.03,
+ "res": "720x1280",
+ "samples": 16,
+ "chunks": 18,
+ "out": "littlelamb_130_mud.mp4",
+ "music": "assets/lamb/mud_music.mp3",
+ "rev": 1
+}

@@ -81,7 +81,7 @@ EP = dict(
         # the first one
         *place("b7-0.10", "farm", "s1", things=("bkt",)), *farm("b7-0.10"), *who("b7-0.10", "s1", 0.0, 0.0, 0.0, s=1.05, joy=0.9, arms=(-1.05, -0.05)), *held("b7-0.10", "bkt", "s1.L", -0.16, -0.10, -0.08, 0.95), ("m:noone+0.3", "s1", dict(z=0.05), 0.12), ("m:noone+0.45", "s1", dict(z=0.0), 0.12),
         # it wasn't too late
-        *place("b8-0.10", "farm", "s1", "dad", things=("bkt",)), *farm("b8-0.10"), *who("b8-0.10", "s1", -0.25, 0.0, 0.75, joy=1.0), *who("b8-0.10", "dad", 1.25, 0.05, -PI2 + 0.3, joy=1.0, arms="open"), *thing("b8-0.10", "bkt", -0.55, -0.35, 0.0, 1.0), ("b8-0.05", "dad", dict(x=0.28), 1.1), ("m:mind+0.0", "dad", dict(arms="hug"), 0.35), ("m:mind+0.0", "s1", dict(arms="hug", face=PI2 - 0.25, eyes=1.0), 0.35),
+        *place("b8-0.10", "farm", "s1", "dad", things=("bkt",)), *farm("b8-0.10"), *who("b8-0.10", "s1", -0.25, 0.0, 0.75, joy=1.0), *who("b8-0.10", "dad", 1.25, 0.05, -PI2 + 0.3, joy=1.0, arms="open"), *thing("b8-0.10", "bkt", -0.55, -0.35, 0.0, 1.0), ("b8-0.05", "dad", dict(x=0.33), 1.1), ("m:mind+0.0", "dad", dict(arms="hug"), 0.35), ("m:mind+0.0", "s1", dict(arms="hug", face=PI2 - 0.25, eyes=1.0), 0.35),
         # what did you say no to?
         *place("b9-0.10", "farm", "pip", things=("bkt2",)), *farm("b9-0.10"), *thing("b9-0.10", "bkt2", 0.42, -0.10, 0.4, 0.9), *pip("b9-0.10", -0.10, -0.30, -0.9, s=0.72), ("m:you+0.4", "pip", dict(face=0.0), 0.35), ("m:still-0.1", "pip", dict(face=0.9), 0.3), ("m:still+0.9", "pip", dict(face=0.0), 0.3), *nod("m:still+1.3", "pip", 3),
     ],

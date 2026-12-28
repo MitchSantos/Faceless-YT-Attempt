@@ -71,20 +71,20 @@ EP = dict(
     ),
     keys=[
         # five sisters stood up
-        *place("0", "camp", *SIS), *camp("0"), *sis("0", 0.0, 0.0, kneel=0.75), *[k for i, n in enumerate(SIS) for k in [(f"{0.10 + 0.16 * i:.2f}", n, dict(kneel=0.0), 0.35)]], ("m:said-0.05", "s3", dict(y=-0.25), 0.4), ("m:fair-0.05", "s3", dict(armL=(-1.6, 0.45)), 0.25), *[(f"m:fair+{0.05 + 0.05 * i:.2f}", n, dict(arms="hips"), 0.3) for i, n in enumerate(("s1", "s2", "s4", "s5"))], *nod("m:fair+0.3", "s2", 3), *nod("m:fair+0.35", "s4", 3),
+        *place("0", "camp", *SIS), *camp("0"), *sis("0", 0.0, 0.0, kneel=0.75), *[k for i, n in enumerate(SIS) for k in [(f"{0.10 + 0.16 * i:.2f}", n, dict(kneel=0.0), 0.35)]], ("m:said-0.05", "s3", dict(y=-0.25), 0.4), ("m:fair-0.05", "s3", dict(armL=(-1.6, 0.45)), 0.25), ("m:fair+0.05", "s1", dict(armL="hips"), 0.3), ("m:fair+0.10", "s5", dict(armR="hips"), 0.3), *nod("m:fair+0.3", "s2", 3), *nod("m:fair+0.35", "s4", 3),
         # their names
-        *place("b1-0.10", "camp", *SIS), *camp("b1-0.10"), *sis("b1-0.10"), *[k for a, n in (("names", "s1"), ("noah", "s2"), ("hog", "s3"), ("mil", "s4"), ("tir", "s5")) for k in [(f"m:{a}-0.05", n, dict(armL=(-2.7, 0.3), z=0.08, joy=0.8), 0.18), (f"m:{a}+0.16", n, dict(z=0.0), 0.14), (f"m:{a}+0.70", n, dict(armL=(0.1, 0.16)), 0.25)]],
+        *place("b1-0.10", "camp", *SIS), *camp("b1-0.10"), *sis("b1-0.10"), *[k for a, n in (("names", "s1"), ("noah", "s2"), ("hog", "s3"), ("mil", "s4"), ("tir", "s5")) for k in [(f"m:{a}-0.05", n, dict(armL=(-2.85, 0.02), z=0.08, joy=0.8), 0.18), (f"m:{a}+0.16", n, dict(z=0.0), 0.14), (f"m:{a}+0.70", n, dict(armL=(0.1, 0.16)), 0.25)]],
         *place("m:yes-0.12", "camp", "s2"), *camp("m:yes-0.12"), *who("m:yes-0.12", "s2", 0.0, 0.0, 0.0, s=1.05), *nod("m:yes+0.0", "s2", 3), ("m:girl-0.6", "s2", dict(arms="hips", head=(0, 0.14, 0), joy=0.6), 0.3),
         # the land went to the sons
         *place("b2-0.10", "camp", *SIS), *camp("b2-0.10"), *sis("b2-0.10", sad=1.0, head=(0.28, 0, 0)), ("b2+0.8", "s3", dict(arms="pray"), 0.4),
         *place("m:soon-0.12", "camp", "m1", "m2", things=("pl1", "pl2", "pl3")), *camp("m:soon-0.12"), *thing("m:soon-0.12", "pl1", -0.60, 0.10, 0.0, 1.05), *thing("m:soon-0.12", "pl2", 0.60, 0.10, 0.0, 1.05), *thing("m:soon-0.12", "pl3", 0.0, 1.15, 0.0, 1.05), *who("m:soon-0.12", "m1", -0.60, 0.15, 0.2, z=0.03, joy=0.6), *who("m:soon-0.12", "m2", 0.60, 0.15, -0.2, z=0.03, joy=0.6), ("m:sons-0.05", "m1", dict(arms=(-2.5, 0.4), joy=1.0), 0.3), ("m:sons+0.1", "m2", dict(arms=(-2.5, 0.4), joy=1.0), 0.3),
-        *place("m:didnt-0.12", "camp", *SIS), *camp("m:didnt-0.12"), *sis("m:didnt-0.12", sad=0.7), *[(f"m:didnt+{0.1 + 0.08 * i:.2f}", n, dict(arms=(-0.75, 0.75)), 0.3) for i, n in enumerate(("s1", "s3", "s5"))], ("m:didnt+0.4", "s2", dict(head=(0, 0, 0.4)), 0.3), ("m:didnt+0.4", "s4", dict(head=(0, 0, -0.4)), 0.3),
+        *place("m:didnt-0.12", "camp", *SIS), *camp("m:didnt-0.12"), *sis("m:didnt-0.12", sad=0.7), *[(f"m:didnt+{0.1 + 0.08 * i:.2f}", n, dict(arms=(-0.95, 0.10)), 0.3) for i, n in enumerate(("s1", "s3", "s5"))], ("m:didnt+0.4", "s2", dict(head=(0, 0, 0.4)), 0.3), ("m:didnt+0.4", "s4", dict(head=(0, 0, -0.4)), 0.3),
         # so they would get nothing
         *place("b3-0.10", "camp", "s3", "s1", "s5", things=("pl1",)), *camp("b3-0.10"), *who("b3-0.10", "s3", 0.0, 0.62, 0.0, sad=1.0, head=(0.35, 0, 0)), *who("b3-0.10", "s1", -0.66, 0.40, 0.35, sad=1.0, head=(0.3, 0, 0.1)), *who("b3-0.10", "s5", 0.66, 0.40, -0.35, sad=1.0, head=(0.3, 0, -0.1)), *thing("b3-0.10", "pl1", 0.0, -0.35, 0.0, 1.1), ("b3+0.45", "pl1", dict(s=0.0), 0.35),
         # they didn't whisper about it
         *place("b4-0.10", "camp", *SIS), *camp("b4-0.10"), *sis("b4-0.10", -0.9, 0.0, PI2 - 0.5), *[(f"b4-0.05", n, dict(x=0.35 + x), 3.0) for n, (x, y, f) in zip(SIS, POS)],
         *place("m:went-0.12", "camp", "mos", things=("stfM",)), *camp("m:went-0.12"), *mos("m:went-0.12", 0.0, 0.0, 0.0), *who("m:priest-0.05", "prs", -0.62, 0.35, 0.25), *who("m:leaders-0.05", "l1", 0.60, 0.35, -0.2), *who("m:leaders+0.25", "l2", 0.98, 0.70, -0.3),
-        *place("m:watching-0.12", "camp", *SIS, "mos", "prs", things=("folk", "stfM")), *camp("m:watching-0.12"), *thing("m:watching-0.12", "folk", 0.0, 2.1), *sis("m:watching-0.12", 0.62, -0.10, -PI2 + 0.55, 0.62), *mos("m:watching-0.12", -0.80, 0.10, PI2 - 0.55), *who("m:watching-0.12", "prs", -1.16, 0.55, PI2 - 0.55),
+        *place("m:watching-0.12", "camp", *SIS, "mos", "prs", things=("folk", "stfM")), *camp("m:watching-0.12"), *thing("m:watching-0.12", "folk", 0.0, 2.1), *sis("m:watching-0.12", 0.70, -0.10, -PI2 + 0.55, 0.82), *mos("m:watching-0.12", -0.80, 0.10, PI2 - 0.55), *who("m:watching-0.12", "prs", -1.16, 0.55, PI2 - 0.55),
         # give us land, too!
         *place("b5-0.10", "camp", "s3", "s2", "s4"), *camp("b5-0.10"), *who("b5-0.10", "s3", 0.0, -0.10, -0.25, s=1.02), *who("b5-0.10", "s2", -0.62, 0.42, 0.0), *who("b5-0.10", "s4", 0.62, 0.42, -0.3), ("b5+0.3", "s3", dict(arms=(-0.8, 0.8)), 0.3), ("m:dis-0.1", "s3", dict(armL=(-2.05, -0.25), armR="down", sad=0.6), 0.35), ("m:give-0.1", "s3", dict(armL=(-1.6, 0.35), sad=0.0, face=0.0), 0.25), *nod("m:give+0.1", "s2", 4), *nod("m:give+0.15", "s4", 4),
         # Moses asked God
@@ -106,7 +106,7 @@ EP = dict(
         ("b4-0.10", (0.0, 0.1, 0.80), -90, 10, 4.4, 45, 0.05),
         ("m:went-0.12", (0.0, 0.1, 0.94), -90, 6, 5.4, 45, 0.05),
         ("m:watching-0.12", (0.10, 0.1, 0.96), -90, 6, 5.0, 45, 0.05),
-        ("b5-0.10", (0.10, 0.2, 1.00), -90, 8, 6.4, 45, 0.05),
+        ("b5-0.10", (0.14, 0.2, 1.00), -90, 8, 6.7, 45, 0.05),
         ("b6-0.10", (0.0, 0.0, 0.94), -90, 4, 3.9, 45, 0.05),
         ("m:asked-0.12", (0.10, 0.0, 0.94), -90, 5, 4.0, 45, 0.05),
         ("b8-0.10", (0.05, 0.2, 1.08), -90, 5, 4.6, 45, 0.05),

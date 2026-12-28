@@ -59,7 +59,7 @@ EP = dict(
         marks={"wife": "And his wife", "box": "That was the golden", "with": "God was with", "trump": "And there were trumpets", "danced": "And David danced", "hard": "as hard as", "emb": "And she was so", "king": "A king!", "like": "Dancing like that", "home": "And he went home", "oh": "\"Oh, the king", "wonder": "wonderful", "didnt": "And she didn't", "them": "I wasn't dancing", "god": "I was dancing for", "silly": "even sillier", "or": "Or would you"},
         hold=3.6),
     music=dict(sad="m:didnt", resolve="m:god"),
-    endcard_at="b8-0.1",
+    endcard_at="b8-0.1", card_y=165,
     push=False, hands=False, each=machinery,
     mood=[("0", "story", 0.04), ("b2-0.10", "morning", 0.04), ("b3-0.10", "story", 0.04), ("b5-0.10", "dusk", 0.04), ("b7-0.10", "story", 0.04)],
     clip_ok=[(n, "*") for n in THINGS + ("hA", "hB", "wh", "hf")],
@@ -79,7 +79,7 @@ EP = dict(
         *place("m:wife-0.12", "win", "mic", things=("warm",)), *thing("m:wife-0.12", "warm", -0.3, -0.75, 0.0, 1.0, 1.55), *thing("m:wife-0.12", "wh", 0.0, 0.4), *who("m:wife-0.12", "mic", 0.0, 0.72, -0.35, z=0.42, head=(0.12, 0, 0)), ("m:wife+0.7", "mic", dict(head=(0.12, 0.14, -0.2)), 0.3),
         # he was bringing home the ark
         *place("b1-0.10", "street", "b1", "b2", things=("ark",)), *street("b1-0.10"), *thing("b1-0.10", "ark", -1.4, 0.10, PI2, 1.0, 0.0), *who("b1-0.10", "b1", -2.18, 0.10, PI2, arms=(-2.0, 0.55)), *who("b1-0.10", "b2", -0.62, 0.10, PI2, arms=(-2.0, 0.55)), *[("b1-0.05", n, dict(x=x), 3.4) for n, x in (("ark", 0.0), ("b1", -0.78), ("b2", 0.78))],
-        *place("m:box-0.12", "street", things=("ark", "gl")), *street("m:box-0.12"), *thing("m:box-0.12", "ark", 0.0, 0.10, PI2 - 0.45, 1.05, 0.0), *thing("m:box-0.12", "gl", 0.0, -0.25, 0.0, 0.3, 1.02), ("m:with-0.2", "gl", dict(s=1.0), 0.6),
+        *place("m:box-0.12", "street", "b1", "b2", things=("ark", "gl")), *street("m:box-0.12"), *thing("m:box-0.12", "ark", 0.0, 0.10, PI2, 1.0, 0.0), *who("m:box-0.12", "b1", -0.78, 0.10, 0.25, arms=(-2.0, 0.55)), *who("m:box-0.12", "b2", 0.78, 0.10, -0.25, arms=(-2.0, 0.55)), *thing("m:box-0.12", "gl", 0.0, -0.25, 0.0, 0.3, 1.02), ("m:with-0.2", "gl", dict(s=1.0), 0.6),
         # shouting, and trumpets, and David danced as hard as he could
         *place("b2-0.10", "street", "t1", "t2", things=("folk",)), *street("b2-0.10"), *thing("b2-0.10", "folk", 0.0, 0.95, look=1.0), *who("b2-0.10", "t1", -0.52, 0.0, 0.85, arms=(-2.5, 0.4), joy=1.0), *who("b2-0.10", "t2", 0.52, 0.0, -0.85, arms=(-2.5, 0.4), joy=1.0), ("m:trump-0.15", "t1", dict(armR=(-1.75, -0.12), armL="down", head=(-0.15, 0, 0)), 0.2), ("m:trump-0.15", "t2", dict(armL=(-1.75, -0.12), armR="down", head=(-0.15, 0, 0)), 0.2), *held("m:trump-0.12", "hn1", "t1.R", 0.0, -0.02, 0.03, 1.25), *held("m:trump-0.12", "hn2", "t2.L", 0.0, -0.02, 0.03, 1.25),
         *place("m:danced-0.12", "street", "dav", things=("folk", "crn")), *street("m:danced-0.12"), *thing("m:danced-0.12", "folk", 0.0, 1.05, look=1.0), *dav("m:danced-0.12", 0.0, -0.15, 0.0, joy=1.0, s=1.0), *dance("m:danced-0.05", 15, turn=2),
@@ -102,7 +102,7 @@ EP = dict(
         ("m:wife-0.12", (0.0, 0.1, 1.24), -90, 5, 5.6, 45, 0.06),
         ("b1-0.10", (0.0, 0.3, 1.34), -90, 2, 3.3, 45, 0.05),
         ("m:box-0.12", (0.0, 0.0, 0.94), -90, 5, 5.4, 45, 0.05),
-        ("b2-0.10", (0.0, 0.1, 0.96), -90, 8, 3.8, 45, 0.06),
+        ("b2-0.10", (0.0, 0.1, 0.96), -90, 6, 4.8, 45, 0.06),
         ("m:danced-0.12", (0.0, 0.2, 1.00), -90, 7, 4.8, 45, 0.05),
         ("b3-0.10", (0.0, 0.1, 0.98), -90, 6, 4.6, 45, 0.05),
         ("m:like-0.12", (0.0, 0.3, 1.34), -90, 2, 3.1, 45, 0.05),
@@ -112,7 +112,7 @@ EP = dict(
         ("b6-0.10", (0.05, 0.0, 0.96), -90, 5, 4.2, 45, 0.05),
         ("b7-0.10", (0.0, 0.0, 0.98), -90, 4, 4.2, 45, 0.05),
         ("b8-0.10", (0.0, 0.0, 0.94), -90, 5, 4.3, 45, 0.05),
-        (None, (0.05, 0.0, 0.92), -90, 6, 5.2, 45, 0.06),
+        (None, (0.05, 0.0, 1.02), -90, 6, 5.2, 45, 0.06),
     ],
     sfx=[("m:trump-0.05", "shofar_short.wav", 0.08), ("b2+0.0", "crowd_shout.wav", 0.05), ("m:danced+0.0", "crowd_shout.wav", 0.04), ("m:god-0.2", "sparkle.wav", 0.07), ("m:silly+0.1", "boing.wav", 0.06), ("b8+0.1", "boing.wav", 0.04)],
 )
