@@ -162,8 +162,8 @@ def mats():
     m["yn_ceil"] = n("yn_ceil", (0.470, 0.510, 0.520), 0.95, (0.430, 0.470, 0.480), 5, 0.05)
     m["yn_trim"], m["yn_floor"] = n("yn_trim", (0.560, 0.600, 0.610), 0.6, (0.510, 0.545, 0.555), 30, 0.08), BC.boards("yn_floor", (0.215, 0.180, 0.160), (0.120, 0.096, 0.084))
     m["yn_step"], m["yn_rail"] = n("yn_step", (0.150, 0.125, 0.112), 0.55, (0.105, 0.086, 0.076), 14, 0.15), n("yn_rail", (0.120, 0.098, 0.090), 0.45, (0.085, 0.068, 0.062), 20, 0.10)
-    m["yn_door"], m["yn_doord"] = n("yn_door", (0.055, 0.110, 0.215), 0.45, (0.044, 0.092, 0.185), 30, 0.08), n("yn_doord", (0.030, 0.062, 0.125), 0.5)
-    m["yn_nick"] = BI._metal(n("yn_nick", (0.560, 0.580, 0.600), 0.26, (0.480, 0.500, 0.520), 60, 0.08), 0.95)
+    m["yn_door"], m["yn_doord"] = n("yn_door", (0.085, 0.175, 0.330), 0.45, (0.070, 0.150, 0.290), 30, 0.08), n("yn_doord", (0.030, 0.062, 0.125), 0.5)
+    m["yn_nick"] = BI._metal(n("yn_nick", (0.560, 0.580, 0.600), 0.30, (0.480, 0.500, 0.520), 60, 0.08), 0.45)
     m["yn_void"] = n("yn_void", (0.003, 0.004, 0.006), 1.0)
     q = V.emit("yn_win", (0.200, 0.330, 0.620), 0.55)
     m["yn_win"], m["_wind"] = q[0], q[1]
@@ -192,10 +192,11 @@ def mats():
     m["yn_wat"], m["yn_fall"] = knit("yn_wat", [(0.030, 0.130, 0.260), (0.045, 0.185, 0.330)], 4, 0.006), knit("yn_fall", [(0.300, 0.460, 0.580), (0.430, 0.570, 0.660), (0.250, 0.410, 0.540)], 3, 0.008)
     m["yn_moss"], m["yn_hill"], m["yn_sky"] = knit("yn_moss", [(0.060, 0.140, 0.110)], 9, 0.008), knit("yn_hill", [(0.055, 0.110, 0.150)], 9, 0.012), knit("yn_sky", [(0.170, 0.260, 0.370)], 9, 0.012)
     m["yn_stone"], m["yn_stone2"] = knit("yn_stone", [(0.180, 0.200, 0.225)], 9, 0.006), knit("yn_stone2", [(0.120, 0.138, 0.165)], 9, 0.006)
+    m["yn_puff"] = n("yn_puff", (0.620, 0.700, 0.740), 0.95, (0.470, 0.570, 0.630), 24, 1.0)
     m["yn_bark"], m["yn_wood"] = knit("yn_bark", [(0.120, 0.075, 0.055), (0.095, 0.058, 0.043)], 3, 0.006), knit("yn_wood", [(0.330, 0.230, 0.170), (0.240, 0.160, 0.115)], 1.5, 0.004)
     m["yn_pine"] = knit("yn_pine", [(0.030, 0.100, 0.085), (0.040, 0.125, 0.100)], 5, 0.008)
     m["yn_flesh"], m["yn_work"], m["yn_trou"], m["yn_cap"] = knit("yn_flesh", [(0.500, 0.320, 0.225)], 9, 0.0016, 0.62), knit("yn_work", [(0.075, 0.110, 0.190)], 9, 0.003), knit("yn_trou", [(0.190, 0.205, 0.215)], 9, 0.003), knit("yn_cap", [(0.022, 0.018, 0.018)], 9, 0.003)
-    m["yn_spid"], m["yn_eye"] = n("yn_spid", (0.045, 0.050, 0.120), 0.95, (0.030, 0.034, 0.090), 90, 0.8), g(n("yn_eye", (0.80, 0.82, 0.84), 0.3), 0.2, 0.5)
+    m["yn_spid"], m["yn_eye"] = n("yn_spid", (0.085, 0.110, 0.300), 0.95, (0.055, 0.072, 0.220), 90, 0.5), g(n("yn_eye", (0.80, 0.82, 0.84), 0.3), 0.2, 0.5)
     # outside
     m["yn_clap"] = VD.stripes("yn_clap", [(0.260, 0.340, 0.390), (0.220, 0.295, 0.345)], 0.150, "Z", 0.9, 0.001)
     m["yn_path"] = n("yn_path", (0.170, 0.180, 0.195), 0.95, (0.110, 0.118, 0.130), 8, 0.6)
@@ -222,11 +223,11 @@ class Net:
     def set(self):
         self.o.hide_render = self.o.hide_viewport = True
 
-    def put(self, P, rows=None, W=20):
+    def put(self, P, rows=None, W=20, u0=0.0):
         me = self.o.data
         me.vertices.foreach_set("co", np.asarray(P, np.float32).ravel())
         if rows is not None:
-            uv = np.stack([self.I * (W / self.w), np.asarray(rows, float)[self.J]], -1)
+            uv = np.stack([self.I * (W / self.w) + u0, np.asarray(rows, float)[self.J]], -1)
             me.uv_layers[0].data.foreach_set("uv", uv.astype(np.float32).ravel())
         me.update()
         self.o.hide_render = self.o.hide_viewport = False
@@ -317,14 +318,14 @@ def knot(m, name, s=1.0):
 # ---------------------------------------------------------------- the front door
 class Door:
     """The front door: hinge at the origin, the leaf goes to -X (0.92), inside is -Y. The slot sits in its middle. set(open, flap)"""
-    W, Z, HW, HT = 0.92, SLOT.z, 0.135, 0.026
+    W, Z, HW, HT = 0.92, SLOT.z, 0.150, 0.038
 
     def __init__(self, m, par, at):
         w, h, z, a, b = self.W, 2.04, self.Z, self.HW, self.HT
         e = self.e = H.empty("yn_dh", par, at)
         o = RI.plate("yn_leaf", [(-w, 0.008), (0, 0.008), (0, h), (-w, h)], 0.044, m["yn_door"], [[(-w / 2 - a, z - b), (-w / 2 - a, z + b), (-w / 2 + a, z + b), (-w / 2 + a, z - b)]])
         o.parent = e
-        for z0, z1 in ((0.16, z - 0.13), (z + 0.13, 1.90)):     # panels: raised frames on both sides
+        for z0, z1 in ((0.16, z - 0.15), (z + 0.15, 1.90)):     # panels: raised frames on both sides
             x0, x1 = -w + 0.12, -0.12
             for s in (-1, 1):
                 for i, (px, pz, sx, sz) in enumerate((((x0 + x1) / 2, z0, x1 - x0, 0.026), ((x0 + x1) / 2, z1, x1 - x0, 0.026), (x0, (z0 + z1) / 2, 0.026, z1 - z0), (x1, (z0 + z1) / 2, 0.026, z1 - z0))):
@@ -735,36 +736,42 @@ class Out:
 # ---------------------------------------------------------------- the old story, all of it in wool
 def pool(x, y):
     """Where the water is: 1 in the pool."""
-    return sm((1.0 - np.hypot((x - 0.10) / 1.55, (y + 0.05) / 1.10)) / 0.10)
+    return sm((1.0 - np.hypot((x - 0.10) / 1.55, (y - 0.08) / 1.20)) / 0.10)
+
+
+def ground(x, y):
+    """How high the moss is in the story."""
+    p = float(pool(np.float64(x), np.float64(y)))
+    return 0.10 - 0.42 * p + 0.10 * S(1.3 * x + 0.5) * S(0.9 * y) * (1 - p) + 0.9 * float(sm(np.float64((y - 1.5) / 1.6)))
 
 
 class Tale:
     """A pool, a waterfall, stones, a stump, a few firs. The man sits left of the water and looks to the right. set(on, t, stump (0..1 how far it has gone), ring)"""
     SIT = V3((-1.02, -0.28, 0.42))
-    STUMP = V3((-1.62, -0.10, 0.10))
+    STUMP = V3((-1.25, -1.15, 0.165))
 
     def __init__(self, m):
         e = self.e = H.empty("yn_tale")
-        n, k = 120, 150
-        u, v = np.meshgrid(np.linspace(-3.4, 3.4, k), np.linspace(-2.6, 3.2, n), indexing="xy")
+        n, k = 170, 190
+        u, v = np.meshgrid(np.linspace(-4.6, 4.6, k), np.linspace(-5.2, 3.2, n), indexing="xy")
         z = 0.10 - 0.42 * pool(u, v) + 0.10 * np.sin(1.3 * u + 0.5) * np.sin(0.9 * v) * (1 - pool(u, v)) + 0.9 * sm((v - 1.5) / 1.6)
         self.land = Net("yn_tl", n, k, m["yn_moss"], e, False)
-        self.land.put(np.stack([u, v, z], -1), np.linspace(0, 5.8 / 0.040, n), 6.8 / 0.045)
-        self.wat = Net("yn_tw", 70, 90, m["yn_wat"], e, False)
-        self.u, self.v = np.meshgrid(np.linspace(-1.75, 1.95, 90), np.linspace(-1.35, 1.25, 70), indexing="xy")
-        self.fall = Net("yn_tf", 90, 46, m["yn_fall"], e, False)
+        self.land.put(np.stack([u, v, z], -1), np.linspace(0, 8.4 / 0.040, n), 9.2 / 0.045)
+        self.wat = Net("yn_tw", 72, 90, m["yn_wat"], e, False)
+        self.u, self.v = np.meshgrid(np.linspace(-1.75, 1.95, 90), np.linspace(-1.35, 1.45, 72), indexing="xy")
+        self.fall = Net("yn_tf", 52, 90, m["yn_fall"], e, False)
         # hills and sky as curtains
         for nm, y, h, a, key in (("yn_ts0", 3.1, 2.1, 0.5, "yn_hill"), ("yn_ts1", 5.6, 3.4, 1.7, "yn_hill")):
-            x, w = np.meshgrid(np.linspace(-5, 5, 90), np.linspace(0, 1, 40), indexing="xy")
-            q = Net(nm, 40, 90, m[key], e, False)
-            q.put(np.stack([x, np.full_like(x, y) + 0.10 * np.sin(2.1 * x), w * (h + 0.55 * np.sin(0.9 * x + a) + 0.25 * np.sin(2.3 * x + 2 * a))], -1), np.linspace(0, h / 0.06, 40), 10 / 0.066)
-        x, w = np.meshgrid(np.linspace(-9, 9, 60), np.linspace(-0.5, 9, 40), indexing="xy")
-        q = Net("yn_tsk", 40, 60, m["yn_sky"], e, False)
-        q.put(np.stack([x, np.full_like(x, 7.4), w], -1), np.linspace(0, 95, 40), 160)
+            b, w = np.meshgrid(np.linspace(-1.9, 1.9, 150), np.linspace(0, 1, 40), indexing="xy")
+            q, x, r_ = Net(nm, 40, 150, m[key], e, False), b * (y + 2.0), y + 2.0 + 0.10 * np.sin(4.0 * b)
+            q.put(np.stack([r_ * np.sin(b), r_ * np.cos(b) - 2.0, w * (h + 0.55 * np.sin(0.9 * x + a) + 0.25 * np.sin(2.3 * x + 2 * a))], -1), np.linspace(0, h / 0.06, 40), round(3.8 * (y + 2.0) / 0.066))
+        b, w = np.meshgrid(np.linspace(-2.2, 2.2, 120), np.linspace(-0.5, 11, 50), indexing="xy")
+        q = Net("yn_tsk", 50, 120, m["yn_sky"], e, False)
+        q.put(np.stack([9.6 * np.sin(b), 9.6 * np.cos(b) - 2.0, w], -1), np.linspace(0, 115, 50), 400)
         # the rock the water falls from, stones, firs, stump
-        self.ball((0.10, 2.05, 0.95), (1.05, 0.75, 1.30), m["yn_stone2"], e), self.ball((-1.05, 1.75, 0.55), (0.62, 0.55, 0.75), m["yn_stone"], e), self.ball((1.25, 1.80, 0.60), (0.70, 0.55, 0.85), m["yn_stone"], e)
+        self.ball((0.10, 2.10, 0.95), (1.05, 0.72, 1.30), m["yn_stone2"], e), self.ball((-1.05, 1.75, 0.55), (0.62, 0.55, 0.75), m["yn_stone"], e), self.ball((1.25, 1.80, 0.60), (0.70, 0.55, 0.85), m["yn_stone"], e)
         for p, r, k_ in (((-1.12, -0.24, 0.20), (0.34, 0.30, 0.225), "yn_stone"), ((-1.35, 0.55, 0.12), (0.26, 0.24, 0.20), "yn_stone2"), ((1.72, 0.30, 0.10), (0.30, 0.26, 0.24), "yn_stone"), ((1.62, -0.55, 0.08), (0.22, 0.20, 0.16), "yn_stone2"),
-                          ((-0.55, 1.10, 0.02), (0.20, 0.18, 0.17), "yn_stone"), ((0.95, 1.05, 0.02), (0.24, 0.20, 0.18), "yn_stone2"), ((0.55, -1.16, 0.02), (0.18, 0.15, 0.13), "yn_stone")):
+                          ((-0.55, 1.10, 0.02), (0.20, 0.18, 0.17), "yn_stone"), ((0.95, 1.05, 0.02), (0.24, 0.20, 0.18), "yn_stone2"), ((0.55, -1.22, 0.02), (0.18, 0.15, 0.13), "yn_stone"), ((-0.70, -0.36, 0.02), (0.22, 0.20, 0.125), "yn_stone2")):
             self.ball(p, r, m[k_], e)
         for x_, y_, h_, z_ in ((-2.25, 1.15, 1.45, 0.05), (-2.85, 0.35, 1.10, 0.05), (2.35, 1.25, 1.60, 0.05), (2.85, 0.25, 1.15, 0.05), (-1.65, 2.35, 1.35, 0.40), (1.95, 2.55, 1.55, 0.45)):
             for i in range(3):
@@ -783,7 +790,9 @@ class Tale:
             b = 2 * PI * i / 6 + 0.3
             q = Limb("yn_sto", m["yn_bark"], 12, 14, s, 14, 0.018)
             q.lay([(0.10 * C(b), 0.10 * S(b), 0.06), (0.24 * C(b), 0.24 * S(b), -0.02), (0.36 * C(b + 0.2), 0.36 * S(b + 0.2), -0.12)], (0.075, 0.055, 0.018))
-        self.hole = self.ball((self.STUMP.x, self.STUMP.y, 0.075), (0.30, 0.28, 0.045), m["yn_bark"], e)
+        self.foam = [SA.BY_ball(f"yn_fo{i}", 1.0, m["yn_puff"], e, 20, 14) for i in range(13)]
+        self.drops = [SA.BY_ball(f"yn_dr{i}", 1.0, m["yn_puff"], e, 16, 12) for i in range(16)]
+        self.hole = self.ball((self.STUMP.x, self.STUMP.y, self.STUMP.z - 0.030), (0.30, 0.28, 0.040), m["yn_bark"], e)
         self.set(False)
 
     def ball(self, p, r, m, par, n=26, k=38):
@@ -798,7 +807,7 @@ class Tale:
         d = np.hypot(x - 0.10, y - 1.15)
         return -0.055 + 0.016 * np.sin(9.0 * d - 4.2 * t) * np.exp(-0.7 * d) + 0.006 * np.sin(5 * x + 2.2 * t)
 
-    def set(self, on=True, t=0.0, stump=None, ring=0.0, at=(0.0, 0.0)):
+    def set(self, on=True, t=0.0, stump=None, ring=0.0, at=(0.0, 0.0), splash=0.0):
         """stump: None = where it always was, or a matrix in the story's frame; ring: 0..1 a wave that runs out from at."""
         self.e.matrix_world = tr((SX, 0, 0)) if on else FAR
         if not on:
@@ -808,15 +817,24 @@ class Tale:
         if ring > 0:
             d = np.hypot(x - at[0], y - at[1])
             z = z + 0.055 * np.sin(16 * (d - 1.5 * ring)) * np.exp(-((d - 1.5 * ring) / 0.20) ** 2) * (1 - ring)
-        self.wat.put(np.stack([x, y, z], -1), np.linspace(0, 2.6 / 0.034, 70), 3.7 / 0.036)
-        n, k = 90, 46
-        w, q = np.meshgrid(np.linspace(-1, 1, k), np.linspace(0, 1, n), indexing="xy")
-        yy = 1.30 - 0.03 * np.sin(q * 3) + 0.0 * w
+        self.wat.put(np.stack([x, y, z], -1), np.linspace(0, 2.8 / 0.034, 72), 3.7 / 0.036)
+        q, w = np.meshgrid(np.linspace(0, 1, 90), np.linspace(-1, 1, 52), indexing="xy")
         top = sm(q / 0.16)
-        yy = 1.95 - 0.70 * top + 0.05 * np.sin(6 * w + 1.3 * t)
+        yy = 1.95 - 0.78 * top - 0.10 * q + 0.03 * np.sin(6 * w + 1.3 * t)
         zz = 2.02 - 0.06 * w ** 2 - 2.12 * np.clip(q - 0.06, 0, 1) ** 1.25
-        self.fall.put(np.stack([0.10 + w * (0.40 + 0.10 * q) + 0.012 * np.sin(14 * q - 7 * t + 3 * w), yy + 0.035 * np.sin(9 * w + 0.6 * np.sin(5 * q - 5 * t)), zz], -1), np.linspace(0, 2.6 / 0.030, n) - 52.0 * t, 24)
+        self.fall.put(np.stack([0.10 + w * (0.38 + 0.16 * q) + 0.014 * np.sin(13 * q - 8 * t + 3 * w), yy + 0.030 * np.sin(11 * w) - 0.022 * np.sin(22 * q - 9 * t + 2 * w), zz], -1), np.linspace(0, 1.0 / 0.028, 52), 72, -30.0 * t)
+        for i, o in enumerate(self.foam):                       # white wool where it lands
+            a = 2.4 * i + 0.7 * math.floor(i / 5)
+            j = (t * 0.9 + 0.618 * i) % 1.0
+            o.location = (0.10 + (0.50 + 0.10 * S(a)) * (2 * ((i * 0.618) % 1) - 1), 1.02 - 0.16 * j + 0.04 * S(a), -0.05 + 0.10 * S(PI * j))
+            o.scale = (0.045 + 0.050 * S(PI * j),) * 3
         self.st.matrix_local = tr(self.STUMP) if stump is None else stump
+        for i, o in enumerate(self.drops):                      # splash: seconds since something big went in
+            b, v = 2.4 * i, 0.55 + 0.45 * ((i * 0.618) % 1)
+            h = 2.3 * v * splash - 4.2 * splash ** 2
+            on_ = 0 < splash < 1.2 and h > -0.10
+            o.location = (at[0] + C(b) * (0.10 + 0.75 * v * splash), at[1] + S(b) * (0.10 + 0.55 * v * splash), h) if on_ else (0, 0, -300)
+            o.scale = (0.022 + 0.026 * ((i * 0.38) % 1),) * 3
 
 
 class Man:
@@ -887,17 +905,18 @@ class Spider:
     def __init__(self, m):
         e = self.e = H.empty("yn_spi")
         self.b = H.empty("ys_b", e, (0, 0, 0.040))
-        for r, x, z, sd in ((0.034, -0.034, 0.010, 1), (0.023, 0.012, 0.004, 2)):
+        for r, x, z, sd in ((0.040, -0.040, 0.014, 1), (0.029, 0.012, 0.006, 2)):
             q = np.random.default_rng(sd)
-            a = q.normal(size=(1500, 3))
+            a = q.normal(size=(9000, 3))
             a /= np.linalg.norm(a, axis=1)[:, None]
             u = np.linspace(0, 1, 4)[None, :, None]
-            P = a[:, None] * (r * 0.82 + r * 0.42 * u * q.uniform(0.7, 1.15, (1500, 1, 1))) + np.array((x, 0, z)) + q.normal(size=(1500, 1, 3)) * 0.0035 * u
-            E.ribbons("ys_f", P, np.array((0.0012, 0.0012, 0.0010, 0.0004)), m["yn_spid"], self.b)
+            P = a[:, None] * (r * 0.84 + r * 0.26 * u * q.uniform(0.7, 1.1, (9000, 1, 1))) + np.array((x, 0, z)) + q.normal(size=(9000, 1, 3)) * 0.0022 * u
+            E.ribbons("ys_f", P, np.array((0.0013, 0.0014, 0.0013, 0.0008)), m["yn_spid"], self.b)
             SA.BY_ball("ys_c", r * 0.86, m["yn_spid"], self.b, 20, 14).location = (x, 0, z)
         for s in (-1, 1):
-            SA.BY_ball("ys_e", 0.0070, m["yn_eye"], self.b, 18, 14).location = (0.0335, s * 0.0095, 0.012), SA.BY_ball("ys_p", 0.0036, m["yn_cap"], self.b, 14, 10).__setattr__("location", (0.0395, s * 0.0090, 0.0125))
-        self.legs = GM_.Wires("ys_l", 8, 12, 0.0030, m["yn_spid"], e, 8)
+            SA.BY_ball("ys_e", 0.0112, m["yn_eye"], self.b, 22, 16).location = (0.0375, s * 0.0128, 0.017)
+            SA.BY_ball("ys_p", 0.0058, m["yn_cap"], self.b, 16, 12).location = (0.0455, s * 0.0118, 0.0185)
+        self.legs = GM_.Wires("ys_l", 8, 12, 0.0036, m["yn_spid"], e, 8)
         self.set()
 
     def set(self, M=None, step=0.0, wave=0.0, up=0.0):
@@ -937,15 +956,15 @@ class Guest:
     def objs(self):
         return [self.body.o, self.coll.o, self.neck, *[q.o for q in self.sl], *[q.o for q in self.cu], *self.end]
 
-    def sleeve(self, i, P=None, r=1.0, u1=1.0, thin=1.0):
-        """One sleeve along the points P; r: how wide."""
+    def sleeve(self, i, P=None, r=1.0, u1=1.0, thin=1.0, R=None):
+        """One sleeve along the points P; r: how wide, or R: its radii from the shoulder to the cuff."""
         if P is None:
             self.sl[i].set(), self.cu[i].set()
             self.end[i].hide_render = self.end[i].hide_viewport = True
             return
-        R = [q * r for q in (0.085 * thin, 0.082 * thin, 0.076 * thin, 0.068 * thin, 0.062, 0.057, 0.053, 0.050)]
+        R = [q * r for q in (R or (0.085 * thin, 0.082 * thin, 0.076 * thin, 0.068 * thin, 0.062, 0.057, 0.053, 0.050))]
         self.sl[i].lay(P, R, 0.0, 0.93, 0.035, 1.7 * i)
-        self.cu[i].lay(P, [q * r for q in (0.050,) * 12 + (0.044, 0.0445, 0.046, 0.047)], 0.90, 1.0)
+        self.cu[i].lay(P, [q * r for q in (0.050,) * 24 + (0.0465, 0.0450, 0.0455, 0.0475)], 0.90, 1.0)
         Y, a, b, w, u = along(P, 24)
         t = Y[-1] - Y[-2]
         t /= np.linalg.norm(t)
@@ -970,6 +989,49 @@ class Guest:
         """Where sleeve i begins: four on each side, one under the other."""
         s, j = (-1, 1)[i % 2], i // 2
         return M @ V3((s * (0.20 + 0.10 * min(j, 1)), 0.02 + 0.07 * j, 1.72 - 0.20 * j)), M @ V3((s * (0.40 + 0.05 * j), -0.02 + 0.04 * j, 1.72 - 0.21 * j))
+
+
+class Tie:
+    """My thread round the arm of the couch, with a bow on it. set(the couch's matrix, how much of it is wound)"""
+
+    def __init__(self, m):
+        e = self.e = H.empty("yn_tie")
+        self.w = []
+        q = lambda v, p: math.copysign(abs(v) ** p, v)    # noqa: E731
+        for i in range(4):
+            y, d = -0.345 + 0.013 * i, 0.007 * S(2.1 * i)
+            self.w.append(E.tubes(f"yn_tw_{i}", [[(-0.96 + 0.107 * q(C(b), 0.42), y + d * S(b), 0.36 + 0.257 * q(S(b), 0.42)) for b in 2 * PI * np.arange(41) / 40]], 0.0048, m["yn_yarn"], e, 8))
+        self.b = bow(m, "yn_tb", 2.1)
+        self.b.parent, self.b.matrix_local = e, tr((-0.96, -0.352, 0.640)) @ rot(-0.25, 4, "X")
+        self.set()
+
+    def set(self, M=None, k=1.0):
+        self.e.matrix_world = FAR if M is None else M
+        for i, o in enumerate(self.w):
+            o.hide_render = o.hide_viewport = i >= 4 * k
+        show([o for o in fam(self.b) if o.type != "EMPTY"], k >= 1.0)
+
+    def end(self):
+        return self.e.matrix_world @ V3((-0.985, -0.340, 0.625))
+
+
+class StumpTie:
+    """His thread round the stump. set(the stump's matrix in the world, k)"""
+
+    def __init__(self, m):
+        e = self.e = H.empty("yn_stie")
+        self.w = [SA.BY_ring(f"yn_sw{i}", 0.1665 + 0.0010 * (i % 2), 0.0044, m["yn_white"], e, 40, 8) for i in range(6)]
+        for i, o in enumerate(self.w):
+            o.location, o.rotation_euler = (0, 0, 0.215 + 0.0085 * i), (G2 + 0.045 * S(2.1 * i), 0.045 * C(1.7 * i), 0)
+        self.b = bow(m, "yn_sb", 1.7, "yn_white")
+        self.b.parent, self.b.location = e, (0, -0.176, 0.238)
+        self.set()
+
+    def set(self, M=None, k=1.0):
+        self.e.matrix_world = FAR if M is None else M
+        for i, o in enumerate(self.w):
+            o.hide_render = o.hide_viewport = i >= 6 * k
+        show([o for o in fam(self.b) if o.type != "EMPTY"], k >= 1.0)
 
 
 # ---------------------------------------------------------------- people
@@ -1035,10 +1097,16 @@ def undo(p, m, knit_="yn_knit", rib="yn_rib", tee="yn_tee", skin="bz_hd3"):
             c = D.bez(P, 60)
             q = [v * k for v in (0.028, 0.044, 0.050, 0.048, 0.045, 0.042, 0.040, 0.038, 0.035, 0.032, 0.029, 0.027)]
             p.ar[i].set(P, q, h, Hm)
-            p.ts[i].set(c[0:25:3], [v * k for v in (0.030, 0.050, 0.059, 0.060, 0.060, 0.061)], None, None, 0.02, i)
             u = p.left_[1 + i]
+            if u > 0.44:                                        # the T-shirt's own sleeve only when it can be seen
+                p.ts[i].set()
+            else:
+                p.ts[i].set(c[0:25:3], [v * k for v in (0.026, 0.044, 0.053, 0.054, 0.055, 0.057)], None, None, 0.02, i)
             q = [v * k for v in (0.032, 0.055, 0.066, 0.066, 0.063, 0.060, 0.058, 0.056, 0.053, 0.049, 0.045, 0.043)]
             Pl = [c[j] for j in range(0, 61, 4)]
+            a = np.array([tuple(x) for x in c])
+            a = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))])
+            q = np.interp(np.linspace(0, 1, 40), a / a[-1], np.interp(np.linspace(0, 1, 61), np.linspace(0, 1, 12), q))
             p.sl[i].lay(Pl if u > 0.02 else None, q, 0.0, min(0.945, u * 0.96), 0.03, i, 0.006 * k if u < 0.98 else 0.0)
             p.cu[i].lay(Pl if u > 0.98 else None, [v * k for v in (0.0445,) * 9 + (0.0485, 0.0490, 0.0480, 0.0455)], 0.925, 0.997)
             p.cut = getattr(p, "cut", [None, None])
@@ -1092,13 +1160,13 @@ WARP = (((0.044, -0.056, -0.034), (0.0050, -0.0030, 0.0010), 0.030), ((-0.044, -
 
 
 def dad_(m):
-    p = BA.man(dict(m, bz_nl=m["bz_nl3"]), "ynd", 1.02, (0.545, 0.345, 0.255), "yn_dad", "yn_jean", "bz_hair", "deacon", WARP, 5)
+    p = BA.man(dict(m, bz_nl=m["bz_nl"]), "ynd", 1.02, (0.545, 0.345, 0.255), "yn_dad", "yn_jean", "bz_hair", "deacon", WARP, 5)
     BA.nohat(p), TG.manhair(p, m, "bz_hair", 9, 1), GN._glasses(m, p.h.head)
     return p
 
 
 def mom_(m):
-    return TG._mama(dict(m, ti_sk=m["bz_sk3"], ti_hd=m["bz_hd3"], ti_nl=m["bz_nl3"]), "yn_mom", "bz_hair3")
+    return TG._mama(dict(m, ti_sk=m["bz_sk3"], ti_hd=m["bz_hd3"], ti_nl=m["bz_nl"]), "yn_mom", "bz_hair3")
 
 
 def arm_(m, name, s, knit_=False):

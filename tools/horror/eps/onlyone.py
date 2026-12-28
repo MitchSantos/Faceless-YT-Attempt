@@ -752,7 +752,8 @@ def movers(st):
                 card=tree(q["c0"]) + tree(q["c1"]) + tree(q["c2"]) + tree(q["c3"]) + tree(q["cm"]), eye=tree(q["eye"].root), ar=tree(q["ar"].h.root) + [q["ar"].o], arl=tree(q["arl"].h.root) + [q["arl"].o], pen=tree(q["pen"])), \
         ("fill", "sa_glint", "dw_big", "dw_hy", "dw_hy2", "dw_fb", "dw_land", "dw_lak", "dw_wat", "dw_cvr")
 
-CAPS, RIDE, STILL = [], [], [("o2-0.15", "p1-0.12")]
+CAPS = [("0", "card1-0.25", 1640), ("keep1-0.05", "n2-0.15", 1640), ("church1-0.45", "v3-0.10", 1640), ("v4-0.12", "q1-0.20", 380), ("q2-0.15", "end", 1640)]
+RIDE, STILL = [], [("o2-0.15", "p1-0.12")]
 BLACK = []
 PAIRS = [("me", "b1"), ("me", "bed"), ("me", "b5"), ("me", "card"), ("me", "egg"), ("duk", "egg"), ("duk", "bed"), ("ar", "card"), ("arl", "card"), ("ar", "timer"), ("mom", "pail"), ("pail", "bed")]
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
