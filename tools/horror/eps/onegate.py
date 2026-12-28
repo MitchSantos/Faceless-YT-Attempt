@@ -537,11 +537,11 @@ def animate(st, f):
                 j = 1 if i == 0 else 0
                 arm = g[("ar", "al")[1 - j]] if False else g["al" if i == 1 else "ar"]
                 away = ease(t, a0 + 0.66, a0 + 0.98) + 1 - ease(t, a0 - 0.12, a0 + 0.08)
-                P = place[i] @ V3((0, 0.070, 0.150))
+                P = place[i] @ V3((0, -0.020, 0.135))
                 s_ = -1 if i == 1 else 1
-                at = P + V3((0.045, 0, 0.055)) + V3((0.10, s_ * 0.10, 0.52)) * away
-                arm.h.set((0.55, 0.60, 0.65, 0.70), 0.35)
-                arm.place(B.grip(at, V3((-0.42, 0, -0.90)), V3((-0.90, 0, 0.42))), V3((x + 0.02, y + s_ * 0.17, 0.90)), (0.3, s_ * 0.8, 0.2), 0.33)
+                at = P + V3((-0.098, 0, 0.112)) + V3((-0.10, s_ * 0.12, 0.46)) * away
+                arm.h.set((0.55, 0.60, 0.65, 0.70), 0.35)       # the arm stays in front of both legs, all the way over
+                arm.place(B.grip(at, V3((0.62, 0, -0.78)), V3((0.78, 0, 0.62))), V3((x - 0.215, y + s_ * 0.15, 0.86)), (-0.75, s_ * 0.65, 0.1), 0.335)
         me.wear(tuple(wear) if w != "socks" else "none")
         busy = w == "swap"
         hs = tuple(hand(X0, (s * 0.17, -0.24, 1.10), (-s * 0.5, -0.5, 0.7), (-s * 0.6, 0.75, 0.2)) for s in (-1, 1)) if busy else (None, None)

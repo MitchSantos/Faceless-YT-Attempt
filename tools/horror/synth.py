@@ -20442,13 +20442,13 @@ def ship110(secs=2.4):
     return room(_clay110(x, 29745), 0.9, 2600, 0.25, 29746)[:n]
 
 
-def knockc110(secs=1.0):
+def knockc110(secs=1.4):
     """Three knocks on a painted door."""
     n = int(SR * secs)
     x = np.zeros(n + SR)
     r = np.random.default_rng(29750)
     for i in range(3):
-        put(x, _wood(r, 1.0, 0.75, 0.3), 0.03 + 0.17 * i, 0.8)
+        put(x, _wood(r, 1.0, 0.75, 0.3), 0.03 + 0.349 * i, 0.8)
     return room(_clay110(x[:n], 29751), 0.8, 2200, 0.30, 29752)[:n]
 
 
@@ -20610,8 +20610,8 @@ def red110(secs=2.6):
     return room(band(x[:n], 60, 8000), 1.2, 3200, 0.25, 29900)[:n]
 
 
-def home110(secs=2.0):
-    """The door flies open, the house comes out: warm air, a chair, a coat full of dad. Hug .95."""
+def home110(secs=2.2):
+    """The door flies open, the house comes out: warm air, a chair, a coat full of dad. Hug 1.18."""
     n = int(SR * secs)
     x = np.zeros(n + 2 * SR)
     r = np.random.default_rng(29910)
@@ -20619,9 +20619,9 @@ def home110(secs=2.0):
     for i, at in enumerate((0.55, 0.78)):
         put(x, _shoe(29911 + i, 0.8, 0.6), at, 0.6)
     m = int(SR * 0.4)
-    put(x, 4 * band(r.normal(size=m), 200, 1600) * np.exp(-np.arange(m) / SR * 12), 0.95, 0.6), put(x, _thud(r, 0.8, 0.4), 0.95, 0.6)
+    put(x, 4 * band(r.normal(size=m), 200, 1600) * np.exp(-np.arange(m) / SR * 12), 1.18, 0.6), put(x, _thud(r, 0.8, 0.4), 1.18, 0.6)
     for k in (50, 57, 62, 66, 69):
-        put(x, _nylon(k, 1.2, 0.8, 29915 + k), 0.95 + 0.012 * (k - 50) / 4, 0.4)
+        put(x, _nylon(k, 1.2, 0.8, 29915 + k), 1.18 + 0.012 * (k - 50) / 4, 0.4)
     return inside(x[:n], 0.4, 3000, 0.18, 29990)[:n]
 
 

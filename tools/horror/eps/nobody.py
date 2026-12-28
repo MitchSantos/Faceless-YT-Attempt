@@ -50,7 +50,7 @@ def _camera():
         """In front of the picture: from a little to one side to the other, a little closer."""
         return [("0", (JX + dx - sx, PY - 0.64, PZ + 0.03 + dz + sz), (JX + dx, PY, PZ + dz), a), ("1", (JX + dx + sx, PY - 0.64, PZ + 0.03 + dz - sz), (JX + dx, PY, PZ + dz), b)]
     A = dict(
-        hook=[("0", (-4.95, 2.62, 1.56), (3.0, 2.44, 1.30), 26), ("waved1-0.45", (-4.38, 2.74, 1.55), (3.0, 2.58, 1.40), 46), ("1", (-4.20, 2.76, 1.55), (3.0, 2.60, 1.42), 62)],
+        hook=[("0", (-4.95, 2.58, 1.56), (3.0, 2.44, 1.30), 26), ("waved1-0.45", (-4.38, 2.62, 1.55), (3.0, 2.56, 1.40), 46), ("1", (-4.20, 2.63, 1.55), (3.0, 2.57, 1.42), 62)],
         name=[("0", (5.10, -8.35, 0.62), (5.50, -6.05, 0.62), 32), ("1", (5.28, -7.95, 0.58), (5.50, -6.05, 0.56), 34)],
         trump=[("0", (-1.95, -4.75, 0.62), (-1.05, -2.6, 0.58), 34), ("1", (-1.80, -4.45, 0.64), (-1.05, -2.6, 0.62), 36)],
         claps=[("0", (-1.75, -3.55, 0.98), (0.42, -2.28, 1.02), 34), ("1", (-1.60, -3.45, 0.98), (0.42, -2.28, 1.04), 37)],
@@ -344,7 +344,7 @@ def animate(st, f):
         if t > a - 0.05:
             v = S(11.5 * q)
             wv = mix3(BIGH[0], ((-0.300, -0.240, 1.52), (-0.08 + 0.30 * v, -0.14, 0.98), (-0.05, -0.99, -0.12)), ease(t, a, a + 0.36))
-            big(nb, 3.12, 2.60, -G2, -1.35 * (1 - pop) - 0.02, hands=(wv, BIGH[1]), curl=(((0.04, 0.03, 0.04, 0.06), 0.15), None), hint=(0.70, 0.20, -0.70), tilt=0.06 * v * min(1, q * 3), face=dict(smile=0.85, jaw=0.18, lids=1.05))
+            big(nb, 3.12, 2.53, -G2, -1.35 * (1 - pop) - 0.02, hands=(wv, BIGH[1]), curl=(((0.04, 0.03, 0.04, 0.06), 0.15), None), hint=(0.70, 0.20, -0.70), tilt=0.06 * v * min(1, q * 3), face=dict(smile=0.85, jaw=0.18, lids=1.05))
         b = T("waved1") + 0.30
         k = ease(t, b, b + 0.35)
         rest = (((-0.17, -0.33, 1.105), (0.12, -0.99, -0.05), (0, 0.05, -1)), ((0.17, -0.33, 1.105), (-0.12, -0.99, -0.05), (0, 0.05, -1)))
@@ -826,12 +826,65 @@ def movers(st):
                 suit=tree(q["suit"]), card=tree(q["card"]), fork=[o for e in q["fork"] for o in tree(e)], left=[o for e in q["eaten"].values() for o in tree(e)], rent=tree(q["rent"]), chairs=[o for e in q["kit"].ch.values() for o in tree(e)]), \
         ("fill", "it_lamp", "it_post", "it_gr")
 
-CAPS = []
+CAPS = [("long1-0.10", "o5-0.35", 1640), ("e2-0.20", "looked1-0.50", 1640), ("bed2-1.64", "misses1-0.60", 1640), ("sister1-0.85", "v6-0.15", 380)]
 RIDE, STILL = [], []
 BLACK = []
 PAIRS = [("me", "jar"), ("me", "cup"), ("me", "trp"), ("me", "nob"), ("me", "dad"), ("nob", "jar"), ("nob", "suit"), ("nob", "fork"), ("sis", "lamp"), ("mom", "lamp"), ("mom", "sis"), ("me", "chairs"), ("trp", "cup")]
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.4, fadein=0.01, **k):
+    """A gut lyre and a horn that leaves the last note out, bars 0..9 of 1.52 s."""
+    return ("tune110", at, to, vol, dict(loop=False, start=0.02 + 1.52 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.6, fadein=0.05, **k):
+    """The empty house hums, bars 0..3 of 3.8 s."""
+    return ("low110", at, to, vol, dict(loop=False, start=0.02 + 3.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+AIR = lambda n, a, b, v, start=0.0, **k: (n, a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+MIX = [
+    # he waves
+    AIR("room110", "0", "a2-0.20", 0.16), tune("0", "b1-0.20", 0.22, 0, 0.3), one("pop110", "waved1-0.33", 0.75, 0.50), AIR("day110", "a2-0.20", "o1-0.30", 0.22), one("sign110", "a2-0.10", 1.8, 0.24),
+    # the trumpet
+    one("horn110", "b1+0.18", 2.5, 0.50, 0.0, fade=0.3), one("claps110", "claps1+0.115", 1.75, 0.56, 0.0, fade=0.1),
+    # the birthday
+    tune("b2-0.20", "o1-0.30", 0.18, 4, 0.4), one("chair110", "birth1+0.25", 1.3, 0.34), one("cake110", "three1-0.18", 1.55, 0.40),
+    # the jar
+    AIR("day110", "o1-0.30", "long1-0.10", 0.18, 4.0), one("turn110", "told1+0.03", 1.95, 0.52), AIR("cave110", "long1-0.10", "o5-0.35", 0.26), one("wake110", "long1-0.16", 1.55, 0.44), low("long1+0.10", "asked1-0.40", 0.24, 0, 0.4),
+    one("who110", "asked1-0.30", 0.85, 0.50), one("wheel110", "o2-0.12", 1.6, 0.48), tune("o2-0.20", "yelled1-0.38", 0.18, 6, 0.10), one("yell110", "yelled1-0.27", 1.05, 0.66), one("heads110", "others1+0.10", 1.45, 0.52),
+    one("snore110", "o3-0.10", 1.85, 0.44, 0.0, fade=0.3), tune("o4-0.22", "knock1-0.02", 0.20, 0, 0.2), one("ship110", "o4-0.18", 2.2, 0.44, 0.0, fade=0.3), one("knockc110", "0+36.68", 1.35, 0.60), low("knock1+0.95", "o5-0.30", 0.22, 1, 0.3), one("shut110", "0+40.00", 1.25, 0.80, 0.0, fade=0.3),
+    # somebody has to take it
+    AIR("day110", "o5-0.35", "d1-0.25", 0.18, 7.0), low("o5+0.10", "d1-0.25", 0.26, 2, 0.4),
+    # the cup
+    AIR("room110", "d1-0.25", "nobody1+0.85", 0.17, 2.0), one("smash110", "broke1-0.58", 2.35, 1.00), one("dadstep110", "v1-0.28", 1.25, 0.46), low("d2-0.20", "nobody1+0.80", 0.16, 3, 0.2),
+    one("lit110", "nobody1+0.90", 1.95, 0.70), AIR("night110", "nobody1+0.85", "d3-0.10", 0.22),
+    # I did it, and Nobody did it
+    AIR("room110", "d3-0.10", "e1-0.20", 0.15, 5.0), low("d3+0.40", "then1-0.30", 0.22, 0, 0.3), one("one110", "ifi1-0.10", 0.85, 0.40), one("two110", "nodid1-0.55", 0.85, 0.40), one("green110", "then1-0.28", 2.35, 0.86, 0.0, fade=0.4),
+    # he goes home
+    AIR("night110", "e1-0.20", "e2-0.20", 0.24, 3.0), one("sailor110", "e1-0.18", 2.65, 0.46, 0.0, fade=0.3),
+    # three plates
+    AIR("room110", "e2-0.20", "f1-0.20", 0.18, 1.0), AIR("dinner110", "e2-0.18", "looked1-0.35", 0.30), low("e2-0.10", "looked1+0.30", 0.22, 0, 0.5), low("v2-0.20", "f1-0.25", 0.18, 2, 0.4), AIR("dinner110", "dadno1+0.72", "f1-0.20", 0.30, 0.9),
+    # next door
+    AIR("night110", "f1-0.20", "bed2-1.64", 0.20, 6.0), AIR("empty110", "bed2-1.64", "misses1-0.62", 0.24), tune("f1-0.15", "bed2+0.24", 0.24, 0, 0.12), *[one("bounce110", f"0+{q}", 0.60, 0.56, 0.0, fade=0.05) for q in (74.95, 75.57, 76.19)],
+    AIR("empty110", "misses1-0.62", "every1-0.45", 0.18, 4.0), AIR("wash110", "misses1-0.55", "every1-0.45", 0.20), low("misses1-0.50", "g1-0.20", 0.26, 3, 0.4), AIR("night110", "every1-0.45", "g1-0.20", 0.22, 8.0), one("off110", "every1+0.13", 1.15, 0.52),
+    # only backwards
+    AIR("empty110", "g1-0.20", "ran1-0.55", 0.20, 2.0), one("got110", "gotit1-0.06", 1.25, 0.54), tune("gotit1+0.10", "knock2-0.18", 0.20, 5, 0.12), one("back110", "backw1-0.68", 1.65, 0.50, 0.0, fade=0.15),
+    AIR("night110", "ran1-0.55", "v5-0.15", 0.22, 1.0), AIR("run110", "ran1-0.50", "knock2-0.20", 0.40, 0.0, rate=1.7), one("door110", "knock2-0.02", 0.95, 0.86),
+    # it's me
+    low("v4-0.05", "broke2-0.30", 0.14, 0, 0.3), one("red110", "broke2-0.28", 1.65, 0.66, 0.0, fade=0.35), AIR("room110", "v5-0.15", "h1-0.25", 0.18, 3.0), one("home110", "v5-0.17", 1.95, 0.62, 0.0, fade=0.4),
+    # really empty; and now she
+    AIR("day110", "h1-0.25", "really1-0.15", 0.20, 9.0), tune("end-7.600", "end", 0.20, 5, 0.03, 0.05), one("sign110", "h1-0.10", 1.8, 0.24), one("card110", "really1-0.13", 0.85, 0.44), AIR("room110", "really1-0.15", "end", 0.16, 6.0), one("lampb110", "sister1-0.80", 2.15, 0.44),
+]
+SOUND = dict(drone=[("0", 0.0), ("long1", 0.04), ("o5", 0.06), ("d1", 0.0), ("nobody1+0.9", 0.07), ("e1", 0.03), ("e2", 0.06), ("f1", 0.05), ("bed2+0.8", 0.07), ("g1", 0.0), ("v4", 0.04), ("broke2", 0.0)],
+             booms=[("0+30.30", 0.22), ("nobody1+0.93", 0.20), ("then1+0.10", 0.22), ("sit1+0.12", 0.12), ("bed2+0.78", 0.10)], heart=[], sting=[])
 EP = dict(
     slug="nobody", look="kaki", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[], still=STILL,
     gap=0.55,
