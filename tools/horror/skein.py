@@ -772,6 +772,7 @@ class Tale:
         b, w = np.meshgrid(np.linspace(-2.2, 2.2, 120), np.linspace(-0.5, 11, 50), indexing="xy")
         q = Net("yn_tsk", 50, 120, m["yn_sky"], e, False)
         q.put(np.stack([9.6 * np.sin(b), 9.6 * np.cos(b) - 2.0, w], -1), np.linspace(0, 115, 50), 400)
+        q.o.visible_shadow = False                              # the sun has to get in
         # the rock the water falls from, stones, firs, stump
         self.ball((0.10, 2.10, 0.95), (1.05, 0.72, 1.30), m["yn_stone2"], e), self.ball((-1.05, 1.75, 0.55), (0.62, 0.55, 0.75), m["yn_stone"], e), self.ball((1.25, 1.80, 0.60), (0.70, 0.55, 0.85), m["yn_stone"], e)
         for p, r, k_ in (((-1.12, -0.24, 0.20), (0.34, 0.30, 0.225), "yn_stone"), ((-1.35, 0.55, 0.12), (0.26, 0.24, 0.20), "yn_stone2"), ((1.72, 0.30, 0.10), (0.30, 0.26, 0.24), "yn_stone"), ((1.62, -0.55, 0.08), (0.22, 0.20, 0.16), "yn_stone2"),
@@ -1126,7 +1127,7 @@ def undo(p, m, knit_="yn_knit", rib="yn_rib", tee="yn_tee", skin="bz_hd3"):
             a = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))])
             q = np.interp(np.linspace(0, 1, 40), a / a[-1], np.interp(np.linspace(0, 1, 61), np.linspace(0, 1, 12), q))
             p.sl[i].lay(Pl if u > 0.02 else None, q, 0.0, min(0.945, u * 0.96), 0.03, i, 0.006 * k if u < 0.98 else 0.0)
-            p.cu[i].lay(Pl if u > 0.98 else None, [v * k for v in (0.0445,) * 9 + (0.0485, 0.0490, 0.0480, 0.0455)], 0.925, 0.997)
+            p.cu[i].lay(Pl if u > 0.98 else None, [v * k for v in (0.0445,) * 8 + (0.0482, 0.0488, 0.0474, 0.0432, 0.0345)], 0.925, 0.997)
             p.cut = getattr(p, "cut", [None, None])
             Y, *_ = along(Pl, 30, 0.0, 1.0)
             p.cut[i] = V3(Y[int(min(29, 29 * min(0.945, u * 0.96)))])

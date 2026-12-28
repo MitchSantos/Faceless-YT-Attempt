@@ -1511,3 +1511,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** "So please. Don't tell anyone that" runs into "I got a real heart for Valentine's Day."
 - **Colour rule:** CORAL RED is his: the light in the egg, the ribbons and the seals. YELLOW is the duck and nothing else.
 - **Comment question:** Would you keep it safe?
+
+## 109 Never Pull a Loose Thread. It Pulls Back (story card, decision)
+
+- **Folklore:** the Kashikobuchi story from the Sendai region of Japan, and its sister at the Jōren Falls in Izu: somebody rests beside deep water, a small spider comes out of it again and again and winds its thread round his foot, he ties the thread to a tree stump instead, and the whole stump is pulled into the water. A voice says "clever, clever". Sources: [Jorōgumo, yokai.jp](https://yokai.jp/en/yokai/jorogumo), [Jōren Falls](https://en.wikipedia.org/wiki/J%C5%8Dren_Falls), [Jorōgumo](https://en.wikipedia.org/wiki/Jor%C5%8Dgumo). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** the sweater, the mail slot, the couch, the family's tug-of-war, the visitor made of sleeves, and tying it to itself.
+- **Handled with care:** the spider stays a small spider; the later stories about a spider woman are left out completely. The man in the story is a plain knitted doll in plain clothes, nobody's caricature, and nothing happens to him. The country is named because the story is told there, and with respect. Nobody in the house is touched.
+- **No gore:** wool. Whatever is at the other end is only ever seen by its sleeves, and they are empty.
+- **Hook:** "I pulled a loose thread on my sweater. It pulled back."
+- **Choice 1:** CUT IT (wrong: "Do you know what a spider does, when a thread breaks? It comes to fix it.") / TIE IT TO THE COUCH (right, as the man did. Goodbye, couch.).
+- **Choice 2:** HOLD ON TIGHT (wrong: we won. So now it's here.) / TIE THE ENDS TOGETHER (right: whenever it pulls, it's pulling on itself).
+- **Fair clues:** the thread leaves through the mail slot from the start; the flap moves whenever it pulls; each new thread comes back to the same slot; its sleeves are knitted from what it has already taken.
+- **The end:** "It's been at it all week. Mom got me a new sweater. It has a loose thread. And I know. I know. But"
+- **The loop:** "But" runs into "I pulled a loose thread on my sweater."
+- **Colour rule:** MUSTARD is the wool of my sweater and nothing else; the story's thread is white; the world is teal, slate and blue.
+- **Comment question:** What would you have tied it to?
