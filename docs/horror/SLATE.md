@@ -1540,3 +1540,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the answer to Mom's question is the first word of the film.
 - **Colour rule:** SEA GREEN belongs to whoever is Nobody; the rest is brick, apricot, cream and brown.
 - **Comment question:** What did you break and never own up to?
+
+## 111 If He's at Your Head, You're Fine. If He's at Your Feet, He's Brought Your Coat (story card, decision)
+
+- **Folklore:** "Godfather Death", number 44 in the Grimm collection (type ATU 332), told all over Europe and beyond. A poor man looks for a godfather for his child and finds one who is always on time. The godchild becomes a doctor with one rule: if the godfather stands at the head of the bed, the sick will get well; if he stands at the feet, "he is mine". The doctor turns the patient round. "This time I will pardon it, as thou art my godson." In a neighbouring family of tales somebody asks for time to finish one last prayer, and then never gets to the end of it (motif K551.1). Sources: https://en.wikipedia.org/wiki/Godfather_Death, https://sites.pitt.edu/~dash/grimm044.html, https://folkmasa.org/motiv/ft.php?mishtane=9, https://sites.pitt.edu/~dash/type0332.html. The tale itself was read in full in the public-domain translation by Margaret Hunt (Project Gutenberg 5314); the other pages as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** that he is a tailor, the coats, the coat in my size, nine missed birthdays, a story in place of the prayer, that nobody had ever told him one, and the teller who is ninety-three.
+- **Handled with care:** nobody dies, in pictures or in words, and the word is never said. No scythe, no skeleton, no hood, no religion. The piano teacher gets well and asks for soup; the child has a fever and is well by the morning. He is never cruel: he is polite, tired and curious. His face stays above the lamplight until he sits down on a child's chair, and then it is simply an old man's face.
+- **No gore:** a coat, a bed, a bowl of soup.
+- **Hook:** "If he stands at your head, you'll be fine. If he stands at your feet, he's brought your coat."
+- **Choice 1:** HIDE THE COAT (wrong: he'd brought another one. It was my size.) / TURN THE BED AROUND (right, as in the tale).
+- **Choice 2:** LIE THE OTHER WAY AROUND (wrong: "And so did he." The trick works once, and he said so) / ASK FOR YOUR PRESENT (right).
+- **Fair clues:** he has missed every birthday, so he owes me; he says "Once."; he is never late, so he can wait; the little chair stands in my room from the first picture.
+- **The turn:** "Could you wait, until I finish my story?" "Of course." And he sat down.
+- **The end:** "I was nine, back then. I'm ninety-three. He says it's the best story he's ever heard. And he can't wait to find out how it ends. It ends like this."
+- **The loop:** the end of the story is its first line. That is how you never finish one.
+- **Colour rule:** PERIWINKLE BLUE belongs to the coats he brings; the rest is amber, umber, rust, moss and cream.
+- **Comment question:** If you had to tell a story that never ends, what would it be about?
