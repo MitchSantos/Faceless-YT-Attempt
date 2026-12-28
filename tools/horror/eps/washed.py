@@ -650,9 +650,11 @@ def animate(st, f):
         z = m["_chair"].default_value
         q = 4.4 * (t - t0)
         c = P(-0.62 + 0.62 * S(q), -0.70 + 0.35 * C(1.7 * q), 1.02 - 0.12 * abs(S(2 * q)))
+        c = c.lerp(P(-0.62, -0.22, 1.02), 0.5)
         x, y = -0.40, 0.42
-        sponge(c, P(0, 0, 1), (0, 1, 0))
         she(x, y, 0.10 * S(q), bow=0.95, lift=0.55, hands=(press(c, P(0, 0, 1), P(-0.2, -1, 0)), None), hint=((-0.9, 0.0, 0.2), (0.7, 0.4, -0.5)), curls=(PRESS[0], (0.1, 0.14, 0.18, 0.24)), thumb=(PRESS[1], 0.3), face=dict(lids=0.7, smile=0.5, nod=0.2), sway=0.7)
+        far = need("her").hand[0].root.matrix_world.translation - press(c, P(0, 0, 1), P(-0.2, -1, 0)).translation     # her arm is only so long: the sponge stays in the hand
+        sponge(c + far, P(0, 0, 1), (0, 1, 0))
         F(0, (1.0, -2.0, 2.3), (-0.5, -0.6, 0.8), 0.8, 18, PALE)
         glow(P(x, y, 1.5), 1, 15.0, 0.5, 0.8, 1.6)
         hero, wide = P(-0.3, -0.9, 0.8), 10.0
