@@ -1437,3 +1437,33 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** back to the hall in the evening, over her shoulder.
 - **Colour rule:** the house is dark green, the picture is black and white, she is raspberry. YELLOW belongs to the pencil and to what it draws.
 - **Comment question:** What would you have drawn?
+
+## 104 I Sold the Tooth Fairy All My Teeth. Pickup Is on Friday (story card, told)
+
+- **Folklore:** in many places it isn't a fairy who comes for the milk teeth, it is a mouse. In Spain he is called Ratoncito Pérez: the mouse is older than the story, and in 1894 Luis Coloma wrote it down for the eight-year-old king Alfonso XIII, who had just lost a tooth. In France it is the little mouse, often traced back to a fairy tale by Madame d'Aulnoy. Sources: [Ratoncito Pérez](https://en.wikipedia.org/wiki/Ratoncito_P%C3%A9rez), [Perez the Mouse, Project Gutenberg](https://www.gutenberg.org/ebooks/29447), [The Little Mouse](https://en.wikipedia.org/wiki/The_Little_Mouse). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** the note, the price, the pickup date, the palace behind the skirting board that is built from every tooth anybody ever lost, and the way out: nobody ever wrote whose teeth.
+- **Handled with care:** no country named, no straw hat, no gold spectacles, no biscuit box (those are Coloma's). The mice are ordinary mice who do their job and are very polite.
+- **No gore:** no tooth is ever pulled in the picture, there is no blood and no dentist. Wobbling teeth make music.
+- **Hook:** a boy's bed buried under gold coins, and a note.
+- **Fair clues:** the note is shown in full in the first minute: HOW MUCH FOR ALL OF THEM? It says nothing about whose; the comb, the saw and the zipper are all in the room from the first picture on; Grandpa's teeth stand in a glass in the hall.
+- **The turn:** "I never wrote whose."
+- **The end:** nothing in the house has teeth any more. Grandpa: "Hash anybody sheen my teesh?" And a new note, although nobody asked: "How much for the rest of you?"
+- **The loop:** the boy's own question comes back: "I asked the tooth mouse how much it would pay for all of them."
+- **Colour rule:** ivory white belongs to teeth. Nothing else in the house is white; paper is brown, sheets are blue.
+- **Comment question:** What would you have asked for?
+
+## 105 This Field Has One Gate. I Came In Through It (story card, decision)
+
+- **Folklore:** the stray sod of Ireland (fód seachráin): one piece of grass that looks like all the others. Whoever steps on it can't find the way out any more, not even out of a field they know. People turned a coat inside out or swapped their shoes; and some said that only somebody else can get you out. Sources: [Stray sod](https://en.wikipedia.org/wiki/Stray_sod), [Echo Live](https://www.echolive.ie/nationalnews/arid-41505455.html), [A Book of Creatures](https://abookofcreatures.com/2016/01/08/stray-sod/), [the Schools' Collection at dúchas.ie](https://duchas.ie/en/cbes/5008999/4975403). Read as search summaries only, the pages themselves could not be opened from here.
+- **Ours:** the little sister who is carried because her shoes are new, the field on the other side of the field, the humps along the wall, and the piece of grass that comes home on a shoe.
+- **Handled with care:** no country named and no accents. What some tellings say about who is buried under the sod is left out completely. The coat was already used in EP35, so here it is the shoes.
+- **No gore:** nobody is hurt. The people in the field are only tired, and they move over.
+- **Hook:** a boy with a small girl on his back, a wall all around, a lit kitchen window so near one could throw a ball at it. "This field has one gate. I came in through it. And I can't find it."
+- **Choice 1:** CLIMB THE WALL (wrong: behind it is the same field, and somebody is just climbing over the wall on the other side) / SWAP YOUR SHOES (right, and there is the gate, and behind it is a field).
+- **Choice 2:** RUN TO THE LIGHT (wrong: the path in the grass is deep, and it is mine, and one of the humps moves over to make room) / ASK YOUR SISTER (right).
+- **Fair clues:** she points and says "There" from the beginning, and she is always right; her shoes stay clean and red in every picture; grass is stuck to my shoe when I swap them; the humps along the wall sit there from the first picture on.
+- **The turn:** she never touched the ground. "I'd been carrying her the whole time."
+- **The end:** soup, light, bed. There is still a piece of grass on one of my shoes. "Our kitchen has one door. I came in through it. And my sister's asleep."
+- **The loop:** from the kitchen without a door back to the field without a gate.
+- **Colour rule:** RED is the way out: the gate, and her shoes. Nothing else is red.
+- **Comment question:** Who would you have asked?
