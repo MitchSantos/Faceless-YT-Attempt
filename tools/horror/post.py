@@ -1903,6 +1903,30 @@ def mezzotint(a):
     return grain(vignette(a + np.array([0.010, 0.012, 0.016]), 0.26), 0.021, 9)
 
 
+def clover(a):
+    """EP105: the field with one gate. A violet dusk over cold green, honey in the window; red stays the loudest thing in every picture."""
+    hot = np.clip(a - 0.58, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * glow * np.array([1.15, 0.86, 0.56])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:]
+    red = np.clip((r - 1.9 * np.maximum(g, b)) * 5, 0, 1)
+    green = np.clip((g - 1.04 * np.maximum(r, b)) * 7, 0, 1)
+    a = lum + (a - lum) * (1.04 + 0.26 * red + 0.10 * green)
+    m = np.clip((lum - 0.05) * 1.9, 0, 1)
+    a = a * (np.array([1.00, 0.93, 1.16]) * (1 - m) + np.array([1.045, 1.000, 0.945]) * m)
+    a = a * (1 - 0.10 * green * np.array([1.0, 0.0, 0.2]))
+    a = np.clip(a, 0, None)
+    a = a - 0.34 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.28 * (a - 0.33) * np.clip(1 - np.abs(a - 0.36) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.012, 0.010, 0.020]), 0.24), 0.021, 9)
+
+
 def nacre(a):
     """EP104: the tooth mouse. Aubergine dark, honey light, and mother-of-pearl on every tooth."""
     hot = np.clip(a - 0.60, 0, 1)

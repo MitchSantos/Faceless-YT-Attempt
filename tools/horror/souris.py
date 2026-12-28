@@ -1017,6 +1017,13 @@ class Tape:
 
 
 # ---------------------------------------------------------------- the bedroom
+def _seamless(o):
+    """The wallpaper is measured from the room, not from the middle of each piece of wall: no flower is cut at a seam."""
+    o.data.transform(o.matrix_basis)
+    o.matrix_basis = Matrix.Identity(4)
+    return o
+
+
 class Room:
     """set(on, sky (strength), col, lamp 0..1, door (radians the small door stands open), glow 0..1 behind it)"""
 
@@ -1028,12 +1035,12 @@ class Room:
         bx("ra_ce", ((RX0 + RX1) / 2, (RY0 + RY1) / 2, RH + 0.05), (RX1 - RX0 + 0.4, RY1 - RY0 + 0.4, 0.1), m["ra_ceil"], e, 0.0)
         x0, x1, z0, z1 = WIN
         for a, b, c, d in ((RX0 - tk, x0, 0, RH), (x1, RX1 + tk, 0, RH), (x0, x1, 0, z0), (x0, x1, z1, RH)):
-            bx("ra_wb", ((a + b) / 2, RY1 + tk / 2, (c + d) / 2), (b - a, tk, d - c), w, e, 0.0)
+            _seamless(bx("ra_wb", ((a + b) / 2, RY1 + tk / 2, (c + d) / 2), (b - a, tk, d - c), w, e, 0.0))
         bx("ra_wl", (RX0 - tk / 2, (RY0 + RY1) / 2, RH / 2), (tk, RY1 - RY0 + 0.1, RH), w, e, 0.0)
         bx("ra_wf", ((RX0 + RX1) / 2, RY0 - tk / 2, RH / 2), (RX1 - RX0 + 0.3, tk, RH), w, e, 0.0)
         y0, hw, h = HO
         for a, b, c, d in ((RY0 - 0.1, y0 - hw - 0.004, 0, RH), (y0 + hw + 0.004, RY1 + 0.05, 0, RH), (y0 - hw - 0.004, y0 + hw + 0.004, h + 0.004, RH)):
-            bx("ra_wr", (RX1 + tk / 2, (a + b) / 2, (c + d) / 2), (tk, b - a, d - c), w, e, 0.0)
+            _seamless(bx("ra_wr", (RX1 + tk / 2, (a + b) / 2, (c + d) / 2), (tk, b - a, d - c), w, e, 0.0))
         # skirting boards: 20 cm, honey-brown; on the right an arch is cut into it
         SKH = 0.200
         bx("ra_sk", ((RX0 + RX1) / 2, RY1 - 0.011, SKH / 2), (RX1 - RX0, 0.022, SKH), m["ra_trimx"], e, 0.004), bx("ra_sk", ((RX0 + RX1) / 2, RY0 + 0.011, SKH / 2), (RX1 - RX0, 0.022, SKH), m["ra_trimx"], e, 0.004)

@@ -213,6 +213,7 @@ def animate(st, f):
         g[k].h.set((0.35, 0.40, 0.46, 0.52), 0.25)
     for q in st.area + st.pt:
         q.data.energy = 0.0
+    g["room"].lt.data.energy = g["room"].li.data.energy = 0.0   # its lamps burn only when a picture asks for them
     g["pal"].set(where == "wall"), g["shed"].set(where == "shed"), g["kit"].set(where == "kit")
     m["_glow"].default_value = 5.0
     blink = lambda s=0.0, per=3.3: max(0.0, 1 - abs(((t + s) % per) - 1.6) / 0.085)    # noqa: E731
@@ -403,7 +404,7 @@ def animate(st, f):
             Fd, n = V3((-0.80, 0.52, 0.10)), V3((-0.12, 0.05, -0.99))
             E_ = V3((0.360, 1.715, 0.690)) + V3((-0.10, 0.155, 0.085)) * k
             GM.pinch(g["arm"].h, E_, Fd, n, 0.024)
-            g["arm"].place(g["arm"].h.root.matrix_world.copy(), (0.92, 1.18, 1.12), (0.7, -0.4, -0.6), 0.27)
+            g["arm"].place(g["arm"].h.root.matrix_world.copy(), (0.82, 1.66, 0.98), (0.5, 0.5, -0.5), 0.29)
             g["flow"].set([tr(PL + V3((-0.02, 0.0, -0.030))) @ rot(0.5, 4, "Z") @ rot(0.16, 4, "X") @ Matrix.Scale(1.30, 4)])
             g["glint"].set(PL + V3((-0.012, -0.006, -0.025)), cam, 0.026 * S(PI * ease(t, T("coin1") - 0.10, T("coin1") + 0.85)), 0.6 * u)
             F(0, (0.95, 0.90, 1.70), (0.36, 1.66, 0.62), 0.5, 12, PALE)
@@ -692,7 +693,7 @@ def animate(st, f):
         night(0.0, 1.00, 0.12, 1.2, 2.05 * ease(t, t0 + 0.05, t0 + 0.42), 1.6)
         m["_glow"].default_value = 7.0
         L = []
-        head = 0.30 + 0.27 * (t - t0 - 0.55)                    # how far the first one has come
+        head = 0.40 * (t - t0 - 0.30)                    # how far the first one has come
         for i in range(24):
             s_ = head - 0.088 * i
             if s_ < 0:
@@ -973,7 +974,7 @@ def movers(st):
     return dict(me=ok(g["me"].objs()), opa=ok(g["opa"].objs()), clk=ok(g["c"].obs), mtw=ok(g["m2"].obs), mth=ok(g["m3"].obs), arm=fam(g["arm"].h.root) + [g["arm"].o], arl=fam(g["arm2"].h.root) + [g["arm2"].o], cart=ok(g["cart"].obs), bike=fam(g["bike"].root),
                 lens=ok(g["lens"].obs), fork=ok(g["kit"].fobs), glass=ok(g["kit"].gobs)), ("fill", "lant", "sa_glint", "ra_flow", "ra_milk", "ra_hoard", "ra_comb_s", "ra_saw_s", "ra_rake_s", "ra_zs", "ra_crowd", "ca_l", "bk_halo", "bk_cone")
 
-CAPS = []
+CAPS = [("wrote1-0.25", "b4-0.50", 1650), ("h1-0.40", "much3-0.15", 1650)]
 RIDE = []
 BLACK = []
 PAIRS = (("me", "clk"), ("me", "mtw"), ("me", "bike"), ("me", "fork"), ("opa", "glass"), ("me", "opa"), ("arm", "lens"))
@@ -1024,10 +1025,10 @@ MIX = [
     # a light in the wall
     DARK("d2-0.30", "looked1-0.35", 0.24, 7.0), low("d2-0.10", "looked1-0.40", 0.20, 0, 0.3), one("glow102", "saw1-0.10", 2.4, 0.30, 0.05), WALL("saw1+0.10", "looked1-0.35", 0.10, 2.0, lp=900, fadein=0.8), WALL("looked1-0.35", "e1-0.50", 0.34, 3.0, fade=0.25),
     # a palace
-    ("palace104", "palace1-0.55", "palace1+5.60", 0.46, dict(loop=False, fade=0.8, fadein=0.02)), tune("lost1+0.60", "waiting1-0.40", 0.16, 2, 0.3), one("count104", "tower1+0.55", 0.5, 0.40, 0.0), one("count104", "tower1+0.95", 0.5, 0.34, 0.0, rate=1.1), one("count104", "tower1+1.35", 0.5, 0.40, 0.0),
+    ("palace104", "palace1-0.55", "palace1+5.60", 0.36, dict(loop=False, fade=0.8, fadein=0.02)), tune("lost1+0.60", "waiting1-0.40", 0.16, 2, 0.3), one("count104", "tower1+0.55", 0.5, 0.40, 0.0), one("count104", "tower1+0.95", 0.5, 0.34, 0.0, rate=1.1), one("count104", "tower1+1.35", 0.5, 0.40, 0.0),
     one("turn104", "waiting1-0.12", 1.2, 0.80, 0.0), low("waiting1+0.20", "e1-0.55", 0.20, 3, 0.3),
     # on Friday night they came
-    DARK("e1-0.50", "e2-0.35", 0.20, 1.0), one("door104", "e1-0.46", 0.9, 0.66, 0.0), FEET("e1-0.10", "e2-0.35", 0.42, 0.5, fadein=0.5), tune("came1-0.25", "e2-0.40", 0.20, 0, 0.3), one("trot104", "came1+0.30", 1.2, 0.30, 0.0),
+    DARK("e1-0.50", "e2-0.35", 0.20, 1.0), one("door104", "e1-0.46", 0.9, 0.52, 0.0), FEET("e1-0.10", "e2-0.35", 0.42, 0.5, fadein=0.5), tune("came1-0.25", "e2-0.40", 0.20, 0, 0.3), one("trot104", "came1+0.30", 1.2, 0.30, 0.0),
     # they had my note with them
     DARK("e2-0.35", "f1-0.45", 0.20, 4.0), low("had1-0.10", "saw2-0.20", 0.18, 1, 0.4), one("pull104", "had1-0.10", 0.7, 0.36, 0.0), one("count104", "much1+0.02", 0.5, 0.30, 0.0), low("e3-0.10", "never1-0.10", 0.14, 2, 0.4), one("ting104", "saw2+0.05", 1.4, 0.34, 0.0),
     tune("whose1+0.25", "f1-0.40", 0.24, 0, 0.3),
@@ -1045,7 +1046,7 @@ MIX = [
 ]
 SOUND = dict(drone=[("0", 0.05), ("paid1-0.3", 0.0), ("b1", 0.03), ("another1", 0.07), ("m1", 0.04), ("pick1", 0.09), ("c2", 0.03), ("all2", 0.07), ("d1", 0.03), ("saw1", 0.10), ("looked1", 0.06), ("palace1", 0.0), ("tower1", 0.05), ("waiting1", 0.12), ("e1", 0.07), ("e2", 0.09), ("saw2", 0.05), ("whose1", 0.0),
                     ("f3", 0.04), ("g1-0.35", 0.0), ("another2", 0.07), ("m3", 0.10), ("much3", 0.12)],
-             booms=[("friday1", 0.20), ("m2_e+0.40", 0.18), ("palace1-0.30", 0.26), ("waiting1+0.02", 0.30), ("rest3+0.05", 0.26)], heart=[], sting=[])
+             booms=[("friday1", 0.20), ("m2_e+0.40", 0.18), ("palace1-0.30", 0.26), ("waiting1+0.02", 0.24), ("rest3+0.05", 0.26)], heart=[], sting=[])
 EP = dict(
     slug="pickup", look="nacre", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[],
     gap=0.66,
