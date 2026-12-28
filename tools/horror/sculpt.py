@@ -844,6 +844,83 @@ def lionhead():
     save("lionjaw", v * 0.5, f, dict(c=c))
 
 
+def teeth104():
+    """EP104: milk teeth, ten times life size, the crown up, the neck of the tooth at z 0: toothi (front), toothc (corner), toothm (back)."""
+    F = Field((-0.075, -0.065, -0.115), (0.075, 0.065, 0.125), 0.0030)          # front
+    x, y, z = (F.P[..., i] for i in range(3))
+    F.add(F.ell((0, 0, 0.040), (0.043, 0.033, 0.062)))
+    F.add(F.ell((0, -0.004, 0.072), (0.047, 0.020, 0.036)), 0.020)
+    F.add(F.cap((0, 0, 0.010), (0, 0.006, -0.090), 0.026, 0.010), 0.014)
+    F.cut(F.ell((0, 0.052, 0.075), (0.034, 0.036, 0.046)), 0.012)
+    F.cut(0.104 - z, 0.006)
+    v, f, n = F.mesh()
+    save("toothi", v, f, {})
+    F = Field((-0.070, -0.070, -0.125), (0.070, 0.070, 0.125), 0.0030)          # corner
+    F.add(F.ell((0, 0, 0.034), (0.042, 0.040, 0.050)))
+    F.add(F.cap((0, -0.002, 0.050), (0, -0.004, 0.092), 0.030, 0.008), 0.022)
+    F.add(F.cap((0, 0, 0.010), (0, 0.008, -0.100), 0.028, 0.010), 0.014)
+    v, f, n = F.mesh()
+    save("toothc", v, f, {})
+    F = Field((-0.085, -0.080, -0.110), (0.085, 0.080, 0.095), 0.0030)          # back
+    P = F.P
+    bx_ = (np.abs(P[..., 0] / 0.056) ** 3.2 + np.abs(P[..., 1] / 0.052) ** 3.2 + np.abs((P[..., 2] - 0.030) / 0.036) ** 3.2) ** (1 / 3.2)
+    F.add((bx_ - 1) * 0.045)
+    for a, b in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        F.add(F.ell((a * 0.029, b * 0.026, 0.056), (0.023, 0.022, 0.020)), 0.010)
+        F.add(F.cap((a * 0.026, b * 0.022, 0.004), (a * 0.040, b * 0.032, -0.078), 0.020, 0.0085), 0.014)
+    F.cut(F.cap((-0.05, 0, 0.082), (0.05, 0, 0.082), 0.013), 0.010)
+    F.cut(F.cap((0, -0.05, 0.082), (0, 0.05, 0.082), 0.013), 0.010)
+    v, f, n = F.mesh()
+    save("toothm", v, f, {})
+
+
+def maus():
+    """EP104: the head and the lower jaw of a mouse, ten times life size (it stands one metre tall). Origin inside the skull, the nose towards -Y."""
+    F = Field((-0.21, -0.32, -0.19), (0.21, 0.23, 0.21), 0.0042)
+    F.add(F.ell((0, 0.030, 0.030), (0.150, 0.165, 0.142)))
+    both(lambda s: F.add(F.ell((s * 0.072, -0.055, -0.040), (0.086, 0.100, 0.078)), 0.040))
+    F.add(F.cap((0, -0.060, 0.000), (0, -0.225, -0.036), 0.100, 0.043), 0.040)
+    both(lambda s: F.add(F.ell((s * 0.027, -0.212, -0.058), (0.036, 0.050, 0.030)), 0.012))
+    both(lambda s: F.add(F.cap((s * 0.050, -0.105, 0.098), (s * 0.112, -0.050, 0.088), 0.020, 0.016), 0.030))
+    both(lambda s: F.cut(F.ell((s * 0.104, -0.112, 0.048), (0.044, 0.046, 0.044)), 0.016))
+    F.cut(F.cap((0, -0.285, -0.036), (0, -0.262, -0.095), 0.007), 0.008)
+    v, f, n = F.mesh()
+    save("maus", v, f, {})
+    F = Field((-0.12, -0.25, -0.17), (0.12, 0.08, -0.02), 0.0035)
+    F.add(F.cap((0, 0.000, -0.090), (0, -0.165, -0.098), 0.060, 0.024))
+    F.cut(F.ell((0, -0.150, -0.066), (0.034, 0.090, 0.020)), 0.008)
+    v, f, n = F.mesh()
+    save("mausjaw", v, f, {})
+
+
+def mauspaw():
+    """EP104: the mouse's hands (0 open, 1 closed round something) and its hind foot, ten times life size. Hand: the wrist at 0, fingers +Z, the palm looks to -Y, the thumb on +X. Foot: the ankle over 0, toes to -Y, the sole at z 0."""
+    for k, nm in ((0, "mpaw0"), (1, "mpaw1")):
+        F = Field((-0.075, -0.080, -0.030), (0.075, 0.040, 0.125), 0.0021)
+        F.add(F.ell((0, 0, 0.026), (0.029, 0.017, 0.032)))
+        F.add(F.cap((0, 0.002, -0.020), (0, 0, 0.010), 0.019, 0.020), 0.012)
+        for x, ln in ((-0.024, 0.036), (-0.008, 0.043), (0.008, 0.043), (0.024, 0.037)):
+            a = (x, 0.001, 0.046)
+            if k == 0:
+                b = (x * 1.75, -0.006, 0.046 + ln)
+                F.add(F.cap(a, b, 0.0088, 0.0070), 0.007), F.add(F.ell(b, (0.0088, 0.0088, 0.0095)), 0.004)
+            else:
+                b, c = (x * 1.1, -0.020, 0.046 + 0.55 * ln), (x * 1.05, -0.046, 0.046 + 0.15 * ln)
+                F.add(F.cap(a, b, 0.0088, 0.0082), 0.006), F.add(F.cap(b, c, 0.0082, 0.0078), 0.004)
+        b = (0.047, -0.016, 0.036) if k == 0 else (0.030, -0.040, 0.026)
+        F.add(F.cap((0.018, -0.003, 0.014), b, 0.0095, 0.0080), 0.008)
+        v, f, n = F.mesh()
+        save(nm, v, f, {})
+    F = Field((-0.065, -0.200, -0.006), (0.065, 0.060, 0.070), 0.0027)
+    F.add(F.cap((0, 0.018, 0.022), (0, -0.105, 0.017), 0.024, 0.021))
+    F.add(F.cap((0, 0.010, 0.024), (0, 0.006, 0.055), 0.021, 0.021), 0.016)
+    for x in (-0.026, 0.0, 0.026):
+        F.add(F.cap((x * 0.7, -0.105, 0.016), (x * 1.5, -0.158 - 0.012 * (x == 0), 0.0125), 0.0135, 0.0100), 0.010)
+    F.cut(F.P[..., 2] - 0.002, 0.004)
+    v, f, n = F.mesh()
+    save("mfoot", v, f, {})
+
+
 def save(name, v, f, extra):
     np.savez_compressed(OUT / f"{name}.npz", v=(v * 1e5).astype(np.int16), f=f.astype(np.int32), **{k: np.round(np.asarray(a, np.float32), 4).astype(np.float16) for k, a in extra.items()})
     print(name, len(v), "points", (OUT / f"{name}.npz").stat().st_size // 1024, "KB")
