@@ -1482,3 +1482,18 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the last look at the dog runs back to the fire and "I've cried wolf three times".
 - **Colour rule:** PINK is that one flower and nothing else.
 - **Comment question:** When did you know?
+
+## 107 Don't Tilt Your Phone (story card, decision)
+
+- **Folklore:** the nursery rhyme "There Was a Crooked Man" (Roud 4826), first printed by James Orchard Halliwell in *The Nursery Rhymes of England*, 1842: he finds a crooked sixpence against a crooked stile, buys a crooked cat, which catches a crooked mouse, and they all live together in a little crooked house. Sources: [There Was a Crooked Man](https://en.wikipedia.org/wiki/There_Was_a_Crooked_Man), [Folklorist.org](https://folklorist.org/song/There_Was_a_Crooked_Man). Read as search summaries only, the pages themselves could not be opened from here. The explanations with a Scottish general or a village of crooked houses are unproven, so they are not mentioned.
+- **Ours:** where the house comes from: it is made. He lends you his coin, and then your house begins to lean until it fits him.
+- **Handled with care:** he is a leaning shape, straight as a ruler and thirty degrees off, never a bent back: no caricature of a disabled person or of old age. He is polite and never grabs anybody. Nothing of the film character of the same name.
+- **No gore:** nobody is hurt, not even when the house falls over.
+- **Hook:** he stands leaning in front of a house that lies on its side, and takes his hat off to you. "Don't tilt your phone. I mean it. He's only crooked as long as you're straight."
+- **Choice 1:** TILT YOUR PHONE (wrong: now he is straight, and everything else is crooked, and so are we) / KEEP IT STRAIGHT (right).
+- **Choice 2:** PUSH IT BACK UP (wrong: it stops, exactly as crooked as he is) / TIP IT OVER (right: now it is the wrong kind of crooked).
+- **Fair clues:** the coin is bent; the pictures, the table and the house lean the same way he does, a little more each time; the level always agrees with the house, never with the street; the house on its side is already in the very first picture.
+- **The end:** "We live on the wall now. You get used to it. But he's still looking for a house. One that leans just enough."
+- **The loop:** "So whatever you do," runs into "Don't tilt your phone."
+- **Colour rule:** PLUM is his: his coat, his hat band, his cat's ribbon, his mouse's vest.
+- **Comment question:** Did you tilt it?

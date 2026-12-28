@@ -615,6 +615,10 @@ def me_(m, k=0.84):
     VI._dress(p, m, "ak_must", SK.JUMP, "ak_mustd", 0.0, 0.0, 1.03)
     n0 = {o.name for o in bpy.data.objects}
     GN._glasses(m, p.h.head)
+    for nm in [o.name for o in bpy.data.objects if o.name not in n0 and o.name.startswith("gn_glarm")]:
+        bpy.data.objects.remove(bpy.data.objects[nm])           # his head is narrow: shorter temples, close to the skin, up to the ears
+    for s in (-1, 1):
+        D.tube("gn_glarm", [V3((s * 0.057, -0.100, 0.007)), V3((s * 0.082, -0.074, 0.009)), V3((s * 0.0825, -0.012, 0.008))], 0.0014, m["bz_iron"], p.h.head)
     e = p.gl = H.empty("akm_gl", p.h.head)
     for nm in [o.name for o in bpy.data.objects if o.name not in n0 and o.name != e.name]:
         o = bpy.data.objects[nm]
@@ -686,4 +690,7 @@ def sleeve(m, name, s, him=False):
     """My arm from my side; him: his."""
     import wadi as WD
     k = "ak_plum" if him else "ak_must"
-    return WD.Sleeve(name, dict(m, boyskin=m["bz_hd" + ("" if him else "2")], nnail=m["bz_nl" + ("" if him else "2")], pyj=m[k], pyja=m[k], band_=m[k + "d"]), s)
+    if not him and "ak_hd" not in m:                            # so near, and in the sun, the hand of a brown boy has to be darker than his face to look the same
+        a = (0.205, 0.108, 0.064)
+        m["ak_hd"], m["ak_nl"] = RU.skin("ak_hd", a, tuple(q * 0.86 for q in a), (a[0], a[1] * 0.62, a[2] * 0.60), tuple(q * 0.42 for q in a), 0.03), D.mat("ak_nl", (0.310, 0.180, 0.130), 0.35)
+    return WD.Sleeve(name, dict(m, boyskin=m["bz_hd" if him else "ak_hd"], nnail=m["bz_nl" if him else "ak_nl"], pyj=m[k], pyja=m[k], band_=m[k + "d"]), s)

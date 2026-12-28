@@ -60,7 +60,7 @@ def his(base, p, a=HIS):
 
 HB = hall(A5, IN[0], IN[1], 0.0)
 A1 = ((HX + 0.42, 1.02, 1.42), (HX + 0.62, 3.75, 1.36), 27, 5.0)        # where we stand when we have to decide
-A2 = ((1.35, -8.70, 1.50), (1.30, 0.0, 1.95), 27, 0.0)
+A2 = ((1.20, -8.90, 1.50), (1.12, 0.0, 1.95), 26, 0.0)
 SEE = ((HX - 0.02, 2.62, 1.66), (HX - 0.05, 1.45, 1.55), 40)            # me, seen from where he stands
 
 
@@ -109,7 +109,7 @@ def _camera():
         live=[("0", (-0.55, -8.55, 1.22), (-0.42, -5.4, 1.06), 33), ("1", (-0.52, -8.25, 1.24), (-0.40, -5.4, 1.08), 33)],
         ours=[("0", (0.55, -9.9, 1.50), (1.35, 0.0, 2.35), 28), ("house1+0.70", (0.62, -8.8, 1.45), (1.32, 0.0, 2.10), 28), ("1", (0.72, -5.6, 1.32), (1.12, 0.0, 1.45), 29)],
         enough=[("0", (-1.15, -9.55, 1.62), (0.45, -2.0, 1.75), 31), ("1", (-1.10, -9.25, 1.62), (0.48, -2.0, 1.76), 31)],
-        ask2=[("0", (1.35, -9.10, 1.50), *A2[1:]), ("1", *A2)],
+        ask2=[("0", (1.20, -9.30, 1.50), *A2[1:]), ("1", *A2)],
         ask2b=[("0", *A2), ("1", *A2)],
         push=[("0", (5.75, -3.20, 1.52), (3.02, 1.10, 1.22), 31), ("1", (5.60, -3.00, 1.48), (3.02, 1.10, 1.24), 32)],
         stopd=[("0", (4.70, -3.10, 1.40), (3.30, 0.90, 1.28), 33), ("1", (4.64, -3.00, 1.38), (3.30, 0.90, 1.30), 34)],
@@ -426,7 +426,7 @@ def animate(st, f):
         v = t - T("bent1") + 0.05
         if 0 < v < 0.7:
             g["glint"].set(c + up * 0.018 + R3 @ V3((0.008, 0, 0.01)), cam, 0.012 * S(PI * v / 0.7), 0.8 * v)
-        F(0, cam + R3 @ V3((-0.35, 0.35, 0.05)), c, 0.25, 2.2, PALE)
+        F(0, cam + R3 @ V3((-0.35, 0.35, 0.05)), c, 0.25, 0.45, PALE)
         hero, wide = tuple(c), 0.5
     elif w == "home":
         day()
@@ -732,8 +732,8 @@ def animate(st, f):
                 X = tr((3.92, -0.95, 0)) @ rot(-0.75, 4, "Z")
                 mo.pose(X, dict(smile=-0.35, lids=1.08, nod=-0.28 - look_, yaw=0.10), hands=own(HIPS)(X), hint=(0.92, -0.30, -0.25))
                 kid(2.72, -1.55, -0.35, nod=-0.26, head=0.25 * S(0.9 * t), face=dict(smile=-0.2, lids=1.1 - blink(), jaw=0.10))
-                X = man(-1.02, -3.55, 0.25, smile=0.45, lids=1.1 - blink(0.9), yaw=0.25)
-                cat(-1.72, -3.70, 0.35, head=(0.3, 0, 0))
+                X = man(-0.80, -3.62, 0.25, smile=0.45, lids=1.1 - blink(0.9), yaw=0.25)
+                cat(-1.42, -3.95, 0.35, head=(0.3, 0, 0))
         else:                                                   # it holds!
             q = t - T("stopped1") - 0.12
             hop = 0.16 * abs(S(5.6 * q))
@@ -828,11 +828,11 @@ def animate(st, f):
                 v = min(1.0, r / 1.4)
                 g["puff"].set(i, V3((1.9 + 0.42 * i, -0.25 - 0.9 * v ** 0.6 - 0.1 * (i % 3), 0.15 + (0.35 + 0.18 * (i % 4)) * v ** 0.6)), cam, 0.30 + 0.75 * v ** 0.6, 0.50 * (1 - v) ** 1.2, (0.66, 0.52, 0.42))
         j = 0.10 * S(PI * min(1.0, max(0.0, r) / 0.22))
-        X = him.frame(-0.55, -3.55, 0.45, HIS, M.gz1(-0.55, -3.55) + j) @ Matrix.Scale(him.k, 4)
+        X = him.frame(-0.05, -3.75, 0.45, HIS, M.gz1(-0.05, -3.75) + j) @ Matrix.Scale(him.k, 4)
         hd = ease(r, 0.0, 0.18)
         H0 = hand(X, (-0.215, -0.120, 1.545), (0.35, -0.05, 0.94), (0.75, 0.62, -0.20))
-        him.set(-0.55, -3.55, 0.45, HIS, M.gz1(-0.55, -3.55) + j, smile=0.3 - 0.6 * hd, lids=1.0 + 0.25 * hd - blink(1.5), yaw=0.45, jaw=0.35 * hd, hands=(lambda X_: (H0, None)) if hd > 0.5 else None)
-        cat(-1.35, -3.75, 0.55, z=M.gz1(-1.35, -3.75) + 0.6 * j, head=(0.35, 0, 0))
+        him.set(-0.05, -3.75, 0.45, HIS, M.gz1(-0.05, -3.75) + j, smile=0.3 - 0.6 * hd, lids=1.0 + 0.25 * hd - blink(1.5), yaw=0.45, jaw=0.35 * hd, hands=(lambda X_: (H0, None)) if hd > 0.5 else None)
+        cat(-0.80, -4.05, 0.55, z=M.gz1(-0.80, -4.05) + 0.6 * j, head=(0.35, 0, 0))
         F(0, (-2.6, -7.2, 2.6), (-0.4, -3.5, 1.4), 1.0, 100, PALE), F(1, (3.4, -9.0, 4.2), (3.4, 0, 1.8), 1.8, 330, PALE)
         hero, wide = (0.6, -2.0, 1.6), 5.5
     elif w in ("came", "wrong"):
@@ -967,9 +967,10 @@ def movers(st):
     q = st.got
     import askew as M
     mesh = lambda L: [o for o in L if o.type in ("MESH", "CURVE")]    # noqa: E731
-    sam = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and o.name.startswith("sam_")]
-    return dict(him=mesh(q["him"].objs()), me=mesh(q["me"].objs()), dad=mesh(q["dad"].objs()), mom=sam, cat=mesh(M.fam(q["cat"].body)) if hasattr(q["cat"], "body") else [], house=q["house"].obs, level=mesh(M.fam(q["level"][0])),
-                jack=mesh(M.fam(q["jacket"])), ar=mesh(M.fam(q["ar"].h.root)) + [q["ar"].o]), ("fill", "ak_gr", "ak_puff", "ak_smk", "sa_glint", "ak_peas", "ak_coin", "ak_land")
+    import belfry as BF
+    sam = mesh(BF.objs_(q["mom"]))
+    return dict(him=mesh(q["him"].objs()), me=mesh(q["me"].objs()), dad=mesh(q["dad"].objs()), mom=sam, mouse=mesh(M.fam(q["mouse"].root)) if hasattr(q["mouse"], "root") else [], cat=mesh(M.fam(q["cat"].body)) if hasattr(q["cat"], "body") else [], house=q["house"].obs, level=mesh(M.fam(q["level"][0])),
+                jacket=mesh(M.fam(q["jacket"])), ar=mesh(M.fam(q["ar"].h.root)) + [q["ar"].o]), ("fill", "ak_gr", "ak_puff", "ak_smk", "sa_glint", "ak_peas", "ak_coin", "ak_land")
 
 CAPS = []
 RIDE = []
