@@ -74,7 +74,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["cac"]):
             y = 3.0 - ((v * t + (0.3, 2.6, 4.7)[i]) % 6.2)
             put(o, ((-1.36, 1.36, -1.38)[i], y, 0.03), (0, 0, i), 0.72 * min(1.0, (3.0 - y) * 3, (y + 3.1) * 3))
-        u = (t % 1.9) / 1.9                                       # it comes nearer … and jumps away again
+        u = ((t + 0.8) % 1.9) / 1.9                                       # it comes nearer … and jumps away again
         y = lerp(2.55, 1.35, smooth(u * 1.15))
         wob = 1 + 0.05 * S(t * 17)
         k = min(1.0, u * 9, (1 - u) * 14)

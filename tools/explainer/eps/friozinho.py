@@ -57,9 +57,9 @@ def build(st):
     se = mat("seat", (0.98, 0.76, 0.24), 0.45)
     O["seat"] = join("seat", [box("s0", (0, -0.12, 0.20), (1.50, 1.15, 0.44), se, 0.08), box("s1", (0, 0.52, 1.10), (1.50, 0.20, 1.70), se, 0.08)])
     O["me"] = you = Boneco(M, you=True, s=2.45)
-    g = box("gb", (0, 0, 0.185), (0.40, 0.26, 0.40), glass("belly", (0.62, 0.95, 0.94), 0.20), 0.05)
+    g = box("gb", (0, 0, 0.185), (0.40, 0.26, 0.40), glass("belly", (0.40, 0.92, 0.90), 0.10), 0.05)
     g.parent = you.body
-    pk, gu = mat("stom", (0.93, 0.46, 0.44), 0.4), mat("gut", (0.97, 0.66, 0.58), 0.4)
+    pk, gu = mat("stom", (0.80, 0.14, 0.18), 0.4), mat("gut", (0.94, 0.40, 0.30), 0.4)
     O["st"] = join("stm", [blob("m0", (0.035, 0, 0), (0.085, 0.060, 0.058), pk, 26), blob("m1", (-0.035, 0, -0.022), (0.060, 0.050, 0.040), pk, 22), tube("m2", [(0.07, 0, 0.04), (0.055, 0, 0.085), (0.03, 0, 0.12)], 0.020, pk)])
     O["st"].parent = you.body
     G = []
@@ -105,7 +105,7 @@ def pose(st, O, t):
     if w == "montanha":
         y = t - T_ASK
         c = t if y < 0 else y + 0.6
-        TOP = 0.462
+        TOP = 0.392
         if y < 0 and t >= T_GUESS:                       # hanging over the edge, thinking it over
             u = TOP + 0.012 + 0.006 * S(t * 2.6)
         elif c < 1.9:
@@ -114,7 +114,7 @@ def pose(st, O, t):
             u = TOP + 0.012 * smooth((c - 1.9) / 0.6)
         else:
             k = c - 2.5
-            u = TOP + 0.012 + 0.20 * min(1.0, k / 0.62) ** 2 + (0.36 * (k - 0.62) if k > 0.62 else 0.0)
+            u = TOP + 0.012 + 0.196 * min(1.0, k / 0.62) ** 2 + (0.36 * (k - 0.62) if k > 0.62 else 0.0)
         p, a = on_track(min(0.985, u))
         O["cart"].matrix_basis = T(p + V((0, 0, 0.0))) @ R(-a, 4, "Y")
         fall = 2.5 < c < 3.5 and not (y < 0 and t >= T_GUESS)
@@ -131,7 +131,7 @@ def pose(st, O, t):
         O["seat"].location = (0, 0, z0 - (0.10 * smooth((f - 0.3) / 0.5) if b < 0 else 0.10 * (1 - smooth((b - 1.5) / 0.15))))
         sh = 0.012 * S(t * 31) if falling else 0.0
         me = O["me"]
-        me.set((sh, 0.05, z0 - 0.02 + 0.05 * max(0.0, k) - 0.03 * max(0.0, -k)), 0.0, sit=1.0, armL=(2.6, 0.35) if falling else (0.25, 0.25), armR=(2.6, 0.35) if falling else (0.25, 0.25), mouth="o" if falling else "smile", brow=0.9 if falling else 0.1, t=t, arrow=False)
+        me.set((sh, 0.05, z0 - 0.02 + 0.05 * max(0.0, k) - 0.03 * max(0.0, -k)), 0.0, sit=1.0, armL=(0.0, 2.5) if falling else (0.25, 0.25), armR=(0.0, 2.5) if falling else (0.25, 0.25), mouth="o" if falling else "smile", brow=0.9 if falling else 0.1, t=t, arrow=False)
         show(me.torso, False)
         zs, zg = 0.245 + 0.050 * k, 0.090 + 0.062 * k + 0.004 * S(t * 6) * abs(k)
         put(O["st"], (0.0, -0.02, zs), (0, 0.22 * k * S(t * 3.1), 0), 1.0)
@@ -145,7 +145,7 @@ def pose(st, O, t):
             on = pop(a, 1.6 + 0.12 * i, 0.3) if f < 0.4 else max(0.0, 1 - (f - 0.4) / 0.25)
             if b >= 0:
                 on = pop(b, 1.6, 0.25)
-            put(o, ((-1 if i == 0 else 1) * 0.98, -0.55, 0.50 + 0.05 * S(t * 5)), None, on)
+            put(o, ((-1 if i == 0 else 1) * 0.86, -0.72, 0.44 + 0.05 * S(t * 5)), None, on)
         for i, o in enumerate(O["wind"]):
             r = random.Random(i)
             put(o, (r.uniform(-1.5, 1.5), 1.2, 0.2 + 4.2 * ((r.random() + 1.3 * t) % 1)), None, 1.0 if falling else 0.0)
@@ -188,8 +188,8 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("DE ONDE VEM O", "FRIOZINHO NA BARRIGA?"), counter=counter, fstop=3.3,
-    shots=[(0, "montanha", (-0.55, 0, 1.60), 4.5, -6, 8), (2.4, "montanha", (0.0, 0, 1.65), 4.6, 0, 8), (T_GUESS, "montanha", (0.15, 0, 1.60), 4.6, 4, 8), (T_GUESS, "montanha", (-0.15, 0, 2.12), 2.9, 8, 6, "cut"), (T_SEAT, "montanha", (-0.15, 0, 2.12), 2.6, -4, 6), (T_SEAT, "dentro", (0, 0, 1.45), 4.3, -4, 5, "cut"), (T_FALL, "dentro", (0, 0, 1.35), 3.7, 3, 5), (T_FALL + 1.0, "dentro", (0, 0, 1.40), 3.9, 0, 4), (T_TOWER, "dentro", (0, 0, 1.40), 3.6, -4, 5),
-           (T_TOWER, "torre", (0.05, 0, 1.75), 4.6, -5, 5, "cut"), (T_BACK, "torre", (0.05, 0, 1.45), 4.2, 4, 7), (T_BACK, "dentro", (0, 0, 1.40), 3.7, 4, 5, "cut"), (T_ASK, "dentro", (0, 0, 1.45), 4.2, -3, 5), (T_ASK, "montanha", (-0.30, 0, 1.60), 4.6, 5, 8, "cut"), (T_CARD - 0.1, "montanha", (0.15, 0, 1.60), 4.6, -3, 8), (T_CARD + 1.2, "montanha", (0, 0, 1.0), 7.6, -3, 8)],
+    shots=[(0, "montanha", (-0.55, 0, 1.60), 4.5, -6, 8), (2.4, "montanha", (0.0, 0, 1.65), 4.6, 0, 8), (T_GUESS, "montanha", (0.15, 0, 1.60), 4.6, 4, 8), (T_GUESS, "montanha", (0.10, 0, 2.12), 3.2, 8, 6, "cut"), (T_SEAT, "montanha", (0.10, 0, 2.12), 2.9, -4, 6), (T_SEAT, "dentro", (0, 0, 1.58), 4.9, -4, 5, "cut"), (T_FALL, "dentro", (0, 0, 1.52), 4.5, 3, 5), (T_FALL + 1.0, "dentro", (0, 0, 1.58), 4.7, 0, 4), (T_TOWER, "dentro", (0, 0, 1.52), 4.4, -4, 5),
+           (T_TOWER, "torre", (0.05, 0, 1.75), 4.6, -5, 5, "cut"), (T_BACK, "torre", (0.05, 0, 1.45), 4.2, 4, 7), (T_BACK, "dentro", (0, 0, 1.54), 4.6, 4, 5, "cut"), (T_ASK, "dentro", (0, 0, 1.58), 4.8, -3, 5), (T_ASK, "montanha", (-0.30, 0, 1.60), 4.6, 5, 8, "cut"), (T_CARD - 0.1, "montanha", (0.15, 0, 1.60), 4.6, -3, 8), (T_CARD + 1.2, "montanha", (0, 0, 1.0), 7.6, -3, 8)],
     caps=[(0.0, "LÁ NO ALTO… E DE REPENTE:"), (2.5, "A BARRIGA FICOU PRA TRÁS", GOLD, INK), (T_GUESS, "O QUE É ESSE FRIOZINHO?"), (T_SEAT, "OLHA A SUA BARRIGA POR DENTRO"), (T_SEAT + 1.7, "O BANCO TE EMPURRA PRA CIMA", GOLD, INK), (T_SEAT + 3.4, "E TUDO FICA APOIADO"), (T_FALL, "NA DESCIDA, O BANCO FOGE", RED, CREAM), (T_FALL + 1.9, "ESTÔMAGO E INTESTINO BOIAM"), (T_FALL + 3.8, "POR UM INSTANTE, NADA OS SEGURA", GOLD, INK), (T_TOWER, "PÕE UMA BALANÇA NO BANCO…"), (T_TOWER + 1.8, "CAINDO, ELA MARCA ZERO!", RED, CREAM), (T_TOWER + 3.9, "NA FREADA, MARCA A MAIS", GOLD, INK), (T_TOWER + 5.2, "O SEU PESO VOLTOU"), (T_BACK, "O CORPO SENTE ISSO TUDO SOLTO"), (T_BACK + 1.7, "PLOFT. CADA UM NO SEU LUGAR", GOLD, INK), (T_BACK + 3.6, "OS DETALHES? AINDA SE ESTUDA"), (T_ASK, "MONTANHA-RUSSA? LOMBADA? AVIÃO?"), (T_ASK + 1.9, "ONDE FOI O SEU PIOR FRIOZINHO?", GOLD, INK)],
     tags=[(T_SEAT + 1.8, T_FALL + 0.4, "s", "BANCO", TEAL, CREAM, 0, 34), (T_FALL + 2.0, T_TOWER, "v", "BOIANDO!", RED, CREAM, 0, 34)],
     card=(T_CARD, [(RED, "O BANCO FOGE", "e nada te segura por um instante"), (GOLD, "A BARRIGA BOIA", "estômago e intestino ficam soltos"), (TEAL, "BALANÇA: ZERO", "caindo, você não pesa no banco")], "PRÓXIMO: POR QUE A ARANHA NÃO GRUDA NA TEIA?"),

@@ -119,7 +119,7 @@ def build(st):
     O["dr"] = [blob("dp", (0, 0, 0), (0.092, 0.078, 0.078), gl, 18) for _ in range(9)]
     O["fg"] = [join("fg", [blob("f0", (0, 0, -0.10), (0.19, 0.17, 0.24), M["skin"][1], 28), cyl("f1", (0, 0, -0.52), 0.185, 0.85, M["skin"][1], 32), blob("f2", (0, -0.150, -0.06), (0.105, 0.040, 0.125), mat("nail", (0.98, 0.80, 0.74), 0.3), 20), cyl("f3", (0, 0, -1.02), 0.24, 0.40, M["accent"], 32)]) for _ in (0,)]
     # ---- one foot, very close
-    st.set("pata", 5.8, 4.6, (0.62, 0.56, 0.66), (0.30, 0.26, 0.42))
+    st.set("pata", 5.8, 4.6, (0.62, 0.56, 0.66), (0.94, 0.80, 0.52))
     O["th"] = tube("th", [(-1.8 + 0.1 * k, 0.0, 1.05) for k in range(37)], 0.030, si)
     O["d2"] = [blob("dp", (0, 0, 0), (0.115, 0.095, 0.095), gl, 18) for _ in range(8)]
     lg, hr = mat("spleg", (0.42, 0.31, 0.46), 0.6), mat("sphair", (0.26, 0.19, 0.30), 0.6)
@@ -152,13 +152,13 @@ def pose(st, O, t):
             return x, z, a + PI / 2
         O["sp"].set(path, t, 0.95)
         k = smooth(t / 0.75) if t < 3 else 1.0
-        F = V((0.72, WC[1] - 0.10, 2.52))
+        F = V((0.70, WC[1] - 0.10, 2.26))
         p = V((1.9, -0.9, 3.0)).lerp(F, k)
         wig = 0.35 * S(t * 26) * (1 if (t % 2.0) < 0.9 else 0.1) if k >= 1 else 0.0
         O["fly"].root.matrix_basis = T(p + V((0.02 * wig, 0, 0.02 * abs(wig)))) @ R(0.3 + 0.35 * wig, 4, "Y") @ R(PI / 2 - 0.25, 4, "X") @ cena.Matrix.Scale(0.85, 4)
         for e, s in O["fly"].w:
             e.rotation_euler = (0, s * (0.5 + 0.5 * S(t * 60)) * (1 if abs(wig) > 0.05 or k < 1 else 0.1), 0)
-        return {"pts": {"f": (0.80, -0.4, 2.16), "s": (-0.72, -0.4, 0.52)}, "g": t - T_GUESS, "y": y}
+        return {"pts": {"f": (0.80, -0.4, 1.90), "s": (-0.72, -0.4, 0.52)}, "g": t - T_GUESS, "y": y}
     if w == "fios":
         a, b = t - T_TWO, t - T_STICK
         hat = lambda x, c, ww: max(0.0, 1 - abs(x - c) / ww) ** 1.0    # noqa: E731
@@ -182,7 +182,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["dr"]):
             x = -1.36 + 0.34 * i
             put(o, (x, 0, f(x) - 0.01), None, 1.0)
-        return {"pts": {"d": (0.86, -0.4, 2.62), "w": (0.86, -0.4, 1.66)}, "a": a, "b": b}
+        return {"pts": {"d": (0.86, -0.4, 2.10), "w": (0.86, -0.4, 1.66)}, "a": a, "b": b}
     if w == "pata":
         a, o_, h = t - T_LEG, t - T_OIL, t - T_WASH
         T0 = 1.05
