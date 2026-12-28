@@ -366,10 +366,10 @@ def animate(st, f):
     elif w == "day":
         day()
         fl.set(True, 1.32)
-        y = -12.2 + 1.15 * u
+        y = -12.4 + 0.80 * u
         a = PI + 0.10
         me.g.hands[0].sign("rest"), me.g.hands[1].sign("rest")
-        me.stand(1.45 - 0.10 * u, y, a, z=M.gz1(1.4, y) + 0.018 * abs(S(1.15 * u / 0.31 * G2)), step=1.15 * u, nod=-0.05, head=0.12 * S(1.3 * u), face=fc(smile=0.6))
+        me.stand(1.45 - 0.07 * u, y, a, z=M.gz1(1.4, y) + 0.018 * abs(S(0.80 * u / 0.31 * G2)), step=0.80 * u, nod=-0.05, head=0.12 * S(1.3 * u), face=fc(smile=0.6))
         F(0, (3.4, -7.0, 2.4), (1.4, -9.5, 1.0), 1.2, 60, PALE)
         hero, wide = (1.35, y + 0.1, 1.1), 1.6
     elif w == "window":
@@ -807,7 +807,7 @@ def movers(st):
     return dict(me=mesh(q["me"].objs()) + [o for s in q["me"].shoe for o in s.obs], sis=mesh(q["sis"].objs()) + [o for s in q["sis"].shoe for o in s.obs], legs=mesh(q["sis"].robs), leaf=mesh(M.fam(q["field"].leaf)), al=mesh(M.fam(q["al"].h.root)) + [q["al"].o], ar=mesh(M.fam(q["ar"].h.root)) + [q["ar"].o]), (
         "fill", "le_gr", "le_pg", "le_rg", "le_sod", "le_tuft", "le_spr", "le_steam", "le_puff", "sa_glint", "le_qg", "le_us", "le_ours", "le_root")
 
-CAPS, RIDE = [], []
+CAPS, RIDE = [("left1+0.10", "e2-0.25", 1715), ("still2-0.35", "h1-0.25", 1680)], []
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="CLIMB THE WALL", b="SWAP YOUR SHOES", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU DO?", a="RUN TO THE LIGHT", b="ASK YOUR SISTER", wrong="a", rewind="rw2", again="f1-0.10")]
 BLACK = [("got1+1.60", "rw1"), ("got2+2.10", "rw2")]
