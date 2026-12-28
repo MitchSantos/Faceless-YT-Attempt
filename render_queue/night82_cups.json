@@ -1,1 +1,1 @@
-{"script": "../horror/eps/cups", "overlay": "../horror/eps/cups", "frames": 2166, "end": 90.23, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_82_cups_v2.mp4", "music": "assets/horror/cups_bed.mp3", "rev": 4, "only": ["1-8"], "from_run": "52151822530"}
+{"script": "../horror/eps/cups", "overlay": "../horror/eps/cups", "frames": 2166, "end": 90.23, "res": "720x1280", "samples": 12, "chunks": 36, "out": "nightmare_82_cups_v3.mp4", "music": "assets/horror/cups_bed.mp3", "rev": 5, "only": ["1059-1073,1115-1126"], "from_run": "52151822530"}

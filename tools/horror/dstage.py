@@ -142,6 +142,11 @@ class Stage:
             sp = float(np.linalg.norm((v - (self.cam.at(t - 1 / FPS)[0]))[:2]) * FPS) if cont and i not in res and i else (p["sp"] if p else 0)
             sp = p["sp"] + (sp - p["sp"]) * 0.22 if cont and p else sp
             f["sp"] = sp
+            # how much the walking camera wobbles: the same speed, but every shot starts with its OWN speed, not with that of the shot before the cut
+            if cont and p:
+                f["wob"] = p["wob"] + (float(np.linalg.norm((v - (self.cam.at(t - 1 / FPS)[0]))[:2]) * FPS) - p["wob"]) * 0.22 if i not in res else p["wob"]
+            else:
+                f["wob"] = float(np.linalg.norm((self.cam.at(t + 1 / FPS)[0] - v)[:2]) * FPS) if self.cam.segment(t + 1 / FPS) is self.cam.segment(t) else 0.0
             f["tau"] = (p["tau"] if p else -1 / FPS) + 1 / FPS
             f["step"] = (p["step"] if p else 0.0) + (min(1.95, 0.9 + 0.95 * sp) if sp < 2 else 2.75) / FPS * (sp > 0.08)
             if self.wt:
@@ -162,8 +167,8 @@ class Stage:
         import bpy
         from mathutils import Euler, Matrix, Vector
         f = self.F[min(i, len(self.F) - 1)]
-        t, k = f["tau"], min(1.0, f["sp"] / 1.0)
-        run = max(0.0, min(1.0, (f["sp"] - 1.8) / 1.5))
+        t, k = f["tau"], min(1.0, f["wob"] / 1.0)
+        run = max(0.0, min(1.0, (f["wob"] - 1.8) / 1.5))
         ph = 2 * math.pi * f["step"]
         n = lambda a, p: math.sin(t * a + p) * 0.6 + math.sin(t * a * 2.3 + p * 1.7) * 0.4    # noqa: E731
         if any(self.T(p) <= f["t"] < self.T(q) for p, q in self.ep.get("still", ())):         # a camera that stands on a shelf
