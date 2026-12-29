@@ -365,7 +365,7 @@ class Cape:
         self.o.modifiers.new("t", "SOLIDIFY").thickness = 0.004
         lathe(p.nm + "_capec", [(0.0600, 1.292), (0.0680, 1.292), (0.0690, 1.318), (0.0620, 1.322)], m[key], p.g.root, (0, 0.002, 0), 48, False)
 
-    def _pts(self, bumps=(), sway=0.0):
+    def _pts(self, bumps=(), sway=0.0, leg=None):
         a = 2 * np.pi * np.arange(self.N) / self.N              # 0 = own left (+X), 3/2 pi = the front (-Y)
         u = np.linspace(0, 1, self.M_)[:, None]
         #        u     z(front) z(back)  rx     front   back
@@ -395,10 +395,18 @@ class Cape:
             h = k * np.exp(-r2) * (P[..., 1] < 0)
             P[..., 1] -= h
             P[..., 2] += 0.45 * h
+        if leg:                                                 # a leg that is lifted takes the cloth with it: (side -1/1, kick, out, height of its hinge)
+            s_, k_, o_, top = leg
+            for _ in range(2):
+                q = np.clip((top - P[..., 2]) / math.cos(k_), 0.10, 0.62) * math.sin(k_)
+                xc, yf_ = s_ * 0.084 * math.cos(o_) + q * math.sin(o_), -0.345 - q * math.cos(o_) - 0.082
+                w = np.exp(-(np.maximum(np.abs(P[..., 0] - xc) - 0.060, 0) / 0.075) ** 2) * np.clip((0.84 - P[..., 2]) / 0.12, 0, 1) * (P[..., 1] < -0.10)
+                P[..., 1] += w * np.minimum(0.0, yf_ - P[..., 1])
+            P[..., 2] += 0.10 * math.sin(k_) * w * np.clip((0.74 - P[..., 2]) / 0.25, 0, 1)
         return P
 
-    def set(self, bumps=()):
-        P = self._pts(bumps)
+    def set(self, bumps=(), leg=None):
+        P = self._pts(bumps, 0.0, leg)
         self.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()), self.o.data.update()
 
 
@@ -423,9 +431,17 @@ class Boy:
         self.up = (0.84 - k) * 0.55                             # a cushion for the small one
         if self.up > 0.02:
             bx(name + "_cu", (0, -0.01, 0.600 + self.up / 2), (0.42, 0.42, self.up), m["sl_towel"], self.ch.t, 0.03)
+        self.lap = [o for o in fam(self.p.g.root) if o.name.startswith(name + "_lap")]      # own right, own left
+        for o in fam(self.p.g.root):
+            if o.name.startswith(name + "_seat"):
+                o.scale.y = 0.80                                # it looked out under the cape behind
+        self.shin = [lathe(name + "_shin", [(0.0001, -0.300), (0.034, -0.310), (0.050, -0.345), (0.053, -0.420), (0.050, -0.520), (0.046, -0.610), (0.0001, -0.612)], m["sl_jean"], lg, (s * 0.084, -0.012, 0), 40, False)
+                     for s, lg in zip((-1, 1), self.p.g.legs)]                              # the trouser leg of a foot that goes for a walk
+        show(self.shin, False)
 
     def hide(self):
         self.p.hide()
+        show(self.shin, False)
         self.ch.set(None)
         self._arms(False)
 
@@ -443,6 +459,7 @@ class Boy:
     def stand(self, *a, **kw):
         """Without a cape, in his coat."""
         self._arms(True)
+        show(self.shin, False)
         return self.p.stand(*a, **kw)
 
     def sit(self, x, y, spin=0.0, lean=0.0, bumps=(), kick=0.0, out=0.0, side=1, chair=True, z=0.0, **kw):
@@ -458,7 +475,10 @@ class Boy:
             lg.rotation_euler = (-kick, 0.0, out) if i == side else (0.0, 0.0, 0.0)
         for q in list(p.sl) + list(p.cu):
             q.set()
-        self.c.set(bumps)
+        on = abs(kick) + abs(out) > 0.004
+        for i in (0, 1):
+            show([self.shin[i]], on and i == side), show([self.lap[i]], not (on and i == side))
+        self.c.set(bumps, (2 * side - 1, kick, out, p.g.legs[side].location.z) if on else None)
 
 
 # ---------------------------------------------------------------- she
