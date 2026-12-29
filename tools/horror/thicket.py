@@ -644,6 +644,8 @@ class Wood:
         rr = random.Random(5)
         tm = [D.tree_mesh(rr, m["th_bark"], m["th_mosst"]) for _ in range(6)]
         for i, (x, y, s, a) in enumerate(sp):
+            if i == 135:                                        # one of the big birds stands here
+                continue
             t = bpy.data.objects.new("th_tree", tm[i % 6])
             bpy.context.scene.collection.objects.link(t)
             t.parent, t.location, t.rotation_euler, t.scale = e, (x, y, float(hz(x, y)) - 0.06), (0, 0, a), (s, s, s * 1.15)

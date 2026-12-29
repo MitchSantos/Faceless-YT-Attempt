@@ -1630,3 +1630,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** one crumb lies beside his shoe.
 - **Colour rule:** SCARLET belongs to the rings. Nothing else in the forest or the garden is red, orange or pink.
 - **Comment question:** What number do you think you are?
+
+## 117 Our Sun Is a Keyhole. Every Night, Something Looks In (story card, decision)
+
+- **Folklore:** Pandora, from Hesiod's "Works and Days": a container she was told not to open, everything bad in the world flies out of it, and when the lid is shut again one thing is still inside, Hope. Hesiod's container is a storage jar (pithos); the "box" is usually blamed on Erasmus of Rotterdam in the sixteenth century. Sources: https://en.wikipedia.org/wiki/Pandora%27s_box, https://greekreporter.com/2022/07/05/greek-myth-pandora-box/, https://www.historyhit.com/culture/the-myth-of-pandoras-box/. (Read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** that we are the ones who live in the box, the sun that is a keyhole, night as somebody's face in front of it, the backwards letters in the sky, the letter of lanterns on the football field, the salty rain, and that she comes back for us.
+- **Handled with care:** nothing of the part in which she is a punishment for men, and nobody blames or mocks her. She is an eye, a sleeve and a pair of careful hands. No accent, no costume.
+- **No gore:** when the box is shaken everybody only tumbles, as in a snow globe, and the tape is taken back by the rewind.
+- **Hook:** "Our sun is a keyhole. And every night, something leans down, and looks in."
+- **Choice 1:** KNOCK ON THE LID (wrong: "You know what you do with a box that knocks? You shake it.") / WRITE IT A LETTER (right, with lanterns).
+- **Choice 2:** LET US OUT (wrong: "That's what the others had said." Three strips of tape.) / ARE YOU OKAY? (right: nobody had ever asked her that).
+- **Fair clues:** the letters in the sky are cut into the lid from outside (DO NOT OPEN), the sun has the shape of a keyhole from the first picture on, there are no birds, and the rain is salty.
+- **The turn:** "She slammed it shut, just in time. So that one thing would stay inside."
+- **The end:** the whole sky comes up, a hand is laid on the football field, "It's bad out here. I need you now." And on the front of our box there is a name: HOPE.
+- **The loop:** the last picture goes back into the keyhole, and that is the sun of the first one.
+- **Colour rule:** EMERALD belongs to her, to her eye, her sleeve and what she painted on the box. In here there is only card, wood and lamplight.
+- **Comment question:** What would you have written, in three words?

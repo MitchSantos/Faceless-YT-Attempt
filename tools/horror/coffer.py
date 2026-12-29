@@ -26,6 +26,7 @@ import ginkgo as GK
 import gott as GT
 import gumnut as GN
 import hag as H
+import haricot as HC
 import machi as MA
 import marche as MC
 import murmur as MU
@@ -59,7 +60,7 @@ TOPZ = 0.62                                                     # the table ther
 FIELD = (0.0, 21.0)                                             # the middle of the football field
 FW, FD = 24.0, 27.0
 TOWER = (-15.0, -2.0)
-DECK = 40.42                                                    # the floor of its gallery, just under the lid
+DECK = 40.50                                                    # the floor of its gallery, just under the lid
 MINE = (9.4, -9.0)                                              # our house; its roof is flat
 ROOF = 6.56
 WORDS = ("DO", "NOT", "OPEN")
@@ -219,13 +220,20 @@ def mats():
     q = m["cf_tear"].node_tree.nodes["Principled BSDF"]
     q.inputs["Transmission Weight"].default_value, q.inputs["IOR"].default_value = 0.0, 1.33
     q.inputs["Emission Color"].default_value, q.inputs["Emission Strength"].default_value = (0.80, 0.90, 0.92, 1), 0.10
+    m["cf_weep"] = g(n("cf_weep", (0.500, 0.560, 0.560), 0.03), 0.03, 1.0)
+    q = m["cf_weep"].node_tree.nodes["Principled BSDF"]
+    q.inputs["Alpha"].default_value = 0.46
+    q.inputs["Emission Color"].default_value, q.inputs["Emission Strength"].default_value = (0.80, 0.90, 0.92, 1), 0.05
+    for i, c in enumerate(((0.470, 0.265, 0.095), (0.360, 0.190, 0.062), (0.560, 0.335, 0.135))):
+        m[f"cf_tape{i}"] = n(f"cf_tape{i}", c, 0.45, tuple(0.86 * q for q in c), 60, 0.15)
+    m["cf_taped"] = n("cf_taped", (0.170, 0.085, 0.028), 0.6)
     m["cf_puddle"] = g(n("cf_puddle", (0.100, 0.100, 0.100), 0.08), 0.06, 0.7)
     # the room outside
     m["cf_plaster"], m["cf_tile"] = n("cf_plaster", (0.340, 0.300, 0.255), 0.95, (0.285, 0.250, 0.210), 1.5, 0.3), BZ.blocks("cf_tile", (0.230, 0.170, 0.125), (0.180, 0.130, 0.096), (0.070, 0.056, 0.046), 0.42, 0.42, 0.4, True)
     m["cf_table"] = U._wood("cf_table", (0.150, 0.095, 0.058), (0.085, 0.050, 0.030), "x", 3.0, 0.35)
     m["cf_sill"], w = V.emit("cf_sill", (1.0, 0.90, 0.74), 2.6)
     m["_sill"] = w.inputs["Emission Strength"]
-    m["cf_moth"] = n("cf_moth", (0.014, 0.012, 0.015), 0.95)
+    m["cf_moth"] = n("cf_moth", (0.026, 0.023, 0.028), 0.85)
     # people
     P = dict(cf_navy=(0.052, 0.062, 0.098), cf_navyd=(0.036, 0.043, 0.070), cf_cream=(0.560, 0.500, 0.400), cf_creamd=(0.470, 0.410, 0.320), cf_tan=(0.330, 0.225, 0.130), cf_tand=(0.250, 0.165, 0.092), cf_grey=(0.170, 0.165, 0.170), cf_greyd=(0.120, 0.116, 0.122),
              cf_jean=(0.100, 0.092, 0.088), cf_plum=(0.150, 0.105, 0.110))
@@ -318,9 +326,10 @@ class Chest:
             self.paint.append(q)
         self.name = [K_.text("cf_name", "HOPE", 0.150, m["cf_paint"], (0, CD + WALL + 0.0004, 0.098), (G2, 0, PI), e, 0.0006, str(FONT))]
         # behind the keyhole, for the town: the day itself
-        self.day = RI.plate("cf_day", [(x * 1.7, z * 1.35) for x, z in keyhole(1.0)], 0.0005, m["cf_sun"])
-        self.day.parent, self.day.location = e, (0, CD + WALL + 0.004, KEY.z)
-        self.day.visible_shadow = False
+        self.day = bx("cf_day", (0, 0.90, 0.75), (3.0, 0.001, 2.6), m["cf_sun"], e, 0.0)
+        self.inn = bx("cf_inn", (0, CD - 0.050, KEY.z - 0.02), (0.15, 0.001, 0.17), m["cf_sun"], e, 0.0)       # and for whoever stands outside: light in it
+        for q in (self.day, self.inn):
+            q.visible_shadow = q.visible_diffuse = q.visible_glossy = False
         # what throws the shadow round the pool of light: seen by nobody
         big = [(-3, -1), (3, -1), (3, 3.2), (-3, 3.2)]
         q = self.block = RI.plate("cf_block", big, 0.001, m["cf_cut"], [[(x, KEY.z + z) for x, z in keyhole()]], 0.0)
@@ -329,7 +338,7 @@ class Chest:
         self.mode = self.nm = None
         self.set()
 
-    def set(self, M=None, lid=0.0, inside=False, name=True, day=True):
+    def set(self, M=None, lid=0.0, inside=False, name=True, day=True, glow=False):
         self.e.matrix_world = M if M is not None else FAR
         self.h.rotation_euler.x = lid
         if self.mode != inside:
@@ -337,9 +346,9 @@ class Chest:
             for o in self.wall + self.lid + self.outer:        # the town gets its daylight through the wood, so that it has any
                 o.visible_shadow = o.visible_diffuse = not inside
             show([self.block], inside), show(self.fe + self.paint, not inside), show(self.words + [self.stars.o, self.stars.one], inside)
-        if self.nm != (name, day, inside):
-            self.nm = (name, day, inside)
-            show(self.name, name and not inside), show([self.day], day and inside)
+        if self.nm != (name, day, inside, glow):
+            self.nm = (name, day, inside, glow)
+            show(self.name, name and not inside), show([self.day], day and inside), show([self.inn], glow and not inside)
 
 
 FONT = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Inter-Black.otf"
@@ -387,7 +396,13 @@ class Eye:
                 L.append([tuple(q0 + d * n_ * u + V3((0, 0, s * n_ * 0.75 * u ** 1.8))) for u in (0, 0.3, 0.6, 0.85, 1.0)])
             E.tubes("cf_lsh", L, 0.00042 if s > 0 else 0.00026, m["cf_lash"], p, 6)
             self.lid.append(p)
-        self.tear = SA.BY_ball("cf_tr", 0.0052, m["cf_tear"], e, 24, 18)
+        me = drop_mesh()
+        me.materials.append(m["cf_weep"])
+        self.tear = bpy.data.objects.new("cf_tr", me)
+        bpy.context.scene.collection.objects.link(self.tear)
+        self.tear.parent, self.tear.visible_shadow = e, False
+        self.trs = SA.BY_ball("cf_trs", 0.0011, m["cf_spark"], e, 12, 8)
+        self.trs.visible_shadow = False
         w = self.wet = E.tubes("cf_wet", [[(ER * 1.035 * C(b), -ER * 1.035 * S(b), 0.0) for b in np.linspace(0.45, PI - 0.45, 50)]], 0.0021, m["cf_tear"], e, 10)
         w.visible_shadow = False
         self.set()
@@ -406,11 +421,14 @@ class Eye:
             o.scale = (1, 0.18, 1) if lids > 0.45 else (0, 0, 0)
         self.wet.rotation_euler.x, self.wet.scale = dn - 0.03, (1, 1, 1) if wet > 0 else (0, 0, 0)
         if tear is None:
-            self.tear.scale = (0, 0, 0)
+            self.tear.scale = self.trs.scale = (0, 0, 0)
         else:                                                   # it gathers in the middle of the lower lid
             a = dn + 0.05
-            self.tear.location = (0.004, -ER * 1.06 * C(a), -ER * 1.06 * S(a) - 0.002)
-            self.tear.scale = (tear, tear * 0.8, tear * 1.25)
+            L_ = 0.0165 * tear
+            self.tear.location = (0.004, -ER * 1.07 * C(a) - 0.18 * L_, -ER * 1.05 * S(a) - 0.40 * L_)
+            self.tear.scale = (L_, L_, L_)
+            self.trs.location = (0.004 + 0.10 * L_, -ER * 1.07 * C(a) - 0.44 * L_, -ER * 1.05 * S(a) - 0.52 * L_)
+            self.trs.scale = (min(1.0, tear),) * 3
 
 
 class Giant:
@@ -420,25 +438,26 @@ class Giant:
         self.h = B.Hand(name, m["cf_skin"], m["cf_naili"], s=s, long=1.06, thin=0.90, arm=0.10)
         rows = []
         n = 72
-        for j in range(34):
-            u = j / 33
-            r = 0.040 + 0.040 * u ** 0.8 + 0.010 * math.exp(-u * 30)
-            f = 0.0022 + 0.009 * u
-            rows.append([((r + f * S(7 * a + 5 * u) + 0.5 * f * S(12 * a - 9 * u + 1)) * C(a), 0.84 * (r + f * S(7 * a + 5 * u) + 0.5 * f * S(12 * a - 9 * u + 1)) * S(a), 0.010 - 0.46 * u) for a in [2 * PI * i / n for i in range(n)]])
+        for j in range(120):
+            u = j / 119 * 6.0
+            r = 0.040 + 0.040 * min(u, 1.5) ** 0.8 + 0.010 * math.exp(-u * 30)
+            f = 0.0022 + 0.009 * min(u, 2.6)
+            rows.append([((r + f * S(7 * a + 1.3 * u) + 0.5 * f * S(12 * a - 2.1 * u + 1)) * C(a), 0.84 * (r + f * S(7 * a + 1.3 * u) + 0.5 * f * S(12 * a - 2.1 * u + 1)) * S(a), 0.010 - 0.46 * u) for a in [2 * PI * i / n for i in range(n)]])
+        self.h.nob.hide_render = self.h.nob.hide_viewport = True
         e = self.sl = H.empty(name + "_sl")
         o = D.loft(name + "_silk", rows, m["cf_silk"], e, cap=False)
         o.modifiers.new("t", "SOLIDIFY").thickness = 0.0016
         E.tubes(name + "_hem", [rows[0] + rows[0][:1]], 0.0021, m["cf_paint"], e, 8)
         self.set()
 
-    def set(self, M=None, curls=(0.12, 0.14, 0.18, 0.24), thumb=0.12):
+    def set(self, M=None, curls=(0.12, 0.14, 0.18, 0.24), thumb=0.12, sleeve=None):
         if M is None:
             self.h.place(None)
             self.sl.matrix_world = FAR
             return
         self.h.set(curls, thumb)
         self.h.place(M)
-        self.sl.matrix_world = M
+        self.sl.matrix_world = sleeve or M
 
 
 # ---------------------------------------------------------------- the town
@@ -674,8 +693,16 @@ class Tape:
 
     def __init__(self, m):
         self.s = []
-        for i, (z, a) in enumerate(((0.012, 0.10), (-0.026, -0.07), (-0.060, 0.05))):
-            o = bx("cf_tp", (0, 0, 0), (0.24, 0.0006, 0.052), m["cf_tape"], None, 0.0)
+        for i, (z, a) in enumerate(((0.016, 0.17), (-0.024, -0.13), (-0.062, 0.08))):
+            r = random.Random(40 + i)
+            n = 34                                              # torn off at both ends, a little creased
+            up = [(-0.13 + 0.26 * j / n, 0.029 + r.uniform(-0.0008, 0.0008)) for j in range(n + 1)]
+            en = lambda s: [(s * (0.13 + r.uniform(-0.004, 0.006)), (0.029 - 0.058 * j / 9)) for j in range(1, 9)]    # noqa: E731
+            P = up + en(1) + [(x, -y) for x, y in reversed(up)] + [(x, y) for x, y in reversed(en(-1))]
+            o = RI.plate("cf_tp", P, 0.0006, m[f"cf_tape{i}"])
+            q = [bx("cf_tpe", (0, -0.0007, s * 0.0283), (0.256, 0.0004, 0.0018), m["cf_taped"], o, 0.0) for s in (-1, 1)]
+            for x in (-0.034, 0.012, 0.047):
+                q.append(bx("cf_tpe", (x + 0.004 * i, -0.0007, 0.0), (0.0011, 0.0004, 0.050), m["cf_taped"], o, 0.0, (0, 0.10 * (i - 1), 0)))
             self.s.append((o, z, a))
         self.set()
 
@@ -859,6 +886,7 @@ def scarf_(p, m, key):
 def me_(m):
     p = kid_(m, "me117", 0.84, "parted", "bz_hair2", "cf_navy", "cf_navyd", "2")
     scarf_(p, m, "cf_cream")
+    HC.kneel(p, m, "cf_jean", "cf_boot")
     return p
 
 
@@ -879,10 +907,17 @@ def her_(m):
     return p
 
 
-def slot_(m):
+def bigtable_(m):
+    """What the chest stands on, for somebody as small as I am: a table like a plain, and the wall of the room far behind it."""
+    e = H.empty("cf_plain")
+    SN.flat_("cf_pl", -260, 260, -120, 190, 0.0, m["cf_table"], e), SN.wallx("cf_plw", -700, 700, -320, -200, 620, m["cf_plaster"], e)
+    e.matrix_world = FAR
+    return e
+
+
+def slot_(m, k=13.0):
     """What one sees when one looks in through a keyhole: everything black but for a hole. It hangs in front of the camera, 1 m away."""
-    k = 5.6
-    o = RI.plate("cf_slot", [(-3, -3), (3, -3), (3, 3), (-3, 3)], 0.001, m["cf_mask"], [[(x * k, 0.115 + z * k) for x, z in keyhole(1.0, 80)]], 0.0)
+    o = RI.plate("cf_slot", [(-3, -3), (3, -3), (3, 3), (-3, 3)], 0.001, m["cf_mask"], [[(x * k, 0.28 + z * k) for x, z in keyhole(1.0, 80)]], 0.0)
     o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
     o.matrix_world = FAR
     return o
