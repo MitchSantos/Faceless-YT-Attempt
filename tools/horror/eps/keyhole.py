@@ -685,7 +685,7 @@ def M_objs(p):
     import belfry
     return [o for o in belfry.objs_(p) if o.type != "EMPTY"]
 
-CAPS = []
+CAPS = [("0+12.15", "0+17.49", 1660), ("0+48.20", "0+49.71", 1660), ("0+60.17", "0+62.95", 380), ("0+71.33", "0+74.67", 380), ("0+108.08", "end", 1660)]
 RIDE = [("0", "night1-0.10", 0.0)]
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="KNOCK ON THE LID", b="WRITE IT A LETTER", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU WRITE?", a="LET US OUT", b="ARE YOU OKAY?", wrong="a", rewind="rw2", again="g1-0.10")]

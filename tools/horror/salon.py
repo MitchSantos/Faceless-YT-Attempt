@@ -21,11 +21,13 @@ import detail as D
 import dresser as DR
 import drizzle as DZ
 import eire as E
+import fuente as FU
 import ginkgo as GK
 import gott as GT
 import gumnut as GN
 import hag as H
 import haricot as HC
+import khlong as KH
 import marche as MC
 import murmur as MU
 import ruban as RU
@@ -45,10 +47,10 @@ tr, rot = Matrix.Translation, Matrix.Rotation
 fam, show, bx, lathe, ease, sm = GT.fam, GT.show, A.bx, A.lathe, A.ease, GN.sm
 FAR = tr((0, 0, -300))
 RX, RY0, RY1, RH = 2.6, -2.4, 2.3, 2.9
-MEX, BRX, CY = 0.74, -0.74, 1.02                                # my chair, my brother's, how far from the wall
+MEX, BRX, CY = 0.56, -0.56, 1.02                                # my chair, my brother's, how far from the wall
 SEAT = 0.235                                                    # how much the chairs are pumped up
 MZ0, MZ1, MW = 1.02, 2.22, 0.41                                 # the mirrors: from, to, half their width
-WIN = (-0.95, 1.35, 0.62, 2.42)                                 # the shop window (y, y, z, z)
+WIN = (-0.95, 1.35, 0.42, 2.62)                                 # the shop window (y, y, z, z)
 DOOR = (-2.05, -1.15, 2.12)
 SILL = (-1.15, -0.05, 1.02, 2.12)                               # the window at -X
 YEL = (0.780, 0.520, 0.020)
@@ -138,7 +140,7 @@ def mats():
     m["_bulb"] = q.inputs["Emission Strength"]
     m["sl_dress"], m["sl_dressd"] = n("sl_dress", (0.060, 0.052, 0.082), 0.95, (0.046, 0.040, 0.064), 120, 0.2), n("sl_dressd", (0.036, 0.031, 0.050), 0.95)
     m["sl_apron"] = n("sl_apron", (0.560, 0.500, 0.470), 0.95, (0.510, 0.455, 0.425), 90, 0.2)
-    m["sl_skin"], m["sl_skinh"] = n("sl_skin", (0.520, 0.350, 0.240), 0.5, (0.480, 0.315, 0.210), 60, 0.10), n("sl_skinh", (0.520, 0.350, 0.240), 0.5, (0.480, 0.315, 0.210), 60, 0.10)
+    m["sl_skin"], m["sl_skinh"] = RU.skin("sl_skin", (0.530, 0.340, 0.232), (0.495, 0.308, 0.205), (0.380, 0.034, 0.050), (0.110, 0.050, 0.030), 0.05), n("sl_skinh", (0.500, 0.315, 0.210), 0.5, (0.455, 0.280, 0.185), 60, 0.10)
     for k, a, b in (("sl_cape", (0.330, 0.390, 0.440), (0.300, 0.355, 0.400)), ("sl_cape2", (0.430, 0.360, 0.330), (0.395, 0.330, 0.300))):
         m[k] = g(n(k, a, 0.55, b, 9, 0.05), 0.50, 0.3)
     # stone
@@ -201,7 +203,7 @@ class Shop:
         BZ.boxes("sl_sk", [(tr((0, y, 0.045)), (2 * RX, 0.03, 0.09)) for y in (RY0 + 0.014, RY1 - 0.014)] + [(tr((-RX + 0.014, 0, 0.045)), (0.03, RY1 - RY0, 0.09))], m["sl_white"], e)
         # the counter and the two mirrors
         bx("sl_ct", (0, RY1 - 0.19, 0.845), (2 * RX - 1.7, 0.38, 0.045), m["sl_white"], e, 0.008), bx("sl_cb", (0, RY1 - 0.17, 0.62), (2 * RX - 1.8, 0.32, 0.40), m["sl_woody"], e, 0.006)
-        for x in (-1.42, -0.96, -0.50, 0.50, 0.96, 1.42):
+        for x in (-1.52, -1.10, 1.10, 1.52):
             lathe("sl_kn", [(0.0001, 0), (0.014, 0.002), (0.016, 0.012), (0.0001, 0.018)], m["sl_chrome"], e, (0, 0, 0), 20).matrix_local = tr((x, RY1 - 0.332, 0.70)) @ rot(G2, 4, "X")
         self.mir, B_ = [], []
         for x in (MEX, BRX):
@@ -246,7 +248,7 @@ class Shop:
         # bottles, a jar with combs, towels
         r = random.Random(3)
         for i in range(17):
-            x = (-1.62, -1.50, -1.38, -0.30, -0.18, -0.06, 0.06, 0.18, 0.30, 1.38, 1.50, 1.62, -1.44, 0.12, 1.44, -0.12, 0.24)[i]
+            x = (-1.62, -1.50, -1.38, -1.26, -1.14, -0.05, 0.06, -0.12, 1.14, 1.26, 1.38, 1.50, -1.44, -1.20, 1.44, 1.32, 1.20)[i]
             y = RY1 - (0.085 if i < 12 else 0.175)
             h, w = r.uniform(0.11, 0.22), r.uniform(0.021, 0.032)
             q = lathe("sl_bo", MU.MI.round6([(0.0001, 0), (w, 0.0), (w, 0.72 * h), (0.36 * w, 0.82 * h), (0.36 * w, 0.90 * h)], 3), m[f"sl_bt{i % 5}"], e, (x, y, 0.868), 28, False)
@@ -273,7 +275,7 @@ class Shop:
         # the shop window, the door
         y0, y1, z0, z1 = WIN
         BZ.boxes("sl_rw", [(tr((RX + 0.04, y, (z0 + z1) / 2)), (0.12, 0.07, z1 - z0 + 0.07)) for y in (y0, y1)] + [(tr((RX + 0.04, (y0 + y1) / 2, z)), (0.12, y1 - y0, 0.07)) for z in (z0, z1)], m["sl_shop"], e)
-        self.stage = bx("sl_st", (RX - 0.32, (y0 + y1) / 2, 0.30), (0.62, y1 - y0 + 0.10, 0.60), m["sl_pinkl"], e, 0.006)      # the floor of the display
+        self.stage = bx("sl_st", (RX - 0.36, (y0 + y1) / 2, 0.125), (0.70, y1 - y0 + 0.10, 0.25), m["sl_pinkl"], e, 0.006)      # the floor of the display
         self.door = H.empty("sl_door", e, (RX + 0.02, DOOR[0] + 0.03, 0))
         w, h = DOOR[1] - DOOR[0] - 0.06, DOOR[2] - 0.03
         q = RI.plate("sl_dl", [(0, 0), (w, 0), (w, h), (0, h)], 0.045, m["sl_shop"], [[(0.10, 0.62), (w - 0.10, 0.62), (w - 0.10, h - 0.11), (0.10, h - 0.11)]], 0.003)
@@ -288,17 +290,17 @@ class Shop:
         E.tubes("sl_sgs", [[(0, -0.17, 0.18), (0, 0, 0.36), (0, 0.17, 0.18)]], 0.0022, m["sl_ink"], s, 6)
         # ---- outside
         o = self.out = H.empty("sl_out", e)
-        SN.wally("sl_fc", -5.2, 5.0, RX + 0.10, 0, 3.05, m["sl_shop"], o, [(y0, y1, z0, z1), (DOOR[0], DOOR[1], 0, DOOR[2])])
-        SN.wally("sl_fb", -9.2, 9.0, RX + 0.08, 3.05, 8.0, m["sl_brick"], o, [(y - 0.5, y + 0.5, 4.2, 5.7) for y in (-3.4, -0.6, 2.2)])
+        SN.wally("sl_fc", -5.2, 5.0, RX + 0.10, 0, 3.55, m["sl_shop"], o, [(y0, y1, z0, z1), (DOOR[0], DOOR[1], 0, DOOR[2])])
+        SN.wally("sl_fb", -9.2, 9.0, RX + 0.08, 3.55, 8.0, m["sl_brick"], o, [(y - 0.5, y + 0.5, 4.2, 5.7) for y in (-3.4, -0.6, 2.2)])
         BZ.boxes("sl_fw", [(tr((RX + 0.05, y, 4.95)), (0.05, 1.02, 1.52)) for y in (-3.4, -0.6, 2.2)], m["dz_pane"], o)
         BZ.boxes("sl_ff", [(tr((RX + 0.13, y + s_ * 0.53, 4.95)), (0.09, 0.07, 1.62)) for y in (-3.4, -0.6, 2.2) for s_ in (-1, 1)] + [(tr((RX + 0.13, y, z)), (0.09, 1.10, 0.07)) for y in (-3.4, -0.6, 2.2) for z in (4.18, 5.72, 4.95)], m["sl_white"], o)
-        bx("sl_fs", (RX + 0.17, 0.0, 2.90), (0.12, 4.9, 0.42), m["sl_card"], o, 0.01)
-        K_.text("sl_nm", "MIRROR, MIRROR", 0.330, m["sl_ink"], (RX + 0.232, 0.0, 2.895), (G2, 0, G2), o)
+        bx("sl_fs", (RX + 0.17, 0.0, 3.28), (0.12, 4.9, 0.42), m["sl_card"], o, 0.01)
+        K_.text("sl_nm", "MIRROR, MIRROR", 0.330, m["sl_ink"], (RX + 0.232, 0.0, 3.275), (G2, 0, G2), o)
         n = 15                                                  # an awning in stripes
         for i in range(n):
             ya, yb = -2.45 + 4.9 * i / n, -2.45 + 4.9 * (i + 1) / n
-            K_.sheet("sl_aw", lambda u, v, ya=ya, yb=yb: (RX + 0.16 + 0.95 * v, ya + (yb - ya) * u, 2.66 - 0.40 * v ** 1.15), 4, 12, m[("sl_pink", "sl_card")[i % 2]], o, 0.004)
-            K_.sheet("sl_av", lambda u, v, ya=ya, yb=yb: (RX + 1.11, ya + (yb - ya) * u, 2.26 - 0.17 * v * np.sin(PI * np.clip(u, 0.06, 0.94)) ** 0.4), 12, 6, m[("sl_pink", "sl_card")[i % 2]], o, 0.004)
+            K_.sheet("sl_aw", lambda u, v, ya=ya, yb=yb: (RX + 0.16 + 0.95 * v, ya + (yb - ya) * u, 3.04 - 0.42 * v ** 1.15), 4, 12, m[("sl_pink", "sl_card")[i % 2]], o, 0.004)
+            K_.sheet("sl_av", lambda u, v, ya=ya, yb=yb: (RX + 1.11, ya + (yb - ya) * u, 2.62 - 0.17 * v * np.sin(PI * np.clip(u, 0.06, 0.94)) ** 0.4), 12, 6, m[("sl_pink", "sl_card")[i % 2]], o, 0.004)
         SN.flat_("sl_pv", RX + 0.10, RX + 2.7, -30, 30, 0.0, m["sl_pave"], o), SN.flat_("sl_rd", RX + 2.7, RX + 9.0, -40, 40, -0.12, m["sl_road"], o), SN.flat_("sl_pv", RX + 9.0, RX + 40, -40, 40, 0.0, m["sl_pave"], o)
         bx("sl_kb", (RX + 2.76, 0, -0.055), (0.14, 60, 0.13), m["sl_card"], o, 0.0), bx("sl_kb", (RX + 8.95, 0, -0.055), (0.14, 60, 0.13), m["sl_card"], o, 0.0)
         for i, (y, w_) in enumerate(((-15.5, 2), (-7.7, 1), (0.2, 3), (8.0, 0), (15.9, 2))):
@@ -420,8 +422,7 @@ class Boy:
         self.k = k
         self.c = Cape(self.p, m, cape)
         self.ch = Chair(m, seat)
-        for o in self.p.arms_:
-            o.hide_render = o.hide_viewport = True
+        self._arms(False)
         self.up = (0.84 - k) * 0.55                             # a cushion for the small one
         if self.up > 0.02:
             bx(name + "_cu", (0, -0.01, 0.600 + self.up / 2), (0.42, 0.42, self.up), m["sl_towel"], self.ch.t, 0.03)
@@ -429,19 +430,35 @@ class Boy:
     def hide(self):
         self.p.hide()
         self.ch.set(None)
+        self._arms(False)
 
-    def sit(self, x, y, spin=0.0, lean=0.0, bumps=(), kick=0.0, side=1, chair=True, z=0.0, **kw):
+    def _arms(self, on):
+        """In a cape nobody has arms; without it he has."""
+        if self.__dict__.get("bare") == on:
+            return
+        self.bare = on
+        for o in self.p.arms_:
+            o.hide_render = o.hide_viewport = not on
+        for o in self.p.objs():
+            if "_cape" in o.name:
+                o.hide_render = o.hide_viewport = on
+
+    def stand(self, *a, **kw):
+        """Without a cape, in his coat."""
+        self._arms(True)
+        return self.p.stand(*a, **kw)
+
+    def sit(self, x, y, spin=0.0, lean=0.0, bumps=(), kick=0.0, out=0.0, side=1, chair=True, z=0.0, **kw):
         p = self.p
         a = PI + spin
         if chair:
             self.ch.set(tr((x, y, 0)), a)
         c = V3((x, y, 0)) + rot(a, 3, "Z") @ V3((0, 0.055, 0))
+        self._arms(False)
         p.sit(c.x, c.y, a, z=SEAT + self.up + z, lean=lean, **kw)
-        for o in p.arms_:
-            o.hide_render = o.hide_viewport = True
         for i, lg in enumerate(p.g.legs):
             lg.location.z += (SEAT + self.up + z) / self.k
-            lg.rotation_euler.x = -1.05 * kick if i == side else 0.0
+            lg.rotation_euler = (-kick, 0.0, out) if i == side else (0.0, 0.0, 0.0)
         self.c.set(bumps)
 
 
@@ -512,15 +529,26 @@ class Snek:
         self.tg.scale = (max(0.001, tongue),) * 3
 
 
+class HerHead(KH.NakHead):
+    """Dark red lips and calm brows; no hair at all: what she has instead is wound on curlers."""
+
+    def _hair(self, r, m, grey):
+        self.bun, self.hair = V3((0, 0.09, 0.03)), []
+
+
 class Her:
     """Our hairdresser. pose(M, face, tails=0..1, t, **kw) like every lady; glasses("on" | matrix | None, fog)."""
 
     def __init__(self, m):
         self.m = m
         f = dict(m, bz_sk3=m["sl_skin"], bz_hd3=m["sl_skinh"], bz_iris=m["sl_iris"])
-        p = self.p = DR.lady_(f, "sl_her", "sl_dress", "bz_hair2", "sl_dress", "3")
+        was, FU.MomHead = FU.MomHead, lambda *a: KH.warped(KH.nakface, HerHead, *a)
+        try:
+            p = self.p = DR.lady_(f, "sl_her", "sl_dress", "bz_hair2", "sl_dress", "3")
+        finally:
+            FU.MomHead = was
         self.g, self.h = p.g, p.h
-        for o in (p.h.hair if isinstance(p.h.hair, (list, tuple)) else [p.h.hair]) + ([p.h.bun] if getattr(p.h, "bun", None) is not None and not isinstance(p.h.bun, (list, tuple)) else list(getattr(p.h, "bun", None) or [])):
+        for o in list(p.h.hair if isinstance(p.h.hair, (list, tuple)) else [p.h.hair]):
             if o is not None and o.name in bpy.data.objects:
                 bpy.data.objects.remove(o)
         p.h.hair = []
@@ -532,6 +560,9 @@ class Her:
         o = E.solid("sl_apr", V_, [(i * 30 + j, i * 30 + j + 1, (i + 1) * 30 + j + 1, (i + 1) * 30 + j) for i in range(4) for j in range(29)], m["sl_apron"], p.g.root)
         o.modifiers.new("s", "SUBSURF").render_levels = 1
         o.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+        for s in (-1, 1):                                       # pearls in her ears
+            q = SA.BY_ball("sl_prl", 0.0072, m["sl_white"], p.h.head, 20, 14)
+            q.location = (s * 0.0745, 0.004, -0.034)
         # the scalp: narrow yellow bodies combed flat from the brow to the nape
         h = p.h
         r = np.random.default_rng(4)
@@ -546,7 +577,7 @@ class Her:
             L.append(Pn)
         self.scalp = E.tubes("sl_scalp", L, 0.0052, m["sl_snake"], h.head, 8)
         # the curlers and what is wound on them
-        self.at, foam, coil = [], [], []
+        self.at, foam, coil, self.Hd = [], [], [], None
         for j, (d, ax) in enumerate(_curlers()):
             c = self._on(d, 0.0225)
             up = (d - ax * d.dot(ax)).normalized()
@@ -597,17 +628,22 @@ class Her:
     def pose(self, M, face=None, tails=0.0, t=0.0, **kw):
         self.p.pose(M, face or {}, **kw)
         Hd = self.Hd = self.p.h.head.matrix_world.copy()
-        for j, (q, X) in enumerate(zip(self.tl, self.at)):
-            if tails <= 0.01:
-                q.set()
-                continue
-            Y = Hd @ X
-            w = S(7.0 * t + 1.7 * j)
-            L = 0.052 * tails
-            P = [Y @ V3((0.0235, 0.0212 * C(0.4 + j), 0.0212 * S(0.4 + j))), Y @ V3((0.028, 0.012, 0.0212 + 0.25 * L)), Y @ V3((0.030 + 0.004 * w, 0.006 * w, 0.0212 + 0.60 * L)), Y @ V3((0.028 + 0.014 * w, 0.010 * w, 0.0212 + L))]
-            q.set(P, (0.0056, 0.0050, 0.0036, 0.0009))
+        for j in range(len(self.tl)):
+            self.tail(j, tails, t)
 
-    def snek(self, i, j, up=1.0, yaw=0.0, nod=0.0, t=0.0, **kw):
+    def tail(self, j, k=1.0, t=0.0):
+        """The end of the one in curler j stands up and waves."""
+        q = self.tl[j]
+        if k <= 0.01:
+            q.set()
+            return
+        Y = self.Hd @ self.at[j]
+        w = S(7.0 * t + 1.7 * j)
+        L = 0.078 * k
+        P = [Y @ V3((0.0200, 0.010, 0.0150)), Y @ V3((0.0245, 0.006, 0.0212 + 0.25 * L)), Y @ V3((0.026 + 0.006 * w, 0.006 * w, 0.0212 + 0.60 * L)), Y @ V3((0.024 + 0.022 * w, 0.014 * w, 0.0212 + L))]
+        q.set(P, (0.0064, 0.0058, 0.0044, 0.0010))
+
+    def snek(self, i, j, up=1.0, yaw=0.0, nod=0.0, t=0.0, k=1.65, **kw):
         """Head i comes out of curler j. up 0: asleep on it, 1: awake."""
         Y = self.Hd @ self.at[j]
         a = Y @ V3((-0.0235, 0.0, 0.0212))
@@ -617,7 +653,7 @@ class Her:
         X = Y.to_3x3() @ (rot(-G2 + yaw, 3, "Z") @ rot(nod, 3, "Y"))
         X = X.to_4x4()
         X.translation = c
-        self.sn[i].set(P, X @ tr((0.0040, 0, 0)), **kw)
+        self.sn[i].set(P, X @ tr((0.0040, 0, 0)) @ Matrix.Scale(k, 4), r=0.0066, **kw)
 
     def glasses(self, how="on", fog=0.0, down=0.0):
         self.m["_lens"].default_value = fog
@@ -655,20 +691,37 @@ def coats_(m):
     e = H.empty("sl_coats")
     o.parent = e
     # what hangs on him: a jacket (mine), a scarf, a hat, an umbrella
-    for s, key, x, ln, seed in ((-1, "sl_jump", 0.40, 0.62, 1), (1, "sl_rust", 0.36, 0.46, 2)):
-        r = random.Random(seed)
-
-        def f(u, v, s=s, x=x, ln=ln, r=r):
-            a = (u - 0.5) * 2
-            w = 0.105 + 0.075 * np.minimum(1, 2.2 * v)
-            y = np.where(a < 0, -1, 1) * (0.040 + 0.030 * v) * np.minimum(1, 6 * np.abs(a)) + 0.012 * np.sin(14 * v + 3 * a)
-            X = s * (x + a * w) + 0.010 * np.sin(9 * a + 5 * v)
-            Z = 1.262 - ln * v - 0.05 * np.abs(a) * (1 - v) + 0.0 * a
-            return X, y * 0 + 0.062 * np.sin(PI * (a * 0.5 + 0.5) * 2) * (0.6 + 0.4 * v) - 0.10, Z
-        K_.sheet("sl_jk", f, 40, 30, m[key], e, 0.012)
+    for s, key, dk, x, k in ((-1, "sl_jump", "sl_jumpd", 0.500, 0.92), (1, "sl_rust", "sl_rustd", 0.470, 0.74)):
+        jacket_(m, key, dk, e, tr((s * x, -0.125, 1.262)) @ rot(s * 0.10, 4, "Z") @ Matrix.Scale(k, 4))
     q = lathe("sl_hat", MU.MI.round6([(0.0001, 0.115), (0.055, 0.112), (0.092, 0.085), (0.100, 0.020), (0.150, 0.004), (0.160, -0.004), (0.150, -0.008), (0.096, 0.004)], 3), m["sl_wood"], e, (0, 0, 0), 48, False)
-    q.matrix_local = tr((0.0, 0.010, 1.690)) @ rot(-0.10, 4, "X")
+    q.matrix_local = tr((0.0, 0.004, 1.612)) @ rot(-0.10, 4, "X")
     e.matrix_world = FAR
+    return e
+
+
+def jacket_(m, key, dark, par, M):
+    """A child's coat that hangs by its loop: the loop at the origin, the front to -Y."""
+    e = H.empty("sl_jk", par)
+    e.matrix_local = M
+    n = 72
+    a = 2 * np.pi * np.arange(n) / n
+    rows = []
+    for z, w, d, y, f in ((-0.030, 0.050, 0.030, 0.0, 0), (-0.050, 0.072, 0.040, 0.0, 0), (-0.075, 0.120, 0.046, 0.002, 0), (-0.110, 0.150, 0.050, 0.004, 0.2), (-0.200, 0.148, 0.056, 0.004, 0.6), (-0.340, 0.156, 0.062, 0.002, 1.0), (-0.480, 0.170, 0.068, 0.0, 1.3), (-0.560, 0.178, 0.072, 0.0, 1.5)):
+        c, s_ = np.cos(a), np.sin(a)
+        g = 1 + f * 0.050 * np.sin(7 * a + 6 * z) + f * 0.030 * np.sin(12 * a + 1.0 - 9 * z)
+        rows.append([(float(w * abs(p) ** 0.8 * np.sign(p) * k), float(y + d * q * k), z) for p, q, k in zip(c, s_, g)])
+    D.loft("sl_jkb", rows, m[key], e, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.006
+    for s in (-1, 1):                                           # the sleeves
+        t = VI.Tube("sl_jks", m[key], 26, 20)
+        t.set([V3((s * 0.128, 0.0, -0.092)), V3((s * 0.170, -0.004, -0.170)), V3((s * 0.186, -0.016, -0.300)), V3((s * 0.180, -0.030, -0.430))], (0.036, 0.046, 0.044, 0.040), wob=0.05, seed=2.0 * s)
+        t.o.parent = e
+        u = VI.Tube("sl_jkc", m[dark], 8, 20)
+        u.set([V3((s * 0.1805, -0.0285, -0.415)), V3((s * 0.180, -0.030, -0.432)), V3((s * 0.179, -0.032, -0.448))], (0.0435, 0.0435, 0.0420))
+        u.o.parent = e
+    lathe("sl_jkk", MU.MI.round6([(0.048, -0.055), (0.062, -0.050), (0.066, -0.020), (0.058, -0.012), (0.050, -0.022)], 3), m[dark], e, (0, 0, 0), 40, False)
+    for i in range(5):
+        SA.BY_ball("sl_jkn", 0.0095, m["sl_white"], e, 16, 10).location = (0.0, -0.0555 - 0.0030 * i, -0.130 - 0.085 * i)
+    E.tubes("sl_jkl", [[(-0.012, 0.040, -0.030), (0, 0.030, 0.006), (0.012, 0.040, -0.030)]], 0.0022, m[dark], e, 6)
     return e
 
 
@@ -695,7 +748,7 @@ class Hero:
             ex.append(lathe("slh_gr", MU.MI.round6([(0.066, -0.30), (0.070, -0.28), (0.082, -0.12), (0.076, 0.00), (0.080, 0.05), (0.070, 0.055)], 3), m["sl_stone"], sh, (0, 0, 0), 28, False))
         # a bowl cut, by somebody in a hurry
         h = p.h
-        nA, nE = 220, 26
+        nA, nE = 520, 34
 
         def hem(q):
             q = (q + PI) % (2 * PI) - PI
@@ -711,18 +764,17 @@ class Hero:
                 d = V3((S(q) * C(e_), -C(q) * C(e_), S(e_)))
                 o_ = V3(RU.SKULL)
                 pt = V3(h.on(tuple(d), 0.0)) - o_
-                r = min(pt.length, 0.112) + 0.014 + 0.0035 * S(46 * q + 2 * S(3 * e_)) * C(e_) + (0.004 if j else -0.004)
-                if j > 2 and abs((q + PI) % (2 * PI) - PI + 0.95) < 0.16 and e_ < 1.2:                       # and a stripe that is simply gone
-                    r -= 0.013
+                r = min(pt.length, 0.112) + 0.021 + 0.0042 * S(34 * q + 2 * S(3 * e_)) * C(e_) + 0.006 * C(e_) * (1 - j / nE)
+                r -= 0.022 * sm((0.20 - abs((q + PI) % (2 * PI) - PI + 0.62)) / 0.05) * sm((1.25 - e_) / 0.12)                       # and a stripe that is simply gone
                 V_.append(tuple(o_ + pt.normalized() * r))
         i_ = np.arange(nA * nE).reshape(nE, nA)
         F_ = [(int(i_[j, i]), int(i_[j, (i + 1) % nA]), int(i_[j + 1, (i + 1) % nA]), int(i_[j + 1, i])) for j in range(nE - 1) for i in range(nA)]
         o = E.solid("slh_ha", V_, F_, m["sl_stone"], h.head)
-        o.modifiers.new("t", "SOLIDIFY").thickness = 0.008
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.012
         ex.append(o)
         # he has just raised the sword, and looks over the edge of his shield
         hr = B.grip(V3((-0.330, -0.060, 1.640)), V3((-0.35, -0.86, 0.36)), V3((0.86, -0.42, -0.10)))
-        hl = B.grip(V3((0.175, -0.330, 1.170)), V3((-0.94, -0.05, 0.10)), V3((0.02, 0.98, 0.06)))
+        hl = B.grip(V3((0.330, -0.300, 1.020)), V3((-0.94, -0.05, 0.10)), V3((0.02, 0.98, 0.06)))
         p.g.hands[0].set((1.02, 1.05, 1.08, 1.12), 0.85), p.g.hands[1].set((1.02, 1.05, 1.08, 1.12), 0.85)
         X = Matrix.Scale(1.06, 4)
         p.pose(Matrix.Identity(4), dict(lids=1.10, jaw=0.30, smile=-0.05, nod=0.0), None, hands=(X @ hr, X @ hl), hint=(0.75, 0.45, -0.45), feet=((-0.150, 0.14, 0, 0.25), (0.120, -0.20, 0, 0)), drop=0.045, twist=0.12)
@@ -741,9 +793,9 @@ class Hero:
         bpy.context.view_layer.update()
         for w in (bl, gr, po):
             w.matrix_world = q @ w.matrix_world
-        self.sh = tr((0.100, -0.400, 1.085)) @ rot(0.10, 4, "X")
+        self.sh = tr((0.235, -0.385, 0.960)) @ rot(0.06, 4, "X")
         R = 1.05                                                # the shield is a piece of a ball
-        rim = 0.345
+        rim = 0.262
         pf = [(rim * u, math.sqrt(R * R - (rim * u) ** 2) - R) for u in np.linspace(0.0003, 1, 22)]
         self.mirror = lathe("sl_shm", pf, m["sl_mir2"], None, (0, 0, 0), 96, False)
         bk = lathe("slh_sb", [(r, z - 0.012) for r, z in pf], m["sl_stone"], None, (0, 0, 0), 64, False)
@@ -759,7 +811,7 @@ class Hero:
         X_ = self.mirror.matrix_world.copy()
         self.mirror.parent = e
         self.mirror.matrix_local = X_
-        bx("sl_plinth", (0, -0.02, -0.05), (0.62, 0.62, 0.10), m["sl_stoned"], e, 0.012)
+        bx("sl_plinth", (0, -0.02, -0.03), (0.62, 0.62, 0.06), m["sl_stoned"], e, 0.010)
         e.matrix_world = FAR
 
 
