@@ -1,7 +1,6 @@
 """Nightmare Minutes EP111, decision video: a very tall tailor stands by the beds of sick people. No gore, nobody dies in the pictures or in the words, and everybody in this film gets better.
 Rule for the pictures: PERIWINKLE BLUE is only ever the coats he brings."""
 import math
-import os
 import random
 import sys
 from pathlib import Path
@@ -418,11 +417,12 @@ def animate(st, f):
         tl.M = X @ tr((0, 0.04, 0)) @ Matrix.Scale(tl.k, 4)
         a_, b_ = V3((P[0] + 0.255, P[1] + 0.105, 0)), V3((P[0] + 0.035, P[1] + 0.020, 0))      # the other hand holds the cloth down: it lies on whatever is there
         a_.z, b_.z = L.high(a_.x, a_.y) + 0.058, L.high(b_.x, b_.y) + 0.034
-        for i in range(1, 8):
-            q = a_.lerp(b_, i / 8)
-            q.z = L.high(q.x, q.y) + 0.042 - q.z
-            if q.z > 0:
-                a_.z, b_.z = a_.z + q.z, b_.z + q.z * 0.6
+        up_ = 0.0                                               # as high as the wool under every part of it, tips included
+        for i in range(0, 12):
+            q = a_.lerp(b_, i / 9)
+            for d_ in (-0.045, 0.0, 0.045):
+                up_ = max(up_, L.high(q.x, q.y + d_) + 0.047 - q.z)
+        a_.z, b_.z = a_.z + up_, b_.z + up_
         return (pin(0, N + d * 0.008, R @ V3((0.62, -0.42, -0.66)), R @ V3((0.52, 0.10, -0.85))),
                 B.grip(X @ a_, R @ (b_ - a_).normalized(), R @ V3((-0.10, -0.10, -0.99))))
 
@@ -785,7 +785,7 @@ def animate(st, f):
             b = ease(t, T("tall2") + 1.75, T("tall2") + 2.35)   # and puts it away
             up = ease(t, T("tall2") - 0.15, T("tall2") + 0.30)  # he sits up straight: tall? he?
             lean = 0.24 - 0.16 * up + 0.10 * a - 0.04 * b
-            LOOK = ((0.165, -0.275, 0.745), (-0.72, -0.62, 0.10), (-0.05, 0.10, 0.99))
+            LOOK = ((0.235, -0.300, 0.650), (-0.72, -0.62, 0.10), (-0.05, 0.10, 0.99))
             POCK = ((0.200, -0.170, 0.560), (-0.92, 0.10, -0.28), (-0.10, 0.98, 0.0))
             H1 = mix3(mix3(KNEES[1], LOOK, a), POCK, b)
             seated(dict(nod=0.02 - 0.05 * up + 0.42 * a * (1 - b), yaw=-0.24 + 0.30 * a * (1 - b), tilt=0.10 * (1 - up) + 0.08 * b, lids=(1.0 + 0.10 * up * (1 - a)) * (1 - blink(0.9)), smile=0.15 + 0.35 * b, gaze=(-0.15 * (1 - a), 0.05 - 0.45 * a * (1 - b))), [KNEES[0], H1], (SOFT, ((0.34, 0.36, 0.40, 0.46), 0.42)), lean)
@@ -820,7 +820,7 @@ def animate(st, f):
             fc = dict(nod=0.0, yaw=-0.24, tilt=0.10 * S(0.8 * t), smile=0.25 + 0.25 * q, lids=1.06 - blink(0.9), gaze=(-0.15, 0.05))
         elif w == "age2":
             fc = dict(nod=0.05, yaw=-0.24, smile=0.35, lids=1 - blink(0.9), jaw=0.10)
-        seated(fc, lambda: H, (None, FLAT), 0.24 + (0.06 if w in ("best", "wait2") else 0.0), hint=eval(os.environ.get("HK", "(0.70, 0.45, -0.62)")))
+        seated(fc, lambda: H, (None, FLAT), 0.24 + (0.06 if w in ("best", "wait2") else 0.0), hint=(0.70, 0.45, -0.62))
         who = g[f"m{age}"]
         TALK = ((-0.260 - 0.02 * S(2.9 * t), -0.300, 1.060 + 0.05 * S(3.7 * t)), (-0.25, -0.55, 0.78), (0.35, -0.50, 0.66)), ((0.260 + 0.03 * S(2.3 * t), -0.300, 1.080 + 0.05 * S(3.1 * t + 1.0)), (0.25, -0.55, 0.78), (-0.35, -0.50, 0.66))
         if w in ("age1", "age2"):

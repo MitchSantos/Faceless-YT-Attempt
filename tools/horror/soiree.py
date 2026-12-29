@@ -194,7 +194,8 @@ def torn(cx, cy, rx, ry, seed, n=60, k=0.16):
 class Shoe:
     """One raspberry dancing shoe; the sole lies on z = 0, the toe looks to -Y, s = -1 the left one. worn 0: new, 1: a hole one can look through. It hangs under .e."""
 
-    def __init__(self, m, name="wo_sh", s=1, worn=1):
+    def __init__(self, m, name="wo_sh", s=1, worn=1, key="wo_rasp", dark="wo_raspd"):
+        m = dict(m, wo_rasp=m[key], wo_raspd=m[dark])
         e = self.e = H.empty(name)
         O = outline()
         O[:, 0] *= s
@@ -275,11 +276,28 @@ class Skate:
         q = RI.plate(name + "_so", [tuple(p) for p in O * 1.05], 0.014, m["wo_wood"], (), 0.003)
         q.data.transform(rot(-G2, 4, "X"))
         q.parent, q.location = e, (0, 0, -0.004)
-        for i in range(5):                                      # laces
-            u = i / 4
-            y, z = -0.112 + 0.072 * u, 0.075 + 0.105 * u ** 1.25
-            w = 0.026 - 0.004 * u
-            E.tubes(name + "_l", [[(-w, y + 0.004, z - 0.004), (0, y - 0.004, z + 0.003), (w, y + 0.004, z - 0.004)]], 0.0028, m["wo_lace"], e, 7)
+        from mathutils.bvhtree import BVHTree                    # laces: they lie on the leather
+        bpy.context.view_layer.update()
+        q = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = q.to_mesh()
+        T = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(f.vertices) for f in me.polygons])
+        q.to_mesh_clear()
+
+        def lie(x, u, lift):
+            a = 0.25 + 0.95 * (1 - u)                           # from the shin round to the instep
+            d = V3((0, C(a), -S(a)))
+            c = V3((x, -0.030 - 0.085 * (1 - u) ** 1.3, 0.180 - 0.085 * (1 - u) ** 0.8))
+            h = T.ray_cast(c - d * 0.25, d)[0]
+            return tuple((h if h is not None else c) - d * lift)
+        for s in (-1, 1):
+            E.solid(name + "_ls", [lie(s * (0.010 + 0.014 * j), u, 0.0015 + 0.0015 * (j == 0)) for u in np.linspace(0, 1, 20) for j in (0, 1)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(19)], m["wo_band"], e).modifiers.new("t", "SOLIDIFY").thickness = 0.002
+        for i in range(6):
+            u = 0.04 + 0.90 * i / 5
+            for s in (-1, 1):
+                E.tubes(name + "_l", [[lie(s * x, u + 0.13 * v * (i < 5), 0.0050) for x, v in zip(np.linspace(0.021, -0.021, 9), np.linspace(0, 1, 9))]], 0.0024, m["wo_rasp"], e, 7)
+        for s in (-1, 1):                                       # and a bow
+            c = V3(lie(0, 0.97, 0.008))
+            E.tubes(name + "_l", [[tuple(c + V3((s * 0.036 * S(q) ** 1.0 * (0.4 + 0.6 * S(q / 2)), -0.004 * S(q), 0.016 * S(2 * q)))) for q in np.linspace(0, PI, 26)], [tuple(c), tuple(c + V3((s * 0.012, -0.007, -0.016))), tuple(c + V3((s * 0.020, -0.006, -0.036)))]], 0.0022, m["wo_rasp"], e, 7)
         bx(name + "_p", (0, -0.055, -0.024), (0.040, 0.225, 0.012), m["wo_plate"], e, 0.003)
         self.wh = []
         for y in (-0.140, 0.040):
@@ -467,3 +485,766 @@ class Room:
         w.inputs["Emission Color"].default_value, w.inputs["Emission Strength"].default_value = (*win[0], 1), win[1]
         w.inputs["Base Color"].default_value = (0.01, 0.01, 0.01, 1)
         self.moon.location.z = 1.86 if moon else -40
+
+
+# ---------------------------------------------------------------- the house, cut open like a cake
+def _hole(name, x0, x1, y0, y1, z, m, par):
+    """A floor (or ceiling) with the piece missing that my sister's bed goes through."""
+    a, b, c, d = SX - 1.30, SX + 1.30, 0.42, 1.98
+    for q in ((x0, a, y0, y1), (b, x1, y0, y1), (a, b, y0, c), (a, b, d, y1)):
+        SN.flat_(name, *q, z, m, par)
+
+
+class Cut:
+    """Bedroom, kitchen, cellar, earth: open towards us at y = 0, the bed goes down through the middle, head to the right. bed(z): the frame of the bed when its floor is at z."""
+
+    def __init__(self, m):
+        self.m = m
+        e = self.e = H.empty("wo_cuth")
+        x0, x1, yb = SX - 3.10, SX + 3.10, 3.00
+        M = dict(m, yn_trim=m["wo_trim"], yn_win=m["wo_win"])
+        # walls behind and beside each floor
+        for z0, z1, w, f in ((0.0, 2.60, "wo_wx", "wo_floor"), (KZ, -0.30, "wo_kw", "wo_kf"), (CZ, KZ - 0.28, "wo_stone", "wo_stone")):
+            hole = [(SX + 1.45, SX + 2.45, KZ + 1.10, KZ + 2.00)] if w == "wo_kw" else []
+            SN.wallx("wo_hw", x0, x1, yb, z0, z1, m[w], e, hole)
+            for x in (x0, x1):
+                SN.wally("wo_hs", 0.0, yb, x, z0, z1, m["wo_wy" if w == "wo_wx" else w], e)
+            _hole("wo_hf", x0, x1, 0.0, yb, z0, m[f], e)
+        _hole("wo_hc", x0, x1, 0.0, yb, -0.30, m["wo_ceil"], e), _hole("wo_hc", x0, x1, 0.0, yb, KZ - 0.28, m["wo_cut"], e), SN.flat_("wo_hc", x0, x1, 0.0, yb, 2.60, m["wo_ceil"], e)
+        # what the knife went through: floors, walls
+        for z0, z1 in ((-0.30, 0.0), (KZ - 0.28, KZ)):
+            for a, b in ((x0 - 0.22, SX - 1.30), (SX + 1.30, x1 + 0.22)):
+                bx("wo_hk", ((a + b) / 2, 0.02, (z0 + z1) / 2), (b - a, 0.05, z1 - z0 - 0.004), m["wo_cut"], e, 0.003)
+                for i in range(int((b - a) / 0.42)):
+                    bx("wo_hj", (a + 0.24 + 0.42 * i, -0.012, (z0 + z1) / 2 - 0.02), (0.060, 0.030, 0.170), m["wo_wood"], e, 0.003)
+            for q in (0.42, 1.98):                              # the edges of the hole
+                SN.wallx("wo_he", SX - 1.30, SX + 1.30, q, z0, z1, m["wo_cut"], e)
+            for q in (SX - 1.30, SX + 1.30):
+                SN.wally("wo_he", 0.42, 1.98, q, z0, z1, m["wo_cut"], e)
+        for x in (x0 - 0.11, x1 + 0.11):
+            bx("wo_hk", (x, 0.02, -1.45), (0.22, 0.05, 8.10), m["wo_stone"], e, 0.003)
+        # upstairs: my bed's end, a picture
+        q = AK._hung(m, 1, 0.40, 0.30)
+        q.parent, q.matrix_local = e, tr((SX - 2.2, yb - 0.008, 1.95))
+        # the kitchen
+        k = self.k = H.empty("wo_ki", e, (0, 0, KZ))
+        bx("wo_c1", (SX - 1.95, yb - 0.31, 0.43), (2.20, 0.60, 0.86), m["wo_cab"], k, 0.006), bx("wo_c2", (SX - 1.95, yb - 0.32, 0.88), (2.26, 0.66, 0.045), m["wo_top"], k, 0.006)
+        for i in range(4):
+            x = SX - 2.78 + 0.55 * i
+            bx("wo_c3", (x, yb - 0.622, 0.44), (0.50, 0.018, 0.72), m["wo_cab"], k, 0.006)
+            SA.BY_ball("wo_c4", 0.016, m["be_brass"], k, 16, 10).location = (x + 0.19, yb - 0.645, 0.70)
+        bx("wo_c5", (SX - 2.10, yb - 0.18, 1.86), (1.70, 0.34, 0.62), m["wo_cab"], k, 0.006)
+        for i in range(3):
+            bx("wo_c6", (SX - 2.66 + 0.56 * i, yb - 0.356, 1.86), (0.52, 0.016, 0.56), m["wo_cab"], k, 0.006)
+        q = {o.name for o in e.children}
+        SN.window(M, e, SX + 1.45, SX + 2.45, KZ + 1.10, KZ + 2.00, yb)
+        f = H.empty("wo_fr", k, (SX + 2.62, yb - 0.36, 0))      # the fridge
+        bx("wo_f1", (0, 0, 0.86), (0.66, 0.62, 1.66), m["wo_enam"], f, 0.05)
+        bx("wo_f2", (0, -0.312, 1.14), (0.62, 0.010, 0.012), m["wo_wood"], f, 0.0)
+        D.tube("wo_f3", [V3((-0.24, -0.350, 0.80)), V3((-0.24, -0.350, 1.06))], 0.012, m["wo_silv"], f), D.tube("wo_f3", [V3((-0.24, -0.350, 1.22)), V3((-0.24, -0.350, 1.42))], 0.012, m["wo_silv"], f)
+        q = AK._hung(m, 0, 0.14, 0.18)
+        q.parent, q.matrix_local = f, tr((0.10, -0.316, 1.52))
+        t = H.empty("wo_tb", k, (SX + 2.08, 1.20, 0))           # a table in front
+        lathe("wo_t1", [(0.0001, 0.70), (0.44, 0.70), (0.46, 0.715), (0.45, 0.735), (0.0001, 0.735)], m["wo_top"], t, (0, 0, 0), 64), lathe("wo_t2", [(0.20, 0.0), (0.20, 0.02), (0.05, 0.05), (0.04, 0.35), (0.06, 0.66), (0.10, 0.70)], m["wo_top"], t, (0, 0, 0), 32)
+        lathe("wo_t3", [(0.0001, 0.750), (0.05, 0.750), (0.155, 0.80), (0.150, 0.80), (0.05, 0.756), (0.0001, 0.756)], m["wo_enam"], t, (0.02, -0.02, 0.0), 44)
+        for i, (x, y, c) in enumerate(((0.05, 0.0, "wo_cur"), (-0.045, 0.03, "be_ocher"), (0.0, -0.06, "be_moss"))):
+            o = SA.BY_ball("wo_t4", 0.042, m[c], t, 24, 16)
+            o.location = (0.02 + x, -0.02 + y, 0.802 + 0.012 * (i == 2))
+        self.lam = BE.Lamp(m, "wo_kl")
+        self.lam.set((SX + 2.08, 1.20, -0.30), KZ + 1.62, 0.0)
+        self.clk = Dial(m, k, (SX - 0.98, yb - 0.02, 1.98), 0.15)
+        # the cellar
+        c = H.empty("wo_ce", e, (0, 0, CZ))
+        for z in (0.55, 1.10, 1.62):
+            bx("wo_s1", (SX + 2.12, yb - 0.17, z), (1.62, 0.30, 0.030), m["wo_wood"], c, 0.003)
+        for x in (SX + 1.34, SX + 2.90):
+            bx("wo_s2", (x, yb - 0.17, 0.92), (0.045, 0.30, 1.84), m["wo_wood"], c, 0.003)
+        r = random.Random(3)
+        for z in (0.565, 1.115, 1.635):
+            x = SX + 1.44
+            while x < SX + 2.80:
+                w, h = r.uniform(0.042, 0.064), r.uniform(0.12, 0.20)
+                k_ = r.choice(("wo_glass", "wo_pen2", "be_ocher", "wo_glass", "wo_cur"))
+                lathe("wo_s3", [(0.0001, 0.0), (w, 0.004), (w, h * 0.78), (w * 0.72, h * 0.90), (w * 0.74, h), (0.0001, h)], m[k_], c, (x + w, yb - 0.17 + r.uniform(-0.05, 0.05), z), 22)
+                x += 2 * w + r.uniform(0.01, 0.05)
+        b = H.empty("wo_bo_", c, (SX - 2.30, yb - 0.62, 0))     # the boiler
+        lathe("wo_b1", [(0.0001, 0.10), (0.40, 0.10), (0.43, 0.14), (0.43, 1.30), (0.36, 1.46), (0.12, 1.54), (0.0001, 1.54)], m["wo_plate"], b, (0, 0, 0), 60)
+        for z in (0.42, 1.12):
+            SA.BY_ring("wo_b2", 0.434, 0.016, m["wo_wood"], b, 60, 10).matrix_local = tr((0, 0, z)) @ rot(G2, 4, "X")
+        bx("wo_b3", (0, -0.425, 0.66), (0.34, 0.05, 0.30), m["wo_wood"], b, 0.02)
+        for i in range(4):
+            bx("wo_b4", (0, -0.4535, 0.58 + 0.055 * i), (0.24, 0.006, 0.026), m["wo_fire"], b, 0.0)
+        D.tube("wo_b5", D.bez([V3((0, 0, 1.5)), V3((0.0, 0.05, 1.86)), V3((0.18, 0.20, 2.02)), V3((0.70, 0.30, 2.06)), V3((1.02, 0.34, 2.08))], 30), 0.075, m["wo_plate"], b)
+        for q in ((-0.28, -0.24), (0.28, -0.24), (0, 0.32)):
+            bx("wo_b6", (q[0], q[1], 0.05), (0.07, 0.07, 0.10), m["wo_wood"], b, 0.005)
+        for i, (x, y, w, h) in enumerate(((SX - 1.56, 2.55, 0.42, 0.34), (SX - 1.60, 2.52, 0.34, 0.26))):
+            bx("wo_x", (x, y, 0.17 + 0.31 * i), (w, w * 0.8, h - 0.004), m["be_wood"], c, 0.004).rotation_euler.z = 0.2 - 0.35 * i
+        # the earth under it, with what got lost there
+        SN.wallx("wo_ew", x0 - 0.22, x1 + 0.22, 2.60, EZ - 1.2, CZ - 0.001, m["wo_soil"], e)
+        for s, a, b_ in ((-1, x0 - 0.22, SX - 1.36), (1, SX + 1.36, x1 + 0.22)):
+            K.sheet("wo_ef", lambda u, v, a=a, b_=b_, s=s: (a + (b_ - a) * u + (0.10 * np.sin(9 * v + s) + 0.06 * np.sin(23 * v)) * (u if s < 0 else 1 - u), 0.03 + 0.05 * np.sin(7 * u + 11 * v) + 0.0 * u, CZ - 0.02 + (EZ - 1.2 - CZ) * v), 60, 90, m["wo_soil"], e, 0.004)
+            K.sheet("wo_es", lambda u, v, s=s: (SX + s * (1.36 + 0.10 * np.sin(9 * v + s) * s + 0.06 * np.sin(23 * v) * s), 0.03 + 2.6 * u, CZ - 0.02 + (EZ - 1.2 - CZ) * v), 20, 90, m["wo_soil2"], e, 0.004)
+        g = np.random.default_rng(12)
+        peb = [D.rock_mesh(random.Random(i), m["wo_peb"], False) for i in range(5)]
+        for i in range(46):
+            s = -1 if i % 2 else 1
+            x, z = SX + s * g.uniform(1.62, 3.20), g.uniform(EZ - 1.0, CZ - 0.16)
+            o = MC.put("wo_pe", peb[i % 5], tr((x, -0.005, z)) @ rot(g.uniform(0, 6), 4, "Y") @ Matrix.Diagonal((*(g.uniform(0.05, 0.15) * g.uniform(0.7, 1.2, 3)), 1)), e)
+        L = []
+        for i in range(26):                                     # roots that come down to have a look
+            s = -1 if i % 2 else 1
+            x, y, z = SX + s * g.uniform(1.42, 3.0), -0.02, CZ - 0.03 - g.uniform(0, 1.6)
+            P = [(x, y, z)]
+            for j in range(9):
+                x, y, z = x + g.normal(0, 0.05) - s * 0.03, y - 0.004 + g.normal(0, 0.006), z - g.uniform(0.05, 0.13)
+                P.append((x, y, z))
+            L.append(P)
+        E.tubes("wo_rt", L, 0.012, m["wo_root"], e, 7)
+        P = [((0.012 + 0.022 * a / (2 * PI)) * C(a), 0, (0.012 + 0.022 * a / (2 * PI)) * S(a)) for a in np.linspace(0, 6.6 * PI, 130)]
+        rows = []                                               # an old snail
+        for i, q in enumerate(P):
+            c_ = V3(q)
+            d = V3((c_.x, 0, c_.z)).normalized()
+            w = 0.0088 + 0.0105 * i / 130 * 1.25
+            rows.append([tuple(c_ + d * (C(b2) * w) + V3((0, 1, 0)) * (S(b2) * w * 1.3)) for b2 in [2 * PI * j / 16 for j in range(16)]])
+        o = D.loft("wo_am", rows, m["wo_face"], e, cap=True)
+        o.scale, o.location = (2.3,) * 3, (SX + 2.05, -0.02, EZ + 1.55)
+        o = SA.BY_ball("wo_mb", 0.05, m["wo_cur"], e, 24, 16)   # and a marble somebody missed for years
+        o.location = (SX - 1.86, -0.04, EZ + 1.9)
+        self.li = [BZ.lamp(f"wo_cl{i}", "POINT", c_, 0, 0.12) for i, c_ in enumerate(((1.0, 0.72, 0.42), (1.0, 0.42, 0.12), (1.0, 0.80, 0.55)))]
+        self.li[0].location, self.li[1].location, self.li[2].location = (SX + 2.08, 0.9, KZ + 1.35), (SX - 2.2, 1.35, CZ + 0.66), (SX, -2.2, 1.3)
+        self.cat = AK.cat_(dict(m, ak_plum=m["wo_cur"]))
+        p = self.pl = H.empty("wo_cp")                          # the piece of our floor under her bed
+        bx("wo_cp1", (0, 0, -0.015), (2.34, 1.36, 0.028), m["wo_floor"], p, 0.0), bx("wo_cp2", (0, 0, -0.105), (2.30, 1.32, 0.150), m["wo_cut"], p, 0.004)
+        for i in range(5):
+            bx("wo_cp3", (-0.94 + 0.47 * i, -0.672, -0.115), (0.07, 0.02, 0.15), m["wo_wood"], p, 0.003)
+        self.pobs = [o for o in fam(p) if o.type != "EMPTY"]
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set(False)
+
+    @staticmethod
+    def bed(z):
+        """Its head to the right; its own frame has the head at y = 2.225 and its middle at 1.19."""
+        return tr((SX - 1.19 + 0.0, 1.20, z)) @ rot(-G2, 4, "Z")
+
+    def set(self, on=True, t=0.0, z=None):
+        """z: how deep the piece of floor with her bed is."""
+        self.e.location = (0, 0, 0) if on else (0, 0, -600)
+        self.pl.matrix_world = tr((SX, 1.20, z)) if on and z is not None else FAR
+        self.lam.set((SX + 2.08, 1.20, -0.30) if on else None, KZ + 1.62, 26.0)
+        for li, w in zip(self.li, (16.0, 14.0 * (1 + 0.18 * S(13 * t) + 0.10 * S(31 * t)), 22.0)):
+            li.data.energy = w if on else 0.0
+        if on:
+            self.clk.set(12.12)
+
+
+class Dial:
+    """A clock face that looks to -Y; set(hour)."""
+
+    def __init__(self, m, par, at, r=0.15, n=0):
+        e = H.empty("wo_di", par, at)
+        o = lathe("wo_d1", [(0.0001, 0.0), (r, 0.0), (r, 0.012), (r * 1.10, 0.020), (r * 1.14, 0.0), (r * 1.10, -0.02)], m["wo_wood"], e, (0, 0, 0), 64)
+        o.matrix_local = rot(G2, 4, "X")
+        o = lathe("wo_d2", [(0.0001, 0.0045), (r * 0.985, 0.0045), (r * 0.985, 0.001)], m["wo_face"], e, (0, 0, 0), 64)
+        o.matrix_local = rot(G2, 4, "X")
+        for i in range(12):
+            a = 2 * PI * i / 12
+            q = bx("wo_d3", (0, 0, 0), (r * (0.050 if i % 3 else 0.085), 0.004, r * (0.13 if i % 3 else 0.20)), m["wo_ink"], e, 0.0)
+            q.matrix_local = rot(a, 4, "Y") @ tr((0, -0.0075, r * (0.86 if i % 3 else 0.82)))
+        self.h = []
+        for w, l_, y in ((0.090, 0.56, -0.0115), (0.055, 0.82, -0.0150)):
+            q = H.empty("wo_d4", e, (0, y, 0))
+            bx("wo_d5", (0, 0, r * (l_ / 2 - 0.06)), (r * w, 0.003, r * (l_ + 0.12)), m["wo_ink"], q, 0.0)
+            self.h.append(q)
+        q = lathe("wo_d6", [(0.0001, 0.020), (r * 0.07, 0.019), (r * 0.07, 0.004)], m["wo_ink"], e, (0, 0, 0), 24)
+        q.matrix_local = rot(G2, 4, "X")
+        self.set(3.0)
+
+    def set(self, h):
+        self.h[0].rotation_euler.y, self.h[1].rotation_euler.y = h / 12 * 2 * PI, (h % 1) * 2 * PI
+
+
+# ---------------------------------------------------------------- what is under all of it
+class Lantern:
+    """A little lantern on a hook at the foot of a bed. at(M)."""
+
+    def __init__(self, m, name="wo_la"):
+        e = self.e = H.empty(name)
+        lathe(name + "1", [(0.0001, 0.0), (0.042, 0.0), (0.046, 0.010), (0.034, 0.018), (0.0001, 0.018)], m["be_brass"], e, (0, 0, 0), 28)
+        lathe(name + "2", [(0.0001, 0.150), (0.034, 0.128), (0.044, 0.120), (0.040, 0.116), (0.0001, 0.116)], m["be_brass"], e, (0, 0, 0), 28)
+        o = lathe(name + "3", [(0.0001, 0.024), (0.026, 0.026), (0.033, 0.060), (0.028, 0.100), (0.0001, 0.112)], m["wo_lant"], e, (0, 0, 0), 28)
+        o.visible_shadow = False
+        for a in range(4):
+            q = a * G2 + 0.78
+            E.tubes(name + "4", [[(0.038 * C(q), 0.038 * S(q), 0.012), (0.038 * C(q), 0.038 * S(q), 0.122)]], 0.0022, m["be_brass"], e, 6)
+        q = SA.BY_ring(name + "5", 0.026, 0.0024, m["be_brass"], e, 28, 8)
+        q.location = (0, 0, 0.172)
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.e.matrix_world = FAR
+
+
+class Lake:
+    """Black water, silver trees standing in it, beds on it. set(on, t, bow=[(frame of a bed, which)], rings=[(x, y, r, a)])."""
+
+    def __init__(self, m, many=16):
+        self.m = m
+        e = self.e = H.empty("wo_lake")
+        wm, self.w, self.rip = KH.water("wo_water", 0.030)
+        V.grid("wo_wat", 2, 2, lambda u, v: (WX - 90 + 180 * u, -60 + 190 * v, 0.0 * u), wm).parent = e
+        r = random.Random(11)
+        tm = dict(m, bark=m["wo_bark"], leafx=m["wo_leaf"])
+        self.tm = [RA.oak(random.Random(s), tm, h, w, 15000) for s, h, w in ((3, 8.6, 4.2), (8, 10.5, 4.0), (21, 9.4, 5.0))]
+        self.trees = []
+        n = 0
+        for side in (-1, 1):
+            for row, (a, b) in enumerate(((8.5, 12.5), (15.5, 21.0), (25.0, 34.0))):
+                y = -16.0 + 3.0 * row
+                while y < 66:
+                    x = side * r.uniform(a, b)
+                    if math.hypot(x, y - 34.0) > 13.5:
+                        k = r.uniform(0.85, 1.30)
+                        o = MC.put("wo_tree", self.tm[n % 3], tr((WX + x, y, -0.25)) @ rot(r.uniform(0, 6.28), 4, "Z") @ Matrix.Scale(k, 4), e)
+                        self.trees.append((WX + x, y, k))
+                    n += 1
+                    y += r.uniform(5.2, 8.5)
+        for i in range(9):                                      # behind the hall
+            x, y = -26 + 6.5 * i + r.uniform(-1.5, 1.5), r.uniform(50, 60)
+            MC.put("wo_tree", self.tm[i % 3], tr((WX + x, y, -0.25)) @ rot(r.uniform(0, 6.28), 4, "Z") @ Matrix.Scale(r.uniform(1.0, 1.5), 4), e)
+        g = np.random.default_rng(3)
+        self.lp, self.lv = np.stack([g.uniform(-9, 9, 260), g.uniform(-14, 26, 260), g.uniform(0, 12, 260)], 1), g.uniform(0.35, 0.75, 260)
+        self.lf = BA.Flocks("wo_fall", 260, m["wo_leaf"], 0.030, 7)
+        self.rg = []
+        for i in range(8):
+            o = lathe("wo_rgs", [(0.985, 0.0), (0.993, 0.010), (1.0, 0.013), (1.007, 0.010), (1.015, 0.0)], wm, e, (0, 0, 0), 90, False)
+            self.rg.append(o)
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set(False)
+
+    def set(self, on=True, t=0.0, rings=(), leaves=True, off=(0.0, 0.0)):
+        self.e.location = (0, 0, 0) if on else (0, 0, -600)
+        self.w.default_value = 0.30 * t
+        for i, o in enumerate(self.rg):
+            q = rings[i] if on and i < len(rings) else None
+            o.matrix_world = tr((q[0], q[1], 0.0)) @ Matrix.Diagonal((q[2], q[2], q[3], 1)) if q else FAR
+        if not (on and leaves):
+            self.lf.set(None)
+            return
+        P = self.lp.copy()
+        P[:, 2] = (P[:, 2] - self.lv * t) % 12.0
+        P[:, 0] += 0.5 * np.sin(1.1 * t + P[:, 1]) + WX + off[0]
+        P[:, 1] += 0.4 * np.sin(0.9 * t + 3 * P[:, 0]) + off[1]
+        self.lf.set(P)
+
+
+class Hall:
+    """The dance hall on its island: open all round, twelve columns, a dome, candles, a clock. set(on, t, hour, e)."""
+
+    def __init__(self, m):
+        self.m = m
+        e = self.e = H.empty("wo_hall", None, tuple(HC))
+        lathe("wo_fl0", [(0.0001, FL), (8.10, FL), (8.16, FL - 0.03), (8.16, FL - 0.14), (8.02, FL - 0.18), (8.02, -0.4)], m["wo_step"], e, (0, 0, -0.004), 160)
+        lathe("wo_fl1", [(0.0001, FL), (6.45, FL)], m["wo_inlay"], e, (0, 0, 0), 128, False)
+        for i in range(5):                                      # steps out of the water
+            z = FL - 0.18 * (i + 1)
+            r = 8.02 + 0.34 * (i + 1)
+            a = np.linspace(-G2 - 0.42, -G2 + 0.42, 40)
+            P = [(r * C(q), r * S(q)) for q in a] + [(7.7 * C(q), 7.7 * S(q)) for q in a[::-1]]
+            o = RI.plate("wo_stp", P, 0.18, m["wo_step"], (), 0.012)
+            o.data.transform(rot(-G2, 4, "X"))
+            o.parent, o.location = e, (0, 0, z - 0.0)
+        prof = [(0.36, 0.0), (0.36, 0.10), (0.33, 0.13), (0.33, 0.20), (0.27, 0.25), (0.255, 0.30), (0.262, 1.4), (0.235, 3.2), (0.215, 4.02), (0.235, 4.06), (0.235, 4.12), (0.215, 4.15), (0.30, 4.34), (0.36, 4.40), (0.36, 4.52)]
+        n, rows = 96, []
+        fine = []
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+            k = max(1, int((z1 - z0) / 0.16))
+            fine += [(r0 + (r1 - r0) * j / k, z0 + (z1 - z0) * j / k) for j in range(k)]
+        fine.append(prof[-1])
+        for r_, z in fine:
+            fl = 0.018 * sm((z - 0.32) / 0.1) * sm((4.00 - z) / 0.1)
+            rows.append([((r_ - fl * abs(S(8 * q)) ** 0.7) * C(q), (r_ - fl * abs(S(8 * q)) ** 0.7) * S(q), z) for q in [2 * PI * j / n for j in range(n)]])
+        col = D.loft("wo_col", rows, m["wo_marb"], None, cap=True)
+        self.col = [math.radians(-90 + 15 + 30 * i) for i in range(12)]
+        for i, a in enumerate(self.col):
+            o = col if i == 0 else MC.put("wo_col", col.data)
+            o.parent, o.matrix_local = e, tr((RH * C(a), RH * S(a), FL))
+        lathe("wo_beam", [(6.60, FL + 4.52), (7.42, FL + 4.52), (7.42, FL + 4.72), (7.50, FL + 4.76), (7.50, FL + 5.06), (7.62, FL + 5.14), (7.62, FL + 5.20), (6.60, FL + 5.20), (6.60, FL + 4.52)], m["wo_marb"], e, (0, 0, 0), 160, False)
+        dm = [(7.20 * C(q), FL + 5.18 + 4.10 * S(q)) for q in np.linspace(0, G2, 40)]
+        o = lathe("wo_dom", [(max(r, 0.001), z) for r, z in dm], m["wo_dome"], e, (0, 0, 0), 128, False)
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.06
+        o.visible_shadow = False
+        for i in range(24):                                     # its ribs
+            a = 2 * PI * i / 24
+            E.tubes("wo_rib", [[(0.992 * r * C(a), 0.992 * r * S(a), FL + 5.18 + (z - FL - 5.18) * 0.992 - 0.02) for r, z in dm]], 0.030, m["wo_silv"], e, 8)
+        g = np.random.default_rng(6)
+        L = []                                                  # silver leaves instead of stars
+        for i in range(420):
+            a, q = g.uniform(0, 2 * PI), math.asin(g.uniform(0.02, 0.97))
+            p = V3((7.12 * C(q) * C(a), 7.12 * C(q) * S(a), FL + 5.18 + 4.04 * S(q)))
+            nn = -V3((p.x / 7.1 ** 2, p.y / 7.1 ** 2, (p.z - FL - 5.18) / 4.04 ** 2)).normalized()
+            L.append(tr(p + nn * 0.05) @ nn.to_track_quat("Z", "Y").to_matrix().to_4x4() @ rot(g.uniform(0, 6), 4, "Z") @ Matrix.Scale(g.uniform(0.07, 0.16), 4))
+        vs, fs = [], []
+        for M in L:
+            b = len(vs)
+            vs += [tuple(M @ V3(q)) for q in ((0, -1.0, 0), (0.42, -0.2, 0.06), (0.30, 0.55, 0.05), (0, 1.0, 0), (-0.30, 0.55, 0.05), (-0.42, -0.2, 0.06))]
+            fs += [(b, b + 1, b + 2, b + 3), (b, b + 3, b + 4, b + 5)]
+        E.solid("wo_dlv", vs, fs, m["wo_silv"], e, smooth=False)
+        # candles: a great ring on a chain, a small one under it, two on every column
+        self.fl = []
+
+        def candle(par, p, h=0.16):
+            lathe("wo_ca", [(0.0001, 0.0), (0.034, 0.002), (0.040, 0.012), (0.016, 0.018), (0.016, 0.018 + h), (0.0001, 0.018 + h)], m["wo_wax"], par, (0, 0, 0), 16).location = p
+            o = SA.BY_ball("wo_cf", 1.0, m["wo_flame"], par, 12, 10)
+            o.location, o.scale, o.visible_shadow = (p[0], p[1], p[2] + 0.018 + h + 0.040), (0.0115, 0.0115, 0.038), False
+            self.fl.append(o)
+        c = H.empty("wo_chd", e, (0, 0, FL + 3.55))
+        for R_, z, k in ((1.30, 0.0, 20), (0.72, 0.42, 12)):
+            SA.BY_ring("wo_cr1", R_, 0.028, m["wo_silv"], c, 90, 12).matrix_local = tr((0, 0, z)) @ rot(G2, 4, "X")
+            for i in range(k):
+                a = 2 * PI * (i + 0.5) / k
+                candle(c, (R_ * C(a), R_ * S(a), z + 0.028))
+            for i in range(6):
+                a = 2 * PI * i / 6
+                E.tubes("wo_cr2", [[(R_ * C(a), R_ * S(a), z), (0.5 * R_ * C(a), 0.5 * R_ * S(a), z + 0.55 * (1.55 - z)), (0.03 * C(a), 0.03 * S(a), 1.55)]], 0.010, m["wo_silv"], c, 7)
+        E.tubes("wo_cr3", [[(0, 0, 1.5), (0, 0, 5.6)]], 0.018, m["wo_silv"], c, 8)
+        for a in self.col:
+            q = H.empty("wo_sc", e, ((RH - 0.36) * C(a), (RH - 0.36) * S(a), FL + 2.05))
+            q.rotation_euler.z = a
+            E.tubes("wo_sc1", [[(0.14, 0, 0.0), (0.0, 0, -0.10), (-0.10, 0, 0.0)], [(0.14, 0, 0.0), (0.0, 0.14, -0.06), (-0.04, 0.20, 0.0)], [(0.14, 0, 0.0), (0.0, -0.14, -0.06), (-0.04, -0.20, 0.0)]], 0.011, m["wo_silv"], q, 8)
+            for p in ((-0.10, 0, 0), (-0.04, 0.20, 0), (-0.04, -0.20, 0)):
+                candle(q, p, 0.13)
+        # the clock at the far end
+        k = self.k = H.empty("wo_gc", e, (0.0, 6.62, FL))
+        bx("wo_g1", (0, 0, 0.30), (0.92, 0.46, 0.60), m["wo_wood"], k, 0.02), bx("wo_g2", (0, 0.02, 1.30), (0.66, 0.36, 1.50), m["wo_wood"], k, 0.015), bx("wo_g3", (0, 0, 2.52), (1.02, 0.46, 1.02), m["wo_wood"], k, 0.02)
+        bx("wo_g4", (0, -0.165, 1.30), (0.44, 0.012, 1.20), m["wo_ink"], k, 0.0)
+        for z, w in ((0.62, 0.98), (2.02, 1.08), (3.05, 1.10)):
+            bx("wo_g5", (0, 0, z), (w, 0.52, 0.060), m["wo_silv"], k, 0.012)
+        o = RI.plate("wo_g6", [(0.50 * C(q), 0.30 * S(q)) for q in np.linspace(0, PI, 40)], 0.40, m["wo_wood"], (), 0.01)
+        o.parent, o.location = k, (0, 0.0, 3.08)
+        self.pen = H.empty("wo_pn", k, (0, -0.185, 1.86))
+        E.tubes("wo_pn1", [[(0, 0, 0), (0, 0, -0.86)]], 0.009, m["wo_silv"], self.pen, 8)
+        q = lathe("wo_pn2", [(0.0001, -0.012), (0.105, -0.008), (0.105, 0.008), (0.0001, 0.012)], m["wo_silv"], self.pen, (0, 0, 0), 48)
+        q.matrix_local = tr((0, 0, -0.90)) @ rot(G2, 4, "X")
+        self.dial = Dial(m, k, (0, -0.235, 2.53), 0.41)
+        self.li = [BZ.lamp("wo_hl0", "POINT", (1.0, 0.80, 0.55), 0, 0.55), BZ.lamp("wo_hl1", "AREA", (0.70, 0.80, 1.0), 0, 9.0)]
+        self.li[0].location = tuple(HC + V3((0, 0, FL + 3.35)))
+        self.li[1].matrix_world = tr(HC + V3((0, 0, FL + 4.9)))
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set(False)
+
+    def set(self, on=True, t=0.0, hour=0.2, e=1.0):
+        self.e.location = tuple(HC) if on else (WX, 34, -600)
+        self.li[0].data.energy, self.li[1].data.energy = (900.0 * e, 420.0 * e) if on else (0, 0)
+        if on:
+            self.dial.set(hour)
+            self.pen.rotation_euler.y = 0.13 * S(PI * t)
+            for i, o in enumerate(self.fl):
+                o.scale.z = 0.038 * (1 + 0.16 * S(11 * t + 1.7 * i) + 0.10 * S(23 * t + i))
+
+
+# ---------------------------------------------------------------- who dances there
+def _body(p, names=("l_coat", "l_seat", "l_collar")):
+    """on(x, z, lift, side): the point of the front (side -1) or back of somebody's clothes, in his own frame."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    vs, fs = [], []
+    for o in p.g.root.children:
+        if o.type == "MESH" and o.name.startswith(names):
+            n = len(vs)
+            q = o.evaluated_get(dg)
+            me = q.to_mesh()
+            vs += [o.matrix_basis @ v.co for v in me.vertices]
+            fs += [tuple(n + i for i in f.vertices) for f in me.polygons]
+            q.to_mesh_clear()
+    T = BVHTree.FromPolygons(vs, fs)
+
+    def on(x, z, lift=0.004, side=-1):
+        h = T.ray_cast(V3((x, side * 0.6, z)), V3((0, -side, 0)))[0]
+        return (x, (h.y if h is not None else side * 0.10) + side * lift, z)
+
+    def about(a, z, lift=0.004):
+        d = V3((C(a), S(a), 0))
+        h = T.ray_cast(V3((0, 0, z)) + d * 0.6, -d)[0]
+        h = h if h is not None else V3((0, 0, z)) + d * 0.15
+        return tuple(h + d * lift)
+    on.about = about
+    return on
+
+
+def _paint(L, a, m):
+    for o in L:
+        if o.type in ("MESH", "CURVE"):
+            for i, q in enumerate(o.data.materials):
+                if q is not None and q.name.split(".")[0] in a:
+                    o.data.materials[i] = m
+
+
+def _gloves(p, m):
+    for h in p.g.hands:
+        _paint([h.ob, h.nob], [q.name.split(".")[0] for o in (h.ob, h.nob) for q in o.data.materials], m["wo_glove"])
+        lathe("wo_gc", [(0.0330, -0.052), (0.0345, -0.050), (0.0335, -0.020), (0.0315, 0.004)], m["wo_glove"], h.root, (0, 0.002, 0), 30, False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
+
+
+def gent_(m, nm, k, skin, coat, hair, sculpt, warp, seed, comb=(1, 6000, 0.05)):
+    """Somebody who has danced for three hundred years: a tailcoat, white gloves, and trousers that end where his feet used to begin."""
+    p = BA.man(m, nm, k, skin, coat, coat, hair, sculpt, warp, seed)
+    BA.nohat(p), TG.manhair(p, m, hair, seed, *comb)
+    for q in [o.name for o in fam(p.g.root) if o.name.startswith(("l_pocket", "l_flap", "l_button"))]:
+        bpy.data.objects.remove(bpy.data.objects[q])
+    g = p.g.root
+    on = _body(p)
+    _paint([o for o in g.children if o.name.startswith("l_collar")], [coat], m["wo_glove"])
+
+    def sheet(name, zz, x0, x1, lift, mat, n=16):
+        R = [[on(x0(z) + (x1(z) - x0(z)) * u, z, lift) for u in np.linspace(0, 1, n)] for z in zz]
+        o = E.solid(name, [q for r in R for q in r], [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(zz) - 1) for i in range(n - 1)], mat, g)
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.003
+        return o
+    w1 = lambda z: float(np.interp(z, (1.00, 1.12, 1.24, 1.31), (0.004, 0.044, 0.064, 0.050)))     # noqa: E731
+    sheet("wo_fr", np.linspace(1.312, 1.00, 24), lambda z: -w1(z), w1, 0.0030, m["wo_glove"])
+    w2 = lambda z: float(np.interp(z, (0.850, 0.900, 1.00, 1.08, 1.13), (0.020, 0.066, 0.074, 0.066, 0.056)))     # noqa: E731
+    v2 = lambda z: float(np.interp(z, (0.85, 1.02, 1.13), (0.0008, 0.0008, 0.044)))     # noqa: E731
+    for s in (-1, 1):
+        sheet("wo_vs", np.linspace(1.13, 0.850, 24), lambda z: s * v2(z), lambda z: s * w2(z), 0.0052, m["wo_vest"], 10)
+        lo = lambda z: float(np.interp(z, (0.90, 1.06, 1.20, 1.30), (0.066, 0.068, 0.062, 0.050)))     # noqa: E731
+        hi = lambda z: float(np.interp(z, (0.90, 1.06, 1.17, 1.19, 1.30), (0.070, 0.094, 0.118, 0.098, 0.072)))     # noqa: E731
+        sheet("wo_lp", np.linspace(1.300, 0.90, 30), lambda z: s * lo(z), lambda z: s * hi(z), 0.0085, m["wo_slate" if coat != "wo_slate" else "wo_mist"], 8)
+        q = SA.BY_ball("wo_bt", 0.019, m["wo_glove"], g, 18, 12)
+        q.location, q.scale, q.rotation_euler = (s * 0.021, on(0, 1.300, 0.010)[1] - 0.004, 1.308), (1.0, 0.45, 0.62), (0, s * 0.15, 0)
+    SA.BY_ball("wo_bk", 0.0085, m["wo_glove"], g, 14, 10).location = (0, on(0, 1.300, 0.016)[1] - 0.004, 1.308)
+    for z in (0.905, 0.955, 1.005):
+        SA.BY_ball("wo_bb", 0.0068, m["wo_silv"], g, 14, 10).location = on(0.009, z, 0.007)
+    # the tails
+    n = 96
+    zz = np.linspace(1.030, 0.480, 30)
+    rows = []
+    for z in zz:
+        d = float(np.interp(z, (0.48, 0.80, 0.875, 0.92, 0.96, 1.03), (2.25, 2.02, 1.72, 1.05, 0.62, 0.52)))
+        a = np.linspace(d, 2 * PI - d, n)
+        wx, wy = float(np.interp(z, (0.48, 0.70, 0.90, 1.03), (0.205, 0.200, 0.188, 0.184))), float(np.interp(z, (0.48, 0.70, 0.90, 1.03), (0.186, 0.180, 0.162, 0.152)))
+        cut = 0.10 * np.clip(1 - np.abs(a - PI) / 0.16, 0, 1) * np.clip((0.62 - z) / 0.14, 0, 1)
+        rows.append([(wx * S(q), -wy * C(q) + 0.004, z + float(c)) for q, c in zip(a, cut)])
+    o = D.loft("ak_ct", rows, m[coat], g, cap=False, closed=False)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.006
+    v = np.empty(len(o.data.vertices) * 3, np.float32)
+    o.data.vertices.foreach_get("co", v)
+    p.tails, p.tails0 = o, v.reshape(-1, 3).copy()
+    # his trousers end here
+    for th, sh, ft in p.g.leg:
+        for e in (sh, ft):
+            for q in [o.name for o in e.children if o.name.startswith(("l_boot", "l_foot", "l_sole"))]:
+                bpy.data.objects.remove(bpy.data.objects[q])
+        r = random.Random(seed)
+        A_ = [2 * PI * i / 48 for i in range(48)]
+        jag = [r.uniform(-0.010, 0.012) + 0.008 * S(5 * a) for a in A_]
+        D.loft(nm + "_hem", [[((0.0640 + 0.004 * u) * C(a), (0.0670 + 0.004 * u) * S(a) + 0.006, -0.135 - 0.050 * u + jag[i] * u) for i, a in enumerate(A_)] for u in np.linspace(0, 1, 6)], m[coat], sh, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.003
+        E.solid(nm + "_nil", [(0, 0.006, -0.158)] + [(0.0630 * C(a), 0.0660 * S(a) + 0.006, -0.158) for a in A_], [(0, 1 + (i + 1) % 48, 1 + i) for i in range(48)], m["wo_void"], sh, smooth=False)
+        L = []
+        for i in range(0, 48, 3):
+            a = A_[i] + r.uniform(-0.05, 0.05)
+            l_ = r.uniform(0.012, 0.034)
+            L.append([(0.0675 * C(a), 0.0705 * S(a) + 0.006, -0.178), (0.0680 * C(a) + r.uniform(-0.004, 0.004), 0.0710 * S(a) + 0.006, -0.178 - l_ * 0.6), (0.0680 * C(a) + r.uniform(-0.010, 0.010), 0.0710 * S(a) + 0.006 + r.uniform(-0.008, 0.008), -0.178 - l_)])
+        E.tubes(nm + "_thr", L, 0.0011, m[coat], sh, 5)
+    _gloves(p, m)
+    p.man = True
+    return p
+
+
+def tails(p, floor=None):
+    """What hangs behind gives way: to the legs, and to the floor when he sits (floor: its height in his own frame)."""
+    v = p.tails0.copy()
+    if floor is not None:
+        d = np.maximum(0, floor + 0.012 - v[:, 2])
+        v[:, 1] += d * 0.96
+        v[:, 2] = np.maximum(v[:, 2], floor + 0.012 + 0.0 * d)
+    p.tails.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
+    p.tails.data.update()
+
+
+GOWN = ((0.985, 0.150, 0.118, 0), (0.93, 0.176, 0.142, 0), (0.85, 0.202, 0.170, 0.3), (0.70, 0.246, 0.222, 0.9), (0.52, 0.302, 0.286, 1.6), (0.38, 0.344, 0.332, 2.1), (HEM, 0.362, 0.350, 2.3))
+
+
+def dame_(m, nm, gown, hair, sk, sash="wo_slate"):
+    """A lady in a ball gown. It ends a hand above the floor, and there is nothing under it but dark."""
+    f = dict(m, ti_sk=m["bz_sk" + sk], ti_hd=m["bz_hd" + sk], ti_nl=m["bz_nl" + ("2" if sk == "2" else "")])
+    p = TG._mama(f, gown, hair)
+    for L in p.g.leg:
+        for e in L:
+            for q in [o.name for o in e.children]:
+                bpy.data.objects.remove(bpy.data.objects[q])
+    _paint([o for o in p.g.root.children], ["fu_jeand"], m[gown])
+    a = np.linspace(0, 2 * PI, 96, endpoint=False)
+    zz = np.linspace(0.985, HEM, 26)
+    G = np.array(GOWN)[::-1]
+    rows = []
+    for z in zz:
+        w, d, u = (float(np.interp(z, G[:, 0], G[:, i])) for i in (1, 2, 3))
+        rows.append([((w + 0.011 * u * C(11 * q)) * C(q), (d + 0.011 * u * C(11 * q)) * S(q) + 0.004, float(z) + 0.008 * u * S(4 * q) * float(z < 0.5) * (0.5 - float(z)) / 0.2) for q in a])
+    g = p.g.root
+    o = D.loft(nm + "_skirt", rows, m[gown], g, cap=False)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+    e_ = [V3(q) for q in rows[-2]]
+    nil = E.solid(nm + "_nil", [(0, 0.004, HEM + 0.030)] + [(q.x * 0.965, q.y * 0.965, HEM + 0.030) for q in e_], [(0, 1 + (i + 1) % 96, 1 + i) for i in range(96)], m["wo_void"], g, smooth=False)
+    E.tubes(nm + "_trim", [[tuple(q) for q in rows[-1]] + [rows[-1][0]]], 0.0065, m[sash], g, 7)
+    # the same gown on the floor
+    rw = []
+    for i, u in enumerate(np.linspace(0, 1, 26)):
+        w, h = 0.150 + 0.44 * u ** 1.15, 0.985 - 0.165 * sm(u * 1.35) ** 0.8 + 0.0
+        row = []
+        for q in a:
+            fr = max(0.0, -S(q))                                # more of it in front, where her knees are
+            lift = 0.10 * fr ** 2 * S(PI * min(1.0, u * 1.1))
+            x, y = (w + 0.020 * u * C(11 * q)) * C(q), (w * (0.86 + 0.40 * fr) + 0.020 * u * C(11 * q)) * S(q) + 0.004
+            row.append((x, y, h + lift - 0.012 * u))
+        rw.append(row)
+    pud = D.loft(nm + "_pud", rw, m[gown], g, cap=False)
+    pud.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+    on = _body(p, ("l_coat",))
+    R = []
+    for j, (z, e_) in enumerate(((0.945, 0.004), (0.955, 0.010), (0.990, 0.012), (1.020, 0.010), (1.030, 0.004))):     # a sash
+        R.append([on.about(q, z, e_) for q in a])
+    D.loft(nm + "_sash", R, m[sash], g, cap=False)
+    for i in range(15):                                         # and pearls
+        q = 2 * PI * i / 15
+        SA.BY_ball(nm + "_prl", 0.0105, m["wo_silv"], g, 12, 8).location = (0.098 * S(q), -0.090 * C(q) + 0.004, 1.284 - 0.020 * C(q))
+    for z in (0.500, 0.415):                                    # two ribbons round the skirt
+        w, d, u = (float(np.interp(z, G[:, 0], G[:, i])) for i in (1, 2, 3))
+        P = [((w + 0.007 + 0.011 * u * C(11 * q)) * C(q), (d + 0.007 + 0.011 * u * C(11 * q)) * S(q) + 0.004, z) for q in a]
+        E.tubes(nm + "_trim", [P + P[:1]], 0.0055, m[sash], g, 7)
+    for s in (-1, 1):
+        q = SA.BY_ball(nm + "_bow", 0.050, m[sash], g, 22, 14)
+        q.location, q.scale, q.rotation_euler = (s * 0.052, 0.166, 0.985), (1.0, 0.36, 0.62), (0, s * 0.3, 0)
+    # her hair is up, with a silver leaf in it
+    b = SA.BY_ball(nm + "_bun", 0.052, m[hair], p.h.head, 26, 18)
+    b.location = (0, 0.066, 0.128)
+    for i in range(3):
+        q = SA.BY_ball(nm + "_lf", 0.020, m["wo_silv"], p.h.head, 14, 8)
+        q.location, q.scale, q.rotation_euler = (-0.030 + 0.024 * i, 0.020 - 0.006 * abs(i - 1), 0.150 + 0.010 * (i == 1)), (0.42, 0.16, 1.0), (0.5, 0.5 * (i - 1), 0)
+    _gloves(p, m)
+    p.gown, p.puddle, p.man = [o, nil] + [q for q in g.children if q.name.startswith(nm + "_trim")], pud, False
+    p.k = getattr(p, "k", 1.0)
+    return p
+
+
+WAITS, LEAD, FOLLOW, HANG, WAVE, DIZZY, SITS, LOOKS, BOWS = range(9)
+
+
+def attitude(p, q, i=0, M=None, **face):
+    """Puts somebody into one of the nine attitudes, standing at M (looking to -Y); for the crowd and for the two who are really there."""
+    k, M = p.k, M or Matrix.Identity(4)
+    R = M.to_3x3()
+    G = lambda w, f, n: B.grip(M @ (V3(w) * k), R @ V3(f).normalized(), R @ V3(n).normalized())     # noqa: E731
+    f = dict(lids=0.92, smile=0.45, jaw=0.0, gaze=(0.0, 0.0), nod=0.0, yaw=0.0)
+    kw = dict(hands=(None, None), hint=(0.75, 0.35, -0.55), lean=0.02, drop=0.0)
+    ft = ((-0.095, 0.01, 0, 0), (0.095, -0.02, 0, 0))
+    cu = [((0.26, 0.30, 0.34, 0.40), 0.25)] * 2
+    P, floor = M, None
+    if q == WAITS:
+        kw["hands"] = (G((-0.170, -0.440, 1.050), (0.04, -0.98, 0.14), (0.10, 0.12, 0.98)), G((0.110, 0.165, 0.930), (-0.86, 0.10, -0.40), (0.05, 0.95, 0.15)) if p.man else None)
+        kw["hint"], kw["lean"], f["nod"] = (0.75, 0.45, -0.55), 0.06, 0.06
+        cu = [((0.10, 0.12, 0.16, 0.22), 0.2), ((0.5, 0.55, 0.6, 0.65), 0.4)]
+    elif q in (LEAD, FOLLOW):
+        up = q == LEAD
+        kw["hands"] = tuple(G((s * 0.270, -0.430, 1.115 + (0.0 if up else 0.032)), (s * 0.10, -0.99, 0.04), (0.0, 0.05, 1.0 if up else -1.0)) for s in (-1, 1))
+        kw["hint"], f["smile"], f["yaw"] = (0.85, 0.25, -0.45), 0.5, 0.18 * (-1) ** i
+        ft = ((-0.090, 0.10, 0.02, 0.2), (0.090, -0.10, 0.0, 0)) if i % 2 else ((-0.090, -0.10, 0.0, 0), (0.090, 0.10, 0.02, 0.2))
+        cu = [((0.55, 0.60, 0.65, 0.70), 0.5)] * 2
+    elif q == HANG:
+        kw["hands"] = tuple(G((s * 0.150, -0.440, 1.070), (-s * 0.16, -0.97, -0.10), (-s * 0.92, 0.05, -0.30)) for s in (-1, 1))
+        kw["lean"], f["jaw"], f["lids"], f["smile"], f["yaw"] = 0.16, 0.50, 1.08, 0.55, 0.22 * (-1) ** i
+        ft = ((-0.095, 0.14, 0.03, 0.35), (0.095, 0.20, 0.06, 0.5)) if i % 2 else ((-0.095, 0.20, 0.06, 0.5), (0.095, 0.12, 0.02, 0.3))
+        cu = [((0.70, 0.75, 0.80, 0.85), 0.5)] * 2
+    elif q == WAVE:
+        kw["hands"] = (G((-0.300, -0.140, 1.560), (-0.10, -0.12, 0.98), (0.10, -0.98, -0.12)), G((0.150, -0.440, 1.070), (-0.16, -0.97, -0.10), (-0.92, 0.05, -0.30)))
+        kw["lean"], f["jaw"], f["lids"], f["smile"], f["yaw"] = 0.10, 0.70, 1.0, 0.70, -0.30
+        ft = ((-0.095, 0.20, 0.06, 0.5), (0.095, 0.12, 0.02, 0.3))
+        cu = [((0.05, 0.05, 0.08, 0.12), 0.1), ((0.70, 0.75, 0.80, 0.85), 0.5)]
+    elif q == DIZZY:
+        kw["hands"] = (G((-0.245, -0.075, 1.350), (0.36, 0.10, 0.93), (0.86, 0.10, -0.34)), G((0.340, -0.200, 1.050), (0.55, -0.55, 0.35), (0.10, -0.35, -0.95)))
+        kw["hint"], f["lids"], f["jaw"], f["smile"], f["nod"], f["yaw"], f["gaze"] = (0.85, 0.10, -0.50), 0.38, 0.22, 0.10, 0.10, 0.25 * (-1) ** i, (0.4, 0.5)
+        P = M @ rot(0.09 * (-1) ** i, 4, "Y")
+        cu = [((0.20, 0.22, 0.26, 0.32), 0.25), ((0.10, 0.12, 0.16, 0.22), 0.1)]
+    elif q == SITS:
+        floor = 0.760
+        P = M @ tr((0, 0, -floor * k))
+        kw["drop"], kw["lean"], f["nod"], f["lids"], f["smile"] = 0.0, -0.20, -0.10, 0.62, 0.62
+        ft = ((-0.130, -0.700, floor + 0.015, 0.25), (0.140, -0.640, floor + 0.015, 0.25))
+        kw["hands"] = tuple(G((s * 0.300, 0.250, 0.110), (s * 0.35, 0.80, -0.42), (0.0, -0.42, -0.90)) for s in (-1, 1))
+        kw["hint"] = (0.70, 0.65, 0.10)
+        cu = [((0.12, 0.12, 0.15, 0.20), 0.1)] * 2
+        f["yaw"] = 0.25 * (-1) ** i
+    elif q == LOOKS:
+        kw["hands"] = tuple(G((s * 0.215, -0.270, 1.100), (s * 0.20, -0.45, 0.85), (-s * 0.15, -0.90, -0.42)) for s in (-1, 1))
+        f["nod"], f["lids"], f["jaw"], f["smile"], f["gaze"], f["yaw"], kw["lean"] = 0.42, 1.05, 0.32, 0.05, (0.0, -0.5), 0.15 * (-1) ** i, 0.12
+        cu = [((0.12, 0.14, 0.18, 0.24), 0.1)] * 2
+    elif q == BOWS:
+        kw["hands"] = (G((-0.060, -0.420, 0.980), (0.86, -0.05, 0.30), (0.10, 0.90, 0.35)), G((0.330, 0.120, 0.930), (0.60, 0.45, -0.50), (0.10, 0.40, -0.90)))
+        kw["lean"], f["nod"], f["lids"], f["smile"] = 0.62, 0.12, 0.45, 0.35
+        kw["hint"] = (0.80, 0.30, -0.45)
+        cu = [((0.12, 0.12, 0.15, 0.20), 0.1)] * 2
+    f.update(face)
+    p.pose(P, f, None, feet=ft, **kw) if p.man else p.pose(P, f, feet=ft, **kw)
+    for h, c in zip(p.g.hands, cu):
+        h.set(*c)
+    if p.man:
+        tails(p, floor)
+    else:
+        for o in p.gown:
+            o.scale = (1, 1, 1) if q != SITS else (1e-4,) * 3
+        p.puddle.scale = (1, 1, 1) if q == SITS else (1e-4,) * 3
+    p.att = P
+
+
+W0 = (((0.050, -0.055, -0.050), (-0.0040, 0.0030, 0.0), 0.034), ((-0.050, -0.055, -0.050), (0.0040, 0.0030, 0.0), 0.034), ((0.0, -0.105, -0.020), (0, 0.004, 0.0), 0.020))
+W1 = (((0.050, -0.055, -0.050), (0.0070, -0.0030, 0.0), 0.034), ((-0.050, -0.055, -0.050), (-0.0070, -0.0030, 0.0), 0.034), ((0.0, -0.105, -0.020), (0, 0.003, 0.0), 0.020))
+
+
+def tall_(m):
+    """The tall one."""
+    p = gent_(m, "tal", 1.24, (0.560, 0.365, 0.275), "wo_ink", "bz_grey", "deacon", W0, 41, (1, 7600, 0.05))
+    p.hide()
+    return p
+
+
+def lady0_(m):
+    """The one who is always nearest."""
+    p = dame_(m, "ldy", "wo_pearl", "bz_hair2", "2")
+    return p
+
+
+def child_(m, i):
+    """Other people's brothers and sisters."""
+    s, h, st, c = (("2", "bz_hair2", "girl", False), ("3", "bz_hair", "boy", True), ("", "bz_hair2", "boy", False))[i]
+    p = SK._kid(m, f"wk{i}", (0.80, 0.72, 0.84)[i], s, h, st, f"wo_k{i}", c, jean=f"wo_k{i}")
+    VI._dress(p, m, f"wo_k{i}", BC.PYJ, f"wo_kd{i}", 0.0, 0.0, 1.05)
+    return p
+
+
+def crowdbake(m):
+    """Offline (python3 soiree.py): six dancers in nine attitudes, and three children who sit in their beds, into assets/horror/soiree_folk.npz."""
+    import belfry as BF
+    import fold as FO
+    mk = [lambda: gent_(m, "da0", 1.05, SKINS["da0_skin"], "wo_gray", "bz_hair", "deacon", W0, 31), lambda: dame_(m, "da1", "wo_pearl", "bz_hair2", "2"),
+          lambda: gent_(m, "da2", 1.10, SKINS["da2_skin"], "wo_ink", "bz_hair2", "deacon", W1, 33), lambda: dame_(m, "da3", "wo_mist", "bz_hair", "3"),
+          lambda: gent_(m, "da4", 1.00, SKINS["da4_skin"], "wo_slate", "bz_grey", "deacon", W1, 37), lambda: dame_(m, "da5", "wo_slate", "bz_grey", "", "wo_vest")]
+    out, names = {}, []
+
+    def keep(i, q, me, st):
+        a = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", a)
+        lp, lt, mi, s_ = np.empty(len(me.loops), np.int32), np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), bool)
+        me.loops.foreach_get("vertex_index", lp), me.polygons.foreach_get("loop_total", lt), me.polygons.foreach_get("material_index", mi), me.polygons.foreach_get("use_smooth", s_)
+        if q == 0:
+            ms = [x.name.split(".")[0] for x in me.materials]
+            names.extend(x for x in ms if x not in names)
+            st["used"], st["lp"] = np.unique(lp), lp
+            new = np.zeros(len(me.vertices), np.int32)
+            new[st["used"]] = np.arange(len(st["used"]))
+            out[f"{i}_l"], out[f"{i}_n"], out[f"{i}_s"] = new[lp].astype(np.uint16 if len(st["used"]) < 65536 else np.uint32), lt.astype(np.uint8), s_
+            out[f"{i}_m"] = np.array([names.index(x) for x in ms], np.uint8)[mi]
+        assert len(lp) == len(st["lp"]) and (lp == st["lp"]).all()
+        a = np.round(a.reshape(-1, 3)[st["used"]] * 3000).astype(np.int16)
+        out[f"{i}{q}_v"] = a if q == 0 else (a - st["first"]).astype(np.int16)
+        if q == 0:
+            st["first"] = a
+        bpy.data.meshes.remove(me)
+
+    for i, f in enumerate(mk):
+        p, st = f(), {}
+        L = lambda: list({o.name: o for o in BF.objs_(p) if o.type in ("MESH", "CURVE")}.values())     # noqa: E731
+        FO._light(p, BF)
+        if p.man:                                               # its points are fewer now
+            v = np.empty(len(p.tails.data.vertices) * 3, np.float32)
+            p.tails.data.vertices.foreach_get("co", v)
+            p.tails0 = v.reshape(-1, 3).copy()
+        for q in range(9):
+            attitude(p, q, i // 2)
+            bpy.context.view_layer.update()
+            keep(i, q, MC.bake(f"wo_f{i}{q}", L()), st)
+        print(i, len(st["used"]), flush=True)
+        for nm in [o.name for o in L()]:
+            bpy.data.objects.remove(bpy.data.objects[nm])
+    bd = Bed(m, "wo_qk0")
+    for i in range(3):
+        p, st = child_(m, i), {}
+        FO._light(p, BF)
+        bd.put(Matrix.Identity(4), "me", 1.16, f"wo_qk{i}")
+        la = Lantern(m)
+        for q in range(2):
+            Q = BE.propped(0.0, 1.285 * p.k, 0.80, 0.0, 1.46, 1.03).translation
+            M = tr(Q) @ rot(-0.35, 4, "X")
+            R = M.to_3x3()
+            G = lambda w, f_, n: B.grip(M @ (V3(w) * p.k), R @ V3(f_).normalized(), R @ V3(n).normalized())     # noqa: E731
+            hs = (G((-0.150, -0.300, 0.900), (0.10, -0.95, -0.25), (0.05, 0.25, -0.95)), G((0.150, -0.300, 0.900), (-0.10, -0.95, -0.25), (-0.05, 0.25, -0.95)) if q == 0 else G((0.300, -0.200, 1.400), (0.10, -0.14, 0.98), (-0.05, -0.99, -0.12)))
+            p.stand(Q.x, Q.y, 0, Q.z, lean=-0.35, nod=-0.05 - 0.10 * q, head=0.35 * (-1) ** i * (1 - q), hands=hs, hint=(0.80, 0.20, -0.45), face=dict(lids=0.95, smile=0.4 + 0.3 * q, jaw=0.15 * q))
+            for j, h in enumerate(p.g.hands):
+                h.sign("open" if q and j else "rest")
+            for lg in p.g.legs:
+                lg.scale = (1e-4,) * 3
+            la.e.matrix_world = tr((0.50, 0.150, 0.70))
+            bpy.context.view_layer.update()
+            keep(6 + i, q, MC.bake(f"wo_f{6 + i}{q}", [o for o in L_(p, BF) + bd.all + la.obs if o.type in ("MESH", "CURVE")]), st)
+        print(6 + i, len(st["used"]), flush=True)
+        for nm in [o.name for o in L_(p, BF) + la.obs]:
+            if nm in bpy.data.objects:
+                bpy.data.objects.remove(bpy.data.objects[nm])
+    out["names"] = np.array(names)
+    np.savez_compressed(FOLKF, **out)
+    print("materials", names)
+
+
+def L_(p, BF):
+    return list({o.name: o for o in BF.objs_(p)}.values())
+
+
+class Folk:
+    """Everybody else down there. set([(who, attitude, matrix), ...]): 0, 2, 4 gentlemen, 1, 3, 5 ladies in nine attitudes; 6, 7, 8 children in their beds (0 look, 1 wave)."""
+
+    def __init__(self, m, n=44):
+        z = np.load(FOLKF)
+        look_ = {q.name.split(".")[0]: q for q in bpy.data.materials}
+        look_.update({q.name.split(".")[0]: q for q in m.values() if isinstance(q, bpy.types.Material)})
+        if any(str(q) not in look_ and str(q) not in SKINS for q in z["names"]):
+            import fuente as FU
+            for q in FU.mats().values():
+                if isinstance(q, bpy.types.Material):
+                    look_.setdefault(q.name.split(".")[0], q)
+        for q in z["names"]:
+            if str(q) not in look_:
+                look_[str(q)] = D.mat(str(q), SKINS[str(q)], 0.6)
+        ms = [look_[str(q)] for q in z["names"]]
+        self.me = []
+        for i in range(9):
+            L = []
+            lp, lt, mi, s_ = z[f"{i}_l"].astype(np.int32), z[f"{i}_n"].astype(np.int32), z[f"{i}_m"].astype(np.int32), z[f"{i}_s"]
+            for q in range(9 if i < 6 else 2):
+                P = ((z[f"{i}{q}_v"].astype(np.int32) + (z[f"{i}0_v"] if q else 0)) / 3000.0).astype(np.float32)
+                me = bpy.data.meshes.new(f"wo_folk{i}{q}")
+                me.vertices.add(len(P)), me.loops.add(len(lp)), me.polygons.add(len(lt))
+                me.vertices.foreach_set("co", P.ravel()), me.loops.foreach_set("vertex_index", lp)
+                me.polygons.foreach_set("loop_start", np.concatenate([[0], np.cumsum(lt)[:-1]]).astype(np.int32))
+                for x in ms:
+                    me.materials.append(x)
+                me.update()
+                me.polygons.foreach_set("material_index", mi), me.polygons.foreach_set("use_smooth", s_)
+                me.update(), me.validate()
+                L.append(me)
+            self.me.append(L)
+        self.o = [MC.put(f"wo_wn{i}", self.me[0][0]) for i in range(n)]
+        self.set()
+
+    def objs(self):
+        return self.o
+
+    def set(self, L=()):
+        for o, q in zip(self.o, list(L) + [None] * (len(self.o) - len(L))):
+            o.hide_render = o.hide_viewport = q is None
+            if q is None:
+                o.matrix_world = FAR
+            else:
+                o.data, o.matrix_world = self.me[q[0]][q[1]], q[2]
+
+
+if __name__ == "__main__":
+    bpy.context.scene.render.engine = "CYCLES"
+    crowdbake(mats())
