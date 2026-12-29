@@ -106,6 +106,39 @@ PEOPLE = {  # robe, skin, + extras
 }
 
 
+# Clothes in the colour of the skin look like no clothes at all: whoever wears such a robe gets another one.
+NEW_ROBES = {(0.56, 0.36, 0.24): (0.74, 0.54, 0.16), (0.52, 0.33, 0.22): (0.33, 0.15, 0.10), (0.60, 0.42, 0.24): (0.26, 0.38, 0.24), (0.56, 0.40, 0.27): (0.33, 0.40, 0.56), (0.60, 0.34, 0.18): (0.56, 0.18, 0.13), (0.56, 0.48, 0.40): (0.30, 0.50, 0.50), (0.70, 0.42, 0.40): (0.70, 0.28, 0.44)}  # Peter, Moses, Abraham, Elisha, Esau, any boy, any girl
+CLOTH_BOX = [(0.56, 0.18, 0.13), (0.24, 0.42, 0.42), (0.44, 0.25, 0.44), (0.36, 0.47, 0.24), (0.31, 0.40, 0.58), (0.76, 0.56, 0.16), (0.64, 0.30, 0.42), (0.50, 0.56, 0.54)]
+
+
+def _lab(c):
+    r, g, b = c
+    f = [t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116 for t in ((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089)]
+    return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
+
+
+def dressed(cast, near=12.5, bare=15.5):
+    """{name: another robe} for everybody in the cast whose robe can't be told from the skin."""
+    far = lambda a, b: math.dist(_lab(a), _lab(b))    # noqa: E731
+    who = {}
+    for n, a in cast.items():
+        if a.get("kind", "person") == "person" and a.get("preset") != "soldier":
+            p = dict(PEOPLE[a.get("preset", "man1")], **{k: a[k] for k in ("robe", "skin", "cloth", "sash") if k in a})
+            if isinstance(p["robe"], tuple):
+                who[n] = (p["robe"], p["skin"], near if p.get("cloth") else bare)
+    bad = [n for n, (r, k, lim) in who.items() if far(r, k) < lim]
+    worn, out = [r for n, (r, k, lim) in who.items() if n not in bad], {}
+    for n in bad:
+        r, k, _ = who[n]
+        same = [out[b] for b in out if who[b][0] == r]          # the same person twice (young and old)
+        q = same[0] if same else NEW_ROBES.get(tuple(round(v, 2) for v in r))
+        if q is None:
+            q = max(CLOTH_BOX, key=lambda c: (min([far(c, w) for w in worn] + [22.0]) if far(c, k) > 17 else 0.0) - 0.01 * ((CLOTH_BOX.index(c) - round(500 * sum(r))) % len(CLOTH_BOX)))
+        out[n] = q
+        worn.append(q)
+    return out
+
+
 # ---------------------------------------------------------------- engine (needs bpy; imported lazily)
 def _blender():
     global bpy, Vector, Matrix, Euler, kit, W
@@ -341,8 +374,9 @@ class Stage:
             W.parent(W.lamb(mats, rng), "sheep", (x, y, 0), rz, 0.45)
         for kind, kw in S.get("decor", []):
             P.build(kind, mats, rng, dict(kw), W, kit)
+        robes = dressed(ep["cast"])
         for name, a in ep["cast"].items():
-            self.add_actor(name, dict(a))
+            self.add_actor(name, dict(a, robe=robes[name]) if name in robes else dict(a))
         for name, a in ep.get("props", {}).items():
             obj = P.build(a["kind"], mats, rng, dict(a.get("args", {})), W, kit, name=name)
             init = {k: a[k] for k in ("x", "y", "z", "rz", "rx", "ry", "s", "sz", "hold", "vis") if k in a}

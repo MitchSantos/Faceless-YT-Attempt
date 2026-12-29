@@ -64,7 +64,7 @@ EP = dict(
         s1=dict(preset="man1", s=0.0), s2=dict(preset="man2", s=0.0), s3=dict(preset="man3", brows=True, s=0.0), s4=dict(preset="man1", robe=(0.50, 0.34, 0.44), s=0.0), s5=dict(preset="man2", robe=(0.36, 0.46, 0.50), brows=True, s=0.0),
         josh=dict(preset="man4", robe=(0.62, 0.26, 0.18), hair=(0.16, 0.10, 0.07), brows=True, sash=(0.88, 0.70, 0.34), s=0.0), caleb=dict(preset="man4", robe=(0.30, 0.48, 0.26), hair=(0.30, 0.18, 0.09), brows=True, sash=(0.86, 0.62, 0.24), s=0.0),
         old=dict(preset="man4", robe=(0.30, 0.48, 0.26), hair=(0.90, 0.88, 0.84), brows=True, sash=(0.86, 0.62, 0.24), s=0.0), josh2=dict(preset="man4", robe=(0.62, 0.26, 0.18), hair=(0.62, 0.60, 0.57), brows=True, sash=(0.88, 0.70, 0.34), s=0.0),
-        gia=dict(preset="giant", s=0.0), gib=dict(preset="giant", robe=(0.40, 0.24, 0.20), s=0.0), kid=dict(preset="boy", s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
+        gia=dict(preset="giant", robe=(0.36, 0.22, 0.44), s=0.0), gib=dict(preset="giant", robe=(0.22, 0.32, 0.26), s=0.0), kid=dict(preset="boy", s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
     ),
     props=dict(
         mtn=dict(kind="sinai", vis=0.0, args=dict(h=2.3, r=2.1)), palmA=dict(kind="palm", vis=0.0), tentA=dict(kind="camptent", vis=0.0), tentB=dict(kind="camptent", vis=0.0, args=dict(shut=True)), dune1=dict(kind="dune", vis=0.0),
