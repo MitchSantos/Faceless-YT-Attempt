@@ -41,7 +41,8 @@ def vm(p):
     return (p[0], 2 * YM - p[1], p[2])
 
 
-HEADW = (HX, HY + 0.02, 1.600)                                  # her head while she works
+HZ = 0.080                                                      # her heels, behind our chairs
+HEADW = (HX, HY + 0.02, 1.680)                                  # her head while she works
 HEADC = (0.56, 1.60, 1.600)                                     # her head when she stands at the basin
 EYES = (MEX, 1.045, 1.290)                                      # mine
 BEYE = (BRX, 1.040, 1.235)                                      # my brother's
@@ -62,53 +63,53 @@ def _camera():
     whirl = []                                                  # what my brother sees: the mirror, me, and then ...
     for i in range(21):
         u = i / 20
-        y = math.radians(-196 + 262 * (u ** 1.06))
+        y = math.radians(-196 + 286 * (u ** 1.06))
         whirl.append((f"%{u:.4f}", (BEYE[0] + 0.05 * math.sin(y), BEYE[1] + 0.05 * math.cos(y) - 0.02, 1.24), (BEYE[0] + 2 * math.sin(y), BEYE[1] + 2 * math.cos(y), 1.30), 21))
     A = dict(
-        look=[("%0", (0.17, 1.00, 1.62), v((0.555, 1.62, 1.585)), 62), ("%1", (0.18, 1.06, 1.62), v((0.555, 1.62, 1.590)), 68)],
+        look=[("%0", (0.17, 1.00, 1.62), v((0.555, 1.62, 1.500)), 64), ("%1", (0.18, 1.06, 1.62), v((0.555, 1.62, 1.510)), 70)],
         only=[("%0", (0.02, 0.35, 1.62), v((0.44, 1.62, 1.58)), 44), ("%1", (-0.22, -0.55, 1.62), v((0.30, 1.62, 1.50)), 36)],
         door=[("%0", (4.30, -1.95, 1.50), (2.66, -1.60, 1.42), 38), ("%1", (3.90, -1.85, 1.48), (2.66, -1.60, 1.43), 42)],
-        street=[("%0", (10.6, -1.6, 1.55), (2.7, -0.30, 1.95), 27), ("%1", (9.6, -1.4, 1.55), (2.7, -0.28, 1.90), 28)],
+        street=[("%0", (10.6, -1.6, 1.55), (2.7, -0.10, 1.80), 31), ("%1", (9.6, -1.4, 1.55), (2.7, -0.08, 1.72), 34)],
         nobody=[("%0", (0.85, 0.35, 1.50), (-1.35, -1.55, 1.18), 29), ("%1", (0.55, 0.10, 1.52), (-1.35, -1.55, 1.24), 32)],
-        glasses=[("%0", (0.17, 1.00, 1.58), v((0.555, 1.62, 1.56)), 56), ("%1", (0.18, 1.08, 1.60), v((0.555, 1.62, 1.585)), 64)],
+        glasses=[("%0", (0.17, 1.00, 1.58), v((0.555, 1.62, 1.50)), 60), ("%1", (0.18, 1.08, 1.60), v((0.555, 1.62, 1.515)), 68)],
         curlers=[("%0", (0.92, 0.62, 1.86), (0.565, 1.62, 1.640), 46), ("%1", (0.88, 0.78, 1.83), (0.560, 1.62, 1.650), 50)],
-        pigeon=[("%0", (-1.25, -0.95, 1.44), (-2.80, -0.60, 1.24), 32), ("%1", (-1.62, -0.88, 1.38), (-2.80, -0.60, 1.18), 38)],
-        stone=[("%0", (-2.38, -0.86, 1.24), (-2.80, -0.60, 1.170), 44), ("%1", (-2.45, -0.82, 1.22), (-2.80, -0.60, 1.185), 52)],
+        pigeon=[("%0", (-1.45, -1.02, 1.36), (-2.80, -0.60, 1.16), 42), ("%1", (-1.70, -0.98, 1.33), (-2.80, -0.60, 1.14), 54)],
+        stone=[("%0", (-2.30, -0.98, 1.22), (-2.80, -0.585, 1.142), 47), ("%1", (-2.34, -0.96, 1.22), (-2.80, -0.580, 1.148), 53)],
         turn=[("%0", (0.10, -1.35, 1.22), (2.60, -1.60, 0.98), 27), ("%1", (0.35, -1.38, 1.18), (2.60, -1.60, 0.98), 29)],
-        brother=[("%0", (0.72, -1.52, 0.98), (1.75, -1.86, 0.86), 36), ("%1", (0.84, -1.55, 0.97), (1.75, -1.86, 0.88), 40)],
+        brother=[("%0", (0.42, -1.62, 0.99), (1.80, -1.73, 0.90), 32), ("%1", (0.52, -1.64, 0.98), (1.80, -1.75, 0.91), 34)],
         chairs=[("%0", (-0.95, -1.45, 1.45), (-0.30, 1.05, 0.98), 29), ("%1", (-0.80, -1.15, 1.42), (-0.32, 1.05, 1.00), 31)],
         spin=[("%0", (-0.56, 0.72, 2.80), (-0.56, 1.03, 0.90), 24), ("%1", (-0.56, 0.74, 2.60), (-0.56, 1.03, 0.90), 25)],
-        front=[("%0", (0.02, -0.15, 1.50), v((0.50, 0.80, 1.38)), 50), ("%1", (0.04, -0.02, 1.50), v((0.51, 0.80, 1.40)), 54)],
-        mirror=[("%0", EYES, v((0.59, 0.70, 1.46)), 42), ("%1", (EYES[0], EYES[1] + 0.05, EYES[2]), v((0.60, 0.62, 1.50)), 48)],
+        front=[("%0", (0.02, -0.15, 1.50), v((0.54, 0.80, 1.41)), 60), ("%1", (0.04, -0.02, 1.50), v((0.55, 0.80, 1.43)), 66)],
+        mirror=[("%0", EYES, v((0.585, 0.70, 1.44)), 62), ("%1", (EYES[0], EYES[1] + 0.05, EYES[2]), v((0.590, 0.62, 1.46)), 70)],
         school=[("%0", (0.10, 0.10, 1.46), v((0.545, 0.96, 1.33)), 66), ("%1", (0.12, 0.18, 1.46), v((0.545, 0.96, 1.34)), 72)],
-        yawned=[("%0", (EYES[0] - 0.10, EYES[1] + 0.05, 1.42), v((0.62, HY + 0.02, 1.665)), 96), ("%1", (EYES[0] - 0.10, EYES[1] + 0.12, 1.44), v((0.62, HY + 0.02, 1.680)), 124)],
+        yawned=[("%0", (0.40, 1.60, 1.66), v((0.60, HY + 0.05, 1.735)), 120), ("%1", (0.41, 1.66, 1.67), v((0.605, HY + 0.05, 1.765)), 168)],
         spins=[("%0", (-1.45, -0.72, 1.62), (-0.20, 1.02, 1.02), 27), ("%1", (-1.30, -0.62, 1.58), (-0.16, 1.02, 1.04), 28)],
-        past=[("%0", (1.18, -0.18, 1.72), (-0.42, 0.98, 1.22), 34), ("%1", (1.13, -0.12, 1.70), (-0.44, 0.98, 1.22), 37)],
-        had=[("%0", (EYES[0] - 0.06, EYES[1] + 0.05, 1.42), v((HX, HY, 1.600)), 86), ("%1", (EYES[0] - 0.06, EYES[1] + 0.12, 1.43), v((HX, HY, 1.605)), 102)],
-        rinse=[("%0", (-0.12, 1.42, 1.44), (0.56, 1.72, 1.06), 36), ("%1", (-0.06, 1.46, 1.42), (0.56, 1.72, 1.07), 39)],
-        hot=[("%0", (0.02, 0.10, 1.62), v((0.56, 1.10, 1.52)), 44), ("%1", (0.05, 0.20, 1.62), v((0.56, 1.10, 1.52)), 47)],
-        fogged=[("%0", (0.10, 0.62, 1.60), v((0.66, 0.86, 1.600)), 92), ("%1", (0.12, 0.70, 1.60), v((0.66, 0.86, 1.605)), 108)],
-        off=[("%0", (0.08, 0.50, 1.58), v((0.64, 0.86, 1.56)), 74), ("%1", (0.10, 0.62, 1.59), v((0.65, 0.86, 1.590)), 88)],
+        past=[("%0", (1.18, -0.20, 1.80), (-0.42, 0.98, 1.22), 34), ("%1", (1.13, -0.14, 1.78), (-0.44, 0.98, 1.22), 37)],
+        had=[("%0", (EYES[0] - 0.06, EYES[1] + 0.05, 1.42), v((HX, HY, 1.655)), 86), ("%1", (EYES[0] - 0.06, EYES[1] + 0.12, 1.43), v((HX, HY, 1.665)), 102)],
+        rinse=[("%0", (-0.22, 1.40, 1.40), (0.58, 1.68, 1.10), 40), ("%1", (-0.16, 1.44, 1.38), (0.58, 1.68, 1.11), 43)],
+        hot=[("%0", (0.10, 0.30, 1.70), v((0.60, 1.00, 1.50)), 52), ("%1", (0.12, 0.40, 1.70), v((0.60, 1.00, 1.52)), 58)],
+        fogged=[("%0", (0.10, 0.62, 1.60), v((0.66, 0.80, 1.665)), 92), ("%1", (0.12, 0.70, 1.60), v((0.66, 0.80, 1.670)), 108)],
+        off=[("%0", (0.08, 0.50, 1.58), v((0.63, 0.80, 1.600)), 74), ("%1", (0.10, 0.62, 1.59), v((0.66, 0.80, 1.660)), 100)],
         still=whirl,
-        hands=[("%0", (0.40, 2.16, 1.20), (0.555, 1.00, 1.075), 52), ("%1", (0.42, 2.12, 1.19), (0.555, 1.00, 1.065), 55)],
-        capes=[("%0", (0.28, 1.98, 1.00), (0.560, 1.22, 0.930), 52), ("%1", (0.30, 1.92, 0.99), (0.560, 1.22, 0.925), 57)],
-        foot=[("%0", (0.10, 1.98, 0.62), (0.10, 1.02, 0.42), 27), ("%1", (0.06, 1.94, 0.60), (0.02, 1.02, 0.42), 29)],
+        hands=[("%0", (0.40, 2.14, 1.40), (0.555, 1.00, 1.075), 49), ("%1", (0.42, 2.10, 1.39), (0.555, 1.00, 1.060), 52)],
+        capes=[("%0", (0.22, 2.06, 1.36), (0.560, 1.14, 0.960), 42), ("%1", (0.24, 2.02, 1.34), (0.560, 1.14, 0.930), 45)],
+        foot=[("%0", (0.20, 1.72, 1.42), (0.24, 1.12, 0.36), 25), ("%1", (0.02, 1.72, 1.32), (0.02, 1.14, 0.36), 26)],
         again=[("%0", (-0.70, 2.06, 1.52), (-0.56, 1.02, 1.12), 27), ("%1", (-0.70, 2.04, 1.52), (-0.56, 1.02, 1.12), 28)],
-        back=[("%0", (0.10, 0.55, 1.57), v((0.64, 0.86, 1.57)), 78), ("%1", (0.12, 0.66, 1.58), v((0.65, 0.86, 1.592)), 92)],
-        close=[("%0", EYES, v((0.60, 0.62, 1.48)), 46), ("%1", (EYES[0], EYES[1] + 0.05, EYES[2]), v((0.60, 0.56, 1.52)), 54)],
+        back=[("%0", (0.10, 0.60, 1.62), v((0.60, HY, 1.600)), 74), ("%1", (0.12, 0.72, 1.63), v((0.61, HY, 1.635)), 96)],
+        close=[("%0", EYES, v((0.59, 0.62, 1.46)), 66), ("%1", (EYES[0], EYES[1] + 0.05, EYES[2]), v((0.60, 0.52, 1.53)), 82)],
         coats=[("%0", (-0.35, 0.05, 1.45), (-1.35, -1.55, 1.12), 32), ("%0.55", (-0.55, -0.20, 1.46), (-1.35, -1.55, 1.24), 36), ("%1", (-0.75, -0.52, 1.50), (-1.35, -1.55, 1.42), 46)],
         done=[("%0", (0.10, -0.10, 1.52), v((0.52, 0.80, 1.40)), 46), ("%1", (0.12, 0.02, 1.52), v((0.52, 0.80, 1.42)), 48)],
-        myhair=[("%0", (0.20, 1.16, 1.42), v((0.60, 0.76, 1.46)), 82), ("%1", (0.20, 1.22, 1.42), v((0.62, 0.76, 1.47)), 96)],
-        hers=[("%0", (0.18, 1.10, 1.56), v((0.72, 0.30, 1.70)), 84), ("%1", (0.18, 1.18, 1.56), v((0.74, 0.30, 1.71)), 98)],
-        waved=[("%0", (0.68, -0.42, 1.86), (0.62, 0.42, 1.665), 46), ("%1", (0.67, -0.34, 1.84), (0.62, 0.42, 1.670), 49)],
+        myhair=[("%0", (0.20, 1.16, 1.42), v((0.62, 0.76, 1.455)), 74), ("%1", (0.20, 1.22, 1.42), v((0.66, 0.76, 1.450)), 88)],
+        hers=[("%0", (0.18, 1.10, 1.56), v((0.72, 0.30, 1.750)), 84), ("%1", (0.18, 1.18, 1.56), v((0.74, 0.30, 1.765)), 98)],
+        waved=[("%0", (0.68, -0.42, 1.94), (0.62, 0.42, 1.745), 46), ("%1", (0.67, -0.34, 1.92), (0.62, 0.42, 1.750), 49)],
         statue=[("%0", (6.6, 1.55, 1.30), (2.6, 0.12, 1.42), 28), ("%1", (6.0, 1.40, 1.30), (2.6, 0.14, 1.44), 29)],
-        sword=[("%0", (3.55, -0.42, 2.02), (2.30, 0.02, 2.24), 36), ("%1", (3.50, -0.38, 2.06), (2.32, 0.02, 2.28), 39)],
+        sword=[("%0", (3.55, -0.42, 1.90), (2.30, 0.04, 2.06), 34), ("%1", (3.50, -0.38, 1.94), (2.32, 0.04, 2.10), 36)],
         shield=[("%0", (4.10, 0.95, 1.50), (2.70, 0.42, 1.32), 36), ("%1", (3.92, 0.90, 1.48), (2.70, 0.42, 1.32), 40)],
-        haircut=[("%0", (3.30, 0.42, 2.02), (2.32, 0.19, 2.06), 48), ("%1", (3.16, 0.38, 2.04), (2.32, 0.19, 2.09), 58)],
-        says=[("%0", (-0.30, 0.10, 1.56), v((0.40, 1.20, 1.42)), 40), ("%1", (-0.24, 0.24, 1.56), v((0.42, 1.20, 1.46)), 45)],
-        complained=[("%0", (3.10, 0.52, 1.92), (2.40, 0.20, 2.00), 56), ("%1", (3.02, 0.48, 1.93), (2.40, 0.20, 2.00), 64)],
+        haircut=[("%0", (3.30, 0.46, 1.80), (2.32, 0.19, 1.80), 46), ("%1", (3.16, 0.40, 1.80), (2.32, 0.19, 1.80), 56)],
+        says=[("%0", (0.04, 0.30, 1.60), v((0.43, 1.20, 1.45)), 54), ("%1", (0.08, 0.42, 1.60), v((0.43, 1.20, 1.48)), 60)],
+        complained=[("%0", (3.12, 0.52, 1.72), (2.40, 0.20, 1.725), 56), ("%1", (3.04, 0.48, 1.72), (2.40, 0.20, 1.725), 66)],
         own=[("%0", (3.95, 0.78, 1.42), (2.72, 0.44, 1.31), 42), ("%1", (3.55, 0.66, 1.38), (2.72, 0.44, 1.31), 52)],
-        wrong=[("%0", (3.42, 0.62, 1.37), (2.72, 0.44, 1.31), 58), ("%1", (3.22, 0.56, 1.35), (2.72, 0.44, 1.31), 76)],
+        wrong=[("%0", (3.50, 0.60, 1.38), (2.72, 0.44, 1.31), 54), ("%1", (3.36, 0.56, 1.37), (2.72, 0.46, 1.32), 66)],
     )
     out = []
     for a, b_, w in SHOTS:
@@ -122,6 +123,13 @@ def _camera():
             k, p, y, *z = out[i]
             out[i] = (k, p, y - 360 * round((y - out[i - 1][2]) / 360), *z)
     return out
+
+
+def glows():
+    """Two eyes in the steam."""
+    import hunan as HU
+    L = [HU.halo(f"sl_hl{i}", (1.0, 0.70, 0.06)) for i in range(2)]
+    return [lambda at, cam=(0, 0, 0), r=0.03, k=0.0, h=h: h((0, 0, -300) if at is None else at, cam, r, k) for h in L]
 
 
 def build(st):
@@ -150,7 +158,7 @@ def build(st):
     st.got = {}
     st.make = dict(sh=lambda: M.Shop(m), me=lambda: M.Boy(m, "me118", 0.84, "sl_jump", "sl_jumpd", "sl_cape", "sl_hairk"), br=lambda: M.Boy(m, "br118", 0.64, "sl_rust", "sl_rustd", "sl_cape2", "sl_hairb"),
                    he=lambda: M.Her(m), co=lambda: M.coats_(m), hr=lambda: M.Hero(m), pg=lambda: M.pigeon_(m), fl=lambda: M.fly_(m), hm=lambda: M.handmirror_(m), cb=lambda: M.comb_(m), sc=lambda: M.Shears(m),
-                   ho=lambda: M.Hose(m), pf=lambda: M.E.Puffs("sl_steam", 7, True))
+                   ho=lambda: M.Hose(m), pf=lambda: M.E.Puffs("sl_steam", 7, True), hl=lambda: glows())
     st.area = [M.BZ.lamp(f"fill{k}", "AREA", (1, 1, 1), 0.0, 1.0) for k in range(5)]
     for q in st.area:
         q.visible_glossy = False
@@ -205,6 +213,9 @@ def animate(st, f):
         st.says = {k: BI.words("curlers", (k,)) for k in ("d1", "s1", "d3")}
     g = st.got
     sh, me, br, he, co, hr, pg, fl, hm, cb, sx, ho, pf = (g[k] for k in ("sh", "me", "br", "he", "co", "hr", "pg", "fl", "hm", "cb", "sc", "ho", "pf"))
+    hl = g["hl"]
+    for h in hl:
+        h(None)
     # ---- everything away
     me.hide(), br.hide(), he.hide()
     for q in (co, pg, fl, hm, cb, hr.e):
@@ -284,8 +295,9 @@ def animate(st, f):
         d = 0.012 * S(2.3 * t + a)
         return (B.grip(V3((x + 0.150, y - 0.135 + d, z + 0.020)), V3((-0.42, 0.88, 0.16)), V3((-0.88, -0.40, -0.22))), B.grip(V3((x - 0.150, y - 0.135 - d, z + 0.005)), V3((0.42, 0.88, 0.16)), V3((0.88, -0.40, -0.22))))
 
-    def her(x, y, turn=PI, hands=HANG, lean=0.0, face=None, curls=SOFT, z=0.0, **kw):
+    def her(x, y, turn=PI, hands=HANG, lean=0.0, face=None, curls=SOFT, z=None, **kw):
         """She. hands: her own frame or world matrices; curls: one set for both or one each."""
+        z = (HZ if w not in ("look", "only", "glasses", "curlers", "says", "wrong") else 0.0) if z is None else z
         X = tr((x, y, z)) @ rot(turn, 4, "Z")
         fc = dict(lids=0.92 * (1 - blink(0.7)), smile=0.35, jaw=0.0, nod=0.0, yaw=0.0)
         fc.update(face or {})
@@ -295,9 +307,9 @@ def animate(st, f):
         he.pose(X, fc, t=t, lean=lean, hands=own(hands)(X), **kw)
         return X
 
-    def comb(i=0, dx=0.0, a=0.0):
-        """The comb in her right hand."""
-        cb.matrix_world = he.p.g.hands[i].root.matrix_world @ tr((dx, -0.030, 0.105)) @ rot(a, 4, "Z")
+    def comb():
+        """The comb: on top of my head, its end between her right finger and thumb."""
+        cb.matrix_world = tr((0.578, 0.985 + 0.012 * S(2.3 * t), 1.482)) @ rot(0.06, 4, "Y")
 
     def boy(p, spin=0.0, face=None, blinks=0.0, **kw):
         fc = dict(lids=1 - blink(blinks), smile=0.0, jaw=0.0, gaze=(0.0, 0.0))
@@ -346,7 +358,7 @@ def animate(st, f):
         q = ease(t, 0.25, 0.9) if w == "look" else 1.0
         if w == "glasses":                                      # she pushes them up with one finger
             k = ease(t, T("glasses1") - 0.45, T("glasses1") - 0.05) * (1 - ease(t, T("glasses1") + 0.75, T("glasses1") + 1.2))
-            H1 = mixh(FOLD, (((-0.020, -0.245, 1.560), (0.20, 0.30, 0.93), (-0.12, 0.93, -0.30)), FOLD[1]), k)
+            H1 = mixh(FOLD, (((-0.089, -0.212, 1.462), (0.62, 0.28, 0.73), (-0.35, 0.93, -0.06)), FOLD[1]), k)
             her(0.555, 1.56, PI, hands=H1, face=dict(smile=0.30, yaw=0.06, nod=0.05 - 0.05 * k), curls=(((0.04, 1.25, 1.35, 1.40), 0.9) if k > 0.3 else SOFT, SOFT))
             he.glasses("on", down=0.55 * (1 - k) if t < T("glasses1") + 0.3 else 0.0)
         else:
@@ -354,8 +366,6 @@ def animate(st, f):
             he.glasses("on")
         if w == "curlers":                                      # one of them turns over in its sleep
             k = ease(t, T("curlers1") - 0.25, T("curlers1") + 0.35) * (1 - ease(t, T("curlers1") + 0.95, T("curlers1") + 1.35))
-            for j, q_ in enumerate(he.tl):
-                pass
             if k > 0.02:
                 he.tail(3, k, t), he.tail(9, 0.6 * k, t + 0.8)
             F(3, (1.5, 0.3, 2.5), (0.56, 1.6, 1.65), 0.7, 12, PALE)
@@ -377,7 +387,7 @@ def animate(st, f):
         hero, wide = (-1.30, -1.45, 1.4), 1.1
     elif w in ("pigeon", "stone"):
         shop(0.0)
-        fl.matrix_world = tr((-2.71, -0.795, 1.0155)) @ rot(2.2, 4, "Z") @ Matrix.Scale(1.6, 4)
+        fl.matrix_world = pg.matrix_world @ tr((0.004, 0.048, 0.1755)) @ rot(-0.10, 4, "X") @ rot(0.5, 4, "Z") @ Matrix.Scale(1.9, 4)
         F(3, (-1.9, -1.7, 2.0), (-2.80, -0.60, 1.15), 0.6, 15 if w == "stone" else 13, PALE)
         hero, wide = (-2.75, -0.62, 1.19), 0.9 if w == "stone" else 1.2
     # ================================================================ our turn
@@ -428,14 +438,14 @@ def animate(st, f):
             elif w in ("mirror", "school") and t > T("nice1") - 0.1:
                 j = max(0.0, 0.32 * S(9.5 * t) * S(3.1 * t + 0.6))
             sm_ = {"mirror": 0.40, "school": 0.45, "yawned": 0.30, "had": 0.35, "close": 0.22 + 0.25 * ease(t, T("close1") + 0.4, T("close1") + 1.0)}[w]
-            her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.06 if w != "close" else 0.12, face=dict(smile=sm_, jaw=j, nod=0.12 if w != "close" else 0.04, yaw=yaw, tilt=0.06 * S(0.9 * t)))
+            her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.02 if w != "close" else 0.10, face=dict(smile=sm_, jaw=j, nod=0.06 if w != "close" else 0.02, yaw=yaw, tilt=0.06 * S(0.9 * t)))
             boy(me, 0.0, face=dict(smile=0.35 if w == "school" else -0.05 if w == "close" else 0.0, jaw=max(0.0, 0.25 * S(8 * t)) if w == "school" and t > T("school1") + 0.6 else 0.0, gaze=(0.0, 0.25 if w in ("yawned", "had") else 0.1)), nod=0.02)
-            comb(0)
+            comb()
             if w == "yawned":
                 a = T("yawned1")
                 k = ease(t, a - 0.85, a - 0.35)
                 y = ease(t, a - 0.25, a + 0.25) * (1 - ease(t, a + 0.75, a + 1.10))
-                he.snek(0, 1, k, yaw=-G2 + 0.35 + 0.25 * S(0.9 * t), nod=0.10 - 0.45 * y, t=t, jaw=y, lids=0.0 if t < a - 0.30 or y > 0.35 else 1.0, tongue=0.0 if y < 0.6 else (y - 0.6) * 2)
+                he.snek(0, 1, k, yaw=-G2 + 0.55 + 0.15 * S(0.9 * t), nod=0.10 - 0.16 * y, t=t, k=2.3, jaw=y, lids=0.0 if t < a - 0.30 or y > 0.35 else 1.0, tongue=0.0 if y < 0.6 else (y - 0.6) * 2)
                 hero, wide = v(V3(he.sn[0].e.matrix_world.translation)), 0.7
             else:
                 hero, wide = HEAD(0.02), 0.9
@@ -444,15 +454,15 @@ def animate(st, f):
     # ================================================================ he spins
     elif w == "spins":
         shop(0.05)
-        her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.06, face=dict(nod=0.12))
-        comb(0)
+        her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.03, face=dict(nod=0.10))
+        comb()
         boy(me, 0.0)
         boy(br, -5.6 * (t - t0) + 1.0, face=dict(smile=0.85, jaw=0.45), nod=-0.06)
         F(3, (-1.9, -0.4, 2.2), (-0.5, 1.0, 1.15), 0.8, 24, PALE)
         hero, wide = (-0.45, 0.9, 1.15), 1.2
     elif w == "past":                                           # over her shoulder: here he comes
         shop(0.05)
-        her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.06, face=dict(nod=0.12))
+        her(HX, HY, PI, hands=hair(MEX, CY - 0.05, 1.415), curls=((0.55, 0.70, 0.85, 0.95), 0.55), lean=0.03, face=dict(nod=0.10))
         boy(me, 0.0)
         boy(br, -2.08 - 4.6 * (t - T("past1") - 0.20), face=dict(smile=0.85, jaw=0.35, gaze=(0.0, 0.1)), nod=-0.08)
         F(3, (0.5, -0.9, 2.2), (-0.5, 1.0, 1.2), 0.8, 26, PALE)
@@ -462,14 +472,15 @@ def animate(st, f):
         shop(0.08)
         boy(me, 0.0, y=1.30, lean=0.30, nod=0.62, face=dict(lids=0.0, smile=0.05))
         hd = me.p.h.head.matrix_world @ V3((0, 0.01, 0.10))
-        nz = tr(hd + V3((0.10, -0.06, 0.235))) @ rot(0.45, 4, "Y") @ rot(-0.25, 4, "X")
+        nz = tr(hd + V3((0.035, 0.050, 0.150))) @ rot(0.30, 4, "Y") @ rot(-0.30, 4, "X")
         a = S(5.2 * t)
-        hr_ = B.grip(nz @ V3((0.060, -0.030, 0.050)), V3((-0.80, 0.42, -0.25)), V3((-0.42, -0.20, -0.88)))
-        hl_ = B.grip(hd + V3((-0.135 + 0.018 * a, -0.075 + 0.020 * C(5.2 * t), 0.085)), V3((0.62, 0.62, 0.05)), V3((0.30, 0.10, -0.95)))
-        her(0.70, 0.86, PI + 0.10, hands=(hr_, hl_), curls=(((0.85, 0.95, 1.0, 1.05), 0.7), ((0.50, 0.55, 0.60, 0.70), 0.4)), lean=0.20, face=dict(nod=0.35))
-        ho.set(nz, t, True, fall=0.17)
+        nx = nz.to_3x3()
+        hr_ = B.grip(nz @ V3((0.105, 0.004, 0.062)), nx @ V3((-0.97, 0.10, -0.12)), nx @ V3((-0.10, -0.98, 0.10)))
+        hl_ = B.grip(hd + V3((0.125 + 0.016 * a, -0.115 + 0.020 * C(5.2 * t), 0.060)), V3((-0.84, 0.42, 0.10)), V3((-0.12, -0.02, -0.99)))
+        her(0.97, 1.40, -1.80, hands=(hr_, hl_), curls=(((0.95, 1.05, 1.10, 1.15), 0.75), ((0.50, 0.55, 0.60, 0.70), 0.4)), lean=0.06, face=dict(nod=0.35), z=0.0)
+        ho.set(nz, t, True, fall=0.095)
         m["_wet"].default_value = ease(t, t0, t0 + 1.0)
-        m["_fog"].default_value = 0.35 * e_
+        m["_fog"].default_value = 0.25 * e_
         steam((0.56, 1.80, 1.02), 0.13, 0.20 + 0.25 * e_)
         key(3, hd, 12, 0.5, 0.5, 1.0, 0.5, PALE)
         hero, wide = tuple(hd), 0.9
@@ -477,16 +488,16 @@ def animate(st, f):
         shop(0.05)
         front(11, 1.55, 0.35, 2.12, PALE, 0.9)
         a = T("fogged1")
-        fogm = {"hot": 0.35 + 0.30 * e_, "fogged": 0.40, "off": 0.42, "back": mix(0.42, 0.18, e_)}[w]
+        fogm = {"hot": 0.25 + 0.20 * e_, "fogged": 0.24, "off": mix(0.24, 0.15, e_), "back": mix(0.15, 0.03, e_)}[w]
         m["_fog"].default_value = fogm
         fog = 0.0 if w == "hot" else ease(t, a - 0.55, a + 0.55) if w == "fogged" else 1.0 if w == "off" else mix(0.45, 0.0, e_)
-        hx, hy = 0.66, 0.84
-        boy(me, 0.0, y=1.18 if w != "back" else CY, lean=0.22 if w != "back" else 0.0, nod=0.55 if w != "back" else 0.0, face=dict(lids=0.0 if w != "back" else 1.0))
+        hx, hy = (0.66, 0.78) if w != "back" else (HX, HY)
+        boy(me, 0.0, y=1.30 if w != "back" else CY, lean=0.22 if w != "back" else 0.0, nod=0.55 if w != "back" else 0.0, face=dict(lids=0.0 if w != "back" else 1.0))
         m["_wet"].default_value = 1.0
         fc = dict(smile={"hot": 0.30, "fogged": mix(0.30, 0.05, fog), "off": 0.02, "back": 0.10 + 0.20 * ease(t, t1 - 0.8, t1)}[w], nod=0.10, lids=1.0)
         if w in ("off", "back"):
             u = ease(t, T("off1") - 0.45, T("off1") + 0.55) if w == "off" else 1 - ease(t, T("slowly1") - 0.65, T("slowly1") + 0.55)
-            r_ = tr((hx, hy, 0)) @ rot(PI, 4, "Z")
+            r_ = tr((hx, hy, HZ)) @ rot(PI, 4, "Z")
             G0 = r_ @ V3((0.0, -0.150, 1.612))                  # the glasses on her nose
             G1 = r_ @ V3((-0.135, -0.330, 1.400))               # and in front of her chest
             c = G0.lerp(G1, u)
@@ -494,18 +505,22 @@ def animate(st, f):
             hr_ = B.grip(hand, V3((-0.52, 0.55, 0.62)), V3((-0.74, -0.05, -0.66)))
             fc["nod"] = 0.10 - 0.06 * u
             fc["gaze"] = (0.0, 0.0)
-            her(hx, hy, PI, hands=(hr_, own((None, FOLD[1]))(r_)[1]), curls=(PINCH, SOFT), face=fc)
+            her(hx, hy, PI, hands=(hr_, own((None, HANG[1]))(r_)[1]), curls=(PINCH, SOFT), face=fc)
             Gh = he.p.h.head.matrix_world @ tr((0, -0.1085, 0.0070))
             Q = rot(PI + 0.55 * u, 4, "Z") @ rot(-0.35 * u, 4, "X")
             Q.translation = V3(Gh.translation).lerp(G1, u)
             A_ = Gh.to_quaternion().slerp(Q.to_quaternion(), u).to_matrix().to_4x4()
             A_.translation = Q.translation
             he.glasses(A_, fog=fog)
-            m["_iris"].default_value = mix(0.55, 1.5, u)
+            m["_iris"].default_value = mix(0.55, 2.4, u)
+            for s_, h in zip((-1, 1), hl):                     # two lights in the steam
+                q_ = V3(v(V3(he.p.h.head.matrix_world @ V3((s_ * 0.031, -0.090, 0.007)))))
+                p_ = cam.lerp(q_, (YM - 0.020 - cam.y) / (q_.y - cam.y))
+                h(p_, cam, 0.030, 0.55 * u * (1 - 0.35 * blink(0.7)))
         else:
-            her(hx, hy, PI, hands=hair(0.56, 1.28, 1.27), curls=((0.45, 0.55, 0.65, 0.75), 0.45), face=fc, lean=0.08)
+            her(hx, hy, PI, hands=hair(0.56, 1.24, 1.27), curls=((0.45, 0.55, 0.65, 0.75), 0.45), face=fc, lean=0.08)
             he.glasses("on", fog=fog)
-        steam((0.56, 1.75, 1.00), 0.16, {"hot": 0.42, "fogged": 0.30, "off": 0.20, "back": 0.10}[w], 0.3)
+        steam((0.56, 1.75, 1.00), 0.16, {"hot": 0.40, "fogged": 0.22, "off": 0.10, "back": 0.04}[w], 0.3)
         hero, wide = HEAD(0.02), 0.9
     # ================================================================ and he is still spinning
     elif w == "still":
@@ -524,7 +539,7 @@ def animate(st, f):
         k2 = ease(t, a + 0.15, a + 0.45) * (0.75 + 0.25 * S(11 * t + 1))
         if w == "foot":
             k1, k2 = 0.25, 0.25
-        bp = ((0.150 + 0.02 * S(9 * t), 0.900 + 0.05 * S(6 * t), 0.085 * k1), (-0.140 + 0.02 * S(8 * t + 2), 0.880 + 0.05 * S(5 * t + 1), 0.085 * k2))
+        bp = ((0.150 + 0.02 * S(9 * t), 0.900 + 0.05 * S(6 * t), 0.135 * k1), (-0.140 + 0.02 * S(8 * t + 2), 0.880 + 0.05 * S(5 * t + 1), 0.135 * k2))
         tk = T("foot1") + 0.42
         turn_ = 0.95 * ease(t, tk - 0.95, tk - 0.45) if w == "foot" else 0.0
         kc = (0.30 * ease(t, tk - 0.70, tk - 0.20) + 0.42 * ease(t, tk - 0.16, tk + 0.02)) * (1 - 0.55 * ease(t, tk + 0.35, tk + 0.9)) if w == "foot" else 0.0
@@ -536,12 +551,12 @@ def animate(st, f):
             F(3, (-0.3, 2.1, 1.5), (0.0, 1.0, 0.4), 0.7, 20, PALE)
             hero, wide = (-0.02, 1.15, 0.35), 1.1
         else:
-            F(3, (0.0, 2.1, 1.75), (0.56, 1.0, 1.10), 0.6, 9, PALE)
+            F(3, (-0.10, 1.75, 1.55), (0.56, 1.0, 1.05), 0.35, 9, PALE)
             hero, wide = ((0.56, 1.05, 1.27), 0.9) if w == "hands" else ((0.56, 1.40, 0.95), 0.8)
     elif w == "again":
         shop(0.05)
         a = T("again1")
-        s_ = 1.7 + 9.5 * (t - t0) - 1.6 * (t - t0) ** 2
+        s_ = 3.4 * (t - a - 0.28) - 0.9 * (t - a - 0.28) ** 2
         boy(br, s_, face=dict(smile=0.95, jaw=max(0.40, lips("s1")), gaze=(0.0, 0.1)), nod=-0.12)
         F(3, (-1.3, 2.05, 2.0), (-0.56, 1.0, 1.2), 0.7, 14, PALE)
         hero, wide = (-0.56, 1.10, 1.22), 1.1
@@ -556,21 +571,21 @@ def animate(st, f):
         front(11, 1.50, 0.30, 2.12, PALE, 0.9)
         eye = V3(v(tuple(cam)))
         if w in ("done", "myhair"):
-            hx, hy = 0.74, 0.42
-            P1 = V3((0.735, 0.755, 1.445))
+            hx, hy = 0.54, 0.42
+            P1 = V3((0.800, 0.745, 1.400))
             P0_ = V3((0.92, 0.62, 1.12))
             k = ease(t, T("little1") - 0.55, T("little1") + 0.25) if w == "done" else 1.0
             X = aim(P0_.lerp(P1, k), (0.56, 0.875, 1.33), eye if w == "myhair" else V3(v((0.20, 1.18, 1.42))))
             boy(me, 0.0, face=dict(smile=0.30, gaze=(0.0, 0.05)), nod=0.02)
         else:
             hx, hy = 0.62, 0.44
-            P1 = V3((0.865, 0.175, 1.720))
-            X = aim(P1, (0.63, 0.35, 1.655), eye if w == "hers" else V3(v((0.18, 1.16, 1.56))))
+            P1 = V3((0.865, 0.175, 1.800))
+            X = aim(P1, (0.63, 0.35, 1.735), eye if w == "hers" else V3(v((0.18, 1.16, 1.56))))
             boy(me, 0.0, face=dict(smile=0.20))
         a, n, x_ = holdmirror(X)
         at = X @ V3((0, 0, -0.185))
         hr_ = B.grip(at - n * 0.026 * -1 - x_ * 0.070, (x_ * 0.96 + a * 0.25).normalized(), (-n))
-        hl_ = own((None, ((0.140, -0.300, 1.080), (-0.80, -0.50, 0.10), (-0.10, 0.10, -0.98))))(tr((hx, hy, 0)) @ rot(PI, 4, "Z"))[1]
+        hl_ = own((None, ((0.140, -0.300, 1.080), (-0.80, -0.50, 0.10), (-0.10, 0.10, -0.98))))(tr((hx, hy, HZ)) @ rot(PI, 4, "Z"))[1]
         tl = 0.0 if w != "waved" else ease(t, T("waved1") - 0.45, T("waved1") + 0.10)
         if w == "hers":
             tl = 0.35 * ease(t, T("hers1") + 0.05, T("hers1") + 0.45)
@@ -579,8 +594,8 @@ def animate(st, f):
         if w in ("waved", "hers") and tl > 0.05:
             he.snek(0, 4, min(1.0, tl * 1.2), yaw=-G2 + 0.3, nod=0.05, t=t, k=1.65)
         if w == "waved":
-            F(3, (1.3, -0.9, 2.4), (0.62, 0.42, 1.66), 0.6, 13, PALE)
-            hero, wide = (0.62, 0.32, 1.66), 0.8
+            F(3, (1.3, -0.9, 2.4), (0.62, 0.42, 1.74), 0.6, 13, PALE)
+            hero, wide = (0.62, 0.32, 1.74), 0.8
         elif w == "hers":
             hero, wide = v(tuple(X.translation)), 1.0
         else:
@@ -602,15 +617,15 @@ def animate(st, f):
             else:
                 walk(me, 3.66, 0.80, -G2 + 0.10, None, nod=0.02, face=dict(gaze=(0.0, 0.0), smile=0.0))
                 walk(br, 3.62, 0.36, -G2 - 0.12, None, nod=-0.05, face=dict(smile=0.4), blinks=0.8)
-                hero, wide = (2.72, 0.44, 1.31), 1.0
+                hero, wide = ((2.60, 0.44, 1.31), 1.0) if w == "shield" else ((2.32, 0.40, 1.31), 5.0)
                 if w == "wrong":                                # somebody has come to the door behind us
                     k = ease(t, T("wrong1") + 0.15, T("wrong1") + 0.75)
                     wv = 0.16 * S(9.0 * t) * k
-                    her(4.62, 0.60, -G2, hands=mixh((HANG[0], HANG[1]), (((-0.300, -0.220, 1.420), (-0.10 + wv, -0.14, 0.98), (0.05, -0.99, -0.12)), HANG[1]), k), curls=FLAT, face=dict(smile=0.50, nod=0.02), tails=ease(t, T("wrong1") + 0.6, T("wrong1") + 1.1))
+                    her(4.85, 0.40, -G2, hands=mixh((HANG[0], HANG[1]), (((-0.300, -0.220, 1.420), (-0.10 + wv, -0.14, 0.98), (0.05, -0.99, -0.12)), HANG[1]), k), curls=FLAT, face=dict(smile=0.50, nod=0.02), tails=ease(t, T("wrong1") + 0.6, T("wrong1") + 1.1))
                     he.glasses("on")
         else:
-            F(4, (3.6, 0.9, 1.5), (2.3, 0.2, 1.95), 0.7, 12, PALE)
-            hero, wide = {"sword": ((2.45, 0.0, 2.25), 0.9), "haircut": ((2.42, 0.2, 2.06), 0.9), "complained": ((2.44, 0.2, 2.00), 0.8)}[w]
+            F(4, (3.6, 0.9, 1.5), (2.3, 0.2, 1.75), 0.7, 12, PALE)
+            hero, wide = {"sword": ((2.45, 0.1, 1.95), 1.2), "haircut": ((2.42, 0.2, 1.80), 1.0), "complained": ((2.44, 0.2, 1.72), 0.9)}[w]
     elif w == "says":
         shop(0.05)
         front(12, 1.55, 0.30, 2.12, PALE, 0.9)
@@ -646,19 +661,69 @@ def movers(st):
     fam = lambda o: [q for q in M.fam(o) if q.type != "EMPTY"]    # noqa: E731
     d = dict(me=list(g["me"].p.objs()), bro=list(g["br"].p.objs()), chair0=fam(g["me"].ch.e), chair1=fam(g["br"].ch.e), her=list(g["he"].fam_), glasses=fam(g["he"].gl), comb=fam(g["cb"]), hand=fam(g["hm"]),
              nozzle=[g["ho"].nz])
-    return d, ("moon", "cam", "sl_steam", "sl_wt")
+    return d, ("moon", "cam", "sl_steam", "sl_wt", "sl_hl")
 
 CAPS = []
-RIDE = []
-STILL = []
+RIDE, STILL = [("chairs1-0.30", "end", 0.5)], []
 BLACK = []
 PAIRS = [("her", "me"), ("her", "bro"), ("me", "bro"), ("her", "chair0"), ("comb", "me"), ("hand", "me"), ("me", "chair1"), ("nozzle", "me")]
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.3, fadein=0.01, **k):
+    """The radio in the shop: bars 0..11 of 1.6 s."""
+    return ("tune118", at, to, vol, dict(loop=False, start=0.02 + 1.6 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.5, fadein=0.05, **k):
+    """When nobody says that something is wrong, bars 0..3 of 3.8 s."""
+    return ("low118", at, to, vol, dict(loop=False, start=0.02 + 3.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+AIR = lambda n, a, b, v, start=0.0, **k: (n, a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+MIX = [
+    # the rule of the house
+    AIR("room118", "0", "a2-0.15", 0.24), low("0", "a2-0.15", 0.18, 0), one("glint118", "mirror1-0.10", 1.4, 0.34, 0.05), one("bell118", "door1-0.45", 1.5, 0.34, 0.05, fade=0.5),
+    AIR("street118", "a2-0.15", "nobody1-0.30", 0.28, 1.0), tune("a2-0.15", "nobody1-0.30", 0.20, 0, 0.1), AIR("room118", "nobody1-0.30", "c1-0.20", 0.24, 4.0), low("nobody1-0.30", "b2-0.15", 0.22, 1, 0.2), one("stone118", "nobody1+0.10", 1.9, 0.30, 0.9, start=0.5, lp=2600),
+    tune("b2-0.15", "pigeon1-0.45", 0.18, 4, 0.2), one("on118", "glasses1-0.10", 1.0, 0.34, 1.30, start=1.0), one("slither118", "curlers1-0.10", 1.5, 0.62, 0.05),
+    tune("pigeon1-0.45", "stone1-0.75", 0.18, 8, 0.05), one("tap118", "stone1+0.42", 1.1, 0.62, 0.05), low("stone1-0.60", "c1-0.20", 0.24, 2, 0.2),
+    # our turn
+    AIR("room118", "c1-0.20", "c2-0.15", 0.24, 1.0), one("bell118", "c1-0.05", 2.4, 0.55, 0.05), tune("c1-0.05", "d1-0.15", 0.20, 0, 0.1), AIR("room118", "c2-0.15", "e2-0.15", 0.22, 6.0),
+    one("spin118", "chairs1-0.10", 1.1, 0.30, 0.1, start=0.0), AIR("spin118", "spin1-0.45", "d1-0.15", 0.46, 0.2, fade=0.15),
+    # eyes front
+    low("d1-0.15", "nice1-0.15", 0.24, 0, 0.3), one("comb118", "looked1+0.10", 1.4, 0.36, 0.05), tune("nice1-0.15", "yawned1-1.05", 0.19, 4, 0.2), one("comb118", "school1+0.65", 1.4, 0.28, 0.05),
+    one("slither118", "yawned1-1.00", 1.0, 0.44, 0.05), one("yawn118", "yawned1-0.20", 2.1, 0.75, 0.25), low("yawned1-1.05", "e1-0.15", 0.16, 1, 0.3),
+    # he goes round
+    AIR("spin118", "e1-0.15", "had1-0.60", 0.36, 0.1, fade=0.3), tune("e1-0.15", "past1-0.55", 0.18, 0, 0.1), low("past1-0.55", "had1-0.30", 0.28, 2, 0.1), tune("had1-0.30", "e2-0.15", 0.18, 4, 0.2), one("glint118", "had1+0.05", 1.4, 0.40, 0.05),
+    # hot water
+    AIR("room118", "e2-0.15", "e4-0.10", 0.20, 3.0), one("water118", "e2-0.10", 4.4, 0.40, 0.0, fade=0.8), one("fog118", "hot1+0.15", 2.3, 0.34, 0.5), low("hot1-0.20", "off1-0.80", 0.26, 1, 0.1), one("fog118", "fogged1-0.45", 2.0, 0.55, 0.6),
+    low("off1-0.80", "still1-0.95", 0.20, 3, 0.2), one("off118", "off1+0.10", 2.3, 0.70, 0.45),
+    AIR("spin118", "still1-0.95", "f1-0.10", 0.72, 0.2, rate=1.18, fade=0.1), low("still1-0.95", "foot1-0.70", 0.24, 2, 0.2),
+    # a kick
+    AIR("room118", "f1-0.10", "d3-0.15", 0.20, 5.0), one("cape118", "hands1-0.40", 2.5, 0.60, 0.05, fade=0.3), AIR("spin118", "foot1-0.75", "foot1+0.42", 0.34, 0.2, fade=0.05), one("whirl118", "foot1+0.42", 3.0, 0.95, 0.06, fade=0.6),
+    tune("foot1+0.46", "g1-0.10", 0.22, 8, 0.1), one("on118", "slowly1+0.42", 2.3, 0.72, 1.30), low("g1-0.10", "slowly1+0.42", 0.24, 0, 0.1),
+    low("d3-0.15", "coats1-0.30", 0.22, 1, 0.2), AIR("room118", "d3-0.15", "i1-0.15", 0.22, 2.0), one("stone118", "coats1+0.35", 3.0, 0.62, 1.10, fade=0.6), low("coats1-0.30", "h1-0.15", 0.16, 2, 0.2),
+    # the back of hers
+    one("snip118", "h1-0.15", 1.0, 0.42, 0.05, fade=0.1), tune("h1-0.15", "hers1-0.95", 0.20, 0, 0.1), one("glint118", "little1+0.10", 1.5, 0.40, 0.05), low("hers1-0.95", "h2-0.10", 0.24, 1, 0.1), one("slither118", "hers1+0.10", 1.1, 0.50, 0.05),
+    one("wave118", "waved1-0.30", 1.9, 0.80, 0.0, fade=0.3), tune("h2-0.10", "i1-0.15", 0.16, 8, 0.2),
+    # the only customer who ever complained
+    AIR("street118", "i1-0.15", "i2-0.12", 0.26, 5.0), tune("i1-0.15", "haircut1-0.75", 0.18, 0, 0.1), one("sword118", "sword1-0.05", 1.6, 0.46, 0.04, fade=0.5), one("shield118", "shield1-0.02", 1.4, 0.55, 0.04), one("hair118", "i1_e+0.02", 0.75, 0.40, 0.05, start=0.0, fade=0.1),
+    AIR("room118", "i2-0.12", "says1+1.24", 0.20, 1.0), tune("i2-0.12", "i3-0.12", 0.18, 4, 0.1), AIR("street118", "says1+1.24", "end", 0.24, 8.0), one("stone118", "complained1+0.55", 2.2, 0.30, 1.10, start=0.6, lp=3000),
+    low("i3-0.12", "end", 0.20, 0, 0.2), one("wrong118", "wrong1+0.30", 2.0, 0.55, 1.30, start=1.0, fade=0.4), one("glint118", "own1+0.15", 1.6, 0.36, 0.05),
+]
+SOUND = dict(drone=[("0", 0.06), ("a2", 0.02), ("nobody1", 0.08), ("b2", 0.03), ("stone1", 0.08), ("c1", 0.0), ("d1", 0.05), ("nice1", 0.02), ("yawned1", 0.07), ("e1", 0.02), ("past1-0.5", 0.10), ("had1", 0.02), ("hot1", 0.08), ("off1", 0.11), ("foot1+0.42", 0.0), ("g1", 0.08), ("coats1", 0.09), ("h1", 0.0), ("hers1", 0.07), ("h2", 0.0), ("i3", 0.05), ("end", 0.06)],
+             booms=[("nobody1+0.10", 0.18), ("stone1+0.45", 0.16), ("past1+0.20", 0.20), ("fogged1", 0.18), ("off1+0.10", 0.32), ("still1-0.95", 0.24), ("foot1+0.42", 0.30), ("coats1+0.35", 0.26), ("hers1", 0.18), ("wrong1+0.30", 0.16)],
+             heart=[("still1-0.95", "foot1+0.35")], sting=[])
 EP = dict(
     slug="curlers", look="pomade", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=[], still=STILL,
     gap=0.55,
-    pairs=PAIRS, black=BLACK,
+    pairs=PAIRS, black=BLACK, steady=60.0,
     mix=MIX, sound=SOUND,
     say=[
         dict(id="a1", text="You can look at our hairdresser. ... But only in the mirror.", pre=0.30, post=0.40, marks={"look1": "look", "only1": "only", "mirror1": "mirror"}),

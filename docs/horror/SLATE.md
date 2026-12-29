@@ -1646,3 +1646,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the last picture goes back into the keyhole, and that is the sun of the first one.
 - **Colour rule:** EMERALD belongs to her, to her eye, her sleeve and what she painted on the box. In here there is only card, wood and lamplight.
 - **Comment question:** What would you have written, in three words?
+
+## 118 You Can Look at Our Hairdresser. But Only in the Mirror (story card, told)
+
+- **Folklore:** Medusa, one of the three Gorgons of Greek myth: snakes for hair, and whoever meets her eyes turns to stone. Perseus gets around that by looking only at her reflection in his polished bronze shield. Sources: https://www.wikipedia.org/wiki/Gorgon, https://www.metmuseum.org/en/essays/medusa-in-ancient-greek-art, https://ebsco.com/research-starters/religion-and-philosophy/perseus-and-medusa, https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/1200/2058/103850 (that the hero looks into the shield is told explicitly only by authors of Roman times, Ovid and Apollodorus). (Read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** everything after the myth: she has opened a hair salon in a small town, the sign on the door, the curlers she never takes out, the brother on the spinning chair, the kick, the hand mirror, and the warrior who held his mirror the wrong way around.
+- **Handled with care:** how she became what she is (the assault, the curse) and her beheading are left out. She is warm, amused and good at her job, and she is never to blame. No turban and no veil: curlers. The snakes are small, yellow and sleepy, and they look like nobody's real hair. The ones who turned around are statues with a job (one holds the coats).
+- **No gore:** nobody is hurt in front of the camera.
+- **A rule for the camera:** it never sees her face directly, only in a mirror, or from behind, or cut off by the picture. The mirrors are real mirrors.
+- **Hook:** "You can look at our hairdresser. But only in the mirror."
+- **Fair clues:** the sign says PLEASE FACE THE MIRROR; the grey man with the coats and the grey warrior stand in the first pictures; the sunglasses indoors; the stone pigeon on the windowsill; one curler moves when nobody mentions it.
+- **The turn:** the hot water fogs up her glasses, so she takes them off, and my brother is still spinning. "I couldn't use my hands. You know those capes. So I used my foot."
+- **The end:** she holds up the little mirror: "So I could see the back of my hair. And the back of hers. They all waved."
+- **The last joke:** the only customer who ever complained "even brought his own mirror. He just held it the wrong way around."
+- **The loop:** in his mirror stand my brother and I, and behind us somebody waves; and she is only ever seen in the mirror, which is the first sentence.
+- **Colour rule:** YELLOW belongs to what lives in her curlers, and to her eyes. The shop is powder pink, mint, cream and chrome.
+- **Comment question:** Would you have looked?

@@ -133,7 +133,7 @@ def mats():
     m["sl_seat"] = g(n("sl_seat", (0.470, 0.130, 0.140), 0.35, (0.420, 0.112, 0.122), 30, 0.12), 0.30, 0.5)
     m["sl_foam"] = n("sl_foam", (0.660, 0.300, 0.315), 0.9, (0.590, 0.250, 0.265), 260, 0.6)
     m["sl_wall"], m["sl_tilew"] = n("sl_wall", (0.620, 0.560, 0.500), 0.95, (0.585, 0.525, 0.465), 2.0, 0.05), BZ.blocks("sl_tilew", (0.600, 0.395, 0.375), (0.560, 0.360, 0.340), (0.660, 0.610, 0.570), 0.150, 0.150, 0.25)
-    m["sl_floor"] = Q.tiles("sl_floor", (0.560, 0.500, 0.450), (0.260, 0.125, 0.125), 0.40) if False else _checks("sl_floor", (0.560, 0.500, 0.450), (0.300, 0.145, 0.145), 0.38)
+    m["sl_floor"] = _checks("sl_floor", (0.560, 0.500, 0.450), (0.300, 0.145, 0.145), 0.38)
     m["sl_chrome"] = BI._metal(n("sl_chrome", (0.720, 0.720, 0.730), 0.14, (0.680, 0.680, 0.690), 8, 0.0), 1.0)
     m["sl_white"], m["sl_black"] = g(n("sl_white", (0.720, 0.690, 0.650), 0.3, (0.690, 0.660, 0.620), 6, 0.02), 0.22, 0.6), g(n("sl_black", (0.022, 0.020, 0.024), 0.4), 0.3, 0.5)
     m["sl_bulb"], q = V.emit("sl_bulb", (1.0, 0.86, 0.72), 3.0)
@@ -228,8 +228,6 @@ class Shop:
         for q in B_[1:]:
             o = MC.put("sl_blb", bl.data, None, e)
             o.location, o.visible_shadow = q, False
-        for q in B_:
-            pass
         me = lathe("sl_sck0", [(0.0125, 0), (0.0125, 0.020), (0.0001, 0.020)], m["sl_chrome"], e, (0, 0, 0), 16, False)
         me.matrix_local = tr((B_[0][0], RY1 - 0.040, B_[0][2])) @ rot(G2, 4, "X")
         for q in B_[1:]:
@@ -373,7 +371,6 @@ class Cape:
         #        u     z(front) z(back)  rx     front   back
         K = np.array(((0.00, 1.305, 1.305, 0.066, 0.064, 0.064), (0.06, 1.280, 1.282, 0.105, 0.088, 0.084), (0.14, 1.248, 1.250, 0.172, 0.122, 0.112), (0.24, 1.170, 1.170, 0.226, 0.176, 0.136), (0.36, 1.020, 1.030, 0.258, 0.232, 0.150),
                       (0.48, 0.865, 0.900, 0.280, 0.300, 0.150), (0.58, 0.780, 0.800, 0.292, 0.380, 0.148), (0.68, 0.732, 0.735, 0.296, 0.452, 0.148), (0.78, 0.660, 0.700, 0.292, 0.500, 0.148), (0.90, 0.540, 0.670, 0.288, 0.512, 0.148), (1.00, 0.440, 0.655, 0.290, 0.520, 0.148)))
-        q = [VI.K_PCHIP(K[:, 0], float(v), K[:, j + 1]) if False else 0 for v in (0,) for j in range(1)]
         g = lambda j: np.interp(u[:, 0], K[:, 0], K[:, j])[:, None]    # noqa: E731
         zf, zb, rx, yf, yb = (g(j) for j in range(1, 6))
         for w in (zf, zb, rx, yf, yb):                          # round the corners of the table
@@ -383,7 +380,7 @@ class Cape:
         fr = np.clip(-s, 0, 1) ** 0.8
         e = np.abs(c) ** 0.86 * np.sign(c)
         x = rx * e
-        y = np.where(s < 0, yf * s * np.abs(s) ** -0.12 if False else -yf * np.abs(s) ** 0.86, yb * np.abs(s) ** 0.86)
+        y = np.where(s < 0, -yf * np.abs(s) ** 0.86, yb * np.abs(s) ** 0.86)
         z = zb + (zf - zb) * fr
         d = np.clip((u - 0.16) / 0.84, 0, 1)                    # folds, deeper towards the hem
         w = 0.004 + 0.016 * d ** 1.4
@@ -459,6 +456,8 @@ class Boy:
         for i, lg in enumerate(p.g.legs):
             lg.location.z += (SEAT + self.up + z) / self.k
             lg.rotation_euler = (-kick, 0.0, out) if i == side else (0.0, 0.0, 0.0)
+        for q in list(p.sl) + list(p.cu):
+            q.set()
         self.c.set(bumps)
 
 
@@ -487,42 +486,45 @@ class Snek:
     def __init__(self, m, name="sl_sn"):
         self.nk = VI.Tube(name + "k", m["sl_snake"], 26, 14)
         e = self.e = H.empty(name)
-        self.jw = H.empty(name + "j", e, (0.0030, 0, -0.0010))
-        for par, up, key in ((e, 1, "sl_snake"), (self.jw, -1, "sl_belly")):
+        XH = -0.0050                                            # where the two halves of the head meet
+        self.up, self.jw = H.empty(name + "u", e, (XH, 0, 0)), H.empty(name + "j", e, (XH, 0, -0.0005))
+
+        def half(par, up, key, x0, wide, high, inset=0.0):
             rows = []
-            for i in range(17):
-                u = i / 16
-                x = -0.0065 + 0.0215 * u
-                w = 0.0062 * (S(PI * min(1, 0.22 + 0.60 * u)) ** 0.8) * (1 - 0.55 * max(0, u - 0.72) / 0.28 * u)
-                h = w * (0.78 if up > 0 else 0.42) * (1.0 - 0.30 * u)
-                if i == 16:
-                    w, h = 0.0010, 0.0006
-                rows.append([(x, w * C(a), up * h * S(a) if S(a) > 0 else -0.12 * up * h * abs(S(a))) for a in [2 * PI * j / 24 for j in range(24)]])
-            if par is self.jw:
-                rows = [[(p[0] - 0.0030, p[1] * 0.92, p[2]) for p in r] for r in rows]
-            D.loft(name + ("t" if up > 0 else "b"), rows, m[key], par, cap=True)
-        q = SA.BY_ball(name + "m", 0.0046, m["sl_mouth"], e, 18, 12)
-        q.scale, q.location = (1.25, 0.92, 0.26), (0.0035, 0, -0.0004)
+            for i in range(25):
+                u = i / 24
+                x = x0 + (0.0150 - inset - x0) * u
+                w = 0.0044 + 0.0024 * sm(u / 0.40) - 0.0012 * sm((u - 0.40) / 0.35)
+                h = high * (0.72 + 0.28 * sm(u / 0.35) - 0.36 * sm((u - 0.38) / 0.40))
+                q = math.sqrt(max(0.0, 1 - max(0.0, (u - 0.70) / 0.30) ** 2)) if i < 24 else 0.06      # a round nose
+                w, h = max(0.0006, (w * wide - inset) * q), h * (0.30 + 0.70 * q)
+                rows.append([(x - XH, w * C(a), up * h * max(0.0, S(a)) - up * 0.0001 * max(0.0, -S(a))) for a in [2 * PI * j / 28 for j in range(28)]])
+            return D.loft(name + ("t" if up > 0 else "b"), rows, m[key], par, cap=True)
+        half(self.up, 1, "sl_snake", -0.0085, 1.0, 0.0050), half(self.jw, -1, "sl_belly", XH, 0.95, 0.0026)
+        for par, up in ((self.up, -1), (self.jw, 1)):           # pink inside
+            half(par, up, "sl_mouth", XH + 0.0002, 0.95, 0.0005, 0.0008)
         self.ey, self.li = [], []
         for s in (-1, 1):
-            o = SA.BY_ball(name + "e", 0.00175, m["sl_black"], e, 16, 12)
-            o.location = (0.0058, s * 0.0043, 0.0026)
-            g = SA.BY_ball(name + "g", 0.00045, m["gn_spark"], e, 8, 6)
-            g.location = (0.0070, s * 0.0053, 0.0036)
-            l = SA.BY_ball(name + "l", 0.00195, m["sl_snake"], e, 16, 12)
-            l.location = (0.0058, s * 0.0043, 0.0026)
+            at = (0.0052 - XH, s * 0.0046, 0.0030)
+            o = SA.BY_ball(name + "e", 0.00185, m["sl_black"], self.up, 16, 12)
+            o.location = at
+            g = SA.BY_ball(name + "g", 0.00050, m["gn_spark"], self.up, 8, 6)
+            g.location = (at[0] + 0.0010, at[1] + s * 0.0011, at[2] + 0.0011)
+            l = SA.BY_ball(name + "l", 0.00205, m["sl_snake"], self.up, 16, 12)
+            l.location = at
+            c = E.tubes(name + "c", [[(at[0] + 0.0016 * C(q), at[1] + s * 0.00205 * C(0.35), at[2] - 0.0009 * S(q) + 0.0001) for q in np.linspace(0, PI, 9)]], 0.00030, m["sl_black"], self.up, 6)
             self.ey += [o, g]
-            self.li.append(l)
-        self.fa = E.tubes(name + "f", [[(0.0120, s * 0.0020, -0.0002), (0.0118, s * 0.0020, -0.0028)] for s in (-1, 1)], 0.00032, m["sl_white"], e, 6)
-        self.tg = H.empty(name + "to", self.jw, (0.0080, 0, 0.0006))
-        E.tubes(name + "to", [[(0, 0, 0), (0.0095, 0, 0.0004)], [(0.0095, 0, 0.0004), (0.0135, 0.0022, 0.0010)], [(0.0095, 0, 0.0004), (0.0135, -0.0022, 0.0010)]], 0.00038, m["sl_black"], self.tg, 6)
+            self.li += [l, c]
+        self.fa = E.tubes(name + "f", [[(0.0125 - XH, s * 0.0026, -0.0002), (0.0123 - XH, s * 0.0026, -0.0030)] for s in (-1, 1)], 0.00042, m["sl_white"], self.up, 6)
+        self.tg = H.empty(name + "to", self.jw, (0.0085 - XH, 0, 0.0009))
+        E.tubes(name + "to", [[(0, 0, 0), (0.0045, 0, 0.0012), (0.0085, 0, 0.0032)], [(0.0085, 0, 0.0032), (0.0112, 0.0018, 0.0058)], [(0.0085, 0, 0.0032), (0.0112, -0.0018, 0.0058)]], 0.00042, m["sl_black"], self.tg, 6)
         self.set()
 
     def set(self, P=None, M=None, jaw=0.0, lids=1.0, tongue=0.0, r=0.0054):
         """P: the line of its neck (world), M: the head at the end of it."""
         self.nk.set(P, (r, r, 0.9 * r, 0.82 * r)) if P is not None else self.nk.set()
         self.e.matrix_world = M if M is not None else FAR
-        self.jw.rotation_euler.y = 0.95 * jaw
+        self.jw.rotation_euler.y, self.up.rotation_euler.y = 0.62 * jaw, -0.42 * jaw
         for o in self.li:
             o.scale = (1, 1, 1) if lids < 0.5 else (0, 0, 0)
         self.fa.scale = (1, 1, 1) if jaw > 0.12 else (0, 0, 0)
@@ -818,13 +820,21 @@ class Hero:
 def pigeon_(m):
     """It looked in through the window on Tuesday. It looks to -Y; its feet at z = 0."""
     e = H.empty("sl_pig")
-    n = 40
-    ring = lambda c, rx, rz, tilt=0.0: [(c[0] + rx * C(a), c[1] + rz * S(a) * S(tilt), c[2] + rz * S(a) * C(tilt)) for a in [2 * PI * i / n for i in range(n)]]    # noqa: E731
-    rows = [ring((0, y, z), a, b, w) for y, z, a, b, w in ((0.150, 0.092, 0.004, 0.003, 0.2), (0.130, 0.095, 0.026, 0.018, 0.2), (0.090, 0.104, 0.050, 0.040, 0.15), (0.040, 0.116, 0.064, 0.056, 0.1), (-0.010, 0.128, 0.066, 0.063, 0.0), (-0.050, 0.148, 0.056, 0.058, -0.5),
-                                                       (-0.066, 0.180, 0.040, 0.042, -1.0), (-0.066, 0.208, 0.029, 0.030, -1.35), (-0.066, 0.226, 0.026, 0.027, -1.45), (-0.068, 0.240, 0.0265, 0.028, -1.5), (-0.069, 0.254, 0.024, 0.026, -1.55), (-0.069, 0.265, 0.016, 0.018, -1.57), (-0.069, 0.270, 0.003, 0.003, -1.57))]
-    L = [D.loft("sl_pb", rows, m["sl_stone"], e, cap=True)]
-    q = SA.BY_ball("sl_ph", 0.029, m["sl_stone"], e, 28, 18)
-    q.location, q.scale = (0, -0.074, 0.248), (0.88, 1.08, 0.92)
+    parts = []                                                  # balls that melt into one bird
+    for at, r, tilt in (((0, 0.020, 0.118), (0.060, 0.098, 0.058), 0.16), ((0, -0.036, 0.138), (0.055, 0.056, 0.060), 0.6), ((0, -0.052, 0.172), (0.040, 0.040, 0.046), 0.2), ((0, -0.062, 0.204), (0.030, 0.029, 0.040), 0.1),
+                        ((0, -0.069, 0.240), (0.0265, 0.031, 0.0270), 0.0), ((0, 0.094, 0.106), (0.034, 0.066, 0.022), 0.14)):
+        q = SA.BY_ball("sl_pq", 1.0, m["sl_stone"], None, 36, 24)
+        q.matrix_world = tr(at) @ rot(tilt, 4, "X") @ Matrix.Diagonal((*r, 1))
+        parts.append(q)
+    me = MC.bake("sl_pbm", parts)
+    for q in parts:
+        bpy.data.objects.remove(q)
+    q = MC.put("sl_pb", me)
+    q.parent = e
+    x = q.modifiers.new("r", "REMESH")
+    x.mode, x.voxel_size, x.use_smooth_shade = "VOXEL", 0.0034, True
+    x = q.modifiers.new("s", "SMOOTH")
+    x.factor, x.iterations = 0.5, 9
     b = lathe("sl_pk", [(0.0001, 0.026), (0.0028, 0.020), (0.0062, 0.006), (0.0075, 0.0)], m["sl_stoned"], e, (0, 0, 0), 14, False)
     b.matrix_local = tr((0, -0.102, 0.243)) @ rot(G2 + 0.25, 4, "X")
     for s in (-1, 1):

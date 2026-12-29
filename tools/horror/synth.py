@@ -23310,11 +23310,309 @@ KEYSET117 = {k: (f, p) for k, f, p in (("tune117", tune117, 0.86), ("low117", lo
                                        ("lid117", lid117, 0.85), ("slam117", slam117, 0.94), ("sky117", sky117, 0.92), ("hand117", hand117, 0.88), ("hope117", hope117, 0.86))}
 
 
+# ---------------------------------------------------------------- EP118: you can look at our hairdresser, in the mirror
+BAR118 = 1.60                                                   # a slow lounge number on a radio nobody listens to: vibes, a bass, brushes
+TUNE118 = ((62, 65, 69, 72), (62, 65, 70, 74), (60, 64, 67, 71), (61, 64, 67, 70), (62, 65, 69, 76), (58, 62, 65, 70), (57, 61, 64, 69), (62, 65, 69, 74), (65, 69, 72, 77), (63, 67, 70, 74), (61, 64, 69, 73), (62, 65, 69, 74))
+LEAD118 = (81, 80, 79, 77, 76, 77, 73, 74, 81, 82, 79, 77)
+BASS118 = (38, 34, 36, 33, 38, 34, 33, 38, 41, 39, 33, 38)
+
+
+def tune118(secs=20.4):
+    """Twelve bars of 1.6 s from 0.02."""
+    n = int(SR * secs)
+    x = np.zeros(n + 5 * SR)
+    for i, (m, hi, lo) in enumerate(zip(TUNE118, LEAD118, BASS118)):
+        at = 0.02 + BAR118 * i
+        for j, k in enumerate(m):
+            put(x, _vibe98(k, 2.4, 0.40 - 0.03 * j, 37000 + 6 * i + j), at + 0.60 + 0.012 * j, 0.24)
+        put(x, _vibe98(hi, 2.2, 0.75, 37100 + i), at, 0.26), put(x, _vibe98(hi - (1 if i % 2 else 2), 1.6, 0.5, 37120 + i), at + 1.20, 0.18)
+        put(x, _pluck98(lo, 1.4, 0.95, 37140 + i), at, 0.40), put(x, _pluck98(lo + 7, 0.8, 0.55, 37160 + i), at + 1.00, 0.30)
+        for k in range(4):
+            put(x, _brush90(37200 + 8 * i + k, 0.55 if k % 2 else 0.35, k % 2 == 0), at + 0.4 * k, 0.16)
+    return room(band(x, 45, 8600)[:n], 1.2, 3600, 0.22, 37300)[:n]
+
+
+def low118(secs=15.4):
+    """Four bars of 3.8 s: the same shop, and nobody says that something is wrong. Bowed vibes, a bass, one dry click."""
+    n = int(SR * secs)
+    x = np.zeros(n + 5 * SR)
+    r = np.random.default_rng(37310)
+    for i, (a, c) in enumerate(((26, (50, 56, 62)), (25, (49, 56, 61)), (24, (48, 54, 60)), (25, (49, 55, 58)))):
+        at = 0.02 + 3.8 * i
+        put(x, _bow91(a + 12, 3.7, 0.9, 37320 + i, 0.6), at, 0.36), put(x, _pluck98(a + 12, 2.4, 0.7, 37330 + i), at, 0.34)
+        for j, k in enumerate(c):
+            put(x, _glass79(k + 12, 3.2, 0.30, 37340 + 4 * i + j), at + 0.25 + 0.05 * j, 0.10), put(x, _bow91(k + 12, 3.0, 0.28, 37360 + 4 * i + j, 1.2), at + 0.4, 0.06)
+        put(x, _wood(r, 0.5, 1.9, 0.2), at + 1.9, 0.08), put(x, _wood(r, 0.35, 1.7, 0.2), at + 2.05, 0.08)
+    return room(band(x, 30, 6000)[:n], 2.0, 2400, 0.34, 37380)[:n]
+
+
+def room118(secs=12.0):
+    """The shop: warm air from a hood, a fly's worth of neon, a tap that is not quite shut. A loop."""
+    n = int(SR * secs) + int(0.6 * SR)
+    t = np.arange(n) / SR
+
+    def one(r):
+        x = 0.34 * band(r.normal(size=n), 110, 620) + 0.05 * band(r.normal(size=n), 1200, 4200)
+        x += 0.020 * sum(a * np.sin(2 * PI * 120 * k * t + r.uniform(0, 6)) for k, a in ((1, 0.8), (2, 1.0), (3, 0.3), (4, 0.25)))
+        for k in range(4):
+            put(x, _drop(int(r.integers(1 << 30)), r.uniform(700, 900), 0.6), 1.2 + 2.7 * k + r.uniform(0, 0.5), 0.10)
+        return x
+    return _far110(secs, one, (37390, 37391))
+
+
+def street118(secs=12.0):
+    """A small town on a Saturday: sparrows, one car, a flag line that ticks. A loop."""
+    n = int(SR * secs) + int(0.6 * SR)
+    t = np.arange(n) / SR
+
+    def one(r):
+        x = 0.55 * band(r.normal(size=n), 80, 460) * _gust(r, n, 0.4) + 0.9 * _sparrows(r, n, 9, 1.0)
+        c = np.exp(-((t - r.uniform(4, 8)) / 1.3) ** 2)
+        x += 0.8 * band(r.normal(size=n), 120, 900) * c
+        for k in range(5):
+            put(x, _iron(r, 0.10, 0.4, 1.9), r.uniform(0, secs - 1), 0.12)
+        return x
+    return _far110(secs, one, (37400, 37401))
+
+
+def bell118(secs=2.6):
+    """The bell over the shop door (0.05), and the door behind it."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37410)
+    x = np.zeros(n + SR)
+    for k, (at, g) in enumerate(((0.05, 1.0), (0.21, 0.55), (0.34, 0.7), (0.55, 0.35), (0.80, 0.2))):
+        put(x, _bell(37411 + k, 1760, 1.6, 0.7), at, 0.34 * g)
+    put(x, _hinge(r, 0.7, 260, 340, 0.4), 0.02, 0.35), put(x, _wood(r, 1.0, 0.7), 1.25, 1.1)
+    return room(x[:n], 0.7, 5200, 0.18, 37420)[:n]
+
+
+def snip118(secs=2.0):
+    """Four snips and a look (first at 0.05)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37430)
+    x = np.zeros(n + SR)
+    for at in (0.05, 0.38, 0.71, 1.20):
+        put(x, _hiss98(r, 0.11, 3200, 11000, 0.05), at, 0.9), put(x, modes([(3150, 1.0, 60), (5200, 0.8, 80), (7400, 0.4, 95)], 0.12, 1.0, 0.4, int(r.integers(1 << 30))), at + 0.09, 0.55)
+        put(x, modes([(2700, 0.8, 70), (4300, 0.5, 80)], 0.10, 1.0, 0.3, int(r.integers(1 << 30))), at + 0.21, 0.25)
+    return room(x[:n], 0.6, 7000, 0.15, 37440)[:n]
+
+
+def comb118(secs=2.4):
+    """A comb through dry hair, three times."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37450)
+    x = np.zeros(n + SR)
+    for at, d in ((0.05, 0.50), (0.80, 0.55), (1.60, 0.60)):
+        m = int(d * SR)
+        v = np.arange(m) / m
+        put(x, band(r.normal(size=m), 1500, 6800) * np.sin(PI * v) ** 0.7 * (0.55 + 0.45 * np.sin(2 * PI * 95 * v * d)), at, 0.8)
+    return room(x[:n], 0.6, 5200, 0.14, 37460)[:n]
+
+
+def spin118(secs=6.0):
+    """A chair that turns and turns: one squeak each time around (every 1.2 s), air, a child's shoe that ticks the frame. A loop."""
+    n = int(SR * secs)
+    out = []
+    for i in range(2):
+        r = np.random.default_rng(37470 + i)
+        x = np.zeros(n + SR)
+        for k in range(5):
+            put(x, _hinge(r, 0.34, 880, 1240, 0.8), 1.2 * k + 0.10, 0.55), put(x, _creak(r, 0.25, 330), 1.2 * k + 0.55, 0.30)
+            m = int(1.0 * SR)
+            v = np.arange(m) / m
+            put(x, band(r.normal(size=m), 260, 1300) * np.sin(PI * v) ** 2, 1.2 * k + 0.1, 0.55)
+        x[:SR] += x[n:n + SR]
+        out.append(x[:n])
+    return np.stack(out, 1)
+
+
+def whirl118(secs=3.2):
+    """The same chair after a kick (0.06): much faster, and slower again."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37480)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    put(x, _thud(r, 1.0, 0.4), 0.06, 3.5), put(x, _iron(r, 0.8, 0.5, 0.8), 0.06, 0.7)
+    x[:n] += _whirr112(r, secs, 420, 150, 0.55) * np.minimum(1, np.maximum(0, t - 0.06) / 0.08) * np.clip((secs - t) / 0.8, 0, 1)
+    at, d = 0.15, 0.30
+    while at < secs - 0.4:
+        m = int(0.26 * SR)
+        v = np.arange(m) / m
+        put(x, band(r.normal(size=m), 300, 1700) * np.sin(PI * v) ** 2, at, 1.0), put(x, _hinge(r, 0.16, 980, 1400, 0.7), at + 0.05, 0.35)
+        at, d = at + d, d * 1.10
+    return room(x[:n], 0.7, 5200, 0.16, 37490)[:n]
+
+
+def yawn118(secs=2.2):
+    """Something the size of a thumb yawns: up, wide, and a click when the mouth shuts at 1.25."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37500)
+    x = np.zeros(n + SR)
+    put(x, _cry88(1.10, 620, 1040, 560, 37501, 0.9), 0.10, 0.42), put(x, _hiss98(r, 1.0, 3000, 9500, 0.45), 0.16, 0.45)
+    put(x, modes([(1900, 1.0, 60), (3100, 0.5, 80)], 0.1, 1.0, 0.4, 37502), 1.25, 0.35), put(x, _hiss98(r, 0.35, 4200, 11000, 0.06), 1.42, 0.35)
+    return room(x[:n], 0.7, 7000, 0.18, 37503)[:n]
+
+
+def slither118(secs=1.8):
+    """One of them turns over in its sleep."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37510)
+    x = np.zeros(n + SR)
+    put(x, _silk102(r, 1.3, 1500, 7200, 1.0), 0.05, 1.0), put(x, _hiss98(r, 0.5, 4200, 11000, 0.2), 0.75, 0.4)
+    for _ in range(26):
+        put(x, modes([(r.uniform(1800, 3600), 1.0, 110)], 0.05, 1.0, 0.3, int(r.integers(1 << 30))), 0.1 + 1.1 * r.random(), 0.06)
+    return room(x[:n], 0.6, 7000, 0.16, 37511)[:n]
+
+
+def water118(secs=5.0):
+    """The hose over the basin, warm and close."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37520)
+    t = np.arange(n) / SR
+    x = _pour(r, secs, np.minimum(1, t / 0.25) * np.clip((secs - t) / 0.5, 0, 1)) * 0.7 + 0.30 * band(r.normal(size=n), 1800, 9000) * np.minimum(1, t / 0.2) * np.clip((secs - t) / 0.4, 0, 1)
+    return room(x, 0.8, 5200, 0.18, 37521)[:n]
+
+
+def fog118(secs=2.6):
+    """Steam takes a mirror: a long breath, and glass that goes blind."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37530)
+    t = np.arange(n) / SR
+    x = band(r.normal(size=n), 600, 5200) * np.sin(PI * np.clip(t / secs, 0, 1)) ** 1.6 * 0.7
+    for j, k in enumerate((86, 91, 85)):
+        put(x, _glass79(k, 1.6, 0.5, 37531 + j)[: n - int(0.6 * SR)], 0.35 + 0.18 * j, 0.10)
+    return room(x[:n], 1.4, 6000, 0.30, 37540)[:n]
+
+
+def off118(secs=2.4):
+    """She takes them off: two hinges, a small click at 0.45, and the room holds its breath."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37550)
+    x = np.zeros(n + SR)
+    put(x, _hiss98(r, 0.30, 2600, 9000, 0.12), 0.10, 0.35), put(x, modes([(2300, 1.0, 55), (3700, 0.7, 70), (5900, 0.3, 90)], 0.15, 1.0, 0.4, 37551), 0.45, 0.7), put(x, modes([(2100, 1.0, 60), (3500, 0.6, 75)], 0.15, 1.0, 0.4, 37552), 0.72, 0.5)
+    put(x, _bow91(37, 1.6, 0.8, 37553, 0.7)[:int(1.6 * SR)], 0.60, 0.35), put(x, _glass79(97, 1.5, 0.35, 37554), 0.70, 0.12)
+    return room(x[:n], 1.6, 5200, 0.30, 37555)[:n]
+
+
+def cape118(secs=2.6):
+    """Two hands under nylon that cannot find the way out."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37560)
+    x = np.zeros(n + SR)
+    for at in (0.05, 0.32, 0.60, 1.02, 1.30, 1.74, 2.05):
+        put(x, _silk102(r, 0.30, 1100, 8200, 1.0), at, 0.9), put(x, _flap(r, 0.4, 0.2), at + 0.05, 0.4)
+    return room(x[:n], 0.5, 6000, 0.12, 37561)[:n]
+
+
+def on118(secs=2.4):
+    """She puts them back on, very slowly: the click is at 1.30."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37570)
+    x = np.zeros(n + SR)
+    put(x, modes([(2100, 1.0, 60), (3500, 0.6, 75)], 0.15, 1.0, 0.4, 37571), 0.20, 0.35), put(x, _hiss98(r, 0.9, 2600, 9000, 0.6), 0.35, 0.28)
+    put(x, modes([(2300, 1.0, 45), (3700, 0.8, 60), (5900, 0.4, 80)], 0.2, 1.0, 0.4, 37572), 1.30, 0.8), put(x, _vibe98(74, 1.0, 0.6, 37573), 1.32, 0.20), put(x, _vibe98(69, 1.0, 0.5, 37574), 1.32, 0.16)
+    return room(x[:n], 1.0, 5200, 0.22, 37575)[:n]
+
+
+def stone118(secs=3.2):
+    """What is made of stone: a grinding that stops, and a room after it (the stop is at 1.10)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37580)
+    t = np.arange(n) / SR
+    x = np.zeros(n + SR)
+    e = np.interp(t, (0, 0.2, 0.9, 1.10, 1.12), (0, 0.7, 1.0, 1.0, 0.0))
+    x[:n] += (1.5 * band(r.normal(size=n), 90, 700) * (0.5 + 0.5 * np.abs(np.sin(2 * PI * 19 * t + 3 * np.sin(5 * t)))) + 0.5 * band(r.normal(size=n), 900, 3800) * np.abs(np.sin(2 * PI * 31 * t))) * e
+    put(x, _wood(r, 1.0, 0.45, 0.5), 1.10, 2.6), put(x, _thud(r, 1.0, 0.6), 1.10, 4.0)
+    return room(x[:n], 1.8, 3000, 0.34, 37581)[:n]
+
+
+def tap118(secs=1.4):
+    """A knuckle on a pigeon: it is stone (0.05, 0.27)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37590)
+    x = np.zeros(n + SR)
+    for at, g in ((0.05, 1.0), (0.27, 0.8)):
+        put(x, modes([(1240, 1.0, 60), (2310, 0.8, 75), (3900, 0.5, 95), (610, 0.4, 50)], 0.2, 1.0, 0.5, int(r.integers(1 << 30))), at, g)
+    return room(x[:n], 0.8, 5200, 0.2, 37591)[:n]
+
+
+def glint118(secs=2.0):
+    """A hand mirror finds the light (0.05)."""
+    n = int(SR * secs)
+    x = np.zeros(n + SR)
+    for j, k in enumerate((86, 93, 98)):
+        put(x, _glass79(k, 1.6, 0.6, 37600 + j), 0.05 + 0.07 * j, 0.30)
+    return room(x[:n], 1.6, 8000, 0.32, 37610)[:n]
+
+
+def wave118(secs=2.4):
+    """They all wave: twenty-one tails, like very small maracas."""
+    n = int(SR * secs)
+    out = []
+    for i in range(2):
+        r = np.random.default_rng(37620 + i)
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for _ in range(9):
+            f = r.uniform(3.4, 4.6)
+            x += band(r.normal(size=n), 4200, 11000) * np.maximum(0, np.sin(2 * PI * f * t + r.uniform(0, 6))) ** 6 * r.uniform(0.4, 1)
+        e = np.minimum(1, t / 0.3) * np.clip((secs - t) / 0.6, 0, 1)
+        for k, m in enumerate((74, 77, 81)):
+            put(x, _vibe98(m, 1.2, 0.8, 37630 + k)[: n - int((0.1 + 0.14 * k) * SR) - 10], 0.1 + 0.14 * k, 0.9)
+        out.append(x * e)
+    return np.stack(out, 1)
+
+
+def sword118(secs=2.2):
+    """Stone, held up in the air for a very long time; it still remembers how it rang (0.04)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37640)
+    x = np.zeros(n + SR)
+    put(x, modes([(1510, 1.0, 3.0), (2430, 0.7, 4.2), (3890, 0.5, 6.0), (5630, 0.25, 9.0)], 2.0, 1.0, 0.4, 37641), 0.04, 0.5), put(x, _hiss98(r, 0.5, 2600, 9000, 0.02), 0.03, 0.4)
+    return room(x[:n], 1.2, 6000, 0.25, 37642)[:n]
+
+
+def shield118(secs=1.8):
+    """And the shield (0.04)."""
+    n = int(SR * secs)
+    r = np.random.default_rng(37650)
+    x = np.zeros(n + SR)
+    put(x, modes([(196, 1.0, 5), (331, 0.9, 6), (587, 0.8, 8), (1010, 0.5, 11), (1730, 0.3, 16)], 1.6, 1.0, 0.4, 37651), 0.04, 0.8), put(x, _thud(r, 0.7, 0.4), 0.04, 2.0)
+    return room(x[:n], 1.0, 5000, 0.22, 37652)[:n]
+
+
+def hair118(secs=2.4):
+    """The worst haircut: a bassoon has seen it too (0.05)."""
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for at, k, d, g in ((0.05, 50, 0.20, 0.8), (0.32, 49, 0.20, 0.75), (0.59, 48, 0.20, 0.7), (0.86, 43, 0.85, 0.95)):
+        put(x, _basson97(k, d, g, 37660 + k), at, 0.6)
+    return room(x[:n], 0.8, 4200, 0.18, 37670)[:n]
+
+
+def wrong118(secs=3.6):
+    """He held it the wrong way around: the light runs over the mirror (0.05), and there we are; she waves from behind us at 1.30."""
+    n = int(SR * secs)
+    x = np.zeros(n + 2 * SR)
+    for j, k in enumerate((62, 69, 74, 81)):
+        put(x, _glass79(k + 12, 2.2, 0.6, 37680 + j), 0.05 + 0.10 * j, 0.22)
+    for j, k in enumerate((50, 57, 62, 65, 69, 76)):
+        put(x, _vibe98(k, 2.2, 0.9, 37690 + j), 1.30 + 0.05 * j, 0.24)
+    put(x, _pluck98(38, 2.2, 1.0, 37699), 1.30, 0.5)
+    return room(x[:n], 1.8, 6000, 0.30, 37700)[:n]
+
+
+SALONSET118 = {k: (f, p) for k, f, p in (
+    ("tune118", tune118, 0.86), ("low118", low118, 0.86), ("room118", room118, 0.70), ("street118", street118, 0.70), ("bell118", bell118, 0.85), ("snip118", snip118, 0.80), ("comb118", comb118, 0.80), ("spin118", spin118, 0.85),
+    ("whirl118", whirl118, 0.90), ("yawn118", yawn118, 0.80), ("slither118", slither118, 0.80), ("water118", water118, 0.80), ("fog118", fog118, 0.80), ("off118", off118, 0.85), ("cape118", cape118, 0.80), ("on118", on118, 0.85),
+    ("stone118", stone118, 0.90), ("tap118", tap118, 0.85), ("glint118", glint118, 0.80), ("wave118", wave118, 0.80), ("sword118", sword118, 0.85), ("shield118", shield118, 0.88), ("hair118", hair118, 0.85), ("wrong118", wrong118, 0.86))}
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:]:                                            # only these
         for q in sys.argv[1:]:
-            fn, pk = {**KEYSET117, **CRUMBSET116, **WISHSET115, **GOOSESET114, **BRIDGESET113, **SHOESET112, **SIZESET111, **NOSET110, **WOOLSET109, **HEARTSET108, **CROOKSET107, **GOODSET106, **SODSET105, **MOUSESET104, **PICTURESET103, **GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
+            fn, pk = {**SALONSET118, **KEYSET117, **CRUMBSET116, **WISHSET115, **GOOSESET114, **BRIDGESET113, **SHOESET112, **SIZESET111, **NOSET110, **WOOLSET109, **HEARTSET108, **CROOKSET107, **GOODSET106, **SODSET105, **MOUSESET104, **PICTURESET103, **GAMPSET102, **GAMESET101, **PLATESET100, **AFTERSET99, **NOROOMSET98, **BEANSET97, **RIMESET96, **SOAPSET95, **CABINSET94, **BELLSET93, **DRUMSET92, **SKOGSET, **CLAWSET, **DOORSET, **DOGSET, **BEARSET, **COATSET, **DIVSET, **MUNROSET, **SALTSET, **CUPSET, **CARRETASET, **VITRINESET, **FUENTESET, **EAVESET, **ROOSTSET, **MIRADORSET, **TAMBOSET, **SQUALLSET, **GAZERSET, **SCHOOLSET, **WADISET, **BANYASET, **WITTESET, **MARCHESET, **PUNSOSET, **GOTTSET, **KNOLLSET, **PAMPASET, **GOGAESET, **BASSOSET, **VARDESET, **BOTOSET, **KARASET, **WAXSET, **HUNTSET, **QUEENSET, **KRATTSET, **COALSET, **LIMESET, **SOOTSET, **VANITYSET, **UTESET, **KOISET, **MERESET, **BAYOUSET, **HAMELNSET, **CADEJOSET, **RIBBONSET, **CANOESET, **PHONESET, **CRYSET, **HOTELSET, **PAPERSET, **HOOKSET, **BRICKSET, **LIFTSET, **RAILSET, **ROADSET, **SEASET, **RINGSET, **MASKSET, **MINESET, **METROSET}[q]
             save(q, fn(), pk)
         sys.exit()
     for q, (fn, pk) in ROADSET.items():
