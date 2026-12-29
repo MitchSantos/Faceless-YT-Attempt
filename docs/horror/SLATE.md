@@ -1662,3 +1662,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** in his mirror stand my brother and I, and behind us somebody waves; and she is only ever seen in the mirror, which is the first sentence.
 - **Colour rule:** YELLOW belongs to what lives in her curlers, and to her eyes. The shop is powder pink, mint, cream and chrome.
 - **Comment question:** Would you have looked?
+
+## 119 My Echo Shouted HELP. I Hadn't Said That Yet (story card, decision)
+
+- **Folklore:** Echo, the mountain nymph of Greek myth who can never speak first: in Ovid's telling she can only give back the last words somebody else has said, and in the end her body fades and nothing but her voice is left among the rocks. In Old Norse the word for an echo is dvergmál, "the talk of the dwarfs", from the belief that dwarfs live in the rocks and answer. Sources: https://en.wikipedia.org/wiki/Echo_(mythology), https://theoi.com/Nymphe/NympheEkho.html, https://www.nationalgallery.org.uk/paintings/glossary/echo-and-narcissus, https://oldnorsedictionary.com/word/berg-mal, https://oldnorsedictionary.com/word/dvergr. (Read as search summaries only, the pages themselves could not be opened from here.)
+- **Ours:** an echo that comes before the shout, a second early at first and a whole day early in the end, the watch, the notebook, the old bridge, and a sister who comes running because she heard a call for help that nobody had made yet.
+- **Handled with care:** nothing about Narcissus and nothing of the punishment that took Echo's voice away; she is a mouth in a mountain and is never blamed. No country, no accents, no costume.
+- **No gore:** nobody falls and nobody is hurt. Two boards break, one of us hangs in the hole by the jacket, the other by a swimming ring, and the tape is taken back by the rewind.
+- **Hook:** "Help! ... That was my echo. I hadn't said that yet."
+- **Choice 1:** NEVER SAY IT (wrong: a scarf round the mouth, twice, and ten minutes later help is really needed) / ASK IT WHERE (right: you can't ask an echo a question, but you can promise what you are going to shout).
+- **Choice 2:** HELP! THE OLD BRIDGE! (wrong: "that was exactly what she'd heard") / I'M FINE! GO HOME! (right: so that is what the mountain has already said, ten minutes ago).
+- **Fair clues:** the echo only ever says what I am going to shout, the sister hears it at the house just as I do, and she is the only reason why anybody would need help at the old bridge.
+- **The turn:** "She'd heard me, calling for help, from the old bridge. So she came running, to save me. Right onto the old bridge."
+- **The end:** "So nobody ever called for help. But I heard it." The echo is a whole day early now, and last night it whispered: "Who's there?" I haven't said that yet. Behind me, the back door opens.
+- **The loop:** the last picture goes back into the first "Help!".
+- **Colour rule:** LILAC belongs only to the echo, to the rings in which it travels.
+- **Comment question:** What would your echo say tomorrow?

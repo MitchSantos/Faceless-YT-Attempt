@@ -208,9 +208,9 @@ def mats():
     n, g = D.mat, Q.gloss
     m["al_land"], m["_summer"], m["_winter"] = _alp("al_land")
     m["al_blade"] = DR.GT._attr("al_blade", 0.80, 0.10, "tone") if hasattr(DR, "GT") else GT._attr("al_blade", 0.80, 0.10, "tone")
-    m["al_rock"] = GT.snowy(n("al_rock", (0.400, 0.390, 0.375), 0.95, (0.200, 0.200, 0.205), 1.1, 0.8), 0.40, 0.70)
-    m["al_cliff"] = n("al_cliff", (0.370, 0.360, 0.345), 0.95, (0.150, 0.152, 0.160), 0.75, 0.9)
-    m["al_stone"] = GT.snowy(n("al_stone", (0.440, 0.430, 0.410), 0.92, (0.270, 0.268, 0.262), 3.2, 0.5), 0.60, 0.90)
+    m["al_rock"] = GT.snowy(n("al_rock", (0.250, 0.243, 0.235), 0.95, (0.120, 0.120, 0.126), 1.1, 0.8), 0.40, 0.70)
+    m["al_cliff"] = n("al_cliff", (0.225, 0.218, 0.210), 0.95, (0.085, 0.087, 0.095), 0.75, 0.9)
+    m["al_stone"] = GT.snowy(n("al_stone", (0.270, 0.262, 0.248), 0.92, (0.130, 0.130, 0.128), 3.2, 0.6), 0.60, 0.90)
     m["al_fir"] = GT.snowy(n("al_fir", (0.046, 0.088, 0.050), 1.0, (0.024, 0.052, 0.034), 5, 0.4), 0.12, 0.60)
     m["al_hole"] = n("al_hole", (0.006, 0.006, 0.008), 1.0)
     for k in ("al_rock", "al_cliff", "al_fir"):
@@ -339,8 +339,6 @@ class Land:
         rk = np.clip((s - 0.72) / 0.9, 0, 1) + 0.55 * sm((Z - 55) / 60) + 0.25 * (n - 0.5) * (Y > 120)
         sn = 0.95 * sm((Z - 62 + 34 * (n - 0.5)) / 60) - 0.62 * np.clip((s - 0.95) / 0.8, 0, 1) - 0.1
         sn = np.where(Y < 120, -0.15 - 0.8 * np.clip((s - 0.9) / 0.6, 0, 1), sn)
-        for x, y, r in ((-6.5, -9.5, 2.1), (47.0, 2.5, 1.7), (12.5, -15.0, 2.4), (90.0, -29.0, 2.0), (78.5, 1.0, 1.5)):      # the last of the winter
-            sn = np.maximum(sn, 0.98 * np.exp(-(np.hypot(X - x, (Y - y) * 1.6) / r) ** 4))
         pt = np.exp(-(off_path(X, Y) / 0.40) ** 4) * (Y < 60)
         pt = np.maximum(pt, 0.8 * np.exp(-(np.hypot(X, Y) / 1.75) ** 8))
         return SA.gridfast(name, X, Y, Z, self.m["al_land"], dict(sn=np.clip(sn, -1, 1).astype(np.float32), rk=np.clip(rk, 0, 1).astype(np.float32), pt=pt.astype(np.float32)))
@@ -541,7 +539,7 @@ class OldBridge:
         q = rot(a, 3, "X") @ V3((0, y, lift))
         return V3((BX + x, BY + 0.55 * S(a) + q.y, BZ_ + 0.02 + float(self._z(x)) + q.z))
 
-    def set(self, t=0.0, swing=0.03, load=(), hole=None, bounce=0.0, on=True):
+    def set(self, t=0.0, swing=0.03, load=(), hole=None, bounce=0.0, on=True, gap=0.12):
         if on != self.on:
             self.on = on
             show(self.obs, on)
@@ -550,7 +548,7 @@ class OldBridge:
             return
         Ms = []
         for x, (a, b, c) in zip(self.xs, self.jit):
-            if hole is not None and abs(x - hole) < 0.25:
+            if hole is not None and abs(x - hole) < gap:
                 continue
             d = 0.05
             sl = math.atan2(float(self._z(x + d) - self._z(x - d)), 2 * d)
@@ -574,10 +572,10 @@ class OldBridge:
             L.append([tuple(a.lerp(b, u)) for u in (0, 0.33, 0.67, 1)]), ref.append((1, 0, 0))
         self.st.set(np.array(L), np.array(ref, float))
         for q, s, k in self.br:
-            if hole is None:
+            if hole is None or (k and gap < 0.2):
                 q.matrix_world = FAR
                 continue
-            x = hole + (-0.115 if k else 0.105)
+            x = hole + (0.0 if gap < 0.2 else -0.115 if k else 0.105)
             p = self.at(x, s * 0.40, 0.0)
             q.matrix_world = tr(p) @ rot(G2 * 0 + (PI if s > 0 else 0.0), 4, "Z") @ rot(-(1.12 + 0.12 * k) - G2 + G2 * 0, 4, "X") @ rot(0.0, 4, "Y")
 
@@ -661,8 +659,8 @@ def me_(m):
              D.loft("me119_se", [[(0.046 + 0.036 * C(a) + 0.006 * S(3 * u), -0.140 - 0.058 * min(1, 2.2 * u) + 0.012 * S(a), 1.285 - 0.34 * u) for a in [2 * PI * i / 20 for i in range(20)]] for u in np.linspace(0, 1, 14)], m["al_cream"], p.g.root, cap=True)]
     p.sc1 = []
     hd = p.h.head
-    for j, (z, r, dz) in enumerate(((-0.030, 1.00, 0.010), (-0.062, 0.99, -0.012), (-0.094, 0.90, 0.006))):
-        P = [(0.0835 * r * C(a), (0.098 if S(a) < 0 else 0.092) * r * S(a) - 0.004 * r, z + dz * C(a + 0.4 * j)) for a in np.linspace(0, 2 * PI, n)]
+    for j, (z, r, dz) in enumerate(((-0.030, 1.00, 0.008), (-0.061, 0.985, 0.005), (-0.092, 0.90, 0.007))):
+        P = [(0.0835 * r * C(a), (0.098 if S(a) < 0 else 0.092) * r * S(a) - 0.004 * r, z + dz * C(a + 0.15 * j)) for a in np.linspace(0, 2 * PI, n)]
         q = E.tubes("me119_sm", [P], 0.0185, m["al_cream"], hd, 14)
         p.sc1.append(q)
     q = D.loft("me119_sk", [[(-0.052 - 0.030 * u + 0.030 * C(a), 0.098 + 0.030 * u + 0.012 * S(a), -0.045 - 0.20 * u) for a in [2 * PI * i / 20 for i in range(20)]] for u in np.linspace(0, 1, 12)], m["al_cream"], hd, cap=True)

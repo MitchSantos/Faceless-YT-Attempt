@@ -1927,6 +1927,29 @@ def clover(a):
     return grain(vignette(a + np.array([0.012, 0.010, 0.020]), 0.24), 0.021, 9)
 
 
+def jodel(a):
+    """EP119: myecho. High mountains on a clear cold day, grey rock, bleached wood, and lilac for nothing but the echo."""
+    hot = np.clip(a - 0.72, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.10 * glow * np.array([1.02, 0.99, 0.96])
+    a = np.clip(a, 0, None) ** 0.94
+    lum = a.mean(2, keepdims=True)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:]
+    lil = np.clip((np.minimum(r, b) - 1.12 * g - 0.015) * 7, 0, 1)
+    a = lum + (a - lum) * (0.98 + 0.34 * lil)
+    m = np.clip((lum - 0.06) * 1.6, 0, 1)
+    tone = np.array([0.955, 0.998, 1.045]) * (1 - m) + np.array([1.028, 1.000, 0.965]) * m
+    a = a * (tone * (1 - lil) + np.array([1.05, 0.90, 1.12]) * lil)
+    a = np.clip(a, 0, None)
+    a = a - 0.36 * np.clip(a - 0.76, 0, 1)
+    a = a + 0.30 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.012, 0.014, 0.018]), 0.24), 0.018, 9)
+
+
 def pomade(a):
     """EP118: curlers. A hairdresser's shop in powder pink and chrome, a bright Saturday, and yellow for nothing but what lives in her curlers."""
     hot = np.clip(a - 0.66, 0, 1)
