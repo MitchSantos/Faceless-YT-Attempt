@@ -25,6 +25,7 @@ import gott as GT
 import gumnut as GN
 import hag as H
 import haricot as HC
+import machi as MA
 import marche as MC
 import murmur as MU
 import salar as SA
@@ -124,7 +125,7 @@ def _floor(name, moss, needles, dark):
 
 FEATH = dict(                                                   # back, crown, cheek, bib, belly, flank, wing, edge
     tit=((0.150, 0.150, 0.140), (0.020, 0.020, 0.024), (0.640, 0.610, 0.560), (0.022, 0.021, 0.024), (0.560, 0.510, 0.430), (0.420, 0.320, 0.210), (0.070, 0.072, 0.080), (0.420, 0.410, 0.390)),
-    white=((0.700, 0.700, 0.690), (0.740, 0.740, 0.730), (0.780, 0.780, 0.770), (0.740, 0.740, 0.730), (0.760, 0.755, 0.740), (0.720, 0.710, 0.690), (0.600, 0.605, 0.610), (0.780, 0.780, 0.780)),
+    white=((0.600, 0.600, 0.595), (0.630, 0.630, 0.625), (0.660, 0.660, 0.655), (0.630, 0.630, 0.625), (0.645, 0.640, 0.625), (0.600, 0.590, 0.570), (0.470, 0.475, 0.480), (0.680, 0.680, 0.680)),
     wren=((0.200, 0.120, 0.070), (0.170, 0.100, 0.060), (0.420, 0.320, 0.220), (0.450, 0.360, 0.260), (0.420, 0.320, 0.215), (0.260, 0.160, 0.095), (0.120, 0.072, 0.044), (0.330, 0.220, 0.130)),
     nut=((0.150, 0.200, 0.250), (0.130, 0.180, 0.230), (0.600, 0.570, 0.520), (0.560, 0.520, 0.460), (0.500, 0.420, 0.320), (0.360, 0.240, 0.150), (0.080, 0.105, 0.135), (0.340, 0.390, 0.430)),
 )
@@ -133,14 +134,14 @@ FEATH = dict(                                                   # back, crown, c
 def mats():
     m = BE.mats()
     n, g = D.mat, Q.gloss
-    m["th_floor"] = _floor("th_floor", (0.052, 0.084, 0.040), (0.118, 0.076, 0.046), (0.016, 0.018, 0.014))
+    m["th_floor"] = _floor("th_floor", (0.060, 0.096, 0.044), (0.104, 0.086, 0.050), (0.018, 0.022, 0.015))
     m["th_lawn"] = _floor("th_lawn", (0.110, 0.170, 0.055), (0.150, 0.170, 0.070), (0.050, 0.075, 0.028))
     m["th_bark"] = SK.barkmat("th_bark", (0.128, 0.106, 0.092), (0.034, 0.028, 0.026), (0.050, 0.075, 0.034))
     m["th_mosst"] = n("th_mosst", (0.062, 0.092, 0.036), 0.96, (0.034, 0.048, 0.022), 14, 1.0)
     m["th_fern"], m["th_fir"] = n("th_fern", (0.062, 0.130, 0.056), 0.75, (0.040, 0.084, 0.036), 3, 0.2), n("th_fir", (0.026, 0.056, 0.036), 0.85, (0.014, 0.032, 0.022), 2, 0.3)
     m["th_rock"] = n("th_rock", (0.130, 0.140, 0.140), 0.95, (0.054, 0.076, 0.044), 2.2, 0.8)
     m["th_twig"], m["th_twigl"] = n("th_twig", (0.150, 0.105, 0.070), 0.9, (0.080, 0.055, 0.038), 22, 0.7), n("th_twigl", (0.520, 0.380, 0.225), 0.8, (0.430, 0.300, 0.170), 30, 0.3)
-    m["th_crumb"] = n("th_crumb", (0.720, 0.520, 0.285), 0.95, (0.560, 0.350, 0.160), 46, 1.0)
+    m["th_crumb"] = n("th_crumb", (0.800, 0.640, 0.400), 0.95, (0.640, 0.450, 0.230), 46, 0.8)
     m["th_crust"] = n("th_crust", (0.420, 0.215, 0.080), 0.7, (0.300, 0.140, 0.052), 30, 0.4)
     m["th_card"], m["th_cardi"] = n("th_card", (0.440, 0.290, 0.165), 0.92, (0.390, 0.250, 0.140), 1.2, 0.12), n("th_cardi", (0.400, 0.258, 0.145), 0.95, (0.340, 0.214, 0.116), 0.9, 0.12)
     m["th_flute"] = n("th_flute", (0.520, 0.355, 0.210), 0.95, (0.440, 0.290, 0.165), 6, 0.2)
@@ -154,11 +155,12 @@ def mats():
         p.inputs["Roughness"].default_value, p.inputs["Specular IOR Level"].default_value = 0.32, 0.5
     m["th_ring"] = g(n("th_ring", SCAR, 0.3), 0.30, 0.5)
     m["th_ring"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (*SCAR, 1)
-    m["th_ring"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.22
+    m["th_ring"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.10
     m["th_ringi"] = BI._metal(n("th_ringi", (0.330, 0.012, 0.008), 0.4), 0.3)
     # birds
     m["th_beak"], m["th_beakd"] = g(n("th_beak", (0.050, 0.046, 0.048), 0.4, (0.030, 0.028, 0.030), 60, 0.12), 0.36, 0.45), n("th_beakd", (0.110, 0.036, 0.030), 0.6)
     m["th_leg"] = g(VD.stripes("th_leg", [(0.115, 0.096, 0.086), (0.150, 0.128, 0.114), (0.072, 0.058, 0.052)], 0.0125, "Z", 0.6, 0.0, on="Object"), 0.55, 0.35)
+    m["th_lid"] = n("th_lid", (0.150, 0.128, 0.118), 0.7, (0.110, 0.092, 0.084), 60, 0.3)
     m["th_eye"] = g(n("th_eye", (0.006, 0.005, 0.005), 0.05), 0.04, 0.8)
     m["th_spark"] = V.emit("th_spark", (1.0, 0.97, 0.90), 5.0)[0]
     m["th_down"], m["th_quill"] = GN.furmat("th_down", 0.10), GN.tonemat("th_quill", 0.72, 0.18)
@@ -206,13 +208,13 @@ def _down(m, pal, lite):
 
     def th(P, N):
         c = one(P) * CHEEK
-        c = GN.mix(c, one(P) * CROWN, sm((P[:, 2] - 0.030 - 0.10 * np.maximum(0.0, P[:, 1])) / 0.014))
+        c = GN.mix(c, one(P) * CROWN, sm((P[:, 2] - 0.034 - 0.006 * np.sin(91 * P[:, 0]) - 0.10 * np.maximum(0.0, P[:, 1])) / 0.024))
         return GN.mix(c, one(P) * BIB, sm((0.052 - np.abs(P[:, 0]) - 0.25 * (P[:, 2] + 0.03)) / 0.015) * sm((-P[:, 1] - 0.010) / 0.02) * sm((-0.020 - P[:, 2]) / 0.014))
     n1, n2, k = (9000, 5200, 1.9) if lite else (44000, 26000, 1.0)
     body = [((0, -0.045, 0.215), (0.140, 0.132, 0.142)), ((0, 0.050, 0.182), (0.140, 0.165, 0.128)), ((0, 0.170, 0.158), (0.076, 0.098, 0.062))]
     head = [((0, 0, 0), (0.104, 0.106, 0.098)), ((0, 0.052, -0.052), (0.098, 0.088, 0.088))]
     a = GN.pelt("th_dn", body, n1, m["th_down"], lambda P, N: 0.044, lambda P, N: z3(0, 1.0, -0.40), tb, 3, 0.20, 0.75, 0.0017 * k)
-    b = GN.pelt("th_dn", head, n2, m["th_down"], lambda P, N: np.where(P[:, 1] < -0.074, 0.013, 0.026), lambda P, N: z3(0, 1.0, -0.22), th, 4, 0.18, 0.75, 0.0012 * k)
+    b = GN.pelt("th_dn", head, n2, m["th_down"], lambda P, N: 0.026 - 0.009 * sm((-0.050 - P[:, 1]) / 0.035), lambda P, N: z3(0, 1.0, -0.22), th, 4, 0.18, 0.75, 0.0012 * k)
     _MESH[pal, lite] = (a, b)
     return a, b
 
@@ -254,7 +256,8 @@ def _vanes(m, pal):
     for r_, (y0, ln, nn, w, z_lo, z_hi) in enumerate(((-0.030, 0.115, 6, 0.0185, 0.168, 0.262), (-0.078, 0.095, 6, 0.0185, 0.172, 0.282))):
         for i in range(nn):
             z = z_lo + (z_hi - z_lo) * i / (nn - 1)
-            L.append(one([(side(y, z_) + 0.0170 + 0.0040 * r_ + 0.0010 * (i % 2), y, z_) for y, z_ in ((y0, z), (y0 + 0.5 * ln, z - 0.004), (y0 + ln, z - 0.012))], w, 0.55, 8, 7, (1, 0, 0.25)))
+            zc = 0.5 * (z_lo + z_hi) + 0.010                    # their roots lie closer together and under the down
+            L.append(one([(side(y, z_) + of + 0.0010 * (i % 2), y, z_) for y, z_, of in ((y0, zc + 0.62 * (z - zc), -0.010 + 0.010 * (1 - r_)), (y0 + 0.5 * ln, zc + 0.92 * (z - zc) - 0.004, 0.0120 + 0.0050 * r_), (y0 + ln, z - 0.012, 0.0165 + 0.0040 * r_))], w, 0.55, 10, 7, (1, 0, 0.25)))
     fold = put("th_wf", L)
     # the open wing: the shoulder at the origin, out along +X
     L = []
@@ -296,7 +299,7 @@ class Bird:
         fold, wide, tail = _vanes(m, pal)
         q = MC.put(name + "_dn", bod, None, b)
         q.matrix_local = o_
-        q = MC.put(name + "_tl", tail, None, b)
+        q = self.tl = MC.put(name + "_tl", tail, None, b)
         q.matrix_local = o_
         self.f, self.w = [], []
         for s in (1, -1):
@@ -322,21 +325,19 @@ class Bird:
             q.location, q.scale = (s * 0.0165, -0.018, 0.0125), (0.7, 1.7, 0.8)
         self.ld = []
         for s in (-1, 1):
-            r = H.empty(name + "_ey", h, (s * 0.0830, -0.050, 0.020))
+            r = H.empty(name + "_ey", h, (s * 0.0790, -0.049, 0.020))
             r.rotation_euler = (0, 0, s * 0.52)                 # +X out of the head
             SA.BY_ball(name + "_ey_", 0.0215, m["th_eye"], r, 28, 20)
             SA.BY_ball(name + "_eg", 0.0046, m["th_spark"], r, 12, 10).location = (s * 0.0165, -0.0085, 0.0100)
             SA.BY_ball(name + "_eg", 0.0021, m["th_spark"], r, 10, 8).location = (s * 0.0190, 0.0050, -0.0060)
-            q = SA.BY_ball(name + "_lr", 1.0, m["th_leg"], r, 24, 12)                # the bare rim round it
-            q.scale, q.location = (0.0080, 0.0262, 0.0262), (s * 0.0035, 0, 0)
             ld = H.empty(name + "_ld", r)
             pr = [(0.0001 + 0.0232 * S(a), 0.0232 * C(a)) for a in np.linspace(0.02, G2, 12)]
-            lathe(name + "_ld_", pr, m["th_leg"], ld, (0, 0, 0), 26, False).data.shade_smooth()
+            lathe(name + "_ld_", pr, m["th_lid"], ld, (0, 0, 0), 26, False).data.shade_smooth()
             self.ld.append((ld, s))
         self.leg = []
         for s in (-1, 1):
             r = H.empty(name + "_lg", e, (s * 0.052, 0.012, 0.0))
-            E.tubes(name + "_lgt", [[(0, 0.012, 0.125), (0, 0.004, 0.070), (0, -0.002, 0.006)]], 0.0078, m["th_leg"], r, 14)
+            E.tubes(name + "_lgt", [[(0, 0.012, 0.150), (0, 0.004, 0.076), (0, -0.002, 0.006)]], 0.0078, m["th_leg"], r, 14)
             for a in (-0.42, 0.0, 0.42, PI):
                 L_ = 0.082 if a != PI else 0.060
                 p = [(S(a) * L_ * u, -0.002 - C(a) * L_ * u, 0.0072 + 0.0050 * S(PI * u)) for u in (0, 0.25, 0.5, 0.75, 1.0)]
@@ -344,17 +345,18 @@ class Bird:
                 c = [(S(a) * (L_ + 0.022 * u), -0.002 - C(a) * (L_ + 0.022 * u), 0.0072 - 0.0060 * u * u + 0.005 * S(PI * u)) for u in (0, 0.35, 0.7, 1.0)]
                 D.loft(name + "_cl", [[(q[0] + C(t) * 0.0048 * (1 - 0.9 * i / 3), q[1], q[2] + S(t) * 0.0048 * (1 - 0.9 * i / 3)) for t in [2 * PI * j / 10 for j in range(10)]] if abs(S(a)) < 0.99 else [] for i, q in enumerate(c)], m["th_beak"], r)
             self.leg.append(r)
+        self.rg = SA.BY_ball(name + "_no", 1e-4, m["th_ink"], self.leg[1], 6, 4)
         if ring:
-            lathe(name + "_rg", [(0.0092, -0.0110), (0.0104, -0.0116), (0.0112, -0.0100), (0.0112, 0.0100), (0.0104, 0.0116), (0.0092, 0.0110)], m["th_ring"], self.leg[1], (0, 0.001, 0.045), 30, False)
+            self.rg = lathe(name + "_rg", [(0.0092, -0.0110), (0.0104, -0.0116), (0.0112, -0.0100), (0.0112, 0.0100), (0.0104, 0.0116), (0.0092, 0.0110)], m["th_ring"], self.leg[1], (0, 0.0015, 0.046), 30, False)
         self.obs = [o for o in fam(e) if o.type != "EMPTY"]
-        self.wo = None
+        self.wo, self.at = None, {}
         self.set()
 
     def set(self, M=None, yaw=0.0, nod=0.0, tilt=0.0, lean=0.0, jaw=0.0, lids=1.0, wing=0.0, lift=0.0, squat=0.0, leg=0.0):
         self.e.matrix_world = FAR if M is None else M
         if M is None:
             return
-        self.b.matrix_basis = tr(self.HIP - V3((0, 0, 0.055 * squat))) @ rot(lean, 4, "X")
+        self.b.matrix_basis = tr(self.HIP + V3((0, 0, 0.030 - 0.075 * squat))) @ rot(lean, 4, "X")
         self.h.matrix_basis = tr(self.NECK - self.HIP + V3((0, 0, -0.020 * squat))) @ rot(yaw, 4, "Z") @ rot(nod - 0.75 * lean, 4, "X") @ rot(tilt, 4, "Y")
         self.j[0].rotation_euler.x, self.j[1].rotation_euler.x = -0.16 * jaw, 0.34 * jaw
         a = -0.35 + 2.25 * (1 - max(0.0, min(1.0, lids)))       # the lid comes over from above and behind
@@ -369,6 +371,27 @@ class Bird:
             r.rotation_euler = (0, -s * lift, -s * (1.25 * (1 - wing)))
             r.scale = (0.55 + 0.45 * wing, 1.0, 1.0)
         self.leg[1].location.z, self.leg[1].rotation_euler.x = 0.055 * leg, 0.0
+
+    def head_(self, p=(0.0, 0.0, 0.0), yaw=0.0, nod=0.0, tilt=0.0, lean=0.0, squat=0.0, **_):
+        """Where a point of the head is in the bird's own frame, for a pose (the point of the beak is BEAK)."""
+        b = tr(self.HIP + V3((0, 0, 0.030 - 0.075 * squat))) @ rot(lean, 4, "X")
+        return b @ (tr(self.NECK - self.HIP + V3((0, 0, -0.020 * squat))) @ rot(yaw, 4, "Z") @ rot(nod - 0.75 * lean, 4, "X") @ rot(tilt, 4, "Y")) @ V3(p)
+
+    BEAK = (0.0, -0.172, -0.022)
+
+    def peck(self, q, turn, k, lean=0.3, p=None, **kw):
+        """Stands so that the point of its beak (or p, a point of the head) is at q: it bends its neck as far as that takes. Returns its place."""
+        q, p = V3(q), p or self.BEAK
+        nod = kw.pop("nod", None)                               # given: then it stands so that p is above or below q
+        best = nod if nod is not None else min((abs(self.head_(p, nod=n, lean=lean, **kw).z * k - q.z + kw.get("z", 0.0)), n) for n in np.linspace(-0.6, 1.5, 85))[1]
+        z = kw.pop("z", 0.0)
+        v = rot(turn, 4, "Z") @ (self.head_(p, nod=best, lean=lean, **kw) * k)
+        M = tr((q.x - v.x, q.y - v.y, z)) @ rot(turn, 4, "Z") @ Matrix.Scale(k, 4)
+        self.set(M, nod=float(best), lean=lean, **kw)
+        return M
+
+    def ring(self, on=True, tail=True):
+        show([self.rg], on), show([self.tl], tail)
 
 
 # ---------------------------------------------------------------- a box, a stick, a string
@@ -587,7 +610,7 @@ class Crumbs:
             o = bpy.data.objects.new("th_crumb", self.me[i % 3])
             bpy.context.scene.collection.objects.link(o)
             o.parent = self.root
-            o.location, o.rotation_euler, o.scale = (p.x, p.y, 0.026 + float(hz(p.x, p.y))), (r.uniform(0, 6), r.uniform(0, 6), r.uniform(0, 6)), (0.040, 0.036, 0.032)
+            o.location, o.rotation_euler, o.scale = (p.x, p.y, 0.034 + float(hz(p.x, p.y))), (r.uniform(0, 6), r.uniform(0, 6), r.uniform(0, 6)), (0.054, 0.048, 0.044)
             self.o.append(o)
         self.set(False)
 
@@ -669,3 +692,322 @@ class Wood:
         if on != self.on:
             self.on = on
             show(self.obs, on)
+
+
+# ---------------------------------------------------------------- Grandpa's garden (its own origin at GX)
+GBOX = V3((0.0, 2.00, 0.0))                                     # the little box
+GW, GD, GH = 0.46, 0.42, 0.31
+GPOST = V3((0.0, 1.805, 0.0))
+BENCH = V3((-3.30, 0.62, 0.0))                                  # he sits here, and the string comes to him
+BTURN = 1.90                                                    # looking at the stick
+SEAT_ = 0.430
+TABLE = V3((2.35, 3.60, 0.0))
+TOP = 0.742
+GHOP = 0.135                                                    # one hop of a small bird
+
+
+def gz_(x, y):
+    """The lawn."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    k = sm((np.hypot(x, y - 1.5) - 5.5) / 4.0)
+    return 0.004 * np.sin(3.1 * x) * np.sin(2.7 * y) + k * (0.05 * np.sin(0.7 * x + 1) * np.sin(0.6 * y)) + 1.1 * sm((y - 13) / 26.0) * (1 + 0.25 * np.sin(0.13 * x))
+
+
+class Garden:
+    """The lawn, his shed, the bench, the table, the hedge and what stands behind it. set(on)."""
+
+    def __init__(self, m):
+        n0 = set(bpy.data.objects)
+        e = self.e = H.empty("th_gd")
+        gx = np.concatenate([-np.geomspace(60, 6.2, 26), np.linspace(-6, 6, 121), np.geomspace(6.2, 60, 26)])
+        gy = np.concatenate([-np.geomspace(40, 6.2, 22), np.linspace(-6, 9, 151), np.geomspace(9.2, 80, 34)])
+        X, Y = np.meshgrid(gx, gy, indexing="ij")
+        SA.gridfast("th_lawn", X, Y, gz_(X, Y), m["th_lawn"], dict(ndl=np.clip(0.12 * np.sin(1.3 * X) * np.sin(1.1 * Y), -1, 1).astype(np.float32))).parent = e
+        r = np.random.default_rng(7)
+        A_ = np.concatenate([r.uniform((-2.6, -2.9), (2.6, 3.4), (62000, 2)), r.uniform((-6.5, -5.0), (6.5, 6.4), (70000, 2)), r.normal((0, 1.2), (0.55, 1.3), (22000, 2)), r.normal((BENCH.x + 0.3, BENCH.y), (0.6, 0.6), (9000, 2))])
+        A_ = A_[(np.abs(A_[:, 0]) > 0.035 + 0.02 * np.sin(9 * A_[:, 1])) | (A_[:, 1] > 2.2) | (A_[:, 1] < -2.4)]
+        A_ = A_[A_[:, 1] < 5.95]
+        short = np.exp(-(A_[:, 0] / 0.42) ** 2) * (A_[:, 1] < 2.6)                  # where the birds walk it has been trodden down
+        keep = r.random(len(A_)) > 0.45 * short
+        DR.blades("th_gr", m["th_blade"], A_[keep], r, 0.014, 0.036, (0.115, 0.185, 0.050), 0.8, gz_).parent = e
+        # the shed
+        sh = H.empty("th_shed", e, (-0.6, 6.4, 0))
+        bx("th_sw", (0, 1.5, 1.15), (5.2, 3.0, 2.3), m["th_wall"], sh, 0.0)
+        for x in (-2.6, 2.6):
+            bx("th_sc", (x, -0.012, 1.15), (0.11, 0.07, 2.3), m["th_trim"], sh, 0.004)
+        E.solid("th_sr", [(-2.95, -0.40, 2.22), (2.95, -0.40, 2.22), (2.95, 1.5, 3.18), (-2.95, 1.5, 3.18), (2.95, 3.4, 2.22), (-2.95, 3.4, 2.22), (-2.95, -0.40, 2.30), (2.95, -0.40, 2.30), (2.95, 1.5, 3.26), (-2.95, 1.5, 3.26), (2.95, 3.4, 2.30), (-2.95, 3.4, 2.30)],
+                [(0, 3, 2, 1), (3, 5, 4, 2), (6, 7, 8, 9), (9, 8, 10, 11), (0, 1, 7, 6), (1, 2, 8, 7), (2, 4, 10, 8), (3, 0, 6, 9), (5, 3, 9, 11), (4, 5, 11, 10)], m["th_roof"], sh, False)
+        E.solid("th_sg", [(-2.6, 0.0, 2.3), (-2.6, 3.0, 2.3), (-2.6, 1.5, 3.14), (2.6, 0.0, 2.3), (2.6, 3.0, 2.3), (2.6, 1.5, 3.14)], [(0, 1, 2), (3, 5, 4)], m["th_wall"], sh, False)
+        bx("th_sd", (1.35, -0.030, 0.98), (0.86, 0.05, 1.94), m["th_door"], sh, 0.004)
+        for x, z, w, h in ((1.35 - 0.49, 1.0, 0.09, 2.04), (1.35 + 0.49, 1.0, 0.09, 2.04), (1.35, 2.02, 1.07, 0.10)):
+            bx("th_sd", (x, -0.032, z), (w, 0.07, h), m["th_trim"], sh, 0.004)
+        SA.BY_ball("th_sk", 0.026, m["th_tin"], sh, 20, 14).location = (1.02, -0.085, 0.98)
+        bx("th_sp", (-0.95, -0.010, 1.32), (1.10, 0.04, 0.90), m["th_pane"], sh, 0.0)
+        for x, z, w, h in ((-1.53, 1.32, 0.09, 1.06), (-0.37, 1.32, 0.09, 1.06), (-0.95, 1.81, 1.25, 0.09), (-0.95, 0.83, 1.33, 0.09), (-0.95, 1.32, 0.045, 0.90), (-0.95, 1.32, 1.10, 0.045)):
+            bx("th_sp", (x, -0.040, z), (w, 0.06, h), m["th_trim"], sh, 0.004)
+        for i in range(5):                                      # nesting boxes he has made
+            q = H.empty("th_nb", sh, (-2.1 + 0.42 * i if i < 2 else 2.15 if i == 2 else -3.4, -0.09, 1.72 if i % 2 else 1.50))
+            if i > 2:
+                continue
+            bx("th_nb", (0, 0, 0), (0.15, 0.15, 0.24), m["th_plankz"], q, 0.003), bx("th_nb", (0, -0.02, 0.135), (0.19, 0.22, 0.022), m["th_roof"], q, 0.003)
+            K_ = lathe("th_nh", [(0.0001, 0.0), (0.019, 0.0)], m["th_ink"], q, (0, 0, 0), 24, False)
+            K_.matrix_local = tr((0, -0.0768, 0.035)) @ rot(G2, 4, "X")
+        # the bench
+        b = self.bench = H.empty("th_bn", e)
+        b.matrix_local = tr(BENCH) @ rot(BTURN, 4, "Z")
+        for y in (-0.205, -0.075, 0.055):
+            bx("th_bs", (0, y - 0.02, SEAT_ - 0.018), (1.66, 0.118, 0.036), m["th_plank"], b, 0.005)
+        for z in (0.62, 0.76):
+            bx("th_bs", (0, 0.150 + 0.05 * (z - 0.5), z), (1.66, 0.032, 0.105), m["th_plank"], b, 0.005).rotation_euler.x = -0.12
+        for x in (-0.70, 0.70):
+            bx("th_bl", (x, -0.200, (SEAT_ - 0.036) / 2), (0.070, 0.070, SEAT_ - 0.036), m["th_plankz"], b, 0.004)
+            bx("th_bl", (x, 0.165, 0.42), (0.070, 0.060, 0.84), m["th_plankz"], b, 0.004)
+            bx("th_bl", (x, -0.02, SEAT_ - 0.075), (0.050, 0.40, 0.070), m["th_plank"], b, 0.003)
+        # the table
+        t = self.table = H.empty("th_tb", e, TABLE)
+        for i in range(5):
+            bx("th_tt", (0, -0.26 + 0.13 * i, TOP - 0.016), (1.36, 0.126, 0.032), m["th_table"], t, 0.003)
+        for x in (-0.60, 0.60):
+            for y in (-0.25, 0.25):
+                bx("th_tl", (x, y, (TOP - 0.032) / 2), (0.062, 0.062, TOP - 0.032), m["th_plankz"], t, 0.003)
+        for y in (-0.25, 0.25):
+            bx("th_tl", (0, y, TOP - 0.080), (1.16, 0.026, 0.090), m["th_plank"], t, 0.003)
+        # a fence, a hedge, and the wood where we are going to be
+        fx = [(-9.0 + 1.5 * i, 9.9 + 0.1 * S(i)) for i in range(16)]
+        for i, (x, y) in enumerate(fx):
+            bx("th_fp", (x, y, 0.50), (0.075, 0.075, 1.06), m["th_plankz"], e, 0.004)
+            if i:
+                for z in (0.40, 0.80):
+                    bx("th_fr", ((x + fx[i - 1][0]) / 2, y - 0.045, z), (1.52, 0.028, 0.095), m["th_plank"], e, 0.003)
+        g = random.Random(9)
+        me = [MA.bush(random.Random(50 + i), dict(leaf=m["th_hedge"]), 2600, (0.75, 0.62, 0.70)) for i in range(3)]
+        for i in range(3):
+            L = [(-11 + 1.05 * j + g.uniform(-0.2, 0.2), 11.0 + g.uniform(-0.3, 0.3), 0.62, g.uniform(0.95, 1.35), g.uniform(0, 6.28), 0.0) for j in range(i, 24, 3)] + [(s * (6.6 + g.uniform(0, 0.8)), -4 + 1.2 * j, 0.55, g.uniform(0.9, 1.25), g.uniform(0, 6.28), 0.0) for s in (-1, 1) for j in range(i, 12, 3)]
+            D.merged("th_hedges", me[i], L).parent = e
+        fm = [GT.fir_mesh(m["th_far"], 61 + i, 9.0) for i in range(3)]
+        for i in range(3):
+            L = []
+            while len(L) < 46:
+                x, y = g.uniform(-46, 46), 17 + 30 * g.random() ** 1.4
+                L.append((x, y, float(gz_(x, y)) - 0.3, g.uniform(0.8, 1.5), g.uniform(0, 6.28), 0.0))
+            D.merged("th_farfirs", fm[i], L).parent = e
+        self.crumbs = []                                        # the short trail
+        cm = [crumb_mesh(m, i + 7) for i in range(3)]
+        for i in range(30):
+            o = bpy.data.objects.new("th_gcr", cm[i % 3])
+            bpy.context.scene.collection.objects.link(o)
+            o.parent, o.location, o.rotation_euler, o.scale = e, (0.006 * S(5 * i), 2.02 - GHOP * i, 0.0085), (g.uniform(0, 6), g.uniform(0, 6), g.uniform(0, 6)), (0.0100, 0.0092, 0.0084)
+            self.crumbs.append(o)
+        e.location = GX
+        self.obs = [o for o in bpy.data.objects if o not in n0 and o.type not in ("LIGHT", "EMPTY")]
+        self.on = None
+        self.set(False)
+
+    def set(self, on=True):
+        if on != self.on:
+            self.on = on
+            show(self.obs, on)
+
+
+# ---------------------------------------------------------------- legs, and what is round them
+class Shin:
+    """A foot and a shin, bare, pointing to -Y, with a trouser leg and (if there is one) a sock that can be rolled down.
+    set(M, ring: M in its own frame is round the ankle, down 0..1)."""
+
+    def __init__(self, m, name, s, skin, nail, k=1.0, cloth="th_jean", sock=None, shoe=None, ring=None, open_=0.056):
+        e = self.e = H.empty(name)
+        n0 = set(bpy.data.objects)
+        B.foot(e, s, m[skin], m[nail])
+        self.k, self.bare = k, [o for o in bpy.data.objects if o not in n0]
+        self.R = lambda z: float(np.interp(z, (0.060, 0.085, 0.140, 0.290), (0.0300, 0.0262, 0.0228, 0.0290)))     # noqa: E731
+        self.yc = 0.030
+        a = [2 * PI * i / 40 for i in range(40)]
+        rows = []
+        for z, w in ((0.206, open_ * 0.42), (0.203, open_ * 0.86), (0.200, open_ * 0.99), (0.203, open_ * 1.04), (0.212, open_ * 1.03), (0.300, open_), (0.460, open_ * 1.06)):
+            rows.append([(w * C(t) * (1 + 0.02 * S(3 * t)), self.yc + 0.006 + w * S(t) * 1.02, z + 0.004 * S(2 * t + 1)) for t in a])
+        self.cl = D.loft(name + "_tr", rows, m[cloth], e, cap=False)
+        self.sk = None
+        if sock:
+            self.n_, self.a_ = 46, np.array(a)
+            self.sk = E.solid(name + "_so", np.zeros((self.n_ * 40, 3)), [(j * 40 + i, j * 40 + (i + 1) % 40, (j + 1) * 40 + (i + 1) % 40, (j + 1) * 40 + i) for j in range(self.n_ - 1) for i in range(40)], m[sock], e, True)
+        if shoe:                                                # a low shoe over it
+            P = [((0, 0.062, 0.034), 0.034, 0.035), ((0, 0.030, 0.040), 0.040, 0.040), ((s * 0.002, -0.030, 0.038), 0.041, 0.038), ((s * 0.004, -0.080, 0.032), 0.047, 0.032), ((s * 0.005, -0.130, 0.028), 0.046, 0.028), ((s * 0.004, -0.168, 0.024), 0.034, 0.023), ((s * 0.003, -0.186, 0.021), 0.012, 0.012)]
+            c = D.bez([V3(p) for p, *_ in P], 40)
+            rw, rh = (np.interp(np.linspace(0, 6, 41), range(7), [q[j] for q in P]) for j in (1, 2))
+            D.loft(name + "_sh", [[(q.x + (rw[i] + 0.003) * math.copysign(abs(C(t)) ** 0.62, C(t)), q.y, max(0.003, q.z + (rh[i] + 0.002) * math.copysign(abs(S(t)) ** (0.62 if S(t) < 0 else 0.92), S(t)))) for t in a] for i, q in enumerate(c)], m[shoe], e)
+            lathe(name + "_sc", [(0.036, 0.050), (0.0395, 0.052), (0.0405, 0.066), (0.0375, 0.074), (0.0345, 0.070)], m[shoe], e, (0, self.yc + 0.002, 0), 40, False)
+            D.loft(name + "_sl", [[(q.x + (rw[i] + 0.006) * C(t), q.y - (0.004 if i == 40 else 0), 0.004 + 0.005 * S(t)) for t in a] for i, q in enumerate(c)], m["th_ink"], e)
+            for j in range(3):
+                D.tube(name + "_la", D.bez([V3((-0.026, -0.032 - 0.020 * j, 0.066 - 0.005 * j)), V3((0, -0.030 - 0.020 * j, 0.0795 - 0.005 * j)), V3((0.026, -0.032 - 0.020 * j, 0.066 - 0.005 * j))], 10), 0.0021, m["th_sock"], e)
+        self.rg = None
+        if ring:
+            self.rg = band_(m, ring, 0.0345, 0.0250, name + "_rg", e)
+            self.rg.matrix_local = tr((0, self.yc - 0.0015, 0.098)) @ rot(0.10, 4, "X") @ rot(0.05, 4, "Y")
+        self.obs = [o for o in fam(e) if o.type != "EMPTY"]
+        self.set()
+
+    def set(self, M=None, down=0.0, ring=True, cloth=True, hem=0.0):
+        """down: how far the sock has been rolled."""
+        self.e.matrix_world = FAR if M is None else M @ Matrix.Scale(self.k, 4)
+        if M is None:
+            return
+        if self.rg:
+            self.rg.matrix_local = (tr((0, self.yc - 0.0015, 0.098)) @ rot(0.10, 4, "X") @ rot(0.05, 4, "Y")) if ring else FAR
+        self.cl.hide_render = self.cl.hide_viewport = not cloth
+        w = 1.0 if not hem else (0.425 - 0.200 - hem) / 0.260   # drawn up it still ends inside the knee
+        self.cl.scale.z, self.cl.location.z = w, 0.200 * (1 - w) + hem
+        if self.sk is None:
+            return
+        z0, n, t = 0.050, self.n_, self.a_
+        z1 = 0.236 - 0.158 * down                               # its upper end now
+        P = []
+        for j in range(n):
+            u = j / (n - 1)
+            if u < 0.86:                                        # what is still smooth
+                z = z0 + (z1 - z0) * u / 0.86
+                r = self.R(max(0.062, z)) + 0.0042 + 0.0135 * math.exp(-((z - 0.098) / 0.0200) ** 4) * (1 if ring else 0)       # it lies over the ring
+                r += 0.0016 * down * S(170 * z) + 0.0007 * S(60 * z + 2)
+            else:                                               # the roll at its top
+                a = PI * 1.9 * (u - 0.86) / 0.14
+                q = 0.0040 + 0.0075 * down
+                r = self.R(max(0.062, z1)) + 0.0042 + 0.0135 * math.exp(-((z1 - 0.098) / 0.0200) ** 4) * (1 if ring else 0) + q * (1 - C(a))
+                z = z1 + q * S(a)
+            w = 1 + 0.018 * np.sin(3 * t + 40 * z) * (0.4 + down)
+            P.append(np.stack([r * w * np.cos(t), self.yc + r * w * np.sin(t), np.full(40, z) + 0.0016 * np.sin(2 * t + 1)], 1))
+        self.sk.data.vertices.foreach_set("co", np.concatenate(P).astype(np.float32).ravel()), self.sk.data.update()
+
+
+def welly(m, name="th_wy", k=1.0):
+    """One rubber boot by itself, standing on the origin, its toe toward -Y."""
+    e = H.empty(name)
+    a = [2 * PI * i / 40 for i in range(40)]
+    R = [(0.0, 0.0002, 0.0002, -0.045), (0.0, 0.058, 0.140, -0.045), (0.030, 0.062, 0.146, -0.047), (0.060, 0.060, 0.136, -0.040), (0.095, 0.056, 0.098, -0.012), (0.130, 0.056, 0.070, 0.006), (0.200, 0.060, 0.066, 0.010), (0.262, 0.064, 0.068, 0.010), (0.266, 0.067, 0.071, 0.010), (0.278, 0.067, 0.071, 0.010), (0.280, 0.062, 0.066, 0.010), (0.150, 0.054, 0.058, 0.010), (0.140, 0.0002, 0.0002, 0.010)]
+    D.loft(name + "_", [[(C(t) * w, y + S(t) * d, z) for t in a] for z, w, d, y in R], m["th_well"], e, cap=False)
+    for o in fam(e)[1:]:
+        o.data.shade_smooth() if hasattr(o.data, "shade_smooth") else None
+    e.matrix_world = FAR
+    e.scale = (k, k, k)
+    return e
+
+
+# ---------------------------------------------------------------- us
+def kid_(m, name, k, style, hair, coat, dark, skin="", curls=False, puffs=False):
+    p = SK._kid(m, name, k, skin, hair, style, coat, curls=curls, puffs=puffs, jean="th_jean")
+    for nm in [o.name for o in fam(p.g.root) if o.name.startswith(name + "_boot")]:       # rubber boots instead of the leather ones
+        bpy.data.objects.remove(bpy.data.objects[nm])
+    VI._dress(p, m, coat, [q for q in VI.PUFF[:-1]] + [(0.735, 0.196, 0.166), (0.668, 0.198, 0.170), (0.655, 0.186, 0.160)], dark, 0.0, 0.0, 1.0)
+    TG.hood(p, m, coat, dark)
+    for i in range(4):
+        SA.BY_ball(name + "_bt", 0.0095, m["th_twigl"], p.g.root, 16, 12).location = (0, -(0.151, 0.172, 0.176, 0.172)[i], 1.205 - 0.125 * i)
+    MC.boots(p, m, "th_well", 0.260)
+    GK.cuffs(p, m, dark)
+    SK.benchlegs(p, m, "th_jean")
+    HC.kneel(p, m, "th_jean", "th_well")
+    p.laps = []                                                 # sitting barefoot, the trousers end above the ankle
+    for o in [o for o in fam(p.g.root) if o.name.startswith(name + "_lap")]:
+        s_ = o.data.copy()
+        n_ = len(s_.vertices) // 36
+        v = np.empty(len(s_.vertices) * 3)
+        s_.vertices.foreach_get("co", v)
+        v = v.reshape(-1, 36, 3)
+        zc = v[:, :, 2].mean(1)
+        j = max(i for i in range(n_) if zc[i] > -p.off / k + 0.215)
+        for i in range(j + 1, n_):
+            v[i] = v[j] * 1.0 - np.array((0, 0, 0.0)) if i > j + 1 else v[j]
+        s_.vertices.foreach_set("co", v.astype(np.float32).ravel())
+        p.laps.append((o, o.data, s_))
+    p.bare = []
+    n0 = set(bpy.data.objects)                                  # under the boot of the own left leg: a bare foot
+    lg = p.g.legs[1]
+    f = p.ft = H.empty(name + "_ft", lg, (0.082, 0.0, -0.700))
+    f.scale = (1.06, 1.06, 1.06)
+    B.foot(f, 1, m["bz_sk" + skin], m["bz_nl"])
+    p.rg = band_(m, "r367" if name == "me116" else "r412", 0.0385, 0.0280, name + "_rg", f)
+    p.rg.matrix_local = tr((0, 0.0285, 0.100)) @ rot(0.10, 4, "X")
+    p.bare = [o for o in bpy.data.objects if o not in n0 and o.type != "EMPTY"]
+    p.wel = [o for o in fam(lg) if o.type == "MESH" and o.name.startswith(name + "_boot")]
+    n0, lg = set(bpy.data.objects), p.g.legs[0]                 # and the same on the right, without a ring
+    f = p.ft0 = H.empty(name + "_ft", lg, (-0.082, 0.0, -0.700))
+    f.scale = (1.06, 1.06, 1.06)
+    B.foot(f, -1, m["bz_sk" + skin], m["bz_nl"])
+    p.bare0 = [o for o in bpy.data.objects if o not in n0 and o.type != "EMPTY"]
+    p.wel0 = [o for o in fam(lg) if o.type == "MESH" and o.name.startswith(name + "_boot")]
+    p.fr = tr((0, 0.0285, 0.100)) @ rot(0.10, 4, "X")
+    return p
+
+
+def foot_(p, bare=False, ring=True, both=False):
+    """Call it after stand or sit: is the left boot off (or both of them), and is there a ring?"""
+    show(p.bare, bare), show(p.wel, not bare), show(p.bare0, both), show(p.wel0, not both)
+    for (o, a, b), on in zip(p.laps, (both, bare)):
+        o.data = b if on else a
+    p.rg.matrix_local = p.fr if ring else FAR
+
+
+def me_(m):
+    """Me: dark hair, an ochre jacket, rubber boots."""
+    return kid_(m, "me116", 0.86, "boy", "bz_hair2", "th_och", "th_ochd")
+
+
+def sis_(m):
+    """My sister, six: a pale blue jacket."""
+    return kid_(m, "si116", 0.70, "parted", "bz_hair2", "th_sky", "th_skyd", puffs=True)
+
+
+def opa_(m):
+    """Grandpa: an olive jumper, white hair, glasses."""
+    p = BA.man(m, "op116", 1.00, (0.520, 0.330, 0.245), "th_gold", "th_gtr", "bz_grey", "gramps", (((0.0, -0.105, -0.052), (0, 0.004, 0.0), 0.022), ((0.052, -0.055, -0.045), (-0.004, 0.003, 0.0), 0.026), ((-0.052, -0.055, -0.045), (0.004, 0.003, 0.0), 0.026)), 8)
+    BA.nohat(p), TG.manhair(p, m, "bz_grey", 5, 1, 5200, 0.32)
+    for nm in [o.name for o in fam(p.g.root) if o.name.startswith(("l_flap", "l_pocket", "l_button"))]:
+        bpy.data.objects.remove(bpy.data.objects[nm])
+    GN._glasses(m, p.h.head, "th_tin")
+    for th, sh, ft in p.g.leg:                                  # trousers down to his shoes
+        for o in fam(th) + fam(sh) + fam(ft):
+            if o.name.startswith(("l_boot", "l_foot", "l_sole")):
+                for j in range(len(o.data.materials)):
+                    o.data.materials[j] = m["th_gtr" if o.name.startswith("l_boot") else "th_shoe" if o.name.startswith("l_foot") else "th_ink"]
+    p.low = [o for q in p.g.leg[1] for o in fam(q) if o.name.startswith(("l_boot", "l_foot", "l_sole"))]                  # what the leg with the sock takes the place of
+    return p
+
+
+def oldhand(m, name, s):
+    """One of his hands with its sleeve."""
+    import wadi as WD
+    sk = RU_skin("th_osk", (0.520, 0.330, 0.245))
+    return WD.Sleeve(name, dict(m, boyskin=sk, nnail=m["bz_nl"], pyj=m["th_gold"], pyja=m["th_gold"], band_=m["th_gold"]), s)
+
+
+def RU_skin(name, a):
+    return D.mat(name, a, 0.6, tuple(0.88 * q for q in a), 34, 0.10)
+
+
+# ---------------------------------------------------------------- a few things more
+def bag_(m, name="th_bg"):
+    """A paper bag, empty, its open end downward; its closed end (where one holds it) at the origin."""
+    e = H.empty(name)
+    rows = []
+    n = 48
+    for j in range(24):
+        u = j / 23
+        w, d = 0.052 + 0.014 * u + 0.004 * S(9 * u), 0.026 + 0.012 * u + 0.004 * S(11 * u + 1)
+        rows.append([(math.copysign(abs(C(a)) ** 0.35, C(a)) * w * (1 + 0.05 * S(7 * a + 14 * u)), math.copysign(abs(S(a)) ** 0.35, S(a)) * d * (1 + 0.09 * S(5 * a - 17 * u)), -0.215 * u + (0.006 * (int(i / 1.5) % 2) if j == 23 else 0)) for i, a in enumerate([2 * PI * i / n for i in range(n)])])
+    o = D.loft(name + "_", rows, m["th_bag"], e, cap=False)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.0012
+    E.solid(name + "_c", rows[0], [tuple(range(n))], m["th_bag"], e, False)
+    e.matrix_world = FAR
+    return e
+
+
+def stump_(m, r=0.30, h=0.365, name="th_su", seed=3):
+    """What is left of a tree: one can sit on it."""
+    e = H.empty(name)
+    a = [2 * PI * i / 60 for i in range(60)]
+    lob = lambda t: 1 + 0.06 * S(3 * t + seed) + 0.035 * S(7 * t)    # noqa: E731
+    D.loft(name + "_b", [[(C(t) * r * lob(t) * w, S(t) * r * lob(t) * w, z) for t in a] for z, w in ((-0.06, 1.55), (0.0, 1.38), (0.05, 1.20), (0.12, 1.08), (h * 0.7, 1.01), (h - 0.012, 1.0), (h, 0.985))], m["th_bark"], e, cap=False)
+    t_ = VD.stripes(name + "_r", [(0.420, 0.300, 0.175), (0.330, 0.220, 0.120)], 0.034, "Z", 0.2, 0.0, on="Object")
+    E.solid(name + "_t", [(0, 0, h - 0.001)] + [(C(t) * r * lob(t) * 0.985, S(t) * r * lob(t) * 0.985, h - 0.001) for t in a], [(0, i + 1, (i + 1) % 60 + 1) for i in range(60)], t_, e, False)
+    for i in range(1, 7):                                       # its rings
+        q = i / 7.2
+        E.tubes(name + "_t", [[(C(t) * r * lob(t) * q, S(t) * r * lob(t) * q, h) for t in a + a[:1]]], 0.0022, m["th_twig"], e, 6)
+    e.matrix_world = FAR
+    return e

@@ -210,6 +210,12 @@ def animate(st, f):
     # ---- everything away
     for q in (me, mp, *tm):
         q.hide()
+    if st.__dict__.get("bared"):                                # his legs, which are away while he lies in bed
+        M.show(st.bared, True)
+        st.bared = []
+    field.set(w in ("won", "best")), lake.set(w == "lake")
+    if w in ("won", "best", "lake"):
+        street.put(None, on=False)
     mo.pose(M.FAR, {}), da.pose(M.FAR, {}, None), ol.pose(M.FAR, {}, None)
     for q in (wi, nt, hw, wn, um):
         q.set()
@@ -649,7 +655,8 @@ def animate(st, f):
             hh.sign("rest")
         k = 0.0 if w == "lie" else ease(t, T("listen1") - 0.20, T("listen1") + 0.45)
         mp.stand(Q_.translation.x, Q_.translation.y, 0.0, z=Q_.translation.z, lean=-1.03, nod=0.42, head=mix(0.10, 0.62, k), tilt=0.0, hands=own(RH)(BM), hint=(0.85, -0.30, -0.40), face=dict(lids=1.02 * (1 - blink(0.9)), smile=-0.05, gaze=(mix(0.0, 0.45, k), mix(0.25, 0.10, k))))
-        M.BC.legs(mp, False)
+        st.bared = [o for q in mp.g.legs for o in M.fam(q) if o.type in ("MESH", "CURVE") and not o.hide_render]
+        M.show(st.bared, False)
         e = Q_ @ V3((0, -0.02, 1.43 * mp.k))
         F(2, (-0.35, 1.15, 1.75), tuple(e), 0.35, 4.2, (0.70, 0.80, 1.0)), F(3, (-0.60, 0.45, 1.30), tuple(e), 0.4, 1.8, PALE)
         hero, wide = tuple(e), 1.4 if w == "lie" else 0.9
@@ -717,7 +724,7 @@ def movers(st):
     return dict(me=mesh(q["me"].objs()), pyj=mesh(q["mp"].objs()), **{f"team{i}": mesh(p.objs()) for i, p in enumerate(q["tm"])}, mom=grown(q["mo"]), dad=mesh(q["da"].objs()), old=mesh(q["ol"].objs()),
                 wish=ob(q["wi"].root) + mesh([q["wi"].h.ob]), note=[q["nt"].o], glove=ob(q["gv"]), umbrella=ob(q["um"].root), boat=ob(q["bt"]), bed=mesh(q["bed"].all)), ("fill", "dz_rn", "dz_ring", "dz_bead", "dz_trail", "dz_pn", "dz_pour", "dz_se", "dz_flood", "dz_pu", "dz_tide", "dz_crn", "dz_dp")
 
-CAPS = [("forget1-0.55", "b1-0.20", 1690), ("got01-0.35", "penny1-0.30", 1690), ("forget2-0.55", "i2-0.20", 1690)]
+CAPS = [("forget1-0.55", "b1-0.20", 1690), ("got01-0.35", "penny1-0.30", 1690), ("forget2-0.55", "i2-0.20", 1690), ("mine1-1.00", "end", 1715)]
 RIDE = []
 CHOICES = [dict(id="c1", title="WHAT DO YOU WISH FOR?", a="A MILLION DOLLARS", b="NO MORE RAIN", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="TWO WISHES LEFT", a="RAIN", b="TO UNDO THE FIRST WISH", wrong="a", rewind="rw2", again="g1-0.10")]

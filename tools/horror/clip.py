@@ -57,7 +57,7 @@ for o in bpy.data.objects:
             f = [p if (v[p[1]] - v[p[0]]).cross(v[p[2]] - v[p[0]]).dot(q - v[p[0]]) > 0 else p[::-1] for p in f]
         c_ = np.array([tuple(x) for x in v])
         trees[key] = (BVHTree.FromPolygons(v, f), max(x.length for x in v), c_.min(0) - 0.26, c_.max(0) + 0.26)
-    solid.append((o, o.matrix_world.inverted(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
+    solid.append((o, o.matrix_world.inverted_safe(), o.matrix_world.translation.copy(), trees[key][1] * max(o.matrix_world.to_scale()), key))
 rv = None
 if "road" in bpy.data.objects:
     road = bpy.data.objects["road"]

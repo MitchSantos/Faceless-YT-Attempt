@@ -1616,3 +1616,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** three fingers up, three wishes left, and it is raining before a game.
 - **Colour rule:** COBALT BLUE belongs to the rain and to all the water that comes from it. The rest is warm wood, wool, plaster and dust.
 - **Comment question:** What would you wish for, and how would it go wrong?
+
+## 116 We Ran Out of Breadcrumbs an Hour Ago. The Trail Keeps Going (story card, told)
+
+- **Folklore:** "Hansel and Gretel" (Grimm, KHM 15): the breadcrumbs on the way through the forest, the birds that eat them, and the beautiful snow-white bird that flies ahead of the children and leads them to the little house. Sources: https://en.wikipedia.org/wiki/Hansel_and_Gretel, https://sites.pitt.edu/~dash/grimm015.html (Margaret Hunt's translation was read in an old Gutenberg copy). Bird banding, the other half of the story: https://nationalzoo.si.edu/migratory-birds/what-bird-banding, https://blog.nature.org/2021/09/08/an-introduction-to-bird-banding/. (The web pages were read as search summaries only, they could not be opened from here.)
+- **Ours:** everything after the last crumb: the trail that goes on without us, the box on a post, the string, the birds as tall as houses who weigh, measure and ring us exactly the way Grandpa does it with birds, and that I had a ring already.
+- **Handled with care:** the parents who leave their children, the witch, the oven, the cage and the eating are left out. The birds are never cruel, they are careful and rather fond of us; Grandpa is gentle with his. Nothing is shown that one could copy to hurt a bird: he has a clean box, a table and a notebook, and he lets every one of them go.
+- **No gore:** nobody is hurt. "They let us go."
+- **Hook:** "We ran out of breadcrumbs an hour ago. The trail keeps going."
+- **Fair clues:** the round grey "stones" in the forest are never in the same place twice; every crumb lies one hop from the last; my own bare feet stand on Grandpa's lawn with a scarlet ring on the left one, twice, before anybody says a word about it; he never takes his socks off; in the big book the first line says 7, 1961.
+- **The turn:** "And then, they took off my boot, for the ring. And they stopped. Because I already had one."
+- **The end:** "They looked at me the way Grandpa does, when one comes back." She has number 412. "So I asked Grandpa about mine. He didn't say anything. He just rolled down his sock. He's number seven."
+- **The loop:** one crumb lies beside his shoe.
+- **Colour rule:** SCARLET belongs to the rings. Nothing else in the forest or the garden is red, orange or pink.
+- **Comment question:** What number do you think you are?
