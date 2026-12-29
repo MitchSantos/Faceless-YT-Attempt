@@ -1271,17 +1271,43 @@ def _band(p, m, name, key):
         SA.BY_ball(name + "_bt", 0.0085, m["wo_wood"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
 
 
+def _plaits(p):
+    """Her plaits come forward over the shoulders and lie on the night shirt, not in it. Where they were, and where they go: (z, x, y) in her own frame."""
+    bpy.context.view_layer.update()
+    M = p.g.root.matrix_world.inverted() @ p.h.head.matrix_world
+    C0 = np.array(((0.909, 0.116, -0.110), (0.984, 0.115, -0.110), (1.093, 0.119, -0.105), (1.229, 0.137, -0.046), (1.324, 0.137, 0.024), (1.370, 0.106, 0.038)))
+    C1 = np.array(((0.900, 0.085, -0.126), (1.000, 0.086, -0.128), (1.100, 0.088, -0.131), (1.200, 0.095, -0.126), (1.260, 0.106, -0.106), (1.300, 0.120, -0.070), (1.335, 0.132, -0.006), (1.370, 0.106, 0.038)))
+    for o in [o for o in p.h.head.children if "_plait" in o.name or "_tie" in o.name]:
+        X = M @ o.matrix_basis
+        Y = X.inverted()
+        for q in [q for sp in o.data.splines for q in sp.points] if o.type == "CURVE" else o.data.vertices:
+            a = X @ V3(q.co[:3])
+            s = 1 if a.x > 0 else -1
+            d = [float(np.interp(a.z, C1[:, 0], C1[:, h]) - np.interp(a.z, C0[:, 0], C0[:, h])) for h in (1, 2)]
+            b = Y @ V3((a.x + s * d[0], a.y + d[1], a.z))
+            q.co = (*b, 1.0) if len(q.co) == 4 else b
+
+
 def sis_(m):
     """My sister: long fair hair, a night shirt down to her shins, and the shoes. .shoe(None | "worn" | "new")"""
     p = SK._kid(m, "ssr", 0.95, "3", "bz_hair3", "girl", "wo_night", jean="wo_stock")
     legs = _barelegs(p)
     VI._dress(p, m, "wo_night", NIGHTY, "wo_nightd", 0.5, 0.0, 1.05)
     _band(p, m, "ssr", "wo_nightd")
-    lathe("ssr_in", [(0.0001, 0.372), (0.155, 0.372)], m["wo_void"], p.g.root, (0, 0, 0), 48, False)
+    _plaits(p)
+    inn = lathe("ssr_in", [(0.0001, 0.372), (0.155, 0.372)], m["wo_void"], p.g.root, (0, 0, 0), 48, False)
+    skirt = [o for o in fam(p.g.root) if o.name.startswith("ssr_coat") and o.type == "MESH"]
+    Q0 = [np.array([v.co for v in o.data.vertices]) for o in skirt]
+    Q1 = []
+    for q in Q0:                                                # in bed the skirt lies flat at the hips, under the quilt
+        q, k = q.copy(), np.clip((0.70 - q[:, 2]) / 0.08, 0, 1)
+        q[:, 2] = np.maximum(q[:, 2], 0.66 + 0.04 * (1 - k))
+        q[:, :2] *= (1 - 0.75 * k)[:, None]
+        Q1.append(q)
     p.sh = {}
     p.lg = []
     for s, lg in zip((-1, 1), legs):
-        rows = [[(s * 0.082 + r * C(a), y + r * 1.06 * S(a), z - 0.70) for a in [2 * PI * i / 32 for i in range(32)]] for z, r, y in ((0.020, 0.030, 0.012), (0.055, 0.032, 0.016), (0.110, 0.035, 0.018), (0.200, 0.045, 0.022), (0.270, 0.049, 0.024), (0.380, 0.045, 0.012), (0.450, 0.052, 0.008), (0.600, 0.064, 0.006), (0.740, 0.070, 0.004))]
+        rows = [[(s * 0.082 + r * C(a), y + r * 1.06 * S(a), z - 0.70) for a in [2 * PI * i / 32 for i in range(32)]] for z, r, y in ((0.020, 0.030, 0.012), (0.055, 0.032, 0.016), (0.110, 0.035, 0.018), (0.200, 0.045, 0.022), (0.270, 0.049, 0.024), (0.380, 0.045, 0.012), (0.450, 0.052, 0.008), (0.560, 0.046, 0.006), (0.640, 0.036, 0.004))]
         p.lg.append(D.loft("ssr_leg", rows, m["wo_stock"], lg, cap=True))
         for k, w in (("worn", 1), ("new", 0)):
             q = Shoe(m, f"ssr_{k}{'lr'[s < 0]}", -s, w)
@@ -1293,7 +1319,12 @@ def sis_(m):
             show(L, k == which)
 
     def lying(on):
-        show(p.lg, on)
+        show(p.lg, on), show([inn], on)
+        if p.__dict__.get("bed") != (not on):
+            p.bed = not on
+            for o, q in zip(skirt, Q0 if on else Q1):
+                o.data.vertices.foreach_set("co", q.astype(np.float32).ravel())
+                o.data.update()
         if not on:
             shoe(None)
     p.shoe, p.legs = shoe, lying
@@ -1357,7 +1388,7 @@ def laces_(m):
 def arms_(m):
     """My own two arms, in the same pyjamas: [left, right]."""
     import wadi as WD
-    sk = D.mat("wo_hd0", (0.350, 0.205, 0.145), 0.55, (0.305, 0.175, 0.124), 30, 0.06)
+    sk = D.mat("wo_hd0", (0.600, 0.385, 0.285), 0.55, (0.540, 0.340, 0.250), 30, 0.06)
     return [WD.Sleeve(f"wo_my{i}", dict(m, boyskin=sk, nnail=m["bz_nl"], pyj=m["wo_pyj"], pyja=m["wo_pyj"], band_=m["wo_pyjd"]), s) for i, s in enumerate((-1, 1))]
 
 
