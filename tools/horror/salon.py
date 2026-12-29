@@ -858,10 +858,10 @@ def pigeon_(m):
     b = lathe("sl_pk", [(0.0001, 0.026), (0.0028, 0.020), (0.0062, 0.006), (0.0075, 0.0)], m["sl_stoned"], e, (0, 0, 0), 14, False)
     b.matrix_local = tr((0, -0.102, 0.243)) @ rot(G2 + 0.25, 4, "X")
     for s in (-1, 1):
-        w = SA.BY_ball("sl_pe", 0.0052, m["sl_stoned"], e, 14, 10)
-        w.location = (s * 0.0225, -0.084, 0.254)
-        r = SA.BY_ring("sl_pr", 0.0062, 0.0011, m["sl_stone"], e, 24, 8)
-        r.location, r.rotation_euler = (s * 0.0245, -0.084, 0.254), (0, 0, G2)
+        w = SA.BY_ball("sl_pe", 0.0046, m["sl_stoned"], e, 14, 10)
+        w.location = (s * 0.0168, -0.080, 0.247)
+        r = SA.BY_ring("sl_pr", 0.0054, 0.0011, m["sl_stone"], e, 24, 8)
+        r.location, r.rotation_euler = (s * 0.0186, -0.081, 0.247), (0, 0, G2 - s * 0.35)
         # a wing: rows of feathers cut in stone
         for j in range(4):
             for i in range(6 - j):

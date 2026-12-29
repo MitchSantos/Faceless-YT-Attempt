@@ -182,7 +182,7 @@ def _alp(name):
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.65, 0.05
     ln(rough, bp.inputs["Height"]), ln(bp.outputs[0], p.inputs["Normal"])
     p.inputs["Roughness"].default_value, p.inputs["Specular IOR Level"].default_value = 0.95, 0.10
-    BI.air(m, 0.00135, 0.80)
+    BI.air(m, 0.00110, 0.66)
     return m, ss.inputs[0], win.outputs[0]
 
 
@@ -213,8 +213,9 @@ def mats():
     m["al_stone"] = GT.snowy(n("al_stone", (0.440, 0.430, 0.410), 0.92, (0.270, 0.268, 0.262), 3.2, 0.5), 0.60, 0.90)
     m["al_fir"] = GT.snowy(n("al_fir", (0.046, 0.088, 0.050), 1.0, (0.024, 0.052, 0.034), 5, 0.4), 0.12, 0.60)
     m["al_hole"] = n("al_hole", (0.006, 0.006, 0.008), 1.0)
-    for k in ("al_rock", "al_cliff", "al_fir", "al_hole"):
-        BI.air(m[k], 0.00135, 0.80)
+    for k in ("al_rock", "al_cliff", "al_fir"):
+        BI.air(m[k], 0.00110, 0.66)
+    BI.air(m["al_hole"], 0.00050, 0.24)
     m["al_foam"] = n("al_foam", (0.560, 0.620, 0.640), 0.5, (0.130, 0.210, 0.220), 0.9, 0.8)
     m["al_white"], m["al_yel"], m["al_stem"] = n("al_white", (0.700, 0.690, 0.650), 0.8), n("al_yel", (0.680, 0.440, 0.050), 0.8), n("al_stem", (0.130, 0.210, 0.060), 0.9)
     # wood
@@ -249,7 +250,7 @@ def mats():
     # clothes
     m["al_red"], m["al_redd"] = n("al_red", (0.520, 0.082, 0.040), 0.75, (0.440, 0.064, 0.032), 30, 0.25), n("al_redd", (0.300, 0.050, 0.028), 0.8, (0.240, 0.040, 0.022), 40, 0.3)
     m["al_must"], m["al_mustd"] = n("al_must", (0.600, 0.360, 0.060), 0.8, (0.520, 0.300, 0.046), 40, 0.3), n("al_mustd", (0.340, 0.205, 0.040), 0.85, (0.270, 0.160, 0.030), 40, 0.3)
-    m["al_cream"], m["al_creamd"] = SN.knit("al_cream", [(0.680, 0.640, 0.555)]), n("al_creamd", (0.520, 0.480, 0.400), 0.95)
+    m["al_cream"], m["al_creamd"] = SN.knit("al_cream", [(0.780, 0.660, 0.440)]), n("al_creamd", (0.600, 0.490, 0.310), 0.95)
     m["al_pyj"], m["al_pyjd"] = n("al_pyj", (0.180, 0.330, 0.310), 0.9, (0.150, 0.290, 0.270), 60, 0.3), n("al_pyjd", (0.120, 0.230, 0.215), 0.9)
     m["al_jean"] = m["bz_jean"]
     m["al_well"] = g(n("al_well", (0.130, 0.105, 0.080), 0.6, (0.085, 0.068, 0.052), 30, 0.3), 0.5, 0.3)
@@ -301,18 +302,18 @@ class Land:
         z = hz(np.full(2000, 9.0), ys)
         i = int(np.argmax(z > 52))
         nrm = V3((0, -1, 0.42)).normalized()
-        c = CAVE = V3((9.0, float(ys[i]), 52.0)) + nrm * 3.0
+        c = CAVE = V3((9.0, float(ys[i]), 52.0)) + nrm * 6.0
         X_ = RI.place(c, nrm, (1, 0, 0))
         r = random.Random(3)
-        hole = [(13.5 * C(a) * (1 + 0.10 * S(3 * a + 1) + 0.05 * S(7 * a)), (10.5 if S(a) > 0 else 7.5) * S(a) * (1 + 0.08 * S(4 * a))) for a in [2 * PI * i / 60 for i in range(60)]]
+        hole = [(25.0 * C(a) * (1 + 0.10 * S(3 * a + 1) + 0.05 * S(7 * a)), (19.0 if S(a) > 0 else 13.0) * S(a) * (1 + 0.08 * S(4 * a))) for a in [2 * PI * i / 60 for i in range(60)]]
         o = E.solid("al_cave", [(x, y, 0.0) for x, y in hole] + [(0, 0, -6.0)], [(i, (i + 1) % 60, 60) for i in range(60)], m["al_hole"], e, False)
         o.matrix_local = X_
         sp = []
         for i in range(64):                                     # rocks all round it, heavier above: a brow
             a = 2 * PI * i / 64
             x, y = hole[int(60 * i / 64)]
-            p = X_ @ V3((x * r.uniform(1.0, 1.14), y * r.uniform(1.0, 1.14), r.uniform(-1.0, 1.2)))
-            sp.append((p.x, p.y, p.z, r.uniform(2.2, 3.4) * (1.45 if S(a) > 0.3 else 1.0), r.uniform(0, 6.3), r.uniform(-0.4, 0.4)))
+            p = X_ @ V3((x * r.uniform(1.0, 1.14), y * r.uniform(1.0, 1.14), r.uniform(-1.0, 2.0)))
+            sp.append((p.x, p.y, p.z, r.uniform(3.8, 6.0) * (1.5 if S(a) > 0.3 else 1.0), r.uniform(0, 6.3), r.uniform(-0.4, 0.4)))
         D.merged("al_brow", D.rock_mesh(random.Random(6), m["al_rock"], 0.8), sp).parent = e
         # the shouting stone
         rows = []
@@ -345,23 +346,22 @@ class Land:
         return SA.gridfast(name, X, Y, Z, self.m["al_land"], dict(sn=np.clip(sn, -1, 1).astype(np.float32), rk=np.clip(rk, 0, 1).astype(np.float32), pt=pt.astype(np.float32)))
 
     def _ravine(self, m, e):
-        y_ = np.linspace(-62, 52, 420)
-        q_ = np.random.default_rng(8)
+        y_ = np.linspace(-62, 52, 700)
         for s in (-1, 1):
-            rows, n = [], 46
+            rows, n = [], 90
             for j in range(n):
                 q = (j / (n - 1)) ** 1.15
                 x = mid(y_) + s * 7.16
                 top = hz(x, y_)
                 P = np.stack([x, y_, top + 0.015 - 21.0 * q], 1)
                 b = np.clip(q * 12, 0, 1) * (1 - 0.70 * np.exp(-((y_ - BY) / 1.1) ** 2) * np.exp(-(q / 0.10) ** 2))
-                d = (GT._rough(P, 0.80, 14 + s) + 0.45 * (np.floor(P[:, 2] / 1.1 + 0.4 * np.sin(y_ * 0.8)) * 1.1 - P[:, 2])) * b + 2.2 * q ** 0.7 + 0.10 * q_.uniform(-1, 1, len(y_)) * b
+                d = (1.9 * (fbm(y_ / 5.5, P[:, 2] / 9.0, 4, 61 + s, True) - 0.35) + 0.75 * (fbm(y_ / 1.3 + 0.2 * P[:, 2], P[:, 2] / 3.4, 4, 81 + s, True) - 0.40)) * b + 2.2 * q ** 0.7
                 P[:, 0] -= s * d
                 rows.append(P)
             v, k = np.concatenate(rows), len(y_)
             i = (np.arange(n - 1)[:, None] * k + np.arange(k - 1)[None]).ravel()
             t = np.stack([i, i + 1, i + 1 + k, i + k], 1)
-            GT._grid("al_clf", v, t if s > 0 else t[:, ::-1], m["al_cliff"], None, e, False)
+            GT._grid("al_clf", v, t if s > 0 else t[:, ::-1], m["al_cliff"], None, e, True)
         V.grid("al_river", 14, 300, lambda u, w: (mid(-62 + 118 * w) - 5.0 + 10 * u, -62 + 118 * w, hz(np.full(np.shape(w), 0.0), -62 + 118 * w) * 0 - 17.6 - 0.05 * (118 * w) + 0.35 * V.nz((u * 9).ravel(), (w * 90).ravel(), 0.9).reshape(np.shape(u))), m["al_foam"]).parent = e
 
     def _woods(self, m, e):
@@ -397,14 +397,14 @@ class Land:
         self.gr = {}
 
         def spots(cx, cy, rad, n):
-            a, d = r.uniform(0, 2 * PI, n), rad * np.sqrt(r.random(n))
+            a, d = r.uniform(0, 2 * PI, n), rad * 1.35 * r.random(n) ** 0.62             # thinner and thinner towards the edge
             P = np.column_stack([cx + d * np.cos(a), cy + d * np.sin(a)])
             ok = (off_path(P[:, 0], P[:, 1]) > 0.42 + 0.22 * r.random(n)) & (np.hypot(P[:, 0], P[:, 1]) > 1.30) & (np.abs(P[:, 0] - mid(P[:, 1])) > 7.20)
             ok &= ~((np.abs(P[:, 0] - HS.x) < 3.1) & (np.abs(P[:, 1] - HS.y) < 3.6))
             for x, y, q in ((-6.5, -9.5, 2.0), (47.0, 2.5, 1.6), (12.5, -15.0, 2.3), (90.0, -29.0, 1.9), (78.5, 1.0, 1.4)):
                 ok &= np.hypot(P[:, 0] - x, (P[:, 1] - y) * 1.6) > q
             return P[ok]
-        Z = (spots(0, 0, 4.2, 60000), spots(0, -1, 9.5, 90000), spots(53.6, -6, 5.5, 70000), spots(70.4, -6, 5.5, 60000), spots(98.5, -19, 6.5, 80000))
+        Z = (spots(0, 0, 4.2, 60000), spots(0, -1, 9.5, 90000), spots(53.6, -6, 5.5, 70000), spots(70.4, -6, 5.5, 60000), spots(98.5, -19, 6.5, 80000), spots(26.0, -8.5, 7.0, 80000))
         for k, tones, lo, hi in (("spring", ((0.300, 0.330, 0.100), (0.205, 0.270, 0.066), (0.420, 0.370, 0.180)), 0.030, 0.105), ("summer", ((0.165, 0.260, 0.052), (0.120, 0.215, 0.040), (0.255, 0.300, 0.085)), 0.060, 0.210)):
             L = []
             for j, P in enumerate(Z if k == "spring" else Z[:2]):
@@ -689,7 +689,9 @@ def sis_(m):
     p = kid_(m, "si119", 0.68, "girl", "bz_hair2", "al_must", "al_mustd")
     import gaggle as GG
     GG._over(p, "si119_coat")
-    GN.beanie(p.h.head, m, "al_cream")
+    q = H.empty("si119_hat", p.h.head, (0, 0.010, 0.050))
+    q.scale = (0.98, 0.98, 0.80)
+    GN.beanie(q, m, "al_cream")
     e = p.rg = H.empty("si119_rg", p.g.root, (0, 0.004, 0.905))
     k = 10
     for i in range(k):
