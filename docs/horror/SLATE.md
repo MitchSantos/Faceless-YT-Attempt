@@ -1586,3 +1586,17 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** something new is on its way to the bridge.
 - **Colour rule:** TURQUOISE belongs to whoever our words have called: his eyes, his bell, and the dragon's eyes. The rest is a red bridge, orange maples, amber lantern light and a plum-dark night.
 - **Comment question:** What would you say is coming behind you?
+
+## 114 My Brother Touched the Golden Goose. Don't Touch My Brother (story card, told)
+
+- **Folklore:** "The Golden Goose", Grimm no. 64, the best known of the "All Stick Together" tales (ATU 571): whoever touches the goose with the golden feathers sticks to it, and whoever pulls sticks to him, until the whole parade passes a king's daughter who has never laughed. Sources: https://en.wikipedia.org/wiki/The_Golden_Goose, https://gutenberg.org/files/5314/5314-h/5314-h.htm, https://childstories.org/en/the-golden-goose-1723.html. (The tale was read in Margaret Hunt's translation; the other pages as search summaries only.)
+- **Ours:** that the goose holds nobody, that you only stick if you want something, that the one who loves him most is the one who can't touch him, that nobody can want anything while laughing, the swim team, the soup on a long stick, the last feather.
+- **Handled with care:** the old tale calls its hero a simpleton and pays with a bride; both are left out. The girl at the window is not a joke and not a prize, her laugh is what saves everybody. The swim team wears long coats.
+- **No gore:** nobody is hurt; a boy sits down in the grass.
+- **Hook:** "My brother touched the golden goose. Don't touch my brother."
+- **Fair clues:** my hand stops five centimetres from his; each of them looks at the one they want back; the goose has her wings folded; a sparrow sits down on her and flies off again.
+- **The turn:** "The goose wasn't holding anybody. You only stick if you want something. And I wanted my brother back. More than anything. So I could never touch him."
+- **The end:** she laughs, the whole line laughs, they let go. A week later nobody knows where the goose went. "I do. It's in our yard. And it really is beautiful. I don't want the goose. I only want one feather."
+- **The loop:** the finger is on its way to the feather, and that is where the first line starts.
+- **Colour rule:** GOLD belongs to the goose, her light and her one loose feather. The rest is mist, sage, slate, lilac flannel and pale wood.
+- **Comment question:** What would you have reached for?

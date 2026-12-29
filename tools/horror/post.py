@@ -1927,6 +1927,29 @@ def clover(a):
     return grain(vignette(a + np.array([0.012, 0.010, 0.020]), 0.24), 0.021, 9)
 
 
+def gosling(a):
+    """EP114: one feather. Mist, sage, slate and lilac flannel on a grey March road, and gold for the goose alone."""
+    hot = np.clip(a - 0.62, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.24 * glow * np.array([1.08, 0.98, 0.80])
+    a = np.clip(a, 0, None) ** 0.86
+    lum = a.mean(2, keepdims=True)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:]
+    gold = np.clip((g - 1.55 * b) * 7, 0, 1) * np.clip((r - 1.04 * g) * 10, 0, 1)
+    a = lum + (a - lum) * (0.84 + 0.30 * gold)
+    m = np.clip((lum - 0.06) * 1.6, 0, 1)
+    tone = np.array([0.955, 0.990, 1.075]) * (1 - m) + np.array([1.000, 1.004, 1.000]) * m
+    a = a * (tone * (1 - gold) + np.array([1.30, 1.19, 0.92]) * gold)
+    a = np.clip(a, 0, None)
+    a = a - 0.36 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.010, 0.013, 0.020]), 0.24), 0.020, 9)
+
+
 def ahorn(a):
     """EP113: somebody bigger. Maple red, ochre and old timber in low light, slate and plum at night, and turquoise for whoever our words have called."""
     hot = np.clip(a - 0.62, 0, 1)

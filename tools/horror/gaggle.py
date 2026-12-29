@@ -222,6 +222,9 @@ class Goose(SA.Bird):
         super().__init__(dict(m, sa_plate=m["ga_plate"], sa_core=m["ga_core"], sa_lid=m["ga_ring"], sa_beak=m["ga_bill"], sa_leg=m["ga_foot"]), name, 8)
         self.m = m
         self.loose = self._plates(name + "_loose", 1, 9, 5, [1.0], None)
+        r_ = np.random.default_rng(31)
+        tn = np.concatenate([q[3] + r_.uniform(-0.10, 0.10, q[2]) for q in self.FOLD])
+        self.fold = [self._plates(f"{name}_fold{q}", len(tn), 9, 5, tn, self.root) for q in (0, 1)]
         for q in (self.lamp, self.lamp2):
             q.data.color = (1.0, 0.62, 0.24)
         self.tip = V3((0, 0, 0))
@@ -391,6 +394,11 @@ class Goose(SA.Bird):
         self._co(self.coat, surf(np.maximum(s_, -0.062), aa, hh))
         self._tail(P, zb, f, t, 0.0)
         self._wings(P, zb - 0.020, f, t, wing, w, dn, uu)
+        if wing < 0.02:
+            self._folded(surf)
+        else:
+            for o in self.fold:
+                self._co(o, np.repeat(np.array([(0, 0, zb)]), len(o.data.vertices), 0))
         W_ = M @ X_
         self.root.matrix_world = W_
         # the one that is loose: it stands up from the others
@@ -461,6 +469,67 @@ class Goose(SA.Bird):
             c = np.array(q)[None] + np.outer(self.wL * L_, d) + np.outer(0.020 * self.wL ** 2, np.array((0, 0, 1.0)))
             out.append(c + np.outer(self.wW * self.wS * 0.027, sd) + np.outer(-0.005 * self.wW ** 2, sd.cross(d)))
         self._co(self.tail, np.vstack(out))
+
+
+    FOLD = ((0.170, 0.004, 7, 0.36, 0.0), (0.275, 0.085, 9, 0.52, 1.0), (0.322, 0.205, 9, 0.62, 2.0), (0.362, 0.268, 8, 0.70, 3.0), (0.398, 0.318, 7, 0.78, 4.0), (0.430, 0.360, 6, 0.86, 5.0), (0.456, 0.400, 5, 0.94, 6.0))    # root, tip, how many, tint, layer
+
+    def _folded(self, surf):
+        """Both wings laid over her flanks: long feathers behind, shorter and shorter rows of them towards the shoulder, like tiles."""
+        lo = lambda q: np.interp(q, (0.0, 0.08, 0.20, 0.32, 0.42, 0.46), (0.42, 0.80, 1.38, 1.66, 1.52, 1.34))     # noqa: E731
+        hi = lambda q: np.interp(q, (0.0, 0.08, 0.20, 0.32, 0.42, 0.46), (0.02, 0.12, 0.26, 0.44, 0.72, 0.92))     # noqa: E731
+        for o, s in zip(self.fold, (-1, 1)):
+            U, A_, Hh = [], [], []
+            for u0, u1, n_, _, lay in self.FOLD:
+                for j in range(n_):
+                    v = (j + 0.5) / n_
+                    uv = u0 + (u1 + 0.018 * abs(v - 0.45) - u0) * self.wL
+                    ha = (0.78 / n_) * (lo(uv) - hi(uv))
+                    U.append(uv)
+                    mid = lo(uv) + (hi(uv) - lo(uv)) * v
+                    A_.append(s * (mid + ha * self.wW * self.wS))
+                    Hh.append(0.0125 + 0.0012 * lay + 0.0014 * j / n_ + 0.0075 * self.wL ** 1.2 - 0.0022 * self.wW ** 2)
+            self._co(o, surf(np.concatenate(U), np.concatenate(A_), np.concatenate(Hh)))
+
+    def _wings(self, P, zb, f, t, k, w, dn, uu):
+        """Spread, k 0.02..1; folded wings are laid by _folded."""
+        if k < 0.02:
+            for o in self.wing:
+                self._co(o, np.repeat(np.array([(0, 0, zb)]), len(o.data.vertices), 0))
+            return
+        body = P[:, 1] > -0.30
+        ys, ws, cz, ds, us = (q[body][::-1] for q in (P[:, 1], w, P[:, 2], dn, uu))
+        for o, s in zip(self.wing, (-1, 1)):
+            e_ = lambda a, b: a + (b - a) * k                    # noqa: E731
+            sh = V3((s * e_(0.115, 0.080), -0.150, zb + e_(0.070, 0.085)))
+            U1 = V3((s * e_(0.25, 0.86), e_(0.95, 0.10), e_(-0.02, 0.50))).normalized() * e_(0.150, 0.20)
+            U2 = V3((s * e_(-0.02, 0.96), e_(-0.55, -0.10), e_(-0.10, 0.28))).normalized() * e_(0.070, 0.24)
+            U3 = V3((s * e_(-0.12, 0.93), e_(1.0, 0.18), e_(0.10, 0.34))).normalized() * e_(0.190, 0.22)
+            J = [sh, sh + U1, sh + U1 + U2, sh + U1 + U2 + U3]
+            out = []
+            for i, (b_, u, L_, wd, row) in enumerate(self.wf):
+                p = J[b_].lerp(J[b_ + 1], u)
+                g = (b_ + u) / 3.0
+                fo = V3((-s * 0.10 * g, 1.0, -0.10 + 0.16 * g))
+                op = V3((s * (0.12 + 1.50 * max(0.0, g - 0.22)), 0.22, -1.0 + 1.75 * max(0.0, g - 0.25)))
+                d = fo.lerp(op, k).normalized()
+                n_ = (V3((s, 0, 0.55)).lerp(V3((-s * 0.10, -1.0, 0.16)), k)).normalized()
+                sd = d.cross(n_).normalized()
+                n_ = sd.cross(d) * (1 if sd.cross(d).dot(n_) > 0 else -1)
+                off = 0.005 + 0.0050 * row + 0.0020 * (i % 2)
+                q = np.array(p + n_ * off + d * (-0.03 * (row > 0)))
+                c = q[None] + np.outer(self.wL * L_ * (0.74 + 0.26 * k), d) + np.outer(-0.030 * k * self.wL ** 2, n_)
+                v = c + np.outer(self.wW * self.wS * wd * 0.62 * (0.92 + 0.33 * k), sd) + np.outer((-0.005 * self.wW ** 2 + 0.004 * self.wL), n_)
+                if k < 0.98:                                    # the flank pushes it out
+                    x = v[:, 0] * s
+                    W1, Z1 = np.interp(v[:, 1], ys, ws), np.interp(v[:, 1], ys, cz)
+                    Dn, Up = np.interp(v[:, 1], ys, ds), np.interp(v[:, 1], ys, us)
+                    dz = v[:, 2] - Z1
+                    q_ = 1 - (dz / np.where(dz > 0, Up, Dn)) ** 2
+                    lim = np.where(q_ > 0, W1 * np.sqrt(np.maximum(q_, 0)), 0) + 0.016 + off
+                    lim = np.where(v[:, 1] > ys[-1] + 0.02, 0, lim)
+                    v[:, 0] = s * np.maximum(x, lim * (1 - k) + (lim - 0.03) * k)
+                out.append(v)
+            self._co(o, np.vstack(out))
 
 
 # ---------------------------------------------------------------- the land
@@ -659,26 +728,76 @@ class Tall:
 
 # ---------------------------------------------------------------- a sparrow
 class Sparrow:
-    """Somebody who wants nothing. set(M (its feet), flap or None, yaw)."""
+    """Somebody who wants nothing. set(M (its feet), flap or None, yaw). Built five times as big, so the down has the right size."""
 
     def __init__(self, m):
         e = self.e = H.empty("ga_spr")
-        b = SA.BY_ball("ga_sb", 0.030, m["ga_bird"], e, 24, 16)
-        b.scale, b.location, b.rotation_euler = (0.86, 1.32, 0.90), (0, 0.004, 0.036), (-0.42, 0, 0)
-        c = SA.BY_ball("ga_sc", 0.024, m["ga_birdl"], e, 20, 14)
-        c.scale, c.location = (0.90, 0.95, 1.05), (0, -0.014, 0.032)
-        h = self.h = H.empty("ga_shd", e, (0, -0.026, 0.068))
-        SA.BY_ball("ga_sh_", 0.0205, m["ga_bird"], h, 20, 14)
-        D.loft("ga_sbk", [[(C(a) * 0.0058 * (1 - u), -0.017 - 0.017 * u, 0.0052 * S(a) * (1 - u) - 0.001) for a in [2 * PI * i / 12 for i in range(12)]] for u in np.linspace(0, 0.96, 6)], m["ga_dark"], h)
+        g = self.g = H.empty("ga_spg", e)
+        g.scale = (0.2, 0.2, 0.2)
+        fur = GN.furmat("ga_down", 0.15)
+        BACK, NAPE, CROWN, CHEEK, BIB, BELLY, STREAK = (np.array(q) for q in ((0.170, 0.098, 0.060), (0.215, 0.098, 0.056), (0.165, 0.150, 0.142), (0.430, 0.400, 0.375), (0.022, 0.019, 0.018), (0.370, 0.340, 0.320), (0.035, 0.026, 0.022)))
+        z3 = lambda x, y, z: np.array((x, y, z), float)          # noqa: E731
+
+        def tb(P, N):
+            up = sm((N[:, 2] + 0.05 + 0.6 * (P[:, 1] > 0) * 0.3) / 0.35)
+            c = GN.mix(np.ones((len(P), 1)) * BELLY, np.ones((len(P), 1)) * BACK, up)
+            c = GN.mix(c, np.ones((len(P), 1)) * STREAK, up * (np.sin(P[:, 0] * 115) > 0.35))
+            return GN.mix(c, np.ones((len(P), 1)) * BIB, sm((0.055 - np.abs(P[:, 0])) / 0.02) * sm((-P[:, 1] - 0.10) / 0.03) * sm((P[:, 2] - 0.215) / 0.03))
+
+        def th(P, N):
+            c = np.ones((len(P), 1)) * CHEEK
+            c = GN.mix(c, np.ones((len(P), 1)) * NAPE, sm((P[:, 2] - 0.012) / 0.02) * sm((np.abs(P[:, 0]) + 0.6 * P[:, 1] - 0.020) / 0.03))
+            c = GN.mix(c, np.ones((len(P), 1)) * CROWN, sm((P[:, 2] - 0.052) / 0.018))
+            return GN.mix(c, np.ones((len(P), 1)) * BIB, sm((0.040 - np.abs(P[:, 0])) / 0.015) * sm((-P[:, 1] - 0.040) / 0.02) * sm((-0.012 - P[:, 2]) / 0.015))
+        body = [((0, -0.050, 0.205), (0.122, 0.118, 0.130)), ((0, 0.045, 0.172), (0.126, 0.160, 0.118)), ((0, 0.165, 0.150), (0.072, 0.095, 0.060))]
+        MC.put("ga_sb", GN.pelt("ga_sb", body, 15000, fur, lambda P, N: 0.046, lambda P, N: z3(0, 1.0, -0.35), tb, 3, 0.22, 0.75, 0.0026), None, g)
+        h = self.h = H.empty("ga_shd", g, (0, -0.112, 0.335))
+        MC.put("ga_sh_", GN.pelt("ga_sh_", [((0, 0, 0), (0.088, 0.094, 0.084)), ((0, 0.050, -0.045), (0.080, 0.075, 0.075))], 8000, fur, lambda P, N: 0.026, lambda P, N: z3(0, 1.0, -0.25), th, 4, 0.20, 0.75, 0.0019), None, h)
+        for up in (1, -1):
+            D.loft("ga_sbk", [[(C(a) * 0.029 * (1 - u) ** 0.8, -0.072 - 0.082 * u, (S(a) * 0.030 * (1 - u) ** 0.8 if S(a) * up > 0 else 0) - 0.006 - 0.004 * u + 0.0012 * up) for a in [2 * PI * i / 20 for i in range(20)]] for u in np.linspace(0, 0.97, 10)], m["ga_dark"], h)
         for s in (-1, 1):
-            SA.BY_ball("ga_sey", 0.0036, m["ga_eye"], h, 12, 8).location = (s * 0.0158, -0.0115, 0.004)
-            E.tubes("ga_sl_", [[(s * 0.010, 0.002, 0.018), (s * 0.011, -0.002, 0.001), (s * 0.011, -0.014, 0.001)]], 0.0013, m["ga_dark"], e, 6)
-        D.loft("ga_st", [[(x * (0.007 + 0.006 * u), 0.036 + 0.052 * u, 0.030 - 0.012 * u + z) for x, z in ((-1, 0), (1, 0), (1, 0.002), (-1, 0.002))] for u in (0, 0.5, 1)], m["ga_bird"], e)
-        self.w = []
+            q = SA.BY_ball("ga_sey", 0.0165, m["ga_eye"], h, 20, 14)
+            q.location = (s * 0.0790, -0.040, 0.016)
+            SA.BY_ball("ga_seg", 0.0036, m["ga_spark"], h, 10, 8).location = (s * 0.0905, -0.0485, 0.0245)
+            L = [[(s * 0.050, 0.010, 0.085), (s * 0.052, 0.002, 0.045), (s * 0.054, -0.012, 0.008)]]
+            L += [[(s * 0.054, -0.012, 0.008), (s * (0.054 + 0.050 * S(a)), -0.012 - 0.050 * C(a), 0.006), (s * (0.054 + 0.078 * S(a)), -0.012 - 0.078 * C(a), 0.003)] for a in (-0.45, 0.0, 0.45, PI)]
+            for q_ in L:
+                E.tubes("ga_sl_", [q_], 0.0055, m["ga_dark"], g, 8)
+        tone = GN.tonemat("ga_quill", 0.72, 0.18)
+
+        def vane(nm, rows, cols, par):
+            """A sheet of rows of points, coloured point by point."""
+            V_, C_, w = [q for r_ in rows for q in r_], [q for r_ in cols for q in r_], len(rows[0])
+            F = np.array([(i * w + j, i * w + j + 1, (i + 1) * w + j + 1, (i + 1) * w + j) for i in range(len(rows) - 1) for j in range(w - 1)])
+            o = MC.put(nm, GN.tonemesh(nm, np.array(V_, float), F, np.array(C_, float), tone), None, par)
+            o.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+            return o
+
+        def ink(k, edge):
+            """Feather after feather: dark in the middle, a pale edge."""
+            q = (k * 7) % 1.0
+            return tuple(STREAK * (1 - edge) + (BACK * 1.25 if q < 0.72 else CHEEK * 0.75) * edge) if q > 0.22 else tuple(STREAK)
+        for i in range(5):                                      # the tail
+            a = (i - 2) * 0.085
+            rows = [[(x * (0.018 + 0.010 * u) + S(a) * 0.30 * u, 0.215 + 0.285 * u * C(a), 0.150 - 0.075 * u + 0.004 * (i % 2) - 0.002 * abs(x)) for x in np.linspace(-1, 1, 7)] for u in np.linspace(0, 1, 9)]
+            vane("ga_st", rows, [[tuple(STREAK * 1.6 if abs(x) < 0.75 else BACK) for x in np.linspace(-1, 1, 7)] for u in range(9)], g)
+        self.w, self.f = [], []
         for s in (-1, 1):
-            q = H.empty("ga_sw", e, (s * 0.019, -0.008, 0.048))
-            D.loft("ga_swm", [[(s * 0.066 * u, -0.006 + (0.030 - 0.016 * u) * v + 0.016 * u, 0.0012 * (1 if i < 6 else -1)) for i, v in enumerate(list(np.linspace(0, 1, 6)) + list(np.linspace(1, 0, 6)))] for u in np.linspace(0, 1, 8)], m["ga_bird"], q)
+            q = H.empty("ga_sw", g, (s * 0.085, -0.045, 0.262))
+            n_ = 43
+            rows = [[(s * 0.40 * u, -0.030 - 0.045 * S(PI * u) + (0.185 - 0.115 * u) * v + 0.120 * u * u, 0.018 * S(PI * v) - 0.02 * u * u) for v in np.linspace(0, 1, n_)] for u in np.linspace(0, 1, 18)]
+            vane("ga_swm", rows, [[ink(v, 1.0 if v < 0.40 else 0.6) for v in np.linspace(0, 1, n_)] for u in range(18)], q)
             self.w.append(q)
+            y_ = np.linspace(0, 1, 26)
+            hw = np.interp(y_, (0, 0.12, 0.35, 0.65, 0.9, 1.0), (0.030, 0.062, 0.074, 0.055, 0.026, 0.006))
+            rows = []
+            for u, w_ in zip(y_, hw):
+                yy = -0.110 + 0.400 * u
+                zc = 0.232 - 0.085 * u
+                bw = float(np.interp(yy, (-0.16, -0.10, 0.0, 0.10, 0.18, 0.26, 0.30), (0.085, 0.130, 0.146, 0.138, 0.110, 0.078, 0.066)))
+                rows.append([(s * (bw * math.sqrt(max(0.05, 1 - (1.5 * (v * w_ + 0.02)) ** 2 / 0.0165 * 0.22)) - 0.012 * v * v), yy, zc + v * w_) for v in np.linspace(-1, 1, n_)])
+            bar = lambda u, v: tuple(CHEEK * 0.95) if abs(u - 0.30 - 0.06 * v) < 0.022 else ink((v + 1) / 2 + 0.05 * u, 1.0)    # noqa: E731
+            self.f.append(vane("ga_swf", rows, [[bar(u, v) for v in np.linspace(-1, 1, n_)] for u in y_], g))
         self.obs = [o for o in fam(e) if o.type != "EMPTY"]
         self.set()
 
@@ -686,4 +805,596 @@ class Sparrow:
         self.e.matrix_world = FAR if M is None else M
         self.h.rotation_euler = (0, 0, yaw)
         for s, q in zip((-1, 1), self.w):
-            q.rotation_euler = (0, -s * (0.9 * S(flap)), 0) if flap is not None else (0.1, s * 1.35, -s * 1.25)
+            q.rotation_euler = (0, -s * (0.15 + 0.85 * S(flap)), 0) if flap is not None else (0, 0, 0)
+            q.scale = (1, 1, 1) if flap is not None else (1e-4, 1e-4, 1e-4)
+        for q in self.f:
+            q.scale = (1, 1, 1) if flap is None else (1e-4, 1e-4, 1e-4)
+
+
+# ---------------------------------------------------------------- the people
+SKINS = dict(post96_skin=(0.470, 0.280, 0.200), gp1_skin=(0.560, 0.360, 0.265), gp2_skin=(0.200, 0.118, 0.080), gp3_skin=(0.420, 0.262, 0.180), gp5_skin=(0.540, 0.345, 0.255), gp6_skin=(0.330, 0.200, 0.135))
+W0 = (((0.050, -0.055, -0.050), (0.0060, -0.0030, 0.0), 0.034), ((-0.050, -0.055, -0.050), (-0.0060, -0.0030, 0.0), 0.034), ((0.0, -0.105, -0.020), (0, 0.004, 0.001), 0.018))
+W1 = (((0.050, -0.055, -0.050), (-0.0030, 0.0030, 0.0), 0.034), ((-0.050, -0.055, -0.050), (0.0030, 0.0030, 0.0), 0.034), ((0.0, -0.105, -0.020), (0, 0.004, 0.001), 0.018))
+LONG = 0.96                                                     # metres for two steps: the whole line keeps time
+
+
+def _slip(p, m, key="ga_slip"):
+    """Slippers on a grown-up, or on a child whose boots were cut low."""
+    for o in {q.name: q for q in _objs(p)}.values():
+        if o.name.startswith(("l_boot",)):
+            o.data.materials[0] = m[p.cloth]
+        elif o.name.startswith(("l_foot", "l_sole")):
+            o.data.materials[0] = m[key]
+
+
+def _objs(p):
+    import belfry as BF
+    return BF.objs_(p)
+
+
+def _shut(p, m, key):
+    """Gathers the ends of the sleeves round the wrists, so that nobody looks into a dark pipe."""
+    for q, (_, fore) in enumerate(p.g.arms):
+        lathe(f"ga_shut{q}", [(0.0425, -0.2350), (0.0405, -0.2385), (0.0330, -0.2400), (0.0225, -0.2375), (0.0150, -0.2340)], m[key], fore, (0, 0, 0), 28, False)
+    return p
+
+
+def man_(m, nm, k, cloth, hair, warp, seed, low=0.0, sculpt="deacon", cut=(1, 8000, 0.05)):
+    """A man in flannel pajamas and slippers."""
+    p = BA.man(m, nm, k, SKINS.get(nm + "_skin", (0.560, 0.360, 0.265)), cloth, cloth, hair, sculpt, warp, seed)
+    p.cloth = cloth
+    BA.nohat(p), TG.manhair(p, m, hair, seed, *cut)
+    for q in [o.name for o in fam(p.g.root) if o.name.startswith(("l_flap",))]:
+        bpy.data.objects.remove(bpy.data.objects[q])
+    for o in p.objs():
+        if o.name.startswith("l_collar"):
+            o.data.materials[0] = m["ga_pip"]
+    _slip(p, m)
+    return _shut(p, m, cloth)
+
+
+def woman_(m, cloth, hair, skin=""):
+    p = TG._mama(dict(m, ti_sk=m["bz_sk" + skin], ti_hd=m["bz_hd" + skin], ti_nl=m["bz_nl" + (skin if skin == "2" else "")], fu_jeand=m[cloth]), cloth, hair)
+    p.cloth = cloth
+    _slip(p, m)
+    return _shut(p, m, cloth)
+
+
+def post_(m):
+    import rime as RI
+    p = RI.post_(dict(m, ri_navy=m["ga_post0"], ri_navyd=m["ga_post1"], ri_brass=m["ga_steel"], ri_leath=m["ga_bag"]))
+    p.cloth = "ga_post1"
+    return _shut(p, m, "ga_post0")
+
+
+def swim_(m, nm, k, warp, seed):
+    """One of the swim team: a long parka down to the shins, a rubber cap, goggles pushed up."""
+    import askew as AK
+    p = BA.man(m, nm, k, SKINS[nm + "_skin"], "ga_swim", "ga_swim", "bz_hair2", "deacon", warp, seed)
+    p.cloth = "ga_swim"
+    BA.nohat(p)
+    for q in [o.name for o in p.h.hair] if isinstance(p.h.hair, list) else []:
+        if q in bpy.data.objects:
+            bpy.data.objects.remove(bpy.data.objects[q])
+    p.h.hair = []
+    AK._long(p, dict(m, ak_btn=m["ga_swimd"]), "ga_swim", "ga_swimd", 1.335, 0.33)
+    n = 40
+    a = np.linspace(0, 2 * PI, n, endpoint=False)
+    rows = []                                                   # the cap lies on the skull
+    for e_ in np.linspace(-0.04, PI / 2 - 0.03, 16):
+        L = []
+        for q in a:
+            d = V3((C(e_) * C(q), C(e_) * S(q), S(e_)))
+            o = V3((0, 0.012, 0.040))
+            hit = p.h.tree.ray_cast(o + d * 0.4, -d)[0]
+            r = ((hit - o).length if hit is not None else 0.10) + 0.0045
+            L.append(tuple(o + d * r))
+        rows.append(L)
+    c = D.loft("ga_cap", rows, m["ga_cap"], p.h.head, cap=True)
+    c.rotation_euler = (0.0, 0, 0)
+    for s in (-1, 1):
+        d = V3((s * 0.036, -0.090, 0.052))
+        hit = p.h.tree.ray_cast(V3((d.x, -0.4, d.z)), V3((0, 1, 0)))[0]
+        y = (hit.y if hit is not None else -0.09) - 0.012
+        g_ = H.empty("ga_go", p.h.head, (d.x, y, d.z))
+        g_.rotation_euler = (-0.30, 0, s * 0.42)
+        q = SA.BY_ball("ga_gl", 0.020, m["ga_gog"], g_, 24, 14)
+        q.scale = (1.10, 0.42, 0.78)
+        SA.BY_ring("ga_gr", 0.0205, 0.0042, m["ga_gogr"], g_, 30, 8).scale = (1.08, 1, 0.80)
+    L = []
+    for q in np.linspace(-PI / 2 + 0.62, 1.5 * PI - 0.62, 40):  # the strap
+        d = V3((C(q), S(q), 0))
+        o = V3((0, 0.012, 0.056))
+        hit = p.h.tree.ray_cast(o + d * 0.4, -d)[0]
+        L.append(tuple(o + d * (((hit - o).length if hit is not None else 0.10) + 0.0080)))
+    E.tubes("ga_gs", [L], 0.0034, m["ga_gogr"], p.h.head, 8)
+    for o in p.objs():
+        if o.name.startswith("l_collar"):
+            o.data.materials[0] = m["ga_swimd"]
+        elif o.name.startswith(("l_foot", "l_sole")):
+            o.data.materials[0] = m["ga_swimd"]
+        elif o.name.startswith("l_boot"):
+            o.data.materials[0] = m["ga_swim"]
+    return _shut(p, m, "ga_swim")
+
+
+# who stands in the line, and what the hand is doing that is free
+WHO = ("post", "swimA", "swimB", "swimC", "lady", "old", "brush", "mug")
+LAUGH1, LAUGH2, SITS, FREE, HOLDS = 8, 9, 10, 11, 12
+
+
+def folk_(m, i):
+    if i == 0:
+        return post_(m)
+    if i in (1, 2, 3):
+        return swim_(m, f"gp{i}", (0, 0.98, 0.93, 1.02)[i], (None, W0, W1, W1)[i], 40 + i)
+    if i == 4:
+        return woman_(m, "ga_p3", "bz_hair2", "2")
+    if i == 5:
+        p = man_(m, "gp5", 0.97, "ga_p4", "bz_grey", W1, 5, sculpt="gramps", cut=(1, 4600, 0.30))
+        rr = []                                                 # his sleeping mask, pushed up
+        for q in np.linspace(0, 2 * PI, 40, endpoint=False):
+            d = V3((C(q), S(q), 0.18 * -S(q)))
+            hit = p.h.tree.ray_cast(V3((0, 0.01, 0.052)) + d * 0.4, -d)[0]
+            rr.append((d, (hit - V3((0, 0.01, 0.052))).length if hit is not None else 0.10))
+        D.loft("ga_mask", [[tuple(V3((0, 0.01, 0.052 + z)) + d * (r + 0.004 + g_)) for d, r in rr] for z, g_ in ((-0.014, 0.0), (-0.012, 0.006), (0.012, 0.006), (0.014, 0.0))], m["ga_p6"], p.h.head, cap=False)
+        return p
+    if i == 6:
+        return man_(m, "gp6", 1.02, "ga_p5", "bz_hair2", W0, 9)
+    return woman_(m, "ga_p6", "bz_hair")
+
+
+def pose_(p, i, q, M=None, ph=0.0, hands=None, curls=None, more=None, **face):
+    """Somebody of the line in attitude q (0-7 walking, or q None with ph metres walked), standing at M, looking to -Y. Also for Mom and Dad (i = "both" / "one")."""
+    k, M = p.k, M or Matrix.Identity(4)
+    R = M.to_3x3()
+    G = lambda w, f, n: B.grip(M @ (V3(w) * k), R @ V3(f).normalized(), R @ V3(n).normalized())     # noqa: E731
+    f = dict(lids=0.92, smile=0.10, jaw=0.0, gaze=(0.0, -0.1), nod=0.10, yaw=0.0)
+    kw = dict(hands=(None, None), hint=(0.75, 0.30, -0.55), lean=0.05, drop=0.0)
+    kw["feet"] = ((-0.090, 0.01, 0, 0), (0.090, -0.02, 0, 0))
+    rest = ((0.16, 0.18, 0.22, 0.30), 0.30)
+    cu = [rest, rest]
+    fwd = lambda s: G((s * 0.150, -0.455, 1.335), (-s * 0.06, -0.90, -0.42), (-s * 0.10, 0.42, -0.90))    # noqa: E731
+    P = M
+    both = i in (1, 2, 3, 4, "both")
+    side = 0 if i in (0, 5, 7, "one") else 1                    # the hand that holds on
+    if q is None or q < 8:
+        w = BT.stride(LONG * q / 8 if q is not None else ph, k, LONG)
+        kw.update(drop=w["drop"], lean=0.08, twist=w["twist"] * 0.5, feet=w["feet"])
+        h = [fwd(-1) if both or side == 0 else w["hands"][0], fwd(1) if both or side == 1 else w["hands"][1]]
+        if i in (0, 7):                                         # letters, a mug
+            h[1] = G((0.190, -0.300, 1.060), (-0.35, -0.90, 0.10), (-0.92, 0.30, 0.05))
+            cu[1] = ((0.95, 1.0, 1.05, 1.1), 0.7)
+        if i == 6:                                              # a toothbrush
+            h[0] = G((-0.200, -0.265, 1.345), (0.62, -0.28, 0.52), (0.40, 0.90, -0.05))
+            cu[0] = ((1.25, 1.30, 1.35, 1.40), 0.8)
+        kw["hands"] = tuple(h)
+    elif q == LAUGH1:
+        kw["lean"], kw["drop"], f["nod"], f["lids"], f["smile"], f["jaw"] = 0.42, 0.05, 0.10, 0.18, 0.85, 0.75
+        kw["hands"] = tuple(G((s * 0.165, -0.205, 1.000 + 0.035 * s), (-s * 0.93, -0.15, -0.05), (0.0, 0.98, 0.10)) for s in (-1, 1))
+        kw["hint"] = (0.90, 0.20, -0.35)
+    elif q == LAUGH2:
+        kw["lean"], f["nod"], f["lids"], f["smile"], f["jaw"] = -0.14, -0.38, 0.12, 0.85, 0.90
+        kw["hands"] = tuple(G((s * 0.400, -0.190, 1.080), (s * 0.70, -0.60, 0.25), (s * 0.05, 0.30, 0.95)) for s in (-1, 1))
+        kw["hint"] = (0.80, 0.40, -0.45)
+        kw["feet"] = ((-0.120, 0.06, 0, 0), (0.120, -0.05, 0, 0))
+    elif q == SITS:
+        fl = 0.780
+        P = M @ tr((0, 0, -fl * k))
+        kw["lean"], f["nod"], f["lids"], f["smile"], f["jaw"] = -0.16, -0.12, 0.20, 0.85, 0.62
+        kw["feet"] = ((-0.140, -0.680, fl + 0.020, 0.25), (0.150, -0.600, fl + 0.020, 0.25))
+        kw["hands"] = tuple(G((s * 0.300, 0.240, 0.120), (s * 0.35, 0.80, -0.42), (0.0, -0.42, -0.90)) for s in (-1, 1))
+        kw["hint"] = (0.70, 0.65, 0.10)
+        cu = [((0.12, 0.12, 0.15, 0.20), 0.1)] * 2
+    elif q == HOLDS:                                            # laughs, and still holds on
+        kw["lean"], f["nod"], f["lids"], f["smile"], f["jaw"] = -0.05, -0.26, 0.15, 0.85, 0.85
+        h = [fwd(-1) if both or side == 0 else None, fwd(1) if both or side == 1 else None]
+        if h[0] is None or h[1] is None:
+            j = 0 if h[0] is None else 1
+            h[j] = G(((-1, 1)[j] * 0.120, -0.215, 1.020), ((1, -1)[j] * 0.93, -0.15, -0.05), (0.0, 0.98, 0.10))
+        kw["hands"] = tuple(h)
+        kw["feet"] = ((-0.120, 0.04, 0, 0), (0.120, -0.03, 0, 0))
+    elif q == FREE:
+        f["nod"], f["smile"], f["lids"], f["gaze"] = 0.30, 0.45, 1.0, (0.0, -0.3)
+        kw["hands"] = tuple(G((s * 0.180, -0.340, 1.060), (-s * 0.10, -0.92, 0.30), (-s * 0.05, 0.25, 0.96)) for s in (-1, 1))
+    f.update({a: b for a, b in face.items() if a in ("lids", "smile", "jaw", "gaze", "nod", "yaw", "tilt")})
+    if hands:
+        kw["hands"] = tuple(a if b is None else b for a, b in zip(kw["hands"], hands))
+    kw.update(more or {})
+    for h, (a, b) in zip(p.g.hands, curls or cu):
+        h.set(a, b)
+    if hasattr(p, "hat"):
+        p.pose(P, dict({a: b for a, b in f.items() if a not in ("yaw", "nod", "tilt")}, yaw=f["yaw"], nod=f["nod"]), True if i == 0 else None, **kw)
+    else:
+        p.pose(P, f, **kw)
+    if hasattr(p.g, "_tail") and i in (1, 2, 3):
+        BL_tail(p.g)
+    return P
+
+
+def BL_tail(g):
+    import belle as BL
+    BL.Gent.tail(g)
+
+
+def _extra(m, i, p):
+    """What they still hold: letters, a toothbrush, a mug. Returns (objects, which hand, offset)."""
+    if i == 0:
+        e = H.empty("ga_let")
+        for j in range(5):
+            o = bx("ga_l", (0.0, -0.006 + 0.0032 * j, 0.004 * j), (0.200, 0.0022, 0.112), m["ga_env"], e, 0.0)
+            o.rotation_euler = (0, 0.05 * (j - 2), 0)
+        return e, 1, tr((0.0, -0.040, 0.105)) @ rot(G2, 4, "Z")
+    if i == 6:
+        e = H.empty("ga_tb")
+        E.tubes("ga_tbs", [[(0, 0, z) for z in np.linspace(-0.075, 0.075, 6)]], 0.0042, m["ga_pme"], e, 10)
+        bx("ga_tbb", (0, -0.0085, 0.062), (0.0095, 0.012, 0.026), m["ga_env"], e, 0.001)
+        return e, 0, tr((0.012, -0.036, 0.078)) @ rot(G2, 4, "Y")
+    if i == 7:
+        e = H.empty("ga_mu")
+        lathe("ga_muo", [(0.0001, 0.0), (0.036, 0.0), (0.040, 0.004), (0.041, 0.086), (0.0395, 0.090), (0.0365, 0.086), (0.035, 0.006), (0.0001, 0.005)], m["ga_pip"], e, (0, 0, 0), 40, False)
+        D.tube("ga_muh", D.bez([V3((0.038, 0, 0.074)), V3((0.075, 0, 0.082)), V3((0.080, 0, 0.022)), V3((0.038, 0, 0.018))], 18), 0.0055, m["ga_pip"], e)
+        return e, 1, tr((-0.052, -0.052, 0.062)) @ rot(-G2, 4, "X") @ rot(-G2, 4, "Z") @ tr((0, 0, -0.045))
+    return None
+
+
+class Face:
+    """A thinned face that still laughs: every point follows the three points of the full face it was nearest to."""
+
+    def __init__(self, h, to=9000):
+        from mathutils.kdtree import KDTree
+        self.h, o = h, h.o
+        A0 = self._read(h.me)
+        kd = KDTree(len(A0))
+        for i, q in enumerate(A0):
+            kd.insert(q, i)
+        kd.balance()
+        o.modifiers.clear()
+        o.data = h.me.copy()
+        o.modifiers.new("d", "DECIMATE").ratio = min(1.0, to / len(A0))
+        bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        o.modifiers.clear()
+        o.data = self.me = me
+        T_ = self._read(me)
+        self.i, w = np.zeros((len(T_), 3), int), np.zeros((len(T_), 3))
+        for k, q in enumerate(T_):
+            for j, (_, n_, d) in enumerate(kd.find_n(q, 3)):
+                self.i[k, j], w[k, j] = n_, 1 / (d + 1e-5)
+        self.w = (w / w.sum(1)[:, None])[:, :, None]
+        self.off = T_ - (A0[self.i] * self.w).sum(1)
+
+    @staticmethod
+    def _read(me):
+        a = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", a)
+        return a.reshape(-1, 3)
+
+    def follow(self):
+        A = self._read(self.h.me)
+        self.me.vertices.foreach_set("co", ((A[self.i] * self.w).sum(1) + self.off).astype(np.float32).ravel())
+        self.me.update()
+
+
+def crowdbake(m, who=range(8), to=FOLKF):
+    """Offline (python3 gaggle.py, or gaggle.py 0,3,6 part.npz for some of them, then gaggle.py + part.npz ...): eight people in thirteen attitudes, into assets/horror/gaggle_folk.npz."""
+    import fold as FO
+    import belfry as BF
+    out, names = {}, []
+    for i in who:
+        p, st = folk_(m, i), {}
+        L = lambda: list({o.name: o for o in BF.objs_(p) if o.type in ("MESH", "CURVE")}.values())     # noqa: E731
+        if i in (1, 2, 3):
+            p.g._tail.name = "ga_handcoat"                      # so that nobody thins it out
+        keep = p.h.o.name
+        p.h.o.name = "ga_hd_face"                               # this one is thinned with care
+        FO._light(p, BF)
+        p.h.o.name = keep
+        fc = Face(p.h)
+        print("face", len(p.h.me.vertices), "->", len(fc.me.vertices), flush=True)
+        if i in (1, 2, 3):
+            v = np.empty(len(p.g._tail.data.vertices) * 3, np.float32)
+            p.g._tail.data.vertices.foreach_get("co", v)
+            assert len(v) == p.g._base.size, (len(v), p.g._base.size)
+        ex = _extra(m, i, p)
+        xo = [o for o in fam(ex[0]) if o.type != "EMPTY"] if ex else []
+        for q in range(13):
+            pose_(p, i, q)
+            fc.follow()
+            bpy.context.view_layer.update()
+            if ex:
+                ex[0].matrix_world = p.g.hands[ex[1]].root.matrix_world @ ex[2]
+                bpy.context.view_layer.update()
+            me = MC.bake(f"ga_f{i}{q}", L() + xo)
+            a = np.empty(len(me.vertices) * 3, np.float32)
+            me.vertices.foreach_get("co", a)
+            lp, lt, mi, s_ = np.empty(len(me.loops), np.int32), np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), bool)
+            me.loops.foreach_get("vertex_index", lp), me.polygons.foreach_get("loop_total", lt), me.polygons.foreach_get("material_index", mi), me.polygons.foreach_get("use_smooth", s_)
+            if q == 0:
+                ms = [x.name.split(".")[0] for x in me.materials]
+                names.extend(x for x in ms if x not in names)
+                st["used"], st["lp"] = np.unique(lp), lp
+                new = np.zeros(len(me.vertices), np.int32)
+                new[st["used"]] = np.arange(len(st["used"]))
+                out[f"{i}_l"], out[f"{i}_n"], out[f"{i}_s"] = new[lp].astype(np.uint16 if len(st["used"]) < 65536 else np.uint32), lt.astype(np.uint8), s_
+                out[f"{i}_m"] = np.array([names.index(x) for x in ms], np.uint8)[mi]
+            assert len(lp) == len(st["lp"]) and (lp == st["lp"]).all()
+            a = np.round(a.reshape(-1, 3)[st["used"]] * 3000).astype(np.int16)
+            out[f"{i}{q}_v"] = a if q == 0 else (a - st["first"]).astype(np.int16)
+            if q == 0:
+                st["first"] = a
+            bpy.data.meshes.remove(me)
+        print(i, WHO[i], len(st["used"]), flush=True)
+        for nm in [o.name for o in L() + xo]:
+            bpy.data.objects.remove(bpy.data.objects[nm])
+    out["names"] = np.array(names)
+    np.savez_compressed(to, **out)
+    print("materials", names)
+
+
+def merge_(parts):
+    out, names = {}, []
+    for f in parts:
+        z = np.load(f)
+        nm = [str(q) for q in z["names"]]
+        names.extend(x for x in nm if x not in names)
+        k_ = np.array([names.index(x) for x in nm], np.uint8)
+        for k in z.files:
+            if k != "names":
+                out[k] = k_[z[k]] if k.endswith("_m") else z[k]
+    out["names"] = np.array(names)
+    np.savez_compressed(FOLKF, **out)
+    print("materials", names)
+
+
+class Folk:
+    """The line behind Dad. set(metres walked, [(who, matrix, attitude or None (walks), how much of it 0..1[, what he comes from]), ...]). Everybody keeps time, so one mesh walks for all who look alike."""
+
+    def __init__(self, m, n=1100, own=3):
+        z = np.load(FOLKF)
+        look_ = {q.name.split(".")[0]: q for q in bpy.data.materials}
+        look_.update({q.name.split(".")[0]: q for q in m.values() if isinstance(q, bpy.types.Material)})
+        if any(str(q) not in look_ and str(q) not in SKINS for q in z["names"]):
+            import fuente as FU
+            for q in FU.mats().values():
+                if isinstance(q, bpy.types.Material):
+                    look_.setdefault(q.name.split(".")[0], q)
+        for q in z["names"]:
+            if str(q) not in look_:
+                look_[str(q)] = D.mat(str(q), SKINS[str(q)], 0.6)
+        ms = [look_[str(q)] for q in z["names"]]
+        self.V, self.me, self.walk, self.own = [], [], [], []
+        for i in range(8):
+            lp, lt, mi, s_ = z[f"{i}_l"].astype(np.int32), z[f"{i}_n"].astype(np.int32), z[f"{i}_m"].astype(np.int32), z[f"{i}_s"]
+            V_ = [((z[f"{i}{q}_v"].astype(np.int32) + (z[f"{i}0_v"] if q else 0)) / 3000.0).astype(np.float32) for q in range(13)]
+
+            def new(nm, P):
+                me = bpy.data.meshes.new(nm)
+                me.vertices.add(len(P)), me.loops.add(len(lp)), me.polygons.add(len(lt))
+                me.vertices.foreach_set("co", P.ravel()), me.loops.foreach_set("vertex_index", lp)
+                me.polygons.foreach_set("loop_start", np.concatenate([[0], np.cumsum(lt)[:-1]]).astype(np.int32))
+                for x in ms:
+                    me.materials.append(x)
+                me.update()
+                me.polygons.foreach_set("material_index", mi), me.polygons.foreach_set("use_smooth", s_)
+                me.update()
+                return me
+            self.V.append(V_)
+            self.walk.append(new(f"ga_wk{i}", V_[0]))
+            self.me.append({q: new(f"ga_at{i}{q}", V_[q]) for q in range(8, 13)})
+            self.own.append([new(f"ga_ow{i}{j}", V_[0]) for j in range(own)])
+        self.o = [MC.put(f"ga_wn{i}", self.walk[i % 8]) for i in range(n)]
+        self.last, self.far = None, [False] * n
+        self.set(0, [])
+
+    def objs(self):
+        return self.o
+
+    def _at(self, i, s):
+        u = (s / LONG * 8) % 8
+        a, k = int(u) % 8, u - int(u)
+        return self.V[i][a] * (1 - k) + self.V[i][(a + 1) % 8] * k
+
+    def set(self, s, rows):
+        if rows and self.last != s:
+            for i in range(8):
+                self.walk[i].vertices.foreach_set("co", self._at(i, s).astype(np.float32).ravel()), self.walk[i].update()
+            self.last = s
+        used = [0] * 8
+        for j, o in enumerate(self.o):
+            if j >= len(rows):
+                if not self.far[j]:
+                    o.matrix_world, self.far[j] = FAR, True
+                    o.hide_render = True
+                continue
+            i, M, q, k, *q0 = rows[j]
+            if q is None or k <= 0.0:
+                me = self.me[i][q0[0]] if q0 and q0[0] is not None else self.walk[i]
+            elif k >= 1.0:
+                me = self.me[i][q]
+            elif used[i] < len(self.own[i]):
+                me = self.own[i][used[i]]
+                used[i] += 1
+                me.vertices.foreach_set("co", ((self.V[i][q0[0]] if q0 and q0[0] is not None else self._at(i, s)) * (1 - k) + self.V[i][q] * k).astype(np.float32).ravel()), me.update()
+            else:
+                me = self.me[i][q] if k > 0.5 else self.me[i][q0[0]] if q0 and q0[0] is not None else self.walk[i]
+            if o.data != me:
+                o.data = me
+            if self.far[j]:
+                o.hide_render = False
+            o.matrix_world, self.far[j] = M, False
+
+
+ROW = [0, 1, 2, 3, 1, 3, 2] + [int(q) for q in np.random.default_rng(12).permutation(np.repeat((4, 5, 6, 7), 300))]
+for _j in range(8, len(ROW)):                                   # nobody stands behind somebody who looks the same
+    if ROW[_j] == ROW[_j - 1]:
+        ROW[_j] = 4 + (ROW[_j] - 4 + 1) % 4
+
+
+# ---------------------------------------------------------------- the family
+def kid_(m, name, k, cloth, trim, hair, style, skin="", coat=False):
+    import ginkgo as GK
+    if coat:
+        p = VI._kid(m, name, k, "bz_sk" + skin, "bz_hd" + skin, "bz_nl", "bz_grn", hair, "ga_coat", "bz_boot", "bz_jean", False)
+        MC.boots(p, m, "ga_bag", 0.235), VI._dress(p, m, "ga_coat", VI.COAT, "ga_coatd", 0.0, 0.0, 1.0)
+        for i in range(4):                                      # toggles
+            z = 1.180 - 0.115 * i
+            w = float(np.interp(z, [q[0] for q in VI.COAT[::-1]], [q[2] for q in VI.COAT[::-1]]))
+            q = lathe(name + "_tg", [(0.0001, -0.020), (0.0055, -0.017), (0.0070, 0.0), (0.0055, 0.017), (0.0001, 0.020)], m["ga_stick"], p.g.root, (0, 0, 0), 16, False)
+            q.matrix_local = tr((0, -w - 0.012, z)) @ rot(G2, 4, "Y")
+        B.torus(name + "_sc", 0.080, 0.026, 1.318, m["ga_scarf"], p.g.root)
+        bx(name + "_se", (0.060, -0.158, 1.175), (0.062, 0.020, 0.230), m["ga_scarf"], p.g.root, 0.009).rotation_euler = (0.10, 0.06, 0)
+        import haricot as HC
+        GK.cuffs(p, m, "ga_pip")
+        SK.benchlegs(p, m, "bz_jean")
+        HC.kneel(p, m, "bz_jean", "ga_bag")
+        return p
+    p = SK._kid(m, name, k, skin, hair, style, cloth, jean=cloth)
+    VI._dress(p, m, cloth, BC.PYJ, trim, 0.0, 0.0, 1.05)
+    lathe(name + "_nb", [(0.060, 1.298), (0.070, 1.302), (0.072, 1.318), (0.062, 1.324)], m[trim], p.g.root, (0, 0.002, 0), 48, False)
+    for i in range(4):
+        SA.BY_ball(name + "_bt", 0.0085, m["ga_pip"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
+    for o in p.objs():
+        if o.name.startswith(name + "_boot"):
+            for j in range(len(o.data.materials)):
+                o.data.materials[j] = m["ga_slip"]
+    GK.cuffs(p, m, trim)
+    SK.benchlegs(p, m, cloth)
+    return p
+
+
+def me_(m, coat=True):
+    return kid_(m, "me114" if coat else "mp114", 0.84, "ga_pme", "ga_pip", "bz_hair", "boy", coat=coat)
+
+
+def bro_(m):
+    return kid_(m, "br114", 0.92, "ga_pbro", "ga_pip", "bz_hair", "parted")
+
+
+def girl_(m):
+    import lea as LE
+    p = SK._kid(m, "gi114", 0.92, "2", "bz_hair2", "girl", "ga_grey", jean="ga_grey")
+    VI._dress(p, m, "ga_grey", LE.SMOCK, "ga_pip", 0.0, 0.0, 1.05)
+    return p
+
+
+def mom_(m):
+    return woman_(m, "ga_pmom", "bz_hair")
+
+
+def dad_(m):
+    p = man_(m, "dad114", 1.04, "ga_pdad", "bz_hair2", W0, 21, cut=(1, 6500, 0.10))
+    TK.fullbeard(p, m, "bz_hair2", 6, 5200, 0.0)
+    return p
+
+
+# ---------------------------------------------------------------- things
+def flask_(m):
+    """My thermos of soup."""
+    e = H.empty("ga_fl")
+    lathe("ga_flb", [(0.0001, 0.0), (0.040, 0.0), (0.043, 0.005), (0.043, 0.205), (0.036, 0.222), (0.030, 0.226), (0.0001, 0.226)], m["ga_post0"], e, (0, 0, 0), 44, False)
+    lathe("ga_flc", [(0.0001, 0.292), (0.030, 0.292), (0.034, 0.288), (0.036, 0.226), (0.0001, 0.226)], m["ga_steel"], e, (0, 0, 0), 44, False)
+    lathe("ga_flr", [(0.0438, 0.052), (0.0445, 0.054), (0.0445, 0.066), (0.0438, 0.068)], m["ga_steel"], e, (0, 0, 0), 44, False)
+    e.matrix_world = FAR
+    return e
+
+
+def pole_(m, L_=2.05):
+    """A soup spoon tied to a long stick. Origin at my end, the spoon at -Y."""
+    e = H.empty("ga_po")
+    E.tubes("ga_pos", [[(0.004 * S(3 * u), -L_ * u, 0.006 * S(5 * u)) for u in np.linspace(-0.12, 0.93, 30)]], 0.0105, m["ga_stick"], e, 12)
+    for i in range(7):
+        SA.BY_ring("ga_pot", 0.0125, 0.0022, m["ga_scarf"], e, 20, 6).location = (0, -L_ * (0.86 + 0.0055 * i), 0.002)
+    E.tubes("ga_pon", [[(0, -L_ * 0.84, 0.013), (0, -L_ * 0.93, 0.014), (0, -L_ - 0.020, 0.012), (0, -L_ - 0.045, 0.004)]], 0.0045, m["ga_steel"], e, 10)
+    b = lathe("ga_pob", [(0.0001, -0.0150), (0.012, -0.0135), (0.022, -0.007), (0.0265, 0.0010), (0.0250, 0.0015), (0.020, -0.005), (0.011, -0.0110), (0.0001, -0.0122)], m["ga_steel"], e, (0, 0, 0), 36, False)
+    b.location, b.scale = (0, -L_ - 0.075, 0.004), (0.95, 1.35, 1)
+    s = lathe("ga_pop", [(0.0001, -0.0015), (0.0235, -0.0015)], m["ga_soup"], e, (0, 0, 0), 30, False)
+    s.location, s.scale = (0, -L_ - 0.075, 0.004), (0.95, 1.35, 1)
+    e["tip"] = L_ + 0.075
+    e.matrix_world = FAR
+    return e
+
+
+class Letters:
+    """Post that falls out of a hand. set(t0 seconds since, M of the hand, ground)."""
+
+    def __init__(self, m, n=11):
+        self.o = []
+        for i in range(n):
+            o = bx("ga_pl", (0, 0, 0), (0.200, 0.112, 0.0022), m["ga_env"], None, 0.0)
+            self.o.append(o)
+        r = np.random.default_rng(8)
+        self.r = r.uniform(-1, 1, (n, 7))
+        self.set()
+
+    def set(self, t=None, at=None, gz=0.0):
+        for i, o in enumerate(self.o):
+            if t is None:
+                o.matrix_world = FAR
+                continue
+            a, b, c, d, e, f, g = self.r[i]
+            u = max(0.0, t - 0.10 * i * 0.5)
+            fall = 0.75 + 0.18 * f                              # metres a second, it sails
+            h0 = at[2] - gz
+            T_ = h0 / fall
+            k = min(u, T_)
+            z = at[2] - fall * k
+            sw = min(1.0, k * 1.6)
+            end = 1 - sm((k - T_ + 0.30) / 0.30)
+            o.matrix_world = tr((at[0] + 0.42 * a * sw + 0.10 * S(4.5 * k + 3 * c), at[1] + 0.42 * b * sw + 0.08 * C(4 * k + 2 * d), z + 0.006 + 0.003 * i)) @ rot(1.6 * c + 2.0 * k * d, 4, "Z") @ rot((0.9 * S(5 * k + c * 3)) * float(end), 4, "X") @ rot((0.7 * C(4.4 * k + d * 3)) * float(end), 4, "Y")
+
+
+def slipper_(m):
+    """One that somebody left behind."""
+    e = H.empty("ga_sli")
+    rows = []
+    for z, k in ((0.0, 0.96), (0.012, 1.0), (0.022, 0.97)):
+        rows.append([(0.048 * k * (S(a)) * (1.08 if C(a) > 0 else 0.86), -0.125 * k * C(a), z) for a in np.linspace(0, 2 * PI, 48, endpoint=False)])
+    D.loft("ga_sl0", rows, m["ga_slip"], e)
+    rows = []
+    for u in np.linspace(0, 1, 16):                             # the upper, open at the heel
+        y = 0.010 - 0.126 * u
+        w = 0.052 * math.sqrt(max(0.0, 1 - (max(0, u - 0.35) / 0.66) ** 2.2)) + 0.001
+        h = 0.052 * (1 - u ** 2.5) + 0.016
+        rows.append([(w * C(a), y, 0.018 + h * S(a)) for a in np.linspace(0, PI, 24)])
+    D.loft("ga_sl1", rows, m["ga_slip"], e, cap=False, closed=False).modifiers.new("t", "SOLIDIFY").thickness = 0.006
+    e.matrix_world = FAR
+    return e
+
+
+def prints_(m, y0=-112.0, y1=-134.0):
+    """What is left on the road: webbed feet, going away. One mesh lying on the road."""
+    V_, F = [], []
+    y, i = y0, 0
+    s0, s1 = float(np.interp(y0, _Y, _S)), float(np.interp(y1, _Y, _S))
+    s = s0
+    while s > s1:
+        x, y, a = onroad(s)
+        sd = (-1) ** i
+        M = tr((x, y, 0)) @ rot(a - sd * 0.14, 4, "Z") @ tr((sd * 0.075, 0, 0))
+        n = len(V_)
+        P = [(0.0, 0.030)]
+        for q in np.linspace(-0.52, 0.52, 25):
+            e_ = abs((((q + 0.52) / 1.04) * 2) % 1 - 0.5) * 2
+            R = 0.100 + 0.034 * e_ ** 1.5
+            P.append((S(q) * R, -C(q) * R))
+        for p_ in P:
+            w = M @ V3((p_[0], p_[1], 0))
+            V_.append((w.x, w.y, hz1(w.x, w.y) + 0.0055))
+        F += [(n, n + j, n + j + 1) for j in range(1, len(P) - 1)]
+        i += 1
+        s -= 0.165
+    o = E.solid("ga_prt", V_, F, m["ga_prt"] if "ga_prt" in m else D.mat("ga_prt", (0.105, 0.092, 0.080), 0.95), None, False)
+    o.visible_shadow = False
+    return o
+
+
+if __name__ == "__main__":
+    import sys
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    if len(sys.argv) > 2 and sys.argv[1] == "+":
+        merge_(sys.argv[2:])
+    elif len(sys.argv) > 2:
+        crowdbake(mats(), [int(q) for q in sys.argv[1].split(",")], sys.argv[2])
+    else:
+        crowdbake(mats())
