@@ -60,7 +60,7 @@ def shot(T, t):
 
 def goes(w, u):
     """How far along the road she is, u seconds into shot w."""
-    s, v = GO[w]
+    s, v = GO.get(w, (0.0, 0.0))
     return s - WALK * v * u
 
 
@@ -124,14 +124,14 @@ def _camera():
         wave=by("wave", (0, (-1.35, 0.40, 2.45), (0.45, 11.50, 0.95), 26), (1, (-1.75, 0.00, 3.25), (0.50, 13.50, 0.75), 25)),
         cant=by("cant", (0, (-0.86, 0.43, 1.40), (0.03, 1.17, 1.16), 40), (1, (-0.84, 0.39, 1.42), (0.03, 1.19, 1.18), 38)),
         letgo=by("letgo", (0, (-2.35, -1.55, 1.9), (0.25, 3.15, 0.72), 25), (1, (-2.65, -1.95, 2.3), (0.25, 3.45, 0.62), 25)),
-        fell=by("fell", (0, (-2.45, 0.45, 0.80), (0.08, 0.72, 0.68), 27), (1, (-2.35, 0.85, 0.78), (0.08, 1.10, 0.56), 27)),
+        fell=by("fell", (0, (-2.45, 0.70, 0.80), (0.08, 0.96, 0.66), 27), (1, (-2.30, 1.20, 0.76), (0.08, 1.46, 0.50), 28)),
         empty=[("%0", (0.60, -123.93, 0.62), (0.88, -122.46, 0.38), 33), ("%1", (0.46, -124.08, 0.66), (0.74, -122.46, 0.42), 33)],
         week=[("%0", (1.15, -113.4, 0.86), (0.72, -119.6, -0.10), 27), ("%1", (0.95, -114.6, 0.74), (0.55, -121.8, -0.06), 27)],
         ido=[("%0", (4.90, 4.66, 1.30), (6.12, 5.00, 1.33), 40), ("%1", (5.05, 4.72, 1.31), (6.12, 5.00, 1.34), 45)],
         yard=[("%0", (5.9, 4.6, 1.55), (YX - 0.10, YY, 0.52), 27), ("%1", (5.6, 5.3, 1.40), (YX - 0.05, YY, 0.54), 31)],
         beaut=[("%0", (YX + 0.62, YY - 1.05, 0.86), (YX, YY + 0.10, 0.80), 40), ("%1", (YX + 0.50, YY - 0.86, 0.90), (YX, YY + 0.16, 0.86), 48)],
         want2=[("%0", (YX - 0.95, YY + 1.55, 0.62), (YX + 0.42, YY - 1.6, 0.72), 28), ("%1", (YX - 0.85, YY + 1.35, 0.66), (YX + 0.36, YY - 1.4, 0.76), 30)],
-        one=[("%0", (YX - 0.58, YY - 0.92, 0.94), (YX + 0.02, YY - 0.60, 0.70), 44), ("%1", (YX - 0.46, YY - 0.84, 0.88), (YX + 0.02, YY - 0.58, 0.70), 56)],
+        one=[("%0", (YX - 0.60, YY - 0.90, 0.90), (YX - 0.04, YY - 0.60, 0.70), 40), ("%1", (YX - 0.48, YY - 0.80, 0.85), (YX - 0.05, YY - 0.555, 0.675), 50)],
     )
     out = []
     for a, b, w in SHOTS:
@@ -234,6 +234,7 @@ def animate(st, f):
         M.pose_(q, "both", M.FREE, M.FAR)
     sp.set(), le.set(), gl.set()
     fl.matrix_world = po.matrix_world = sl.matrix_world = M.FAR
+    fk.fresh = False
     M.show([pr], w == "week")
     for q in st.area:
         q.data.energy, q.visible_glossy = 0.0, False
@@ -291,7 +292,7 @@ def animate(st, f):
         fc.update(face or {})
         return fc
 
-    def kid(p, x, y, turn=0.0, z=0.0, hands=None, signs=("rest", "rest"), how="stand", face=None, lean=0.0, **kw):
+    def kid(p, x, y, turn=0.0, z=0.0, hands=None, signs=("rest", "rest"), how="stand", face=None, lean=0.0, straight=None, legs=0.0, **kw):
         for h, q in zip(p.g.hands, signs):
             h.sign(*(q if isinstance(q, tuple) else (q,)))
         kw.setdefault("hint", (0.55, 0.35, -0.60))
@@ -304,6 +305,15 @@ def animate(st, f):
             p.kneel(x, y, turn, z=z, face=fc, lean=lean, **kw)
         else:
             p.stand(x, y, turn, z=z, face=fc, lean=lean, **kw)
+        if straight is not None:                                # this hand goes on where the forearm points
+            i, n = straight
+            at_ = p.g.hands[i].root.matrix_world.translation.copy()
+            f_ = (at_ - p.g.arms[i][1].matrix_world.translation).normalized()
+            kw["hands"] = [B.grip(at_, f_, (X.to_3x3().normalized() @ V3(n)).normalized()) if j == i else q for j, q in enumerate(kw["hands"])]
+            p.stand(x, y, turn, z=z, face=fc, lean=lean, **kw)
+        if legs:                                                # sitting on the ground, legs out in front
+            for j, lg in enumerate(p.g.legs):
+                lg.rotation_euler.x = -legs + 0.06 * j
         return X
 
     def finger(X, s_, tip, fac=0.88, dip=0.0):
@@ -543,7 +553,7 @@ def animate(st, f):
         x, y, a = M.onroad(s + 0.79, -1.32)
         z = M.hz1(x, y)
         if w == "come":
-            family(8, bf=dict(smile=0.12 + 0.2 * ease(t, T("time1") - 0.1, T("time1") + 0.3), jaw=lips("s1"), lids=1.02 * (1 - blink(1.3)), gaze=(-0.25, 0.05)), free=((-0.565, -0.215, 1.10 + 0.03 * ease(t, T("pull1") - 0.1, T("pull1") + 0.2)), (-0.93, -0.28, 0.20), (0.20, 0.03, 0.98)), sign="open", lean=0.14, head=-0.95, nod=-0.05, tilt=-0.08)
+            family(8, bf=dict(smile=0.12 + 0.2 * ease(t, T("time1") - 0.1, T("time1") + 0.3), jaw=lips("s1"), lids=1.02 * (1 - blink(1.3)), gaze=(-0.25, 0.05)), free=((-0.565, -0.215, 1.10 + 0.03 * ease(t, T("pull1") - 0.1, T("pull1") + 0.2)), (-0.93, -0.28, 0.20), (0.20, 0.03, 0.98)), sign="open", straight=(0, (0.10, 0.10, 0.98)), lean=0.14, head=-0.95, nod=-0.05, tilt=-0.08)
             kid(me, x, y, a, z, HANG_, step=ph, head=1.0)
             bpy_update()
             e = br.h.head.matrix_world.translation
@@ -731,13 +741,13 @@ def animate(st, f):
                 st0 = finger(tr((road(y_(GO["fell"][0] + D["bro"]))[0], y_(GO["fell"][0] + D["bro"]), z)) @ rot(a, 4, "Z") @ rot(0.06, 4, "X") @ Matrix.Scale(br.k, 4), 1, (0.95, y_(GO["fell"][0] + 0.60), 0.55))
                 L = own(ARMS)(X)
                 HB = (mixm(own(HANG_)(X)[0], L[0], e), mixm(st0, L[1], e))
-            kid(br, x, y, a, z + sit * br.k, HB, ("open", "point" if t < a0 else "open"), lean=lean, nod=-0.10 - 0.15 * k, face=dict(smile=0.8, jaw=0.55 + 0.2 * S(23 * t), lids=mix(0.25, 1.10, ease(t, a0, a0 + 0.12)) if t < a0 + 0.6 else 1.0))
+            kid(br, x, y, a, z + sit * br.k, HB, ("open", "point" if t < a0 else "open"), lean=lean, legs=(1.36 + lean) * k, nod=-0.10 - 0.15 * k, face=dict(smile=0.8, jaw=0.55 + 0.2 * S(23 * t), lids=mix(0.25, 1.10, ease(t, a0, a0 + 0.12)) if t < a0 + 0.6 else 1.0))
         else:
             q = ease(t, T("empty1") - 0.15, T("empty1") + 0.30)
             hug = ease(t, T("empty1") + 0.62, T("empty1") + 1.02)
             PALMS = both(((-0.125, -0.330, 1.020), (-0.06, -0.86, 0.50), (-0.05, 0.46, 0.88)))
-            kid(br, x, y, a, z + sit * br.k, PALMS, ("open", "open"), lean=lean + 0.12, nod=0.42 - 0.40 * hug, head=-0.35 * hug, face=dict(smile=mix(0.1, 0.75, hug), lids=1.0 * (1 - blink(1.3)) * (1 - 0.55 * hug), gaze=(0.0, -0.4 * (1 - hug))), hint=(0.75, 0.30, -0.50))
-            xm = x - 1.05 + 0.62 * hug
+            kid(br, x, y, a, z + sit * br.k, PALMS, ("open", "open"), lean=lean + 0.12, legs=1.36 + lean + 0.12, nod=0.42 - 0.40 * hug, head=-0.35 * hug, face=dict(smile=mix(0.1, 0.75, hug), lids=1.0 * (1 - blink(1.3)) * (1 - 0.55 * hug), gaze=(0.0, -0.4 * (1 - hug))), hint=(0.75, 0.30, -0.50))
+            xm = x - 1.05 + 0.57 * hug
             KX = lambda p: V3(p)    # noqa: E731
             HUG = (((-0.120, -0.330, 1.10), (0.10, -0.96, 0.20), (0.30, 0.30, -0.90)), ((0.180, -0.330, 1.08), (-0.10, -0.96, 0.15), (-0.55, 0.30, -0.80)))
             kid(me, xm, y + 0.10, face_(1.0, -0.10), z, HUG, ("hang", "hang"), "kneel", lean=0.10 + 0.10 * hug, nod=0.02, head=0.20 * hug, tilt=0.30 * hug, face=dict(smile=0.7, lids=mix(1.0, 0.12, hug)), hint=(0.85, 0.20, -0.40))
@@ -751,7 +761,7 @@ def animate(st, f):
             m_ = tr((0, 0, 0.012 * (0.5 + 0.5 * S(2 * PI * 3.7 * t + 1.7 * j)) * (q != M.SITS))) @ M.place(GO["fell"][0] + D["row"] + 0.9 + GAP * j, WOBBLE[j] + (0.55 + 0.75 * (q == M.SITS)) * (-1) ** j) @ rot(0.5 * (-1) ** j, 4, "Z")
             return (M.ROW[j], m_, q, 1.0, M.HOLDS)
         fk.set(ph, [rest_(j) for j in range(40)])
-        key(0, (x, y, 0.8), 34 if w == "fell" else 15, 0.4, 0.8, 2.4 if w == "fell" else 1.6, 0.9, PALE)
+        key(0, (x, y, 0.8), 34 if w == "fell" else 26, 0.4, 0.8 if w == "fell" else 0.25, 2.4 if w == "fell" else 1.5, 0.9, PALE)
         hero, wide = ((x, y - 0.1, 0.75), 2.2) if w == "fell" else ((x - 0.05, y - 0.15, 0.62), 1.3)
     # ================================================================ a week ago
     elif w == "week":
@@ -772,11 +782,11 @@ def animate(st, f):
             aim, turn = tuple(cam + V3((0.0, 0.0, 0.05))), 2.55
         elif w == "yard":
             turn = 2.5 * lk
-        go.set(Y, walk=0.0, step=0.0, neck=0.0, turn=turn, aim=aim, t=t, glow=1.75, power=1.5, fluff=0.35, lids=1 - blink(0.9), pull=None)
+        go.set(Y, walk=0.0, step=0.0, neck=0.0, turn=turn, aim=aim, t=t, glow=1.75, power=1.5, fluff=0.35, lids=1 - blink(0.9), pull=None, roll=0.85 * (w == "one"))
         if w == "ido":
             k = ease(t, T("do1") - 0.15, T("do1") + 0.20)
             kid(mp, 6.12, 5.00, face_(-1.0, 0.10), 0.185, HANG_, head=-0.20 + 0.36 * k, nod=0.05 - 0.05 * k, face=dict(smile=-0.05 + 0.32 * k, lids=1.0 * (1 - blink(0.0)), gaze=(0.35 - 0.40 * k, 0.0)))
-            F(0, (4.7, 6.6, 0.95), (6.1, 5.0, 1.32), 0.5, 13, WARM), key(1, (6.1, 5.0, 1.32), 3.0, 0.5, 0.4, 1.2, 0.5, COOL)
+            F(0, (4.7, 6.6, 0.95), (6.1, 5.0, 1.32), 0.5, 13, WARM), key(1, (6.1, 5.0, 1.32), 6.5, 0.4, 0.3, 1.2, 0.5, PALE)
             hero, wide = (6.05, 5.0, 1.34), 1.1
         elif w == "want2":
             e = (t - t0) / (t1 - t0)
@@ -787,16 +797,18 @@ def animate(st, f):
         elif w == "one":
             e = ease(t, t0 - 0.2, t1 + 0.25)
             tip = go.tip + V3((0.004, -0.20 * (1 - e) - 0.006, 0.035 * (1 - e)))
-            x, y, a = 4.66, 7.50, PI
+            x, y, a = 4.80, 8.12, PI
             z = M.hz1(x, y)
-            lean = 0.24
+            lean = 0.33
             X = tr((x, y, z)) @ rot(a, 4, "Z") @ rot(lean, 4, "X") @ Matrix.Scale(mp.k, 4)
-            kid(mp, x, y, a, z, (finger(X, -1, tip, 0.82), HANG_[1]), ("point", "rest"), lean=lean, nod=0.30, face=dict(smile=0.10, lids=1.05, gaze=(0.0, -0.4)))
+            kid(mp, x, y, a, z, (HANG_[0], finger(X, 1, tip, 0.82)), ("rest", "point"), lean=lean, nod=0.30, face=dict(smile=0.10, lids=1.05, gaze=(0.0, -0.4)))
             F(0, (3.6, 7.9, 1.5), (4.6, 8.4, 0.75), 0.5, 5, COLD)
             hero, wide = tuple(go.tip), 0.8
         else:
             F(0, (3.6, 6.8, 2.2), (4.5, 9.0, 0.3), 1.0, 12, COLD)
             hero, wide = ((YARD[0], YARD[1], 0.55), 3.0) if w == "yard" else (tuple(go.eye), 0.9)
+    if not fk.fresh:                                            # nobody in the road where nobody belongs
+        fk.set(0, [])
     st.hero = V3(hero)
     d = st.cam_o.data.dof
     st.f0 = st.f0 or d.aperture_fstop

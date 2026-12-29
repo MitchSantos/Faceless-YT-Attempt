@@ -1600,3 +1600,19 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the finger is on its way to the feather, and that is where the first line starts.
 - **Colour rule:** GOLD belongs to the goose, her light and her one loose feather. The rest is mist, sage, slate, lilac flannel and pale wood.
 - **Comment question:** What would you have reached for?
+
+## 115 It Grants Three Wishes. The Last Owner Used His Third to Forget the First Two (story card, decision)
+
+- **Folklore:** the tale of the three wishes (ATU 750A), in which somebody is granted three wishes, wastes two, and needs the third to undo them; and its best-known dark cousin, W. W. Jacobs's story "The Monkey's Paw" (1902), where each wish comes true at a price. Sources: https://en.wikipedia.org/wiki/Three_wishes, https://www.gutenberg.org/ebooks/12122, https://en.wikipedia.com/wiki/Monkey%27s_Paw. (Read as search summaries only, the pages themselves could not be opened from here.) The weight: a US penny is 2.5 g, a hundred million of them are 250 metric tons (https://measuringstuff.com/?p=13444).
+- **Ours:** the carved wooden hand that folds a finger for every wish and opens again for the next owner, the note, the pennies, the drought, the rain that forgot how to stop, the wish to forget, and that the last owner is always him.
+- **Handled with care:** Jacobs's dead son, the machinery and the story's India and its "fakir" are left out completely, and so is the animal's paw: the hand is a small wooden carving that belongs to no country. The boy's skin is lit well in every room, also at night.
+- **No gore:** nobody is hurt or drowned; in the flood everybody sits safely on the roof next to a boat.
+- **Hook:** "This hand grants three wishes. The last owner used his third one to forget the first two."
+- **Choice 1:** A MILLION DOLLARS (wrong: in pennies, two hundred and fifty tons) / NO MORE RAIN (right, for one game).
+- **Choice 2:** RAIN (wrong: "And it forgot how to stop.") / TO UNDO THE FIRST WISH (right: that morning again).
+- **Fair clues:** from the first picture on there are crumpled notes under the bed, a waterline on the wallpaper, one penny on the sill and his homework in the same handwriting beside the note.
+- **The turn:** "But I still knew. Every night, I lay awake, and listened. In case it stopped. And I had one finger left. But first, I wrote a note."
+- **The end:** the hand opens, the first line again, "I don't know who put them there. It's funny, though. That looks like my handwriting."
+- **The loop:** three fingers up, three wishes left, and it is raining before a game.
+- **Colour rule:** COBALT BLUE belongs to the rain and to all the water that comes from it. The rest is warm wood, wool, plaster and dust.
+- **Comment question:** What would you wish for, and how would it go wrong?

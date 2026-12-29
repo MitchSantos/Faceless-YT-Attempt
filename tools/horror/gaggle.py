@@ -164,6 +164,14 @@ def mats():
     n, g = D.mat, Q.gloss
     # the goose
     m["ga_plate"], m["_plate"] = SA.plate("ga_plate", GOLD, (0.50, 0.25, 0.050))
+    m["ga_fold"], m["_fold"] = SA.plate("ga_fold", GOLD, (0.50, 0.25, 0.050))    # the folded wings show only the tips of their feathers: those shine too
+    m["ga_lone"], m["_lone"] = SA.plate("ga_lone", GOLD, (0.50, 0.25, 0.050))    # and the one everybody wants, all the way to its end
+    for k_, v_ in (("ga_fold", 0.55), ("ga_lone", 1.0)):
+        for q in m[k_].node_tree.nodes:
+            if q.type == "MAP_RANGE" and abs(q.inputs["To Max"].default_value - 0.10) < 1e-4:
+                q.inputs["To Max"].default_value = v_
+            if q.type == "MAP_RANGE" and abs(q.inputs["To Max"].default_value - 1.25) < 1e-4:
+                q.inputs["To Max"].default_value = 0.75
     m["ga_core"], q = V.emit("ga_core", (0.62, 0.27, 0.045), 0.3)
     m["_core"] = q.inputs["Emission Strength"]
     q.inputs["Base Color"].default_value = (0.62, 0.32, 0.060, 1)
@@ -221,10 +229,16 @@ class Goose(SA.Bird):
     def __init__(self, m, name="ga"):
         super().__init__(dict(m, sa_plate=m["ga_plate"], sa_core=m["ga_core"], sa_lid=m["ga_ring"], sa_beak=m["ga_bill"], sa_leg=m["ga_foot"]), name, 8)
         self.m = m
-        self.loose = self._plates(name + "_loose", 1, 9, 5, [1.0], None)
+        self.loose = self._plates(name + "_loose", 1, 27, 9, [1.0], None)     # seen from close by: a finer mesh and a round end
+        l_, w_ = np.meshgrid(np.linspace(0, 1, 27), np.linspace(-1, 1, 9), indexing="ij")
+        self.oL, self.oW = l_.ravel(), w_.ravel()
+        self.oS = np.where(self.oL < 0.62, 0.34 + 0.66 * np.sin(np.clip(self.oL / 0.62, 0, 1) * PI / 2), np.sqrt(np.maximum(0.0, 1 - ((self.oL - 0.62) / 0.385) ** 2)))
         r_ = np.random.default_rng(31)
         tn = np.concatenate([q[3] + r_.uniform(-0.10, 0.10, q[2]) for q in self.FOLD])
         self.fold = [self._plates(f"{name}_fold{q}", len(tn), 9, 5, tn, self.root) for q in (0, 1)]
+        for q in self.fold:
+            q.data.materials[0] = m["ga_fold"]
+        self.loose.data.materials[0] = m["ga_lone"]
         for q in (self.lamp, self.lamp2):
             q.data.color = (1.0, 0.62, 0.24)
         self.tip = V3((0, 0, 0))
@@ -323,7 +337,7 @@ class Goose(SA.Bird):
         if hasattr(self, "loose"):
             self.loose.matrix_world = FAR
 
-    def set(self, M, walk=0.0, step=1.0, neck=0.0, aim=None, jaw=0.0, lids=1.0, wing=0.0, t=0.0, glow=1.0, power=1.0, turn=0.0, fluff=0.0, pull=None):
+    def set(self, M, walk=0.0, step=1.0, neck=0.0, aim=None, jaw=0.0, lids=1.0, wing=0.0, t=0.0, glow=1.0, power=1.0, turn=0.0, fluff=0.0, pull=None, roll=0.0):
         """walk: metres walked; step 0: she stands. neck: 0 upright .. 1 low and forward; turn: she looks over her shoulder (radians); aim as in Bird. pull: a world point the loose feather is drawn to."""
         m, f = self.m, 0.62 + 0.10 * fluff
         stride_ = 0.13
@@ -414,8 +428,9 @@ class Goose(SA.Bird):
             d.normalize()
         sd_ = d.cross(Wr @ V3((0, 0, 1))).normalized()
         up = sd_.cross(d)
-        c = np.array(base)[None] + np.outer(self.wL * L_, d) + np.outer(0.030 * k_ * np.sin(PI * self.wL), np.array(up))
-        self._co(self.loose, c + np.outer(self.wW * self.wS * 0.030 * k_, sd_) + np.outer(-0.005 * k_ * self.wW ** 2, up))
+        sd_, up = sd_ * C(roll) - up * S(roll), up * C(roll) + sd_ * S(roll)
+        c = np.array(base)[None] + np.outer(self.oL * L_, d) + np.outer(0.030 * k_ * np.sin(PI * self.oL), np.array(up))
+        self._co(self.loose, c + np.outer(self.oW * self.oS * 0.030 * k_, sd_) + np.outer(-0.005 * k_ * self.oW ** 2 * self.oS, up))
         self.loose.matrix_world = Matrix.Identity(4)
         self.tip, self.quill = base + d * L_, d
         for i, s in enumerate((-1, 1)):
@@ -452,6 +467,8 @@ class Goose(SA.Bird):
             q.rotation_euler.x = 1.35 * (1 - lids) - 1.05
         self.eye = self.H @ V3((0, -0.03, 0.02))
         m["_core"].default_value, m["_plate"].default_value = 0.30 * glow, 0.50 * glow
+        m["_lone"].default_value = 0.50 * glow * float(np.interp(glow, (0.9, 1.6), (0.40, 0.72)))
+        m["_fold"].default_value = 0.50 * glow * float(np.interp(glow, (0.9, 1.6), (0.30, 0.80)))
         self.lamp.location, self.lamp2.location = W_ @ V3((0, 0.12, zb + 0.62)), W_ @ V3((0, -0.16, 0.085))
         self.lamp.data.energy, self.lamp2.data.energy = 26.0 * glow * power, 5.0 * glow * power
         self.mid = W_ @ V3((0, 0, zb))
@@ -1196,6 +1213,7 @@ class Folk:
         return self.V[i][a] * (1 - k) + self.V[i][(a + 1) % 8] * k
 
     def set(self, s, rows):
+        self.fresh = True
         if rows and self.last != s:
             for i in range(8):
                 self.walk[i].vertices.foreach_set("co", self._at(i, s).astype(np.float32).ravel()), self.walk[i].update()
