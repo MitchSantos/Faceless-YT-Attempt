@@ -579,11 +579,25 @@ def animate(st, f):
     elif w in ("sea", "got2"):
         light(GREY, x=0.40), street.put(None, "sea", t=t)
         ra.set(cam, ahead, t, 1.0), rg.set(t, (X - 5, X + 3, -9.5, -3.6), SEA + 0.012, 1.0, 0.24)
-        zr = M.RIDGE - 0.335
+        zr = M.RIDGE - 0.255
+        RA_ = math.atan2(2.3, 3.1)                              # how steep the roof is
         k = 0.0 if w == "sea" else e_
 
         def sits(p, x, turn, hands, signs, **kw):
-            return kid(p, X + x, -0.02, turn, zr, hands, signs, "sit", **kw)
+            X_ = kid(p, X + x, -0.02, turn, zr, hands, signs, "sit", **kw)
+            laps = sorted((o for o in p.g.root.children if o.name.startswith(p.nm + "_lap")), key=lambda o: o.data.vertices[0].co.x + o.data.vertices[18].co.x)
+            for s, o, lg in zip((-1, 1), laps, p.g.legs):       # the soles on the shingles, whichever way they slope under this foot
+                h_, a_ = V3((s * 0.084, 0.03, 0.70)), V3((s * 0.084, -0.333, -p.off / p.k + 0.075))
+                lo, hi = -0.3, 1.1
+                for _ in range(24):
+                    q = (lo + hi) / 2
+                    c_ = X_ @ (h_ + rot(-q, 3, "X") @ (a_ - h_))
+                    lo, hi = (q, hi) if c_.z < 7.725 + math.tan(RA_) * c_.y + 0.082 * p.k / C(RA_) else (lo, q)
+                o.matrix_basis = tr(h_) @ rot(-q, 4, "X") @ tr(-h_)
+                f_ = math.atan(math.tan(RA_) * C(turn))
+                v_ = h_ + rot(-q, 3, "X") @ (a_ - h_) - rot(f_, 3, "X") @ V3((0, 0, -0.625))
+                lg.rotation_euler, lg.location = (f_, 0, 0), (0, v_.y, v_.z)
+            return X_
         U_, W_ = V3((0.205, -0.270, 1.010)), V3((-0.235, -0.330, 1.000))
         a = 0.0 if w == "sea" else -0.42
 
@@ -594,8 +608,8 @@ def animate(st, f):
         X_ = sits(me, 0.20, a, grips, ("fist", "fist"), nod=0.02 + 0.10 * k, head=0.0, face=dict(lids=0.62 * (1 - blink(0.5)), smile=-0.18, gaze=(0, 0)))
         um.set(tr(X_ @ U_) @ rot(0.06 * S(1.2 * t), 4, "Y"))
         wi.set(hold(X_ @ W_ - V3((0, 0, 0.040)), a), 1.0)
-        sits(tm[1], 1.18, -0.30 if w == "sea" else -0.95, both(((-0.085, -0.330, 0.765), (0.10, -0.93, -0.30), (0.0, 0.30, -0.95))), ("rest", "rest"), nod=-0.05, blinks=1.2, face=dict(lids=0.8, smile=-0.10))
-        sits(tm[2], -0.92, 0.1, both(((-0.085, -0.330, 0.765), (0.10, -0.93, -0.30), (0.0, 0.30, -0.95))), ("rest", "rest"), nod=-0.15, blinks=0.4)
+        sits(tm[1], 1.18, -0.20 if w == "sea" else -0.45, both(((-0.085, -0.285, 0.880), (0.10, -0.93, -0.22), (0.0, 0.22, -0.97))), ("rest", "rest"), nod=-0.05, blinks=1.2, face=dict(lids=0.8, smile=-0.10))
+        sits(tm[2], -0.92, 0.1, both(((-0.085, -0.285, 0.880), (0.10, -0.93, -0.22), (0.0, 0.22, -0.97))), ("rest", "rest"), nod=-0.15, blinks=0.4)
         if w == "sea":
             bt.matrix_world = tr((X - 1.7 + 0.25 * e_, -5.6, SEA - 0.17 + 0.03 * S(1.9 * t))) @ rot(1.15, 4, "Z") @ rot(0.04 * S(1.6 * t), 4, "Y")
             F(0, (X - 5.5, -9, SEA + 5), (X, -1, SEA + 1.8), 2.0, 420, PALE)
@@ -709,7 +723,7 @@ CHOICES = [dict(id="c1", title="WHAT DO YOU WISH FOR?", a="A MILLION DOLLARS", b
            dict(id="c2", title="TWO WISHES LEFT", a="RAIN", b="TO UNDO THE FIRST WISH", wrong="a", rewind="rw2", again="g1-0.10")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]
 MUTE = [("got1+1.75", "rw1"), ("got2+1.75", "rw2")]
-PAIRS = []
+PAIRS = [("me", "wish"), ("me", "bed"), ("me", "note"), ("me", "glove"), ("me", "umbrella"), ("me", "team0"), ("me", "team1"), ("me", "team2"), ("me", "team3"), ("team0", "team1"), ("team0", "team2"), ("team2", "team3"), ("team1", "umbrella"), ("team2", "umbrella"), ("pyj", "wish"), ("pyj", "bed"), ("pyj", "note"), ("mom", "dad"), ("me", "mom"), ("me", "dad"), ("team0", "mom"), ("note", "wish")]
 ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
 
 

@@ -120,6 +120,8 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "big113": ("rfHVfqlu6LXw4vLf7q4i", dict(stability=0.48, similarity_boost=0.8, style=0.35, speed=0.84)),  # EP113: Somebody Bigger
     "bro113": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.34, similarity_boost=0.8, style=0.50, speed=0.90)),  # EP113: my brother, five, very pleased with his idea
     "bro114": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.38, similarity_boost=0.8, style=0.45, speed=0.90)),   # EP114: my brother, ten, five days behind a goose
+    "sis116": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.65, speed=0.96)),   # EP116: my little sister, six, extremely proud of her number
+    "pan117": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.42, similarity_boost=0.8, style=0.40, speed=0.78)),   # EP117: whoever looks in every night; enormous, young, and very tired
     "giant108": ("nPczCjzI2devNBz1zQrb", dict(stability=0.52, similarity_boost=0.8, style=0.20, speed=0.80)),  # EP108: he who has no heart in his body; enormous, and shy
     "weave109": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.40, similarity_boost=0.8, style=0.45, speed=0.78)),  # EP109: whoever is at the other end of the thread
     "crk107": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.80)),  # EP107: the crooked man, very polite
@@ -315,6 +317,8 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "big113": "asetrate=44100*0.66,aresample=44100,atempo=1.20,highpass=f=40,bass=g=6:f=90,treble=g=2:f=3000,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.5:160|370|710:0.28|0.20|0.12,volume=4.2,alimiter=limit=0.88:level=0",
     "bro113": "asetrate=44100*1.22,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=2.5,alimiter=limit=0.8:level=0",
     "bro114": "asetrate=44100*1.13,aresample=44100,atempo=0.94,highpass=f=170,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.35,alimiter=limit=0.8:level=0",
+    "sis116": "asetrate=44100*1.16,aresample=44100,atempo=0.92,highpass=f=180,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.35,alimiter=limit=0.8:level=0",
+    "pan117": "asetrate=44100*0.90,aresample=44100,atempo=1.04,highpass=f=70,bass=g=3:f=160,treble=g=2:f=3600,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.5:140|330|620:0.24|0.17|0.11,volume=3.0,alimiter=limit=0.85:level=0",
     "giant108": "asetrate=44100*0.70,aresample=44100,atempo=1.16,highpass=f=42,bass=g=5:f=95,treble=g=2:f=3200,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.45:140|330|610:0.22|0.15|0.09,volume=4.6,alimiter=limit=0.85:level=0",
     "weave109": "asetrate=44100*0.86,aresample=44100,atempo=1.06,highpass=f=110,vibrato=f=6.5:d=0.10,treble=g=3:f=4200,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.4:47|113|241:0.30|0.22|0.12,volume=4.4,alimiter=limit=0.85:level=0",
     "crk107": "asetrate=44100*0.93,aresample=44100,atempo=1.04,highpass=f=70,bass=g=2:f=140,vibrato=f=1.1:d=0.14,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:38|71:0.16|0.10,volume=5.6,alimiter=limit=0.8:level=0",
