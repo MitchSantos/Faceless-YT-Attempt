@@ -65,7 +65,7 @@ def _mono(xs, ys):
     return f
 
 
-RIDGE = _mono((-400, -170, -150, -100, -40, 0, 26, 60, 92, 108, 134, 160, 205, 248, 292, 345, 410, 520), (-9, -1.5, -0.6, 0.0, -0.4, 0, 0.5, 4.6, 10.4, 11.0, 7.2, 10.0, 25.5, 33.0, 28.0, 49.0, 72.0, 84.0))
+RIDGE = _mono((-400, -170, -150, -100, -40, 0, 26, 60, 92, 108, 134, 160, 205, 248, 292, 345, 410, 520), (-9, -1.5, -0.6, 0.0, -0.4, 0, 0.7, 6.6, 14.6, 15.4, 10.5, 14.5, 34.0, 43.0, 37.5, 63.0, 90.0, 104.0))
 
 
 def rx(y):
@@ -128,7 +128,7 @@ def _land(name):
         L(tc.outputs["Object"], q.inputs["Vector"])
         q.inputs["Scale"].default_value, q.inputs["Detail"].default_value = s, d
     r1, r2 = N("ShaderNodeValToRGB"), N("ShaderNodeValToRGB")
-    for r, a, b_, p in ((r1, (0.066, 0.092, 0.058), (0.155, 0.178, 0.112), (0.34, 0.68)), (r2, (0.185, 0.165, 0.145), (0.330, 0.300, 0.262), (0.30, 0.72))):
+    for r, a, b_, p in ((r1, (0.074, 0.112, 0.056), (0.180, 0.218, 0.112), (0.34, 0.68)), (r2, (0.185, 0.165, 0.145), (0.330, 0.300, 0.262), (0.30, 0.72))):
         e = r.color_ramp.elements
         e[0].position, e[0].color, e[1].position, e[1].color = p[0], (*a, 1), p[1], (*b_, 1)
     ad = N("ShaderNodeMath")
@@ -154,7 +154,7 @@ def _land(name):
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.6, 0.02
     L(n3.outputs[0], bp.inputs["Height"]), L(bp.outputs[0], b.inputs["Normal"])
     b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = 0.95, 0.10
-    BI.air(m, 0.0040, 0.90)
+    BI.air(m, 0.0027, 0.86)
     return m
 
 
@@ -164,9 +164,9 @@ def mats():
     n, g = D.mat, Q.gloss
     # the goose
     m["ga_plate"], m["_plate"] = SA.plate("ga_plate", GOLD, (0.50, 0.25, 0.050))
-    m["ga_core"], q = V.emit("ga_core", (1.0, 0.44, 0.08), 0.8)
+    m["ga_core"], q = V.emit("ga_core", (0.62, 0.27, 0.045), 0.3)
     m["_core"] = q.inputs["Emission Strength"]
-    q.inputs["Base Color"].default_value = (0.42, 0.20, 0.03, 1)
+    q.inputs["Base Color"].default_value = (0.62, 0.32, 0.060, 1)
     m["ga_bill"] = BI._metal(n("ga_bill", (0.80, 0.37, 0.07), 0.30, (0.62, 0.26, 0.045), 60, 0.05), 0.75)
     m["ga_foot"] = BI._metal(n("ga_foot", (0.72, 0.34, 0.07), 0.38, (0.52, 0.22, 0.040), 90, 0.25), 0.60)
     m["ga_eye"] = g(n("ga_eye", (0.006, 0.005, 0.005), 0.08), 0.06, 0.8)
@@ -179,7 +179,7 @@ def mats():
     m["ga_bark"] = n("ga_bark", (0.082, 0.072, 0.066), 0.95, (0.038, 0.034, 0.033), 10, 0.5)
     m["ga_post"] = n("ga_post", (0.420, 0.410, 0.395), 0.85, (0.300, 0.292, 0.282), 9, 0.25)
     for k in ("ga_hedge", "ga_bark"):
-        BI.air(m[k], 0.0040, 0.90)
+        BI.air(m[k], 0.0027, 0.86)
     # houses
     m["ga_wall"] = n("ga_wall", (0.360, 0.385, 0.400), 0.85, (0.300, 0.322, 0.338), 3, 0.15)
     m["ga_wallg"] = n("ga_wallg", (0.235, 0.232, 0.250), 0.9, (0.180, 0.178, 0.194), 2.4, 0.3)
@@ -351,12 +351,12 @@ class Goose(SA.Bird):
         P = SA.catmull([(0, 0.360, zb + 0.070), (0, 0.22, zb + 0.026), (0, 0.0, zb), tuple(a_), tuple(n1), tuple(n2), tuple(nb)], SA.NS)
         T_ = np.gradient(P, axis=0)
         T_ /= np.linalg.norm(T_, axis=1)[:, None]
-        sd = np.cross(T_, np.stack([np.zeros(SA.NS), np.zeros(SA.NS), np.ones(SA.NS)], 1))
-        sd = np.where(np.linalg.norm(sd, axis=1)[:, None] < 0.25, np.array((-1.0, 0, 0)), sd)
-        sd /= np.linalg.norm(sd, axis=1)[:, None]
-        for i in range(1, SA.NS):
-            if sd[i] @ sd[i - 1] < 0:
-                sd[i] = -sd[i]
+        sd = np.zeros((SA.NS, 3))
+        v_ = np.array((-1.0, 0, 0))
+        for i in range(SA.NS):                                  # carried along the line, so it never twists
+            v_ = v_ - T_[i] * (v_ @ T_[i])
+            v_ = v_ / np.linalg.norm(v_)
+            sd[i] = v_
         nr = np.cross(sd, T_)
         nr *= np.sign(nr[SA.NS // 4, 2])
         L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
@@ -443,7 +443,7 @@ class Goose(SA.Bird):
         for q in self.lids:
             q.rotation_euler.x = 1.35 * (1 - lids) - 1.05
         self.eye = self.H @ V3((0, -0.03, 0.02))
-        m["_core"].default_value, m["_plate"].default_value = 1.5 * glow, 0.62 * glow
+        m["_core"].default_value, m["_plate"].default_value = 0.30 * glow, 0.50 * glow
         self.lamp.location, self.lamp2.location = W_ @ V3((0, 0.12, zb + 0.62)), W_ @ V3((0, -0.16, 0.085))
         self.lamp.data.energy, self.lamp2.data.energy = 26.0 * glow * power, 5.0 * glow * power
         self.mid = W_ @ V3((0, 0, zb))
@@ -513,15 +513,16 @@ class Land:
             DR.cottage(dict(m, dr_hwall=m["ga_wall"], dr_hroof=m["ga_roof"], dr_win=m["ga_dark"], dr_dark=m["ga_dark"]), e, x, y, hz1(x, y) - 0.4, a, 1.1)
         self.gr = {}
         r = np.random.default_rng(6)
-        for k, (y0, y1, n) in dict(home=(-13, 19, 150000), girl=(-136, -110, 120000)).items():
+        for k, (y0, y1, n) in dict(home=(-13, 19, 190000), girl=(-136, -110, 150000)).items():
             L = []
-            P_ = np.column_stack([r.uniform(-9.5, 14.0 if k == "home" else 9.5, n), r.uniform(y0, y1, n)])
+            yy, dd = r.uniform(y0, y1, n), 1.15 + r.exponential(2.4, n)
+            P_ = np.column_stack([rx(yy) + dd * r.choice((-1, 1), n), yy])
             q = np.abs(P_[:, 0] - rx(P_[:, 1]))
-            ok = (q > 1.18 + 0.35 * r.random(n)) & (r.random(n) < np.clip(1.25 - (q - 1.2) / 11.0, 0.12, 1))
+            ok = (q > 1.18 + 0.35 * r.random(n)) & (P_[:, 0] > -10) & (P_[:, 0] < 14)
             ok &= ~((np.abs(P_[:, 0] - HOME.x) < 2.5) & (np.abs(P_[:, 1] - HOME.y) < 3.7)) & ~((np.abs(P_[:, 0] - GIRL.x) < 2.2) & (np.abs(P_[:, 1] - GIRL.y) < 2.2))
             ok &= ~((np.abs(P_[:, 1] - 5.0) < 0.42 + 0.15 * r.random(n)) & (P_[:, 0] > 1) & (P_[:, 0] < 7)) & ~((np.abs(P_[:, 1] + 122.9) < 0.4) & (P_[:, 0] < -1) & (P_[:, 0] > -4.9))
             P_ = P_[ok]
-            for i, (lo, hi, tn, wd) in enumerate(((0.035, 0.085, (0.120, 0.150, 0.086), 2.2), (0.045, 0.120, (0.090, 0.128, 0.074), 2.2), (0.06, 0.17, (0.165, 0.165, 0.105), 1.9))):
+            for i, (lo, hi, tn, wd) in enumerate(((0.035, 0.085, (0.215, 0.275, 0.130), 1.7), (0.045, 0.120, (0.165, 0.235, 0.105), 1.6), (0.06, 0.17, (0.300, 0.300, 0.180), 1.3))):
                 o = DR.blades(f"ga_gr{k}", m["ga_blade"], P_[i::3], r, lo, hi, tn, wd, hz)
                 o.parent = e
                 L.append(o)
