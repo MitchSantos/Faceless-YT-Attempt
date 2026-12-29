@@ -5354,7 +5354,7 @@ def p_bronzesword(m, rng, W, kit, n):
     return _bronze(m, W, kit, n)
 
 
-def p_posse(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52, slope=0.0):
+def p_posse(m, rng, W, kit, n, rows=((0.0, 5), (0.46, 6), (0.92, 7), (1.38, 8)), s=0.74, gap=0.52, slope=0.0, mix=2):
     """David's angry men, row over row, each with a sword up. posse_pose() makes them march, stop and turn round."""
     base = []
     for i in range(6):

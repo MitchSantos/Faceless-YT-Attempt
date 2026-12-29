@@ -78,7 +78,7 @@ EP = dict(
     cast=dict(
         abi=dict(preset="woman1", robe=(0.26, 0.46, 0.52), cloth=(0.93, 0.80, 0.58), s=0.0), nabal=dict(preset="rich", brows=True, s=0.0),
         david=dict(preset="man4", robe=(0.50, 0.20, 0.24), hair=(0.42, 0.20, 0.09), brows=True, s=0.0), m1=dict(preset="man4", robe=(0.34, 0.36, 0.30), brows=True, s=0.0), m2=dict(preset="man3", robe=(0.44, 0.38, 0.28), s=0.0),
-        boyd=dict(preset="boy", robe=(0.50, 0.20, 0.24), hair=(0.42, 0.20, 0.09), s=0.0), gia=dict(preset="giant", s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
+        boyd=dict(preset="boy", robe=(0.50, 0.20, 0.24), hair=(0.42, 0.20, 0.09), s=0.0), gia=dict(preset="giant", robe=(0.36, 0.22, 0.44), s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
     ),
     props=dict(
         **{n: dict(kind="sheep", vis=0.0) for n in FLOCK},

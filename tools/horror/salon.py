@@ -268,7 +268,7 @@ class Shop:
         # the left window, with its sill outside, and a strip of sky and wall behind it
         y0, y1, z0, z1 = SILL
         BZ.boxes("sl_lw", [(tr((-RX - 0.05, y, (z0 + z1) / 2)), (0.12, 0.055, z1 - z0 + 0.05)) for y in (y0, y1)] + [(tr((-RX - 0.05, (y0 + y1) / 2, z)), (0.12, y1 - y0, 0.055)) for z in (z0, z1)] + [(tr((-RX - 0.05, (y0 + y1) / 2, z0 + 0.72)), (0.05, y1 - y0, 0.035))], m["sl_white"], e)
-        bx("sl_si", (-RX - 0.22, (y0 + y1) / 2, z0 - 0.030), (0.40, y1 - y0 + 0.24, 0.05), m["sl_white"], e, 0.008)
+        bx("sl_si", (-RX - 0.22, (y0 + y1) / 2, z0 + 0.0005), (0.40, y1 - y0 + 0.24, 0.05), m["sl_white"], e, 0.008)
         bx("sl_bw", (-RX - 3.2, 0, 2.0), (0.2, 9, 6.0), m["sl_brick"], e, 0.0)
         # the shop window, the door
         y0, y1, z0, z1 = WIN
@@ -856,12 +856,18 @@ def pigeon_(m):
     x = q.modifiers.new("s", "SMOOTH")
     x.factor, x.iterations = 0.5, 9
     b = lathe("sl_pk", [(0.0001, 0.026), (0.0028, 0.020), (0.0062, 0.006), (0.0075, 0.0)], m["sl_stoned"], e, (0, 0, 0), 14, False)
-    b.matrix_local = tr((0, -0.102, 0.243)) @ rot(G2 + 0.25, 4, "X")
+    bpy.context.view_layer.update()
+    from mathutils.bvhtree import BVHTree
+    skin = BVHTree.FromObject(q, bpy.context.evaluated_depsgraph_get())      # the melted bird is smaller than its balls were
+    at = skin.ray_cast(V3((0, -0.3, 0.243)), V3((0, 1, 0)))[0]
+    b.matrix_local = tr((0, at.y + 0.0045, 0.243)) @ rot(G2 + 0.25, 4, "X")
     for s in (-1, 1):
         w = SA.BY_ball("sl_pe", 0.0046, m["sl_stoned"], e, 14, 10)
-        w.location = (s * 0.0168, -0.080, 0.247)
+        at, n = skin.ray_cast(V3((s * 0.2, -0.082, 0.2475)), V3((-s, 0, 0)))[:2]
+        n = n if n.x * s > 0 else -n
+        w.location = at - n * 0.0016
         r = SA.BY_ring("sl_pr", 0.0054, 0.0011, m["sl_stone"], e, 24, 8)
-        r.location, r.rotation_euler = (s * 0.0186, -0.081, 0.247), (0, 0, G2 - s * 0.35)
+        r.matrix_local = tr(at + n * 0.0002) @ V3((0, -1, 0)).rotation_difference(n).to_matrix().to_4x4()
         # a wing: rows of feathers cut in stone
         for j in range(4):
             for i in range(6 - j):
@@ -870,6 +876,8 @@ def pigeon_(m):
                 f.parent = e
                 f.matrix_local = tr((s * (0.0665 - 0.0045 * j - 0.10 * max(0.0, y - 0.03)), y, 0.158 - 0.020 * j - 0.18 * max(0, y))) @ rot(s * -0.20, 4, "Y") @ rot(G2, 4, "Z") @ rot(-0.95, 4, "Y")
         E.tubes("sl_pl", [[(s * 0.024, 0.004, 0.070), (s * 0.026, -0.004, 0.012)]] + [[(s * 0.026, -0.004, 0.008), (s * 0.026 + x, -0.004 + y, 0.0035)] for x, y in ((0, -0.032), (s * 0.018, -0.024), (-s * 0.016, -0.024), (0, 0.020))], 0.0036, m["sl_stoned"], e, 8)
+        for x, y in ((0, -0.032), (s * 0.018, -0.024), (-s * 0.016, -0.024), (0, 0.020)):      # round tips, not open pipes
+            SA.BY_ball("sl_pn", 0.0036, m["sl_stoned"], e, 12, 8).location = (s * 0.026 + x, -0.004 + y, 0.0035)
     for i in range(5):                                          # the tail
         f = RI.plate("sl_pt", [(-0.011, 0), (0.011, 0), (0.013, -0.075), (0, -0.082), (-0.013, -0.075)], 0.004, m["sl_stoned"], (), 0.001)
         f.parent, f.matrix_local = e, tr((0.010 * (i - 2), 0.122, 0.096 - 0.001 * i)) @ rot(0.10 * (i - 2), 4, "Z") @ rot(G2 - 0.12, 4, "X")
