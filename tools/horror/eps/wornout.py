@@ -949,7 +949,7 @@ def movers(st):
 
 
 
-CAPS = []
+CAPS = [("0", "shoes1-0.32", 1640), ("s3-0.20", "p4-0.16", 1640), ("u1-0.26", "u2-0.20", 1640)]    # off the red shoes
 RIDE, STILL = [], []
 BLACK = []
 PAIRS = [("me", "sis"), ("me", "tall"), ("me", "lady"), ("sis", "tall"), ("tall", "lady"), ("sis", "lady"), ("sis", "wheel"), ("sis", "cast")]

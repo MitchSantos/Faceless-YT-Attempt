@@ -1927,6 +1927,29 @@ def clover(a):
     return grain(vignette(a + np.array([0.012, 0.010, 0.020]), 0.24), 0.021, 9)
 
 
+def ahorn(a):
+    """EP113: somebody bigger. Maple red, ochre and old timber in low light, slate and plum at night, and turquoise for whoever our words have called."""
+    hot = np.clip(a - 0.62, 0, 1)
+    small = hot[::8, ::8]
+    for _ in range(3):
+        for ax in (0, 1):
+            small = sum(np.roll(small, k, ax) for k in range(-7, 8)) / 15
+    glow = np.asarray(Image.fromarray((np.clip(small * 2.2, 0, 1) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC)).astype(np.float32) / 255
+    a = a + 0.22 * glow * np.array([1.06, 0.99, 0.88])
+    a = np.clip(a, 0, None) ** 0.80
+    lum = a.mean(2, keepdims=True)
+    r, g, b = a[..., :1], a[..., 1:2], a[..., 2:]
+    turq = np.clip((np.minimum(g, b) - 1.35 * r) * 7, 0, 1)
+    a = lum + (a - lum) * (0.90 + 0.18 * turq)
+    m = np.clip((lum - 0.06) * 1.6, 0, 1)
+    tone = np.array([1.035, 0.965, 1.055]) * (1 - m) + np.array([1.030, 1.000, 0.940]) * m
+    a = a * (tone * (1 - turq) + np.array([0.90, 1.06, 1.06]) * turq)
+    a = np.clip(a, 0, None)
+    a = a - 0.36 * np.clip(a - 0.74, 0, 1)
+    a = a + 0.26 * (a - 0.36) * np.clip(1 - np.abs(a - 0.38) * 1.8, 0, 1)
+    return grain(vignette(a + np.array([0.016, 0.011, 0.018]), 0.24), 0.020, 9)
+
+
 def argent(a):
     """EP112: worn out. A warm small room above, silver and ink below, candle light on both, and raspberry for what is being worn through."""
     hot = np.clip(a - 0.62, 0, 1)

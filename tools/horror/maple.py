@@ -18,6 +18,7 @@ import biscuit as BC
 import breizh as BZ
 import detail as D
 import dresser as DR
+import duckwell as DW
 import eire as E
 import ginkgo as GK
 import gott as GT
@@ -236,7 +237,7 @@ class Land:
         for o in (self.g, self.flat, self.dent):
             o.parent = e
         # the creek
-        w = Q.gloss(D.mat("mp_water", (0.016, 0.022, 0.020), 0.06, (0.010, 0.014, 0.013), 0.8, 0.10), 0.05, 0.6)
+        w, self.ww, self.wr = DW._water("mp_water", 0.16, (0.016, 0.020, 0.018), 0.0062, 0.70)
         self.water = V.grid("mp_wat", 2, 2, lambda u, v: (-70 + 140 * u, -4.6 + 9.2 * v, 0 * u + WATER), w)
         self.water.parent = e
         # stones in it and along it
@@ -277,7 +278,7 @@ class Land:
             def far(u, v, d=d, h=h, c=c):
                 a = u * 2 * PI
                 rr = d + 9 * np.sin(3 * a + c)
-                return rr * np.cos(a) * (1 + 0.25 * v), rr * np.sin(a) * (1 + 0.25 * v), -2 + v ** 0.8 * h * (0.75 + 0.25 * np.sin(5 * a + 3 * c) + 0.12 * np.sin(23 * a + c) + 0.05 * np.sin(71 * a))
+                return rr * np.cos(a) * (1 + 0.25 * v), rr * np.sin(a) * (1 + 0.25 * v), -6 + v ** 0.8 * (h + 4) * (0.75 + 0.25 * np.sin(5 * a + 3 * c) + 0.12 * np.sin(23 * a + c) + 0.05 * np.sin(71 * a))
             o = V.grid(f"mp_far{k}", 420, 8, far, m["mp_far"])
             o.parent, o.visible_shadow = e, False
         # leaves that lie about, one by one
@@ -371,6 +372,40 @@ class Falling:
             P[q[:, 2] < low] = (0, 0, -300)
         self.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
         self.o.data.update()
+
+
+class Burst:
+    """Leaves that jump when something heavy comes down. set(seconds since, where, how wide); set() hides."""
+
+    def __init__(self, m, n=260, seed=12):
+        g = np.random.default_rng(seed)
+        self.n = n
+        self.a, self.r, self.v, self.h, self.s, self.f = g.uniform(0, 2 * PI, n), g.uniform(0.25, 1.0, n), g.uniform(0.5, 1.6, n), g.uniform(0.8, 3.2, n), g.uniform(0.05, 0.09, n), g.uniform(0, 2 * PI, (n, 2))
+        self.L = np.concatenate([[(0, 0.05)], np.array(_mapleleaf())])
+        k = len(self.L) - 1
+        F = np.concatenate([np.stack([np.zeros(k, int), 1 + np.arange(k), 1 + (np.arange(k) + 1) % k], 1)[None] + (k + 1) * i for i in range(n)]).reshape(-1, 3)
+        self.o = E.solid("mp_puff", [(0, 0, -300)] * (n * (k + 1)), F.tolist(), m["mp_leaf0"], None, False)
+        self.o.data.materials.append(m["mp_leaf1"]), self.o.data.materials.append(m["mp_leaf2"])
+        self.o.data.polygons.foreach_set("material_index", np.repeat(g.integers(0, 3, n), k).astype(np.int32))
+
+    def set(self, t=None, c=(0, 0, 0), w=1.0):
+        show([self.o], t is not None)
+        if t is None:
+            return
+        k = 1 - math.exp(-2.6 * t)                              # the air stops them soon
+        d = self.r * 0.55 * w + self.v * w * 0.62 * k
+        z = 0.02 + np.maximum(0.0, self.h * 0.42 * math.sqrt(w) * k - 0.42 * t * (0.6 + 0.4 * self.r) * (t > 0.05))
+        P = np.stack([c[0] + d * np.cos(self.a), c[1] + d * np.sin(self.a), c[2] + z], 1)
+        a, b = self.f[:, 0] + 4.0 * k, (1.3 * np.sin(self.f[:, 1] + 6.0 * k + 2 * t)) * np.clip(z * 8, 0.05, 1)
+        X = np.stack([np.cos(a), np.sin(a), 0 * a], 1)
+        Y = np.stack([-np.sin(a) * np.cos(b), np.cos(a) * np.cos(b), np.sin(b)], 1)
+        V_ = P[:, None] + self.s[:, None, None] * (self.L[None, :, 0, None] * X[:, None] + self.L[None, :, 1, None] * Y[:, None])
+        self.o.data.vertices.foreach_set("co", V_.astype(np.float32).ravel())
+        self.o.data.update()
+
+
+def leafburst(m):
+    return Burst(m)
 
 
 # ---------------------------------------------------------------- the bridge
