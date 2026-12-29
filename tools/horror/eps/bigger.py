@@ -843,15 +843,74 @@ def movers(st):
     return dict(**{k: mesh(p.objs()) for k, p in q["kids"].items()}, troll=mesh(tl.all) + [o for h in tl.hand for o in mesh([h.ob])] + [a.o for a in tl.arm], goat=mesh(q["g1"].objs()), goat2=mesh(q["g2"].objs()), lantern=ob(q["ln"].root), sandwich=ob(q["sw"]), bowl=ob(q["bo"]),
                 dragon=ob(q["dr"].root)), ("fill", "mp_fall", "mp_dust", "mp_puff", "mp_lie", "mp_blown", "mp_leaf", "mp_tal", "mp_far")
 
+
+
 CAPS = []
-RIDE = [("ran1-0.60", "one1-0.62", 0.35)]
+RIDE = [("w1-0.10", "one1-0.62", 0.35), ("j1-0.22", "asked1-0.40", 0.5)]
 CHOICES = [dict(id="c1", title="WHAT DO YOU DO?", a="RUN ACROSS", b="HIDE UNDER THE BRIDGE", wrong="a", rewind="rw1", again="e1-0.10"),
            dict(id="c2", title="WHAT DO YOU SAY?", a="SOMEBODY BIGGER IS COMING", b="SOMEBODY SMALLER IS COMING", wrong="a", rewind="rw2", again="g1-0.10")]
 BLACK = [("got1+1.60", "rw1"), ("got2+1.60", "rw2")]
 MUTE = [("got1+1.75", "rw1"), ("got2+1.75", "rw2")]
-PAIRS = []
-MIX = []
-SOUND = dict(drone=[], booms=[], heart=[], sting=[])
+PAIRS = [("me", "goat"), ("me", "goat2"), ("me", "troll"), ("me", "bro"), ("me", "lantern"), ("bro", "troll"), ("goat", "troll"), ("bro", "sandwich"), ("troll", "bowl"), ("goat", "goat2"), ("goat", "lantern")]
+ONE, LOOP = dict(loop=False, fade=0.2, fadein=0.002), dict(fade=0.05, fadein=0.03)
+
+
+def one(name, at, long, vol, hit=0.0, **k):
+    m, _, d = at.partition("+") if "+" in at else at.partition("-")
+    d = (float(d or 0) * (-1 if "-" in at and "+" not in at else 1)) - hit
+    return (name, f"{m}{d:+.3f}", f"{m}{d + long:+.3f}", vol, dict(ONE, **k))
+
+
+def tune(at, to, vol, bar=0, fade=0.4, fadein=0.01, **k):
+    """Trip, trap: bars 0..11 of 1.2 s."""
+    return ("tune113", at, to, vol, dict(loop=False, start=0.02 + 1.20 * bar, fade=fade, fadein=fadein, **k))
+
+
+def low(at, to, vol, bar=0, fade=0.6, fadein=0.05, **k):
+    """What we said, bars 0..3 of 3.8 s."""
+    return ("low113", at, to, vol, dict(loop=False, start=0.02 + 3.8 * bar, fade=fade, fadein=fadein, **k))
+
+
+AIR = lambda n, a, b, v, start=0.0, **k: (n, a, b, v, dict(LOOP, start=start, **k))    # noqa: E731
+ABOVE = [one("hoofu113", f"0+{t:.2f}", 2.4, v, 0.10) for t, v in ((48.45, 0.50), (50.85, 0.54), (53.05, 0.58), (55.65, 0.62), (58.30, 0.56), (60.95, 0.60), (63.10, 0.66), (64.95, 0.86))]
+MIX = [
+    # how we do it
+    AIR("day113", "0", "a2-0.20", 0.24), tune("0", "a2-0.20", 0.20, 0, 0.2), AIR("walk113", "0", "across1-1.00", 0.22, 0.30, lp=2200), one("blink113", "troll1-0.10", 0.85, 0.42), AIR("walk_leaves", "across1-1.00", "a2-0.20", 0.26, 1.0),
+    AIR("in113", "a2-0.20", "o1-0.20", 0.20), AIR("walk113", "a2-0.20", "a2+1.16", 0.34, 0.60), tune("a2-0.20", "somebody1-0.40", 0.17, 5, 0.3), low("somebody1-0.30", "b1-0.22", 0.18, 0, 0.4, 0.3),
+    AIR("walk113", "b1-0.22", "turn1-0.02", 0.26, 1.3), one("moss113", "lets1-0.16", 1.2, 0.36), one("reach113", "lets1-0.10", 0.80, 0.40, 0.05, fade=0.2), tune("b1-0.20", "turn1-0.02", 0.17, 8, 0.05), low("turn1+0.02", "b2-0.20", 0.24, 1, 0.3, 0.02),
+    tune("b2-0.20", "coming1+0.30", 0.17, 0, 0.6), one("hoof113", "mom1+0.55", 1.2, 0.30, 0.10, lp=420, fade=0.5), one("hoof113", "grandpa1+0.55", 1.2, 0.20, 0.10, lp=360, fade=0.5), one("hoof113", "years1-0.35", 1.0, 0.13, 0.10, lp=300, fade=0.5),
+    # last night
+    AIR("night113", "o1-0.20", "hid1-0.30", 0.17), AIR("in113", "o1-0.20", "c1-0.26", 0.13, 4.0), low("night1-0.20", "step1-0.40", 0.17, 2, 0.4, 0.4),
+    one("hoof113", "0+26.94", 2.4, 0.98, 0.10), one("hoof113", "0+27.62", 2.4, 0.84, 0.10), one("hoof113", "0+28.30", 2.4, 0.62, 0.10), one("hoof113", "0+29.10", 2.4, 0.62, 0.10), one("bell113", "step1+0.32", 2.2, 0.36, 0.05, fade=0.5),
+    low("behind2-0.20", "c1-0.28", 0.26, 3, 0.2, 0.1), one("eyes113", "behind2+0.16", 2.1, 0.56, 0.10, fade=0.4),
+    AIR("in113", "c1-0.26", "w1-0.10", 0.15, 7.0), tune("c1-0.28", "w1-0.10", 0.24, 4, 0.1), low("c1-0.10", "w1-0.20", 0.12, 1, 0.3, 0.4),
+    # forty steps, and one
+    AIR("in113", "w1-0.10", "got1-0.10", 0.12, 1.0), AIR("run113", "w1-0.10", "one1+0.14", 0.29), tune("w1-0.10", "one1+0.10", 0.20, 0, 0.05, rate=1.32), one("hoof113", "ran1+0.55", 1.6, 0.34, 0.10, lp=900, fade=0.5),
+    one("slam113", "one1+0.18", 3.0, 1.05, 0.10, fade=0.6), one("body_fall", "one1+0.20", 1.0, 0.16, 0.0, fade=0.5),
+    one("face113", "got1-0.10", 1.80, 0.66, 0.0, fade=0.05), low("got1-0.08", "rw1", 0.36, 1, 0.1), one("eyes113", "got1+0.72", 0.95, 0.50, 0.10, fade=0.06), one("vhs_rewind", "rw1", 1.6, 0.5),
+    # next to the troll
+    AIR("in113", "rw1", "e1-0.10", 0.10, 3.0), one("climb113", "climbed1+0.86", 2.3, 0.60, 0.92), AIR("under113", "hid1-0.30", "c2-0.26", 0.25), *ABOVE, low("hid1-0.10", "next1-0.30", 0.15, 2, 0.3, 0.3),
+    one("blink113", "next1+0.02", 0.85, 0.66, 0.06), tune("next1+0.75", "v1-0.10", 0.13, 5, 0.5, 0.3, lp=1800), one("teeth113", "e2-0.10", 1.55, 0.34, 0.0, fade=0.2), one("moss113", "v1-0.05", 1.2, 0.34), one("moss113", "two1-0.10", 1.2, 0.30, 0.0, rate=0.9),
+    low("v2-0.10", "where1-0.30", 0.13, 0, 0.5, 0.4), low("where1-0.10", "f1+0.40", 0.17, 3, 0.4, 0.3), one("dust113", "stopped1+0.10", 2.1, 0.60), low("above1-0.20", "v3-0.10", 0.24, 1, 0.3, 0.3),
+    one("face113", "v3-0.22", 2.9, 0.44, 0.0, fade=0.5), one("bell113", "v3-0.42", 2.3, 0.34, 0.78, fade=0.4), low("v3-0.10", "c2-0.28", 0.22, 2, 0.3, 0.1), one("eyes113", "v3+0.70", 2.0, 0.30, 0.10, fade=0.4),
+    AIR("under113", "c2-0.26", "w2-0.10", 0.16, 5.0), tune("c2-0.28", "w2-0.10", 0.24, 4, 0.1), low("c2-0.10", "w2-0.20", 0.12, 3, 0.3, 0.4),
+    # bigger
+    AIR("under113", "w2-0.10", "then1-0.30", 0.22, 2.0), one("no113", "take2+0.26", 1.2, 0.50), one("palm113", "bigger2+0.42", 0.95, 0.86, 0.05), low("w2-0.05", "then1-0.10", 0.14, 0, 0.3, 0.3),
+    AIR("night113", "then1-0.30", "got2-0.10", 0.15, 3.0), one("two113", "then1+0.10", 3.1, 1.0, 0.10, fade=0.6), one("hug113", "got2+0.02", 1.1, 0.56), low("got2-0.08", "rw2", 0.36, 1, 0.1), one("eyes113", "got2+0.50", 1.2, 0.56, 0.10, fade=0.06), one("vhs_rewind", "rw2", 1.6, 0.5),
+    # smaller
+    AIR("under113", "rw2", "g2-0.20", 0.16, 7.0), low("g1-0.05", "smaller1-0.10", 0.16, 2, 0.3, 0.3), one("bell113", "smaller1+0.42", 1.6, 0.26, 0.05, rate=1.12, fade=0.5),
+    AIR("in113", "g2-0.20", "g3-0.22", 0.16, 2.0), one("shrink113", "g2-0.20", 2.95, 0.94, 0.0, fade=0.3), one("trip113", "trip1-0.30", 3.05, 0.50, 0.0, fade=0.1), AIR("night113", "g3-0.22", "h2-0.20", 0.16, 6.0),
+    one("ting113", "looked1+0.02", 1.2, 0.46, 0.03), one("ting113", "edge1+0.14", 1.2, 0.40, 0.03), one("goat_bleat", "edge1+0.66", 1.5, 0.50, 0.0, rate=1.28, fade=0.3), tune("h1-0.20", "h2-0.30", 0.13, 8, 0.6, 0.3), one("ting113", "only1-0.05", 1.2, 0.26, 0.03),
+    # two hundred years
+    AIR("under113", "h2-0.20", "i1-0.20", 0.24, 1.0), one("bowl113", "eaten1-0.06", 1.3, 0.52), one("belly113", "0+106.35", 1.25, 0.54, 0.0, fade=0.3), one("goat_chew", "because1+0.30", 1.5, 0.24, 0.0, fade=0.3),
+    # and now we say it like this
+    AIR("in113", "i1-0.20", "j1-0.22", 0.13, 5.0), AIR("day113", "i1-0.20", "end", 0.20, 3.0), tune("i1-0.20", "i2-0.20", 0.20, 0, 0.3), AIR("walk113", "i1-0.20", "i1+1.36", 0.32, 0.60), AIR("walk113", "sand1-0.80", "sand1+1.20", 0.22, 2.0, rate=1.2),
+    tune("i2-0.20", "j1-0.22", 0.20, 10, 0.3), one("reach113", "always1+0.02", 1.55, 0.56, 0.95),
+    one("skip113", "j1-0.20", 2.76, 0.50, 0.03, fade=0.1), one("crust_bite", "brother1+0.35", 1.2, 0.34), tune("j1-0.22", "asked1-0.40", 0.17, 0, 0.6), AIR("walk_leaves", "himself1-0.90", "asked1-0.40", 0.26, 2.0),
+    low("dragon1-0.10", "end", 0.18, 1, 0.05, 0.4), one("wings113", "dragon1+0.52", 1.55, 0.72, 0.10, fade=0.06),
+]
+SOUND = dict(drone=[("0", 0.0), ("turn1", 0.05), ("b2", 0.02), ("b3", 0.05), ("step1", 0.09), ("w1", 0.05), ("got1", 0.10), ("e1", 0.05), ("stopped1", 0.10), ("w2", 0.06), ("got2", 0.10), ("g1", 0.05), ("g2", 0.02), ("g3", 0.0), ("dragon1", 0.06)],
+             booms=[("0+26.94", 0.30), ("0+29.10", 0.18), ("one1+0.18", 0.36), ("0+64.95", 0.28), ("two2+0.06", 0.36), ("dragon1+0.60", 0.16)], heart=[("c1", "w1-0.10"), ("c2", "w2-0.10")], sting=[])
 EP = dict(
     slug="bigger", look="ahorn", build=build, animate=animate, focus=focus, movers=movers, black_from=None, live=True, camera=_camera(), cap_y=CAPS, ride=RIDE, choices=CHOICES,
     gap=0.55,
