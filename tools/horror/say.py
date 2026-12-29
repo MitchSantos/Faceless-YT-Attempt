@@ -122,6 +122,11 @@ VOICES = {"mask": ("XrExE9yKIg1WjnnlVkGX", {"stability": 0.44, "similarity_boost
     "bro114": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.38, similarity_boost=0.8, style=0.45, speed=0.90)),   # EP114: my brother, ten, five days behind a goose
     "sis116": ("FGY2WhTYpPnrIDTdsKH5", dict(stability=0.30, similarity_boost=0.8, style=0.65, speed=0.96)),   # EP116: my little sister, six, extremely proud of her number
     "pan117": ("pFZP5JQG7iQjIQuC4Bku", dict(stability=0.42, similarity_boost=0.8, style=0.40, speed=0.78)),   # EP117: whoever looks in every night; enormous, young, and very tired
+    "med118": ("hpp4J3VqNfWAUOO0d1Us", dict(stability=0.42, similarity_boost=0.8, style=0.45, speed=0.86)),   # EP118: our hairdresser: warm, amused, never in a hurry
+    "bro118": ("cgSgspJ2msm6clMCkdW9", dict(stability=0.28, similarity_boost=0.8, style=0.70, speed=0.96)),   # EP118: my little brother, five, dizzy and delighted
+    "ech119": ("iP95p4xoKVk53GoZ742B", dict(stability=0.28, similarity_boost=0.8, style=0.70, speed=0.92)),   # EP119: my echo: my own voice, from the other side of the valley
+    "sho119": ("iP95p4xoKVk53GoZ742B", dict(stability=0.28, similarity_boost=0.8, style=0.70, speed=0.96)),   # EP119: me, as loud as I can
+    "wis119": ("iP95p4xoKVk53GoZ742B", dict(stability=0.60, similarity_boost=0.8, style=0.10, speed=0.80)),   # EP119: my echo, very quiet
     "giant108": ("nPczCjzI2devNBz1zQrb", dict(stability=0.52, similarity_boost=0.8, style=0.20, speed=0.80)),  # EP108: he who has no heart in his body; enormous, and shy
     "weave109": ("SAz9YHcvj6GT2YYXdXww", dict(stability=0.40, similarity_boost=0.8, style=0.45, speed=0.78)),  # EP109: whoever is at the other end of the thread
     "crk107": ("JBFqnCBsd6RMkjVDRZzb", dict(stability=0.55, similarity_boost=0.8, style=0.20, speed=0.80)),  # EP107: the crooked man, very polite
@@ -319,6 +324,11 @@ FX = {"whisper": "asetrate=44100*1.19,aresample=44100,atempo=0.840336,highpass=f
     "bro114": "asetrate=44100*1.13,aresample=44100,atempo=0.94,highpass=f=170,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.35,alimiter=limit=0.8:level=0",
     "sis116": "asetrate=44100*1.16,aresample=44100,atempo=0.92,highpass=f=180,treble=g=1.0:f=4200,acompressor=threshold=0.1:ratio=3,volume=1.35,alimiter=limit=0.8:level=0",
     "pan117": "asetrate=44100*0.90,aresample=44100,atempo=1.04,highpass=f=70,bass=g=3:f=160,treble=g=2:f=3600,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.5:140|330|620:0.24|0.17|0.11,volume=3.0,alimiter=limit=0.85:level=0",
+    "med118": "highpass=f=90,bass=g=2:f=180,treble=g=1:f=4200,aecho=0.9:0.25:21|43:0.10|0.06,acompressor=threshold=0.1:ratio=3,volume=2.4,alimiter=limit=0.8:level=0",
+    "bro118": "asetrate=44100*1.22,aresample=44100,atempo=0.90,highpass=f=190,treble=g=1.2:f=4200,acompressor=threshold=0.1:ratio=3,volume=2.5,alimiter=limit=0.8:level=0",
+    "ech119": "asetrate=44100*1.06,aresample=44100,atempo=0.96,highpass=f=260,lowpass=f=3400,acompressor=threshold=0.1:ratio=3,aecho=0.85:0.75:310|640|1010:0.42|0.26|0.15,volume=2.3,alimiter=limit=0.8:level=0",
+    "sho119": "asetrate=44100*1.06,aresample=44100,atempo=0.96,highpass=f=140,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:420|830:0.10|0.06,volume=6.5,alimiter=limit=0.85:level=0",
+    "wis119": "asetrate=44100*1.06,aresample=44100,atempo=0.96,afftfilt=real='hypot(re,im)*cos((random(0)*2-1)*2*3.14)':imag='hypot(re,im)*sin((random(1)*2-1)*2*3.14)':win_size=512:overlap=0.75,highpass=f=300,aecho=0.85:0.6:330|690:0.30|0.18,volume=2.6,alimiter=limit=0.8:level=0",
     "giant108": "asetrate=44100*0.70,aresample=44100,atempo=1.16,highpass=f=42,bass=g=5:f=95,treble=g=2:f=3200,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.45:140|330|610:0.22|0.15|0.09,volume=4.6,alimiter=limit=0.85:level=0",
     "weave109": "asetrate=44100*0.86,aresample=44100,atempo=1.06,highpass=f=110,vibrato=f=6.5:d=0.10,treble=g=3:f=4200,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.4:47|113|241:0.30|0.22|0.12,volume=4.4,alimiter=limit=0.85:level=0",
     "crk107": "asetrate=44100*0.93,aresample=44100,atempo=1.04,highpass=f=70,bass=g=2:f=140,vibrato=f=1.1:d=0.14,acompressor=threshold=0.1:ratio=3,aecho=0.9:0.3:38|71:0.16|0.10,volume=5.6,alimiter=limit=0.8:level=0",
