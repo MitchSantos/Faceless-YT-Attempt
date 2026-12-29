@@ -286,6 +286,8 @@ class Land:
                 if abs(x) < 5 or abs(y) < 7:
                     continue
                 sp.append((x, y, float(hills(np.clip(x, -69, 69), np.clip(y, -79, 79))) - 0.3 + max(0.0, d - 56) * 0.30, r.uniform(1.3, 2.0), r.uniform(0, 6.3)))
+            for x, y, s in ((-6.5, -46, 1.6), (-1.0, -48, 1.7), (4.5, -45, 1.6), (9.0, -49, 1.7), (-3.5, 47, 1.7), (2.5, 49, 1.7), (7.5, 46, 1.6))[i::3]:
+                sp.append((x, y, -5.2, s, r.uniform(0, 6.3)))   # the wood closes the road at both ends
             o = W_scatter(f"mp_tree{i}", me, sp)
             o.parent = e
             self.trees.append(o)

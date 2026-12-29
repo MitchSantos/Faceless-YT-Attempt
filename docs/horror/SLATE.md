@@ -1556,3 +1556,33 @@ Draft narration (about 95 seconds with both countdowns):
 - **The loop:** the end of the story is its first line. That is how you never finish one.
 - **Colour rule:** PERIWINKLE BLUE belongs to the coats he brings; the rest is amber, umber, rust, moss and cream.
 - **Comment question:** If you had to tell a story that never ends, what would it be about?
+
+## 112 My Sister Never Gets Out of Bed. Her Shoes Are Worn Through Every Morning (story card, told)
+
+- **Folklore:** "The Shoes That Were Danced to Pieces", number 133 in the Grimm collection (type ATU 306), better known in English as "The Twelve Dancing Princesses". Every morning the shoes of twelve sisters are worn through, though their door is locked. The eldest taps on her bed, it sinks into the earth, and they go down past avenues of silver, gold and diamond leaves to a lake, where someone remarks how heavy the boat is tonight, because a hidden guest sits in it. They dance till three o'clock. Sources: https://en.wikipedia.org/wiki/The_Twelve_Dancing_Princesses, https://sites.pitt.edu/~dash/grimm133.html. The tale itself was read in full in the public-domain translation by Margaret Hunt (Project Gutenberg 5314); the other pages were read as search summaries only, they could not be opened from here.
+- **Ours:** the bed as lift and boat, the song in place of the sleeping draught, the earmuffs, dancers who have worn out first their shoes and then their feet, "if nobody comes down to dance, they come up", the three knocks from below, and the roller skates.
+- **Handled with care:** the beheaded suitors and the marriage prize are left out. Nobody is given anything to drink. The dancers are elegant and polite, not ghosts and not skeletons; below the hem there is simply nothing, and they glide. The sister's partner holds her by the gloves at arm's length, like in a dance class. Earmuffs, nothing goes into an ear.
+- **No gore:** a hole in a sole, a leg in plaster, a bent bicycle wheel.
+- **Hook:** "My sister never gets out of bed at night. And every morning, her shoes are worn through."
+- **Fair clues:** she knocks three times on the bed and it goes down; "If nobody comes down to dance, they come up"; shoes must last until three; the bike lies in the picture before the skates do.
+- **The turn:** "Shoes wear out. Wheels don't."
+- **The end:** "That was last week. My sister sleeps all night now. Her shoes look great. My skates had eight wheels. Now they have three. What should I wear tomorrow?"
+- **The loop:** the question sends you back to the first worn-out pair.
+- **Colour rule:** RASPBERRY belongs to what is being worn through: her shoes, my wheels. Upstairs is cream, moss and wood; below is silver, ink and candle light.
+- **Comment question:** What would you wear to dance till three?
+
+## 113 Tell the Troll Somebody Bigger Is Coming. Just Don't Turn Around (story card, decision)
+
+- **Folklore:** "The Three Billy Goats Gruff", collected in Norway by Asbjørnsen and Moe in the 1840s and put into English by George Webbe Dasent in 1859 (type ATU 122E). Two small goats get past the troll under the bridge by saying that a bigger one is coming, and then he comes. Sources: https://www.surlalunefairytales.com/s-z/three-billy-goats-gruff/three-billy-goats-gruff-history.html, https://en.wikisource.org/wiki/Popular_Tales_from_the_Norse/The_Three_Billy-Goats_Gruff, https://en.wikipedia.com/wiki/Billy_Goat_Gruff. Dasent's text was read in full in the public-domain edition; the other pages were read as search summaries only, they could not be opened from here.
+- **Ours:** that everybody has said it for two hundred years, that nobody ever came, that he was made of what we said, that the troll is afraid of him too, "somebody smaller", the sandwich, and the dragon.
+- **Handled with care:** in the old tale the troll loses his eyes and is crushed. All of that is left out: nobody is hurt and nobody is eaten. The troll is moss, stone and old planks, kind and hungry, and no caricature of any people; the bridge stands in no named country.
+- **No gore:** an empty bowl with a cobweb in it.
+- **Hook:** "There's a troll under our bridge. And there's only one way to get across."
+- **Choice 1:** RUN ACROSS (wrong: "It took me forty steps. It took him one.") / HIDE UNDER THE BRIDGE (right: next to the troll, who is hiding too).
+- **Choice 2:** SAY SOMEBODY BIGGER IS COMING (wrong: "And then there were two.") / SAY SOMEBODY SMALLER IS COMING (right).
+- **Fair clues:** behind every child who says it stands something a little nearer; the first child has nobody behind him; the troll has kept a tally; "Where did you think he would come from?"
+- **The turn:** "He was only ever as big as we said he was. And the troll hadn't eaten in two hundred years. Because of us."
+- **The end:** "So now, we say it like this. Don't take me. Somebody with a sandwich is coming behind me. And somebody always is." The little brother went across all by himself this morning. What did he say? "A dragon."
+- **The loop:** something new is on its way to the bridge.
+- **Colour rule:** TURQUOISE belongs to whoever our words have called: his eyes, his bell, and the dragon's eyes. The rest is a red bridge, orange maples, amber lantern light and a plum-dark night.
+- **Comment question:** What would you say is coming behind you?

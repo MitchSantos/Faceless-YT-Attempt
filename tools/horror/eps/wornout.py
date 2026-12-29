@@ -949,7 +949,7 @@ def movers(st):
 
 
 
-CAPS = [("0", "shoes1-0.32", 1235), ("s3-0.20", "p4-0.16", 1640), ("u1-0.26", "u2-0.20", 1640)]    # off the red shoes
+CAPS = [("0", "shoes1-0.32", 1165), ("s3-0.20", "p4-0.16", 1640), ("u1-0.26", "u2-0.20", 1640)]    # off the red shoes
 RIDE, STILL = [], []
 BLACK = []
 PAIRS = [("me", "sis"), ("me", "tall"), ("me", "lady"), ("sis", "tall"), ("tall", "lady"), ("sis", "lady"), ("sis", "wheel"), ("sis", "cast")]
@@ -1019,14 +1019,14 @@ EP = dict(
              marks={"kitch1": "kitchen", "cellar1": "cellar", "trees1": "trees", "silver1": "Silver"}),
         dict(id="o4", text="And then, water. And her bed just floated.", post=0.40, marks={"water1": "water", "float1": "floated"}),
         dict(id="s1", voice="sis112", text="It's heavier tonight.", post=0.40, marks={"heavy1": "heavier"}),
-        dict(id="o5", text="It wasn't the only one.", post=0.80, marks={"only1": "only"}),
+        dict(id="o5", gain=1.32, text="It wasn't the only one.", post=0.80, marks={"only1": "only"}),
         dict(id="p1", text="On the other side, there was music. And they were already waiting.", post=0.45, marks={"other1": "other", "music1": "music", "wait1": "waiting"}),
         dict(id="p2", text="They've been dancing for so long, they wore out their shoes. ... And then they wore out their feet.", post=0.70,
              marks={"long1": "long", "wore1": "wore", "wore2": "wore@2", "feet1": "feet"}),
         dict(id="p3", text="I asked her why she does it.", post=0.25, marks={"asked1": "asked"}),
         dict(id="s2", voice="sis112", text="If nobody comes down to dance, ... they come up.", post=0.45, marks={"nobody1": "nobody", "up1": "up"}),
         dict(id="s3", voice="sis112", text="And never let your shoes wear through before three.", post=0.35, marks={"never2": "never", "through1": "through"}),
-        dict(id="p4", text="I asked what happens then. She looked at where their feet used to be.", post=0.70, marks={"asked2": "asked", "looked1": "looked", "used1": "used"}),
+        dict(id="p4", gain=1.18, text="I asked what happens then. She looked at where their feet used to be.", post=0.70, marks={"asked2": "asked", "looked1": "looked", "used1": "used"}),
         dict(id="q1", text="The next day, my sister fell off her bike.", post=0.45, marks={"next1": "next", "fell1": "fell"}),
         dict(id="q2", text="So that night, her bed stayed up here. And at midnight, somebody knocked. Three times.", post=1.75,
              marks={"stay1": "stayed", "midn1": "midnight", "some1": "somebody", "three2": "Three"}),
@@ -1040,7 +1040,7 @@ EP = dict(
         dict(id="r4", text="And at three, the tall one bowed.", post=0.30, marks={"three3": "three", "bowed1": "bowed"}),
         dict(id="t1", voice="tall112", text="Tomorrow?", post=0.70, marks={"tomo1": "Tomorrow"}),
         dict(id="u1", text="That was last week. My sister sleeps all night now. Her shoes look great.", post=0.45, marks={"week1": "week", "sleeps1": "sleeps", "great1": "great"}),
-        dict(id="u2", text="My skates had eight wheels. ... Now they have three.", post=0.65, marks={"skates1": "skates", "eight1": "eight", "now1": "Now", "left1": "three"}),
+        dict(id="u2", gain=1.22, text="My skates had eight wheels. ... Now they have three.", post=0.65, marks={"skates1": "skates", "eight1": "eight", "now1": "Now", "left1": "three"}),
         dict(id="u3", text="What should I wear tomorrow?", post=0.35, marks={"wear1": "wear", "tomo2": "tomorrow"}),
         dict(id="tip", hold=0.05),
     ],
