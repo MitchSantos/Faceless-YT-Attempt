@@ -129,6 +129,10 @@ def mats():
     m["wo_night"], m["wo_nightd"] = n("wo_night", (0.640, 0.600, 0.500), 0.95, (0.570, 0.530, 0.440), 180, 0.3), n("wo_nightd", (0.420, 0.440, 0.300), 0.95)
     m["wo_pyj"], m["wo_pyjd"] = n("wo_pyj", (0.200, 0.240, 0.110), 0.95, (0.160, 0.195, 0.088), 190, 0.35), n("wo_pyjd", (0.600, 0.560, 0.440), 0.95)
     m["wo_fluff"], m["wo_band"] = n("wo_fluff", (0.660, 0.620, 0.520), 0.95, (0.560, 0.520, 0.430), 60, 0.4), n("wo_band", (0.200, 0.120, 0.065), 0.5)
+    m["wo_stock"], m["wo_tyre"] = n("wo_stock", (0.330, 0.340, 0.200), 0.95, (0.280, 0.290, 0.165), 200, 0.4), n("wo_tyre", (0.030, 0.029, 0.028), 0.8)
+    m["wo_snk"], m["wo_snkd"] = n("wo_snk", (0.330, 0.330, 0.230), 0.9, (0.270, 0.270, 0.180), 60, 0.25), n("wo_snkd", (0.600, 0.560, 0.450), 0.8)
+    m["wo_rub"], m["wo_rub2"], m["wo_rubd"] = g(n("wo_rub", (0.150, 0.190, 0.080), 0.4), 0.35, 0.4), g(n("wo_rub2", (0.520, 0.340, 0.080), 0.3), 0.25, 0.5), n("wo_rubd", (0.060, 0.072, 0.036), 0.5)
+    m["ak_pic12"], m["ak_pic22"] = n("wo_pi1", (0.360, 0.250, 0.130), 0.9), n("wo_pi2", (0.140, 0.180, 0.075), 0.9)
     m["wo_plast"] = n("wo_plast", (0.680, 0.670, 0.630), 0.95, (0.610, 0.600, 0.560), 26, 0.25)
     for k, c in enumerate(((0.110, 0.170, 0.320), (0.170, 0.260, 0.085), (0.420, 0.220, 0.060), (0.050, 0.050, 0.055))):
         m[f"wo_pen{k}"] = n(f"wo_pen{k}", c, 0.7)
@@ -333,7 +337,7 @@ class Skate:
 def earmuffs(m, head, name="wo_ear"):
     """Two sheep on a spring."""
     e = H.empty(name, head)
-    P = [V3((0.118 * C(a), 0.020, 0.010 + 0.142 * S(a))) for a in np.linspace(0.0, PI, 40)]
+    P = [V3((0.118 * C(a), 0.020, 0.010 + 0.131 * S(a))) for a in np.linspace(0.0, PI, 40)]
     D.tube(name + "_b", P, 0.0062, m["wo_band"], e)
     r = np.random.default_rng(4)
     for s in (-1, 1):
@@ -369,7 +373,11 @@ def cover(who):
         a = np.exp(-(((x - 0.06) / 0.265) ** 2 + ((y - 0.52) / 0.290) ** 2) ** 1.6)
         b = np.exp(-(((x - 0.05) / 0.150) ** 2 + ((y - 0.80) / 0.200) ** 2) ** 1.3)
         return k * np.maximum(0.350 * a, 0.250 * b)
-    return {"sis": lambda x, y: base(x, y) + body(x, y, *LS), "me": lambda x, y: base(x, y) + body(x, y, *LM), "": base,
+
+    def peek(x, y):                                             # me on my tummy, my head out at the foot end
+        k = np.clip(1.40 - (np.abs(x) - 0.130) / 0.16, 0, 1)
+        return np.interp(y, (0.0, 0.17, 0.30, 0.86, 1.08), (0.205, 0.215, 0.250, 0.215, 0.0)) * k * k * (3 - 2 * k)
+    return {"peek": lambda x, y: base(x, y) + np.maximum(body(x, y, *LS), peek(x, y)), "sis": lambda x, y: base(x, y) + body(x, y, *LS), "me": lambda x, y: base(x, y) + body(x, y, *LM), "": base,
             "two": lambda x, y: base(x, y) + np.maximum(body(x, y, *LS), lump(x, y)), "off": lambda x, y: base(x, y) + 0.030 * np.sin(5 * x) * np.sin(4 * y) ** 2}[who]
 
 
@@ -1243,6 +1251,240 @@ class Folk:
                 o.matrix_world = FAR
             else:
                 o.data, o.matrix_world = self.me[q[0]][q[1]], q[2]
+
+
+# ---------------------------------------------------------------- my sister and me
+NIGHTY = ((1.312, 0.052, 0.050), (1.292, 0.078, 0.068), (1.270, 0.128, 0.092), (1.235, 0.156, 0.104), (1.180, 0.162, 0.112), (1.080, 0.152, 0.114), (0.980, 0.140, 0.110), (0.860, 0.134, 0.108), (0.760, 0.146, 0.122), (0.600, 0.166, 0.148), (0.450, 0.182, 0.168), (0.330, 0.192, 0.180))
+
+
+def _barelegs(p):
+    """Takes trousers and boots away and gives back the two empties the legs hang from."""
+    for lg in p.g.legs:
+        for n in [o.name for o in fam(lg) if o.type != "EMPTY"]:
+            bpy.data.objects.remove(bpy.data.objects[n])
+    return p.g.legs
+
+
+def _band(p, m, name, key):
+    lathe(name + "_nb", [(0.060, 1.298), (0.070, 1.302), (0.072, 1.318), (0.062, 1.324)], m[key], p.g.root, (0, 0.002, 0), 48, False)
+    for i in range(3 if name == "ssr" else 4):
+        SA.BY_ball(name + "_bt", 0.0085, m["wo_wood"], p.g.root, 16, 12).location = (0, -0.146 + 0.012 * (i == 0), 1.215 - 0.105 * i)
+
+
+def sis_(m):
+    """My sister: long fair hair, a night shirt down to her shins, and the shoes. .shoe(None | "worn" | "new")"""
+    p = SK._kid(m, "ssr", 0.95, "3", "bz_hair3", "girl", "wo_night", jean="wo_stock")
+    legs = _barelegs(p)
+    VI._dress(p, m, "wo_night", NIGHTY, "wo_nightd", 0.5, 0.0, 1.05)
+    _band(p, m, "ssr", "wo_nightd")
+    lathe("ssr_in", [(0.0001, 0.372), (0.155, 0.372)], m["wo_void"], p.g.root, (0, 0, 0), 48, False)
+    p.sh = {}
+    p.lg = []
+    for s, lg in zip((-1, 1), legs):
+        rows = [[(s * 0.082 + r * C(a), y + r * 1.06 * S(a), z - 0.70) for a in [2 * PI * i / 32 for i in range(32)]] for z, r, y in ((0.020, 0.030, 0.012), (0.055, 0.032, 0.016), (0.110, 0.035, 0.018), (0.200, 0.045, 0.022), (0.270, 0.049, 0.024), (0.380, 0.045, 0.012), (0.450, 0.052, 0.008), (0.600, 0.064, 0.006), (0.740, 0.070, 0.004))]
+        p.lg.append(D.loft("ssr_leg", rows, m["wo_stock"], lg, cap=True))
+        for k, w in (("worn", 1), ("new", 0)):
+            q = Shoe(m, f"ssr_{k}{'lr'[s < 0]}", -s, w)
+            q.e.parent, q.e.matrix_local = lg, tr((s * 0.082, 0.006, -0.700)) @ Matrix.Scale(1.10, 4)
+            p.sh.setdefault(k, []).extend(o for o in fam(q.e) if o.type != "EMPTY")
+
+    def shoe(which=None):
+        for k, L in p.sh.items():
+            show(L, k == which)
+
+    def lying(on):
+        show(p.lg, on)
+        if not on:
+            shoe(None)
+    p.shoe, p.legs = shoe, lying
+    p.shoe("worn")
+    return p
+
+
+def me_(m):
+    """Me, eight: her hair, moss green pyjamas, socks; skates and earmuffs when they are needed. .wear(skates, muffs)"""
+    p = SK._kid(m, "mee", 0.80, "3", "bz_hair3", "boy", "wo_pyj", jean="wo_pyj")
+    VI._dress(p, m, "wo_pyj", BC.PYJ, "wo_pyjd", 0.0, 0.0, 1.05)
+    _band(p, m, "mee", "wo_pyjd")
+    p.sk, p.boot, p.snk = [], [], []
+    for s, lg in zip((-1, 1), p.g.legs):
+        for o in fam(lg):
+            if o.name.startswith("mee_boot"):
+                o.data.materials[0] = m["wo_lace"]
+                p.boot.append(o)
+        q = Skate(m, f"mee_sk{'lr'[s < 0]}")
+        q.e.parent, q.e.matrix_local = lg, tr((s * 0.082, 0.004, -0.700)) @ Matrix.Scale(1.10, 4)
+        p.sk.append(q)
+        q = Shoe(m, f"mee_sn{'lr'[s < 0]}", -s, 0, "wo_snk", "wo_snkd")
+        q.e.parent, q.e.matrix_local = lg, tr((s * 0.082, 0.006, -0.700)) @ Matrix.Scale(1.16, 4)
+        p.snk.append(q)
+    p.sko = [[o for o in fam(q.e) if o.type != "EMPTY"] for q in p.sk]
+    p.sno = [o for q in p.snk for o in fam(q.e) if o.type != "EMPTY"]
+    SK.benchlegs(p, m, "wo_pyj")
+    p.muf = [o for o in fam(earmuffs(m, p.h.head, "mee_ear")) if o.type != "EMPTY"]
+
+    def wear(feet="socks", muffs=False, spin=0.0, keep=((1,) * 4, (1,) * 4)):
+        for q, L, k in zip(p.sk, p.sko, keep):
+            show(L, feet == "skates")
+            for (h, W), on in zip(q.wh, k):
+                h.rotation_euler.x = spin
+                show(W, bool(on) and feet == "skates")
+        show(p.boot, feet == "socks"), show(p.sno, feet == "sneakers"), show(p.muf, muffs)
+    p.wear = wear
+    p.wear()
+    return p
+
+
+HUNG = (tr((0.455, 0.070, 0.225)) @ rot(-0.35, 4, "Z") @ rot(0.42, 4, "X") @ Matrix.Scale(0.88, 4), tr((0.625, 0.060, 0.180)) @ rot(0.30, 4, "Z") @ rot(0.36, 4, "X") @ Matrix.Scale(0.88, 4))
+
+
+def laces_(m):
+    """My skates hang on my bed from the start: by their laces, over the knob at the foot end. The skates stand at HUNG."""
+    e = H.empty("wo_hg")
+    kn = V3((MY - 0.50, 0.150, 0.500))
+    L = []
+    for M in HUNG:
+        a = M @ V3((0, -0.030, 0.185))
+        for s in (-1, 1):
+            q = a + V3((s * 0.012, 0, 0))
+            L.append([tuple(q.lerp(kn + V3((s * 0.018, -0.012, 0.0)), u) + V3((0, -0.018 * S(PI * u), 0.0))) for u in np.linspace(0, 1, 14)])
+    L.append([tuple(kn + V3((0.026 * C(q), 0.026 * S(q), 0.004 * S(3 * q)))) for q in np.linspace(0, 2 * PI, 40)])
+    E.tubes("wo_hg1", L, 0.0022, m["wo_rasp"], e, 7)
+    e.matrix_world = FAR
+    return e
+
+
+def arms_(m):
+    """My own two arms, in the same pyjamas: [left, right]."""
+    import wadi as WD
+    sk = D.mat("wo_hd0", (0.350, 0.205, 0.145), 0.55, (0.305, 0.175, 0.124), 30, 0.06)
+    return [WD.Sleeve(f"wo_my{i}", dict(m, boyskin=sk, nnail=m["bz_nl"], pyj=m["wo_pyj"], pyja=m["wo_pyj"], band_=m["wo_pyjd"]), s) for i, s in enumerate((-1, 1))]
+
+
+# ---------------------------------------------------------------- what is lying about up there
+class Cast:
+    """My sister's leg after the bicycle: plaster with everybody's drawings, on a pillow, and the wheel that did it. Frame: that of her bed. set(M), wheel(M)"""
+
+    def __init__(self, m):
+        e = self.e = H.empty("wo_cast")
+        A_, B_ = V3((0.110, 1.235, 0.835)), V3((0.135, 0.560, 0.955))
+        d = (B_ - A_).normalized()
+        x_ = V3((1, 0, 0)) - d * d.x
+        x_.normalize()
+        up = d.cross(x_).normalized()
+        L = (B_ - A_).length
+        prof = ((0.0, 0.086), (0.10, 0.088), (0.22, 0.080), (0.34, 0.084), (0.50, 0.070), (0.62, 0.058), (0.70, 0.058))
+        r_ = lambda s: float(np.interp(s, [q[0] for q in prof], [q[1] for q in prof]))    # noqa: E731
+
+        def at(s, a, lift=0.0):
+            """s metres down the leg, a from the top round to her outer side"""
+            r = r_(s) + lift
+            return A_ + d * s + (up * C(a) + x_ * S(a)) * r
+        rows = [[tuple(at(s, a, 0.0022 * S(7 * a + 40 * s))) for a in np.linspace(0, 2 * PI, 48, endpoint=False)] for s in np.linspace(0, L, 60)]
+        D.loft("wo_ca1", rows, m["wo_plast"], e, cap=True)
+        # the foot, up; five toes look out
+        rows = []
+        for u in np.linspace(0, 1, 26):
+            c = B_ - d * 0.040 + (up * 0.90 + d * 0.32).normalized() * (0.150 * u - 0.045) + d * 0.012
+            w, h = 0.047 + 0.008 * S(PI * u), 0.052 - 0.014 * u
+            n = (d * 0.94 - up * 0.32).normalized()
+            rows.append([tuple(c + x_ * (w * C(a)) + n * (h * S(a))) for a in np.linspace(0, 2 * PI, 40, endpoint=False)])
+        D.loft("wo_ca2", rows, m["wo_plast"], e, cap=True)
+        top = B_ - d * 0.040 + (up * 0.90 + d * 0.32).normalized() * 0.105 + d * 0.012
+        for i, (w, q) in enumerate(((-0.031, 0.0150), (-0.009, 0.0115), (0.009, 0.0108), (0.025, 0.0100), (0.039, 0.0092))):
+            o = SA.BY_ball("wo_ca3", 1.0, m["bz_sk3"], e, 20, 16)
+            o.matrix_local = tr(top + x_ * w + (up * 0.90 + d * 0.32).normalized() * (0.016 - 0.0045 * i)) @ (up * 0.90 + d * 0.32).normalized().to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((q, q * 0.95, q * 1.75, 1))
+        # what everybody drew
+        P = lambda L_: [tuple(at(s, a, 0.0030)) for s, a in L_]    # noqa: E731
+        ci = lambda s, a, r, n=26, a0=0.0, a1=2 * PI: [(s + r * S(q), a + r / 0.080 * C(q)) for q in np.linspace(a0, a1, n)]    # noqa: E731
+        flo = lambda s, a, r: [(s + r * (0.62 + 0.38 * C(5 * q)) * S(q), a + r / 0.080 * (0.62 + 0.38 * C(5 * q)) * C(q)) for q in np.linspace(0, 2 * PI, 80)]    # noqa: E731
+        star = lambda s, a, r: [(s - r * C(q * 4 * PI / 5), a + r / 0.080 * S(q * 4 * PI / 5)) for q in range(6)]    # noqa: E731
+        J = [(0, [ci(0.16, 0.55, 0.036), ci(0.160, 0.55, 0.021, 14, -1.1, 1.1) if False else [(0.168 + 0.012 * C(q), 0.55 + 0.26 * S(q)) for q in np.linspace(-1.2, 1.2, 14)], ci(0.148, 0.42, 0.003, 9), ci(0.148, 0.68, 0.003, 9)]),
+             (1, [flo(0.300, 0.15, 0.034), ci(0.300, 0.15, 0.009, 14), [(0.336, 0.15), (0.375, 0.20), (0.405, 0.16)], [(0.372, 0.20), (0.352, 0.36), (0.380, 0.34)]]), (2, [star(0.265, 0.92, 0.034)]), (3, [star(0.420, 0.62, 0.024), star(0.505, 0.18, 0.018)]),
+             (0, [[(0.470, 0.80), (0.440, 0.95), (0.470, 1.10), (0.500, 0.95), (0.470, 0.80)], [(0.500, 0.95), (0.520, 0.86), (0.535, 1.02), (0.552, 0.92)]]), (2, [[(0.10, -0.30 + 0.09 * i), (0.075 + 0.02 * (i % 2), -0.26 + 0.09 * i)] for i in range(5)]),
+             (3, [[(0.190 + 0.010 * S(9 * u), -0.55 + 0.75 * u) for u in np.linspace(0, 0.55, 40)]])]
+        for k, L_ in J:
+            E.tubes("wo_ca4", [P(q) for q in L_], 0.0026, m[f"wo_pen{k}"], e, 6)
+        # her night shirt over the upper end, a pillow under the foot
+        rows = []
+        for u in np.linspace(0, 1, 30):
+            s = -0.16 + 0.30 * u
+            r = (0.125 if u < 0.5 else 0.118) + 0.012 * u
+            rows.append([tuple(A_ + d * s + (up * C(a) * 0.98 + x_ * S(a)) * (r + 0.005 * S(6 * a + 1.0) * u)) for a in np.linspace(0, 2 * PI, 56, endpoint=False)])
+        D.loft("wo_ca5", rows, m["wo_night"], e, cap=False).modifiers.new("t", "SOLIDIFY").thickness = 0.004
+
+        def pill(u, v):
+            a, b = 2 * u - 1, 2 * v - 1
+            t = (1 - abs(a) ** 3.0) * (1 - abs(b) ** 3.0)
+            return a, b, np.maximum(0.0, t) ** 0.45
+        for s_ in (-1, 1):
+            rows = []
+            for i in range(30):
+                r = []
+                for j in range(30):
+                    a, b, h = pill(i / 29, j / 29)
+                    r.append((0.130 + 0.235 * a * (1 - 0.06 * b * b), 0.640 + 0.170 * b * (1 - 0.06 * a * a), 0.800 + s_ * 0.085 * float(h) - 0.050 * (s_ > 0) * math.exp(-((a - 0.0) / 0.40) ** 2)))
+                rows.append(r)
+            D.loft("wo_ca6", rows, m["bi_sheet"], e, cap=False, closed=False)
+        w = self.w = H.empty("wo_bw")
+        q = np.linspace(0, 2 * PI, 121)
+        bend = lambda a: 0.075 * np.sin(2 * a) + 0.030 * np.sin(a + 0.6)    # noqa: E731
+        R_ = 0.255
+        ring = lambda r: [(r * C(a), float(bend(a)) * r / R_, r * S(a)) for a in q]    # noqa: E731
+        E.tubes("wo_bw1", [ring(R_)], 0.0170, m["wo_tyre"], w, 14), E.tubes("wo_bw2", [ring(R_ - 0.020)], 0.0095, m["wo_silv"], w, 10)
+        E.tubes("wo_bw3", [[(0.012 * C(a), (-1) ** i * 0.022, 0.012 * S(a)), ((R_ - 0.022) * C(a + 0.25 * (-1) ** (i // 2)), float(bend(a + 0.25 * (-1) ** (i // 2))) * 0.9, (R_ - 0.022) * S(a + 0.25 * (-1) ** (i // 2)))] for i, a in enumerate(np.linspace(0, 2 * PI, 24, endpoint=False))], 0.0013, m["wo_silv"], w, 5)
+        E.tubes("wo_bw4", [[(0, -0.030, 0), (0, 0.030, 0)]], 0.013, m["wo_silv"], w, 14)
+        self.obs = [o for x in (e, w) for o in fam(x) if o.type != "EMPTY"]
+        self.set()
+
+    def set(self, M=None, wheel=None):
+        self.e.matrix_world, self.w.matrix_world = M or FAR, wheel or FAR
+
+
+class Flipper:
+    """A swimming flipper, foot frame as a shoe: heel at +Y, sole on z = 0."""
+
+    def __init__(self, m, name="wo_flip"):
+        e = self.e = H.empty(name)
+        rows = []
+        for u in np.linspace(0, 1, 40):                         # the pocket for the foot
+            y = 0.085 - 0.235 * u
+            w = float(np.interp(u, (0, 0.12, 0.5, 0.85, 1), (0.030, 0.043, 0.048, 0.056, 0.060)))
+            h = float(np.interp(u, (0, 0.12, 0.30, 0.55, 0.85, 1), (0.022, 0.036, 0.074, 0.070, 0.040, 0.018)))
+            rows.append([(w * C(a), y, max(0.0, h * 0.5 + h * 0.5 * S(a))) for a in np.linspace(0, 2 * PI, 40, endpoint=False)])
+        D.loft(name + "1", rows, m["wo_rub"], e, cap=True)
+        X = np.linspace(-1, 1, 41)                              # the blade
+        for s_ in (0, 1):
+            rows = []
+            for u in np.linspace(0, 1, 40):
+                w = 0.052 + 0.068 * u ** 0.8
+                rows.append([(x * w, -0.140 - 0.290 * u - 0.016 * u * (1 - x * x) + 0.020 * u * u * C(3 * PI * x) * 0.6, 0.010 + 0.0035 * s_ + 0.050 * u * u + 0.0035 * abs(S(4 * PI * x)) * (1 if s_ else 0)) for x in X])
+            D.loft(name + "2", rows, m["wo_rub"], e, cap=False, closed=False)
+        E.tubes(name + "3", [[(s * (0.053 + 0.068 * u ** 0.8), -0.140 - 0.290 * u + 0.004, 0.013 + 0.050 * u * u) for u in np.linspace(0, 1, 30)] for s in (-1, 1)], 0.0075, m["wo_rubd"], e, 10)
+        E.tubes(name + "4", [[(0.046 * C(a), 0.050 + 0.050 * S(a), 0.052 + 0.022 * S(a)) for a in np.linspace(0, PI, 30)]], 0.0075, m["wo_rubd"], e, 10)
+        self.e.matrix_world = FAR
+
+    def set(self, M=None):
+        self.e.matrix_world = M or FAR
+
+
+class Welly:
+    """One rubber boot."""
+
+    def __init__(self, m, name="wo_well"):
+        e = self.e = H.empty(name)
+        rows = []
+        for z, w, d, y in ((0.012, 0.0001, 0.0001, -0.045), (0.012, 0.050, 0.128, -0.045), (0.020, 0.054, 0.134, -0.046), (0.045, 0.055, 0.132, -0.045), (0.075, 0.053, 0.112, -0.028), (0.105, 0.050, 0.082, -0.002), (0.140, 0.049, 0.064, 0.016), (0.200, 0.053, 0.062, 0.020), (0.290, 0.060, 0.066, 0.022), (0.300, 0.063, 0.069, 0.022), (0.312, 0.063, 0.069, 0.022), (0.312, 0.056, 0.062, 0.022), (0.220, 0.048, 0.056, 0.020), (0.140, 0.042, 0.054, 0.014)):
+            rows.append([(w * C(a), y + d * S(a), z) for a in np.linspace(0, 2 * PI, 48, endpoint=False)])
+        fine = []
+        for a, b in zip(rows, rows[1:]):
+            fine += [[tuple(V3(p).lerp(V3(q), t)) for p, q in zip(a, b)] for t in (0.0, 0.33, 0.66)]
+        D.loft(name + "1", fine + [rows[-1]], m["wo_rub2"], e, cap=False)
+        lathe(name + "2", [(0.0001, 0.0), (0.0560, 0.0), (0.0570, 0.006), (0.0560, 0.016), (0.0001, 0.016)], m["wo_rubd"], e, (0, 0, 0), 48).matrix_local = tr((0, -0.045, 0)) @ Matrix.Diagonal((1, 2.42, 1, 1))
+        self.e.matrix_world = FAR
+
+    def set(self, M=None):
+        self.e.matrix_world = M or FAR
 
 
 if __name__ == "__main__":
