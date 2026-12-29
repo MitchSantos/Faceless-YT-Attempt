@@ -81,9 +81,9 @@ def _ground(name):
     p = nt.nodes["Principled BSDF"]
     was = p.inputs["Base Color"].links[0].from_socket
     tc, no, vo, r1, r2 = N("TexCoord"), N("TexNoise"), N("TexVoronoi"), N("ValToRGB"), N("ValToRGB")
-    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, vo.inputs["Scale"].default_value = 7.0, 8, 17.0
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, vo.inputs["Scale"].default_value = 7.0, 8, 21.0
     L(tc.outputs["Object"], no.inputs["Vector"]), L(tc.outputs["Object"], vo.inputs["Vector"])
-    for r, cs in ((r1, ((0.055, 0.036, 0.022), (0.170, 0.115, 0.070))), (r2, ((0.060, 0.056, 0.050), (0.230, 0.205, 0.170)))):
+    for r, cs in ((r1, ((0.055, 0.036, 0.022), (0.170, 0.115, 0.070))), (r2, ((0.105, 0.094, 0.080), (0.205, 0.182, 0.150)))):
         for e, c, q in zip(r.color_ramp.elements, cs, (0.32, 0.72)):
             e.color, e.position = (*c, 1), q
     sp = N("SeparateColor")
@@ -95,7 +95,22 @@ def _ground(name):
         ca, cb = [i for i in x.inputs if i.type == "RGBA"]
         L(a, ca), L(b, cb), L(at.outputs["Fac"], x.inputs["Factor"])
         return [o for o in x.outputs if o.type == "RGBA"][0]
-    L(mix(mix(was, r1.outputs[0], "rd"), r2.outputs[0], "gr"), p.inputs["Base Color"])
+    # pebbles: dark between them, each one round
+    ve, em, mu, bp, ga, bm_ = N("TexVoronoi"), N("MapRange"), N("Mix"), N("Bump"), N("Attribute"), N("Math")
+    ve.feature, ve.inputs["Scale"].default_value = "DISTANCE_TO_EDGE", 21.0
+    em.interpolation_type, em.inputs["From Max"].default_value, em.inputs["To Min"].default_value = "SMOOTHSTEP", 0.16, 0.22
+    mu.data_type, mu.blend_type, mu.inputs["Factor"].default_value = "RGBA", "MULTIPLY", 1.0
+    L(tc.outputs["Object"], ve.inputs["Vector"]), L(ve.outputs["Distance"], em.inputs["Value"])
+    ca, cb = [i for i in mu.inputs if i.type == "RGBA"]
+    L(r2.outputs[0], ca), L(em.outputs["Result"], cb)
+    L(mix(mix(was, r1.outputs[0], "rd"), [o for o in mu.outputs if o.type == "RGBA"][0], "gr"), p.inputs["Base Color"])
+    ga.attribute_name, bm_.operation = "gr", "MULTIPLY"
+    L(em.outputs["Result"], bm_.inputs[0]), L(ga.outputs["Fac"], bm_.inputs[1]), L(bm_.outputs[0], bp.inputs["Height"])
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.8, 0.03
+    old = p.inputs["Normal"].links
+    if old:
+        L(old[0].from_socket, bp.inputs["Normal"])
+    L(bp.outputs[0], p.inputs["Normal"])
     return m
 
 
@@ -134,6 +149,7 @@ def mats():
     m["mp_trim"] = n("mp_trim", (0.560, 0.520, 0.440), 0.8, (0.430, 0.395, 0.330), 9.0, 0.2)
     m["mp_wood"] = n("mp_wood", (0.180, 0.120, 0.075), 0.85, (0.100, 0.064, 0.040), 8.0, 0.4)
     m["mp_beam"] = n("mp_beam", (0.140, 0.092, 0.058), 0.85, (0.078, 0.050, 0.032), 7.0, 0.4)
+    m["mp_pb0"], m["mp_pb1"], m["mp_pb2"] = n("mp_pb0", (0.200, 0.182, 0.155), 0.85), n("mp_pb1", (0.140, 0.128, 0.112), 0.85), n("mp_pb2", (0.260, 0.225, 0.175), 0.85)
     m["mp_floor"] = n("mp_floor", (0.215, 0.150, 0.098), 0.8, (0.120, 0.082, 0.054), 6.0, 0.45)
     m["mp_roof"] = n("mp_roof", (0.082, 0.070, 0.064), 0.9, (0.046, 0.039, 0.037), 5.0, 0.4)
     m["mp_stone"] = BZ.blocks("mp_stone", (0.165, 0.150, 0.130), (0.090, 0.082, 0.074), (0.030, 0.027, 0.024), 0.62, 0.34, 0.7)
@@ -285,16 +301,33 @@ class Land:
         g = np.random.default_rng(3)
         P = np.stack([g.normal(0, 1.7, 5200).clip(-6, 6), g.choice((-1, 1), 5200) * g.uniform(LY + 0.5, LY + 9, 5200)], 1)
         inb = (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1)
+        Q_ = np.concatenate([P[inb], np.stack([g.uniform(x0, x1, 900), g.uniform(y0, y1, 900)], 1)])
         P = P[~inb]
         z = hills(P[:, 0], P[:, 1]) + 0.012
         self.lv = lay_leaves("mp_lie", np.column_stack([P, z]), m, 5, e)
+        zq, dq = hills(Q_[:, 0], Q_[:, 1]) + 0.012, dent(Q_[:, 0], Q_[:, 1])
+        self.lf = lay_leaves("mp_lief", np.column_stack([Q_, zq]), m, 6, e)
+        ok = (np.abs(dq) < 0.01) | (dq > 0.19)
+        self.ld = lay_leaves("mp_lied", np.column_stack([Q_, zq - dq])[ok], m, 6, e)
+        # pebbles on the gravel, some of them as big as a fist
+        sp = [[], [], []]
+        for k in range(1500):
+            x, y = r.uniform(-4.5, 5.0), r.uniform(3.35, 6.15)
+            z = float(hills(x, y))
+            if z > GRAV + 0.35:
+                continue
+            s = r.uniform(0.014, 0.034) * (1.9 if r.random() < 0.07 else 1.0)
+            sp[k % 3].append((x, y, z + 0.2 * s, s, r.uniform(0, 6.3)))
+        for i, q in enumerate(sp):
+            o = W_scatter(f"mp_peb{i}", HC.pebble(3 + 4 * i, m[f"mp_pb{i}"]), q)
+            o.parent = e
         self.on = None
 
     def _at(self, X, Y, dd=None):
         a, b = np.abs(Y), np.abs(X)
         n = 0.5 + 0.5 * np.sin(1.9 * X + 2.3 * np.sin(1.1 * Y)) * np.sin(2.3 * Y + 1)
         rd = sm((1.75 - b + 0.35 * n) / 0.7) * sm((a - LY + 0.4) / 0.4)
-        rd = rd * (0.62 + 0.38 * sm((np.abs(b - 0.85) < 0.42) * 1.0))
+        rd = rd * (0.62 + 0.38 * sm((0.75 - np.abs(b - 0.85)) / 0.55))
         gr = np.where(a < 9, sm((4.9 + 1.6 * (b < 2.6) - a + 0.6 * n) / 0.7), 0)
         if dd is not None:
             rd = np.maximum(rd, sm(np.abs(dd) / 0.05))
@@ -307,7 +340,7 @@ class Land:
         self.on = k
         show(fam(self.root), on)
         if on:
-            show([self.flat], not dented), show([self.dent], dented)
+            show([self.flat, self.lf], not dented), show([self.dent, self.ld], dented)
 
 
 def W_scatter(name, me, spots):
