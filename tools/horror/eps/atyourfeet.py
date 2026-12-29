@@ -1,6 +1,7 @@
 """Nightmare Minutes EP111, decision video: a very tall tailor stands by the beds of sick people. No gore, nobody dies in the pictures or in the words, and everybody in this film gets better.
 Rule for the pictures: PERIWINKLE BLUE is only ever the coats he brings."""
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -61,8 +62,8 @@ def _camera():
         tailor=[("0", (-0.10, -1.96, 1.08), (0.88, -1.20, 0.98), 25), ("1", (-0.02, -1.90, 1.06), (0.88, -1.20, 1.00), 27)],
         tall=[("0", (-0.10, 0.10, 0.42), (-0.96, -2.05, 1.36), 23), ("1", (-0.16, -0.06, 0.40), (-0.98, -2.05, 1.40), 23)],
         late=[("0", (0.62, -1.02, 1.52), (0.60, -0.62, 1.265), 58), ("1", (0.62, -0.97, 1.49), (0.60, -0.62, 1.270), 62)],
-        party=[("0", (-0.62, -1.80, 1.32), (0.74, -0.46, 0.66), 24), ("1", (-0.44, -1.66, 1.22), (0.88, -0.56, 0.62), 25)],
-        see=[("0", (1.62, -0.40, 1.42), (-0.98, 1.05, 1.02), 24), ("1", (1.60, -0.36, 1.40), (-0.98, 1.05, 1.02), 24)],
+        party=[("0", (-0.62, -1.86, 1.34), (0.60, -0.42, 0.74), 23), ("1", (-0.52, -1.76, 1.26), (0.78, -0.52, 0.68), 23.5)],
+        see=[("0", (1.66, -0.52, 1.44), (-0.72, 1.12, 1.04), 22), ("1", (1.64, -0.48, 1.42), (-0.72, 1.12, 1.04), 22)],
         sick=[("0", (0.40, -1.10, 1.30), (-0.20, 1.52, 1.14), 25), ("1", (0.36, -0.98, 1.28), (-0.20, 1.52, 1.14), 25)],
         better=[("0", (-0.15, -1.25, 1.12), (-0.12, 1.20, 1.24), 24), ("1", (-0.13, -1.15, 1.12), (-0.12, 1.20, 1.26), 24)],
         lady=[("0", (-1.28, -1.02, 1.28), (0.66, -0.98, 1.10), 25), ("1", (-1.02, -1.02, 1.27), (0.66, -0.98, 1.14), 26)],
@@ -84,16 +85,16 @@ def _camera():
         small=[("0", (0.14, 1.02, 1.12), (0.38, -0.16, 1.00), 33), ("1", (0.16, 0.86, 1.10), (0.38, -0.16, 1.04), 34)],
         ask2=[("0", (1.36, -1.56, 1.65), *A2[1:]), ("1", *A2)],
         ask2b=[("0", *A2), ("1", *A2)],
-        other=[("0", (0.98, -1.30, 1.34), (0.0, 0.05, 0.88), 28), ("1", (0.90, -1.18, 1.30), (0.0, 0.05, 0.90), 29)],
+        other=[("0", (1.02, 1.30, 1.42), (-0.04, 0.10, 0.84), 25), ("1", (0.92, 1.18, 1.38), (-0.04, 0.06, 0.86), 27)],
         sodid=[("0", (-0.02, -0.12, 1.20), (0.05, 2.00, 1.16), 23), ("1", (-0.02, 0.02, 1.18), (0.05, 2.00, 1.20), 24)],
         got2=[("0", (-0.02, 0.10, 1.18), (0.05, 2.00, 1.18), 25), ("got2+1.55", (-0.02, 0.42, 1.18), (0.02, 2.00, 1.12), 27), ("1", (-0.02, 0.44, 1.18), (0.02, 2.00, 1.12), 27)],
-        owe=[("0", (0.42, 0.02, 1.20), (KX, 1.50, 1.04), 31), ("1", (0.38, 0.14, 1.18), (KX, 1.50, 1.07), 33)],
-        one=[("0", (0.02, 0.36, 1.16), (KX, 1.50, 1.10), 36), ("1", (0.02, 0.42, 1.16), (KX, 1.50, 1.10), 37)],
-        wait=[("0", (1.22, -1.28, 1.56), (-0.14, 0.70, 1.02), 23), ("1", (1.14, -1.14, 1.52), (-0.12, 0.74, 1.02), 24)],
+        owe=[("0", (0.40, 0.06, 1.26), (KX, 1.44, 1.10), 31), ("1", (0.36, 0.16, 1.25), (KX, 1.44, 1.12), 33)],
+        one=[("0", (0.02, 0.36, 1.22), (KX, 1.44, 1.14), 36), ("1", (0.02, 0.42, 1.22), (KX, 1.44, 1.14), 37)],
+        wait=[("0", (1.34, -1.48, 1.64), (-0.10, 0.70, 1.02), 21), ("1", (1.28, -1.40, 1.61), (-0.08, 0.74, 1.02), 21.5)],
         course=[("0", (0.44, 0.98, 1.06), (0.02, -0.42, 1.72), 27), ("1", (0.42, 0.86, 1.06), (0.02, -0.42, 1.76), 28)],
         sits=[("0", (-1.12, -0.42, 1.18), (0.86, 1.06, 1.20), 21), ("1", (-1.00, -0.34, 1.12), (0.86, 1.06, 0.98), 23)],
-        facel=[("0", (0.22, 0.52, 1.14), (0.90, 0.92, 1.12), 34), ("1", (0.28, 0.56, 1.15), (0.90, 0.92, 1.15), 37)],
-        tell=[("0", (1.62, 0.40, 1.52), (0.10, 1.56, 0.98), 27), ("1", (1.58, 0.46, 1.48), (0.10, 1.56, 1.00), 28)],
+        facel=[("0", (-0.02, 0.60, 1.18), (0.72, 1.02, 1.16), 33), ("1", (0.05, 0.66, 1.18), (0.72, 1.02, 1.18), 36)],
+        tell=[("0", (0.60, 0.24, 1.26), (0.04, 1.42, 1.06), 29), ("1", (0.56, 0.32, 1.25), (0.04, 1.42, 1.08), 30)],
         himself=[("0", (0.18, 0.44, 1.10), (0.88, 0.92, 1.08), 32), ("1", (0.24, 0.48, 1.10), (0.88, 0.92, 1.08), 33)],
         morning=[("0", *A3), ("1", *A3)], age1=[("0", *A3), ("1", *A3)], age2=[("0", *A3), ("1", *A3)],
         hem=[("0", (0.16, 0.36, 1.28), (0.66, 0.84, 0.64), 34), ("1", (0.20, 0.40, 1.22), (0.66, 0.84, 0.62), 36)],
@@ -219,6 +220,7 @@ def animate(st, f):
     od.pose(M.FAR, dict(lids=1, smile=0, jaw=0.0))
     for q in lp:
         q.set()
+    tl.g.hands[1].nob.hide_render = False
     for q in (g["tb"], g["hat"], g["cd"], g["nd"], g["so"], g["sp"], g["tm"], g["tp"], *g["bn"], g["ch"]):
         q.matrix_world = M.FAR
     for q in g["arm"]:
@@ -306,6 +308,7 @@ def animate(st, f):
     def bedframe(at, other):
         return at @ tr((0, 2.375, 0)) @ rot(PI, 4, "Z") if other else at
 
+    edge = lambda up: 1.40 - 0.24 * ease(up, 0.15, 0.75)        # and the quilt slides down as far    # noqa: E731
     quilt = lambda who, x, y: float(M.quilted(who)(x, y))    # noqa: E731
 
     def resting(who, x, dx, y=1.24):
@@ -316,10 +319,11 @@ def animate(st, f):
 
     def lying(p, up=0.0, other=False, at=I4, hands="rest", signs=("rest", "rest"), mineown=False, hint=(0.85, -0.30, -0.40), nod=0.45, yaw=0.0, tilt=0.0, face=None):
         """A child in bed. hands in the bed's frame (mineown: in its own)."""
-        Q = at @ M.propped(KX, 1.285 * p.k, up, other)
+        s = ease(up, 0.15, 0.75)                                # who sits up comes out of the pillows
+        Q = at @ M.propped(KX, 1.285 * p.k, up, other, 1.60 - 0.20 * s, 0.83 + 0.22 * s)
         bf = bedframe(at, other)
         if hands == "rest":
-            hands = resting("kid", -KX if other else KX, 0.150)
+            hands = resting("kid", -KX if other else KX, 0.150, 1.24 - 0.12 * s)
         for h, q in zip(p.g.hands, signs):
             h.sign(*(q if isinstance(q, tuple) else (q,)))
         H = own(hands)(Q @ Matrix.Scale(p.k, 4) if mineown else bf) if hands else (None, None)
@@ -331,10 +335,11 @@ def animate(st, f):
     def grown(p, up=0.0, at=I4, hands="rest", mineown=False, hint=(0.85, -0.30, -0.40), curl=None, face=None):
         """Somebody grown in bed."""
         k = getattr(p, "k", 1.0) if p is not te else 1.0
-        Q = at @ M.propped(0.0, 1.285 * k, up)
+        s = ease(up, 0.15, 0.75)
+        Q = at @ M.propped(0.0, 1.285 * k, up, 0.0, 1.60 - 0.20 * s, 0.83 + 0.22 * s)
         if hands == "rest":
-            hands = resting("man", 0.0, 0.185, 1.20)
-        for h, c in zip(p.g.hands if hasattr(p, "g") and p is not te else p.hands, curl or (SOFT, SOFT)):
+            hands = resting("man", 0.0, 0.185, 1.20 - 0.10 * s)
+        for h, c in zip(p.g.hands, curl or (SOFT, SOFT)):
             h.set(*c)
         fc = dict(dict(nod=0.45, yaw=0.0, tilt=0.0), **looks(p, 2.1, face))
         kw = dict(hands=own(hands)(Q @ Matrix.Scale(k, 4) if mineown else at) if hands else (None, None), hint=hint)
@@ -359,11 +364,11 @@ def animate(st, f):
         tl.pose(X, dict(dict(lids=0.86 * (1 - blink(0.9)), smile=0.10, jaw=0.0, gaze=(0.0, -0.1), nod=0.0, yaw=0.0, tilt=0.0), **(face or {})), **kw)
         return tl.M
 
-    def seated(face=None, hands=None, curl=(None, None), lean=0.12, s=1.0, at=None):
+    def seated(face=None, hands=None, curl=(None, None), lean=0.12, s=1.0, at=None, hint=(0.75, 0.55, -0.55)):
         x, y, a = at or M.CHAIR
         k = tl.k
         X = tl.seat(x, y, a) @ tr((0, 0.04, 0))
-        return tall(X.translation.x, X.translation.y, a, hands, curl, face, drop=(0.86 - (M.SEAT + 0.085) / k) * s, lean=lean, feet=((-0.115, -0.350 * s, 0, 0), (0.115, -0.365 * s, 0, 0)), knees=(0.10 * s, 0.10 * s))
+        return tall(X.translation.x, X.translation.y, a, hands, curl, face, drop=(0.86 - (M.SEAT + 0.085) / k) * s, lean=lean, feet=((-0.115, -0.350 * s, 0, 0), (0.115, -0.365 * s, 0, 0)), knees=(0.10 * s, 0.10 * s), hint=hint)
 
     def hold(i, P, out=(0.0, -0.55, -0.83)):
         """His fist round the hook of a hanger."""
@@ -403,6 +408,7 @@ def animate(st, f):
         R = X.to_3x3()
         c = (t * sp) % 1.0
         up = (ease(c, 0.10, 0.45) - ease(c, 0.62, 0.95)) * lift
+        P = (P[0], P[1], L.high(P[0], P[1]) + 0.004)
         P0 = X @ V3(P)
         d = R @ V3((-0.34 - 0.20 * up, -0.10, 0.94)).normalized()
         N = P0 + d * 0.026 + (R @ V3((-0.100, -0.020, 0.215))) * up
@@ -410,8 +416,15 @@ def animate(st, f):
         eye = N + d * 0.026
         th.lay([P0, P0.lerp(eye, 0.33) - V3((0, 0, 0.030 * (1 - up))) - R @ V3((0.012, 0.0, 0.0)), P0.lerp(eye, 0.70) + R @ V3((0.022, -0.010, -0.010)), eye], 0.0011)
         tl.M = X @ tr((0, 0.04, 0)) @ Matrix.Scale(tl.k, 4)
+        a_, b_ = V3((P[0] + 0.255, P[1] + 0.105, 0)), V3((P[0] + 0.035, P[1] + 0.020, 0))      # the other hand holds the cloth down: it lies on whatever is there
+        a_.z, b_.z = L.high(a_.x, a_.y) + 0.058, L.high(b_.x, b_.y) + 0.034
+        for i in range(1, 8):
+            q = a_.lerp(b_, i / 8)
+            q.z = L.high(q.x, q.y) + 0.042 - q.z
+            if q.z > 0:
+                a_.z, b_.z = a_.z + q.z, b_.z + q.z * 0.6
         return (pin(0, N + d * 0.008, R @ V3((0.62, -0.42, -0.66)), R @ V3((0.52, 0.10, -0.85))),
-                B.grip(X @ V3((P[0] + 0.205, P[1] + 0.095, P[2] + 0.062)), R @ V3((-0.80, -0.52, -0.24)), R @ V3((-0.16, -0.18, -0.97))))
+                B.grip(X @ a_, R @ (b_ - a_).normalized(), R @ V3((-0.10, -0.10, -0.99))))
 
     hero, wide = (0, 0, 1.3), 1.0
     # ================================================================ the rule
@@ -451,7 +464,7 @@ def animate(st, f):
         lp[1].set(X @ tr((0, 0.04, 0)))
         P = (0.075, -0.345, 0.748)
         H = stitch(lp[1], P)
-        seated(dict(nod=0.55), lambda: H, (None, FLAT), 0.24, 1.0, (0.90, -1.00, 0.0))
+        seated(dict(nod=0.50), lambda: H, (None, FLAT), 0.24, 1.0, (0.90, -1.00, 0.0), (0.95, 0.30, -0.12))
         F(0, (0.35, -2.0, 1.75), (0.92, -1.32, 0.75), 0.45, 9, PALE), F(1, (1.7, -1.7, 1.4), (0.92, -1.32, 0.75), 0.5, 5, DIM)
         hero, wide = X @ V3(P), 1.2
     elif w == "tall":
@@ -476,6 +489,7 @@ def animate(st, f):
         wt.set(tr(W_) @ Matrix((x_, y_, z_)).transposed().to_4x4(), 8.9834 if t < T("late1") - 0.02 else 9.0)
         H1 = B.grip(W_ - fn * 0.140 - c * 0.052, fn, c)
         tall(0.56, -0.17, 0.0, lambda: (own(HANG1)(tl.M)[0], H1), (SOFT, ((0.34, 0.36, 0.40, 0.46), 0.42)), dict(nod=0.4), lean=0.02, hint=(0.75, 0.25, -0.70))
+        tl.g.hands[1].nob.hide_render = True
         F(0, (0.10, -1.30, 1.95), W_, 0.35, 5.5, PALE), F(1, (1.2, -1.2, 1.5), W_, 0.4, 2.5, DIM)
         hero, wide = W_, 1.0
     elif w == "party":
@@ -554,7 +568,7 @@ def animate(st, f):
         indoors(dict(turn=82, low=40).get(w, 72), 0.55, 1.0, w != "turn")
         pa.set(True, NIGHT, (-1.46, 0.55) if w in ("hide", "another", "size", "got1") else (-1.33, 0.55), 0.10 * t)
         pa.pi.set()
-        bt.put(BQ, "man", 1.40)
+        bt.put(BQ, "man", edge(0.10 + 0.62 * ease(t, T("sat1") - 0.35, T("sat1") + 0.45) if w == "soup" else 0.72 if w == "low" else 0.0))
         FT_ = (BX, -1.15)
         if w == "lesson":
             grown(te, 0.0, BQ, face=dict(lids=0.30 * (1 - blink(2.0)), nod=0.42, yaw=0.10))
@@ -687,7 +701,7 @@ def animate(st, f):
         hero, wide = ((0.38, -0.15, 1.0) if w == "small" else (0.02, -0.5, 1.2)), 1.5
     elif w in ("ask2", "ask2b", "wait"):
         indoors(66)
-        rm.set(True, 0, NIGHT), bd.put(None, "kid", quilt="be_q0")
+        rm.set(True, 0, NIGHT), bd.put(None, "kid", edge(0.80 if w == "wait" else 0.12), quilt="be_q0")
         P = V3((0.42, -0.10, 1.36))
         if w == "wait":
             q = ease(t, T("wait1") - 0.2, T("wait1") + 0.5)
@@ -719,7 +733,7 @@ def animate(st, f):
             hero, wide = (0.0, 1.5, 1.2), 1.6
     elif w in ("owe", "one"):
         indoors(60)
-        rm.set(True, 0, NIGHT), bd.put(None, "kid", quilt="be_q0")
+        rm.set(True, 0, NIGHT), bd.put(None, "kid", edge(0.82), quilt="be_q0")
         DOWN = both(((-0.150, -0.330, 0.900), (0.20, -0.90, -0.20), (0.10, 0.10, -0.99)))
         if w == "owe":
             k = ease(t, T("nine1") - 0.42, T("nine1") - 0.02)
@@ -734,7 +748,7 @@ def animate(st, f):
         hero, wide = me.h.head.matrix_world @ V3((0, -0.12, 0)), 1.2
     elif w == "course":
         indoors(46)
-        rm.set(True, 0, NIGHT), bd.put(None, "kid", quilt="be_q0")
+        rm.set(True, 0, NIGHT), bd.put(None, "kid", edge(0.80), quilt="be_q0")
         k = ease(t, T("course1") + 0.25, t1)
         P = V3((0.42, -0.14, 1.36 - 0.30 * k))
         tall(0.02, -0.46, PI - 0.18, lambda: (hold(0, P), own(HANG1)(tl.M)[1]), (None, SOFT), dict(nod=0.26 + 0.20 * S(PI * ease(t, T("course1") - 0.15, T("course1") + 0.65)), jaw=lips("v2"), lids=0.92 * (1 - blink(0.9)), gaze=(0.0, -0.25), smile=0.2), lean=0.05 + breath)
@@ -744,7 +758,7 @@ def animate(st, f):
     elif w in ("sits", "facel", "tell", "himself", "morning"):
         day = w == "morning"
         indoors(26 if day else 66, 0.62 if day else 0.55, 1.5 if day else 1.0)
-        rm.set(True, 0, DAWN if day else NIGHT), bd.put(None, "kid", quilt="be_q0")
+        rm.set(True, 0, DAWN if day else NIGHT), bd.put(None, "kid", edge(0.80), quilt="be_q0")
         onquilt()
         if day:
             F(2, (1.88, 0.66, 1.75), (0.1, 1.5, 0.9), 0.8, 60, (1.0, 0.72, 0.40)), F(3, (1.80, 0.45, 1.55), (0.0, 0.4, 0.7), 0.8, 24, (1.0, 0.72, 0.40))
@@ -791,42 +805,43 @@ def animate(st, f):
     # ================================================================ and I'm still not finished
     elif w in ("age1", "age2", "hem", "old", "best", "wait2"):
         day = age in (1, 2)
+        rise = dict(age1=0.74, age2=0.74, hem=0.50, old=0.44 + 0.02 * S(1.6 * t), best=0.44, wait2=0.44 - 0.30 * ease(t, T("ends1") - 0.5, t1))[w]
         indoors(34 if day else 60, 0.60 if day else 0.55, 1.4 if day else 1.0)
-        rm.set(True, age, {1: DAY, 2: ((0.90, 0.52, 0.24), 1.7), 3: NIGHT}[age]), bd.put(None, "man", quilt=f"be_q{age}")
+        rm.set(True, age, {1: DAY, 2: ((0.90, 0.52, 0.24), 1.7), 3: NIGHT}[age]), bd.put(None, "man", edge(rise), quilt=f"be_q{age}")
         L = lp[age]
         L.set(tl.seat(*M.CHAIR) @ tr((0, 0.04, 0)))
         if day:
             F(2, (1.88, 0.66, 1.75), (0.1, 1.5, 0.9), 0.8, 46, (1.0, 0.82, 0.56) if age == 1 else (1.0, 0.62, 0.30)), F(3, (1.80, 0.45, 1.55), (0.0, 0.4, 0.7), 0.8, 18, (1.0, 0.80, 0.54))
         P = (0.115, -0.350, 0.758)
-        H = stitch(L, P, 1.0 if w not in ("best", "wait2") else 0.25, 1.05 if w not in ("best", "wait2") else 0.45)
+        H = stitch(L, P, 0.50 if w not in ("best", "wait2") else 0.25, 1.05 if w not in ("best", "wait2") else 0.45)
         fc = dict(nod=0.36, yaw=-0.10, smile=0.2, lids=0.9 * (1 - blink(0.9)))
         if w in ("best", "wait2"):
             q = ease(t, T("best1") - 0.2, T("best1") + 0.6)
             fc = dict(nod=0.0, yaw=-0.24, tilt=0.10 * S(0.8 * t), smile=0.25 + 0.25 * q, lids=1.06 - blink(0.9), gaze=(-0.15, 0.05))
         elif w == "age2":
             fc = dict(nod=0.05, yaw=-0.24, smile=0.35, lids=1 - blink(0.9), jaw=0.10)
-        seated(fc, lambda: H, (None, FLAT), 0.24 + (0.06 if w in ("best", "wait2") else 0.0))
+        seated(fc, lambda: H, (None, FLAT), 0.24 + (0.06 if w in ("best", "wait2") else 0.0), hint=eval(os.environ.get("HK", "(0.70, 0.45, -0.62)")))
         who = g[f"m{age}"]
         TALK = ((-0.260 - 0.02 * S(2.9 * t), -0.300, 1.060 + 0.05 * S(3.7 * t)), (-0.25, -0.55, 0.78), (0.35, -0.50, 0.66)), ((0.260 + 0.03 * S(2.3 * t), -0.300, 1.080 + 0.05 * S(3.1 * t + 1.0)), (0.25, -0.55, 0.78), (-0.35, -0.50, 0.66))
         if w in ("age1", "age2"):
-            grown(who, 0.74, hands=TALK if age == 1 else (TALK[0], ((0.200, -0.330, 0.880), (-0.25, -0.90, -0.15), (-0.05, 0.10, -0.99))), mineown=True, curl=(FLAT, FLAT), hint=(0.80, 0.10, -0.55), face=dict(nod=0.02, yaw=0.40, smile=0.55, jaw=max(0.0, 0.22 * S(9 * t)) if age == 1 else 0.18 * max(0.0, S(8 * t)), gaze=(0.25, 0.0)))
+            grown(who, rise, hands=TALK if age == 1 else (TALK[0], ((0.200, -0.330, 0.880), (-0.25, -0.90, -0.15), (-0.05, 0.10, -0.99))), mineown=True, curl=(FLAT, FLAT), hint=(0.80, 0.10, -0.55), face=dict(nod=0.02, yaw=0.40, smile=0.55, jaw=max(0.0, 0.22 * S(9 * t)) if age == 1 else 0.18 * max(0.0, S(8 * t)), gaze=(0.25, 0.0)))
             key(0, (0.4, 1.4, 1.05), 12, 0.3, 0.4, 1.9, 0.9, PALE)
             hero, wide = (0.35, 1.35, 1.05), 2.4
         elif w == "hem":
             F(0, (0.05, 0.10, 1.70), (0.66, 0.84, 0.64), 0.45, 9, PALE)
-            grown(who, 0.50, face=dict(nod=0.2, yaw=0.4))
+            grown(who, rise, face=dict(nod=0.2, yaw=0.4))
             hero, wide = tl.seat(*M.CHAIR) @ V3(P), 1.6
         elif w == "old":
             q = ease(t, T("ninety1") - 0.6, T("ninety1") + 0.1)
-            grown(who, 0.44 + 0.02 * S(1.6 * t), face=dict(nod=0.14, yaw=0.18 * (1 - q), tilt=0.05, smile=0.35 + 0.35 * q, jaw=lips("i1"), gaze=(0.12 * (1 - q), 0.0)))
+            grown(who, rise, face=dict(nod=0.14, yaw=0.18 * (1 - q), tilt=0.05, smile=0.35 + 0.35 * q, jaw=lips("i1"), gaze=(0.12 * (1 - q), 0.0)))
             key(0, (0.0, 1.6, 1.05), 8, 0.5, 0.35, 1.5, 0.7, PALE)
             hero, wide = who.eye, 1.2
         elif w == "best":
-            grown(who, 0.44, face=dict(nod=0.14, yaw=0.40, smile=0.4))
+            grown(who, rise, face=dict(nod=0.14, yaw=0.40, smile=0.4))
             key(0, (0.85, 0.95, 1.05), 8, 0.5, 0.25, 1.4, 0.6, PALE)
             hero, wide = tl.eye, 1.6
         else:
-            grown(who, 0.44 - 0.30 * ease(t, T("ends1") - 0.5, t1), face=dict(nod=0.16, yaw=0.40, smile=0.5, jaw=lips("i2") * 0.8, gaze=(0.25, 0.05)))
+            grown(who, rise, face=dict(nod=0.16, yaw=0.40, smile=0.5, jaw=lips("i2") * 0.8, gaze=(0.25, 0.05)))
             key(0, (0.4, 1.4, 1.05), 11, 0.3, 0.4, 1.9, 0.9, PALE)
             hero, wide = (0.35, 1.35, 1.05), 2.4
     st.hero = V3(hero)

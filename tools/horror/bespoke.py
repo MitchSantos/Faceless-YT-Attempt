@@ -297,7 +297,24 @@ class Lap:
         for s_ in (-1, 1):                                      # its sleeves lie over it
             limb(name + "_s", [(s_ * 0.10, -0.12, 0.655), (s_ * 0.20, -0.30, 0.755), (s_ * 0.235, -0.52, 0.735), (s_ * (0.250 + 0.02 * s), -0.660, 0.560 - 0.10 * s)], (0.044, 0.050, 0.047, 0.046), m["be_coat"], e, flat=0.62, folds=0.05)
         self.all = [o for o in fam(e) if o.type != "EMPTY"]
+        V_, F_ = [], []                                         # how high the wool lies, for his hands
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in self.all:
+            q = o.evaluated_get(dg)
+            me = q.to_mesh()
+            n0 = len(V_)
+            V_ += [o.matrix_basis @ v.co for v in me.vertices]
+            F_ += [[n0 + k for k in p.vertices] for p in me.polygons]
+            q.to_mesh_clear()
+        from mathutils.bvhtree import BVHTree
+        self.tree = BVHTree.FromPolygons(V_, F_)
         self.set()
+
+    def high(self, x, y):
+        """How high the wool lies at one place, in the frame of the chair."""
+        from mathutils import Vector as V3
+        p = self.tree.ray_cast(V3((x, y, 2.0)), V3((0, 0, -1)))[0]
+        return p.z if p else 0.60
 
     def set(self, M=None):
         self.e.matrix_world = M if M is not None else FAR
