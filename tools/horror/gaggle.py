@@ -1293,7 +1293,56 @@ def girl_(m):
     import lea as LE
     p = SK._kid(m, "gi114", 0.92, "2", "bz_hair2", "girl", "ga_grey", jean="ga_grey")
     VI._dress(p, m, "ga_grey", LE.SMOCK, "ga_pip", 0.0, 0.0, 1.05)
+    _over(p, "gi114_coat")
     return p
+
+
+def _over(p, coat):
+    """Long plaits: forward over the shoulders and down on the smock, never in it."""
+    import soiree as SR
+    from mathutils.bvhtree import BVHTree
+    SR._plaits(p)
+    bpy.context.view_layer.update()
+    R = p.g.root.matrix_world.inverted()
+    dg = bpy.context.evaluated_depsgraph_get()
+    vs, fs = [], []
+    for o in [o for o in fam(p.g.root) if o.name.startswith(coat)]:
+        q = o.evaluated_get(dg)
+        me = q.to_mesh()
+        X, n = R @ o.matrix_world, len(vs)
+        vs += [X @ v.co for v in me.vertices]
+        fs += [[n + i for i in f.vertices] for f in me.polygons]
+        q.to_mesh_clear()
+    tree = BVHTree.FromPolygons(vs, fs)
+    Z, dx, yy = np.linspace(0.86, 1.36, 26), [], []
+    for z in Z:                                                 # a hand's breadth closer to the middle than the arms, and on the cloth
+        x = 0.080 + 0.010 * max(0.0, min(1.0, (z - 1.10) / 0.16))
+        h = tree.ray_cast(V3((x, -0.5, z)), V3((0, 1, 0)))[0]
+        dx.append(x), yy.append(h.y - 0.021 if h else 0.0)
+    C1 = np.array(((0.900, 0.085, -0.126), (1.000, 0.086, -0.128), (1.100, 0.088, -0.131), (1.200, 0.095, -0.126), (1.260, 0.106, -0.106), (1.300, 0.120, -0.070), (1.335, 0.132, -0.006), (1.370, 0.106, 0.038)))
+    M = R @ p.h.head.matrix_world
+    for o in [o for o in p.h.head.children if "_plait" in o.name or "_tie" in o.name]:
+        X = M @ o.matrix_basis
+        Y = X.inverted()
+        for q in [q for sp in o.data.splines for q in sp.points] if o.type == "CURVE" else o.data.vertices:
+            a = X @ V3(q.co[:3])
+            s, k = (1 if a.x > 0 else -1), max(0.0, min(1.0, (1.300 - a.z) / 0.07))
+            k = k * k * (3 - 2 * k)
+            b = Y @ V3((a.x + s * k * float(np.interp(a.z, Z, dx) - np.interp(a.z, C1[:, 0], C1[:, 1])), a.y + k * min(0.0, float(np.interp(a.z, Z, yy) - np.interp(a.z, C1[:, 0], C1[:, 2]))), a.z))
+            q.co = (*b, 1.0) if len(q.co) == 4 else b
+    L = [(o, o.matrix_basis.copy(), 1 if sum((v[0] for v in o.bound_box)) > 0 else -1) for o in p.h.head.children if "_plait" in o.name or "_tie" in o.name]
+    M0, I0 = M.copy(), M.inverted()
+
+    def hang():
+        """They hang from behind her ears and stay on the cloth, however she holds her head. After every pose."""
+        bpy.context.view_layer.update()
+        W_ = p.g.root.matrix_world.copy()
+        N = W_.inverted() @ p.h.head.matrix_world
+        for o, B0, s in L:
+            a = V3((s * 0.106, 0.038, 1.370))
+            d = N @ (I0 @ a) - a
+            o.matrix_world = W_ @ tr((d.x, min(0.004, d.y), min(0.0, d.z))) @ M0 @ B0
+    p.hang = hang
 
 
 def mom_(m):

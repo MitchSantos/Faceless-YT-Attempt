@@ -663,6 +663,7 @@ def animate(st, f):
             dn = ease(t, T("down1") - 0.12, T("down1") + 0.35) if w == "down" else 1.0 if w in ("over", "goosey") else 0.0
             wd = ease(t, T("down1") + 0.35, T("down1") + 0.60) if w == "down" else 0.0
             kid(gi, W.x, W.y, G2, W.z, SILL, face=dict(smile=-0.42, lids=(mix(0.78, 0.95, dn) + 0.2 * wd) * (1 - blink(2.1)), gaze=(0.10 * S(0.6 * t), -0.45 * dn)), nod=mix(0.06, 0.38, dn), head=0.16 * dn + 0.05 * S(0.5 * t) * (1 - dn), lean=0.05 * dn)
+        gi.hang()
         if w in ("girl", "down", "laugh"):
             F(0, (W.x + 2.1, W.y - 0.7, 4.75), (W.x, W.y, 4.05), 0.7, 62, PALE), F(1, (W.x + 1.7, W.y + 0.9, 3.9), (W.x, W.y, 4.0), 0.6, 18, COOL), F(2, (W.x - 0.55, W.y - 0.9, 5.35), (W.x - 1.0, W.y + 0.3, 4.2), 0.4, 16, PALE)
         elif w == "over":
