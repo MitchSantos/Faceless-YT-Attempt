@@ -4908,7 +4908,8 @@ def p_eyelog(m, rng, W, kit, n, L=0.95, r=0.078):
             q = r * (1 + 0.055 * math.sin(7 * a + 1.3 * math.sin(3 * j / nv * math.pi)) + 0.03 * math.sin(13 * a + j * 0.5)) * (1 + 0.05 * math.sin(j * 0.9))
             vs.append((q * math.cos(a), 0.02 - (L + 0.02) * j / nv, q * math.sin(a)))
     fs = [(j * nu + i, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu, j * nu + (i + 1) % nu) for j in range(nv) for i in range(nu)]
-    o = [_mesh(W, n + "_bark", vs, fs, bark), W.cone((0, -L, 0), r * 0.96, r * 0.96, 0.024, end, rot=(math.pi / 2, 0, 0), name=n + "_end", bevel=0.004)]
+    o = [_mesh(W, n + "_bark", vs, fs, bark), W.cone((0, -L, 0), r * 0.96, r * 0.96, 0.024, end, rot=(math.pi / 2, 0, 0), name=n + "_end", bevel=0.004),
+         W.cone((0, 0.012, 0), r * 0.96, r * 0.96, 0.024, end, rot=(math.pi / 2, 0, 0), name=n + "_end2", bevel=0.004)]      # the end that was in his eye is closed too
     for k in (0.74, 0.48, 0.22):
         bpy.ops.mesh.primitive_torus_add(major_radius=r * k, minor_radius=0.0032, location=(0, -L - 0.012, 0), rotation=(math.pi / 2, 0, 0))
         t = bpy.context.object
