@@ -9,6 +9,7 @@ from cena import CREAM, GOLD, INK, NAVY, PI, RED, TEAL, R, T, V, Boneco, ball, b
 
 END = 42.0
 T_TEMP, T_LOCK, T_SCALE, T_BIRD, T_END, T_CARD = 4.6, 9.4, 18.4, 27.4, 32.4, 36.8
+T_DROP, PS = 0.42, 1.0                                          # the pepper leaves his hand; its size
 
 
 def pepper(name, m, stem, s=1.0, kind="long"):
@@ -105,14 +106,23 @@ def pose(st, O, t):
         sh = 0.03 * hot * S(t * 47)
         bite = t < 0.45
         Y = O["you"]
-        Y.set((sh, 0.1, 0.03), 0.10 * S(t * 23) * hot * (0.4 if temp else 1.0), armL=(0.35 + 1.5 * hot * (not temp), 0.35 * hot), armR=(1.55 if bite or end else 0.3 + 1.6 * hot * (not temp), 0.35 * hot), mouth="o" if hot > 0.3 or bite else "smile", eyes=1.25 if hot > 0.3 else 1.0, brow=1.0 * hot, look=(0, 0.06 * hot), t=t if hot < 0.3 else 1.0, arrow=False)
+        Y.set((sh, 0.1, 0.03), 0.10 * S(t * 23) * hot * (0.4 if temp else 1.0), armL=(0.35 + 1.5 * hot * (not temp), 0.35 * hot), armR=(1.55 if end else 0.3 if temp else 1.9, 0.35 * hot if end or temp else 0.30), mouth="o" if hot > 0.3 or bite else "smile", eyes=1.25 if hot > 0.3 else 1.0, brow=1.0 * hot, look=(0, 0.06 * hot), t=t if hot < 0.3 else 1.0, arrow=False)
         c = V((sh, 0.1, 0.03 + 0.85 * 2.35))
-        if bite:
-            put(O["pep"], c + V((0.85, -0.80, -0.25)), (0, -1.9, PI), 1.0)
+        if t < T_TEMP or temp:                                  # held to his mouth, then it falls out of his hand and lies on the table
+            h, m_ = V(Y.hand(1).translation) + V((0, -0.24, 0.02)), V(Y.at((0.02, -0.27, 0.085)))
+            ax = (h - m_).normalized()                          # from the tip to the stem
+            xx = V((0, -1, 0)).cross(ax).normalized()
+            Mh = cena.Matrix((xx, ax.cross(xx).normalized(), ax)).transposed().to_4x4()
+            Mh.translation = m_ - Mh.to_3x3() @ V((-0.21, 0, -0.44)) * PS
+            u = min(1.0, max(0.0, (t - T_DROP) / 0.36))
+            lie = T((0.98, -0.62, 0.115 * PS + 0.02)) @ R(1.15, 4, "Z") @ R(PI / 2, 4, "X")
+            q = Mh.to_quaternion().slerp(lie.to_quaternion(), smooth(u))
+            a_, b_ = Mh.translation, lie.translation
+            hop_ = 0.10 * S(PI * min(1.0, max(0.0, (t - T_DROP - 0.36) / 0.20)))
+            show(O["pep"], True)
+            O["pep"].matrix_basis = T((lerp(a_.x, b_.x, u), lerp(a_.y, b_.y, u), lerp(a_.z, b_.z, u * u) + hop_)) @ q.to_matrix().to_4x4() @ cena.Matrix.Scale(PS, 4)
         elif end:
             put(O["pep"], (0.50, -0.86, 0.80), (0, 0.10 * S(t * 2), 0), pop(a, 0.7, 0.35))
-        else:
-            put(O["pep"], (1.12, -0.70, 0.62), (0, 0.25, 0), 0.8)
         for i, o in enumerate(O["steam"]):                      # steam out of both ears
             u = (t * 1.7 + i / 16 * 2) % 1.0
             sx = -1 if i % 2 else 1
