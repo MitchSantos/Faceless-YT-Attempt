@@ -277,9 +277,9 @@ class Boneco:
         self.last = None
 
     def set(self, loc, face=0.0, s=1.0, armL=(0.0, 0.05), armR=(0.0, 0.05), legs=(0.0, 0.0), walk=None, look=(0.0, 0.0), tilt=0.0, lean=0.0, side=0.0,
-            eyes=1.0, gaze=(0.0, 0.0), mouth="smile", brow=0.0, squash=1.0, t=None, arrow=True, hop=0.0, roll=0.0, pitch=0.0, sit=0.0, yawn=0.0):
+            eyes=1.0, gaze=(0.0, 0.0), mouth="smile", brow=0.0, squash=1.0, t=None, arrow=True, hop=0.0, roll=0.0, pitch=0.0, sit=0.0, yawn=0.0, clear=True):
         """Angles in radians. arm (forward, out); legs forward; look (yaw, pitch up); walk = distance walked in the person's own size.
-        t: blinks and breathes by itself."""
+        t: blinks and breathes by itself. clear: a raised hand goes past the head, not into it."""
         k = self.k * s
         if k <= 1e-4:
             show(self.root, False)
@@ -315,8 +315,16 @@ class Boneco:
         self.head.matrix_basis = self.H
         self.B = B
         self.A = []
+        Hi = self.H.inverted()
         for i, (a, q) in enumerate(((a0, -1), (a1, 1))):
-            A = T((q * 0.235, 0, 0.30)) @ R(-q * a[1], 4, "Y") @ R(-a[0], 4, "X")
+            arm = lambda out: T((q * 0.235, 0, 0.30)) @ R(-q * out, 4, "Y") @ R(-a[0], 4, "X")     # noqa: E731,B023
+            if clear and 2.2 < a[0] < 3.9:                      # raised: from here on a positive "out" leads the hand into the head
+                out, u = a[1], smooth((a[0] - 2.2) / 0.3)
+                while out > -0.9 and q * (Hi @ (arm(out) @ V((0, 0, -0.305)))).x < 0.272:
+                    out -= 0.01
+                if out < a[1]:                                  # "out" means away from the head again, so that waving stays waving
+                    a[1] = lerp(a[1], out - 0.6 * max(0.0, a[1]), u)
+            A = arm(a[1])
             self.arm[i].matrix_basis = A
             self.A.append(A)
         for i, (a, q) in enumerate(((l0, -1), (l1, 1))):

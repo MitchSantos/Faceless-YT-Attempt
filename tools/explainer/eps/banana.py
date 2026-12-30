@@ -100,12 +100,14 @@ def pose(st, O, t):
         P0 = arc(L, k)
         mid = V(P0[8])
         m = T(V((0.05, 0, 1.62)) - V((mid.x, 0, mid.z * 0.7))) @ R(k * 0.5 - 0.0, 4, "Y")
+        grip = [p for p in (m @ V(p) for p in P0) if 0.35 < abs(p.x + 0.10) < 0.60]
+        m = T((0, 0, 0.66 - sum(p.z for p in grip) / len(grip))) @ m                          # it hangs in your hands
         P = lay(O["big"], O["bt"][0], L, k, m)
         d = (P[0] - P[1]).normalized()
         O["bt"][1].matrix_basis = T(P[0] + d * 0.12) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
         put(O["rul"], (0.0, 0.62, 2.62), (0, 0, 0), pop(t, 0.2, 0.3))
         pull = smooth((t - 0.9) / 1.2) if t < 2.4 else 0.0
-        O["you"].set((-0.10, -0.35, 0.03), 0.0, armL=(1.3 + 1.3 * pull, 0.4 + 0.3 * pull) if t < 2.4 else (0.3, 0.5), armR=(1.3 + 1.3 * pull, 0.4 + 0.3 * pull) if t < 2.4 else (0.3, 0.5), look=(0, 0.35), mouth="flat" if t < 2.4 else "o", brow=-0.8 * pull if t < 2.4 else 0.9, squash=1.0 if t < 2.4 else 0.94 + 0.06 * smooth((t - 2.4) / 0.3), t=t, arrow=True)
+        O["you"].set((-0.10, -0.35, 0.03), 0.0, armL=(2.75, -0.45 - 0.35 * pull), armR=(2.75, -0.45 - 0.35 * pull), look=(0, 0.35), mouth="flat" if t < 2.4 else "o", brow=-0.8 * pull if t < 2.4 else 0.9, squash=1.0 if t < 2.4 else 0.94 + 0.06 * smooth((t - 2.4) / 0.3), t=t, arrow=True)
         return {"pts": {"b": (0.0, -0.4, 2.4)}, "g": t - T_GUESS}
     if w == "pe":
         a, h, u, fp = t - T_PLANT, t - T_HANG, t - T_UP, t - T_FLIP

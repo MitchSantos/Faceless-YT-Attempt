@@ -131,6 +131,7 @@ def build(st):
                 tube("tf", [(x + 0.03 * k, y, 0.02), (x + 0.08 * k, y, r.uniform(0.14, 0.26))], 0.018, g, taper=[1, 0.35])
     # ---- the two of them
     st.set("campo", 5.8, 4.8, (0.74, 0.66, 0.36), (0.96, 0.74, 0.46))
+    box("bank", (0.22, 1.16, 0.36), (3.0, 1.20, 0.72), mat("bank", (0.66, 0.60, 0.32), 0.9), 0.16)       # the zebra stands on it
     O["zb"] = Horse(M, "zebra", white, black, black, grey, True, 1.08)
     O["hs"] = Horse(M, "cavalo", brown, dk, dk, pink, False, 1.08)
     O["fl"] = [fly(M, "fl%d" % i, 0.62) for i in range(9)]

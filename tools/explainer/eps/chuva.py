@@ -189,7 +189,8 @@ def pose(st, O, t):
         for o, x, y, ph in O["rain"]:
             u = (t * 1.5 + ph) % 1.0
             z = lerp(4.6, 0.05, u)
-            und = (x - h.x) ** 2 + (y - h.y) ** 2 < 0.80 and z < h.z + 1.05
+            rr = ((x - h.x + 0.10) ** 2 + (y - h.y - 0.05) ** 2) / 0.92 ** 2            # under the umbrella (or in its cloth)
+            und = rr < 1 and z < h.z + 1.02 + 0.44 * math.sqrt(1 - rr)
             put(o, (x, y, z), None, (1, 1, 3.2) if not und else 0.0)
         for i, o in enumerate(O["wi3"]):
             curl(o, (-1.5 + 0.5 * i, -0.75 + 0.2 * (i % 3), 0.08 + 0.35 * ((t * 0.4 + 0.3 * i) % 1.0)), t, i * 1.7, 1.0)
