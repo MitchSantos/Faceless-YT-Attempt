@@ -44,7 +44,7 @@ def build(st):
         tube("cr", [(x, y, 0.036), (x + 0.16 * math.cos(a), y + 0.16 * math.sin(a), 0.036), (x + 0.30 * math.cos(a + 0.6), y + 0.30 * math.sin(a + 0.6), 0.036)], 0.016, dark, taper=[1, 0.8, 0.3])
     O["you"] = Boneco(M, you=True, s=1.75)
     O["dr"] = [(d, r.uniform(-1.4, 1.4), r.uniform(-0.6, 1.0), r.uniform(0, 1)) for d in many(lathe("d", [(0.001, 0.13), (0.018, 0.08), (0.045, 0.01), (0.048, -0.02), (0.034, -0.045), (0.001, -0.055)], wat, seg=20), 12)]
-    O["spot"] = [cyl("sp", (x, y, 0.040), 0.10, 0.012, dark, 24) for _, x, y, _ in O["dr"]]
+    O["spot"] = [cyl("sp", (x, y, 0.038 + 0.0012 * i), 0.10, 0.012, dark, 24) for i, (_, x, y, _) in enumerate(O["dr"])]
     O["wi"] = [wisp(gold) for _ in range(6)]
     # ---- inside the ground
     st.set("solo", 5.8, 4.6, (0.70, 0.48, 0.32), (0.56, 0.72, 0.80))

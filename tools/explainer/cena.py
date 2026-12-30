@@ -22,7 +22,7 @@ import hud  # noqa: E402
 import kit  # noqa: E402
 import style_frames as sf  # noqa: E402
 from hud import CREAM, GOLD, INK, RED, TEAL  # noqa: E402,F401
-from kit import FPS, ball, box, cyl, lerp, mat, pop, ramp, smooth, text  # noqa: E402,F401
+from kit import FPS, ball, lerp, mat, pop, ramp, smooth, text  # noqa: E402,F401
 from mathutils import Matrix, Vector  # noqa: E402
 
 bpy = kit.bpy
@@ -34,6 +34,24 @@ NAVY = (22, 38, 84)
 
 
 # ---- shapes ------------------------------------------------------------------------------------------------------
+_made = [0]
+
+
+def _grow():
+    """Under two thousandths, a little different for every shape: two faces never lie exactly in each other (that renders as black specks)."""
+    _made[0] += 1
+    return 0.0018 * (_made[0] * 0.6180339887 % 1)
+
+
+def box(name, loc, size, *a, **k):
+    g = _grow()
+    return kit.box(name, loc, tuple(c + min(g, 0.1 * c) for c in size), *a, **k)
+
+
+def cyl(name, loc, r, *a, **k):
+    return kit.cyl(name, loc, r + min(_grow() / 2, 0.05 * r), *a, **k)
+
+
 def _add(o):
     bpy.context.collection.objects.link(o)
     return o
@@ -92,6 +110,7 @@ def blob(name, loc, radii, m, seg=32):
 def prism(name, poly, depth, m, loc=(0, 0, 0), bevel=0.02, rot=(0, 0, 0)):
     """A flat shape in the x-z plane, thick along y (front at -y)."""
     n = len(poly)
+    depth += min(_grow(), 0.1 * depth)
     vs = [(x, -depth / 2, z) for x, z in poly] + [(x, depth / 2, z) for x, z in poly]
     fs = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
     o = mesh(name, vs, fs, m, False, bevel)

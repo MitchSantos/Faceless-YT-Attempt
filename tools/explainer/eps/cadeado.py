@@ -45,7 +45,7 @@ def build(st):
         cyl("bar", (x, 0.62, 1.8), 0.065, 3.6, iron, 20)
     for z in (0.35, 3.05):
         box("brh", (0, 0.62, z), (5.0, 0.10, 0.13), iron, 0.02)
-    O["ch"] = merge("chn", [ring("cn", (0.12, 0.45, 2.42 + 0.17 * k), 0.10, 0.034, iron, (0, 0, PI / 2 * (k % 2)), 20) for k in range(6)])
+    O["ch"] = merge("chn", [ring("cn", (0.12, 0.40, 2.52), 0.175, 0.036, iron, (0, PI / 2, 0), 28), *[ring("cn", (0.12, 0.40, 2.74 + 0.135 * k), 0.10, 0.032, iron, (PI / 2, 0, 0) if k % 2 == 0 else (0, PI / 2, 0), 24) for k in range(12)]])
     O["lk"], O["sh"], _ = lock(M, gold, "lka")
     # what is on its underside
     hd = mat("dark2", (0.10, 0.08, 0.07), 0.9)
@@ -115,7 +115,7 @@ def pose(st, O, t):
             else:                                                 # and out of the hole
                 on = 0.3 < f and n < 2.2
                 p = (bx + 0.20, -0.02, lerp(0.60, 0.05, u * u))
-            put(o, p, None, 1.0 if on else 0.0)
+            put(o, p, None, 1.0 + 0.012 * (i % 10) if on else 0.0)
         put(O["pud"], (bx + 0.20, -0.05, 0.045), None, max(1e-4, smooth(f / 2.0) * (1 - smooth((oi) / 0.4))))
         rr = random.Random(3)
         for i, o in enumerate(O["ru"]):

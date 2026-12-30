@@ -69,7 +69,7 @@ class Box:
         s = cyl("st", (0, w / 2, -d / 2 - 0.004), 0.34, 0.006, r, 40)
         s.parent = self.e["t"]
         for a in range(4):
-            q = box("s2", (0, w / 2, -d / 2 - 0.009), (0.64, 0.018, 0.005), i, 0.0, PI * a / 4 + 0.2)
+            q = box("s2", (0, w / 2, -d / 2 - 0.008 - 0.0008 * a), (0.64, 0.018, 0.005), i, 0.0, PI * a / 4 + 0.2)
             q.parent = self.e["t"]
 
     def set(self, M, walls=1.0, lid=1.0):
