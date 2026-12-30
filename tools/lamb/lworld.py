@@ -81,8 +81,15 @@ def ball(loc, r, m, scale=(1, 1, 1), rot=(0, 0, 0), seg=40, name="ball"):
     return o
 
 
+_made = [0]
+
+
 def box(name, loc, size, m, bevel=None, rot=0.0):
-    """style_frames.box, from the same copied cube."""
+    """style_frames.box, from the same copied cube. Every box grows by a tiny, always different amount (under two thousandths): two faces
+    that lie exactly in each other render as black specks. tools/explainer/coplanar.py finds them."""
+    _made[0] += 1
+    g = 0.0018 * (_made[0] * 0.6180339887 % 1)
+    size = tuple(c + min(g, 0.1 * c) for c in size)
     o = shape(("cube",), lambda: bpy.ops.mesh.primitive_cube_add())
     o.name, o.location, o.rotation_euler.z = name, loc, rot
     for v in o.data.vertices:
