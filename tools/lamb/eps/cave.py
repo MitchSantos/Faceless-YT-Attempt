@@ -89,7 +89,7 @@ EP = dict(
     ),
     keys=[
         # the king was hunting David with three thousand soldiers
-        *place("0", "field", "saul", things=("army", "crownS", "spear")), *army("0", 0.0, 0.85, 1.0), *saul("0", 0.0, -0.10, 0.0, sad=-0.8, armR=(-1.3, 0.25)), *held("0", "spear", "saul.R", 0.0, -0.03, 0.0, 0.95), *run("0.05", "saul", 0.0, 0.10, 0.0, -0.15, 4.0, 0.05, 0.22), ("m:three-0.2", "saul", dict(armL=(-1.6, 0.35), head=(0, 0, 0.4)), 0.3),
+        *place("0", "field", "saul", things=("army", "crownS", "spear")), *army("0", 0.0, 0.85, 1.0), *saul("0", 0.0, 0.10, 0.0, sad=-0.8, armR=(-1.3, 0.25)), *held("0", "spear", "saul.R", 0.0, -0.03, 0.0, 0.95), *run("0.05", "saul", 0.0, 0.10, 0.0, -0.15, 4.0, 0.05, 0.22), ("m:three-0.2", "saul", dict(armL=(-1.6, 0.35), head=(0, 0, 0.4)), 0.3),
         # and then he walked right into David's cave
         *place("m:then-0.12", "front", "saul", "s1", "s2", things=("crownS",)), *mouth("m:then-0.12", 0.70), *who("m:then-0.12", "s1", -1.00, -0.30, 0.3), *who("m:then-0.12", "s2", 1.05, -0.30, -0.3), *saul("m:then-0.12", 0.0, -1.10, PI), *run("m:then+0.0", "saul", 0.0, -1.10, 0.0, 0.95, 3.2, 0.04, 0.22),
         # David and his men, way in the back, in the dark

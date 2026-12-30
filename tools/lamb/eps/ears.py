@@ -90,7 +90,7 @@ EP = dict(
     ),
     keys=[
         # that's everything he could hear
-        *place("0", "town", "man", things=("folk",) + NOTES), *town("0"), *who("0", "man", 0.0, -0.20, 0.0, s=1.0), *thing("0", "folk", 0.0, 0.95), ("0.02", "folk", dict(look=1.3), 0.05), *[(0.04, n, dict(vis=0.0), 0.02) for n in ()], *bounce("0.15", 0.50, 6), ("m:every+0.0", "man", dict(head=(0, 0, 0.45)), 0.4), ("m:every+0.9", "man", dict(head=(0, 0, -0.45)), 0.5),
+        *place("0", "town", "man", things=("folk",) + NOTES), *town("0"), *who("0", "man", 0.0, -0.20, 0.0, s=1.0), *thing("0", "folk", 0.0, 0.95), ("0.02", "folk", dict(look=1.3), 0.05), *[("0.0", n, dict(s=0.0), 0.02) for n in NOTES], *bounce("0.15", 0.50, 6), ("m:every+0.0", "man", dict(head=(0, 0, 0.45)), 0.4), ("m:every+0.9", "man", dict(head=(0, 0, -0.45)), 0.5),
         # some people brought him to Jesus
         *place("b1-0.10", "town", "man"), *town("b1-0.10"), *who("b1-0.10", "man", 0.0, 0.0, 0.0, s=1.0, arms=(-2.45, -0.05)), ("b1+1.0", "man", dict(arms=(-0.5, 0.7), sad=0.6), 0.35), ("m:talk+0.3", "man", dict(armL=(-2.2, -0.35)), 0.3), *shake("m:talk+0.8", "man", 3, 0.25, 0.13),
         *place("m:brought-0.12", "town", "man", "f1", "f2", "jes"), *town("m:brought-0.12"), *who("m:brought-0.12", "jes", 0.72, 0.05, -PI2 + 0.35), *who("m:brought-0.12", "man", -0.95, 0.0, PI2 - 0.35), *who("m:brought-0.12", "f1", -1.45, 0.25, PI2 - 0.3, armL=(-1.1, 0.0)), *who("m:brought-0.12", "f2", -1.00, 0.55, PI2 - 0.45, armR=(-1.1, 0.0)), ("m:brought-0.05", "man", dict(x=-0.12), 1.6), ("m:brought-0.05", "f1", dict(x=-0.66), 1.6), ("m:brought-0.05", "f2", dict(x=-0.24), 1.6), ("m:please-0.05", "f1", dict(arms="pray"), 0.3), ("m:please+0.4", "jes", dict(armL=(-1.0, 0.3)), 0.35),

@@ -51,6 +51,8 @@ for f in range(st.n_frames):
     cut = cam0 is None or any((f - 1) / 24 < u + 1e-4 and u - 1e-4 <= f / 24 for u in st.cuts) or (cam.translation - cam0.translation).length > 0.25 or cam.to_quaternion().rotation_difference(cam0.to_quaternion()).angle > 0.12
     now = {}
     for n, ps in parts.items():
+        if st.A[n]["root"].matrix_world.to_scale()[0] < 0.2:         # not there yet, or shrinking away
+            continue
         q = [o.matrix_world @ MID[o.name] for o in ps if not o.hide_render and abs(o.matrix_world.determinant()) > 1e-6]
         if q:
             now[n] = sum(q, Vector()) / len(q)
