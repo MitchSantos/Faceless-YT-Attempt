@@ -85,7 +85,7 @@ EP = dict(
     ),
     keys=[
         # what made him flip over the tables?
-        *place("0", "temple", "jes", "m1", things=("tabA", "stkA") + MONEY), *temple("0"), *jes("0", -0.10, 0.62, 0.0, arms=(-1.25, 0.12)), *who("0", "m1", 0.92, 0.75, -0.6, arms=(-1.5, 0.9), sad=0.4), *shop("0", "tabA", "stkA", 0.0, 0.10), ("m:flip0-0.15", "jes", dict(arms=(-2.0, 0.35), lean=0.10), 0.25), *flip("m:flip0-0.05", "tabA"), ("m:flip0+0.0", "stkA", dict(vis=0.0), 0.04), *fly("m:flip0-0.02", 0.0, 0.10), ("m:flip0+0.0", "m1", dict(x=1.05, arms=(-2.6, 0.5)), 0.3),
+        *place("0", "temple", "jes", "m1", things=("tabA", "stkA") + MONEY), *[("0", c, dict(z=-0.6), 0.04) for c in MONEY], *temple("0"), *jes("0", -0.10, 0.62, 0.0, arms=(-1.25, 0.12)), *who("0", "m1", 0.92, 0.75, -0.6, arms=(-1.5, 0.9), sad=0.4), *shop("0", "tabA", "stkA", 0.0, 0.10), ("m:flip0-0.15", "jes", dict(arms=(-2.0, 0.35), lean=0.10), 0.25), *flip("m:flip0-0.05", "tabA"), ("m:flip0+0.0", "stkA", dict(vis=0.0), 0.04), *fly("m:flip0-0.02", 0.0, 0.10), ("m:flip0+0.0", "m1", dict(x=1.05, arms=(-2.6, 0.5)), 0.3),
         # the place where people came to talk to God
         *place("b1-0.10", "temple", "jes"), *temple("b1-0.10"), *jes("b1-0.10", 0.0, -0.90, PI, walk=1.0), ("b1-0.05", "jes", dict(y=0.10), 2.2),
         *place("m:place-0.12", "temple", "boy", things=("beamL",)), *temple("m:place-0.12"), *who("m:place-0.12", "boy", 0.0, 0.0, 0.0, s=1.05, kneel=0.7, arms="pray", eyes=1.0), *thing("m:place-0.12", "beamL", 0.0, 0.55, 0.0, 1.0),

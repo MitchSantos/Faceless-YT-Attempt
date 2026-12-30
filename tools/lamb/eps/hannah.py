@@ -38,7 +38,7 @@ def han(t, x, y, face, **ch):
 
 
 def eli(t, x, y, face, **ch):
-    return who(t, "eli", x, y, face, **{**dict(kneel=0.60, z=0.10), **ch}) + thing(t, "chairE", x + 0.08 * (1 if face < 0 else -1), y + 0.07, face, 1.0)
+    return who(t, "eli", x, y, face, **{**dict(kneel=0.365, z=0.0), **ch}) + thing(t, "chairE", x + 0.08 * (1 if face < 0 else -1), y + 0.07, face, 1.0)
 
 
 def room(t, k=0.7):
@@ -100,7 +100,7 @@ EP = dict(
         *place("m:face-0.12", "shrine", "eli", things=("chairE",)), *shrine("m:face-0.12", 0.75), *eli("m:face-0.12", 0.0, 0.05, -0.30, sad=-0.4), ("m:face+0.4", "eli", dict(sad=0.6, head=(0.05, 0, 0)), 0.5), ("m:go-0.1", "eli", dict(armR=(-1.6, 0.30), sad=0.0, joy=0.6), 0.4),
         *place("m:give-0.12", "shrine", "eli", "han", things=("chairE", "gleam")), *shrine("m:give-0.12", 0.8), *eli("m:give-0.12", 0.52, 0.15, -PI2 + 0.55, joy=0.6, armR=(-2.0, 0.25), armL=(-1.6, 0.25)), *han("m:give-0.12", -0.48, -0.10, PI2 - 0.55, arms=(-1.75, -0.32), head=(0.3, 0, 0), eyes=1.0), *thing("m:give-0.12", "gleam", 0.0, 0.0, 0.0, 1.2, 1.2, lit=0.3), ("m:give+1.4", "han", dict(head=(-0.05, 0, 0), eyes=0.0, joy=0.6), 0.4),
         # she ate something
-        *place("b6-0.10", "home", "han", "elk", things=("roomL", "tbl", "bread")), *room("b6-0.10", 0.85), *thing("b6-0.10", "tbl", 0.0, -0.35, 0.0, 1.0), *thing("b6-0.10", "bread", 0.05, -0.35, 0.0, 0.7, 0.45), *han("b6-0.10", -0.38, 0.15, 0.25, kneel=0.60, z=0.06, arms=(-1.0, 0.0)), *who("b6-0.10", "elk", 0.42, 0.18, -0.35, s=0.92, kneel=0.60, z=0.06, arms=(-0.9, 0.1)), ("m:ate-0.1", "han", dict(armR=(-1.75, -0.35), head=(0.12, 0, 0)), 0.25), *nod("m:ate+0.2", "han", 5), ("m:not-0.15", "han", dict(armR=(-0.9, 0.1), head=(-0.05, 0, 0), joy=1.0), 0.35), ("m:not+0.2", "elk", dict(head=(0, 0, 0.6)), 0.4), ("m:yet+0.0", "elk", dict(arms=(-1.1, 0.7), head=(0, 0.2, 0.4)), 0.3),
+        *place("b6-0.10", "home", "han", "elk", things=("roomL", "tbl", "bread")), *room("b6-0.10", 0.85), *thing("b6-0.10", "tbl", 0.0, -0.35, 0.0, 1.0), *thing("b6-0.10", "bread", 0.05, -0.35, 0.0, 0.7, 0.45), *han("b6-0.10", -0.38, 0.15, 0.25, kneel=0.46, z=0.0, arms=(-1.0, 0.0)), *who("b6-0.10", "elk", 0.42, 0.18, -0.35, s=0.92, kneel=0.46, z=0.0, arms=(-0.9, 0.1)), ("m:ate-0.1", "han", dict(armR=(-1.75, -0.35), head=(0.12, 0, 0)), 0.25), *nod("m:ate+0.2", "han", 5), ("m:not-0.15", "han", dict(armR=(-0.9, 0.1), head=(-0.05, 0, 0), joy=1.0), 0.35), ("m:not+0.2", "elk", dict(head=(0, 0, 0.6)), 0.4), ("m:yet+0.0", "elk", dict(arms=(-1.1, 0.7), head=(0, 0.2, 0.4)), 0.3),
         # a baby boy
         *place("b7-0.10", "home", "han", "elk", things=("roomL", "bab", "gleam")), *room("b7-0.10", 0.9), *thing("b7-0.10", "gleam", 0.0, 0.0, 0.0, 1.2, 1.3, lit=0.4), *han("b7-0.10", -0.10, -0.15, 0.10, arms=(-1.0, -0.42), joy=1.0, head=(0.32, 0, 0)), *held("b7-0.10", "bab", "han.robe", 0.0, -0.30, 0.66, 0.95), ("b7-0.10", "bab", dict(s=0.0), 0.04), ("m:boy-0.15", "bab", dict(s=0.95), 0.3), *who("b7-0.10", "elk", 0.62, 0.25, -0.70, joy=1.0), *hop("m:boy+0.1", "elk", 3, 0.07, 0.14), *[(f"m:name+{0.55 * i:.2f}", "han", dict(rz=0.05 if i % 2 else -0.05), 0.52) for i in range(6)], ("m:asked-0.1", "han", dict(head=(-0.05, 0, 0)), 0.4),
         # a new little coat, every year

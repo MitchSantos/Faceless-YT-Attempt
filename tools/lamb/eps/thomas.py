@@ -12,7 +12,7 @@ SETS = dict(room=("loft", "lamp", "door"), street=("h1", "h2"), out=())
 WHO = ("jesus", "tom", "peter", "john", "andrew", "pip")
 THINGS = ("nmL", "nmR", "gleam", "roomL", "st1", "st2", "st3", "bskt", "lfA", "lfB", "aura")
 place = places(SETS, WHO, THINGS)
-SIT = dict(kneel=0.60, z=0.10)
+SIT = dict(kneel=0.365, z=0.0)
 
 
 def machinery(st, t):
