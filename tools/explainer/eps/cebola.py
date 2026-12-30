@@ -57,7 +57,7 @@ def build(st):
     O["tears"] = [blob("tr", (0, 0, 0), (0.060, 0.055, 0.085), tear, 16) for _ in range(26)]
     O["puf"] = [ball("pf", (0, 0, 0), 0.12, gas, 16) for _ in range(12)]
     blk = M["dark"]
-    O["gog"] = join("gog", [tube("gs", [(-0.50, 0.10, 0), (-0.46, -0.44, 0), (0.46, -0.44, 0), (0.50, 0.10, 0)], 0.05, blk)] + [o for sx in (-1, 1) for o in (ring("gr", (sx * 0.24, -0.50, 0), 0.215, 0.045, mat("gogr", (0.95, 0.68, 0.18)), (PI / 2, 0, 0)), cyl("gl", (sx * 0.24, -0.485, 0), 0.20, 0.02, glass("ggl", (0.60, 0.90, 0.98), 0.30), 32, (PI / 2, 0, 0)))])
+    O["gog"] = join("gog", [tube("gs", [(q * 0.50, 0.12, 0), (q * 0.50, -0.42, 0), (q * 0.455, -0.525, 0)], 0.035, blk) for q in (-1, 1)] + [o for sx in (-1, 1) for o in (ring("gr", (sx * 0.24, -0.53, 0), 0.215, 0.045, mat("gogr", (0.95, 0.68, 0.18)), (PI / 2, 0, 0)), cyl("gl", (sx * 0.24, -0.53, 0), 0.20, 0.02, glass("ggl", (0.60, 0.90, 0.98), 0.07), 32, (PI / 2, 0, 0)))])
     # ---- one cell, two little rooms
     st.set("sala", 5.8, 4.6, (0.88, 0.84, 0.70), (0.38, 0.50, 0.32))
     wall, w2 = mat("cwall", (0.93, 0.90, 0.72)), mat("cwall2", (0.80, 0.82, 0.55))
@@ -141,7 +141,7 @@ def pose(st, O, t):
             u = (t * 0.6 + i / 12) % 1.0
             on = (0.6 < t) if not end else a > 0.9
             put(o, (0.10 + (1 if i % 2 else -1) * (0.62 + 0.18 * S(i * 2.1 + 3 * u)), -0.95, z0 + 0.30 + 0.95 * u), s=(0.35 + 0.65 * u) * min(1, 6 * u, 4 * (1 - u)) if on and i < 8 else 0.0)
-        put(O["gog"], h + V((0, 0.0, 0.035)), s=(1.02 if end else 0.0))
+        O["gog"].matrix_basis = Y.M @ Y.B @ Y.H @ T((0, 0, 0.185)) @ cena.Matrix.Scale(1.02 / 2.25 if end else 0.0, 4)      # on the head, so it turns with it
         return {"pts": {}, "n": n, "end": end}
     if w == "sala":
         a = t - T_BREAK                                         # the wall breaks at 0
