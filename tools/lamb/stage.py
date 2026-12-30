@@ -618,18 +618,22 @@ class Stage:
             if c.get("hold") == self.state[name].get("hold") or c["s"] < 0.1 or c["vis"] < 0.5:
                 continue
             was = Vector((c["x"], c["y"], c["z"]))
+            turn = Euler((c["rx"], c["ry"] + (1.4 * c["lie"] if self.A[name]["kind"] in ("animal", "lamb") else 0), c["rz"] + c["face"])).to_quaternion()
             if c.get("hold"):
                 who, where = c["hold"].split(".")
                 if self.state[who]["s"] < 0.1 or where not in ("L", "R", "robe", "over"):
                     continue
                 h = self.A[who]
+                if where == "robe":
+                    turn = h["root"].matrix_world.to_quaternion() @ Euler((0, 0, c["face"])).to_quaternion()
                 was = h["root"].matrix_world @ was if where == "robe" else (h["root"] if where == "over" else h["hands"][where]).matrix_world.to_translation() + was
             r = self.A[name]["root"]
-            now = r.matrix_world.to_translation()
-            if not 0.10 < (now - was).length < 1.6:
+            now, to, size = r.matrix_world.decompose()
+            if (now - was).length > 1.6 or ((now - was).length < 0.10 and turn.rotation_difference(to).angle < 0.3):
                 continue
             k = smooth((t - th + 0.5 / FPS) / dur)
-            r.matrix_world = Matrix.Translation((was - now) * (1 - k) + Vector((0, 0, 0.28 * (now - was).length * k * (1 - k)))) @ r.matrix_world
+            at = was.lerp(now, k) + Vector((0, 0, 0.28 * (now - was).length * k * (1 - k)))
+            r.matrix_world = Matrix.LocRotScale(at, turn.slerp(to, k), size)
             moved = True
         return moved
 
