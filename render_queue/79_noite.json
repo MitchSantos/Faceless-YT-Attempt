@@ -1,1 +1,1 @@
-{"script": "eps/noite", "overlay": "eps/noite", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_79_noite.mp4", "rev": 2}
+{"script": "eps/noite", "overlay": "eps/noite", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_79_noite_v2.mp4", "rev": 3, "only": ["328-369", "370-411", "412-453", "454-495"], "from_run": "52798559969"}

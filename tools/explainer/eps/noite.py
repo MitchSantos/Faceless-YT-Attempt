@@ -61,7 +61,7 @@ def build(st):
     for k in range(9):
         m = 60 + 60 * k
         O["batch"].append(dots(f"b{k}", [(rr.uniform(-2.9, 2.9), rr.uniform(0.4, 5.6), rr.uniform(0.02, 0.03) + 0.009 * k) for _ in range(m)], 2.12 - 0.012 * k, star))
-    O["sheet"] = box("sheet", (0, 2.02, 2.9), (6.2, 0.01, 6.0), star, 0.0)
+    O["sheet"] = mesh("sheet", [(math.cos(PI * k / 60), 0, math.sin(PI * k / 60)) for k in range(120)], [tuple(range(120))], star, smooth_shade=False)     # the light opens as a circle behind the head
     hill("h3")
     O["you3"] = Boneco(M, you=True, s=1.35)
     gl = mat("shades", (0.05, 0.05, 0.07), 0.2)
@@ -113,8 +113,8 @@ def pose(st, O, t):
         for k, o in enumerate(O["batch"]):
             put(o, s=1.0 if a > 0.1 + 0.42 * k else 0.0)
         full = smooth((a - 3.9) / 0.5)
-        put(O["sheet"], (0, 2.0, 2.9) if full > 0.02 else (0, 9, -9), s=1.0 if full > 0.02 else 0.0)
-        O["sheet"].scale = (max(0.001, full), 1, max(0.001, full))
+        put(O["sheet"], (0, 2.0, 2.15) if full > 0.02 else (0, 9, -9), s=1.0 if full > 0.02 else 0.0)
+        O["sheet"].scale = (max(0.001, 4.6 * full), 1, max(0.001, 4.6 * full))
         O["you3"].set((0, -0.35, 0.50), 0.10 * S(t), armL=(0.2, 0.15 + 0.9 * full), armR=(0.2, 0.15 + 0.9 * full), look=(0, 0.25 * (1 - full)), mouth="o" if a < 4.6 else "laugh", brow=0.8, t=t, arrow=a < 3.8)
         g = smooth((a - 4.2) / 0.35)
         O["gl"].location, O["gl"].scale = (0, -0.222, 0.20 + 0.55 * (1 - g)), ((1, 1, 1) if a > 4.2 else (0, 0, 0))
