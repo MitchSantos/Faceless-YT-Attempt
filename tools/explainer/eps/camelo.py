@@ -126,7 +126,7 @@ def pose(st, O, t):
             O["cup"].matrix_basis = T((p.x + 0.12, p.y - 0.40, p.z - 0.10 - 0.42 * 1.4)) @ cena.Matrix.Scale(1.4, 4)
         else:
             O["you"].set((-0.56, -0.72, 0.03), 0.10, armL=(1.9 + 0.35 * S(y * 3), -0.1), armR=(0.2, 0.1), look=(0.1, 0.05), mouth="laugh" if S(y * 3) < 0 else "o", t=t, arrow=True)
-            O["cup"].matrix_basis = T(O["you"].hand(0).translation + V((0, -0.08, -0.04)))
+            O["cup"].matrix_basis = T(O["you"].hand(0).translation + V((0, -0.05, -0.40)))
         for i, o in enumerate(O["dust"]):
             u = (t - 1.6 - 0.12 * i) / 0.7
             put(o, (p.x + 0.12 + 0.03 * S(i * 3), p.y - 0.42, p.z - 0.14 - 0.30 * u * u), None, 1.0 if 0 < u < 1 else 0.0)

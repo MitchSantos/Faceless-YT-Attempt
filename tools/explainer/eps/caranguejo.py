@@ -27,7 +27,7 @@ class Crab:
         q.append(tube("c6", [(-0.07, -0.318, -0.02), (0, -0.330, -0.045), (0.07, -0.318, -0.02)], 0.011, M["eye"]))
         for o in q:
             o.parent = self.root
-        self.leg = [(s, i, tube("cl", [(0, 0, 0)] * 13, 0.042, b, taper=[1.25, 1.25, 1.2, 1.15, 1.1, 1.05, 1.0, 0.95, 0.85, 0.7, 0.55, 0.4, 0.2])) for s in (-1, 1) for i in range(4)]
+        self.leg = [(s, i, tube("cl", [(0, 0, 0)] * 13, 0.042, b, taper=[1.25, 1.25, 1.2, 1.15, 1.1, 1.05, 1.0, 0.95, 0.90, 0.82, 0.72, 0.60, 0.42])) for s in (-1, 1) for i in range(4)]
         for _, _, o in self.leg:
             o.parent = self.root
         self.claw = []
@@ -56,7 +56,7 @@ class Crab:
             a = V((sg * 0.38, y, -0.02))
             k = V((sg * 0.70 + 0.4 * rx, y * 1.9 + 0.5 * ry, 0.20 + up))
             m = V((sg * 0.93 + 0.8 * rx, y * 2.3 + 0.9 * ry, 0.00 + up))
-            f = V((sg * 1.02 + rx, y * 2.45 + ry, -lift + 0.02 + up))
+            f = V((sg * 1.02 + rx, y * 2.45 + ry, -lift - 0.015 + up))
             retube(o, [tuple(p) for p in bez([a, k, m, f], 12)])
         for sg, e, u, arm in self.claw:
             w = wave * (0.5 + 0.5 * math.sin(t * 7)) if sg > 0 else 0.0

@@ -127,7 +127,7 @@ def pose(st, O, t):
             if le <= -1.319:
                 le = -1.32 + 0.10 * math.exp(-5 * (k - 1.1)) * abs(math.sin(11 * (k - 1.1)))
         sx = -0.05
-        O["bk"].set((sx, -0.35 if run else -0.40 + 0.06 * S(t * 1.7), 0.045), 0.0, -le if run else le, 0.9 * le if not run else 0.25, d, 1.12)
+        O["bk"].set((sx, -0.35 if run else -0.40 + 0.06 * S(t * 1.7), 0.070), 0.0, -le if run else le, 0.9 * le if not run else 0.25, d, 1.12)
         for i, o in enumerate(O["ln"]):
             o.location.x = 3.0 - ((i * 1.05 + d) % 6.3)
             show(o, abs(o.location.x) < 2.8)
@@ -160,7 +160,7 @@ def pose(st, O, t):
         else:
             le, stv = 0.24 * S(b * 2.6), 0.55 * S(b * 2.6 - 0.5)
             dx = 0.22 * S(b * 2.6 - 1.1)
-        O["b2"].set((-0.10 + dx, 0.55, 0.045), -PI / 2, -le, -stv, t * 2.0, 1.32)
+        O["b2"].set((-0.10 + dx, 0.55, 0.077), -PI / 2, -le, -stv, t * 2.0, 1.32)
         M_ = O["b2"].root.matrix_basis
         g = M_ @ V((0, 0, 0.86))
         O["ball"].location = (g.x, g.y - 0.75, g.z)

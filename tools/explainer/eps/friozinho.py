@@ -11,7 +11,7 @@ from cena import CREAM, GOLD, INK, NAVY, PI, RED, TEAL, R, T, V, Boneco, ball, b
 
 END = 42.0
 T_GUESS, T_SEAT, T_FALL, T_TOWER, T_BACK, T_ASK, T_CARD = 4.2, 7.8, 12.6, 18.4, 25.4, 32.4, 36.8
-TRACK = bez([(-2.9, 0, 0.55), (-1.9, 0, 0.60), (-1.25, 0, 1.25), (-0.55, 0, 2.25), (-0.05, 0, 2.25), (0.32, 0, 1.30), (0.72, 0, 0.55), (1.18, 0, 0.85), (1.60, 0, 0.72), (2.2, 0, 0.55), (3.1, 0, 0.55)], 120)
+TRACK = bez([(-2.9, 0, 0.55), (-1.9, 0, 0.60), (-1.35, 0, 1.15), (-0.82, 0, 1.92), (-0.30, 0, 2.22), (0.20, 0, 1.86), (0.58, 0, 1.10), (1.02, 0, 0.60), (1.60, 0, 0.72), (2.2, 0, 0.55), (3.1, 0, 0.55)], 120)
 
 
 def on_track(u):
@@ -21,6 +21,20 @@ def on_track(u):
     a, b = V(TRACK[i]), V(TRACK[min(len(TRACK) - 1, i + 1)])
     d = b - a
     return a.lerp(b, j - i), math.atan2(d.z, d.x)
+
+
+def on_wheels(u, half=0.20):
+    """Both pairs of wheels on the rail: the middle between them and the slope."""
+    c = on_track(u)[0]
+    q = []
+    for s in (-1, 1):
+        lo, hi = 0.0, 0.2
+        for _ in range(24):
+            k = (lo + hi) / 2
+            lo, hi = (k, hi) if (on_track(u + s * k)[0] - c).length < half else (lo, k)
+        q.append(on_track(u + s * lo)[0])
+    a = math.atan2(q[1].z - q[0].z, q[1].x - q[0].x)
+    return (q[0] + q[1]) / 2 + V((-math.sin(a), 0, math.cos(a))) * 0.020, a
 
 
 def arrow_up(name, m, s=1.0):
@@ -48,7 +62,7 @@ def build(st):
         for dx, dz, rr in ((0, 0, 0.22), (0.24, -0.03, 0.17), (-0.25, -0.04, 0.16)):
             blob("cl", (x + dx * k, 1.8, z + dz * k), (rr * k * 1.25, 0.12, rr * k), M["white"], 16)
     c = mat("cart", (0.98, 0.76, 0.24), 0.4)
-    O["cart"] = join("cart", [box("c0", (0, 0, 0.20), (0.86, 0.36, 0.20), c, 0.06), box("c1", (-0.40, 0, 0.36), (0.07, 0.34, 0.26), c, 0.03), box("c2", (0.02, 0, 0.36), (0.06, 0.34, 0.22), c, 0.03), blob("c3", (0.42, 0, 0.22), (0.14, 0.17, 0.10), r, 18), *[cyl("cw", (x, s * 0.17, 0.075), 0.06, 0.05, M["dark"], 18, (PI / 2, 0, 0)) for x in (-0.28, 0.28) for s in (-1, 1)]])
+    O["cart"] = join("cart", [box("c0", (0, 0, 0.20), (0.86, 0.36, 0.20), c, 0.06), box("c1", (-0.40, 0, 0.36), (0.07, 0.34, 0.26), c, 0.03), box("c2", (0.02, 0, 0.36), (0.06, 0.34, 0.22), c, 0.03), blob("c3", (0.42, 0, 0.22), (0.14, 0.17, 0.10), r, 18), *[cyl("cw", (x, s * 0.17, 0.075), 0.06, 0.05, M["dark"], 18, (PI / 2, 0, 0)) for x in (-0.20, 0.20) for s in (-1, 1)]])
     O["a"], O["b"] = Boneco(M, you=True, s=0.46), Boneco(M, shirt=2, skin=3, hair=2, s=0.46, long_hair=True)
     for p in (O["a"], O["b"]):
         p.root.parent = O["cart"]
@@ -105,7 +119,7 @@ def pose(st, O, t):
     if w == "montanha":
         y = t - T_ASK
         c = t if y < 0 else y + 0.6
-        TOP = 0.392
+        TOP = 0.412
         if y < 0 and t >= T_GUESS:                       # hanging over the edge, thinking it over
             u = TOP + 0.012 + 0.006 * S(t * 2.6)
         elif c < 1.9:
@@ -115,7 +129,7 @@ def pose(st, O, t):
         else:
             k = c - 2.5
             u = TOP + 0.012 + 0.196 * min(1.0, k / 0.62) ** 2 + (0.36 * (k - 0.62) if k > 0.62 else 0.0)
-        p, a = on_track(min(0.985, u))
+        p, a = on_wheels(min(0.965, u))
         O["cart"].matrix_basis = T(p + V((0, 0, 0.0))) @ R(-a, 4, "Y")
         fall = 2.5 < c < 3.5 and not (y < 0 and t >= T_GUESS)
         hang = y < 0 and t >= T_GUESS

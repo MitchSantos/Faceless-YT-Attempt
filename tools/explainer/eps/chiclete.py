@@ -80,7 +80,7 @@ def pose(st, O, t):
         big = smooth((a - 0.2) / 1.3) * (1 if a < 1.75 else 0)
         gulp = 1.9 < a and y < 0
         P = O["you"].set((0.0, 0.1, 0.03), 0.0, mouth="flat" if a < 1.75 or y > 0 else "o" if t < 4.0 else "flat", eyes=1.0, brow=0.2 + 0.7 * (1 if gulp else 0), look=(0.0, 0.0 if t < 2.3 or y > 0 else -0.12), t=t, arrow=False, armL=(0.2, 0.1) if not gulp else (1.5, -0.25), armR=(0.2, 0.1) if not gulp else (1.5, -0.25), squash=1 + 0.015 * S(t * (9 if a < 1.7 else 3)))
-        m = V((0.0, -0.36, 1.72))
+        m = V((0.0, -0.36, 1.575))
         r = 0.18 + 0.92 * big + 0.03 * S(t * 11)
         put(O["bal"], tuple(m + V((0, -0.36 * r - 0.03, 0.0))), None, r if (a < 1.75) else 0.0)
         for i, o in enumerate(O["pop"]):
@@ -88,7 +88,7 @@ def pose(st, O, t):
             an = 2 * PI * i / 12
             put(o, tuple(m + V(((0.15 + 0.9 * u) * C(an), -0.3 - 0.4 * u, (0.15 + 0.9 * u) * S(an) - 1.6 * u * u))), None, 1.2 * (1 - u / 0.8) if 0 < u < 0.8 else 0.0)
         g = (t - 2.35) / 0.9                                      # gulp: it slides down
-        put(O["go"], (0.0, -0.32, lerp(1.72, 0.85, smooth(g))), None, 1.0 if 0 < g < 1.6 and y < 0 else 0.0)
+        put(O["go"], (0.0, -0.32, lerp(1.575, 0.85, smooth(g))), None, 1.0 if 0 < g < 1.6 and y < 0 else 0.0)
         put(O["wad"], tuple(m + V((0, 0.02, -0.01))), None, 0.7 if 1.75 < a < 2.35 or y > 1.75 else 0.0)
         return {"pts": {"g": (0.55, -0.6, 1.05)}, "g": t - T_GUESS, "y": y, "a": a}
     if w == "barriga":

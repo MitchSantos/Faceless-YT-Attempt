@@ -117,7 +117,7 @@ def build(st):
     savanna(st, "deitado", (0.92, 0.66, 0.44))
     O["d"] = Ostrich(M)
     O["hy"] = Boneco(M, shirt=3, skin=2, hair=0, s=0.95, cap=mat("expl", (0.80, 0.66, 0.42), 0.7))
-    O["bin"] = join("bin", [cyl("b0", (s * 0.055, 0, 0), 0.050, 0.16, M["dark"], 20, (PI / 2, 0, 0)) for s in (-1, 1)])
+    O["bin"] = join("bin", [cyl("b0", (s * 0.095, 0, 0), 0.066, 0.16, M["dark"], 24, (PI / 2, 0, 0)) for s in (-1, 1)] + [cyl("b1", (s * 0.095, -0.075, 0), 0.050, 0.03, M["glass"] if "glass" in M else M["white"], 24, (PI / 2, 0, 0)) for s in (-1, 1)] + [box("b2", (0, 0.01, 0.02), (0.10, 0.06, 0.05), M["dark"], 0.012)])
     # ---- and off it goes
     savanna(st, "corre", (0.62, 0.84, 0.92))
     O["e"] = Ostrich(M)
@@ -165,8 +165,9 @@ def pose(st, O, t):
         a = t - T_HIDE
         u = smooth((a - 0.7) / 0.7)
         O["d"].set((0.58, -0.10, 0.03), -PI / 2 + 0.25, 1.05, head=(0, lerp(-0.62, -1.42, u), lerp(1.98, 0.80, u)), nod=0.25 * u, sit=u, t=t, look=0.5 * (1 - u))
-        h = O["hy"].set((-0.72, 1.20, 0.03), 0.25 * S(t * 1.6), armL=(2.0, -0.15), armR=(2.0, -0.15), look=(0.2 * S(t * 1.6), 0.0), mouth="o", brow=0.8, t=t, arrow=False)
-        O["bin"].matrix_basis = h.H @ T((0, -0.29, 0.19)) if hasattr(h, "H") and not isinstance(h.H, (int, float)) else T((-0.72, 0.9, 1.0))
+        O["hy"].set((-0.72, 1.20, 0.03), 0.25 * S(t * 1.6), armL=(2.0, 0.30), armR=(2.0, 0.30), clear=False, look=(0.2 * S(t * 1.6), 0.0), mouth="o", brow=0.8, t=t, arrow=False)
+        h = O["hy"]
+        O["bin"].matrix_basis = h.M @ h.B @ h.H @ T((0, -0.285, 0.20))
         return {"pts": {"n": (-0.45, -0.7, 0.42), "m": (0.42, -0.7, 0.98)}, "a": a, "u": u}
     if w == "corre":
         a = t - T_RUN

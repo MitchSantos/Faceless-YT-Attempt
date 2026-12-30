@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cena  # noqa: E402
-from cena import PI, R, T, V, ball, bez, blob, box, empty, mat, put, retube, ring, show, tube  # noqa: E402,F401
+from cena import PI, R, T, V, ball, bez, blob, box, empty, mat, put, retube, ring, show, smooth, tube  # noqa: E402,F401
 
 M4 = cena.Matrix
 
@@ -120,8 +120,9 @@ class Dolphin:
         self.root = empty("dolphin")
         self.n = 25
         self.r = [0.03, 0.10, 0.145, 0.175, 0.205, 0.235, 0.262, 0.282, 0.295, 0.30, 0.298, 0.29, 0.277, 0.26, 0.24, 0.216, 0.19, 0.162, 0.135, 0.108, 0.085, 0.068, 0.055, 0.046, 0.036]
-        self.body = tube("db", [(0.80 - 0.075 * k, 0, 0) for k in range(self.n)], 1.0, g, taper=self.r)
-        self.bel = tube("dw", [(0.78 - 0.07 * k, 0, -0.03) for k in range(18)], 1.0, w, taper=[0.9 * q for q in self.r[:18]])
+        self.body = tube("db", [(0.80 - 0.075 * k, 0, 0) for k in range(self.n)], 1.0, g, taper=self.r, res=14)
+        rb = lambda x: self.r[int(q)] + (q - int(q)) * (self.r[int(q) + 1] - self.r[int(q)]) if (q := (0.80 - x) / 0.075) >= 0 else 0.03   # the body's thickness at x
+        self.bel = tube("dw", [(0.77 - 0.07 * k, 0, -0.045) for k in range(18)], 1.0, w, taper=[max(0.01, rb(0.77 - 0.07 * k) - 0.045 * (0.55 + 0.55 * smooth((k - 3) / 12))) for k in range(18)], res=14)
         self.nose = tube("dn", [(0.76, 0, -0.03), (0.90, 0, -0.045), (1.06, 0, -0.05), (1.10, 0, -0.05)], 0.085, g, taper=[1.15, 0.85, 0.62, 0.3])
         self.fin = [blob("df", (0, 0, 0), (0.17, 0.028, 0.20), g, 18), blob("dp", (0, 0, 0), (0.12, 0.030, 0.24), g, 18), blob("dp", (0, 0, 0), (0.12, 0.030, 0.24), g, 18), blob("dt", (0, 0, 0), (0.12, 0.23, 0.024), g, 18), blob("dt", (0, 0, 0), (0.12, 0.23, 0.024), g, 18)]
         self.eye = [ball("de", (0, 0, 0), 0.034, M["eye"], 14) for _ in (0, 1)]

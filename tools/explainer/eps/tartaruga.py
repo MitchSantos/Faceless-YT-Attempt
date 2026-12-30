@@ -173,7 +173,7 @@ def pose(st, O, t):
         else:
             O["tu"].set((0.30, -0.55, 0.03), -0.35, 1.12, t=t, nod=0.18 * S(y * 6), out=1.0, look=-0.35)
             O["you"].set((-0.66, -0.42, 0.03), 0.55, armR=(1.2, 0.05), armL=(1.2, 0.05), look=(0.1, -0.28), mouth="smile" if S(y * 3) < 0.4 else "laugh", t=t, arrow=True)
-            put(O["leaf"], (-0.13, -1.10, 0.52), (0, 0.1 * S(t * 4), 0.4), pop(y, 0.2, 0.3) * 1.1)
+            O["leaf"].matrix_basis = O["tu"].root.matrix_basis @ O["tu"].head.matrix_basis @ T((0.02, -0.235, -0.045)) @ R(0.12 * S(t * 4), 4, "Y") @ cena.Matrix.Scale(max(1e-4, 0.80 * pop(y, 0.2, 0.3)), 4)   # in its mouth
             for o in O["exc"]:
                 put(o, None, None, 0.0)
         return {"pts": {}, "g": t - T_GUESS, "y": y}

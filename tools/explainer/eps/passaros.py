@@ -63,7 +63,7 @@ def sky(st, name, wall, n=5):
 def drift(cl, t, v, y=1.5, k=1.0, xs=(-1.0, 0.9, -0.3, 1.2, -1.3)):
     for i, o in enumerate(cl):
         z = 3.9 - ((t * v + i * 1.02) % 4.6)
-        put(o, (xs[i % 5], y, z), None, k * (0.75 + 0.25 * (i % 2)) if z > 0.25 else k * max(0.0, (z + 0.7) / 0.95) * 0.75)
+        put(o, (xs[i % 5], y, z), None, k * (0.75 + 0.25 * (i % 2)) * smooth((z - 0.35) / 0.45) * smooth((3.9 - z) / 0.25))
 
 
 def build(st):
@@ -107,7 +107,7 @@ def build(st):
     return O
 
 
-VPOS = [(0, 0), (-0.42, -0.52), (0.42, -0.52), (-0.84, -1.04), (0.84, -1.04)]
+VPOS = [(0, 0), (-0.46, -0.52), (0.46, -0.52), (-0.90, -1.04), (0.90, -1.04)]
 MESS = [(0.46, 0.42), (-0.82, 0.46), (-0.16, -0.12), (0.88, -0.36), (-0.70, -0.52)]
 
 
@@ -133,9 +133,9 @@ def pose(st, O, t):
             vx, vz = VPOS[i]
             m = MESS[i]                                         # first a mess, then a V
             p = V((m[0], 0, 1.92 + m[1])).lerp(V((vx, 0, 2.34 + vz)), k)
-            b.set((p.x + 0.015 * S(t * 2 + i), 0.55 + 0.02 * i, p.z + 0.02 * S(t * 3 + i * 1.3)), 0.56, 0.45 * S(i * 3.1 + 1) * (1 - k), t * 8 - 0.7 * abs(vx) * 3)
+            b.set((p.x + 0.015 * S(t * 2 + i), 0.55 + 0.02 * i, p.z + 0.02 * S(t * 3 + i * 1.3)), 0.52, 0.45 * S(i * 3.1 + 1) * (1 - k), t * 8 - 0.7 * abs(vx) * 3)
         O["you"].set((0.02, 0.0, 0.03), PI if y < 0 else 0.0, armL=(0.2, 0.1) if y < 0 else (0.1, 2.0 + 0.4 * S(t * 7)), armR=(0.2 + 2.2 * (0.6 < t < 7.8), 0.3) if y < 0 else (0.1, 2.0 - 0.4 * S(t * 7)), look=(0, 0.35 if y < 0 else 0.1), mouth="laugh", t=t, arrow=True)
-        return {"pts": {"a": (0.36, 0.2, 2.52), "b": (-0.84, 0.2, 0.94)}, "g": t - T_GUESS, "y": y}
+        return {"pts": {"a": (0.36, 0.2, 2.52), "b": (-0.90, 0.2, 0.94)}, "g": t - T_GUESS, "y": y}
     if w == "ponta":
         a = t - T_TIP
         b = t - T_RIDE
@@ -167,8 +167,8 @@ def pose(st, O, t):
         drift(O["c4"], t, 0.6)
         O["p1"].set((-0.86, 0.45, 1.88 + 0.02 * S(t * 3)), 0.54, 0.0, t * 9.5)
         for i, b in enumerate(O["p3"]):
-            vx, vz = ((0, 0), (-0.35, -0.46), (0.35, -0.46))[i]
-            b.set((0.52 + vx, 0.45, 2.10 + vz + 0.02 * S(t * 3 + i)), 0.46, 0.0, t * 6.0 - i)
+            vx, vz = ((0, 0), (-0.37, -0.46), (0.37, -0.46))[i]
+            b.set((0.52 + vx, 0.45, 2.10 + vz + 0.02 * S(t * 3 + i)), 0.42, 0.0, t * 6.0 - i)
         beat = lambda f: 1 + 0.26 * max(0.0, S(t * 2 * PI * f)) ** 3    # noqa: E731
         put(O["h1"], (-0.86, -0.30, 0.98), None, 1.25 * beat(2.2))
         put(O["h2"], (0.52, -0.30, 0.98), None, 1.25 * beat(1.2))
@@ -186,7 +186,7 @@ def pose(st, O, t):
                 f = lerp(5.0, 7.0, u)
             elif i == 1:
                 p = base(1).lerp(base(0), u) + V((0.10 * S(PI * u), 0.10, 0.10 * S(PI * u)))
-            b.set((p.x, p.y, p.z + 0.02 * S(t * 3 + i) - (0.05 * abs(S(t * 2.4)) if i == 0 and u < 0.1 else 0)), 0.60, 0.0, t * f - i * 0.8, am)
+            b.set((p.x, p.y, p.z + 0.02 * S(t * 3 + i) - (0.05 * abs(S(t * 2.4)) if i == 0 and u < 0.1 else 0)), 0.53, 0.0, t * f - i * 0.8, am)
         q = base(0)
         for i, o in enumerate(O["zz"]):
             v = (t * 1.2 + i / 4) % 1
