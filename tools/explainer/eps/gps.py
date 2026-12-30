@@ -73,6 +73,7 @@ def build(st):
     stars(55, 3, 3.2, (1.6, 5.4))
     O["c1"], O["c2"] = Clock(M, 0.60), Clock(M, 0.46, mat("rimt", (0.16, 0.62, 0.60)))
     box("tbl", (-0.86, 0.1, 0.16), (1.2, 0.8, 0.28), M["shelf"], 0.04)
+    box("tb2", (0.20, 0.02, 0.24), (0.62, 0.52, 0.44), M["shelf"], 0.04)
     O["sat1"] = sat(M)
     O["you"] = Boneco(M, you=True, s=1.35)
     # ---- why: two columns
