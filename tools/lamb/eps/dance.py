@@ -94,7 +94,7 @@ EP = dict(
         # I was dancing for God
         *place("b6-0.10", "door", "dav", things=("crn", "beamL")), *thing("b6-0.10", "hf", 0.0, 0.85), *dav("b6-0.10", 0.0, 0.0, -0.45), ("m:them-0.05", "dav", dict(armL=(-1.4, 0.7)), 0.3), *shake("m:them+0.3", "dav", 3, 0.24, 0.14), *thing("b6-0.10", "beamL", 0.0, 0.40, 0.0, 0.0), ("m:god-0.25", "beamL", dict(s=1.0), 0.4), ("m:god-0.1", "dav", dict(face=0.0, head=(-0.28, 0, 0), arms=(-1.5, 0.7), joy=0.8), 0.4),
         # and I'll look even sillier than that
-        *place("b7-0.10", "street", "dav", things=("crn",)), *street("b7-0.10"), *dav("b7-0.10", 0.0, -0.10, 0.0, joy=1.0, s=1.04), *dance("b7+0.0", 13, dt=0.21, turn=2), ("m:silly+0.1", "crn", dict(z=1.15, rx=0.20, ry=0.30), 0.2), ("m:silly+0.7", "crn", dict(z=1.02, y=-0.02, rx=0.10, ry=-0.20), 0.2),
+        *place("b7-0.10", "street", "dav", things=("crn",)), *street("b7-0.10"), *dav("b7-0.10", 0.0, -0.10, 0.0, joy=1.0, s=1.04), *dance("b7+0.0", 13, dt=0.21, turn=2), ("m:silly+0.1", "crn", dict(z=1.15, rx=0.20, ry=0.30), 0.2), ("m:silly+0.7", "crn", dict(z=1.17, y=0.02, rx=0.16, ry=-0.34), 0.2),
         # would you have danced?
         *place("b8-0.10", "wide", "pip", "mic"), *wide("b8-0.10"), *who("b8-0.10", "mic", WX - 0.03, WY + 0.32, -0.3, z=0.42, head=(0.12, 0, 0)), *pip("b8-0.10", -0.30, -0.35, 0.0, s=0.75), *hop("b8+0.1", "pip", 6, 0.12, 0.18), ("b8+0.3", "pip", dict(face=6.283), 0.9), ("m:or+0.1", "pip", dict(face=6.283 + 0.7), 0.3), ("m:or+1.1", "pip", dict(face=6.283), 0.3),
     ],
