@@ -91,7 +91,9 @@ EP = dict(
         # give her something to eat
         *place("b7-0.10", "room", "jesus", "mom", "dad", things=("roomL",)), *room("b7-0.10", 0.75, bed=False), *who("b7-0.10", "jesus", 0.0, -0.10, 0.0, joy=0.6), *who("b7-0.10", "mom", -0.78, -0.15, PI2 - 0.35, joy=0.8), *who("b7-0.10", "dad", 0.80, -0.15, -PI2 + 0.35, s=DAD, joy=0.8), ("m:give-0.6", "jesus", dict(armR=(-2.2, 0.20), head=(-0.05, 0.1, 0)), 0.3), ("m:give+0.0", "jesus", dict(armR=(-1.3, 0.35), joy=1.0), 0.3), ("m:eat+0.1", "mom", dict(arms=(-1.9, -0.32)), 0.25), ("m:eat+0.6", "mom", dict(face=PI2 + 0.8, arms=(-0.5, 0.2)), 0.3),
         *place("b8-0.10", "room", "kid", "jesus", things=("roomL", "pill", "blkF")), *room("b8-0.10", 0.75), *thing("b8-0.10", "blkF", 0.48, -0.05, 0.0, 1.0, 0.255), *who("b8-0.10", "kid", -0.10, -0.12, 0.10, s=0.78, kneel=0.62, z=0.20, joy=0.6), *who("b8-0.10", "jesus", 0.66, 0.30, -0.65, kneel=0.45, joy=0.7), ("m:next+0.2", "jesus", dict(head=(0.1, 0, -0.2)), 0.4), ("m:next+0.6", "kid", dict(head=(0.0, 0, 0.5)), 0.35),
-        *place("m:snack-0.55", "room", "kid", "mom", "jesus", things=("roomL", "snk", "pill", "blkF")), *room("m:snack-0.55", 0.8), *thing("m:snack-0.55", "blkF", 0.48, -0.05, 0.0, 1.0, 0.255), *who("m:snack-0.55", "kid", 0.0, -0.12, 0.0, s=0.80, kneel=0.62, z=0.20, joy=0.6, arms=(-1.0, 0.10), head=(0.2, 0, 0)), *who("m:snack-0.55", "mom", -0.74, 0.02, PI2 - 0.6, joy=1.0), *who("m:snack-0.55", "jesus", 0.72, 0.10, -PI2 + 0.7, joy=1.0), *thing("m:snack-0.55", "snk", 0.0, -0.42, 0.0, 0.2, 0.52), ("m:snack-0.05", "snk", dict(s=1.25), 0.14), ("m:snack+0.09", "snk", dict(s=1.10), 0.12), ("m:snack+0.1", "kid", dict(arms=(-2.4, 0.45), joy=1.0, head=(0, 0, 0)), 0.2), *hop("m:snack+0.3", "kid", 3, 0.05, 0.13, 0.20),
+        *place("m:snack-0.55", "room", "kid", "mom", "jesus", things=("roomL", "snk", "pill", "blkF")), *room("m:snack-0.55", 0.8), *thing("m:snack-0.55", "blkF", 0.48, -0.05, 0.0, 1.0, 0.255), *who("m:snack-0.55", "kid", 0.0, -0.12, 0.0, s=0.80, kneel=0.62, z=0.20, joy=0.6, arms=(-1.25, 0.10), head=(0.1, 0, -0.5)), *who("m:snack-0.55", "mom", -0.66, -0.68, PI2 + 0.35, joy=1.0, arms=(-1.25, -0.04), lean=0.0), *who("m:snack-0.55", "jesus", 0.60, 0.52, -0.75, joy=1.0),
+        # mom hands her the tray: it lies in mom's hands, then in the girl's
+        *thing("m:snack-0.55", "snk", -0.325, -0.558, 0.35 - PI2, 0.95, 0.637), ("m:snack-0.32", "snk", dict(x=0.0, y=-0.445, z=0.380, rz=0.0), 0.28), *held("m:snack-0.03", "snk", "kid.L", 0.191, -0.03, -0.012, 0.95), ("m:snack+0.02", "kid", dict(joy=1.0, head=(0.25, 0, 0)), 0.2), ("m:snack+0.05", "mom", dict(arms=(-0.5, 0.05)), 0.35), ("m:snack+0.35", "kid", dict(arms=(-1.50, 0.10), head=(-0.05, 0, 0)), 0.2), *hop("m:snack+0.35", "kid", 3, 0.05, 0.13, 0.20),
         # what were you too late for?
         *place("b9-0.10", "room", "pip", things=("roomL", "snk", "pill")), *room("b9-0.10", 0.8, bed=False), *thing("b9-0.10", "snk", 0.52, -0.40, 0.0, 1.05, 0.03), *pip("b9-0.10", -0.12, -0.35, PI2 - 0.4, s=0.72, look=0.5), ("m:too-0.6", "pip", dict(face=0.10, look=0.2), 0.45), *hop("m:too+0.4", "pip", 2, 0.06, 0.13),
     ],
@@ -111,7 +113,7 @@ EP = dict(
         ("b7-0.10", (0.0, 0.0, 0.72), -90, 9, 5.0, 45, 0.06),
         ("b8-0.10", (0.0, -0.1, 0.84), -90, 5, 4.6, 45, 0.10),
         ("m:snack-0.55", (0.22, 0.0, 0.70), -90, 8, 4.2, 45, 0.10),
-        ("b9-0.10", (0.0, -0.1, 0.74), -90, 9, 4.6, 45, 0.14),
+        ("b9-0.10", (-0.08, -0.1, 0.72), -90, 9, 5.0, 45, 0.10),
         (None, (0.08, -0.3, 0.48), -90, 10, 3.8, 45, 0.08),
     ],
     sfx=[("m:laughed-0.05", "crowd_shout.wav", 0.07), ("m:knees+0.65", "puff.wav", 0.05), ("b2+0.0", "crowd_walk.wav", 0.08), ("m:full+0.0", "crowd_shout.wav", 0.04), ("b5+0.2", "crowd_walk.wav", 0.05), ("m:getup+0.0", "sparkle.wav", 0.08), ("b6+0.3", "sparkle.wav", 0.10), ("m:give-0.55", "boing.wav", 0.05), ("m:snack-0.05", "power-up.wav", 0.07)],
