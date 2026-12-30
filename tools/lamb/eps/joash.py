@@ -47,9 +47,9 @@ def crowned(t, who_=1.0, **ch):
     return thing(t, "crown", 0.0, 0.0, 0.0, 0.80 if who_ < 1.5 else 1.0, wave=who_, look=0.0, **ch)
 
 
-def drop(t, n, x, y, z=1.02):
-    """A coin from a hand, over the lid, and in."""
-    return [(t, n, dict(vis=1.0, hold=None, x=x, y=y, z=z, s=1.0, rz=0.0), 0.04), (f"{t}+0.05", n, dict(x=x * 0.45, z=z + 0.16), 0.16), (f"{t}+0.21", n, dict(x=0.0, y=BY, z=0.44), 0.24), (f"{t}+0.45", n, dict(z=0.34, s=0.6), 0.08), (f"{t}+0.54", n, dict(vis=0.0), 0.04)]
+def drop(t, n, x, y, z, up):
+    """The coin sits in a hand from the cut on; at t it goes over the lid, and in."""
+    return thing("m:every-0.12", n, x, y, 0.0, 1.0, z) + [(t, n, dict(x=x * 0.42, y=(y + BY) / 2, z=up), 0.20), (f"{t}+0.21", n, dict(x=0.0, y=BY, z=0.44), 0.24), (f"{t}+0.45", n, dict(z=0.34, s=0.6), 0.08), (f"{t}+0.54", n, dict(vis=0.0), 0.04)]
 
 
 BY = -0.50
@@ -120,7 +120,7 @@ EP = dict(
         *place("m:house-0.12", "old", "joashB", things=("crown", "nl")), ("m:house-0.12", "nl", dict(vis=1.0, lit=0.5), 0.04), *thing("m:house-0.12", "floorA", 0.0, 0.9), *thing("m:house-0.12", "colA", -0.95, 1.25, 0.0, 1.0, 0.0), *thing("m:house-0.12", "colB", 1.05, 1.35, 0.0, 1.0, 0.0, ry=0.16), *thing("m:house-0.12", "brk", 0.52, 0.55, 0.3, 1.15), *thing("m:house-0.12", "rub", 0.0, 1.0), *who("m:house-0.12", "joashB", -0.42, -0.25, PI - 0.6, s=0.95), *crowned("m:house-0.12", 2.0), ("m:house+0.6", "joashB", dict(head=(-0.2, 0, 0.5)), 0.4), ("m:house+1.2", "joashB", dict(face=0.35, head=(0.1, 0, 0), armL=(-1.4, 0.3), sad=0.5), 0.5), *[(f"m:house+{0.5 + 0.12 * i:.2f}", "colB", dict(ry=0.17 if i % 2 == 0 else 0.15), 0.11) for i in range(10)],
         # a box with a hole in the lid
         *place("m:box-0.12", "temple", "joashB", things=("crown", "roomL", "box")), *temple("m:box-0.12"), *who("m:box-0.12", "joashB", 0.0, 0.02, 0.0, s=0.95, arms=(-0.8, 0.10), head=(0.2, 0, 0)), *crowned("m:box-0.12", 2.0), *thing("m:box-0.12", "box", 0.0, BY, 0.0, 0.2), ("m:box+0.1", "box", dict(s=1.08), 0.18), ("m:box+0.28", "box", dict(s=1.0), 0.12), ("m:box+1.2", "joashB", dict(armL=(-1.05, -0.08), joy=0.6), 0.35),
-        *place("m:every-0.12", "temple", "m1", "w1", "g1", "m2", things=("roomL", "box", "coA", "coB", "coC", "coD")), *temple("m:every-0.12"), *thing("m:every-0.12", "box", 0.0, BY), *who("m:every-0.12", "m1", -0.68, -0.30, PI2 - 0.30, armL=(-1.6, 0.05)), *who("m:every-0.12", "w1", 0.68, -0.30, -PI2 + 0.30, armR=(-1.6, 0.05)), *who("m:every-0.12", "g1", -0.22, 0.12, 0.10, s=0.74, armL=(-1.9, 0.10), joy=0.7), *who("m:every-0.12", "m2", 0.32, 0.25, -0.10, armR=(-1.6, 0.0), joy=0.5), *[(f"m:every-0.12", n, dict(vis=0.0), 0.04) for n in ("coA", "coB", "coC", "coD")], *drop("m:every+0.0", "coA", -0.30, -0.38), *drop("m:every+0.45", "coB", 0.30, -0.38), *drop("m:every+0.9", "coC", -0.18, -0.25, 0.90), *drop("m:every+1.35", "coD", 0.28, -0.12), *[(f"m:every+{0.45 * (i + 1) - 0.05:.2f}", "box", dict(sz=0.95), 0.05) for i in range(4)], *[(f"m:every+{0.45 * (i + 1):.2f}", "box", dict(sz=1.0), 0.09) for i in range(4)],
+        *place("m:every-0.12", "temple", "m1", "w1", "g1", "m2", things=("roomL", "box", "coA", "coB", "coC", "coD")), *temple("m:every-0.12"), *thing("m:every-0.12", "box", 0.0, BY), *who("m:every-0.12", "m1", -0.68, -0.30, PI2 - 0.30, armL=(-1.6, 0.05)), *who("m:every-0.12", "w1", 0.68, -0.30, -PI2 + 0.30, armR=(-1.6, 0.05)), *who("m:every-0.12", "g1", -0.22, 0.12, 0.10, s=0.74, armL=(-1.9, 0.10), joy=0.7), *who("m:every-0.12", "m2", 0.32, 0.25, -0.10, armR=(-1.6, 0.0), joy=0.5), *drop("m:every+0.0", "coA", -0.325, -0.63, 0.80, 0.70), *drop("m:every+0.45", "coB", 0.325, -0.63, 0.80, 0.83), *drop("m:every+0.9", "coC", -0.335, -0.225, 0.53, 0.60), *drop("m:every+1.35", "coD", 0.42, -0.19, 0.80, 0.86), *[(f"m:every+{0.45 * (i + 1) - 0.05:.2f}", "box", dict(sz=0.95), 0.05) for i in range(4)], *[(f"m:every+{0.45 * (i + 1):.2f}", "box", dict(sz=1.0), 0.09) for i in range(4)],
         # and he fixed it
         *place("b8-0.10", "temple", "joashB", things=("crown", "roomL", "gleam")), *temple("b8-0.10"), *who("b8-0.10", "joashB", 0.0, -0.30, 0.0, s=0.95, joy=1.0, arms=(-2.4, 0.45)), *crowned("b8-0.10", 2.0), *thing("b8-0.10", "gleam", 0.0, 0.2, 0.0, 1.4, 1.5, lit=0.8), *hop("b8+0.0", "joashB", 4, 0.07, 0.13),
         # who took care of you?
