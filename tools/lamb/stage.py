@@ -589,6 +589,8 @@ class Stage:
                 r.location = h["torso"].matrix_world @ Vector((0.0, 0.08, -0.03))
                 r.rotation_euler = (0, 0, self.state[who]["face"] + math.pi / 2)
         bpy.context.view_layer.update()
+        if self.hand_over(t):
+            bpy.context.view_layer.update()
         if self.ep.get("each"):                           # an episode's own machinery
             self.ep["each"](self, t)
             bpy.context.view_layer.update()
@@ -602,6 +604,34 @@ class Stage:
             else:
                 pts[name] = tuple(a["root"].matrix_world.to_translation() + Vector((0, 0, 0.45)))
         return {"pts": pts}
+
+    def hand_over(self, t, dur=0.21):
+        """What passes from one hand to another, or from a table into a hand, travels there instead of being there at once."""
+        moved = False
+        for name, tr in self.tracks.items():
+            if self.A[name]["kind"] == "person" or self.state[name]["s"] < 0.1 or self.state[name]["vis"] < 0.5:
+                continue
+            th = max((k[0] for k in tr.keys if "hold" in k[2] and k[0] <= t < k[0] + dur), default=None)
+            if th is None or any(th - 0.07 < u <= t for u in self.cuts):
+                continue
+            c = tr.at(th - 1e-4, lambda v, tt: 0.0 if isinstance(v, str) and v.startswith("@") else v)
+            if c.get("hold") == self.state[name].get("hold") or c["s"] < 0.1 or c["vis"] < 0.5:
+                continue
+            was = Vector((c["x"], c["y"], c["z"]))
+            if c.get("hold"):
+                who, where = c["hold"].split(".")
+                if self.state[who]["s"] < 0.1 or where not in ("L", "R", "robe", "over"):
+                    continue
+                h = self.A[who]
+                was = h["root"].matrix_world @ was if where == "robe" else (h["root"] if where == "over" else h["hands"][where]).matrix_world.to_translation() + was
+            r = self.A[name]["root"]
+            now = r.matrix_world.to_translation()
+            if not 0.10 < (now - was).length < 1.6:
+                continue
+            k = smooth((t - th + 0.5 / FPS) / dur)
+            r.matrix_world = Matrix.Translation((was - now) * (1 - k) + Vector((0, 0, 0.28 * (now - was).length * k * (1 - k)))) @ r.matrix_world
+            moved = True
+        return moved
 
     def mood(self, t):
         """Ease the light and the sky from one named mood to the next."""
