@@ -65,7 +65,7 @@ def build(st):
     for i in range(2):
         q = [lathe("pn", [(0.0, 0.0), (0.46, 0.03), (0.50, 0.10), (0.47, 0.10), (0.43, 0.05), (0.0, 0.03)], mat("pan", (0.90, 0.80, 0.62), 0.3), (0, 0, -1.0), 44)]
         q += [tube("st", [(0, 0, 0), (0.48 * math.cos(a), 0.48 * math.sin(a), -0.90)], 0.010, M["dark"]) for a in (0.5, 2.6, 4.7)]
-        q.append(copy(slice_("bs", M, False), (0, 0, -0.90), (0, 0, 0.3), 0.62) if i == 0 else box("bc", (0, 0, -0.90), (0.17, 0.17, 0.13), gold, 0.02))
+        q.append(put(slice_("bs", M, False), (0, 0, -0.90), (0, 0, 0.3), 0.62) if i == 0 else box("bc", (0, 0, -0.90), (0.17, 0.17, 0.13), gold, 0.02))
         O["pan"].append(join("pan%d" % i, q))
     # ---- a hundred slices
     st.set("cem", 5.2, 5.6, (0.44, 0.56, 0.62), (0.30, 0.40, 0.60))

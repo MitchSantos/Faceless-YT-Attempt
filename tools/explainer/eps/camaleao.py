@@ -117,6 +117,7 @@ def build(st):
     rt = tint("rout", 1.2)
     O["rout"] = [tube("ro", [(0, 0, 0), (1, 0, 0)], 0.040, rt) for _ in range(3)]
     O["mini"] = Cam(M, "m")
+    tube("log", [(-0.42, -1.25, 0.085), (0.30, -1.25, 0.095), (1.00, -1.25, 0.08)], 0.075, mat("bark", (0.46, 0.29, 0.18), 0.8))
     # ---- two males, one branch
     st.set("duelo", 5.8, 4.6, (0.52, 0.44, 0.34), (0.40, 0.62, 0.72))
     for x in (-1.65, 1.65):
@@ -178,7 +179,7 @@ def pose(st, O, t):
             retube(O["rout"][i], [r0, r0.lerp(r1, max(0.01, p2))])
             show(O["rout"][i], p2 > 0.02)
             O["rout"][i].color = (*c, 1)
-        O["mini"].set((0.30, -1.25, 0.20), 0.36, False, g, None, t)
+        O["mini"].set((0.30, -1.25, 0.205), 0.36, False, g, None, t)
         return {"pts": {"i": (-1.02, -0.4, 3.02), "o": (1.02, -0.4, 3.02)}, "a": a, "far": far}
     if w == "duelo":
         a = t - T_WHO

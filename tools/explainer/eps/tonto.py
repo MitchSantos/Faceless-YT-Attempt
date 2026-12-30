@@ -183,18 +183,19 @@ def pose(st, O, t):
         O["you2"].set((0.0, 0.25, 0.03), 0.0, look=(0.5 * S(a * 2.6), 0.1), tilt=0.10 * S(a * 2.6), mouth="flat" if a > 1.0 else "o", brow=0.8, gaze=(0.8 * (((a * 2.4) % 1.0) * 2 - 1), 0), armL=(0.3, 0.3), armR=(0.3, 0.3), t=t, arrow=False)
         h1, h2 = 0.10 * abs(S(t * 6)) * (int(a / 1.1) % 2 == 0), 0.10 * abs(S(t * 6)) * (int(a / 1.1) % 2 == 1)
         s1, s2 = pop(a, 0.1, 0.35), pop(a, 0.5, 0.35)
-        put(O["bigear"], (-0.98, -0.45, 1.00 + h1), (0, 0.10 * S(t * 3), 0.25), 0.88 * s1)
-        put(O["bigeye"], (0.98, -0.45, 0.88 + h2), None, 0.98 * s2)
+        put(O["bigear"], (-0.98, -0.45, 0.095 + h1 + 0.785 * s1), (0, 0.10 * S(t * 3), 0.25), 0.88 * s1)
+        ze = 0.095 + h2 + 0.785 * s2
+        put(O["bigeye"], (0.98, -0.45, ze), None, 0.98 * s2)
         gx = -0.22 + 0.10 * S(t * 2)
         d = V((gx, -0.95, 0.10)).normalized()
-        put(O["iris"], V((0.98, -0.45, 0.88 + h2)) + d * 0.49 * s2, (math.asin(d.z) * -1.0, 0, math.atan2(d.x, -d.y)), 0.98 * s2)
+        put(O["iris"], V((0.98, -0.45, ze)) + d * 0.49 * s2, (math.asin(d.z) * -1.0, 0, math.atan2(d.x, -d.y)), 0.98 * s2)
         for i, (lg, ft) in enumerate(O["legs"]):
             x = (-1.14, -0.84, 0.84, 1.14)[i]
             hh = h1 if i < 2 else h2
             k = s1 if i < 2 else s2
-            put(lg, (x, -0.45, 0.42 + hh), None, (k, k, 1.25 * k))
+            put(lg, (x, -0.45, 0.095 + hh + 0.335 * k), None, (k, k, 1.30 * k))
             put(ft, (x, -0.50, 0.08 + hh), None, k)
-        put(O["arc"], (-0.98, -0.62, 1.32), (0, t * -3.0, 0), 0.62 * pop(a, 0.6, 0.3))
+        put(O["arc"], (-0.98, -0.62, 1.20), (0, t * -3.0, 0), 0.62 * pop(a, 0.6, 0.3))
         put(O["stopb"], (0.98, -0.62, 1.80 + 0.03 * S(t * 4)), None, 1.05 * pop(a, 1.0, 0.3))
         return {"pts": {"e": (-0.98, -0.8, 2.22), "o": (0.98, -0.8, 2.30)}, "n": max(0.0, 10 * (1 - smooth(a / 5.4)))}
     if w == "fim":

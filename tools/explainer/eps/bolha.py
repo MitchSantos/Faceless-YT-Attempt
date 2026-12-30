@@ -257,9 +257,9 @@ def pose(st, O, t):
     if w == "cubo":
         a = t - T_BONUS
         up = smooth((a - 0.4) / 1.3)
-        put(O["bow"], (0, 0, 0.03))
-        z = lerp(0.62, 1.82, up)
-        put(O["fr"], (0, 0, z), (0.20, 0, 0.42 + 0.38 * (t - T_BONUS)), 0.80)
+        put(O["bow"], (0, 0, 0.03), None, (1.10, 1.10, 1.0))
+        z = lerp(0.94, 1.82, up)
+        put(O["fr"], (0, 0, z), (0.20, 0, 0.42 + 0.38 * (t - T_BONUS)), 0.70)
         fk = smooth((a - 0.9) / 0.5)
         for o in O["film6"]:
             show(o, fk > 0.5)
