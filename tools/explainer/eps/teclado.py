@@ -83,6 +83,7 @@ def build(st):
     O["bang"] = [prism("bg", [(-0.03, 0.0), (0.03, 0.0), (0.0, 0.24)], 0.03, mat("bang", (1.0, 0.80, 0.24), 0.3, emit=(1.0, 0.7, 0.1), strength=0.5), bevel=0.004) for _ in range(9)]
     # ---- story two: the telegraph
     st.set("tele", 5.8, 4.6, (0.66, 0.54, 0.46), (0.34, 0.48, 0.60))
+    box("stp", (-0.02, 0.62, 0.045), (0.95, 0.60, 0.08), M["shelf"], 0.02)                      # he stands on a low step
     box("tb", (0, -0.05, 0.52), (2.5, 0.9, 0.12), mat("tab", (0.58, 0.38, 0.24), 0.5), 0.03)
     for x in (-1.1, 1.1):
         for y in (-0.40, 0.30):

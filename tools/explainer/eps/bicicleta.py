@@ -140,7 +140,7 @@ def pose(st, O, t):
             M_ = O["bk"].root.matrix_basis
             O["you"].set(tuple(M_ @ V((-0.27, 0, 0.70))), PI / 2 - 0.35 * 0, armL=(1.15, 0.12), armR=(1.15, 0.12), legs=(0.75 + 0.45 * S(pd), 0.75 - 0.45 * S(pd)), lean=0.12, look=(-0.75, 0.0), mouth="laugh", t=t, arrow=True)
         elif run:
-            O["you"].set((-1.05, 0.55, 0.15), 0.35, armL=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), armR=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), mouth="o" if a > 1.6 else "flat", brow=0.8, look=(0.2, -0.2), t=t, arrow=True)
+            O["you"].set((-0.98, 0.55, 0.05), 0.35, armL=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), armR=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), mouth="o" if a > 1.6 else "flat", brow=0.8, look=(0.2, -0.2), t=t, arrow=True)
         else:
             O["you"].set((0.95 - 0.0, 0.95, 0.15), -0.25, look=(-0.35, -0.12), mouth="o", brow=0.9, armL=(1.6, 0.4), armR=(0.2, 0.1), t=t, arrow=True)
         return {"pts": {}, "g": t - T_GUESS, "a": a, "y": y, "run": run}

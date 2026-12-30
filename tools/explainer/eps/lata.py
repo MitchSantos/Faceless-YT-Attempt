@@ -140,7 +140,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["wt"]):
             u = smooth((a - 1.5 - 0.5 * i) / 0.35)
             put(o, (0.0, 0, 1.27 + 0.33 * i + 1.5 * (1 - u * u)), None, 1.0 if a > 1.5 + 0.5 * i else 0.0)
-        O["y4"].set((0, -0.10, 0.03), 0.0, armL=(2.6, 0.3 + 0.25 * S(t * 8)), armR=(2.6, 0.3), look=(0, 0.05), mouth="smile", t=t, arrow=False)
+        O["y4"].set((0, -0.10, 0.0), 0.0, armL=(2.6, 0.3 + 0.25 * S(t * 8)), armR=(2.6, 0.3), look=(0, 0.05), mouth="smile", t=t, arrow=False)
         return {"pts": {}, "n": max(0, min(3, int((a - 1.25) / 0.5)))}
     if w == "fundo":
         a, y = t - T_DOME, t - T_ASK

@@ -126,7 +126,7 @@ def pose(st, O, t):
     w = st.name
     S, C = math.sin, math.cos
     if w == "festa":
-        O["bb"].set((0, 0.20, 0.13), 0.0, armL=(1.5 + 0.5 * abs(S(t * 7)), -0.05 + 0.25 * abs(S(t * 7))), armR=(1.5 + 0.5 * abs(S(t * 7)), -0.05 + 0.25 * abs(S(t * 7))), look=(0.12 * S(t * 2.1), -0.05), tilt=0.08 * S(t * 3), mouth="none", t=t, brow=0.6)
+        O["bb"].set((0, 0.20, 0.03), 0.0, armL=(1.5 + 0.5 * abs(S(t * 7)), -0.05 + 0.25 * abs(S(t * 7))), armR=(1.5 + 0.5 * abs(S(t * 7)), -0.05 + 0.25 * abs(S(t * 7))), look=(0.12 * S(t * 2.1), -0.05), tilt=0.08 * S(t * 3), mouth="none", t=t, brow=0.6)
         put(O["fl"], (0, -0.62, 1.14), None, (1 + 0.1 * S(t * 17), 1, 1 + 0.16 * S(t * 13)))
         for i, o in enumerate(O["bal"]):
             put(o, ((-1.25, -0.88, 0.92, 1.28)[i] + 0.04 * S(t * 1.4 + i), 0.9, (2.15, 2.62, 2.55, 2.05)[i] + 0.05 * S(t * 1.8 + i)), (0, 0.06 * S(t * 1.4 + i), 0))

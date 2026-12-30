@@ -89,6 +89,7 @@ def build(st):
     O["bz"] = [box("bz", (0, 0, 0), (0.05, 0.03, 0.20), mat("gold", (1.0, 0.78, 0.18), 0.4, emit=(1, 0.7, 0.1), strength=0.25), 0.01) for _ in range(5)]
     # ---- years of work
     st.set("oficina", 5.8, 4.6, (0.72, 0.56, 0.40), (0.62, 0.72, 0.60))
+    box("stp", (0.05, 0.92, 0.09), (0.70, 0.46, 0.17), M["shelf"], 0.02)                       # the inventor stands on a step
     join("dsk", [box("d0", (0.10, 0.10, 0.62), (2.2, 0.95, 0.10), mat("dskm", (0.62, 0.42, 0.28), 0.7), 0.03), *[box("d1", (0.10 + sx * 0.98, 0.10 + sy * 0.36, 0.30), (0.10, 0.10, 0.58), mat("dskm", (0.62, 0.42, 0.28), 0.7), 0.02) for sx in (-1, 1) for sy in (-1, 1)]])
     O["inv"] = Boneco(M, shirt=4, skin=1, hair=3, s=1.15)
     for s in (-1, 1):
