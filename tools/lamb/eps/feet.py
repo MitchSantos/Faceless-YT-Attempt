@@ -13,7 +13,7 @@ WHO = ("jesus", "peter", "john", "andrew", "judas", "boy", "pip")
 FEET = ("fA", "fB", "fC", "fP")
 THINGS = FEET + ("towel", "bowl", "jug", "pour", "st1", "st2", "st3", "loafA", "cupA", "cupB", "purse", "gleam", "roomL", "sanA", "sanB", "pf")
 place = places(SETS, WHO, THINGS)
-SIT = dict(kneel=0.60, z=0.10)
+SIT = dict(kneel=0.365, z=0.0)
 
 
 def machinery(st, t):
@@ -28,7 +28,7 @@ def room(t, k=0.55, w="room"):
     return thing(t, "loft", 0.0, 0.62) + thing(t, "lamp", 1.18, 1.10, 0.0, 1.0, 0.95) + [(t, "roomL", dict(vis=1.0, lit=k), 0.04)]
 
 
-def sits(t, n, st_, f, x, y, face=0.0, clean=0.0, d=0.26, **ch):
+def sits(t, n, st_, f, x, y, face=0.0, clean=0.0, d=0.31, **ch):
     """Somebody on a stool, with bare feet out in front."""
     return thing(t, st_, x, y + (0.02 if abs(face) < 1 else 0.0)) + who(t, n, x, y, face, **{**SIT, **ch}) + thing(t, f, x + d * math.sin(face), y - d * math.cos(face), face, 1.0, 0.018, look=clean, sad=clean)
 
