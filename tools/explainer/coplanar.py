@@ -1,6 +1,7 @@
 """Looks for surfaces that lie exactly in each other (they render as black specks or flicker), without rendering anything.
 
-    python3 tools/explainer/coplanar.py <episode> [step in frames]
+    python3 tools/explainer/coplanar.py <episode> [step in frames]                  # CuboLab
+    python3 tools/explainer/coplanar.py tools/lamb/eps/<episode>.py [step]          # Little Lamb, Nightmare Minutes: give the path
 
 Two faces looking the same way in the same plane that overlap and that the camera sees. One line per pair of objects: when, which, how large the
 overlap is, where it lies in the picture (0 to 1 from the left and from the top). Cure: make one of the two 0.005 or more thicker or shift it."""
@@ -12,20 +13,40 @@ import sys
 import numpy as np
 
 HERE = pathlib.Path(__file__).parent
-sys.path[:0] = [str(HERE), str(HERE / "eps")]
 name, step = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 15
-sys.argv = sys.argv[:1]
+other = pathlib.Path(name).resolve() if "/" in name else None
+sys.path[:0] = [str(other.parents[1]), str(HERE)] if other else [str(HERE), str(HERE / "eps")]
+name = other.stem if other else name
+sys.argv = [str(other)] if other else sys.argv[:1]
 import bpy              # noqa: E402
-import cena             # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view        # noqa: E402
 from mathutils import Vector as V       # noqa: E402
 
-sp = importlib.util.spec_from_file_location("ep_" + name, HERE / "eps" / (name + ".py"))
+sp = importlib.util.spec_from_file_location("ep_" + name, other or HERE / "eps" / (name + ".py"))
 ep = importlib.util.module_from_spec(sp)
 sp.loader.exec_module(ep)
-st = cena.Stage(ep.EP)
-O = ep.build(st)
-st.close()
+if other and "horror" in str(other):
+    import nstage
+    st = nstage.Stage(ep.EP)
+    scene, O = st.build()
+    pose, FPS = st.pose, nstage.FPS
+elif other:
+    import stage
+    stage._blender()
+    st = stage.Stage(ep.EP)
+    scene, O = st.build()
+    pose, FPS = st.pose_frame, stage.FPS
+else:
+    import cena
+    st = cena.Stage(ep.EP)
+    O = ep.build(st)
+    st.close()
+    scene, FPS = st.sc, cena.FPS
+
+    def pose(_, O, i):
+        st.frame(i / FPS)
+        ep.pose(st, O, i / FPS)
+END = ep.EP.get("end") or st.n_frames / FPS
 faces = {}
 
 
@@ -58,16 +79,15 @@ def clip(p, q):
 
 area = lambda p: 0.5 * sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) if len(p) > 2 else 0.0      # noqa: E731
 hits = collections.defaultdict(list)
-for f in range(0, int(round(ep.EP["end"] * cena.FPS)), step):
-    t = f / cena.FPS
-    st.frame(t)
-    ep.pose(st, O, t)
+for f in range(0, int(round(END * FPS)), step):
+    t = f / FPS
+    pose(scene, O, f)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
-    cam = st.sc.camera
+    cam = scene.camera
     eye = cam.matrix_world.translation
     box = collections.defaultdict(list)
-    for o in st.sc.objects:
+    for o in scene.objects:
         if o.type != "MESH" or o.hide_render:
             continue
         W = o.matrix_world
@@ -97,10 +117,10 @@ for f in range(0, int(round(ep.EP["end"] * cena.FPS)), step):
                     continue
                 x, y = sum(c[0] for c in r) / len(r), sum(c[1] for c in r) / len(r)
                 p = e * x + g * y + n * d1
-                k = world_to_camera_view(st.sc, cam, p)
+                k = world_to_camera_view(scene, cam, p)
                 if not (0 < k.x < 1 and 0 < k.y < 1 and k.z > 0):
                     continue
-                ok, loc, *_ = st.sc.ray_cast(dg, eye, (p - eye).normalized())
+                ok, loc, *_ = scene.ray_cast(dg, eye, (p - eye).normalized())
                 if ok and (loc - p).length > 0.004:
                     continue
                 hits[" / ".join(sorted((o1.name, o2.name)))].append((t, s, k.x, 1 - k.y))
