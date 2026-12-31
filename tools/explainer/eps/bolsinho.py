@@ -90,6 +90,9 @@ def build(st):
     ve.parent = O["wk"].body
     mu = tube("mus", [(-0.12, -0.215, 0.105), (-0.05, -0.225, 0.130), (0.0, -0.225, 0.118), (0.05, -0.225, 0.130), (0.12, -0.215, 0.105)], 0.026, M["hair"][0], taper=[0.4, 1, 0.9, 1, 0.4])
     mu.parent = O["wk"].head
+    lg = O["wk"].leg[1]                                          # the little pocket on his jeans, where the chain ends
+    for o in (box("pk", (0, -0.088, -0.080), (0.092, 0.016, 0.100), dn2, 0.005), box("pk", (0, -0.0975, -0.046), (0.080, 0.004, 0.006), sti, 0.0), cyl("pk", (-0.036, -0.098, -0.040), 0.007, 0.010, cop, 14, (PI / 2, 0, 0)), cyl("pk", (0.036, -0.098, -0.040), 0.007, 0.010, cop, 14, (PI / 2, 0, 0))):
+        o.parent = lg
     O["pw2"] = pocketwatch(0.26)
     O["ch2"] = [ring("ch", (0, 0, 0), 0.040, 0.012, gold, seg=16) for _ in range(22)]
     # ---- the watch moves to the wrist
@@ -159,12 +162,13 @@ def pose(st, O, t):
     if w == "obra":
         a, b = t - T_OLD, t - T_YEAR
         k = smooth((a - 0.9) / 0.7)
-        Y = O["wk"].set((0, 0.20, 0.03), 0.10, armL=(0.35, 0.15), armR=(lerp(0.15, 1.45, k), lerp(0.05, -0.18, k)), look=(-0.12 * k, -0.20 * k), mouth="none", brow=0.3, eyes=1.0, t=t, arrow=False)
+        Y = O["wk"].set((0, 0.20, 0.03), 0.10, armR=(0.30, 0.15), armL=(lerp(0.15, 1.45, k), lerp(0.05, -0.05, k)), look=(-0.12 * k, -0.20 * k), mouth="none", brow=0.3, eyes=1.0, t=t, arrow=False)
         h = Y.hand(0).translation
-        O["pw2"].set((h.x + 0.02, h.y - 0.16, h.z + 0.10), 0.62 + 0.03 * a, s=1.0 if k > 0.05 else 0.0)
-        hip = Y.at((-0.14, -0.10, 0.36))
-        chain(O["ch2"], (h.x + 0.02, h.y - 0.14, h.z + 0.40), (hip.x, hip.y - 0.02, hip.z), 18 if k > 0.05 else 0, 0.10)
-        return {"pts": {"w": (h.x + 0.70, -0.9, h.z + 0.20)}, "a": a, "b": b}
+        q = smooth((a - 1.12) / 0.45)                       # the watch comes out while the hand goes up; its chain runs to the little pocket of the jeans
+        O["pw2"].set((h.x, h.y - 0.03, h.z - 0.39 * q), 0.62 + 0.03 * a, s=max(q, 0.0) if q > 0.02 else 0.0)
+        pk = Y.M @ V((0.085, -0.108, 0.262))
+        chain(O["ch2"], (h.x + 0.02, h.y - 0.04, h.z - 0.03), tuple(pk), 22, 0.05)
+        return {"pts": {"w": (0.62, -0.5, 0.40)}, "a": a, "b": b}
     if w == "pulso":
         a = t - T_WRIST
         k = smooth((a - 1.0) / 0.7)
