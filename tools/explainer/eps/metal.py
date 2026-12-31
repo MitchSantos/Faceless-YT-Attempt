@@ -102,7 +102,7 @@ def build(st):
     O["sun"] = join("sun", [ball("u0", (0, 0, 0), 0.34, sun, 36), *[prism("u1", [(0.44, -0.07), (0.68, 0.0), (0.44, 0.07)], 0.06, sun, bevel=0.01, rot=(0, k * PI / 5, 0)) for k in range(10)]], (0.0, 1.1, 2.62))
     O["you3"] = Boneco(M, you=True, s=1.25)
     O["frd"] = Boneco(M, 3, 3, 3, 1, s=1.25, long_hair=True)
-    O["hs"] = heat(M, hot, 10)
+    O["hs"] = heat(M, hot, 12)
     return O
 
 
@@ -150,9 +150,9 @@ def pose(st, O, t):
         m = max(0.0, t - T_MELT)
         mel = (smooth(m / 3.8), 0.13 * smooth(m / 4.2))
         for i, x in enumerate((-0.74, 0.74)):
-            f = min(1.0, max(0.0, (a - 0.05 - 0.2 * i) / 0.35))
+            f = min(1.0, max(0.0, (a - 0.2 * i) / 0.42))
             s = 1 - 0.93 * mel[i]
-            z = 0.37 + 0.40 * s ** 1.15 + 1.4 * (1 - f * f)
+            z = 0.37 + 0.40 * s ** 1.15 + 3.3 * (1 - f * f)
             put(O["ice"][i], (x, -0.1, z), (0, 0, 0.3), (s, s, s ** 1.15))
             put(O["core"][i], (x, -0.1, z), (0, 0, 0.3), s * 0.95 if s > 0.2 else 0.0)
             p = smooth(mel[i] * 1.6)
@@ -173,11 +173,14 @@ def pose(st, O, t):
         up = abs(S(PI * min(1, q / 0.55))) * 0.55 if 0 <= q < 0.55 else 0.0
         ouch = 0 <= q < 1.2
         sit = dict(sit=True) if False else {}
-        O["you3"].set((-0.72, -0.36, 0.55 - 1.25 * 0.30 + 0.02 + up), 0.0, legs=(1.45, 1.45), armL=(0.6 if not ouch else 2.4, 0.3 if not ouch else 0.6 + 0.2 * S(t * 25)), armR=(0.6 if not ouch else 2.4, 0.3 if not ouch else 0.6 - 0.2 * S(t * 25)), mouth="o" if ouch else "flat", brow=1.0 if ouch else 0.0, look=(0.0, 0.1) if ouch else (0.7, 0.0), t=t, arrow=False, **sit)
+        O["you3"].set((-0.72, -0.36, 0.55 - 1.25 * 0.30 + 0.02 + up), 0.0, legs=(1.45, 1.45), armL=(1.0 if not ouch else 2.4, 0.02 if not ouch else 0.6 + 0.2 * S(t * 25)), armR=(1.0 if not ouch else 2.4, 0.02 if not ouch else 0.6 - 0.2 * S(t * 25)), mouth="o" if ouch else "flat", brow=1.0 if ouch else 0.0, look=(0.0, 0.1) if ouch else (0.7, 0.0), t=t, arrow=False, **sit)
         O["frd"].set((0.76, -0.36, 0.55 - 1.25 * 0.30 + 0.02), 0.0, legs=(1.45, 1.45), armL=(0.5, 0.2), armR=(0.5, 0.2), mouth="laugh" if ouch else "smile", look=(-0.6, 0.0), t=t)
         for i, o in enumerate(O["hs"]):
-            u = (a * 0.9 + i / 10) % 1.0
-            put(o, (-1.22 + 0.112 * i, -0.62, 0.52 + 0.55 * u), (0, 0.2 * S(t * 9 + i), 0), 0.95 * min(1.0, 6 * u, 5 * (1 - u)) * (a > 0.6))
+            # along the seat and the two slats of the back, from both ends towards you
+            side, row = (-1 if i % 2 else 1), i // 2 % 3
+            u = (a * 0.8 + (i // 6) * 0.5 + row * 0.17 + (0.08 if side > 0 else 0.0)) % 1.0
+            y, zz = ((-0.33, 0.645), (0.06, 0.82), (0.06, 1.03))[row]
+            put(o, (-0.72 + side * lerp(0.57, 0.20, u), y, zz + 0.03 * abs(S(t * 11 + i))), (0, 0.2 * S(t * 9 + i), 0), 0.86 * min(1.0, 6 * u, 5 * (1 - u)) * ramp(a, 0.6, 0.9))
         return {"pts": {"a": (-0.72, -0.8, 0.30), "b": (0.76, -0.8, 0.30)}, "a": a}
     return {}
 

@@ -1,1 +1,1 @@
-{"script": "eps/metal", "overlay": "eps/metal", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_93_metal.mp4", "rev": 3}
+{"script": "eps/metal", "overlay": "eps/metal", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_93_metal_v2.mp4", "rev": 4, "only": ["496-513", "688-741", "742-795", "796-849", "850-903", "904-957", "958-1008"], "from_run": "52973318798"}
