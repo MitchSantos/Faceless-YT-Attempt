@@ -12,6 +12,7 @@ People (Boneco) look like the ones of the earlier episodes, but they have joints
 """
 from __future__ import annotations
 
+import json
 import math
 import random
 import re
@@ -238,13 +239,18 @@ def tint(name, emission=0.0, clay=True):
 
 
 # ---- people ------------------------------------------------------------------------------------------------------
+SOFT = 7          # pictures an arm takes for a move that the script makes from one picture to the next (0.3 s)
+STEPS = Path(__file__).resolve().parent / "eps" / "steps.json"          # those moves, found by steps.py: {title: [[person, what, which, picture, how far], ...]}
+
+
 class Boneco:
     """A cube person with joints, about 1.1 tall. face 0 looks at us (-Y), PI/2 to the right (+X)."""
     n = 0
+    now, steps = 0, {}
 
     def __init__(self, M, shirt="accent", skin=1, hair=0, pants=0, you=False, s=1.0, cap=None, long_hair=False):
         Boneco.n += 1
-        self.k, self.you, self.seed = s, you, Boneco.n * 1.37
+        self.k, self.you, self.seed, self.no = s, you, Boneco.n * 1.37, Boneco.n
         get = lambda q, i: M[q][i] if isinstance(i, int) else i    # noqa: E731
         shirt = M["accent"] if shirt == "accent" else get("shirt", shirt)
         skin, hair, pants = get("skin", skin), get("hair", hair), get("pants", pants)
@@ -305,6 +311,14 @@ class Boneco:
             show(self.root, False)
             return self
         show(self.root, True)
+        q = {}
+        for what, which, f, d in Boneco.steps.get(self.no, ()):
+            if f <= Boneco.now < f + SOFT:
+                q[what, which] = q.get((what, which), 0.0) - d * (1 - smooth((Boneco.now - f + 1) / (SOFT + 1)))
+        if q:
+            g = lambda n, v: tuple(c + q.get((n, i), 0.0) for i, c in enumerate(v))          # noqa: E731
+            armL, armR, look, legs = g("armL", armL), g("armR", armR), g("look", look), g("legs", legs)
+            face, lean, side, tilt, hop, roll, pitch = (v + q.get((n, 0), 0.0) for n, v in (("face", face), ("lean", lean), ("side", side), ("tilt", tilt), ("hop", hop), ("roll", roll), ("pitch", pitch)))
         z = hop
         l0, l1 = legs
         a0, a1 = list(armL), list(armR)
@@ -391,6 +405,9 @@ def crowd(M, n, seed=1, **kw):
 class Stage:
     def __init__(self, ep):
         self.ep = ep
+        Boneco.steps = {}
+        for no, what, which, f, d in (json.loads(STEPS.read_text(encoding="utf-8")) if STEPS.exists() else {}).get(" ".join(ep["title"]), []):
+            Boneco.steps.setdefault(no, []).append((what, which, f, d))
         self.sc, self.M = kit.start(ep.get("style", "B"))
         self.sets, self.cur = {}, None
         self.seen = set(bpy.data.objects)
@@ -457,6 +474,7 @@ class Stage:
 
     def frame(self, t):
         name, tgt, hf, az, el, t0 = self.shot(t)
+        Boneco.now = round(t * FPS)
         S = self.sets[name]
         x = V((S["x"], 0, 0))
         for n, q in self.sets.items():
