@@ -109,6 +109,9 @@ def build(st):
     # ---- the makers join: all the same
     st.set("fabrica", 5.8, 4.6, (0.66, 0.54, 0.46), (0.88, 0.66, 0.42))
     O["tw"] = [typewriter("tw%d" % i, c, M) for i, c in enumerate(((0.22, 0.24, 0.28), (0.62, 0.22, 0.20), (0.20, 0.42, 0.40), (0.26, 0.34, 0.56), (0.48, 0.34, 0.22)))]
+    shelf = mat("degrau", (0.50, 0.34, 0.22), 0.5)                       # two wooden steps for the machines at the back
+    box("dg1", (0, 0.13, 0.29), (2.90, 1.00, 0.52), shelf, 0.03)
+    box("dg2", (0, 1.13, 0.765), (2.90, 1.00, 1.47), shelf, 0.03)
     O["wd"] = [text("QWERTY", (0, 0, 0), 0.15, M["eye"]) for _ in O["tw"]]
     # ---- now
     st.set("agora", 5.8, 4.6, (0.66, 0.54, 0.46), (0.40, 0.60, 0.64))
@@ -170,16 +173,16 @@ def pose(st, O, t):
         a = t - T_ONE
         c = a % 2.9
         # T goes up; H starts too early and they meet
-        up = {3: smooth(c / 0.42) * (1 - smooth((c - 2.3) / 0.45)), 4: smooth((c - 0.12) / 0.42) * (1 - smooth((c - 2.35) / 0.45))}
+        up = {3: smooth(c / 0.42) * (1 - smooth((c - 2.3) / 0.45)), 4: smooth((c - 0.12) / 0.42) * (1 - smooth((c - 2.18) / 0.45))}
         jam = 0.45 < c < 2.3
         for i, (g, u) in enumerate(O["arm"]):
             f = up.get(i, 0.0)
-            lim = 0.80 if i in up else 0.0
+            lim = {3: 0.80, 4: 0.66}.get(i, 0.0)          # H stops in front of T, half over it: they touch, they never share a place
             f = min(f, lim) if lim else 0.0
             sh = 0.012 * S(t * 60 + i) if jam and i in up else 0.0
             fan = u * 0.95 * (1 - f)
             g.location = (0.95 * u * (1 - 0.0) * 0.9, lerp(-0.42, 0.10, 0.0), 0.98)
-            g.matrix_basis = T((0.86 * u, -0.05, 0.98)) @ R(fan - 0.52 * f * u * 4 * 0.55 * (1 if i in up else 0) + sh, 4, "Y") @ R(lerp(1.12, 0.05, f), 4, "X")
+            g.matrix_basis = T((0.86 * u, -0.05, 0.98)) @ R(fan - 0.70 * f * u * 4 * 0.55 * (1 if i in up else 0) + sh, 4, "Y") @ R(lerp(1.12, 0.05, f), 4, "X")
             show(g, True)
         for i, o in enumerate(O["bang"]):
             e = (c - 0.45) / 0.5
@@ -215,7 +218,7 @@ def pose(st, O, t):
         return {"pts": {"a": (-0.98, -0.5, 1.86), "b": (0.98, -0.5, 1.86)}, "sh": sh}
     if w == "fabrica":
         a = t - T_STD
-        pos = ((0.0, -0.75, 0.03, 1.25), (-0.80, 0.15, 0.55, 1.05), (0.80, 0.15, 0.55, 1.05), (-0.78, 0.85, 1.50, 1.0), (0.78, 0.85, 1.50, 1.0))
+        pos = ((0.0, -0.75, 0.03, 1.25), (-0.80, 0.15, 0.55, 1.05), (0.80, 0.15, 0.55, 1.05), (-0.78, 1.10, 1.50, 1.0), (0.78, 1.10, 1.50, 1.0))
         for i, (o, wd, (x, y, z, s)) in enumerate(zip(O["tw"], O["wd"], pos)):
             k = pop(a, 0.10 + 0.28 * i, 0.35)
             hop = 0.05 * abs(S(t * 5 + i))

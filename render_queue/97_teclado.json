@@ -1,1 +1,1 @@
-{"script": "eps/teclado", "overlay": "eps/teclado", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_97_teclado.mp4", "rev": 2}
+{"script": "eps/teclado", "overlay": "eps/teclado", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_97_teclado_v2.mp4", "rev": 3, "only": ["299-318", "319-338", "339-358", "359-378", "379-398", "399-418", "419-437", "654-671", "672-689", "690-707", "708-725", "726-743", "744-761", "762-778"], "from_run": "53024544118"}
