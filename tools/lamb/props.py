@@ -325,13 +325,14 @@ def p_manger(m, rng, W, kit, n):
     return o
 
 
-def p_baby(m, rng, W, kit, n):
-    """Baby Jesus, swaddled and propped up on the hay, looking out (-Y); origin under him."""
+def p_baby(m, rng, W, kit, n, asleep=False):
+    """Baby Jesus, swaddled and propped up on the hay, looking out (-Y); origin under him. asleep=True: eyes closed."""
+    eye = dict(scale=(1.45, 0.6, 0.32)) if asleep else {}
     return [W.ball((0, 0.03, 0.08), 0.075, m["swaddle"], scale=(0.95, 0.85, 1.25), rot=(0.5, 0, 0), name=n + "_wrap"),
             W.ball((0, 0.0, 0.175), 0.055, m["babyskin"], name=n + "_head"),
             W.ball((0, 0.025, 0.19), 0.062, m["swaddle"], scale=(1.1, 0.9, 1.05), name=n + "_hood"),
-            W.ball((-0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, name=n + "_eye"),
-            W.ball((0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, name=n + "_eye"),
+            W.ball((-0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, **eye, name=n + "_eye"),
+            W.ball((0.019, -0.05, 0.18), 0.009, m["pupil"], seg=12, **eye, name=n + "_eye"),
             W.ball((0, -0.054, 0.163), 0.007, m["babyskin"], seg=10, name=n + "_nose")]
 
 
