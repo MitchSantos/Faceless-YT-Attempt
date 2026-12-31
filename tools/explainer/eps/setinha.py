@@ -121,7 +121,8 @@ def pose(st, O, t):
             O["car"].matrix_basis = T((0.0, 0.70, 0)) @ R(-PI / 2 + 0.25, 4, "Z")
         g = t - T_GUESS
         O["you"].set((-0.98, -0.95, 0.03), 0.0 if ok or g > 0 else 0.45, armL=(1.9, 0.6) if 1.6 < t < T_GUESS else (0.1, 0.1), armR=(1.9, 0.6) if 1.6 < t < T_GUESS else (0.1, 0.1), look=(0.35 * S(t * 1.8) if g > 0 and not ok else 0.2, 0.0), mouth="smile" if ok else "o" if 1.6 < t < 3.4 else "flat", brow=0.0 if ok else 0.8, t=t, arrow=True, hop=0.06 * abs(S(t * 6)) if ok and y < 1.4 else 0.0)
-        f = O["fr"].set((0.66, -1.00, 0.03), -0.35, armR=(0.1, 0.05), armL=(1.25 + 0.05 * S(t * 3), 0.05), look=(-0.35, 0.05), mouth="laugh" if ok else "smile", t=t + 1, arrow=False)
+        fx = 0.0 if ok else 1 - smooth((t - 0.45) / 0.75)                 # he walks in once the car has gone past
+        f = O["fr"].set((0.66 + 0.75 * fx, -1.00, 0.03), lerp(-0.35, -1.2, min(1.0, 4 * fx * (1 - fx))), walk=t * 1.9 if 0.01 < fx < 0.99 else None, armR=(0.1, 0.05), armL=(1.25 + 0.05 * S(t * 3), 0.05), look=(-0.35, 0.05), mouth="laugh" if ok else "smile", t=t + 1, arrow=False)
         h = f.hand(0)
         p = h.translation
         O["noz"].matrix_basis = T(p) @ R(-0.35, 4, "Z")

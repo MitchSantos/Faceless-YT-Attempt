@@ -45,7 +45,7 @@ class Bike:
         x = 0.52 - 0.35
         e = whl(0)
         e.parent, e.location = self.fr, (x, 0, r - 0.90)
-        for o in (tube("fk", [(-0.015, 0, 0.06), (x, 0, r - 0.90)], 0.028, f), tube("st", [(-0.015, 0, 0.06), (-0.05, 0, 0.17)], 0.024, hub), tube("hbr", [(-0.18, -0.26, 0.18), (-0.06, -0.24, 0.20), (-0.04, 0, 0.18), (-0.06, 0.24, 0.20), (-0.18, 0.26, 0.18)], 0.024, M["dark"])):
+        for o in (tube("fk", [(-0.015, 0, 0.06), (x, 0, r - 0.90)], 0.028, f), tube("st", [(-0.015, 0, 0.06), (-0.05, 0, 0.17)], 0.024, hub), tube("hbr", [(-0.31, -0.25, 0.15), (-0.17, -0.26, 0.19), (-0.06, -0.22, 0.20), (-0.04, 0, 0.18), (-0.06, 0.22, 0.20), (-0.17, 0.26, 0.19), (-0.31, 0.25, 0.15)], 0.024, M["dark"])):
             o.parent = self.fr
 
     def set(self, loc, yaw=0.0, lean=0.0, steer=0.0, roll=0.0, s=1.0):
@@ -138,7 +138,7 @@ def pose(st, O, t):
         if y > 0:                                               # you ride it
             pd = d / 0.55
             M_ = O["bk"].root.matrix_basis
-            O["you"].set(tuple(M_ @ V((-0.27, 0, 0.70))), PI / 2 - 0.35 * 0, armL=(1.15, 0.12), armR=(1.15, 0.12), legs=(0.75 + 0.45 * S(pd), 0.75 - 0.45 * S(pd)), lean=0.12, look=(-0.75, 0.0), mouth="laugh", t=t, arrow=True)
+            O["you"].set(tuple(M_ @ V((-0.26, 0, 0.80))), PI / 2, armL=(1.32, 0.38), armR=(1.32, 0.38), legs=(0.75 + 0.45 * S(pd), 0.75 - 0.45 * S(pd)), lean=0.58, look=(-0.75, 0.40), mouth="laugh", t=t, arrow=True)
         elif run:
             O["you"].set((-0.98, 0.55, 0.05), 0.35, armL=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), armR=(2.2, 0.4) if a > 1.8 else (0.2, 0.1), mouth="o" if a > 1.6 else "flat", brow=0.8, look=(0.2, -0.2), t=t, arrow=True)
         else:

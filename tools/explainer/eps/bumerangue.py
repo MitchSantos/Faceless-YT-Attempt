@@ -93,7 +93,8 @@ def build(st):
 def loopway(u):
     """The round trip over the field: out to the right, round the back, home. u 0..1"""
     a = 2 * PI * u
-    return V((-1.05 + 1.25 * math.sin(a * 0.5) ** 2 * 1.75 + 0.10 * math.sin(a), 0.35 - 0.855 * math.cos(a), 1.25 + 1.05 * math.sin(PI * u)))
+    w = math.cos(PI * u) ** 4                                    # both ends lie in front of the hand, clear of the head
+    return V((-1.05 + 1.25 * math.sin(a * 0.5) ** 2 * 1.75 + 0.10 * math.sin(a) + 0.65 * w, 0.35 - 0.855 * math.cos(a) - 0.45 * w, 1.25 + 1.05 * math.sin(PI * u) - 0.25 * w))
 
 
 def pose(st, O, t):
@@ -145,7 +146,7 @@ def pose(st, O, t):
         fl = min(1.0, u / 0.8)
         air = u < 0.8 and a > 0.4
         an = 2 * PI * fl
-        P = V((-0.55 + 0.95 * (1 - C(an)) * 0.75, -0.75 + 0.62 * S(an), 1.62 + 0.30 * S(PI * fl)))
+        P = V((-0.20 + 0.75 * (1 - C(an)) * 0.75, -0.75 + 0.62 * S(an), 1.62 + 0.30 * S(PI * fl)))
         rl = 0.10 * S(t * 0.8)
         B = O["as"].set((-0.85, -0.20, 0.62 + 0.06 * S(t * 1.2)), 0.55, roll=0.18 + rl, legs=(0.5, 0.2), armL=(0.6, 0.7), armR=(1.6 + 0.9 * (1 - min(1, u * 8)) if air else 1.7, 0.1), look=(0.35 * S(an + 0.6), 0.05), mouth="laugh" if fl > 0.7 else "smile", brow=0.6, t=t)
         h = B.hand(1).translation + V((0.08, -0.12, 0.05))
