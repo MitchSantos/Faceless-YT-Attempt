@@ -1,1 +1,1 @@
-{"script": "eps/planta", "overlay": "eps/planta", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_81_planta.mp4", "rev": 2}
+{"script": "eps/planta", "overlay": "eps/planta", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_81_planta_v2.mp4", "rev": 3, "only": ["370-395", "396-421", "422-447", "606-631", "632-657", "658-683", "684-709", "710-735", "736-749"], "from_run": "52830936320"}

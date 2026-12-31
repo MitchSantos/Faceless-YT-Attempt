@@ -209,7 +209,7 @@ def pose(st, O, t):
             p = b1.lerp(b2, smooth((a - S1 - 0.6) / (S2 - S1 - 0.65)))
         if shut > 0:
             p = p.lerp(mid, shut)
-        O["fly2"].set(p, yaw=0.95 if a < S1 + 0.6 else 1.25, s=1.0 - 0.25 * shut, t=t, fly=a < 1.5)
+        O["fly2"].set(p, yaw=0.95 if a < S1 + 0.6 else 1.25 * (1 - shut), s=1.0 - 0.62 * shut, t=t, fly=a < 1.5)   # shut in: small and lengthwise, no wing through the lobe
         return {"pts": {"one": tuple(q1 + V((-0.45, -0.2, 0.72))), "two": tuple(q4 + V((-0.02, -0.2, 0.80)))}, "n": (a > S1) + (a > S2), "a": a}
     if w == "vaso3":
         a = t - T_POR
@@ -241,11 +241,12 @@ def pose(st, O, t):
         O["tr4"].set(TC, 0.02 + 0.06 * abs(wob), TILT, rz=0.05 * wob, t=t)
         for k, o in enumerate(O["sig"]):
             t0 = -1 if k < 2 else 0.8 + 0.75 * (k - 2)
-            put(o, (-0.72 + 0.36 * k, -0.7, 3.22 + 0.03 * S(t * 4 + k)), s=1.8 * pop(a, t0, 0.3))
+            put(o, (-0.72 + 0.36 * k, -0.7, 3.35 + 0.03 * S(t * 4 + k)), s=1.8 * pop(a, t0, 0.3))
         ju = smooth((a - 3.3) / 0.4)
         for i, o in enumerate(O["juice"]):
             u = (a * 0.7 + i / 10) % 1.0
-            put(o, (-0.07 + 0.016 * i, -0.86, 2.0 - 0.95 * u * u), s=ju * min(1, 8 * u, 5 * (1 - u)) * 1.1)
+            z = 2.15 - 1.05 * u * u                              # down the seam, on the outside, and off its lowest edge
+            put(o, (-0.05 + 0.011 * i, 0.05 - math.sqrt(1.12 - (z - 1.62) ** 2) - 0.10, z), s=ju * min(1, 8 * u, 5 * (1 - u)) * 1.1)
         return {"pts": {}, "n": n, "a": a}
     if w == "vaso5":
         a = t - T_FIM
