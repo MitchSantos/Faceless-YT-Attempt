@@ -142,7 +142,8 @@ def pose(st, O, t):
     if w == "morde":
         a = t - T_BITE
         out = smooth((a - 2.2) / 0.35)
-        Y = O["you4"].set((0.10, 0.1, 0.03), 0.0, armR=(lerp(2.02, 1.15, out), lerp(-0.42, 0.25, out)), armL=(0.2, 0.15), mouth="o" if a < 2.4 else "smile", look=(-0.10 * (a < 2.2), 0.0), gaze=(-0.8 * (1.1 < a < 2.4), 0.0), eyes=1.0 if a < 1.1 else 1.2 if a < 2.4 else 1.0, brow=float(1.1 < a < 2.6), t=t, hop=0.05 * S(PI * min(1, max(0, (a - 1.1) / 0.25))), arrow=False)
+        wag = min(1.0, max(0.0, (a - 2.8) / 0.4)) * S((a - 2.8) * 4.5)      # he shows the cap and keeps moving
+        Y = O["you4"].set((0.10, 0.1, 0.03), 0.0, armR=(lerp(2.02, 1.15, out) + 0.16 * wag, lerp(-0.42, 0.25, out)), armL=(0.2, 0.15 + 0.10 * max(0.0, wag)), mouth="o" if a < 2.4 else "smile", look=(-0.10 * (a < 2.2), 0.07 * wag), gaze=(-0.8 * (1.1 < a < 2.4), 0.0), eyes=1.0 if a < 1.1 else 1.2 if a < 2.4 else 1.0, brow=float(1.1 < a < 2.6), t=t, hop=0.05 * S(PI * min(1, max(0, (a - 1.1) / 0.25))), arrow=False)
         m0 = Y.at((0.0, -0.215, 0.075))
         h = Y.hand(1, (0, 0, -0.40)).translation
         p = m0.lerp(V((h.x, h.y - 0.05, h.z)), out)
