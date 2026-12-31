@@ -91,7 +91,7 @@ def build(st):
     # ---- the name
     st.set("nome", 5.8, 4.6, (0.52, 0.40, 0.30), (0.40, 0.56, 0.62))
     O["you3"] = Boneco(M, you=True, s=1.45)
-    um = [lathe("u0", [(0.001, 0.42), (0.30, 0.38), (0.62, 0.22), (0.84, 0.0), (0.80, 0.0), (0.58, 0.18), (0.001, 0.36)], mat("umb", (0.94, 0.34, 0.28)), seg=8), tube("u1", [(0, 0, 0.42), (0, 0, -0.95)], 0.022, M["dark"])]
+    um = [lathe("u0", [(0.001, 0.42), (0.30, 0.38), (0.62, 0.22), (0.84, 0.0), (0.80, 0.0), (0.58, 0.18), (0.001, 0.36)], mat("umb", (0.94, 0.34, 0.28)), seg=8), tube("u1", [(0, 0, 0.42), (0, 0, -1.16)], 0.022, M["dark"])]
     O["umb"] = join("umb", um)
     O["rain"] = [(q, r.uniform(-2.0, 2.0), r.uniform(-1.4, 1.2), r.random()) for q in many(ball("rn", (0, 0, 0), 0.026, wat, 8), 70)]
     for _ in range(9):
@@ -105,8 +105,8 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "terra":
         sn = 0.5 + 0.5 * S(t * 5.2)
-        on = t > 1.5
-        O["you"].set((0.0, 0.15, 0.03), 0.0, look=(0.18 * S(t * 1.4), 0.22 if on else -0.1), lean=-0.05 * sn * on, squash=1 + 0.035 * sn * on, eyes=0.1 if on and t < 3.8 else 1.1, mouth="smile", brow=float(on), t=None if on else t, armL=(0.2, 0.25), armR=(0.2, 0.25))
+        on = ramp(t, 1.30, 1.75)
+        O["you"].set((0.0, 0.15, 0.03), 0.0, look=(0.18 * S(t * 1.4), lerp(-0.1, 0.22, on)), lean=-0.05 * sn * on, squash=1 + 0.035 * sn * on, eyes=1.1 - 1.0 * ramp(t, 1.42, 1.62) + 1.0 * ramp(t, 3.75, 3.92), mouth="smile", brow=on, armL=(0.2, 0.25), armR=(0.2, 0.25))
         for i, (o, x, y, ph) in enumerate(O["dr"]):
             t0 = -0.40 + 0.26 * i
             u = (t - t0) / 0.45
@@ -183,14 +183,16 @@ def pose(st, O, t):
     if w == "nome":
         a = t - T_NAME
         ask = t > T_ASK
-        Y = O["you3"].set((0, -0.1, 0.03), 0.18 * S(t * 1.5), armR=(1.45, 0.0), armL=(0.2, 0.2) if not ask else (1.6, 0.5), look=(0.15 * S(t), 0.12), mouth="laugh" if not ask else "smile", t=t, hop=0.07 * abs(S(t * 4)) * (not ask), arrow=False)
+        Y = O["you3"].set((0, -0.1, 0.03), 0.18 * S(t * 1.5), armR=(1.45, 0.40), armL=(0.2, 0.2) if not ask else (1.6, 0.5), look=(0.15 * S(t), 0.12), mouth="laugh" if not ask else "smile", t=t, hop=0.07 * abs(S(t * 4)) * (not ask), arrow=False)
         h = Y.hand(1, (0, 0, -0.34)).translation
-        put(O["umb"], (h.x - 0.10, h.y + 0.05, h.z + 0.92), (0.05 * S(t * 2), -0.10, t * 0.4), 1.02)
+        tip = R(-0.20 + 0.03 * S(t * 2), 3, "Y") @ R(-0.10, 3, "X")          # leans over the head; the fist holds the end of the stick
+        c = h + tip @ V((0, 0, 1.05))
+        put(O["umb"], c, (tip @ R(t * 0.4, 3, "Z")).to_euler(), 1.02)
         for o, x, y, ph in O["rain"]:
             u = (t * 1.5 + ph) % 1.0
             z = lerp(4.6, 0.05, u)
-            rr = ((x - h.x + 0.10) ** 2 + (y - h.y - 0.05) ** 2) / 0.92 ** 2            # under the umbrella (or in its cloth)
-            und = rr < 1 and z < h.z + 1.02 + 0.44 * math.sqrt(1 - rr)
+            rr = ((x - c.x) ** 2 + (y - c.y) ** 2) / 0.92 ** 2            # under the umbrella (or in its cloth)
+            und = rr < 1 and z < c.z + 0.12 + 0.44 * math.sqrt(1 - rr)
             put(o, (x, y, z), None, (1, 1, 3.2) if not und else 0.0)
         for i, o in enumerate(O["wi3"]):
             curl(o, (-1.5 + 0.5 * i, -0.75 + 0.2 * (i % 3), 0.08 + 0.35 * ((t * 0.4 + 0.3 * i) % 1.0)), t, i * 1.7, 1.0)

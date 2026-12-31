@@ -1,1 +1,1 @@
-{"script": "eps/chuva", "overlay": "eps/chuva", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_91_chuva.mp4", "rev": 2}
+{"script": "eps/chuva", "overlay": "eps/chuva", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_91_chuva_v2.mp4", "rev": 3, "only": ["1-33", "34-67", "68-101", "102-135", "673-705", "706-739", "740-772", "773-806", "807-840", "841-873", "874-907", "908-940", "941-974", "975-1008"], "from_run": "52948551731"}
