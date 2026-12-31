@@ -50,7 +50,7 @@ def build(st):
     e = join("end", [q, box("e1", (0, 1.50, -0.25), (0.42, 0.16, 1.1), blue, 0.04), box("e2", (0, 1.30, 0.13), (0.42, 0.55, 0.14), blue, 0.04)], (0, 0, 1.52))
     e.rotation_euler = (PI / 2, 0, 0)
     O["end"] = e
-    O["you2"] = Boneco(M, you=True, s=2.0)
+    O["you2"] = Boneco(M, you=True, s=1.87)
     # ---- a model of a windpipe: two clear tubes, two caps, two pinwheels
     st.set("tubo", 5.8, 4.6, (0.66, 0.62, 0.66), (0.30, 0.42, 0.60))
     O["cap"], O["wh"], O["air"], O["fan"] = [], [], [], []
@@ -93,7 +93,7 @@ def pose(st, O, t):
         no = t > T_NOT
         yaw = 0.42 * S((t - T_NOT) * 6.5) * (T_NOT < t < T_NOT + 2.0)
         O["end"].location.z = 1.62
-        O["you2"].set((0.04 * S(t * 1.6), 0.55, 1.62 - 0.85 * 2.0), 0.0, look=(yaw if no else 0.12 * S(t * 2.2), 0.0), mouth="flat" if no else "o", eyes=1.0, gaze=(0.0, 0.0) if no else (0.6 * S(t * 2.2), 0.0), t=t, arrow=False, brow=-0.5 if no else 0.6)
+        O["you2"].set((0.04 * S(t * 1.6), 0.55, 0.03), 0.0, look=(yaw if no else 0.12 * S(t * 2.2), 0.0), mouth="flat" if no else "o", eyes=1.0, gaze=(0.0, 0.0) if no else (0.6 * S(t * 2.2), 0.0), t=t, arrow=False, brow=-0.5 if no else 0.6)
         return {"pts": {}}
     if w == "tubo":
         a = t - T_TUBE

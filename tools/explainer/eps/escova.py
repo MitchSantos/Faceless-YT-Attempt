@@ -55,32 +55,24 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "escada":
         g, y = t - T_RAIL, t - T_ASK
-        sp = 0.42
-        for i, o in enumerate(O["st"]):
-            u = ((i + t * sp / RUN) % 9) - 4.0
-            x = u * RUN
-            put(o, (x, 0, 1.02 + x * RISE / RUN), None, 1.0)
-        i0 = 4.0 - ((t * sp / RUN) % 1.0)
-
-        def ride(k):                                              # the middle of a step that stays near place k, and the step after it
-            u = ((round(k - t * sp / RUN) + t * sp / RUN + 4.0) % 9) - 4.0
-            return u * RUN
-        f = (t * sp / RUN) % 1.0                                  # everybody rides, the camera rides along: the people stay, the steps slide up under them by one step at a time
-        x = -0.40 + (f - 0.5) * RUN
+        t0, sp = (0.0, 0.17) if g < 0 else (T_RAIL, 0.16) if y < 0 else (T_ASK, 0.12)      # every shot starts low on the escalator and rides up with the same two steps, the camera rides along
+        x = -2 * RUN + sp * (t - t0)
         x2 = x + 2 * RUN
-        cl = t < T_GUESS + 0.4
+        for i, o in enumerate(O["st"]):
+            u = ((i + (t - t0) * sp / RUN) % 9) - 4.0
+            put(o, (u * RUN, 0, 1.02 + u * RISE), None, max(1e-4, smooth((4.3 - u) / 0.5)))
         if g < 0:
             rub = 0.10 * S(t * 9)
-            O["you"].set((x, 0.24, 1.06 + x * RISE / RUN), 0.55, legs=(0.0, 0.55 + 0.25 * S(t * 9)), armL=(0.3, 0.3), armR=(0.3, 0.3), look=(-0.2, -0.45), lean=0.06, mouth="smile", t=t, arrow=True)
-            O["ot"].set((x2, 0.06, 1.06 + x2 * RISE / RUN), 0.35 if t < 2.0 else -0.7, armL=(0.1, 0.1), armR=(0.1, 0.1), look=(-0.2, -0.1), mouth="flat" if t < 2 else "o", t=t)
+            O["you"].set((x, 0.24, 1.041 + x * RISE / RUN), 0.55, legs=(0.0, 0.55 + 0.25 * S(t * 9)), armL=(0.3, 0.3), armR=(0.3, 0.3), look=(-0.2, -0.45), lean=0.06, mouth="smile", t=t, arrow=True)
+            O["ot"].set((x2, 0.06, 1.041 + x2 * RISE / RUN), 0.35 if t < 2.0 else -0.7, armL=(0.1, 0.1), armR=(0.1, 0.1), look=(-0.2, -0.1), mouth="flat" if t < 2 else "o", t=t)
         elif y < 0:
             k = smooth(g / 0.9)
-            O["you"].set((x, lerp(0.30, -0.06, k), 1.06 + x * RISE / RUN), 0.75, armL=(0.15, 0.1), armR=(0.15, 0.1), look=(0.1, 0.05), mouth="smile", eyes=1.0, t=t)
-            O["ot"].set((x2, -0.06, 1.06 + x2 * RISE / RUN), 0.85, armL=(0.1, 0.1), armR=(0.1, 0.1), mouth="smile", t=t)
+            O["you"].set((x, lerp(0.30, -0.06, k), 1.041 + x * RISE / RUN), 0.75, armL=(0.15, 0.1), armR=(0.15, 0.1), look=(0.1, 0.05), mouth="smile", eyes=1.0, t=t)
+            O["ot"].set((x2, -0.06, 1.041 + x2 * RISE / RUN), 0.85, armL=(0.1, 0.1), armR=(0.1, 0.1), mouth="smile", t=t)
         else:
-            O["you"].set((x, -0.02, 1.06 + x * RISE / RUN), 0.15, armL=(0.4, 0.5), armR=(2.5, 0.25 + 0.2 * S(t * 8)), look=(0, 0.05), mouth="laugh", t=t)
-            O["ot"].set((x2, -0.02, 1.06 + x2 * RISE / RUN), 0.25, armL=(0.1, 0.1), armR=(1.6, -0.2), look=(0.3, -0.1), mouth="smile", t=t)
-        return {"pts": {"b": (0.55, 0.45, 1.55), "y": (-0.9, -0.6, 0.62)}, "g": t - T_GUESS, "r": g, "y": y}
+            O["you"].set((x, -0.02, 1.041 + x * RISE / RUN), 0.15, armL=(0.4, 0.5), armR=(2.5, 0.25 + 0.2 * S(t * 8)), look=(0, 0.05), mouth="laugh", t=t)
+            O["ot"].set((x2, -0.02, 1.041 + x2 * RISE / RUN), 0.25, armL=(0.1, 0.1), armR=(1.6, -0.2), look=(0.3, -0.1), mouth="smile", t=t)
+        return {"pts": {"b": (x + 0.95, 0.45, 1.55 + (x + 0.40) * RISE / RUN), "y": (-0.9, -0.6, 0.62)}, "g": t - T_GUESS, "r": g, "y": y}
     if w == "perto":
         n, a, d, c = t - T_NO, t - T_GAP, t - T_DANG, t - T_TOUCH
         near = lerp(-0.30, 0.18, smooth(n / 0.8))
@@ -136,8 +128,8 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("PRA QUE SERVE ESSA ESCOVA", "NA ESCADA ROLANTE?"), counter=counter, fstop=3.4,
-    shots=[(0, "escada", (0.10, 0, 1.55), 4.6, -16, 13), (T_NO, "escada", (0.0, 0, 1.50), 4.0, -20, 14), (T_NO, "perto", (0.15, 0, 1.62), 4.0, -10, 13, "cut"), (T_GAP, "perto", (0.18, 0, 1.55), 3.8, -4, 12), (T_DANG, "perto", (0.25, 0, 1.50), 3.7, -6, 14), (T_RAIL, "perto", (0.20, 0, 1.55), 3.9, -12, 13),
-           (T_RAIL, "escada", (0.05, 0, 1.55), 4.7, -20, 13, "cut"), (T_ASK, "escada", (0.05, 0, 1.55), 4.3, -14, 12), (T_CARD - 0.1, "escada", (0.05, 0, 1.60), 4.2, -14, 11), (T_CARD + 1.2, "escada", (0, 0, 0.90), 7.6, -8, 9)],
+    shots=[(0, "escada", (-0.54, 0, 1.13), 4.6, -16, 13), (T_NO, "escada", (0.82, 0, 2.02), 4.1, -20, 14), (T_NO, "perto", (0.15, 0, 1.62), 4.0, -10, 13, "cut"), (T_GAP, "perto", (0.18, 0, 1.55), 3.8, -4, 12), (T_DANG, "perto", (0.25, 0, 1.50), 3.7, -6, 14), (T_RAIL, "perto", (0.20, 0, 1.55), 3.9, -12, 13),
+           (T_RAIL, "escada", (-0.54, 0, 1.13), 4.7, -20, 13, "cut"), (T_ASK, "escada", (0.80, 0, 2.01), 4.3, -15, 12), (T_ASK, "escada", (-0.54, 0, 1.13), 4.4, -6, 11, "cut"), (T_CARD - 0.1, "escada", (-0.02, 0, 1.47), 4.2, -10, 11), (T_CARD + 1.2, "escada", (0, 0, 0.90), 7.6, -8, 9)],
     caps=[(0.0, "ESSA ESCOVINHA AQUI DO LADO"), (2.0, "TODO MUNDO LIMPA O SAPATO NELA", GOLD, INK), (T_GUESS + 1.2, "SÓ QUE ELA NÃO É PRA ISSO"), (T_NO, "NÃO TEM GRAXA, NÃO TEM NADA"), (T_NO + 1.8, "TIRA A ESCOVA PRA VER", GOLD, INK), (T_GAP + 0.8, "O DEGRAU ANDA, A PAREDE NÃO"), (T_DANG, "SE O PÉ ENCOSTA NA PAREDE"), (T_DANG + 2.0, "CADARÇO E SAPATO PODEM ENTRAR", RED, CREAM), (T_TOUCH, "A ESCOVA ENCOSTA ANTES"), (T_TOUCH + 1.6, "E VOCÊ AFASTA O PÉ SEM PENSAR", GOLD, INK), (T_RAIL, "ELA NÃO LIMPA. ELA AVISA"), (T_RAIL + 2.0, "“CHEGA MAIS PRO MEIO!”", GOLD, INK), (T_YEL, "A LINHA AMARELA DIZ O MESMO"), (T_YEL + 2.0, "E CADARÇO SEMPRE AMARRADO", RED, CREAM), (T_ASK, "VOCÊ JÁ LIMPOU O SAPATO NELA?"), (T_ASK + 2.0, "PODE CONFESSAR NOS COMENTÁRIOS")],
     tags=[(0.5, T_GUESS + 1.0, "b", "ESCOVA", RED, CREAM, 0, 34), (T_GAP + 1.4, T_DANG + 1.8, "g", "O VÃO", RED, CREAM, 0, 36), (T_TOUCH + 0.5, T_RAIL, "b", "OPA!", GOLD, INK, 0, 38)],
     card=(T_CARD, [(RED, "TEM UM VÃO AO LADO", "o degrau anda, a parede não"), (GOLD, "A ESCOVA TE CUTUCA", "e você afasta o pé"), (TEAL, "É SEGURANÇA", "não é pra limpar o sapato")], "PRÓXIMO: POR QUE O INSETO RODA NA LÂMPADA?"),
