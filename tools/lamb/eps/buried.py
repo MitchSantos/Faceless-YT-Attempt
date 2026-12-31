@@ -45,7 +45,7 @@ def heap(x, y, n=5):
 
 def dig(m, x=HX, y=HY):
     """One spadeful at time m; the digger stands left of the hole."""
-    return [(m, "hc", dict(armL=(-0.45, 0.02), armR=(-0.40, -0.12), lean=-0.22), 0.18), (f"{m}+0.26", "hc", dict(armL=(-1.25, 0.10), armR=(-1.05, -0.10), lean=0.0), 0.20), (f"{m}+0.28", "clods", dict(vis=1.0, hold=None, x=x, y=y, z=0.14), 0.04), (f"{m}+0.32", "clods", dict(x=x + 0.26, z=0.46), 0.13), (f"{m}+0.46", "clods", dict(x=x + 0.52, y=y + 0.14, z=0.12), 0.12), (f"{m}+0.60", "clods", dict(vis=0.0), 0.04)]
+    return [(m, "hc", dict(armL=(-0.45, 0.02), armR=(-0.40, -0.12), lean=-0.22), 0.18), (f"{m}+0.26", "hc", dict(armL=(-1.25, 0.10), armR=(-1.05, -0.10), lean=0.0), 0.20), (f"{m}+0.28", "clods", dict(vis=1.0, hold=None, x=x, y=y, z=0.14), 0.04), (f"{m}+0.32", "clods", dict(x=x + 0.26, z=0.46), 0.13), (f"{m}+0.46", "clods", dict(x=x + 0.52, y=y + 0.14, z=0.0), 0.12), (f"{m}+0.58", "clods", dict(z=-0.22), 0.10), (f"{m}+0.69", "clods", dict(vis=0.0), 0.04)]
 
 
 def digger(t, **ch):
