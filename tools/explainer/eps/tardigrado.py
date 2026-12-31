@@ -138,7 +138,7 @@ def build(st):
     ms = moss(110, r, 0.72, 0.46, mat("moss", (0.40, 0.62, 0.22), 0.6), mat("mossd", (0.24, 0.42, 0.16), 0.7))
     ms.location = (0.66, -0.05, 0.64)
     O["you"] = Boneco(M, you=True, s=1.5)
-    O["lup"] = join("lup", [ring("l0", (0, 0, 0), 0.46, 0.045, M["dark"], (PI / 2, 0, 0)), tube("l1", [(-0.30, 0, -0.34), (-0.62, 0, -0.74)], 0.055, mat("handle", (0.70, 0.34, 0.22), 0.4)), cyl("l2", (0, 0.06, 0), 0.44, 0.02, mat("lens", (0.74, 0.88, 0.90), 0.3), 48, (PI / 2, 0, 0))])
+    O["lup"] = join("lup", [ring("l0", (0, 0, 0), 0.46, 0.045, M["dark"], (PI / 2, 0, 0)), tube("l1", [(-0.30, 0, -0.34), (-0.66, 0, -0.79)], 0.042, mat("handle", (0.70, 0.34, 0.22), 0.4)), cyl("l2", (0, 0.06, 0), 0.44, 0.02, mat("lens", (0.74, 0.88, 0.90), 0.3), 48, (PI / 2, 0, 0))])
     O["t7"] = Tardi(M)
     return O
 
@@ -217,8 +217,8 @@ def pose(st, O, t):
     if w == "fim":
         a = t - T_END
         k = smooth((a - 0.4) / 0.6)
-        O["you"].set((-0.78, -0.25, 0.03), 0.55, armR=(1.62, 0.0), armL=(0.3, 0.2), look=(0.15, -0.02), mouth="o" if a < 2.4 else "laugh", brow=1.0, hop=0.05 * abs(S(t * 5)) * (a > 2.4), t=t)
-        c = V((0.45, -0.80, 1.42 + 0.02 * S(t * 2)))
+        Y = O["you"].set((-0.74, -0.50, 0.03), 0.55, armR=(1.27 + 0.03 * S(t * 2), 0.0), armL=(0.3, 0.2), look=(0.15, -0.02), mouth="o" if a < 2.4 else "laugh", brow=1.0, hop=0.05 * abs(S(t * 5)) * (a > 2.4), t=t)
+        c = V(Y.hand(1).translation) + 1.12 * V((0.53, 0, 0.6275))      # the handle lies in the hand
         put(O["lup"], c, None, 1.12)
         O["t7"].set((c.x + 0.10 - 0.05 * S(t), c.y - 0.10, c.z - 0.24), (0, 0, 0.15), 0.44 * k, walk=t * 0.9, t=t, look=(0.2 * S(t * 2), 0))
         return {"pts": {"m": (0.66, -0.9, 0.42)}, "a": a}
