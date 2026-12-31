@@ -132,7 +132,7 @@ def pose(st, O, t):
         b = a % n
         P = O["you2"].set((-0.42, -0.2, 0.03), 0.62, look=(0.1, 0.0), mouth="o" if 0.25 < b < 0.95 else "smile", squash=1 + 0.02 * S(t * 3.7), t=t, arrow=False, armL=(0.5, 0.1), armR=(0.5, 0.1))
         h = V(P.top())
-        O["scarf"].matrix_basis = P.M @ T((0, 0, 0.66)) @ cena.Matrix.Scale(1.0, 4) if hasattr(P, "M") else T((0, 0, -9))
+        O["scarf"].matrix_basis = P.M @ T((0, 0, 0.600)) @ cena.Matrix.Diagonal((1.0, 1.0, 0.85, 1)) if hasattr(P, "M") else T((0, 0, -9))
         m = V((-0.42, -0.2, 0.03)) + V((0.30, -0.42, 1.36))
         for i, o in enumerate(O["br"]):
             u = b - 0.30 - 0.022 * i
