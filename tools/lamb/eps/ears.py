@@ -107,7 +107,7 @@ EP = dict(
         # the first word he ever heard
         *place("b6-0.10", "aside", "man", "jes"), *aside("b6-0.10"), *who("b6-0.10", "man", -0.34, 0.0, 0.85, arms=(-2.3, -0.10)), *who("b6-0.10", "jes", 0.38, 0.0, -0.85, joy=0.5), ("m:first+0.1", "man", dict(arms=(-1.3, 0.35), joy=0.6), 0.4),
         # he could hear! and he could talk!
-        *place("b7-0.10", "town", "man", things=NOTES), *town("b7-0.10"), *who("b7-0.10", "man", 0.0, 0.0, 0.0, s=1.0, joy=1.0, arms=(-2.4, 0.5)), *dance("b7-0.10", 3.3), *hop("b7+0.1", "man", 5, 0.08, 0.15),
+        *place("b7-0.10", "town", "man", things=NOTES), *town("b7-0.10"), *who("b7-0.10", "man", 0.0, 0.0, 0.0, s=1.0, joy=1.0, arms=(-2.4, 0.5)), *dance("b7-0.10", 3.3, z=1.60), *hop("b7+0.1", "man", 5, 0.08, 0.15),
         *place("m:under-0.12", "town", "man", "f1", "w1", "m1"), *town("m:under-0.12"), *who("m:under-0.12", "man", -0.42, -0.05, PI2 - 0.6, joy=1.0, arms=(-1.2, 0.5)), *who("m:under-0.12", "f1", 0.28, 0.0, -0.9, joy=0.8), *who("m:under-0.12", "w1", 0.70, 0.40, -0.8, joy=0.8), *who("m:under-0.12", "m1", 0.10, 0.75, -0.4, joy=0.8), *nod("m:under+0.2", "f1", 3), *nod("m:under+0.4", "w1", 3), ("m:under+0.4", "man", dict(arms=(-1.6, 0.15)), 0.25),
         # don't tell anybody. so of course they told everybody
         *place("b8-0.10", "town", "jes", "f1", "m1"), *town("b8-0.10"), *who("b8-0.10", "jes", -0.45, 0.0, PI2 - 0.55), *who("b8-0.10", "f1", 0.30, 0.0, -0.75), *who("b8-0.10", "m1", 0.72, 0.45, -0.7), ("m:dont-0.05", "jes", dict(armL=(-2.35, -0.20)), 0.3), *nod("m:dont+0.6", "f1", 4), *nod("m:dont+0.7", "m1", 4),

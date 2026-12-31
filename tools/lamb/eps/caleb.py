@@ -70,7 +70,7 @@ EP = dict(
         *place("m:giants-0.15", "hill", "g1", "g2"), *hill("m:giants-0.15", 0.0, 3.6), *who("m:giants-0.15", "g1", -0.50, 0.2, 0.2, s=1.30, arms="hips"), *who("m:giants-0.15", "g2", 0.55, 0.35, -0.2, s=1.25, arms=(-1.2, -0.30)),
         # twelve men went to look at the land. Ten said: giants!
         *place("b1-0.10", "camp", "s1", "s2", "s3", things=("gst", "bskt")), *camp("b1-0.10"), *who("b1-0.10", "s1", -0.62, 0.0, 0.35), *who("b1-0.10", "s2", 0.0, -0.10, 0.0), *who("b1-0.10", "s3", 0.62, 0.0, -0.35), *thing("b1-0.10", "gst", 0.0, 0.70),
-        ("m:ten-0.1", "s1", dict(arms=(-0.75, 1.0)), 0.3), ("m:there-0.05", "s2", dict(arms=(-2.6, 0.5)), 0.25), ("m:there+0.1", "s1", dict(arms=(-2.1, -0.28), sad=0.8), 0.3), ("m:there+0.2", "s3", dict(arms=(-2.1, -0.28), sad=0.8), 0.3), ("m:cant+0.0", "s2", dict(arms=(-1.3, 0.5), sad=1.0), 0.25), *shake("m:cant+0.2", "s2", 5),
+        ("m:ten-0.1", "s1", dict(armL=(-0.75, 1.0), armR=(-0.75, 0.10)), 0.3), ("m:there-0.05", "s2", dict(arms=(-2.6, 0.5)), 0.25), ("m:there+0.1", "s1", dict(arms=(-2.1, -0.28), sad=0.8), 0.3), ("m:there+0.2", "s3", dict(arms=(-2.1, -0.28), sad=0.8), 0.3), ("m:cant+0.0", "s2", dict(arms=(-1.3, 0.5), sad=1.0), 0.25), *shake("m:cant+0.2", "s2", 5),
         # but Caleb said: yes, we can
         *place("b2-0.10", "camp", "yng", "jos"), *camp("b2-0.10"), *who("b2-0.10", "yng", 0.0, -0.10, 0.0, s=1.04), *who("b2-0.10", "jos", 0.62, 0.55, -0.3), ("m:yes-0.05", "yng", dict(armL=(-2.5, 0.25), joy=1.0), 0.25), *nod("m:yes+0.3", "jos", 4),
         # nobody listened. So they walked, for years and years
