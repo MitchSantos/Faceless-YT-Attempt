@@ -146,7 +146,7 @@ def build(st):
     O["b1"] = brain("b1", pinkm, dk, False)
     O["b2"] = brain("b2", pinkm, dk, False)
     O["ped"] = join("ped", [cyl("pd", (0, 0, 0.36), 0.20, 0.72, M["white"], 32)])
-    O["stop"] = box("st", (1.72, 0, 0.36), (0.30, 1.2, 0.70), mat("stop", (0.86, 0.28, 0.22), 0.4), 0.05)
+    O["stop"] = box("st", (1.62, 0, 0.36), (0.30, 1.2, 0.70), mat("stop", (0.86, 0.28, 0.22), 0.4), 0.05)
     # ---- the end
     st.set("fim", 5.8, 4.6, (0.56, 0.62, 0.38), (0.56, 0.74, 0.84))
     trunk("trunk3", 1.12, 0.66, 4.8, ((PI + 0.62, 1.55), (PI + 0.75, 3.0)))
@@ -263,15 +263,16 @@ def pose(st, O, t):
         for q0 in (0.9, 3.25):
             if b > q0:
                 h = math.exp(-2.4 * (b - q0)) * C((b - q0) * 13)
-        k = smooth((b + 0.3) / 0.35)
+        k = 0 if b < 0 else 1          # the camera cuts to the loaded cart
         put(O["cart"], (x, 0, 0.03), None, k)
         put(O["ped"], (1.0, 0, 0.03), None, (1, 1, 1 - k))
         put(O["stop"], None, None, k)
-        base = lerp(0.06, 0.42, k)
-        put(O["b1"], (x * k - 0.42 + 0.16 * h, 0, base + 0.535), (0, 0.10 * h, 0), pop(a, 0.0, 0.4))
+        base = lerp(0.03, 0.39, k)
+        sz = 1 + 0.15 * h * (b > 0)
+        put(O["b1"], (x * k - 0.42 + 0.16 * h, 0, base + 0.535 * sz), (0, 0.10 * h, 0), pop(a, 0.0, 0.4))
         s1 = 1.18 * pop(a, 0.0, 0.4)
-        O["b1"].scale = (s1 * (1 - 0.18 * h * (b > 0)), s1, s1 * (1 + 0.15 * h * (b > 0)))
-        put(O["b2"], lerp(1.0, 0.86, k) * V((1, 0, 0)) + V((x * k + 0.012 * h, 0, lerp(0.80, 0.42, k) + 0.058)), None, 1.18 / 8.9 * pop(a, 0.6, 0.4) * lerp(1.0, 1.0, k))
+        O["b1"].scale = (s1 * (1 - 0.18 * h * (b > 0)), s1, s1 * sz)
+        put(O["b2"], lerp(1.0, 0.86, k) * V((1, 0, 0)) + V((x * k + 0.012 * h, 0, lerp(0.75, 0.39, k) + 0.058)), None, 1.18 / 8.9 * pop(a, 0.6, 0.4) * lerp(1.0, 1.0, k))
         return {"pts": {"y": (x * k - 0.42, -0.6, base + 1.36), "p": (x * k + lerp(1.0, 0.86, k), -0.6, lerp(1.30, 0.86, k))}, "a": a, "b": b, "n": 1 + 699 * smooth((a - 0.8) / 1.2)}
     if w == "fim":
         a = t - T_END
@@ -297,6 +298,8 @@ def counter(t, row):
     if w == "martelo":
         return (f"BATIDA {row['n']}", None) if row["n"] else ("QUAL PREGA MELHOR?", None, GOLD, INK)
     if w == "cerebro":
+        if row["a"] < 0.8:
+            return ("E O CÉREBRO DELE?", None, GOLD, INK)
         return (f"{row['n']:.0f} VEZES MENOR", "O CÉREBRO DO PICA-PAU, EM PESO", GOLD, INK, 60) if row["b"] < 0 else ("FREOU DE REPENTE", None, RED, CREAM)
     return ("TOC, TOC, TOC", None) if not row["rat"] else ("RATATATATÁ!", None, GOLD, INK)
 
@@ -304,7 +307,7 @@ def counter(t, row):
 EP = dict(
     end=END, title=("POR QUE O PICA-PAU", "NÃO SE MACHUCA?"), counter=counter, fstop=3.2,
     shots=[(0, "arvore", (0.0, 0, 1.92), 5.5, -5, 4), (T_SLOW, "arvore", (0.05, 0, 2.05), 5.0, 4, 4), (T_SLOW, "lenta", (0.0, 0, 1.98), 5.2, -4, 4, "cut"), (T_OLD, "lenta", (0.05, 0, 2.05), 4.7, 4, 4), (T_OLD, "cranio", (0.05, 0, 1.80), 5.4, -4, 4, "cut"), (T_NEW, "cranio", (0.05, 0, 1.80), 5.1, 0, 4), (T_HAM, "cranio", (0.05, 0, 1.80), 5.0, 4, 4),
-           (T_HAM, "martelo", (0, 0, 1.55), 5.2, -5, 8, "cut"), (T_BR, "martelo", (0, 0, 1.45), 4.8, 4, 8), (T_BR, "cerebro", (0.1, 0, 1.15), 5.2, -4, 6, "cut"), (T_CART, "cerebro", (0.1, 0, 1.20), 5.0, 0, 6), (T_END, "cerebro", (0.1, 0, 1.25), 5.2, 4, 6), (T_END, "fim", (0.0, 0, 1.92), 5.5, -5, 4, "cut"), (T_CARD - 0.1, "fim", (0.05, 0, 1.95), 5.2, 4, 4), (T_CARD + 1.2, "fim", (0.05, 0, 1.15), 8.4, 4, 4)],
+           (T_HAM, "martelo", (0, 0, 1.55), 5.2, -5, 8, "cut"), (T_BR, "martelo", (0, 0, 1.45), 4.8, 4, 8), (T_BR, "cerebro", (0.1, 0, 1.15), 5.2, -4, 6, "cut"), (T_CART, "cerebro", (0.1, 0, 1.15), 5.0, 0, 6), (T_CART, "cerebro", (0.0, 0, 1.45), 6.9, 0, 6, "cut"), (T_END, "cerebro", (0.02, 0, 1.45), 6.7, 4, 6), (T_END, "fim", (0.0, 0, 1.92), 5.5, -5, 4, "cut"), (T_CARD - 0.1, "fim", (0.05, 0, 1.95), 5.2, 4, 4), (T_CARD + 1.2, "fim", (0.05, 0, 1.15), 8.4, 4, 4)],
     caps=[(0.0, "ELE BATE A CABEÇA NA MADEIRA"), (2.4, "O DIA INTEIRO! E NÃO DÓI?", GOLD, INK), (T_SLOW, "A CABEÇA PARA NA HORA"), (T_SLOW + 2.3, "É 1.200 VEZES A GRAVIDADE", RED, CREAM), (T_OLD, "TEM UM AMORTECEDOR ALI DENTRO?"), (T_OLD + 2.2, "ERA O QUE TODO MUNDO ACHAVA"), (T_NEW, "NÃO TEM!", RED, CREAM), (T_NEW + 1.4, "BICO E CABEÇA PARAM JUNTOS", TEAL, CREAM), (T_HAM, "UM MARTELO COM MOLA E UM DURO"), (T_HAM + 3.8, "MOLA SÓ GASTARIA A FORÇA", GOLD, INK), (T_BR, "O SEGREDO: CÉREBRO PEQUENO"), (T_CART, "O GRANDE BALANÇA MUITO…"), (T_CART + 1.8, "…O PEQUENO QUASE NADA", GOLD, INK), (T_END, "ELE É UM MARTELO COM ASAS"), (T_END + 2.3, "JÁ OUVIU UM DE PERTO?", GOLD, INK)],
     tags=[(T_OLD + 0.6, T_NEW, "m", "MOLA?", RED, CREAM, 0, 38), (T_HAM + 0.5, T_BR, "l", "COM MOLA", CREAM, INK, 0, 38), (T_HAM + 0.5, T_BR, "r", "DURO", CREAM, INK, 0, 38), (T_BR + 0.5, T_END, "y", "O NOSSO", CREAM, INK, 0, 38), (T_BR + 1.0, T_END, "p", "O DELE", GOLD, INK, 0, 38)],
     card=(T_CARD, [(RED, "NÃO TEM AMORTECEDOR", "bico e cabeça param juntos"), (GOLD, "CÉREBRO 700 VEZES MENOR", "pequeno e leve, ele aguenta a freada"), (TEAL, "ATÉ 20 BICADAS POR SEGUNDO", "um martelo com asas")], "PRÓXIMO: POR QUE O METAL PARECE GELADO?"),

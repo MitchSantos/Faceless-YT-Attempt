@@ -1,1 +1,1 @@
-{"script": "eps/picapau", "overlay": "eps/picapau", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_92_picapau.mp4", "rev": 2}
+{"script": "eps/picapau", "overlay": "eps/picapau", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_92_picapau_v2.mp4", "rev": 3, "only": ["601-635", "636-670", "671-705", "706-740", "741-773"], "from_run": "52961949345"}
