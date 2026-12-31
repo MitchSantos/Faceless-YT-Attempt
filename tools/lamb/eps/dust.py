@@ -117,7 +117,7 @@ EP = dict(
         *place("b7-0.10", "gods", "jos", things=("crownJ", "all1")), *house("b7-0.10"), *thing("b7-0.10", "all1", 0.0, 0.85), ("b7-0.10", "all1", dict(look=0.0), 0.04), *jos("b7-0.10", 0.0, -0.05, 0.0, arms=(-1.2, 0.95), joy=0.4), *nod("b7+0.5", "jos", 2),
         *place("m:every-1.75", "gods", "jos", "boy", things=("crownJ", "scrl", "all1")), *house("m:every-1.75"), *thing("m:every-1.75", "all1", 0.0, 0.95), *jos("m:every-1.75", 0.0, 0.0, 0.0, arms=(-1.05, -0.15), head=(0.10, 0, 0)), *scroll("m:every-1.75", "jos"), *nod("m:every+0.0", "jos", 4, 0.10, 0.2),
         # from now on, we'll do it, with all our heart
-        *place("b8-0.10", "gods", "jos", things=("crownJ", "scrl")), *house("b8-0.10"), *jos("b8-0.10", 0.0, 0.0, 0.0, armR=(-1.05, -0.15), armL=(-2.5, 0.2), joy=0.5), *held("b8-0.10", "scrl", "jos.robe", -0.10, -0.40, 0.80, 0.9),
+        *place("b8-0.10", "gods", "jos", things=("crownJ", "scrl")), *house("b8-0.10"), *jos("b8-0.10", 0.0, 0.0, 0.0, armR=(-1.30, -0.10), armL=(-2.5, 0.2), joy=0.5), *held("b8-0.10", "scrl", "jos.robe", 0.0, -0.385, 0.74, 0.9),
         *place("m:heart-0.12", "gods", "jos", things=("crownJ", "all1")), *house("m:heart-0.12"), *thing("m:heart-0.12", "all1", 0.0, 0.75), ("m:heart-0.12", "all1", dict(look=1.0), 0.04), *jos("m:heart-0.12", 0.0, -0.05, 0.0, armR=(-1.70, -0.45), joy=1.0),
         # is there a book in your house, covered in dust?
         *place("b9-0.10", "gods", "pip", things=("book",)), *house("b9-0.10"), *thing("b9-0.10", "book", 0.42, -0.30, -0.2, 1.0), ("b9-0.10", "book", dict(look=1.0), 0.04), *pip("b9-0.10", -0.26, -0.35, PI2 - 0.4, s=0.76), ("b9+1.4", "pip", dict(face=0.0), 0.4), *nod("m:dust-0.05", "pip", 3),

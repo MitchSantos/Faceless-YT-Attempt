@@ -51,8 +51,8 @@ def eth(t, at=SEATA, **ch):
     return seated(t, "eth", at, **ch) + thing(t, "circ", 0.0, 0.0)
 
 
-def scroll(t, n="scr", w="eth", z=0.46):
-    return held(t, n, f"{w}.robe", 0.0, -0.438, z, 1.0)
+def scroll(t, n="scr", w="eth", z=0.46, x=0.0, y=-0.438):
+    return held(t, n, f"{w}.robe", x, y, z, 1.0)
 
 
 def angel(t, x, y, face, **ch):
@@ -115,7 +115,7 @@ EP = dict(
         *place("m:ran+0.65", "cart", "eth", "phil", things=("circ", "scr", "pa", "pb", "bo1", "bo2")), *ride("m:ran+0.65"), *eth("m:ran+0.65", 1.42, arms=(-1.25, -0.10), head=(0.18, 0, 0)), *scroll("m:ran+0.65"), *who("m:ran+0.65", "phil", -0.86, -0.42, PI2 - 0.30, s=0.96), *[(f"m:ran+{0.70 + 0.12 * i:.2f}", "phil", dict(z=0.09 if i % 2 == 0 else 0.0, rz=0.05 if i % 4 < 2 else -0.05), 0.11) for i in range(52)], ("m:asked-0.1", "phil", dict(armL=(-1.9, 0.3), head=(-0.18, 0, 0.0)), 0.25), ("m:asked+0.5", "eth", dict(head=(0.10, 0, -0.75)), 0.3),
         # how can I?
         *place("m:pret-0.12", "cart", "eth", things=("circ", "scr")), *ride("m:pret-0.12", 0.0), *eth("m:pret-0.12", 1.58, arms=(-1.25, -0.10), head=(0.05, 0, -0.4)), *scroll("m:pret-0.12"), *shake("m:pret+1.2", "eth", 4, 0.18, 0.2), ("m:how-0.1", "eth", dict(arms=(-1.2, 0.80), sad=0.8, head=(0, 0.16, -0.3)), 0.3), ("m:how-0.10", "scr", dict(hold="eth.L", x=0.0, y=-0.066, z=-0.02), 0.04), ("m:nobody+0.0", "eth", dict(arms=(-0.8, 0.2), head=(0.25, 0, 0)), 0.4),
-        *place("m:come-0.12", "cart", "eth", "phil", things=("circ", "scr")), *ride("m:come-0.12", 0.0), *eth("m:come-0.12", SEATA, armL=(-0.8, 0.1), armR=(-1.5, 0.45), joy=0.6, head=(0.05, 0, -0.6)), *scroll("m:come-0.12", z=0.30), *who("m:come-0.12", "phil", -0.62, -0.62, PI - 0.2, head=(-0.1, 0, 0)), ("m:come+0.25", "phil", dict(z=0.62, y=-0.15), 0.28), ("m:come+0.55", "phil", dict(hold="hor.robe", x=-0.50, y=2.22, z=0.67, face=PI2 - 0.2), 0.001), ("m:come+0.56", "phil", dict(x=0.20, y=SEATB, z=0.50, face=-PI2 + 0.3, kneel=0.62), 0.36), ("m:sit+0.2", "eth", dict(head=(0, 0, -0.5), armR=(-0.8, 0.1)), 0.3),
+        *place("m:come-0.12", "cart", "eth", "phil", things=("circ", "scr")), *ride("m:come-0.12", 0.0), *eth("m:come-0.12", SEATA, armL=(-0.8, 0.1), armR=(-1.5, 0.45), joy=0.6, head=(0.05, 0, -0.6)), *scroll("m:come-0.12", z=0.30, x=-0.05), *who("m:come-0.12", "phil", -0.62, -0.62, PI - 0.2, head=(-0.1, 0, 0)), ("m:come+0.25", "phil", dict(z=0.62, y=-0.15), 0.28), ("m:come+0.55", "phil", dict(hold="hor.robe", x=-0.50, y=2.22, z=0.67, face=PI2 - 0.2), 0.001), ("m:come+0.56", "phil", dict(x=0.20, y=SEATB, z=0.50, face=-PI2 + 0.3, kneel=0.62), 0.36), ("m:sit+0.2", "eth", dict(head=(0, 0, -0.5), armR=(-0.8, 0.1)), 0.3),
         # a lamb that never said a word
         *place("m:lamb-0.12", "road", things=("lambP", "gleam")), *desert("m:lamb-0.12"), *thing("m:lamb-0.12", "lambP", 0.0, -0.15, 0.35, 1.1), *thing("m:lamb-0.12", "gleam", 0.0, 0.1, 0.0, 1.2, 0.9, lit=0.6),
         *place("m:who-0.12", "cart", "eth", "phil", things=("circ", "scr")), *ride("m:who-0.12", 0.0), *eth("m:who-0.12", SEATA, arms=(-1.2, -0.05), head=(0.10, 0, -0.55)), *seated("m:who-0.12", "phil", SEATB, armL=(-1.4, 0.15), head=(0.12, 0, 0.5)), *scroll("m:who-0.12", z=0.44), ("m:jesus-0.1", "phil", dict(armR=(-2.0, 0.35), armL=(-1.2, 0.35), joy=1.0, head=(-0.05, 0, 0.5)), 0.35), *[(f"m:jesus+{0.4 + 0.45 * i:.2f}", "phil", dict(armR=(-1.4 if i % 2 == 0 else -2.0, 0.35)), 0.4) for i in range(3)], ("m:jesus+0.6", "eth", dict(joy=1.0), 0.4),
