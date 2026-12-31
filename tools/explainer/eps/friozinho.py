@@ -119,11 +119,14 @@ def pose(st, O, t):
     if w == "montanha":
         y = t - T_ASK
         c = t if y < 0 else y + 0.6
-        TOP = 0.412
+        TOP, low = 0.412, 0.17
+        if y > 3.27:                                      # out of the picture on the right: the next ride comes in from the left
+            r = (y - 3.27) % 4.78
+            c, low = (1.9 * r / 2.6 if r < 2.6 else r - 0.7), 0.0
         if y < 0 and t >= T_GUESS:                       # hanging over the edge, thinking it over
             u = TOP + 0.012 + 0.006 * S(t * 2.6)
         elif c < 1.9:
-            u = lerp(0.17, TOP, c / 1.9)
+            u = lerp(low, TOP, c / 1.9)
         elif c < 2.5:
             u = TOP + 0.012 * smooth((c - 1.9) / 0.6)
         else:

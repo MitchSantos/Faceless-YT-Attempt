@@ -110,7 +110,7 @@ def pose(st, O, t):
     if w == "galho":
         y = t - T_ASK
         d = look270(t, 0.6) if y < 0 else look270(t, T_ASK + 1.0)
-        O["o"].set((-0.05, 0.0, 1.20), math.radians(d), 0.0, 1.15, blink=1.0 if (t % 3.1) < 0.12 else 0.0, tilt=0.35 * smooth((t - 7.0) / 0.4) if y < 0 and t > 7.0 else 0.0)
+        O["o"].set((-0.05, 0.0, 1.20), math.radians(d), 0.0, 1.15, blink=1.0 if (t % 3.1) < 0.12 else 0.0, tilt=0.35 * smooth((t - 7.0) / 0.4) if y < 0 and t > 7.0 else 0.22 * S((y - 4.0) * 1.9) if y > 4.0 else 0.0)
         for i, o in enumerate(O["arc"]):
             a = math.radians(270 * i / 27)
             on = 270 * i / 27 <= d + 1 and d > 4

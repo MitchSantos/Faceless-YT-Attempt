@@ -157,11 +157,13 @@ def pose(st, O, t):
         z = t - T_TOUCH
         zap = 0 < z < 0.4
         far = smooth(z / 0.3)
+        late = smooth((z - 1.6) / 0.4)                          # after the fright they laugh and shake the hand
+        wag = late * S((z - 1.6) * 8.0)
         sh = 0.25 * S(PI * min(1.0, max(0.0, z) / 0.4))
         near = smooth((t - T_PAIR) / 1.9)
         d = lerp(1.05, 0.60, near) + 0.26 * far
-        A = O["a"].set((-d, 0, 0.10), PI / 2 - 0.35, armL=(lerp(0.3, 1.45, near) * (1 - 0.5 * far), 0.0), armR=(0.2, 0.2 + 0.6 * far), mouth="o" if z > 0 else "smile", eyes=1.2 if z > 0 else 1.0, brow=1.0 * (z > 0), hop=sh, t=t, arrow=False)
-        B = O["b"].set((d, 0, 0.10), -PI / 2 + 0.35, armR=(lerp(0.3, 1.45, near) * (1 - 0.5 * far), 0.0), armL=(0.2, 0.2 + 0.6 * far), mouth="o" if z > 0 else "smile", eyes=1.2 if z > 0 else 1.0, brow=1.0 * (z > 0), hop=sh, t=t + 1, arrow=False)
+        A = O["a"].set((-d, 0, 0.10), PI / 2 - 0.35, armL=(lerp(0.3, 1.45, near) * (1 - 0.5 * far) + 0.28 * wag, 0.0), armR=(0.2, 0.2 + 0.6 * far * (1 - 0.7 * late)), mouth="laugh" if late > 0.5 else "o" if z > 0 else "smile", eyes=1.2 if z > 0 else 1.0, brow=1.0 * (z > 0), hop=sh, t=t, arrow=False)
+        B = O["b"].set((d, 0, 0.10), -PI / 2 + 0.35, armR=(lerp(0.3, 1.45, near) * (1 - 0.5 * far) - 0.28 * wag, 0.0), armL=(0.2, 0.2 + 0.6 * far * (1 - 0.7 * late)), mouth="laugh" if late > 0.5 else "o" if z > 0 else "smile", eyes=1.2 if z > 0 else 1.0, brow=1.0 * (z > 0), hop=sh, t=t + 1, arrow=False)
         zig(O["z2"], A.hand(0, (0, 0, -0.42)).translation, B.hand(1, (0, 0, -0.42)).translation, t, 0.09)
         put(O["z2"], None, None, 1.0 if zap else 0.0)
         return {"pts": {"m": (0, -0.3, 1.75)}, "z": z}
