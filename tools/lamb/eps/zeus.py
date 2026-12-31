@@ -91,7 +91,7 @@ EP = dict(
         # they could hardly stop them
         *place("b8-0.10", "city", "pau", "pri", things=("oxA", "folk", "wrA")), *city("b8-0.10"), *thing("b8-0.10", "folk", 0.0, 1.35, look=1.0), *who("b8-0.10", "pau", -0.48, 0.0, PI2 - 0.35, arms=(-1.55, 0.10), lean=0.15), *thing("b8-0.10", "oxA", 0.46, 0.05, -PI2 + 0.25, 0.92), *thing("b8-0.10", "wrA", 0.46 - 0.72, 0.05 - 0.05, 0.0, 0.0, 0.80), *who("b8-0.10", "pri", 0.75, 0.70, -0.6, arms=(-1.6, 0.4), joy=0.6), ("b8+0.3", "oxA", dict(x=0.36), 0.5), ("b8+0.3", "pau", dict(x=-0.60), 0.5), ("b8+1.2", "oxA", dict(x=0.50), 0.4), ("b8+1.2", "pau", dict(x=-0.44), 0.4), ("b8+1.8", "oxA", dict(x=0.38), 0.4), ("b8+1.8", "pau", dict(x=-0.56), 0.4),
         # what would you do?
-        *place("b9-0.10", "city", "pip", things=("folk", "wrP")), *city("b9-0.10"), *thing("b9-0.10", "folk", 0.0, 1.45, look=0.0), ("m:every-0.1", "folk", dict(look=1.0), 0.2), *pip("b9-0.10", 0.0, -0.35, 0.0, s=0.75), ("b9-0.10", "wrP", dict(s=0.0), 0.04), *thing("m:great-0.50", "wrP", 0.0, -0.46, 0.0, 0.0, 1.5), ("m:great-0.44", "wrP", dict(s=0.95), 0.14), ("m:great-0.3", "wrP", dict(z=0.69), 0.3), ("m:great+0.3", "pip", dict(look=0.35), 0.25),
+        *place("b9-0.10", "city", "pip", things=("folk", "wrP")), *city("b9-0.10"), *thing("b9-0.10", "folk", 0.0, 1.45, look=0.0), ("m:every-0.1", "folk", dict(look=1.0), 0.2), *pip("b9-0.10", 0.0, -0.35, 0.0, s=0.75), ("b9-0.10", "wrP", dict(s=0.0), 0.04), *thing("m:great-0.50", "wrP", 0.0, -0.46, 0.0, 0.0, 1.5), ("m:great-0.44", "wrP", dict(s=0.95), 0.14), ("m:great-0.3", "wrP", dict(z=0.62), 0.3), ("m:great+0.3", "pip", dict(look=0.35), 0.25),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.1, 0.98), -90, 6, 4.8, 45, 0.06),

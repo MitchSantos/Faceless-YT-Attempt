@@ -76,7 +76,7 @@ EP = dict(
     props=dict(
         house=dict(kind="openhouse", vis=0.0, args=dict(w=3.9, d=3.2, h=1.95, hole=False)), h1=dict(kind="house", vis=0.0), h2=dict(kind="house", vis=0.0),
         feastT=dict(kind="feast", vis=0.0), guests=dict(kind="guests", vis=0.0, args=dict(rows=((0.0, 6), (0.44, 7), (0.88, 6)), s=0.80, gap=0.50)), plotA=dict(kind="plot", vis=0.0), signP=dict(kind="signpost", vis=0.0, args=dict(text="SOLD")), oxen=dict(kind="yokes", vis=0.0), canop=dict(kind="canopy", vis=0.0),
-        crut=dict(kind="crutch", vis=0.0), stick=dict(kind="staff", vis=0.0, args=dict(top=0.10, bottom=-0.66)), lampA=dict(kind="torch", vis=0.0, args=dict(power=8.0)), knk=dict(kind="boltdoor", vis=0.0), gob=dict(kind="goblet", vis=0.0), apron=dict(kind="towel", vis=0.0), wr=dict(kind="wreath", vis=0.0),
+        crut=dict(kind="crutch", vis=0.0), stick=dict(kind="staff", vis=0.0, args=dict(top=0.10, bottom=-0.66)), lampA=dict(kind="torch", vis=0.0, args=dict(power=8.0, pole=1.0)), knk=dict(kind="boltdoor", vis=0.0), gob=dict(kind="goblet", vis=0.0), apron=dict(kind="towel", vis=0.0), wr=dict(kind="wreath", vis=0.0),
         fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),
     keys=[
