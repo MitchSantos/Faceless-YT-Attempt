@@ -112,7 +112,7 @@ def pose(st, O, t):
     if w == "mesa":
         sh = 0.035 * S(t * 47) * (t > 0.5)
         on = t > T_TERM
-        O["you"].set((0.012 * S(t * 41) * (t > 0.5), 0.36, 0.03), 0.0, armR=(1.18, -0.02), armL=(1.18 + sh, -0.02), look=(-0.55 if 0.5 < t < 2.4 or 6.4 < t else 0.55 if t < T_TERM else 0.0, -0.22), mouth="o" if t < 2.4 else "smile" if t < T_TERM else "o", brow=1.0, eyes=1.0, t=t, arrow=False, tilt=-0.05 if t < 2.4 else 0.05)
+        O["you"].set((0.012 * S(t * 41) * (t > 0.5), 0.36, 0.03), 0.0, armR=(0.98, -0.02), armL=(0.98, -0.02 + 0.8 * sh), look=(-0.55 if 0.5 < t < 2.4 or 6.4 < t else 0.55 if t < T_TERM else 0.0, -0.22), mouth="o" if t < 2.4 else "smile" if t < T_TERM else "o", brow=1.0, eyes=1.0, t=t, arrow=False, tilt=-0.05 if t < 2.4 else 0.05)
         for i, o in enumerate(O["flk"]):
             u = (t * 0.45 + i / 7) % 1.0
             put(o, (-1.20 + 0.17 * i + 0.05 * S(t * 2 + i), -0.86, 0.75 + 0.85 * u), (0, t + i, 0), 0.85 * min(1, 5 * u) * (1 - u) ** 0.5 * (t > 0.4) * (t < T_TERM))
