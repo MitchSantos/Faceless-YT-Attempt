@@ -1,1 +1,1 @@
-{"script": "eps/voz", "overlay": "eps/voz", "frames": 996, "end": 41.5, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_83_voz.mp4", "rev": 2}
+{"script": "eps/voz", "overlay": "eps/voz", "frames": 996, "end": 41.5, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_83_voz_v2.mp4", "rev": 3, "only": ["419-442", "443-466", "467-490", "491-514", "515-538", "539-562", "563-586", "587-610", "611-634", "635-658", "659-682", "683-706", "707-730", "731-754"], "from_run": "52856979372"}

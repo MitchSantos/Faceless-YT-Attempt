@@ -61,7 +61,7 @@ def build(st):
     O["ph2"] = phone(M, 1.5)
     # ---- everybody else
     st.set("amigos", 5.8, 4.6, (0.86, 0.72, 0.52), (0.30, 0.58, 0.60))
-    O["fr"] = [(Boneco(M, i, q, h, 1, s=1.45, long_hair=l), x, y) for i, q, h, l, x, y in ((1, 0, 1, True, -0.92, 0.55), (3, 3, 2, False, 0.92, 0.55), (4, 2, 0, False, 0.0, 1.30))]
+    O["fr"] = [(Boneco(M, i, q, h, 1, s=1.45, long_hair=l), x, y) for i, q, h, l, x, y in ((1, 0, 1, True, -0.92, 0.55), (3, 3, 2, False, 0.92, 0.55))]
     O["you2"] = Boneco(M, you=True, s=1.55)
     O["bub"] = join("bub", [box("bu", (0, 0, 0), (1.9, 0.10, 0.62), M["white"], 0.14), prism("bt", [(-0.12, -0.26), (0.10, -0.26), (-0.20, -0.52)], 0.09, M["white"], (0, 0, 0), 0.01), *[tube("bw", [(-0.70 + 0.14 * i, -0.07, -0.16 * (0.35 + 0.65 * abs(math.sin(i * 1.7)))), (-0.70 + 0.14 * i, -0.07, 0.16 * (0.35 + 0.65 * abs(math.sin(i * 1.7))))], 0.030, blue) for i in range(11)]])
     # ---- the test
@@ -116,14 +116,15 @@ def pose(st, O, t):
             put(o, (x, -0.02, 0.32 + hb + ho / 2), s=(1, 1, ho) if ho > 0.02 else 0.0)
         g = 1 - smooth((t - T_OFF) / 0.3)
         O["ears"].set((0, -1.15, 0.03), PI, s=g, armL=(0.3, 0.1), armR=(0.3, 0.1), t=t, look=(0, 0.2), hop=0.05 * abs(S(t * 4)))
-        put(O["ph2"], (0, -1.2, 0.62 + 0.02 * S(t * 26)), (0, 0, 0.15), 1.5 * pop(t, T_OFF + 0.25, 0.35))
+        q = pop(t, T_OFF + 0.25, 0.35)
+        put(O["ph2"], (0, -1.2, 0.035 + 0.42 * q), (0, 0.03 * S(t * 26), 0.15), 1.5 * q)
         return {"pts": {"g": (-0.75, -0.4, 2.98), "m": (0.0, -0.4, 2.9)}, "off": off}
     if w == "amigos":
         a = t - T_FR
         for i, (o, x, y) in enumerate(O["fr"]):
             o.set((x, y, 0.03), (0.35, -0.35, 0)[i], armL=(0.4 + 0.9 * (S(t * 3 + i) > 0) * (a > 1.8), 0.2), armR=(0.4 + 0.9 * (S(t * 3 + i) < 0) * (a > 1.8), 0.2), look=((0.3, -0.3, 0)[i], -0.10), mouth="laugh" if a > 1.8 else "smile", t=t + i, hop=0.05 * abs(S(t * 5 + i)) * (a > 1.8))
         O["you2"].set((0, -0.75, 0.03), 0.0, armL=(0.2, 0.2) if a < 1.8 else (2.5, 0.30), armR=(0.2, 0.2) if a < 1.8 else (2.5, 0.30), mouth="flat" if a < 1.8 else "o", brow=float(a > 1.8), look=(0.5 * S(a * 2.4) * (a < 1.8), 0.05), t=t, eyes=1.0 if a < 1.8 else 1.2)
-        put(O["bub"], (0.0, 0.2, 3.02 + 0.03 * S(t * 3)), s=pop(a, 0.5, 0.35))
+        put(O["bub"], (0.0, 0.2, 2.99 + 0.02 * S(t * 3)), s=0.80 * pop(a, 0.5, 0.35))
         return {"pts": {"b": (0, -0.3, 3.42)}}
     if w == "teste":
         a = t - T_TEST
