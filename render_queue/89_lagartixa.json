@@ -1,1 +1,1 @@
-{"script": "eps/lagartixa", "overlay": "eps/lagartixa", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_89_lagartixa.mp4", "rev": 2}
+{"script": "eps/lagartixa", "overlay": "eps/lagartixa", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_89_lagartixa_v2.mp4", "rev": 3, "only": ["779-801", "802-824", "825-847", "848-870", "871-893", "894-916", "917-939", "940-962", "963-985", "986-1008"], "from_run": "52929115215"}

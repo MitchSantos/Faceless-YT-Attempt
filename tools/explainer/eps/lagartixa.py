@@ -227,11 +227,13 @@ def pose(st, O, t):
         a = t - T_END
         g = min(1.0, max(0.0, (a - 0.5) / 3.0))
         wall = cena.Matrix(((0, 0, -1, 0.845), (0, -1, 0, 0.30), (-1, 0, 0, 2.22 + 0.08 * min(a, 6.0)), (0, 0, 0, 1)))
-        O["g2"].set(wall, walk=0.115 * min(a, 6.0), t=t, look=(0.25, -0.40))
+        O["g2"].set(wall, walk=0.115 * min(a, 6.0), t=t, look=(0.25 + 0.22 * S(max(0.0, a - 3.6) * 1.9), -0.40))
         # he climbs the wall hand over hand, his face to us
         z = 0.03 + 0.42 * g
         sw = S(a * 6.0) * (0.0 < g < 1.0)
-        Y = O["you2"].set((0.39, -0.45, z), PI / 2, armL=(1.95 + 0.30 * sw, 0.0), armR=(1.95 - 0.30 * sw, 0.0) if g < 1 else (2.2, 0.9 + 0.35 * S(t * 7)), legs=(0.55 - 0.35 * sw, 0.55 + 0.35 * sw) if g > 0 else (0.0, 0.0), mouth="laugh" if g > 0.3 else "o", look=(-0.95, 0.12), t=t, arrow=False)
+        wv = min(1.0, max(0.0, (a - 3.6) / 0.35))
+        kick = sw + wv * S((a - 3.6) * 5.0)      # up there his legs keep swinging
+        Y = O["you2"].set((0.39, -0.45, z), PI / 2, armL=(1.95 + 0.30 * sw, 0.0), armR=(1.95 - 0.30 * sw, 0.0), legs=(0.55 - 0.35 * kick, 0.55 + 0.35 * kick) if g > 0 else (0.0, 0.0), mouth="laugh" if g > 0.3 else "o", look=(-0.95, 0.12 + 0.05 * wv * S((a - 3.5) * 3.5)), t=t, arrow=False)
         for i, o in enumerate(O["pads"]):
             o.matrix_basis = Y.hand(i, (0, 0, -0.32)) @ cena.Matrix.Diagonal((1.05, 1.05, 1.05, 1))
         return {"pts": {"y": (0.45, -0.8, 1.6)}, "a": a}
