@@ -30,7 +30,7 @@ def cabrio(M, name):
         q.append(b)
     g = box("c5", (0.80, 0, 1.12), (0.03, 0.90, 0.56), glass("wind", (0.80, 0.94, 1.0), 0.28), 0.01)
     g.rotation_euler = (0, -0.42, 0)
-    w0 = ring("c6", (0.52, -0.18, 1.06), 0.16, 0.022, dk, (0, PI / 2 - 0.5, 0), 32)
+    w0 = ring("c6", (0.577, -0.086, 1.12), 0.16, 0.022, dk, (0, PI / 2 - 0.5, -0.30), 32)
     q += [g, w0, blob("c7", (1.47, -0.36, 0.60), (0.06, 0.12, 0.10), mat("lamp", (1.0, 0.92, 0.62), 0.3, emit=(1, 0.9, 0.5), strength=0.6), 18)]
     W = []
     for x in (-0.86, 0.94):
@@ -107,11 +107,11 @@ def pose(st, O, t):
             o.rotation_euler = (0, 9.0 * t, 0)
         sick = k > 0.4
         p = B @ V((-0.66, 0.0, 0.60))
-        O["you"].set(tuple(p), PI / 2 - 0.30 - 0.95 * out, legs=(1.4, 1.4), armL=(1.35, 0.0) if out < 0.5 else (0.6, 0.1), armR=(1.35, 0.0) if out < 0.5 else (0.6, 0.1), look=(0.0, -0.28 * (1 - out) + 0.12 * out), side=0.10 * S(t * 3.1 + 0.8) * (0.5 + k), mouth=("sad" if sick else "smile"), brow=0.8 * sick, eyes=0.75 if sick else 1.0, t=t, arrow=t < 1.8)
-        h = O["you"].at((0.0, -0.40, 0.42))
-        put(O["bk"], (h.x, h.y, h.z - 0.55 * out), (0.5, 0, PI / 2 - 0.30), 1.0 - out)
-        q = B @ V((0.36, 0.0, 0.60))
-        O["drv"].set(tuple(q), PI / 2 - 0.30, legs=(1.4, 1.4), armL=(1.30, 0.0), armR=(1.30, 0.0), look=(0, 0.04), mouth="smile", t=t + 1, arrow=False)
+        O["you"].set(tuple(p), PI / 2 - 0.30 - 0.95 * out, legs=(1.4, 1.4), armL=(lerp(1.22, 0.6, out), lerp(-0.30, 0.1, out)), armR=(lerp(1.22, 0.6, out), lerp(-0.30, 0.1, out)), look=(0.0, -0.28 * (1 - out) + 0.12 * out), side=0.10 * S(t * 3.1 + 0.8) * (0.5 + k), mouth=("sad" if sick else "smile"), brow=0.8 * sick, eyes=0.75 if sick else 1.0, t=t, arrow=t < 1.8)
+        h = (O["you"].hand(0).translation + O["you"].hand(1).translation) / 2 + V((0, 0, 0.07))      # he holds it, the pages towards him
+        put(O["bk"], (h.x, h.y, h.z - 0.20 * out), (-0.5, 0, PI / 2 - 0.30 - 0.95 * out + PI), 1.0 - out)
+        q = B @ V((0.30, 0.0, 0.60))
+        O["drv"].set(tuple(q), PI / 2 - 0.30, legs=(1.4, 1.4), armL=(1.06, -0.32), armR=(1.06, -0.32), look=(0, 0.04), mouth="smile", t=t + 1, arrow=False)
         for i, o in enumerate(O["tr"]):
             u = (i * 1.35 - 2.3 * t) % 9.45 - 4.7
             put(o, (u, 1.55 + 0.25 * (i % 2), 0.03))

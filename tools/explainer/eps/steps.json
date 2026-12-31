@@ -47,7 +47,6 @@
  "POR QUE OS PÁSSAROS VOAM EM V?": [[1, "armR", 0, 15, 2.2]],
  "POR QUE ROUPA MOLHADA FICA MAIS ESCURA?": [[3, "hop", 0, 699, 0.096], [3, "hop", 0, 721, -0.09]],
  "POR QUE VOCÊ ARREPIA?": [[2, "armR", 0, 773, 1.35], [2, "look", 1, 773, 0.3]],
- "POR QUE VOCÊ ENJOA NO CARRO?": [[1, "armL", 0, 670, -0.75], [1, "armR", 0, 670, -0.75]],
  "POR QUE VOCÊ FICA TONTO AO GIRAR?": [[1, "armL", 0, 77, 0.512], [1, "armL", 1, 77, -0.55], [1, "armR", 0, 77, 0.488], [1, "armR", 1, 77, -0.55], [1, "tilt", 0, 77, 0.105], [3, "armL", 0, 826, 2.3]],
  "PRA ONDE VAI A CERA DA VELA?": [[1, "armR", 0, 70, 1.25]],
  "PRA QUE SERVE ESSA ESCOVA NA ESCADA ROLANTE?": [[2, "face", 0, 48, -1.05]],
