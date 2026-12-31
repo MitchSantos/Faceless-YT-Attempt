@@ -1,1 +1,1 @@
-{"script": "eps/picapau", "overlay": "eps/picapau", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_92_picapau_v2.mp4", "rev": 3, "only": ["601-635", "636-670", "671-705", "706-740", "741-773"], "from_run": "52961949345"}
+{"script": "eps/picapau", "overlay": "eps/picapau", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_92_picapau_v3.mp4", "rev": 4, "only": ["822-861", "918-957", "976-1008"], "from_run": "52961949345,52972628214"}
