@@ -26,9 +26,17 @@ def machinery(st, t):
         o.rotation_euler = (0, 12 * u * o["s"], 0.10 * math.sin(9 * o["ph"]))
     c = st.state["sp"]
     if c["vis"] > 0.5:
-        P.seapath_pose(st.A["sp"]["root"], c["look"])
-        for o in st.A["sp"]["root"].children:          # closed = only the lake
-            o.hide_render = c["look"] < 0.10
+        r, u = st.A["sp"]["root"], c["look"]
+        P.seapath_pose(r, u)
+        k, q = u * u * (3 - 2 * u), min(1.0, u / 0.35)
+        r.location.z -= 0.28 * (1 - q * q * (3 - 2 * q))          # the walls come up out of the lake
+        for o in r.children:
+            if o.name.split(".")[0].endswith("_path"):
+                o.scale.x = min(1.0, (0.25 + 0.62 * k) / 0.87)          # the dry path is as wide as the gap
+            if u < 0.02:                                                 # closed = only the lake
+                o.hide_render = True
+            elif "_folk" not in o.name:
+                o.hide_render = False
     c = st.state["army"]
     if c["vis"] > 0.5:
         P.legion_pose(st.A["army"]["root"], t, c["look"])
