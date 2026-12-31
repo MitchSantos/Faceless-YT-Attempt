@@ -70,12 +70,12 @@ def build(st):
     O["gog2"] = goggles(M)
     O["ham2"] = join("ham2", [cyl("hh", (0, 0, 0), 0.055, 1.35, wood, rot=(0, PI / 2, 0)), box("hb", (-0.72, 0, -0.05), (0.27, 0.30, 0.52), steel, 0.04), box("hc", (-0.72, 0, -0.32), (0.31, 0.34, 0.09), steel, 0.02)])
     O["front"] = ball("fr", (0, 0, 0), 0.11, spark, 18)
-    O["wh"] = tube("wh", [(0, 0, 0)] * 41, 0.082, mat("crk", (0.97, 0.98, 1.0)), taper=[1.0 - 0.60 * k / 40 for k in range(41)], res=6)
+    O["wh"] = tube("wh", [(0, 0, 0)] * 41, 0.076, mat("crk", (0.97, 0.98, 1.0)), taper=[1.0 - 0.60 * k / 40 for k in range(41)], res=6)
     r = random.Random(4)
     dust = mat("dust", (0.80, 0.94, 0.98), 0.2)
     O["bit"] = [(prism("bt", [(-0.05, -0.04), (0.06, -0.02), (0.0, 0.07)], 0.03, dust, bevel=0.004), r.uniform(0, 2 * PI), r.uniform(-0.5, 1.4), r.uniform(0.7, 2.3), r.uniform(-6, 6)) for _ in range(90)]
     O["cl"] = [(ball("cl", (0, 0, 0), 0.26, dust, 16), r.uniform(0, 2 * PI), r.uniform(-0.6, 1.4), r.uniform(0.3, 0.9)) for _ in range(16)]
-    O["pile"] = [blob("pi", (0.55 + r.gauss(0, 0.34), r.gauss(-0.1, 0.18), 0.585), (0.10, 0.09, 0.05), dust, 12) for _ in range(26)]
+    O["pile"] = [blob("pi", (0.55 + r.gauss(0, 0.34), max(-0.36, min(0.36, r.gauss(-0.1, 0.18))), 0.585), (0.10, 0.09, 0.05), dust, 12) for _ in range(26)]
     O["hd"] = [blob("hd", (0, 0, 0), (0.10, 0.09, 0.05), dust, 12) for _ in range(7)]
     return O
 
@@ -116,11 +116,11 @@ def pose(st, O, t):
         f = max(0.0, a - 1.5)
         g = min(1.0, max(0.0, a / 1.5))
         put(O["rod"], (0, 0, 3.05 + 0.02 * S(t * 3) + 2.4 * smooth((f - 0.7) / 0.8)), s=1.0)
-        z = 2.95 - 0.55 * g - 4.0 * f * f if f < 0.42 else max(0.62, 1.70 - 0.55 * (f - 0.42))
+        z = 2.95 - 0.55 * g - 4.0 * f * f if f < 0.42 else max(0.40, 1.70 - 0.55 * (f - 0.42))
         if f >= 0.42:
-            z = max(0.62, 1.69 - 0.62 * (f - 0.42))
+            z = max(0.40, 1.69 - 0.62 * (f - 0.42))
         hot = 1 - ramp(a, 2.2, 4.6)
-        put(O["dr"], (0.02 * S(t * 9) * (f > 0.4) * (z > 0.63), 0, z), (0, 0.25 * (1 - smooth((z - 0.62) / 0.6)) * 0 + 0.10 * S(t * 2) * (z > 0.63), 0), lerp(0.25, 0.72, g))
+        put(O["dr"], (0.02 * S(t * 9) * (f > 0.4) * (z > 0.41), 0, z), (0, 0.25 * (1 - smooth((z - 0.62) / 0.6)) * 0 + 0.10 * S(t * 2) * (z > 0.41), 0), lerp(0.25, 0.72, g))
         O["dr"].children[1].scale = (1, 1, lerp(0.35, 1.0, g))
         col = (lerp(0.45, 1.0, hot), lerp(0.84, 0.42, hot), lerp(0.92, 0.08, hot), 1.0)
         for c in O["dr"].children:
@@ -149,20 +149,20 @@ def pose(st, O, t):
         c = min(1.0, max(0.0, (t - T_CRACK) / (T_POOF - T_CRACK)))
         gone = t >= T_POOF
         p = t - T_POOF
-        base, turn = V((0.85, 0, 0.90)), R(-1.35, 3, "Y")
-        put(O["d2"], base + V((0.006 * S(t * 60) * (0 < c < 1), 0, 0)), (0, -1.35, 0), 0.80 * pop(p, 3.4, 0.35) if gone else 0.80)
+        base, turn, k0 = V((0.88, 0, 0.58 + 0.40 * 0.74)), R(-1.35, 3, "Y"), 0.74
+        put(O["d2"], base + V((0.006 * S(t * 60) * (0 < c < 1), 0, 0)), (0, -1.35, 0), k0 * pop(p, 3.4, 0.35) if gone else k0)
         hit = T_POOF + 4.6
-        O["ham2"].matrix_basis = T((2.23, 0, 1.565)) @ R(hammer(t, (hit, hit + 1.2)) if p > 0 else 1.0, 4, "Y") @ T((-0.66, 0, 0))
+        O["ham2"].matrix_basis = T((2.26, 0, 1.515)) @ R(hammer(t, (hit, hit + 1.2)) if p > 0 else 1.0, 4, "Y") @ T((-0.66, 0, 0))
         show(O["ham2"], p > 3.4)
         path = [turn @ p for p in bez(TAIL, 40)]
         k = int(round(40 * (1 - c)))
         for i, q in enumerate(O["wh"].data.splines[0].points):
-            v = path[max(i, k)] * 0.80 + base
+            v = path[max(i, k)] * k0 + base
             q.co = (*v, 1.0)
         show(O["wh"], 0 < c < 1 and not gone)
         f = 40 * (1 - c)
         n = min(int(f), 39)
-        v = path[n].lerp(path[n + 1], f - n) * 0.80 + base
+        v = path[n].lerp(path[n + 1], f - n) * k0 + base
         put(O["front"], v + V((0, -0.05, 0)), s=(0.9 + 0.3 * S(t * 40)) if 0 < c < 1 else 0.0)
         reach = smooth((t - T_TAIL - 1.4) / 1.2)
         Y = O["you2"]
@@ -175,9 +175,15 @@ def pose(st, O, t):
         O["gog2"].matrix_basis = Y.M @ Y.B @ Y.H
         for i, (o, an, h, sp, ro) in enumerate(O["bit"]):
             if gone:
-                x = base + V((C(an) * sp * min(p, 1.2) * 0.9 - 0.7 * max(0.0, h), S(an) * sp * min(p, 1.2) * 0.5 - 0.2, h * 0.3 + 2.2 * p - 4.9 * p * p))
-                x.z = max(x.z, 0.62)
-                put(o, x, (ro * min(p, 0.9), ro * 1.3 * min(p, 0.9), an), 1.0 if x.z > 0.63 or i % 3 else 0.6)
+                land = lambda q: V((base.x + C(an) * sp * min(q, 1.2) * 0.9 - 0.7 * max(0.0, h), S(an) * sp * min(q, 1.2) * 0.5 - 0.2, base.z + h * 0.3 + 2.2 * q - 4.9 * q * q))      # noqa: E731
+                down = lambda z: 0.2245 + (0.0504 + (base.z + h * 0.3 - z) / 4.9) ** 0.5      # noqa: E731  seconds until a splinter is down at height z
+                y, low = land(down(0.62)), 0.62
+                if not (-1.48 < y.x < 1.38 and -0.44 < y.y < 0.44):
+                    low = 0.065      # misses the block: down to the table
+                q = min(p, down(low))
+                x = land(q)
+                x.z = max(x.z, low)
+                put(o, x, (ro * q, ro * 1.3 * q, an), 0.0 if abs(y.x + 1.06) < 0.30 and -0.42 < y.y < 0.25 else 1.0)      # none in the hero's shoes
             else:
                 put(o, s=0.0)
         for i, (o, an, h, sp) in enumerate(O["cl"]):
@@ -210,7 +216,7 @@ def counter(t, row):
 EP = dict(
     end=END, title=("O MARTELO NÃO", "QUEBRA ESSE VIDRO"), counter=counter, fstop=3.2,
     shots=[(0, "golpe", (0.06, 0, 1.60), 5.5, -4, 6), (T_HIT2, "golpe", (0.06, 0, 1.60), 5.3, 0, 6), (T_MAKE, "golpe", (0.06, 0, 1.60), 5.1, 5, 6), (T_MAKE, "feito", (0, 0, 1.90), 5.4, -4, 8, "cut"), (T_CUT, "feito", (0, 0, 1.55), 4.6, 4, 8), (T_CUT, "corte", (0, 0, 2.10), 6.1, -4, 4, "cut"), (T_TAIL, "corte", (0, 0, 2.10), 5.8, 4, 4),
-           (T_TAIL, "cauda", (-0.12, 0, 1.62), 5.2, -4, 5, "cut"), (T_CRACK, "cauda", (-0.08, 0, 1.60), 4.8, 0, 5), (T_POOF, "cauda", (-0.08, 0, 1.60), 4.9, 2, 5), (T_POOF + 1.8, "cauda", (-0.10, 0, 1.65), 5.0, 3, 5), (T_CARD - 0.1, "cauda", (-0.10, 0, 1.62), 4.7, 5, 5), (T_CARD + 1.2, "cauda", (-0.10, 0, 0.95), 7.6, 5, 5)],
+           (T_TAIL, "cauda", (-0.16, 0, 1.62), 5.4, -4, 5, "cut"), (T_CRACK, "cauda", (-0.14, 0, 1.60), 5.1, 0, 5), (T_POOF, "cauda", (-0.14, 0, 1.60), 5.15, 2, 5), (T_POOF + 1.8, "cauda", (-0.15, 0, 1.65), 5.25, 3, 5), (T_CARD - 0.1, "cauda", (-0.14, 0, 1.62), 5.0, 5, 5), (T_CARD + 1.2, "cauda", (-0.10, 0, 0.95), 7.6, 5, 5)],
     caps=[(0.0, "ISSO É VIDRO"), (T_HIT1, "BONC!", RED, CREAM), (T_HIT1 + 0.9, "NADA?!"), (T_HIT2, "BONC! NADA DE NOVO", RED, CREAM), (4.9, "COMO ASSIM?", GOLD, INK), (T_MAKE, "PINGUE VIDRO DERRETIDO…"), (T_MAKE + 2.0, "…NA ÁGUA FRIA", (62, 140, 214), CREAM), (T_MAKE + 4.4, "NASCE A GOTA DO PRÍNCIPE RUPERT", GOLD, INK), (T_CUT, "POR FORA, ELA ESFRIA PRIMEIRO", (62, 140, 214), CREAM), (T_CUT + 2.9, "O MIOLO ENCOLHE E PUXA A CASCA", RED, CREAM), (T_CUT + 5.2, "CASCA ESPREMIDA NÃO TRINCA"), (T_TAIL, "MAS ELA TEM UM PONTO FRACO"), (T_TAIL + 1.8, "A PONTA DO RABINHO", GOLD, INK), (T_CRACK, "A TRINCA CORRE POR DENTRO…", RED, CREAM), (T_POOF, "PUF!", RED, CREAM), (T_POOF + 1.4, "A GOTA TODA VIRA PÓ"), (T_POOF + 4.0, "FORTE NA CABEÇA, FRÁGIL NO RABO", GOLD, INK), (T_POOF + 6.5, "VOCÊ APERTARIA?")],
     tags=[(T_CUT + 1.0, T_TAIL, "a", "CASCA", (62, 140, 214), CREAM, 0, 40), (T_CUT + 3.2, T_TAIL, "b", "MIOLO", RED, CREAM, 0, 38)],
     card=(T_CARD, [((62, 140, 214), "A CASCA ESFRIA PRIMEIRO", "e fica espremida por fora"), (TEAL, "MARTELO NA CABEÇA: NADA", "a trinca não consegue abrir"), (RED, "TOQUE NO RABO: PÓ", "a trinca corre a 6.000 km/h")], "PRÓXIMO: POR QUE O QUEIJO TEM BURACO?"),
