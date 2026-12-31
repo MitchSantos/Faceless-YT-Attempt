@@ -181,7 +181,7 @@ def pose(st, O, t):
         O["p2"].set((0, 0.05, 0.16), 0.0, s, t=t, look=(0.12 * S(t * 1.4), -0.12), wings=0.16)
         k = pop(a, 0.6, 0.45)
         base = V((0, 0.05, 0.16))
-        put(O["win"], base, None, s * k if k > 0.02 else 0.0)
+        put(O["win"], base + V((0, -0.405, 0.50)) * s * (1 - k), None, s * k if k > 0.02 else 0.0)      # it grows from the middle of the belly
         put(O["hrt"], base + V((-0.07, -0.515, 0.70)) * s, None, s * 0.95 * k * (1 + 0.09 * max(0, S(t * 7))))
         for i, o in enumerate(O["v2"]):
             put(o, base, None, s * pop(a, (1.2, 2.8)[i], 0.4))
