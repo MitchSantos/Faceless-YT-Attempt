@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -506,6 +507,11 @@ def main(ep, build, pose):
     kit.run(b, p, int(round(ep["end"] * FPS)))
 
 
+def one(s):
+    """A counter that passes 1 on its way up: 1 VOO, not 1 VOOS."""
+    return re.sub(r"(?<![\d.,×] )(?<![\d.,×])\b1 ([A-ZÀ-Ú]+)S\b", lambda m: "1 " + {"VEZE": "VEZ", "MÊ": "MÊS"}.get(m[1], m[1]), s) if s else s
+
+
 def draw(ep, d, t, row, L):
     """The usual picture: title, captions, tags that follow a point, one counter, the recap card."""
     hud.title(d, ep["title"], size=76, y=120)
@@ -522,7 +528,7 @@ def draw(ep, d, t, row, L):
             ep["extra"](d, t, row)
         c = ep["counter"](t, row) if ep.get("counter") else None
         if c:
-            hud.counter(d, c[0], c[1] if len(c) > 1 else None, fill=c[2] if len(c) > 2 else CREAM, ink=c[3] if len(c) > 3 else INK, size=c[4] if len(c) > 4 else 62)
+            hud.counter(d, one(c[0]), one(c[1]) if len(c) > 1 else None, fill=c[2] if len(c) > 2 else CREAM, ink=c[3] if len(c) > 3 else INK, size=c[4] if len(c) > 4 else 62)
         if ep.get("note"):
             hud.outlined(d, hud.W // 2, 1806, ep["note"], 30, (255, 240, 220), a=230)
     else:
