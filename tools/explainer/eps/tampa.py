@@ -164,7 +164,10 @@ def counter(t, row):
             return ("O AR PASSANDO", "MODELO DA GARGANTA", CREAM, INK)
         if t < T_WITH + 0.4:
             return ("SEM FURO: AR PARADO", None, RED, CREAM, 56)
-        return (f"{max(1, row['l']):.0f} LITROS DE AR/MINUTO", "O MÍNIMO QUE A REGRA PEDE", TEAL, CREAM, 52)
+        n = round(row["l"])
+        if n < 2:
+            return ("O AR AINDA PASSA", None, TEAL, CREAM, 56)
+        return (f"{n} LITROS DE AR/MINUTO", "O MÍNIMO QUE A REGRA PEDE" if n > 7 else None, TEAL, CREAM, 52)
     if w == "regra":
         return ("REGRA DESDE 1993", "NORMA ISO 11540", GOLD, INK, 56) if row["b"] < 0.4 else ("GRANDE DEMAIS PRA ENGOLIR", None, CREAM, INK, 48)
     return ("MORDER? MELHOR NÃO", None, GOLD, INK, 56) if row["a"] > 2.2 else ("FLAGRANTE!", None, RED, CREAM)

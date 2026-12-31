@@ -1,1 +1,1 @@
-{"script": "eps/tampa", "overlay": "eps/tampa", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_90_tampa.mp4", "rev": 3}
+{"script": "eps/tampa", "overlay": "eps/tampa", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_90_tampa_v2.mp4", "rev": 4, "only": ["430-441"], "from_run": "52936198848"}
