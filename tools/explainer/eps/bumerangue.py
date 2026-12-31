@@ -149,7 +149,7 @@ def pose(st, O, t):
         rl = 0.10 * S(t * 0.8)
         B = O["as"].set((-0.85, -0.20, 0.62 + 0.06 * S(t * 1.2)), 0.55, roll=0.18 + rl, legs=(0.5, 0.2), armL=(0.6, 0.7), armR=(1.6 + 0.9 * (1 - min(1, u * 8)) if air else 1.7, 0.1), look=(0.35 * S(an + 0.6), 0.05), mouth="laugh" if fl > 0.7 else "smile", brow=0.6, t=t)
         h = B.hand(1).translation + V((0.08, -0.12, 0.05))
-        put(O["b3"], tuple(h.lerp(P, min(1.0, 9 * fl, 9 * (1 - fl))) if air else h), (0.6 * S(PI * fl), t * 17 if air else 0.4, 0), 1.0)
+        put(O["b3"], tuple(h.lerp(P, min(1.0, 9 * fl, 9 * (1 - fl))) if air else h), (0.6 * S(PI * fl), t * 17 if air else 0.95, 0), 1.0)
         put(O["pen"], (1.05 + 0.1 * S(t * 0.5), -0.1, 0.95 + 0.15 * S(t * 0.7)), (t * 0.5, t * 0.8, 0), 1.0)
         return {"pts": {"b": (-0.80, -0.6, 2.62)}, "a": a}
     if w == "museu":

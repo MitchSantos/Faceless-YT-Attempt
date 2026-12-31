@@ -272,7 +272,8 @@ def pose(st, O, t):
         a = t - T_END
         O["you6"].set((-0.58, 0.0, 0.03), lerp(0.95, 0.60, smooth((a - 2.2) / 0.4)), armL=(0.4, 0.3), armR=(1.60, 0.10), look=(0.0, 0.05), mouth="o" if a < 2.2 else "laugh", hop=0.05 * abs(S(t * 5)) * (a > 2.2), t=t)
         h = O["you6"].hand(1, (0, 0, -0.33)).translation
-        put(O["wa6"], (h.x + 0.04, h.y - 0.05, h.z + 0.72), (0, 0.06 * S(t * 3), -0.2), 1.05)
+        tip = R(0.16 + 0.05 * S(t * 3), 3, "Y")          # leans away from the face and turns in the fist
+        put(O["wa6"], h + V((0, -0.03, 0)) + tip @ V((0, 0, 0.72)), (tip @ R(-0.2, 3, "Z")).to_euler(), 1.05)
         for i, (o, s_, q, ph, dx) in enumerate(O["bub"]):
             u = (t * 0.20 + ph) % 1.0
             p = V((h.x + 0.25 * u + (0.95 * dx + 0.25) * u, h.y - 0.35 - 0.3 * u, h.z + 0.72 + 1.35 * u + 0.06 * S(t * 2 + i)))
