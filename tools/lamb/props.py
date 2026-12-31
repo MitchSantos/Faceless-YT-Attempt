@@ -1063,14 +1063,15 @@ def p_flask(m, rng, W, kit, n):
     return [_lathe(W, n + "_body", [(0.028, -0.205), (0.062, -0.185), (0.075, -0.135), (0.058, -0.070), (0.026, -0.030), (0.024, 0.015), (0.034, 0.030), (0.020, 0.030), (0.014, 0.0)], m["jar" if "jar" in m else "clayjar"], 28)]
 
 
-def p_torch(m, rng, W, kit, n, power=5.0):
+def p_torch(m, rng, W, kit, n, power=5.0, pole=0.22):
+    """A torch (origin where a hand holds it). pole=0.9: a long stick that stands in the ground."""
     import bpy as _b
     ld = _b.data.lights.new(n + "_light", "POINT")
     ld.energy, ld.color, ld.shadow_soft_size = power, (1.0, 0.58, 0.24), 0.07
     lo = _b.data.objects.new(n + "_light", ld)
     _b.context.collection.objects.link(lo)
     lo.location = (0, -0.06, 0.52)
-    return [W.rod((0, 0, -0.22), (0, 0, 0.30), 0.020, m["plank"], name=n + "_stick"), W.cone((0, 0, 0.32), 0.030, 0.050, 0.08, m["iron"], name=n + "_cup", bevel=0.008),
+    return [W.rod((0, 0, -pole), (0, 0, 0.30), 0.020, m["plank"], name=n + "_stick"), W.cone((0, 0, 0.32), 0.030, 0.050, 0.08, m["iron"], name=n + "_cup", bevel=0.008),
             _lathe(W, n + "_outer", [(0.010, 0.345), (0.042, 0.365), (0.056, 0.410), (0.044, 0.470), (0.022, 0.535), (0.002, 0.600)], m["flame"], 22), _lathe(W, n + "_core", [(0.008, 0.340), (0.036, 0.352), (0.0575, 0.390), (0.040, 0.425), (0.003, 0.462)], m["flame2"], 20), lo]
 
 
