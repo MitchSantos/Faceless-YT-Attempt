@@ -48,7 +48,7 @@ class Horse:
         self.coat.parent = self.root
         self.leg = []
         for x, y in ((-0.40, -0.15), (-0.40, 0.15), (0.40, -0.15), (0.40, 0.15)):
-            g = [cyl("lg", (0, 0, -0.27), 0.082, 0.60, coat, 24), cyl("hf", (0, 0, -0.60), 0.095, 0.12, dark, 24)]
+            g = [cyl("lg", (0, 0, -0.29), 0.082, 0.64, coat, 24), cyl("hf", (0, 0, -0.639), 0.095, 0.12, dark, 24)]
             if striped:
                 g += [cyl("ls", (0, 0, -0.10 - 0.13 * k), 0.0845, 0.055, dark, 24) for k in range(4)]
             j = join("leg", g, (x, y, 0.70))

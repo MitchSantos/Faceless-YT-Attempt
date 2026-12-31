@@ -1,1 +1,1 @@
-{"script": "eps/zebra", "overlay": "eps/zebra", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_87_zebra.mp4", "rev": 2}
+{"script": "eps/zebra", "overlay": "eps/zebra", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_87_zebra_v2.mp4", "rev": 3, "only": ["1-39", "40-78", "79-117", "118-156", "157-195", "196-234", "235-273", "274-312", "313-351", "649-684", "685-720", "721-756", "757-792", "793-828", "829-864", "865-900", "901-936", "937-972", "973-1008"], "from_run": "52910493311"}
