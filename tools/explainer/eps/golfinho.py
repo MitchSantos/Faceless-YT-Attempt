@@ -160,7 +160,7 @@ def pose(st, O, t):
         # up … a puff … and down again, every 3.2 s
         c = 3.2
         u = ((t - T_WHY - 0.2) % c) / c
-        z = 0.92 + 0.72 * S(PI * min(1.0, max(0.0, u))) ** 1.5
+        z = 0.92 + 0.72 * S(PI * min(1.0, max(0.0, u))) ** 1.5 - 1.0 * (1 - smooth(min(u, 1 - u) / 0.15))      # under water while it turns round
         tilt = -0.45 * C(PI * u)
         O["d2"].set(T((-0.15 + 0.45 * (u - 0.5), 0.0, z)) @ R(-0.12, 4, "Z") @ R(tilt * 0.75, 4, "Y"), 1.0, t, 0.8, (0.0, 1.0))
         h = O["d2"].at((0.40, 0, 0.30))

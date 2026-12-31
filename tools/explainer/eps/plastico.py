@@ -155,7 +155,7 @@ def pose(st, O, t):
             e = (now - int(now) + j) / 3
             put(o, (p[0], 0.22, p[2]), (0, j + int(now), 0), 0.9 * (0.5 + 0.8 * e) * (1 - e))
         x = 0.55 * S(t * 1.1)
-        O["you"].set((x, -0.55, 0.03), PI + 0.35 * S(t * 1.1) if t < 2.2 else 0.25 * S(t * 2), armL=(1.9 + 0.55 * S(t * 11), 0.15), armR=(1.9 - 0.55 * S(t * 11), 0.15), hop=0.07 * abs(S(t * 6)), mouth="laugh", look=(0.1 * S(t * 3), 0.15), t=t, arrow=t > 2.2)
+        O["you"].set((x, -0.55, 0.03), lerp(PI + 0.35 * S(t * 1.1), 0.25 * S(t * 2), smooth((t - 2.05) / 0.45)), armL=(1.9 + 0.55 * S(t * 11), 0.15), armR=(1.9 - 0.55 * S(t * 11), 0.15), hop=0.07 * abs(S(t * 6)), mouth="laugh", look=(0.1 * S(t * 3), 0.15), t=t, arrow=t > 2.4)
         return {"pts": {}, "n": n}
     if w == "cola":
         a = t - T_GLUE

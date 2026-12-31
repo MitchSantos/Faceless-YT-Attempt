@@ -190,8 +190,10 @@ def pose(st, O, t):
         c = (a if h < 0 else h - 1.3) % per
         lift = 0.75 * smooth((c - 1.1) / 0.55) * (1 - smooth((c - 2.0) / 0.40))
         washed = h > 0
-        if washed and h < 1.3:
-            lift = 0.75
+        if washed and h < 1.3:                          # up out of the thread for the bath, and down again
+            q = a % per
+            was = 0.75 * smooth((T_WASH - T_LEG) % per / 0.55 - 2.0) * (1 - smooth(((T_WASH - T_LEG) % per - 2.0) / 0.40))
+            lift = lerp(was, 0.75, smooth(h / 0.35)) * (1 - smooth((h - 0.90) / 0.38))
         stick = 0.0
         if washed and h >= 1.3:                         # the thread comes along and will not let go
             lift = 0.60 * smooth((c - 1.0) / 1.1) * (1 - smooth((c - 2.25) / 0.15))
@@ -200,7 +202,7 @@ def pose(st, O, t):
         for q in (O["leg"], O["claw"]):
             q.matrix_basis = L
         O["coat"].matrix_basis = L
-        show(O["coat"], (o_ > 0.5) and not washed)
+        show(O["coat"], o_ > 0.5 and h < 0.55)
         hat = lambda x: max(0.0, 1 - abs(x + 0.10) / 1.5)    # noqa: E731
         z = lambda x: T0 + stick * hat(x) + (0.03 * S(12 * c) * math.exp(-3 * c) * hat(x) if not washed else 0)    # noqa: E731
         retube(O["th"], [(-1.8 + 0.1 * k, 0.0, z(-1.8 + 0.1 * k)) for k in range(37)])

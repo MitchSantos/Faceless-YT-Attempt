@@ -106,8 +106,12 @@ def pose(st, O, t):
             elif q < 0.80 and not rich:                          # under the shears, turning
                 k = q / 0.80
                 put(o, (0.0, -0.15, 1.10), (0, 5.6 * k, 0.0), lerp(1.0, 0.86, k))
+                if k < 0.25:                                    # it comes over from the pile
+                    m = smooth(k / 0.25)
+                    put(o, (lerp(-1.12, 0.0, m), lerp(-0.35 + 0.10 * i, -0.15, m) - 0.25 * S(PI * m), lerp(1.08, 1.10, m) + 0.10 * S(PI * m)), (0, 5.6 * k, 0.5 * (1 - m)), lerp(1.0, 0.86, k))
             else:                                               # shaved, on the right
-                put(o, (0.52 + 0.17 * i, -0.30, 1.03), (0, 0.4 * i, 0.55), 0.86)
+                m = smooth((q - 0.80) / 0.22) if not rich else 1.0
+                put(o, (lerp(0.0, 0.52 + 0.17 * i, m), lerp(-0.15, -0.30, m) - 0.45 * S(PI * m), lerp(1.10, 1.03, m)), (0, lerp(5.6 - 2 * PI, 0.4 * i, m), 0.55 * m), 0.86)
         op = 0.30 * abs(S(t * 13)) if cut else 0.25
         for i, o in enumerate(O["sh"]):
             put(o, (0.62, -0.22, 1.30), (0, PI - 0.45 + (op if i else -op), 0), 0.9 if cut else 0.0)

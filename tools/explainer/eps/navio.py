@@ -157,7 +157,7 @@ def pose(st, O, t):
             p = V((-0.62, -0.75, 1.95 - 5.6 * u * u))
         else:
             p = V((-0.62 + 0.06 * S(u * 5), -0.75, max(0.40, 1.22 - 0.80 * (u - 0.36))))
-        O["nail"].matrix_basis = T(p) @ R(0.0 if u < 0.4 else 0.35 * S(u * 4), 4, "Y") @ cena.Matrix.Scale(1.5, 4)
+        O["nail"].matrix_basis = T(p) @ R(0.0 if u < 0.4 else 0.35 * S((u - 0.4) * 4), 4, "Y") @ cena.Matrix.Scale(max(1e-3, 1.5 * (pop(c, 0.0, 0.25) if t > 3.6 else 1.0) * (1 - smooth((c - 3.35) / 0.22))), 4)
         for i, o in enumerate(O["bub"]):
             v = (u - 0.42 - 0.09 * i) / 1.1
             put(o, (-0.62 + 0.10 * S(i * 2.4 + t * 3), -0.75, 0.9 + 0.30 * v - 0.4 * (i / 9)), None, 0.9 * S(PI * v) if 0 < v < 1 else 0.0)

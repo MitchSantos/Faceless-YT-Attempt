@@ -152,7 +152,7 @@ def pose(st, O, t):
             chain(O["ch"], (0, 0, 0), (1, 0, 0), 0)
         if ask:
             b = t - T_YOU
-            O["tiny"].set((PX, -0.225, PZ - 0.62 + 0.27 * smooth((b - 0.3) / 0.4)), 0.0, armL=(2.6, 0.35 + 0.25 * S(t * 9)), armR=(2.6, 0.30), look=(0.12 * S(t * 2), 0.02), mouth="laugh" if (t * 1.7) % 1 < 0.5 else "smile", t=t, arrow=b > 0.7)
+            O["tiny"].set((PX, -0.225, PZ - 0.30 + 0.05 * abs(S(b * 7)) * (b < 0.9)), 0.0, armL=(2.6, 0.35 + 0.25 * S(t * 9)), armR=(2.6, 0.30), look=(0.12 * S(t * 2), 0.02), mouth="laugh" if (t * 1.7) % 1 < 0.5 else "smile", t=t, arrow=True)
         else:
             O["tiny"].hide()
         return {"pts": {"p": (PX, -0.6, PZ - 0.68), "w": (0.55, -0.6, 2.02)}, "g": g, "ask": ask, "stay": T_STAY <= t < T_YOU}
@@ -198,7 +198,7 @@ EP = dict(
     end=END, title=("PRA QUE SERVE", "ESSE BOLSINHO?"), counter=counter, fstop=3.2,
     shots=[(0, "calca", (0.0, 0, 1.42), 5.9, -5, 6), (T_GUESS, "calca", (-0.10, 0, 1.48), 5.4, 3, 6), (T_WATCH, "calca", (-0.44, 0, 1.68), 4.4, 5, 5), (T_IN, "calca", (-0.50, 0, 1.72), 4.0, -2, 6), (T_OLD, "calca", (-0.54, 0, 1.62), 3.5, -5, 8),
            (T_OLD, "obra", (0, 0, 1.30), 5.0, -4, 6, "cut"), (T_YEAR, "obra", (-0.02, 0, 1.32), 4.5, 3, 6), (T_WRIST, "obra", (-0.05, 0, 1.30), 4.1, 5, 6), (T_WRIST, "pulso", (0, 0, 1.62), 5.4, -5, 7, "cut"), (T_STAY, "pulso", (0, 0, 1.58), 4.9, 4, 7),
-           (T_STAY, "calca", (-0.30, 0, 1.55), 4.6, -4, 7, "cut"), (T_YOU, "calca", (-0.42, 0, 1.66), 3.9, 3, 7), (T_CARD - 0.1, "calca", (-0.40, 0, 1.70), 3.7, -2, 6), (T_CARD + 1.2, "calca", (-0.05, 0, 1.15), 7.8, -2, 6)],
+           (T_STAY, "calca", (-0.30, 0, 1.55), 4.6, -4, 7, "cut"), (T_YOU, "calca", (-0.42, 0, 1.66), 3.9, 3, 7), (T_YOU, "calca", (-0.42, 0, 1.70), 3.5, -8, 7, "cut"), (T_CARD - 0.1, "calca", (-0.40, 0, 1.70), 3.7, -2, 6), (T_CARD + 1.2, "calca", (-0.05, 0, 1.15), 7.8, -2, 6)],
     caps=[(0.0, "TODO JEANS TEM ESSE BOLSINHO"), (2.0, "VOCÊ SABE PRA QUÊ?", GOLD, INK), (T_GUESS, "NEM O DEDO CABE DIREITO…"), (T_WATCH, "ELE FOI FEITO PRA ISTO"), (T_IN, "ENCAIXA CERTINHO!", GOLD, INK), (T_OLD, "O TRABALHADOR GUARDAVA ALI"), (T_OLD + 1.8, "PRA NÃO QUEBRAR NO SERVIÇO"), (T_YEAR, "O JEANS MAIS ANTIGO GUARDADO"), (T_YEAR + 2.2, "É DE CERCA DE 1879 E JÁ TEM", GOLD, INK), (T_WRIST, "AÍ O RELÓGIO MUDOU DE LUGAR"), (T_STAY, "NINGUÉM TIROU O BOLSINHO"), (T_YOU, "HOJE CABE DE TUDO UM POUCO"), (T_YOU + 2.2, "O QUE VOCÊ GUARDA AÍ?", GOLD, INK)],
     tags=[(T_YOU + 1.0, T_CARD, "p", "EU!", CREAM, INK, 0, 34), (T_YEAR + 0.2, T_WRIST, "w", "AQUI!", GOLD, INK, 0, 32)],
     card=(T_CARD, [(GOLD, "ERA PRO RELÓGIO", "aquele de bolso, com corrente"), (RED, "CERCA DE 1879", "o jeans mais antigo já tinha"), (TEAL, "O RELÓGIO SAIU", "o bolsinho ficou")], "PRÓXIMO: POR QUE O PAPEL CORTA TANTO?"),

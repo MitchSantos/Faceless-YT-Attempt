@@ -106,9 +106,12 @@ def pose(st, O, t):
         fl = min(1.0, u / 0.78)
         air = u < 0.78 and (t > 0.5 if y < 0 else y > 0.3)
         P = loopway(fl)
-        put(O["b"], tuple(P if air else V((-0.70, -0.78, 1.28))), (0.75 * S(PI * fl) + 0.25, (t * 19) if air else 0.3, 0.0), 1.0)
         thr = smooth(1 - u / 0.10) if air else smooth((u - 0.80) / 0.1)
-        O["you"].set((-1.05, -0.55, 0.03), 0.75 if u < 0.5 else 0.45, armL=(0.2, 0.2), armR=(1.5 + 1.3 * thr, 0.15), look=(0.45 - 0.9 * abs(fl - 0.3), 0.30 * S(PI * fl)), mouth="smile" if not air or fl < 0.6 else "laugh", brow=0.5, lean=0.08 * thr, t=t, arrow=True)
+        O["you"].set((-1.05, -0.55, 0.03), lerp(0.45, 0.75, smooth((u - 0.86) / 0.12) + 1 - smooth((u - 0.44) / 0.12)), armL=(0.2, 0.2), armR=(1.5 + 1.1 * thr, 0.15 + 0.45 * thr), look=(lerp(-0.18, 0.45 - 0.9 * abs(fl - 0.3), smooth(fl / 0.08)), 0.30 * S(PI * fl)), mouth="smile" if not air or fl < 0.6 else "laugh", brow=0.5, lean=0.08 * thr, t=t, arrow=True)
+        B = O["you"]
+        H = B.M @ B.B @ B.A[1] @ V((0.02, 0.06, -0.36)) + V((0.20, -0.12, 0.10))              # it leaves the hand and comes back into it
+        k = smooth(fl / 0.15) * (1 - smooth((fl - 0.87) / 0.13)) if air else 0.0
+        put(O["b"], tuple(H.lerp(P, k)), (0.75 * S(PI * fl) * (1.0 if air else 0.0) + 0.25, 0.3 + (16 * PI * fl if air else 0.0), 0.0), 1.0)
         for i, o in enumerate(O["tr"]):
             q = i / 55
             put(o, tuple(loopway(q)), None, 1.0 if air and q < fl - 0.03 else 0.0)

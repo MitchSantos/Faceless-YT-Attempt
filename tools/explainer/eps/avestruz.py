@@ -132,10 +132,10 @@ def pose(st, O, t):
     if w == "savana":
         y = t - T_ASK
         if y < 0:
-            up = smooth((t - 3.0) / 0.5) if t < T_GUESS else 0.0
+            up = smooth((t - 3.0) / 0.5) * (1 - smooth((t - T_GUESS) / 0.55))
             u = smooth(t / 0.9) * (1 - up)
             O["a"].set((0.34, 0.10, 0.03), -PI / 2 + 0.52, 1.05, head=(0, lerp(-0.62, -0.98, u), lerp(1.98, 0.02, u)), nod=1.45 * u, t=t)
-            O["you"].set((-0.88, -1.0, 0.03), 1.05 if t < 1.6 else 0.35, look=(0, 0.0 if t > 1.6 else -0.15), armR=(1.9, 0.4) if t > 1.6 else (0.2, 0.1), mouth="laugh" if t < T_GUESS else "flat", t=t, arrow=True)
+            O["you"].set((-0.93, -1.08, 0.03), 1.05 if t < 1.6 else 0.35, look=(0, 0.0 if t > 1.6 else -0.15), armR=(1.9, 0.4) if t > 1.6 else (0.2, 0.1), mouth="laugh" if t < T_GUESS else "flat", t=t, arrow=True)
             put(O["x"], None, None, 0.0)
         else:                                                   # it looks right into the camera, offended
             O["a"].set((0.42, 0.10, 0.03), -PI / 2 + 0.62, 1.05, head=(-0.10, -0.72, 1.62 + 0.04 * S(t * 2)), look=0.95, nod=0.05 * S(t * 7), t=t)
