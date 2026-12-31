@@ -71,7 +71,7 @@ class Palm:
         if self.eyes:
             show(self.mo, k > 0.9)
             c = -1 if sad > 0.5 else 1
-            retube(self.mo, [(0.045 * math.cos(a), -0.122, 1.155 - (0.02 if c > 0 else -0.012) + c * 0.026 * math.sin(a)) for a in [PI + PI * i / 6 for i in range(7)]])
+            retube(self.mo, [(0.045 * math.cos(a), -0.122, 1.155 - (0.02 if c > 0 else 0.036) + c * 0.026 * math.sin(a)) for a in [PI + PI * i / 6 for i in range(7)]])
         return self
 
 

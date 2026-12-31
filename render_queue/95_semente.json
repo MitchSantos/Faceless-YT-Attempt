@@ -1,1 +1,1 @@
-{"script": "eps/semente", "overlay": "eps/semente", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_95_semente.mp4", "rev": 2}
+{"script": "eps/semente", "overlay": "eps/semente", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_95_semente_v2.mp4", "rev": 3, "only": ["566-573", "574-581", "582-589", "590-597", "598-605", "606-613", "614-621", "622-629", "630-637", "638-645", "646-650"], "from_run": "53010023727"}
