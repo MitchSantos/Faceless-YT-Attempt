@@ -138,7 +138,13 @@ def pose(st, O, t):
         sq = 0.10 * S(t * 6) * (0 < b < 3.0)
         put(O["dough"], (0, 0, 0.62), (0, 0, 1.2 * max(0.0, b)), (0.88 * (1 + sq), 0.88 * (1 + sq), 0.78 * (1 - sq)))
         tl = smooth((a - 0.5) / 0.6) * (1 - smooth((b - 0.2) / 0.5))
-        put(O["jar"], (0.82 - 0.10 * tl, -0.30, 1.75 + 0.75 * tl), (0, -2.15 * tl, 0), 1.0 - smooth((b - 0.7) / 0.3))
+        kn, kl, kr = 0.12 * S(t * 6), ramp(b, 0.0, 0.3), ramp(b, 0.95, 1.25)          # the right hand holds the jar first, then it kneads too
+        Y = O["hands"].set((0, 1.24, 0.03), 0.0, armL=(lerp(0.8, 1.25 + kn, kl), lerp(0.2, 0.0, kl)), armR=(lerp(0.50, 1.25 - kn, kr), lerp(2.15 + 0.06 * S(t * 9) * tl, 0.0, kr)), look=(0.18 * (1 - kr), -0.25), mouth="smile", t=t, arrow=False)
+        grip = Y.hand(1, (0, 0, -0.305)).translation + V((0, -0.33, 0.04))
+        turn = R(-2.05 * tl, 3, "Y")
+        jk = 0.88 * (1.0 - smooth((b - 0.7) / 0.3))
+        put(O["jar"], grip - turn @ V((0, 0, 0.32 * jk)), (0, -2.05 * tl, 0), jk)
+        mouth = grip + turn @ V((0, 0, 0.36))
         for i, o in enumerate(O["so"]):
             t0 = 1.0 + 0.030 * i
             u = (a - t0) / 0.42
@@ -146,10 +152,8 @@ def pose(st, O, t):
             ex, ey = g.uniform(-0.42, 0.42), g.uniform(-0.55, 0.05)
             ez = 0.62 + 0.70 * math.sqrt(max(0.05, 1 - (ex * ex + ey * ey) / 0.80))
             v = min(1.0, max(0.0, u))
-            put(o, (lerp(0.18, ex, v), lerp(-0.30, ey, v), lerp(2.40, ez, v * v)), None, 1.0 if u > 0 and b < 0.9 else 0.0)
-        kn = 0.12 * S(t * 6) * (b > 0)
-        O["hands"].set((0, 1.30, 0.03), 0.0, armL=(1.25 + kn, 0.0) if b > 0 else (0.8, 0.2), armR=(1.25 - kn, 0.0) if b > 0 else (0.8, 0.2), look=(0, -0.25), mouth="smile", t=t, arrow=False)
-        return {"pts": {"p": (0.95, -0.6, 2.75), "d": (0, -1.1, 0.95)}, "a": a, "b": b}
+            put(o, (lerp(mouth.x, ex, v), lerp(mouth.y, ey, v), lerp(mouth.z, ez, v * v)), None, 1.0 if u > 0 and b < 0.9 else 0.0)
+        return {"pts": {"p": (0.86, -0.6, 2.42), "d": (0, -1.1, 0.95)}, "a": a, "b": b}
     if w == "teste":
         a = t - T_RACE
         b = max(0.0, t - T_KM)
