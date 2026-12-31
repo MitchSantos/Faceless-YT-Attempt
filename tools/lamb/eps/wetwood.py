@@ -37,20 +37,23 @@ def altar(t, x=0.0, y=0.0, s=0.86, wet=False):
     return thing(t, "alt", x, y, 0.0, s) + thing(t, "trn", x, y, 0.0, s) + (thing(t, "wat", x, y, 0.0, s) if wet else [])
 
 
+HOLD, UP, SPOUT = (0.61, 0.19, 0.73), (0.62, 0.17, 0.98), (0.235, 0.14, 0.87)      # the barrel in their hands, tipped over, where the water starts
+
+
 def pour(t, d=1.5):
-    """Two men tip two barrels over the wood, once."""
-    k = []
+    """Two men tip two barrels over the wood, once; the barrels stay between their hands."""
+    k = [(f"{t}-0.05", m, dict(arms=(-2.1, 0.0), lean=-0.16), 0.30) for m in ("m1", "m2")] + [(f"{t}+{d - 0.45:.2f}", m, dict(arms=(-1.75, 0.0), lean=0.0), 0.30) for m in ("m1", "m2")]
     for j, p, sp, sd in (("jrA", "prA", "spA", -1), ("jrB", "prB", "spB", 1)):
-        k += [(f"{t}-0.05", j, dict(ry=-sd * 1.95, z=1.10), 0.30), (f"{t}+0.20", p, dict(vis=1.0, sz=0.05), 0.02), (f"{t}+0.22", p, dict(sz=0.44), 0.20), (f"{t}+0.38", sp, dict(s=0.34), 0.10), (f"{t}+0.55", sp, dict(s=0.26), 0.2), (f"{t}+{d - 0.45:.2f}", sp, dict(s=0.0), 0.2),
-              (f"{t}+{d - 0.50:.2f}", p, dict(vis=0.0), 0.02), (f"{t}+{d - 0.45:.2f}", j, dict(ry=-sd * 0.25, z=1.00), 0.30)]
+        k += [(f"{t}-0.05", j, dict(ry=-sd * 1.95, x=sd * UP[0], y=UP[1], z=UP[2]), 0.30), (f"{t}+0.20", p, dict(vis=1.0, sz=0.05), 0.02), (f"{t}+0.22", p, dict(sz=0.30), 0.20), (f"{t}+0.38", sp, dict(s=0.27), 0.10), (f"{t}+0.55", sp, dict(s=0.22), 0.2), (f"{t}+{d - 0.45:.2f}", sp, dict(s=0.0), 0.2),
+              (f"{t}+{d - 0.50:.2f}", p, dict(vis=0.0), 0.02), (f"{t}+{d - 0.45:.2f}", j, dict(ry=-sd * 0.10, x=sd * HOLD[0], y=HOLD[1], z=HOLD[2]), 0.30)]
     return k
 
 
 def barrels(t):
     k = []
     for j, p, sp, sd in (("jrA", "prA", "spA", -1), ("jrB", "prB", "spB", 1)):
-        k += thing(t, j, sd * 0.56, 0.10, 0.0, 0.66, 1.00, ry=-sd * 0.25) + [(t, p, dict(x=sd * 0.20, y=0.06, z=1.02, sz=0.05, s=1.0, vis=0.0), 0.02)] + thing(t, sp, sd * 0.20, 0.04, 0.0, 0.0, 0.62)
-    return k + who(t, "m1", -0.98, 0.36, PI2 - 0.45, arms=(-1.75, 0.0)) + who(t, "m2", 0.98, 0.36, -PI2 + 0.45, arms=(-1.75, 0.0))
+        k += thing(t, j, sd * HOLD[0], HOLD[1], 0.0, 0.66, HOLD[2], ry=-sd * 0.10) + [(t, p, dict(x=sd * SPOUT[0], y=SPOUT[1], z=SPOUT[2], sz=0.05, s=1.0, vis=0.0), 0.02)] + thing(t, sp, sd * SPOUT[0], SPOUT[1], 0.0, 0.0, 0.62)
+    return k + who(t, "m1", -0.93, 0.34, PI2 - 0.45, arms=(-1.75, 0.0)) + who(t, "m2", 0.93, 0.34, -PI2 + 0.45, arms=(-1.75, 0.0))
 
 
 EP = dict(

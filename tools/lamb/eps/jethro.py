@@ -87,7 +87,7 @@ EP = dict(
         *place("b8-0.10", "camp", "mos", "jet", things=("rkM",)), *camp("b8-0.10"), *who("b8-0.10", "mos", -0.42, 0.0, 0.70, s=0.98, joy=0.6), *who("b8-0.10", "jet", 0.42, 0.0, -0.70, s=0.94, joy=0.8), ("b8-0.10", "rkM", dict(vis=0.0), 0.02), *nod("m:lis-0.2", "mos", 4),
         *place("m:short-0.12", "camp", "mos", "h1", "h2", things=("rkM", "lnB", "lnC", "lnS")), *camp("m:short-0.12"), *judge("m:short-0.12", -0.02, -0.25, 0.1, s=0.90, joy=1.0), *thing("m:short-0.12", "lnS", 0.36, 0.55, -0.1, 0.85), *who("m:short-0.12", "h1", -0.86, 0.25, 0.3, s=0.84, joy=0.8), *thing("m:short-0.12", "lnB", -0.52, 0.90, -0.1, 0.80), *who("m:short-0.12", "h2", 0.92, 0.25, -0.2, s=0.84, joy=0.8), *thing("m:short-0.12", "lnC", 1.05, 1.0, 0.1, 0.80), ("m:short+0.4", "mos", dict(arms=(-2.5, 0.4)), 0.3),
         # what are you carrying?
-        *place("b9-0.10", "camp", "pip", things=("bldr",)), *camp("b9-0.10"), *pip("b9-0.10", 0.0, -0.15, 0.6, s=0.76), *thing("b9-0.10", "bldr", 0.0, 0.0, 0.0, 0.46, 0.88), ("m:what+0.6", "pip", dict(face=0.0), 0.35), *[(f"m:what+{1.2 + 0.25 * i:.2f}", "bldr", dict(rz=0.12 if i % 2 else -0.12), 0.22) for i in range(6)], *nod("m:too+0.4", "pip", 2),
+        *place("b9-0.10", "camp", "pip", things=("bldr",)), *camp("b9-0.10"), *pip("b9-0.10", 0.0, -0.15, 0.6, s=0.76), *thing("b9-0.10", "bldr", 0.0, 0.0, 0.0, 0.46, 0.79), ("m:what+0.6", "pip", dict(face=0.0), 0.35), *[(f"m:what+{1.2 + 0.25 * i:.2f}", "bldr", dict(rz=0.12 if i % 2 else -0.12), 0.22) for i in range(6)], *nod("m:too+0.4", "pip", 2),
     ],
     shots=[
         ("b1-0.10", (0.05, 0.2, 0.92), -90, 11, 5.2, 45, 0.05),
