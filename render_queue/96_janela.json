@@ -1,1 +1,1 @@
-{"script": "eps/janela", "overlay": "eps/janela", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_96_janela.mp4", "rev": 2}
+{"script": "eps/janela", "overlay": "eps/janela", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_96_janela_v2.mp4", "rev": 3, "only": ["707-715", "716-724", "725-733", "734-742", "743-751", "752-760", "761-769", "770-778", "779-787", "788-796", "797-805"], "from_run": "53010884860"}

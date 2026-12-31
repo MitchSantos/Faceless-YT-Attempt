@@ -219,7 +219,7 @@ def pose(st, O, t):
                     p, s = p1.lerp(p2, smooth((u - 0.5) / 0.9)) + V((0, 0, 0.04 * S(t * 2 + i))), 1.0
             put(o, p, s=s)
         O["youf"].set((1.12, -0.95, 0.03), -0.35, armL=(0.3, 0.2), armR=(0.3, 0.2) if a < 0.6 else (2.0, 0.0), look=(-0.2, 0.35), mouth="o", t=t)
-        return {"pts": {"h": (0.42, -0.9, 2.25), "o": (-0.62, -0.8, 3.45), "m": (0.0, -0.8, 0.50)}, "a": a}
+        return {"pts": {"h": (0.42, -0.9, 2.25), "o": (-0.62, -0.8, 2.95), "m": (0.0, -0.8, 0.50)}, "a": a}
     if w == "lugar":
         a = t - T_SEAT
         for i, o in enumerate(O["cl2"]):
@@ -227,7 +227,7 @@ def pose(st, O, t):
             put(o, (1.7 - 3.0 * u, 1.75, (1.75, 2.35, 1.5, 2.1)[i]), s=1.0)
         pt = smooth((a - 0.8) / 0.4) * (1 - smooth((a - 3.4) / 0.4))
         hap = a > 3.6
-        O["you"].set((-0.62, -0.05, 0.52 - 1.45 * 0.30 + 0.02), lerp(0.0, 0.62, pt), legs=(1.45, 1.45), armL=(0.5, 0.15), armR=(lerp(0.5, 1.75, pt), 0.12), look=(lerp(0.0, 0.5, pt), 0.05), mouth="smile" if not hap else "laugh", brow=pt, t=t, arrow=hap)
+        O["you"].set((-0.62, -0.05, 0.52 - 1.45 * 0.30 + 0.02), lerp(0.0, 0.10, pt), legs=(1.45, 1.45), armL=(0.5, 0.15), armR=(lerp(0.5, 0.35, pt) + 1.2 * S(PI * pt), lerp(0.12, 1.75, pt)), look=(lerp(0.0, 0.95, pt), 0.05), mouth="smile" if not hap else "laugh", brow=pt, t=t, arrow=hap)
         return {"pts": {"h": (0.30, 0.7, 1.24), "w": (0.30, 0.7, 2.05)}, "a": a}
     return {}
 
