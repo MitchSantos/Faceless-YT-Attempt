@@ -158,7 +158,7 @@ def pose(st, O, t):
             m = base @ T((0.10, yy * 0.45, 0.03 * (i % 2))) @ R((i - 2.5) * 0.12, 4, "Z") @ R(0.62 - 0.03 * i, 4, "Y") @ R(0.10 * (i - 2.5), 4, "X")
             lay(o, tp, 1.15, 1.15, m)
         O["y2"].set((-0.98, -0.95, 0.03), 0.35, armL=(0.2, 0.1), armR=(1.5, 0.05) if y < 0 else (2.5, 0.2 + 0.2 * S(t * 8)), look=(0.3 if y < 0 else 0.0, 0.1), mouth="smile" if y < 0 else "laugh", t=t, arrow=True)
-        O["mk"].set((0.86, 1.25, 0.10), -0.15, s=1.15, armL=(1.3, 0.1), armR=(0.3, 0.2), look=(-0.25, 0.0), mouth="smile", t=t)
+        O["mk"].set((0.86, 1.25, 0.03), -0.15, s=1.15, armL=(1.3, 0.1), armR=(0.3, 0.2), look=(-0.25, 0.0), mouth="smile", t=t)
         return {"pts": {"b": (0.05, -0.2, 1.62)}, "a": a, "y": y}
     return {}
 

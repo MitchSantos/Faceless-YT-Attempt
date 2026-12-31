@@ -132,7 +132,7 @@ def pose(st, O, t):
     if w == "meia":
         a, b = t - T_TEST, t - T_CUP
         for i, x in enumerate((-0.86, 0.86)):
-            put(O["sock"][i], (x, 0.0, 0.10), (0, 0.03 * S(t * 2 + i), 0), pop(a, 0.2 + 0.3 * i, 0.35) * 1.15)
+            put(O["sock"][i], (x, 0.0, 0.078), (0, 0.03 * S(t * 2 + i), 0), pop(a, 0.2 + 0.3 * i, 0.35) * 1.15)
         go = smooth(b / 1.6)
         for i, q in enumerate(O["m3"]):
             left = i != 5                                       # fifteen of sixteen choose the left one

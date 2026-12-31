@@ -185,7 +185,7 @@ def pose(st, O, t):
     if w == "tenis":
         y = t - T_ASK
         for i, o in enumerate(O["shoe"]):
-            o.matrix_basis = T((-0.60 + 1.20 * i, -0.55, 0.03 + 0.05 * abs(S(t * 3 + i * 1.5)))) @ R(0.45 - 0.9 * i, 4, "Z") @ cena.Matrix.Scale(1.12, 4)
+            o.matrix_basis = T((-0.60 + 1.20 * i, -0.55, 0.019 + 0.05 * abs(S(t * 3 + i * 1.5)))) @ R(0.45 - 0.9 * i, 4, "Z") @ cena.Matrix.Scale(1.12, 4)
         op = 0.5 - 0.5 * C(max(0.0, y - 1.2) * 3.2)
         for j, o in enumerate(O["strap"]):
             m = O["shoe"][1].matrix_basis @ T((-0.20, -0.250 + 0.150 * j, 0.420 + 0.115 * j)) @ R(0.60, 4, "X")
