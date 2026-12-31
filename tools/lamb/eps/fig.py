@@ -33,7 +33,7 @@ def gar(t, x, y, face, **ch):
 
 
 def axe(t, **ch):
-    return held(t, "axe", "own.L", 0.0, -0.03, 0.0, 1.0, **ch)
+    return held(t, "axe", "own.L", 0.0, -0.03, 0.0, 1.0, **{**dict(rz=PI, ry=0.35), **ch})          # the edge looks at the tree
 
 
 def listen(t, **ch):
@@ -98,7 +98,7 @@ EP = dict(
         # and the gardener stepped in front of the tree
         *place("b4-0.10", "garden", "own", "gar", things=("axe",)), *tree("b4-0.10"), *own("b4-0.10", -0.70, -0.10, PI2 - 0.3, sad=-0.8, armL=(-2.7, 0.2)), *axe("b4-0.10"), *gar("b4-0.10", 1.35, 0.0, -PI2 + 0.2, arms=(-0.6, 0.4)), *run("b4+0.05", "gar", 1.35, 0.0, 0.26, 0.0, 0.85, 0.09, 0.13), ("b4+0.75", "gar", dict(face=-0.75, arms=(-1.45, 1.35), sad=0.5), 0.2), ("b4+1.0", "own", dict(lean=0.14, armL=(-2.2, 0.4)), 0.2),
         # give it one more year
-        *place("m:sir-0.12", "garden", "own", "gar", things=("axe",)), *tree("m:sir-0.12"), *own("m:sir-0.12", -0.46, -0.10, PI2 - 0.35, sad=-0.5, armL=(-0.9, 0.2)), *axe("m:sir-0.12"), *gar("m:sir-0.12", 0.42, -0.05, -PI2 + 0.45, arms="pray", sad=0.6), *nod("m:sir+0.3", "gar", 3), ("m:more-0.05", "gar", dict(armR=(-1.8, 0.25), armL=(-0.6, 0.3), head=(-0.1, 0, 0)), 0.25), ("m:more+0.8", "own", dict(armL=(-0.45, 0.15), sad=0.0, head=(0, 0.2, 0)), 0.5),
+        *place("m:sir-0.12", "garden", "own", "gar", things=("axe",)), *tree("m:sir-0.12"), *own("m:sir-0.12", -0.46, -0.10, PI2 - 0.35, sad=-0.5, armL=(-0.75, 0.2)), *axe("m:sir-0.12", ry=1.15), *gar("m:sir-0.12", 0.42, -0.05, -PI2 + 0.45, arms="pray", sad=0.6), *nod("m:sir+0.3", "gar", 3), ("m:more-0.05", "gar", dict(armR=(-1.8, 0.25), armL=(-0.6, 0.3), head=(-0.1, 0, 0)), 0.25), ("m:more+0.8", "own", dict(armL=(-0.45, 0.15), sad=0.0, head=(0, 0.2, 0)), 0.5),
         # I'll dig, and I'll put poop on it
         *place("b5-0.10", "garden", "own", "gar", things=("spade", "pile")), *tree("b5-0.10"), *own("b5-0.10", -0.78, 0.20, PI2 - 0.3, armR="hips", armL="hips", s=0.88), *gar("b5-0.10", 0.80, 0.02, -PI2 + 0.25, armR=(-1.20, 0.10), armL=(-1.0, -0.10)), *thing("b5-0.10", "spade", 0.0, -0.02, 0.0, 1.0, 0.02, hold="gar.R"), *thing("b5-0.10", "pile", -0.24, 0.08, 0.0, 0.40), ("b5+0.3", "pile", dict(s=0.62), 1.6), *dig("b5+0.05"), *dig("b5+0.75"),
         *place("m:poop-0.12", "garden", "gar", "pip", things=("ox", "poopB", "bask", "poop")), *tree("m:poop-0.12"), *thing("m:poop-0.12", "ox", -0.76, 0.66, 0.45, 0.95), *gar("m:poop-0.12", 0.74, -0.05, -PI2 + 0.35, arms=(-1.0, -0.22), joy=0.8), *thing("m:poop-0.12", "bask", 0.0, -0.38, 0.0, 1.0, 0.48, hold="gar.robe"), *thing("m:poop-0.12", "poopB", 0.0, -0.38, 0.0, 0.34, 0.62, hold="gar.robe"), *thing("m:poop-0.12", "poop", 0.16, 0.10, 0.0, 0.0), ("m:poop+0.45", "gar", dict(lean=-0.30, arms=(-1.35, -0.15)), 0.2), ("m:poop+0.62", "poopB", dict(vis=0.0), 0.04), ("m:poop+0.62", "poop", dict(s=0.75), 0.18), *pip("m:poop-0.12", -0.36, -0.55, PI2 - 0.3, s=0.66), ("m:poop+0.70", "pip", dict(face=0.0, x=-0.52, look=0.0), 0.25), *hop("m:poop+0.70", "pip", 2, 0.12, 0.12),
