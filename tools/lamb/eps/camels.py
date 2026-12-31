@@ -39,6 +39,29 @@ def trip(t, x0, x1, y, d, back=False):
     return [(t, "reb", dict(face=(PI2 if x1 > x0 else -PI2) * 0.92, lean=-0.10), 0.10)] + run(t, "reb", x0, y, x1, y, d, 0.08, 0.12)
 
 
+LEFT, WELL = (-0.80, 0.03), (0.33, 0.45)     # where she stands at the trough, and behind the well
+
+
+def leg(t, a, b, d):
+    """One run between the trough and the well."""
+    return [(t, "reb", dict(face=PI2 * 0.98 if b[0] > a[0] else -PI2 * 0.92, lean=-0.10, head=(0, 0, 0)), 0.10)] + run(t, "reb", *a, *b, d, 0.08, 0.12)
+
+
+def splash(t, x, y, z, s=0.40):
+    return [(t, "splA", dict(x=x, y=y, z=z, s=0.1), 0.04), (f"{t}+0.05", "splA", dict(s=s), 0.13), (f"{t}+0.2", "splA", dict(s=0.0), 0.22)]
+
+
+def dip(t, up):
+    """She leans over the wall and lets the jug down into the well; `up` seconds later it comes out full."""
+    return [(t, "reb", dict(face=0.66, lean=0.0, armL=(-1.75, -0.20)), 0.22), (f"{t}+0.24", "reb", dict(lie=-0.16, kneel=0.25, armL=(-1.58, -0.40), head=(0.15, 0, 0)), 0.22), (f"{t}+0.24", "jug", dict(x=0.05, y=-0.08, z=-0.14, rx=-0.45, rz=0.66), 0.22),
+            *splash(f"{t}+0.42", 0.70, -0.06, 0.30), (f"{t}+{up:.2f}", "reb", dict(lie=0.0, kneel=0.0, armL=(-1.75, -0.20), head=(0, 0, 0)), 0.25), (f"{t}+{up:.2f}", "jug", dict(x=0.0, y=-0.03, z=0.0, rx=0.0, rz=0.0), 0.25), (f"{t}+{up + 0.27:.2f}", "reb", dict(armL="down"), 0.2)]
+
+
+def tip(t, back):
+    """At the trough: the jug tips and the water goes in."""
+    return [(t, "reb", dict(face=PI - 0.35, lean=0.0, lie=-0.06, armL=(-1.45, 0.05)), 0.2), (f"{t}+0.12", "jug", dict(rx=-1.2), 0.22), *splash(f"{t}+0.28", -0.64, 0.63, 0.26, 0.25), (f"{t}+{back:.2f}", "jug", dict(rx=0.0), 0.15), (f"{t}+{back:.2f}", "reb", dict(armL="down", lie=0.0), 0.18)]
+
+
 EP = dict(
     slug="camels", title="TEN THIRSTY CAMELS", ref="Genesis 24",
     verse=["\u201cI will draw water for thy camels also,", "until they have done drinking.\u201d"],
@@ -76,7 +99,7 @@ EP = dict(
     keys=[
         # a little water; and ten camels
         *place("0", "far", "serv", "reb", things=("jug",)), *who("0", "serv", 0.45, -0.05, -PI2 + 0.45, arms=(-1.5, -0.25), head=(0.05, 0, 0)), *reb("0", -0.42, -0.10, PI2 - 0.40, armL=(-1.35, 0.05)), ("0.5", "reb", dict(armL=(-1.70, 0.02)), 0.4), ("0.9", "serv", dict(head=(-0.15, 0, 0), joy=0.4), 0.4),
-        *place("m:she-0.12", "herd", "reb", things=("jug", "splA")), *camels("m:she-0.12", 0.9), *reb("m:she-0.12", 0.42, -0.62, PI - 0.35, armL=(-1.5, 0.05)), ("m:she+0.1", "jug", dict(rx=0.9), 0.3), ("m:she-0.12", "splA", dict(x=0.35, y=-0.10, z=0.36, s=0.0), 0.04), ("m:she+0.35", "splA", dict(s=0.45), 0.2), ("m:she+0.7", "splA", dict(s=0.0), 0.3), ("m:she+1.0", "jug", dict(rx=0.0), 0.3), ("m:she+1.2", "reb", dict(face=0.15, armL=(-0.8, 0.3), joy=1.0), 0.4),
+        *place("m:she-0.12", "herd", "reb", things=("jug", "splA")), *camels("m:she-0.12", 0.9), *reb("m:she-0.12", 0.42, -0.62, PI - 0.35, armL=(-1.5, 0.05)), ("m:she+0.1", "jug", dict(rx=-1.1), 0.3), ("m:she-0.12", "splA", dict(x=0.35, y=-0.10, z=0.36, s=0.0), 0.04), ("m:she+0.35", "splA", dict(s=0.45), 0.2), ("m:she+0.7", "splA", dict(s=0.0), 0.3), ("m:she+1.0", "jug", dict(rx=0.0), 0.3), ("m:she+1.2", "reb", dict(face=0.15, armL=(-0.8, 0.3), joy=1.0), 0.4),
         # twenty gallons each
         *place("b1-0.10", "herd", things=()), *camels("b1-0.10", 0.0, y=-0.75, trough=False), ("b1+0.6", "cB", dict(look=0.25), 0.4), ("b1+1.2", "cB", dict(look=0.0), 0.4),
         *place("m:more-0.12", "far", things=tuple(f"pail{i}" for i in range(1, 7))), *thing("m:more-0.12", "cB", 0.0, 0.55, 0.0, 0.92, look=0.0), *[k for i in range(1, 7) for k in [("m:more-0.10", f"pail{i}", dict(s=0.0, x=(i - 3.5) * 0.30, y=-0.55 - 0.12 * (i % 2), z=0.0), 0.04), (f"m:more+{0.05 + 0.16 * i:.2f}", f"pail{i}", dict(s=0.85), 0.14)]],
@@ -94,7 +117,8 @@ EP = dict(
         *place("b5-0.10", "well", "serv", "reb", things=("jug",)), *thing("b5-0.10", "wl", 0.05, 1.10, 0.0, 1.05), *who("b5-0.10", "serv", -0.45, -0.05, PI2 - 0.45, arms=(-1.3, -0.15)), *reb("b5-0.10", 0.45, -0.10, -PI2 + 0.40, armR=(-0.5, 0.2)), ("b5-0.10", "jug", dict(hold="reb.R"), 0.04), ("m:drink-0.15", "reb", dict(armR=(-1.65, 0.0), joy=0.8), 0.3), ("m:drink+0.3", "serv", dict(arms=(-1.7, -0.22), head=(-0.15, 0, 0)), 0.35),
         *place("m:looked-0.12", "herd", "reb", things=("jug",)), *camels("m:looked-0.12", 0.0, trough=False, row=False, y=0.15), *reb("m:looked-0.12", -0.10, -0.45, 0.10), ("m:looked+0.35", "reb", dict(face=PI - 0.6), 0.45), ("m:looked+0.7", "cB", dict(look=0.22), 0.4), ("m:looked+1.3", "cB", dict(look=0.0), 0.3), ("m:get-0.1", "reb", dict(face=0.25, armR=(-1.6, 0.6), joy=1.0), 0.35), ("m:full-0.1", "reb", dict(armR=(-2.4, 0.4)), 0.3), *hop("m:full+0.1", "reb", 3, 0.07, 0.14),
         # and she ran!
-        *place("b6-0.10", "well", "reb", things=("jug", "splA")), *thing("b6-0.10", "wl", 0.98, 0.35, 0.0, 1.05), *thing("b6-0.10", "tr", -1.15, 0.45, 0.35, 0.95), ("b6-0.10", "splA", dict(s=0.0), 0.04), *reb("b6-0.10", -0.70, -0.25, PI2, joy=1.0), *trip("b6-0.05", -0.70, 0.40, -0.25, 1.05), *[k for a, b, m0 in (("m:back", -1, 0.0), ("m:down2", 1, 0.0), ("m:down2+0.95", -1, 0.0)) for k in trip(a, 0.40 if b < 0 else -0.70, -0.70 if b < 0 else 0.40, -0.25, 0.85)], *[k for a, x, y in (("m:down+0.75", 0.90, 0.30), ("m:back+0.85", -1.05, 0.35), ("m:down2+0.80", 0.90, 0.30), ("m:down2+1.75", -1.05, 0.35)) for k in [(a, "splA", dict(x=x, y=y, z=0.42, s=0.1), 0.04), (f"{a}+0.05", "splA", dict(s=0.42), 0.13), (f"{a}+0.2", "splA", dict(s=0.0), 0.22)]],
+        *place("b6-0.10", "well", "reb", things=("jug", "splA")), *thing("b6-0.10", "wl", 0.80, -0.12, 0.0, 0.95), *thing("b6-0.10", "tr", -1.15, 0.45, 0.35, 0.95), ("b6-0.10", "splA", dict(s=0.0), 0.04), *reb("b6-0.10", *LEFT, PI2, joy=1.0),
+        *leg("b6-0.05", LEFT, WELL, 1.05), *dip("m:down-0.45", 1.05), *leg("m:back", WELL, LEFT, 0.80), *tip("m:back+0.86", 0.52), *leg("m:down2", LEFT, WELL, 0.72), *dip("m:down2+0.76", 0.72), *leg("m:down2+1.72", WELL, LEFT, 0.76), *tip("m:down2+2.52", 0.9),
         *place("m:over-0.12", "herd", "reb", things=("jug", "splA")), *camels("m:over-0.12", 0.95), ("m:over-0.12", "splA", dict(s=0.0), 0.04), *reb("m:over-0.12", 1.02, -0.55, -PI2, s=0.80), *[k for i in range(6) for k in trip(f"m:over+{0.0 + 0.62 * i:.2f}", 1.02 if i % 2 == 0 else -1.02, -1.02 if i % 2 == 0 else 1.02, -0.55, 0.58)],
         # he just watched
         *place("b7-0.10", "herd", "serv", things=()), *camels("b7-0.10", 0.9, y=0.35, trough=False, row=False), *who("b7-0.10", "serv", 0.0, -0.35, 0.0, armR=(-2.05, -0.45), armL=(-0.9, -0.35)), *[(f"b7+{0.2 + 0.75 * i:.2f}", "serv", dict(head=(0.02, 0, 0.75 if i % 2 == 0 else -0.75)), 0.6) for i in range(5)], ("m:word+0.0", "serv", dict(head=(0.0, 0.15, 0)), 0.5), ("m:word+0.5", "serv", dict(joy=1.0), 0.4),
