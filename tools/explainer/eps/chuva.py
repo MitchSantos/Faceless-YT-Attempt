@@ -183,7 +183,8 @@ def pose(st, O, t):
     if w == "nome":
         a = t - T_NAME
         ask = t > T_ASK
-        Y = O["you3"].set((0, -0.1, 0.03), 0.18 * S(t * 1.5), armR=(1.45, 0.40), armL=(0.2, 0.2) if not ask else (1.6, 0.5), look=(0.15 * S(t), 0.12), mouth="laugh" if not ask else "smile", t=t, hop=0.07 * abs(S(t * 4)) * (not ask), arrow=False)
+        up = ramp(t, T_ASK - 0.10, T_ASK + 0.25)          # the free arm rises, it does not snap up
+        Y = O["you3"].set((0, -0.1, 0.03), 0.18 * S(t * 1.5), armR=(1.45, 0.40), armL=(lerp(0.2, 1.6, up), lerp(0.2, 0.5, up)), look=(0.15 * S(t), 0.12), mouth="laugh" if not ask else "smile", t=t, hop=0.07 * abs(S(t * 4)) * (1 - up), arrow=False)
         h = Y.hand(1, (0, 0, -0.34)).translation
         tip = R(-0.20 + 0.03 * S(t * 2), 3, "Y") @ R(-0.10, 3, "X")          # leans over the head; the fist holds the end of the stick
         c = h + tip @ V((0, 0, 1.05))
