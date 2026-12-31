@@ -1,1 +1,1 @@
-{"script": "eps/queijo", "overlay": "eps/queijo", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_86_queijo.mp4", "rev": 2}
+{"script": "eps/queijo", "overlay": "eps/queijo", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_86_queijo_v2.mp4", "rev": 3, "only": ["736-763", "764-791", "792-819", "820-847", "848-875", "876-903", "904-931", "932-959", "960-987", "988-1008"], "from_run": "52894877793"}
