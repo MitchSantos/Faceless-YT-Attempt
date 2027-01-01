@@ -122,7 +122,7 @@ EP = dict(
         # I prayed for you
         *place("b7-0.10", "room", "jesus", "peter"), *both("b7-0.10"), ("b7+0.4", "jesus", dict(armL=(-1.35, 0.05)), 0.4),
         *place("m:pray-0.12", "room", "jesus"), *room("m:pray-0.12"), *jesus("m:pray-0.12", 0.0, 0.0, 0.25, joy=0.4, arms=(-0.6, 0.2)), ("m:pray+0.1", "jesus", dict(arms="pray", head=(0.10, 0, 0)), 0.4), ("m:come-0.1", "jesus", dict(arms=(-0.95, 0.45), head=(0, 0.08, 0), joy=0.8), 0.4),
-        *place("m:help-0.12", "room", "jesus", "peter", "bro1", "bro2"), *both("m:help-0.12", sad=0.2), *who("m:help-0.12", "bro1", -0.40, 0.85, 0.2, s=0.86), *who("m:help-0.12", "bro2", 0.36, 0.85, -0.2, s=0.86), ("m:help+0.0", "jesus", dict(armR=(-1.5, 0.9)), 0.35),
+        *place("m:help-0.12", "room", "jesus", "peter", "bro1", "bro2"), *both("m:help-0.12", sad=0.2), ("m:help-0.12", "jesus", dict(x=-0.60), 0.04), ("m:help-0.12", "peter", dict(x=0.62), 0.04), *who("m:help-0.12", "bro1", -0.21, 0.95, 0.06, s=0.84), *who("m:help-0.12", "bro2", 0.25, 0.95, -0.06, s=0.84), ("m:help+0.0", "jesus", dict(armR=(-1.1, 0.5)), 0.35), ("m:help+0.5", "bro1", dict(joy=0.7), 0.3), ("m:help+0.5", "bro2", dict(joy=0.7), 0.3),
         # when you come back
         *place("b8-0.10", "room", "jesus", "peter"), *both("b8-0.10"), ("b8+0.0", "jesus", dict(armL=(-1.35, 0.05), joy=0.7), 0.4),
         *place("m:fall-0.12", "gateS", "peter", things=("starsB", "tL", "tR")), *dark("m:fall-0.12"), *thing("m:fall-0.12", "cg", 0.0, 1.45, 0.0, 1.05), *peter("m:fall-0.12", 0.0, 0.0, 0.0, sad=1.0, kneel=0.85, arms=(-0.9, -0.30), head=(0.30, 0, 0)),
