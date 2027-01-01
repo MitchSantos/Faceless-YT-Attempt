@@ -128,7 +128,7 @@ def pose(st, O, t):
             lay(o, tp, max(0.01, sz), 2.05 * bend, m)
             show([o, tp], g > 0.05)
             tp.scale = (g, g, g)
-        put(O["arr"], (1.02, -0.2, 1.85 + 0.06 * S(t * 6)), (0, 0 if u < 0.3 and fp < 0 else PI, 0), pop(h, 0.6, 0.3) if fp < 0 else 1.0)
+        put(O["arr"], (1.02, -0.2, 1.85 + 0.06 * S(t * 6)), (0, 0 if u < 0.3 and fp < 0 else PI, 0), (pop(h, 0.6, 0.3) * smooth(abs(u - 0.3) / 0.16)) if fp < 0 else 1.0)
         return {"pts": {"f": (0.0, -0.4, 0.36), "b": (-0.62, -0.5, 1.60), "c": (1.02, -0.4, 1.02 if (u < 0.3 and fp < 0) else 2.70)}, "a": a, "h": h, "u": u, "fp": fp}
     if w == "dentro":
         a, b = t - T_JUICE, t - T_GROW

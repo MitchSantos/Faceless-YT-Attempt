@@ -163,7 +163,7 @@ def pose(st, O, t):
             u = max(0.0, u)
             z = 1.20 * u
             tr_ = 0.03 * S(t * 24) * (1 if 1.0 < t < 3.6 else 0)
-            O["tu"].set((0.06 + tr_, -0.55 + 0.72 * u - 0.35 * S(PI * u), 0.03 + z), 0.75, 1.12, kick=1.0 if z > 0.1 else 0.0, t=t, look=-0.5 * S(t * 3) if t > 1.2 else 0.0, walk=None)
+            O["tu"].set((0.06 + tr_, -0.55 + 0.72 * u - 0.35 * S(PI * u), 0.03 + z), 0.75, 1.12, kick=smooth((z - 0.02) / 0.35), t=t, look=-0.5 * S(t * 3) if t > 1.2 else 0.0, walk=None)
             m = smooth((t - 0.30) / 0.75) * (1 - smooth((t - 4.05) / 0.60))      # he walks round behind it, and back when it did not work
             hold = m > 0.6
             go = 0.02 < m < 0.98

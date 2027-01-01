@@ -138,9 +138,9 @@ def pose(st, O, t):
         a = t - T_NAME
         for i, (o, b, h) in enumerate(O["nm"]):
             k = pop(a, 0.2 + 0.45 * i, 0.35)
-            hi = i == 1 and t > T_MART
-            put(o, h + V((0, 0, 0.10 * abs(S(t * 5)) * hi)), (0, 0, 0), k * 0.96)
-            put(b, h + V((0, 0, 1.18 + 0.05 * S(t * 2 + i) + 0.10 * abs(S(t * 5)) * hi)), None, k * (1.15 if hi else 1.0))
+            hi = smooth((t - T_MART) / 0.25) if i == 1 else 0.0
+            put(o, h + V((0, 0, 0.10 * abs(S((t - T_MART) * 5)) * hi)), (0, 0, 0), k * 0.96)
+            put(b, h + V((0, 0, 1.18 + 0.05 * S(t * 2 + i) + 0.10 * abs(S((t - T_MART) * 5)) * hi)), None, k * (1 + 0.15 * hi))
         O["y3"].set((0, -0.80, 0.03), 0.0, armL=(2.5, 0.4), armR=(2.5, 0.4), look=(0.4 * S(t * 1.6), 0.30), mouth="smile", t=t, arrow=False, s=0.78)
         return {"pts": {"a": (-0.94, -0.3, 2.62), "b": (0.0, -0.3, 2.62), "c": (0.94, -0.3, 2.62)}, "a": a, "m": t > T_MART}
     if w == "roma":

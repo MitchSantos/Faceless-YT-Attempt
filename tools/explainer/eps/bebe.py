@@ -182,7 +182,7 @@ def pose(st, O, t):
         if b < 0:
             O["y4"].set((-0.62, -0.42, 0.03), 0.85, armL=(2.35, -0.10), armR=(2.35, -0.10), look=(0.15, 0.28), lean=-0.10 - 0.12 * pull, mouth="flat" if a < 1.4 else "sad", brow=-0.7, t=t, arrow=False)
         else:
-            O["y4"].set((-0.72, -0.42, 0.03), 0.45, armL=(1.7, 0.1), armR=(0.3, 0.2), look=(0.30, 0.18), mouth="smile", brow=0.5, t=t, arrow=False)
+            O["y4"].set((lerp(-0.62, -0.72, smooth(b / 0.35)), -0.42, 0.03), 0.45, armL=(1.7, 0.1), armR=(0.3, 0.2), look=(0.30, 0.18), mouth="smile", brow=0.5, t=t, arrow=False)
         return {"pts": {"l": (0.95, -0.7, 2.82)}, "a": a, "b": b}
     if w == "voce":
         a = t - T_YOU

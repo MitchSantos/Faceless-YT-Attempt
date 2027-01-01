@@ -42,16 +42,16 @@ class Crab:
             arm.parent = self.root
             self.claw.append((s, e, u, arm))
 
-    def set(self, loc, face=0.0, s=1.0, side=0.0, fwd=0.0, t=0.0, lift=0.27, tip=0.0, wave=0.0):
+    def set(self, loc, face=0.0, s=1.0, side=0.0, fwd=0.0, t=0.0, lift=0.27, tip=0.0, wave=0.0, fa=1.0, sa=1.0):
         """side: distance walked sideways; fwd: distance it tries to walk forwards (the legs swing into each other)."""
-        self.root.matrix_basis = T(V(loc) + V((0, 0, lift * s + 0.012 * s * abs(math.sin(side * 11))))) @ R(face, 4, "Z") @ R(tip, 4, "Y") @ cena.Matrix.Scale(s, 4)
+        self.root.matrix_basis = T(V(loc) + V((0, 0, lift * s + 0.012 * sa * s * abs(math.sin(side * 11))))) @ R(face, 4, "Z") @ R(tip, 4, "Y") @ cena.Matrix.Scale(s, 4)
         for sg, i, o in self.leg:
             ph = side * 11 + (PI if (i + (sg > 0)) % 2 else 0)
-            up = 0.10 * max(0.0, math.cos(ph)) if side else 0.0
-            rx = -0.085 * math.sin(ph) if side else 0.0
+            up = 0.10 * sa * max(0.0, math.cos(ph)) if side else 0.0
+            rx = -0.085 * sa * math.sin(ph) if side else 0.0
             ph2 = fwd * 14 + (PI if (i + (sg > 0)) % 2 else 0)
-            ry = 0.13 * math.sin(ph2) if fwd else 0.0
-            up += 0.07 * max(0.0, math.cos(ph2)) if fwd else 0.0
+            ry = 0.13 * fa * math.sin(ph2) if fwd else 0.0
+            up += 0.07 * fa * max(0.0, math.cos(ph2)) if fwd else 0.0
             y = -0.15 + 0.115 * i
             a = V((sg * 0.38, y, -0.02))
             k = V((sg * 0.70 + 0.4 * rx, y * 1.9 + 0.5 * ry, 0.20 + up))
@@ -130,10 +130,11 @@ def pose(st, O, t):
         if a < 3.4:
             f = max(0.0, min(a, 2.5) - 0.6) * 1.0
             tip = 0.16 * S(a * 17) * go + 0.16 * smooth((a - 2.4) / 0.2)
-            O["c2"].set((0.0, 0.35 - 0.10 * f, 0.03), 0.0, 0.92, fwd=f + 0.02 if go > 0 else 0.0, t=t, tip=tip, lift=0.27 - 0.10 * smooth((a - 2.4) / 0.2))
+            m = smooth((a - 3.0) / 0.35)                        # up again
+            O["c2"].set((0.0, lerp(0.35 - 0.10 * f, 0.25, m), 0.03), 0.0, 0.92, fwd=f + 0.02, fa=smooth((a - 0.6) / 0.15) * (1 - smooth((a - 2.6) / 0.3)), t=t, tip=tip * (1 - m), lift=0.27 - 0.10 * smooth((a - 2.4) / 0.2) * (1 - m))
         else:                                                   # sideways it is off like a shot
             x = 0.40 * S(max(0.0, a - 3.5) * 4.2)
-            O["c2"].set((x, 0.25, 0.03), 0.0, 0.92, side=x + 5, t=t, wave=smooth((a - 3.6) / 0.4))
+            O["c2"].set((x, 0.25, 0.03), 0.0, 0.92, side=x + 5, sa=smooth((a - 3.4) / 0.25), t=t, wave=smooth((a - 3.6) / 0.4))
         for i, o in enumerate(O["st"]):
             on = pop(a, 2.45, 0.2) * (1 - smooth((a - 3.2) / 0.2))
             put(o, (0.42 * C(t * 4 + i * 1.257), 0.2, 1.02 + 0.10 * S(t * 4 + i * 1.257)), (0, t * 2 + i, 0), max(0.0, on))

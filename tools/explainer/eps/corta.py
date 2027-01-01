@@ -114,6 +114,7 @@ def pose(st, O, t):
             p0 = V((-0.30, -0.55, 1.75))
             u = min(a, 1.5)
             P = p0 + V((-0.42 * u, -0.35 * u, 0.55 * u - 0.95 * u * u + 0.10 * S(5 * u)))
+            P = V((h.x - 0.36, h.y - 0.16, h.z + 0.40)).lerp(P, smooth(a / 0.22))             # it flies out of the hand
             P.z = max(0.86, P.z)
             q = (1.35 * smooth(a / 1.1), 0.10 + 0.5 * S(4 * u) * (1 - smooth(a / 1.4)), 0.3 * smooth(a))
         put(O["sh"], P, q)
@@ -131,7 +132,7 @@ def pose(st, O, t):
         press = smooth((b - 0.6) / 0.9) if t >= T_THIN else 0.0
         up = smooth((b - (3.5, 3.4, 5.0)[i]) / 0.45) if t >= T_THIN else 0.0
         wb = 0.02 * S(t * 13) * math.exp(-1.6 * max(0.0, b - 1.2)) * (press > 0.4)
-        zt = 2.46 - (0.42, 0.40, 0.62)[i] * press * (1 - up) + 1.6 * up
+        zt = 2.46 - (0.42, 0.40, 0.62)[i] * press * (1 - up) + 2.5 * up + (2.5 * (1 - smooth(b / 0.45)) if i else 0.0)             # up out of the picture, and the next one comes down
         x = 0.0
         if i == 2:
             x = 0.16 * S((b - 1.2) * 4.2) * (1.2 < b < 4.6)

@@ -121,14 +121,14 @@ def pose(st, O, t):
     if w == "meses":
         hi = t > 1.6
         for i, (o, n) in enumerate(O["m"]):
-            f = i == 1 and hi
-            put(o, cell(i) + V((0, -0.25 * f, 0.05 * abs(S(t * 5)) * f)), (0, 0.05 * S(t * 9) * f, 0), 1.12 if f else 1.0)
+            f = smooth((t - 1.6) / 0.25) if i == 1 else 0.0
+            put(o, cell(i) + V((0, -0.25 * f, 0.05 * abs(S((t - 1.6) * 5)) * f)), (0, 0.05 * S((t - 1.6) * 9) * f, 0), 1 + 0.12 * f)
         O["you"].set((0.95, -0.75, 0.03), -0.45, armL=(0.3, 0.2), armR=(2.5, 0.1), look=(-0.20, 0.40), mouth="o" if hi else "smile", brow=0.8, t=t, arrow=False, s=0.80)
         return {"pts": {"f": (-0.35, -0.4, 2.30)}}
     if w == "rei":
         a, b = t - T_KING, t - T_EVEN
         fr = smooth(b / 0.3)
-        O["kg"].set((0, 0.50, 0.34 + 0.03 * abs(S(t * 16)) * fr), 0.0, legs=(1.45, 1.45) if b < 0.1 else (1.2, 1.2), armL=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 + 0.2 * S(t * 14), fr)), armR=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 - 0.2 * S(t * 14), fr)), look=(0.30 * S(t * 5) * fr, -0.10 * fr), mouth="none", eyes=1.0 + 0.3 * fr, brow=1.0 * fr, t=t, arrow=False)
+        O["kg"].set((0, 0.50, 0.34 + 0.03 * abs(S(t * 16)) * fr), 0.0, legs=(lerp(1.45, 1.2, fr),) * 2, armL=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 + 0.2 * S(t * 14), fr)), armR=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 - 0.2 * S(t * 14), fr)), look=(0.30 * S(t * 5) * fr, -0.10 * fr), mouth="none", eyes=1.0 + 0.3 * fr, brow=1.0 * fr, t=t, arrow=False)
         for i, o in enumerate(O["nu"]):
             x1 = (-0.98, -0.34, 0.34, 0.98)[i]
             u = smooth((b - 0.12 * i) / 0.8)

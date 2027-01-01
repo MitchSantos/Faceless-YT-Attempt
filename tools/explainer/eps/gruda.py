@@ -124,8 +124,9 @@ def pose(st, O, t):
     if w == "trilha":
         x = lerp(-0.55, 0.0, smooth(t / 1.6))
         go = t < 1.6
-        d = O["dog"].set((x + 0.48, -0.70, 0.05), PI / 2 - 0.55 if go else 0.15, 1.18, stand=1.0, t=t, walk=t * 0.8 if go else None, wag=1.0, tilt=0.25 * S(t * 2) if not go else 0.0)
-        O["you"].set((x - 0.52, -0.45, 0.05), PI / 2 - 0.35 if go else 0.10, walk=t * 0.8 if go else None, armL=(0.2, 0.1) if go else (1.1 + 0.3 * S(t * 9), -0.2), armR=(0.2, 0.1), look=(0, -0.05) if go else (0.1, -0.35), mouth="smile" if t < 1.7 else "o", brow=0.7 if t > 1.7 else 0, t=t, arrow=True)
+        tn = smooth((t - 1.6) / 0.35)
+        d = O["dog"].set((x + 0.48, -0.70, 0.05), lerp(PI / 2 - 0.55, 0.15, tn), 1.18, stand=1.0, t=t, walk=t * (PI * 4 / 9 / 1.6) if go else None, wag=1.0, tilt=0.25 * S(t * 2) * tn)
+        O["you"].set((x - 0.52, -0.45, 0.05), PI / 2 - 0.35 if go else 0.10, walk=t * 0.775 if go else None, armL=(0.2, 0.1) if go else (1.1 + 0.3 * S(t * 9), -0.2), armR=(0.2, 0.1), look=(0, -0.05) if go else (0.1, -0.35), mouth="smile" if t < 1.7 else "o", brow=0.7 if t > 1.7 else 0, t=t, arrow=True)
         m = O["dog"].root.matrix_basis
         P = ((-0.10, -0.34, 0.62), (0.12, -0.42, 0.52), (-0.21, -0.12, 0.52), (0.20, 0.02, 0.60), (-0.05, -0.48, 0.38), (0.22, -0.22, 0.40), (-0.14, 0.18, 0.66), (0.20, 0.26, 0.48), (-0.20, 0.10, 0.36))
         for i, (o, p) in enumerate(zip(O["bo"], P)):
@@ -179,7 +180,7 @@ def pose(st, O, t):
             put(o, (r.uniform(-1.0, 0.0), r.uniform(-1.25, -0.55), 0.07 + 0.05 * (i // 5)), (0, 0, r.uniform(0, 3)), 1.0 if i < n else 0.0)
         ok = a > 3.8
         O["inv"].set((0.05, 0.92, 0.18), 0.0, armL=(2.6, 0.35) if ok else (1.35 + 0.2 * S(t * 8), -0.1), armR=(2.6, 0.35) if ok else (1.35 + 0.2 * S(t * 8 + 2), -0.1), look=(0, 0.0 if ok else -0.25), mouth="laugh" if ok else "flat", brow=0.5 if ok else -0.6, t=t, arrow=False)
-        put(O["win"], (0.05, -0.10, 0.76 + (0.0 if not ok else 0.10 * abs(S(t * 5)))), (0.35, 0, 0.1), 1.0 if a > 3.5 else 0.0)
+        put(O["win"], (0.05, -0.10, 0.76 + (0.0 if not ok else 0.10 * abs(S((a - 3.8) * 5)))), (0.35, 0, 0.1), pop(a, 3.5, 0.25))
         O["dg"].set((0.86, -0.85, 0.03), -0.35, 0.95, t=t, wag=1.0, tilt=0.35 * S(t * 1.5), tongue=True)
         return {"pts": {}, "a": a}
     if w == "tenis":

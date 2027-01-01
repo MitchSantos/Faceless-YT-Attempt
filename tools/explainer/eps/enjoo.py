@@ -140,7 +140,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["t2"]):
             u = ((i / 6) + 0.16 * t) % 1                         # they come out of the distance behind us and slide away
             sx = -1 if i % 2 else 1
-            put(o, (sx * (2.6 - 1.0 * u) - 1.3 * cv(a), 1.75, 0.03), None, (1.1 - 0.7 * u))
+            put(o, (sx * (3.9 - 2.3 * u) - 1.3 * cv(a), 1.75, 0.03), None, (1.1 - 0.7 * u) * smooth((1 - u) / 0.15))
         k = smooth((a - 1.2) / 0.4) * (1 - smooth((a - 3.2) / 0.4))
         put(O["sig"], (1.22, -0.55, 1.92 - 1.9 * (1 - k)), None, 0.9 if k > 0.01 else 0.0)
         return {"pts": {"d": (0.55, -0.3, 2.30), "y": (-0.55, -0.3, 2.30)}, "a": a}

@@ -95,7 +95,7 @@ def pose(st, O, t):
         zap = 0 < z < 0.45
         back = smooth((z - 0.05) / 0.3)
         x = lerp(-1.25, -0.42, u) - 0.40 * back
-        Y = O["you"].set((x, 0.10, 0.10), lerp(PI / 2 - 0.25, 0.35, back), armR=(0.3, 0.2) if back < 0.5 else (0.7, 0.9), armL=(lerp(0.2, 1.62, smooth(t / 0.9)) if back < 0.5 else 1.5 + 0.5 * S(t * 30) * math.exp(-1.6 * z), 0.12), walk=1.4 * u if u < 1 else None, look=(0.0, 0.0), mouth="smile" if z < 0 else "o", eyes=1.0 if z < 0 else 1.25, brow=0.0 if z < 0 else 1.0, hop=0.30 * S(PI * min(1.0, max(0.0, z) / 0.4)), t=t, arrow=z > 1.0)
+        Y = O["you"].set((x, 0.10, 0.10), lerp(PI / 2 - 0.25, 0.35, back), armR=(0.3, 0.2) if back < 0.5 else (0.7, 0.9), armL=(lerp(0.2, 1.62, smooth(t / 0.9)) if back < 0.5 else 1.5 + 0.5 * S(t * 30) * math.exp(-1.6 * z), 0.12), walk=1.24 * u if u < 1 else None, look=(0.0, 0.0), mouth="smile" if z < 0 else "o", eyes=1.0 if z < 0 else 1.25, brow=0.0 if z < 0 else 1.0, hop=0.30 * S(PI * min(1.0, max(0.0, z) / 0.4)), t=t, arrow=z > 1.0)
         h = Y.hand(0, (0, 0, -0.40)).translation
         zig(O["z0"], h, (0.04, 0.55, 1.30), t, 0.10)
         put(O["z0"], None, None, 1.0 if zap else 0.0)

@@ -114,6 +114,7 @@ def build(st):
         mus.parent = g
         O["lg"].append((g, h, mus))
     O["ban"] = blob("stn", (0.10, -0.55, 0.10), (0.16, 0.13, 0.09), mat("stonem", (0.58, 0.56, 0.54), 0.8), 20)
+    O["ban2"] = copy(O["ban"])
     O["tree"] = [join("tree", [cyl("t0", (0, 0, 0.40), 0.065, 0.8, mat("trunk", (0.46, 0.30, 0.18), 0.8), 14), blob("t1", (0, 0, 1.05), (0.40, 0.34, 0.42), mat("leafb", (0.34, 0.62, 0.34), 0.8), 24)]) for _ in range(3)]
     return O
 
@@ -153,12 +154,13 @@ def pose(st, O, t):
         put(O["m2"], tuple(along(O["bk"], u2) + V((0, -0.05, 0))), None, 1.0 if 0 <= u2 < 1 else 0.0)
         put(O["m3"], tuple(along(O["up"], u3) + V((0, -0.05, 0))), None, (1.0 if 0 <= u3 < 1 else 0.0) * (0.0 if slow else 1.0))
         e = a - t0 - d1 - d2
-        kk = 0.0 if e < 0 else smooth(e / 0.25) * math.exp(-0.5 * max(0.0, e - 0.25)) * (0.75 + 0.25 * C(e * 4))
+        kk = 0.0 if e < 0 else smooth(e / 0.25) * math.exp(-0.5 * max(0.0, e - 0.25)) * (0.75 + 0.25 * C(e * 4)) * (1 - smooth((a - 6.15) / 0.35) * slow)
         O["shin"].rotation_euler = (0, -1.05 * kk, 0)
         retube(O["mus"], [tuple(p) for p in bez([(-0.42, 0.28, 1.16), (-0.05, 0.27, 1.20 + 0.05 * kk), (0.30, 0.27, 1.18 + 0.03 * kk), (0.62, 0.28, 1.08)], 12)], [k * (1 + 0.35 * kk) for k in (0.3, 0.7, 1.0, 1.15, 1.2, 1.2, 1.15, 1.05, 0.9, 0.7, 0.5, 0.35, 0.30)])
         put(O["sw"], None, None, 1 + 0.45 * math.exp(-4 * abs(b - d1)))
         tp = tapat(a, t0)
-        O["h2"].matrix_basis = T((1.30, 0.20, 1.12)) @ R(lerp(-0.70, -1.45, tp), 4, "Y") @ cena.Matrix.Scale(0.80 if a < 2.0 else 1e-4, 4)
+        out = max(smooth((a - 1.7) / 0.4), 0.0 if slow else 1 - smooth(a / 0.35))                 # the hammer comes from the side and leaves that way
+        O["h2"].matrix_basis = T((1.30 + 1.5 * out, 0.20, 1.12)) @ R(lerp(-0.70, -1.45, tp), 4, "Y") @ cena.Matrix.Scale(0.80 if out < 0.999 else 1e-4, 4)
         return {"pts": {"k": (0.62, -0.2, 1.40), "m": (0.18, -0.2, 1.52), "s": (-0.40, -0.2, 1.58), "b": (0.02, -0.2, 2.42)}, "a": a, "slow": slow, "u1": u1, "u2": u2, "u3": u3, "e": e}
     if w == "rua":
         a = t - T_WHY
@@ -169,7 +171,8 @@ def pose(st, O, t):
             x = 3.4 - ((i * 2.3 + d * 1.35) % 6.9)
             put(o, (x, 1.45, 0.03), None, 1.0 if abs(x) < 2.75 else 0.0)
         x = 0.32 - ((c - 1.25) * 0.62 * 1.35)
-        put(O["ban"], (x, -0.52, 0.12), None, 1.0 if abs(x) < 2.6 else 0.0)
+        put(O["ban"], (x, -0.52, 0.12), None, 1.0)
+        put(O["ban2"], (x + 3.2 * 0.62 * 1.35 * (-1 if c < 1.6 else 1), -0.52, 0.12), None, 1.0)               # the last stone and the next one
         # a walk with knees: q = where in the step; at the stone the front knee gives way and catches itself
         hip = 0.0
         q = a * 2 * PI / 1.6

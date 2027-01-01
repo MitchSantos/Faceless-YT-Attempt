@@ -118,8 +118,8 @@ def pose(st, O, t):
         a, b = t - T_RND, t - T_TRY
         up = smooth((a - 0.6) / 1.0)
         # stood on its edge and pushed down, turned this way and that: it always catches
-        k = [0.0, 0.8, -0.6, 1.3][min(3, int(max(0.0, b) / 1.3))]
-        q = (max(0.0, b) % 1.3) / 1.3
+        q, i = (max(0.0, b) % 1.3) / 1.3, min(3, int(max(0.0, b) / 1.3))
+        k = lerp((0.0, 0.8, -0.6, 1.3)[i], (0.8, -0.6, 1.3, 1.3)[i], smooth((q - 0.64) / 0.34))         # lifted, it is turned for the next try
         dn = S(PI * min(1.0, q * 1.6)) if 0 < b < 5.0 else 0.0
         flat = smooth((b - 5.0) / 0.5)
         zup = 2.45 - 0.66 * dn

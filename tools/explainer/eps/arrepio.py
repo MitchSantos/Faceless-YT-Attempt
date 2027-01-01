@@ -143,7 +143,7 @@ def pose(st, O, t):
         B = O["me"].set((0, 0.10, 0.03), 0.10 * S(t * 0.9), armL=(0.55 - 0.45 * k, 0.05 + 0.10 * k), armR=(0.55 - 0.45 * k, 0.05 + 0.10 * k), look=(0.15 * S(t * 1.1), 0.0), mouth="sad" if b < 0.8 else "smile", brow=-0.8 if b < 0.8 else 0.3, t=t, squash=1 + 0.012 * S(t * 40) * (1 - smooth(b / 1.0)))
         for o, p, d, s in O["tuft"]:
             q = (d * lerp(0.35, 1.0, k) + V((0, 0, -1)) * lerp(1.0, 0.05, k))
-            o.matrix_basis = T(p) @ turn_to(q) @ cena.Matrix.Scale(s * lerp(0.9, 1.25, k), 4)
+            o.matrix_basis = T(p) @ turn_to(q) @ cena.Matrix.Scale(max(1e-4, s * (lerp(0.9, 1.25, k) if d.z < 0.5 else 1.25 * smooth((k - 0.45) / 0.45))), 4)      # on top of the head they grow out
         put(O["warm"], (0, 0.05, 1.05), None, (1 + 0.02 * S(t * 3)) * pop(b, 0.2, 0.7))
         for i, o in enumerate(O["sn"]):
             u = (t * 0.30 + i / 46) % 1

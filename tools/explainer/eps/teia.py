@@ -117,7 +117,7 @@ def build(st):
     O["dry"] = tube("dry", [(-1.8 + 0.1 * k, 0, 2.35) for k in range(37)], 0.034, si)
     O["wet"] = tube("wet", [(-1.8 + 0.1 * k, 0, 1.35) for k in range(37)], 0.026, si)
     O["dr"] = [blob("dp", (0, 0, 0), (0.092, 0.078, 0.078), gl, 18) for _ in range(9)]
-    O["fg"] = [join("fg", [blob("f0", (0, 0, -0.10), (0.19, 0.17, 0.24), M["skin"][1], 28), cyl("f1", (0, 0, -0.52), 0.185, 0.85, M["skin"][1], 32), blob("f2", (0, -0.150, -0.06), (0.105, 0.040, 0.125), mat("nail", (0.98, 0.80, 0.74), 0.3), 20), cyl("f3", (0, 0, -1.02), 0.24, 0.40, M["accent"], 32)]) for _ in (0,)]
+    O["fg"] = [join("fg", [blob("f0", (0, 0, -0.10), (0.19, 0.17, 0.24), M["skin"][1], 28), cyl("f1", (0, 0, -0.52), 0.185, 0.85, M["skin"][1], 32), blob("f2", (0, -0.150, -0.06), (0.105, 0.040, 0.125), mat("nail", (0.98, 0.80, 0.74), 0.3), 20), cyl("f3", (0, 0, -1.92), 0.24, 2.20, M["accent"], 32)]) for _ in (0,)]
     # ---- one foot, very close
     st.set("pata", 5.8, 4.6, (0.62, 0.56, 0.66), (0.94, 0.80, 0.52))
     O["th"] = tube("th", [(-1.8 + 0.1 * k, 0.0, 1.05) for k in range(37)], 0.030, si)
@@ -170,12 +170,12 @@ def pose(st, O, t):
             sag, off = 0.0, 0.05 * S(9 * (a - 1.75)) * math.exp(-2.5 * (a - 1.75)) if a > 1.75 else 0.0
             O["fg"][0].matrix_basis = T((0.0, -0.16, zf - 0.0))
         else:
-            c = (b - 0.3) % 9
+            c = max(0.0, b - 0.3)
             up = smooth(c / 0.5)
             pull = 0.55 * smooth((c - 0.9) / 1.0) * (1 - 0.35 * S(max(0.0, c - 1.9) * 3.0) ** 2 * (1 if c > 1.9 else 0))
-            zf = lerp(0.35, 1.35 - 0.05, up) - (pull if c > 0.9 else 0.0)
+            zf = lerp(lerp(1.0, 0.85, smooth(b / 0.3)), 1.35 - 0.05, up) - (pull if c > 0.9 else 0.0)
             sag, off = pull if c > 0.9 else 0.0, 0.0
-            O["fg"][0].matrix_basis = T((0.0, -0.10, zf))
+            O["fg"][0].matrix_basis = T((0.0, lerp(-0.16, -0.10, smooth(b / 0.3)), zf))
         retube(O["dry"], [(-1.8 + 0.1 * k, 0, 2.35 + off * hat(-1.8 + 0.1 * k, 0, 1.8)) for k in range(37)])
         f = lambda x: 1.35 - sag * hat(x, 0, 1.35) ** 1.15    # noqa: E731
         retube(O["wet"], [(-1.8 + 0.1 * k, 0, f(-1.8 + 0.1 * k)) for k in range(37)])
