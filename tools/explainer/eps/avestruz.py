@@ -68,6 +68,7 @@ class Ostrich:
         low = max(0.0, min(1.0, (1.4 - p.z) / 1.2))
         m0 = V((0, -0.52, 1.18)).lerp(V((0, -0.62, 1.02)), low)
         m1 = V((0, -0.60, 1.55)).lerp(V((0, (p.y - 0.62) / 2 - 0.10, max(p.z + 0.30, (p.z + 0.95) / 2))), low)
+        m1.z = min(m1.z, max(p.z + 0.31 - 0.17 * max(0.0, min(1.0, (p.z - 0.8) / 0.4)), (p.z + 0.95) / 2))      # no sharp bend while the head goes up or down
         m0, m1 = m0.lerp(V((0, -0.58, 0.88)), sit), m1.lerp(V((0, (p.y - 0.58) / 2 - 0.05, 0.775)), sit)
         self.head.matrix_basis = T(p) @ R(look, 4, "Z") @ R(nod, 4, "X")
         retube(self.neck, [tuple(v) for v in bez([V((0, -0.24, lerp(1.08, 0.98, sit))), m0, m1, p + V((0, 0.02, -0.01))], 18)])

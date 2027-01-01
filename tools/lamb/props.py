@@ -698,7 +698,7 @@ def p_court(m, rng, W, kit, n, w=5.0, d=3.4):
     for i in range(1, k):
         o.append(kit.box(n + "_joint", (-w / 2 + w * i / k, 0, 0.0150), (0.012, d - 0.02, 0.002), m["wall2"], 0.0))
     for j in range(1, 5):
-        o.append(kit.box(n + "_joint", (0, -d / 2 + d * j / 5, 0.0150), (w - 0.02, 0.012, 0.002), m["wall2"], 0.0))
+        o.append(kit.box(n + "_joint", (0, -d / 2 + d * j / 5, 0.0154), (w - 0.02, 0.012, 0.002), m["wall2"], 0.0))
     for q in p_temple(m, rng, W, kit, n + "_t", cols=5, span=4.3, depth=1.0, h=2.15):
         q.location.y += d / 2 + 0.72
         o.append(q)
