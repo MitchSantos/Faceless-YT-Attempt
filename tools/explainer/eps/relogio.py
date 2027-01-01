@@ -127,7 +127,7 @@ def pose(st, O, t):
         up = smooth((a - 0.6) / 1.1)
         go = smooth((a - 1.9) / 0.35)
         an = -0.5 - 0.9 * max(0.0, a - 0.3) * 0.6
-        B = T((0, lerp(-0.1, 0.35, up), lerp(0.03, 1.62, up))) @ R(PI / 2 * up, 4, "X")
+        B = T((0, lerp(-0.1, 0.35, up), 0.03 + 1.46 * S(PI / 2 * up) + 0.13 * up)) @ R(PI / 2 * up, 4, "X")      # its edge stays on the table, never in it
         k = 1 - go
         for o, q in ((O["pl"], T((0, 0, 0))), (O["ps"], T((0, 0, 0.08)) @ cena.Matrix.Diagonal((1, 1, max(0.03, 1 - smooth((a - 1.1) / 0.6)), 1))), (O["ph"], T((0, 0, 0.095)) @ R(an, 4, "Z") @ cena.Matrix.Diagonal((0.95, 1.3, 1, 1)))):
             o.matrix_basis = B @ q @ cena.Matrix.Scale(max(1e-4, k), 4)

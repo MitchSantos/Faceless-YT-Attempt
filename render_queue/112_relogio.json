@@ -1,1 +1,1 @@
-{"script": "eps/relogio", "overlay": "eps/relogio", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_112_relogio.mp4", "rev": 2}
+{"script": "eps/relogio", "overlay": "eps/relogio", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_112_relogio_v2.mp4", "rev": 3, "only": ["301-302", "303-304", "305-306", "307-308", "309-310", "311-312", "313-314", "315-316", "317-318", "319-320", "321-322", "323-324", "325-326", "327-328", "329-330", "331-332"], "from_run": "53161189510"}
