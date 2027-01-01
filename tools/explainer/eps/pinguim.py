@@ -151,7 +151,7 @@ def build(st):
     O["you6"] = Boneco(M, you=True, s=1.55)
     O["p6"] = Pinguim(M)
     so = [mat("so%d" % k, c, 0.7) for k, c in enumerate(((0.88, 0.30, 0.28), (0.96, 0.92, 0.84)))]
-    O["sock"] = [join("sk", [cyl("s%d" % j, (0, 0, 0.045 + 0.05 * j), 0.105, 0.052, so[j % 2], 24) for j in range(5)] + [blob("sf", (0, -0.075, 0.045), (0.105, 0.17, 0.062), so[0], 20)]) for _ in range(2)]
+    O["sock"] = [join("sk", [cyl("s%d" % j, (0, 0, 0.045 + 0.05 * j), 0.105, 0.052, so[j % 2], 24) for j in range(5)] + [blob("sf", (0, -0.100, 0.045), (0.135, 0.19, 0.070), so[0], 20)]) for _ in range(2)]
     return O
 
 

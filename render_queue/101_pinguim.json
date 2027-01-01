@@ -1,1 +1,1 @@
-{"script": "eps/pinguim", "overlay": "eps/pinguim", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_101_pinguim.mp4", "rev": 2}
+{"script": "eps/pinguim", "overlay": "eps/pinguim", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_101_pinguim_v2.mp4", "rev": 3, "only": ["766-806", "807-847", "848-888", "889-929", "930-970", "971-1008"], "from_run": "53061517724"}
