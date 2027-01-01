@@ -1,1 +1,1 @@
-{"script": "eps/moeda", "overlay": "eps/moeda", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_108_moeda.mp4", "rev": 2}
+{"script": "eps/moeda", "overlay": "eps/moeda", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_108_moeda_v2.mp4", "rev": 3, "only": ["606-645", "646-685", "686-725", "726-765", "766-805", "806-845", "846-885", "886-925", "926-965", "966-1005", "1006-1008"], "from_run": "53127389608"}

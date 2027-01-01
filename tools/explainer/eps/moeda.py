@@ -142,11 +142,11 @@ def pose(st, O, t):
         return {"pts": {"a": (-0.82, -0.5, 0.50), "b": (0.82, -0.5, 0.50)}, "a": a, "b": b}
     if w == "newton":
         a = t - T_NEWT
-        Y = O["nw"].set((-0.25, 0.1, 0.03), 0.12, armR=(1.75, 0.05), armL=(0.3, 0.2), look=(0.28, 0.02), mouth="smile", brow=0.3, t=t, arrow=False)
+        Y = O["nw"].set((-0.25, 0.1, 0.03), 0.12, armR=(1.20, 0.62), armL=(0.3, 0.2), look=(0.40, -0.06), mouth="smile", brow=0.3, t=t, arrow=False)
         O["wig"].matrix_basis = Y.M @ Y.B @ Y.H
         show(O["wig"], True)
         h = Y.hand(1, (0, 0, -0.40)).translation
-        put(O["c2"], (h.x + 0.05, h.y - 0.12, h.z + 0.50), (0, 0, 0.9 * S(t * 1.6)), 0.95)
+        put(O["c2"], (h.x + 0.08, h.y - 0.12, h.z + 0.34), (0, 0, 0.9 * S(t * 1.6)), 0.95)
         q = a - 2.6
         z0 = Y.top(0.62).z if hasattr(Y.top(0.62), "z") else 2.0
         f = min(1.0, max(0.0, q / 0.45))
@@ -161,14 +161,14 @@ def pose(st, O, t):
         return {"pts": {"n": (-0.25, -0.6, 2.55)}, "a": a}
     if w == "dedos":
         a = t - T_NOW
-        Y = O["bl"].set((0.25, 0.25, 0.03), -0.05, armL=(1.45, -0.02), armR=(1.45, -0.02), look=(0.12 * S(t * 1.4), 0.05), mouth="smile", t=t, arrow=False)
+        Y = O["bl"].set((0.33, 0.25, 0.03), -0.05, armL=(1.20, 0.50), armR=(1.20, 0.50), look=(0.12 * S(t * 1.4), 0.05), mouth="smile", t=t, arrow=False)
         O["gls"].matrix_basis = Y.M @ Y.B @ Y.H @ T((0, -0.252, 0.19))
         show(O["gls"], True)
         for i in range(2):
             h = Y.hand(i, (0, 0, -0.40)).translation
-            put(O["two"][i], (h.x, h.y - 0.08, h.z + 0.38), (0, 0.8 * S(t * 2.4 + i), 0.75 * (1 if i else -1)), 0.95)
+            put(O["two"][i], (h.x + (0.04 if i else -0.04), h.y - 0.08, h.z + 0.20), (0, 0.8 * S(t * 2.4 + i), 0.75 * (1 if i else -1)), 0.95)
         O["you3"].set((-1.08, -0.75, 0.03), 0.55, armR=(1.4, 0.0) if a > 2.6 else (0.3, 0.2), armL=(0.3, 0.2), look=(0.4, 0.1) if a < 2.6 else (0.0, 0.0), mouth="o" if a < 2.6 else "smile", t=t, arrow=True)
-        return {"pts": {"a": (-0.35, -0.6, 0.42), "b": (0.85, -0.6, 0.42)}, "a": a}
+        return {"pts": {"a": (-0.28, -0.6, 0.38), "b": (0.94, -0.6, 0.38)}, "a": a}
     return {}
 
 
