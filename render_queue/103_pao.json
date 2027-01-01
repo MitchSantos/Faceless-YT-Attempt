@@ -1,1 +1,1 @@
-{"script": "eps/pao", "overlay": "eps/pao", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_103_pao.mp4", "rev": 2}
+{"script": "eps/pao", "overlay": "eps/pao", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_103_pao_v2.mp4", "rev": 3, "only": ["778-801", "802-825", "826-849", "850-873", "874-897", "898-921", "922-945", "946-969", "970-993", "994-1008"], "from_run": "53085378239"}

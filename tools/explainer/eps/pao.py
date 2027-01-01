@@ -138,7 +138,7 @@ def pose(st, O, t):
         a = t - T_FALL - 2.6
         if top:
             q = t - T_TOP
-            Y = O["you2"].set((-0.62, -0.28, 2.45 - 0.30 * 1.3 + 0.03), 0.25, legs=(1.45, 1.45), armR=(1.55, -0.30), armL=(0.5, 0.3), look=(0.1, -0.1), mouth="laugh" if (q * 1.6) % 1 < 0.5 else "smile", t=t, arrow=False)
+            Y = O["you2"].set((-0.36, -0.56, 2.45 - 0.30 * 1.3 + 0.03), 0.25 + 0.05 * S(q * 1.3), legs=(0.85 + 0.22 * S(q * 3.4), 0.85 - 0.22 * S(q * 3.4)), armR=(1.55 + 0.15 * S(q * 2.6), -0.30), armL=(0.5, 0.3), look=(0.1 + 0.10 * S(q * 1.3), -0.06 + 0.09 * S(q * 2.6 + 0.5)), mouth="laugh" if (q * 1.6) % 1 < 0.5 else "smile", t=t, arrow=False)
             h = Y.hand(1, (0, 0, -0.40)).translation
             put(O["pao2"], (h.x + 0.02, h.y - 0.12, h.z + 0.10), (0.5, 0.1, 0.2), 0.40)
         else:
@@ -170,7 +170,7 @@ EP = dict(
     end=END, title=("POR QUE O PÃO CAI COM", "A MANTEIGA PRA BAIXO?"), counter=counter, fstop=3.4,
     shots=[(0, "mesa", (0.12, 0, 1.24), 4.9, -4, 14), (T_SLOW, "mesa", (0.20, 0, 1.20), 4.6, 4, 14), (T_SLOW, "mesa", (0.06, 0, 0.82), 3.2, -3, 9, "cut"), (T_WHY, "mesa", (0.24, 0, 0.74), 2.9, 4, 14),
            (T_WHY, "balanca", (0, 0, 1.45), 5.7, -4, 9, "cut"), (T_TEST, "balanca", (0, 0, 1.45), 5.5, 4, 9), (T_TEST, "cem", (0, 0, 0.55), 6.4, -3, 52, "cut"), (T_HIGH, "cem", (0, 0, 0.45), 6.0, 3, 56),
-           (T_HIGH, "alta", (-0.10, 0, 1.95), 6.6, -4, 8, "cut"), (T_TOP, "alta", (0.0, 0, 1.80), 6.2, 3, 8), (T_TOP, "alta", (-0.55, 0, 2.95), 4.0, -4, 4, "cut"), (T_CARD - 0.1, "alta", (-0.55, 0, 2.95), 3.8, 4, 4), (T_CARD + 1.2, "alta", (-0.40, 0, 2.10), 7.8, 4, 4)],
+           (T_HIGH, "alta", (-0.10, 0, 1.95), 6.6, -4, 8, "cut"), (T_TOP, "alta", (0.0, 0, 1.80), 6.2, 3, 8), (T_TOP, "alta", (-0.42, 0, 2.95), 4.0, -4, 4, "cut"), (T_CARD - 0.1, "alta", (-0.42, 0, 2.95), 3.8, 4, 4), (T_CARD + 1.2, "alta", (-0.40, 0, 2.10), 7.8, 4, 4)],
     caps=[(0.0, "ELE SEMPRE CAI DO LADO ERRADO?"), (T_VOTE, "VOTE ANTES DE VER A RESPOSTA"), (T_SLOW, "EM CÂMERA LENTA…"), (T_SLOW + 2.6, "A QUEDA É CURTA DEMAIS"), (T_SLOW + 5.4, "SÓ DÁ TEMPO DE MEIA VOLTA", GOLD, INK), (T_WHY, "A CULPA É DA MANTEIGA?"), (T_WHY + 2.4, "NÃO! ELA É LEVE DEMAIS", RED, CREAM), (T_TEST, "100 PÃES DERRUBADOS DA MESA"), (T_TEST + 4.0, "NÃO É SEMPRE… MAS É MAIS", GOLD, INK), (T_HIGH, "E DE UMA MESA DE 3 METROS?"), (T_FALL + 2.7, "VOLTA INTEIRA: PÃO SALVO!", TEAL, CREAM), (T_TOP, "SOLUÇÃO: COMER AQUI EM CIMA"), (T_TOP + 2.2, "NA SUA CASA, CAI COMO?", GOLD, INK)],
     tags=[(1.6, T_VOTE, "s", "PLAFT!", GOLD, INK, 0, 40), (T_WHY + 0.9, T_TEST, "a", "PÃO: 35 g", CREAM, INK, 0, 36), (T_WHY + 0.9, T_TEST, "b", "MANTEIGA: 4 g", GOLD, INK, 0, 34)],
     card=(T_CARD, [(GOLD, "SÓ MEIA VOLTA", "é o que dá tempo, da mesa ao chão"), (RED, "NÃO É A MANTEIGA", "ela é leve demais pra puxar"), (TEAL, "62 DE CADA 100", "caíram com a manteiga pra baixo")], "PRÓXIMO: SANGUE DOCE EXISTE?"),
