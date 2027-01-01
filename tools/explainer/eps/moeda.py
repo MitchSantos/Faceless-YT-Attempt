@@ -52,6 +52,7 @@ def build(st):
     for x in (-1.2, 1.2):
         box("tl", (x, 0.05, 0.32), (0.16, 0.9, 0.58), wd, 0.02)
     O["thief"] = Boneco(M, shirt=3, skin=1, hair=2, s=1.5)
+    box("stool", (0, 1.00, 0.18), (0.95, 0.62, 0.30), wd, 0.03)          # he stands on a step: face and hands above the coin
     hat = mat("cap", (0.34, 0.22, 0.30), 0.8)
     O["hat"] = join("hat", [lathe("h0", [(0.0, 0.22), (0.14, 0.20), (0.24, 0.10), (0.27, 0.0), (0.0, 0.0)], hat, seg=32), ring("h1", (0, 0, 0.01), 0.265, 0.035, hat, seg=32)])
     O["c1"] = [coin("cc%d" % i, au, 0.36, 0.07, 0, "head", au2) for i in range(1)]
@@ -95,26 +96,31 @@ def pose(st, O, t):
         a, b = t - T_OLD, t - T_CLIP
         rich = t > T_RICH
         cut = b > 0 and not rich
-        Y = O["thief"].set((0, 0.98, 0.03), 0.0, armL=(1.35, -0.05), armR=(1.35 + 0.05 * S(t * 14) * cut, -0.05), look=(0.55 * S(t * 0.9) * (a < 2.2), -0.30 if cut else -0.10), mouth="laugh" if rich and (t * 1.8) % 1 < 0.55 else "smile", brow=-0.6, gaze=(0.6 * S(t * 2.0), 0.0) if not cut else (0, 0), t=t, arrow=False)
+        Y = O["thief"].set((0, 0.96, 0.33), 0.0, armL=(1.30 + 0.03 * S(t * 7) * cut, 0.12), armR=(1.30 + 0.05 * S(t * 14) * cut, 0.72), look=(0.55 * S(t * 0.9) * (a < 2.2), -0.30 if cut else -0.10), mouth="laugh" if rich and (t * 1.8) % 1 < 0.55 else "smile", brow=-0.6, gaze=(0.6 * S(t * 2.0), 0.0) if not cut else (0, 0), t=t, arrow=False)
         O["hat"].matrix_basis = Y.M @ Y.B @ Y.H @ T((0, 0.0, 0.35))
         show(O["hat"], True)
         n = min(6, max(0, int(b / 0.80) + 1)) if b > 0 else 0
         for i, o in enumerate(O["c1"]):
             q = b - 0.80 * i
+            flat = (0.98 + 0.015 * S(i * 2.1), 0.02 + 0.015 * C(i * 1.7), 0.765 + 0.078 * i)      # the finished ones lie in a stack
             if q < 0 and not rich:                               # waiting in a row on the left
-                put(o, (-1.12 + 0.0 * i, -0.15 + 0.10 * i - 0.2, 0.72 + 0.36), (0, 0, 0.5), 1.0)
-            elif q < 0.80 and not rich:                          # under the shears, turning
+                put(o, (-1.12, -0.35 + 0.10 * i, 0.72 + 0.36), (0, 0, 0.5), 1.0)
+            elif q < 0.80 and not rich:                          # his left hand turns it under the shears
                 k = q / 0.80
-                put(o, (0.0, -0.15, 1.10), (0, 5.6 * k, 0.0), lerp(1.0, 0.86, k))
+                put(o, (-0.26, 0.38, 1.10), (0, 5.6 * k, 0.0), lerp(1.0, 0.86, k))
                 if k < 0.25:                                    # it comes over from the pile
                     m = smooth(k / 0.25)
-                    put(o, (lerp(-1.12, 0.0, m), lerp(-0.35 + 0.10 * i, -0.15, m) - 0.25 * S(PI * m), lerp(1.08, 1.10, m) + 0.10 * S(PI * m)), (0, 5.6 * k, 0.5 * (1 - m)), lerp(1.0, 0.86, k))
+                    put(o, (lerp(-1.12, -0.26, m), lerp(-0.35 + 0.10 * i, 0.38, m) - 0.25 * S(PI * m), lerp(1.08, 1.10, m) + 0.10 * S(PI * m)), (0, 5.6 * k, 0.5 * (1 - m)), lerp(1.0, 0.86, k))
             else:                                               # shaved, on the right
                 m = smooth((q - 0.80) / 0.22) if not rich else 1.0
-                put(o, (lerp(0.0, 0.52 + 0.17 * i, m), lerp(-0.15, -0.30, m) - 0.45 * S(PI * m), lerp(1.10, 1.03, m)), (0, lerp(5.6 - 2 * PI, 0.4 * i, m), 0.55 * m), 0.86)
-        op = 0.30 * abs(S(t * 13)) if cut else 0.25
+                put(o, (lerp(-0.26, flat[0], m), lerp(0.38, flat[1], m) - 0.40 * S(PI * m), lerp(1.10, flat[2], m) + 0.16 * S(PI * m)), (-PI / 2 * m, lerp(5.6 - 2 * PI, 0.0, m), 0.0), 0.86)
+        op = 0.30 * abs(S(t * 13)) if cut else 0.16
+        h = Y.hand(1, (0, 0, -0.34)).translation                   # the shears sit in his right hand
+        d = V((0.14, 0.36, 1.17)) - h
+        yaw, pitch = math.atan2(d.y, d.x), math.atan2(d.z, math.hypot(d.x, d.y))
+        piv = h + d.normalized() * 0.27
         for i, o in enumerate(O["sh"]):
-            put(o, (0.62, -0.22, 1.30), (0, PI - 0.45 + (op if i else -op), 0), 0.9 if cut else 0.0)
+            put(o, piv, (0, -pitch + (op if i else -op), yaw), 0.9)
         got = 0
         for i, o in enumerate(O["heap"]):
             t0 = 0.10 + 0.066 * i
@@ -122,15 +128,15 @@ def pose(st, O, t):
             got += u >= 1
             g = random.Random(i)
             r, an = 0.22 * math.sqrt(g.random()), g.uniform(0, 6.28)
-            end = V((-0.38 + r * C(an), -0.42 + 0.6 * r * S(an), 0.735 + 0.16 * (1 - r / 0.22) * (0.3 + 0.7 * min(1.0, i / 40))))
-            st0 = V((0.20, -0.20, 1.28))
+            end = V((0.24 + r * C(an), -0.14 + 0.6 * r * S(an), 0.735 + 0.16 * (1 - r / 0.22) * (0.3 + 0.7 * min(1.0, i / 40))))
+            st0 = V((0.13, 0.30, 1.14))
             put(o, st0.lerp(end, u) + V((0, -0.05, 0.10 * 4 * u * (1 - u))), (i, 2 * i, 3 * i + 4 * (1 - u)), 1.0 if u > 0 else 0.0)
-        return {"pts": {"h": (-0.40, -0.7, 1.16), "c": (1.0, -0.8, 1.62)}, "n": n, "a": a, "rich": rich}
+        return {"pts": {"h": (0.24, -0.62, 0.56), "c": (1.0, -0.8, 1.62)}, "n": n, "a": a, "rich": rich}
     if w == "flagra":
         a, b = t - T_RIDGE, t - T_CATCH
         rl = 0.7 * t
-        put(O["ok"], (-0.82, 0, 1.60), (0, 0.6 * S(t * 0.8), 0.25 * S(t)), pop(a + 0.45, 0.1, 0.35))
-        put(O["bad"], (0.82, 0, 1.60), (0, 0.10 * S(t * 0.9), 0.20 * S(t + 1)), pop(b, -1.6, 0.35))
+        put(O["ok"], (-0.82, 0, 1.60), (0, 0.6 * S(t * 0.8), 0.25 * S(t)), 0.90 * pop(a + 0.45, 0.1, 0.35))
+        put(O["bad"], (0.82, 0, 1.60), (0, 0.10 * S(t * 0.9), 0.20 * S(t + 1)), 0.90 * pop(b, -1.6, 0.35))
         k = smooth((b - 0.2) / 0.7)
         put(O["lens"], (lerp(2.4, 1.22, k), -0.75, lerp(0.6, 2.12, k)), None, 1.0 if b > 0.1 else 0.0)
         return {"pts": {"a": (-0.82, -0.5, 0.50), "b": (0.82, -0.5, 0.50)}, "a": a, "b": b}
