@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parent))
 import cena  # noqa: E402
+from mathutils import Euler, Matrix  # noqa: E402
 from cena import CREAM, GOLD, INK, NAVY, PI, RED, TEAL, R, T, V, Boneco, ball, bez, blob, box, bpy, copy, cyl, empty, glass, join, lathe, lerp, mat, merge, mesh, pop, prism, put, ramp, retube, ring, show, smooth, text, tint, tube  # noqa: E402,F401
 
 END = 42.0
@@ -80,9 +81,10 @@ def pose(st, O, t):
         f = B.M @ V((0.09, -0.24, 0.10)) if tip < 0 else V((0, 0, 0))
         for i, o in enumerate(O["fly"]):
             on = t > 1.4 + 0.08 * i and tip < 0
-            a = t * (2.4 + 0.2 * (i % 4)) + 2.39 * i
-            r = 0.20 + 0.05 * (i % 4)
-            put(o, tuple(f + V((r * C(a), r * 0.8 * S(a) - 0.04, 0.02 + 0.035 * (i % 5) + 0.05 * S(t * 9 + i)))), (0, 0, a + PI), 1.0 if on else 0.0)
+            g = i % 3                                             # three rings, each ant on its own place in its ring
+            a = t * 2.4 + 2 * PI * (i // 3) / (6 if g == 0 else 5) + 0.5 * g
+            r = 0.23 + 0.11 * g
+            put(o, tuple(f + V((r * C(a), r * 0.8 * S(a) - 0.04, 0.02 + 0.07 * ((g + 1) % 3) + 0.02 * S(t * 9 + i)))), (0, 0, a + PI), 0.72 if on else 0.0)
         for i, o in enumerate(O["star"]):
             on = 1.3 < t < T_NERVE and tip < 0 and int(t * 6 + i) % 2 == 0
             a = 0.4 + 0.62 * i
@@ -106,7 +108,7 @@ def pose(st, O, t):
         retube(O["ves"], [(p[0], p[1] + 0.13, p[2] - 0.13 * min(1.0, j / 8) + d) for j, (p, d) in enumerate(zip(P, dz))], tp)
         for i, o in enumerate(O["sig"]):
             if fr > 0.5:                                          # all of them at once, wild
-                u = (t * (0.9 + 0.13 * (i % 5)) + i * 0.29) % 1
+                u = (t * 1.25 + i / 18) % 1
                 on = True
             else:
                 u = (t * 0.55 + i / 6) % 1
@@ -116,12 +118,17 @@ def pose(st, O, t):
                     on = on and u < stop
             j = min(47.99, u * 48)
             p = V(P[int(j)]).lerp(V(P[int(j) + 1]), j % 1)
-            jit = V((0.05 * S(t * 31 + i), 0, 0.05 * S(t * 27 + 2 * i))) if fr > 0.5 else V((0, 0, 0))
+            jit = V((0.05 * S(t * 31), 0, 0.05 * S(t * 27))) if fr > 0.5 else V((0, 0, 0))
             put(o, tuple(p + V((0, -0.085, 0.02)) + jit), None, (min(1.0, 12 * u, 12 * (1 - u)) * (1.0 if fr < 0.5 else 0.85)) if on else 0.0)
         for i, o in enumerate(O["an2"]):
-            a = t * (1.5 + 0.2 * (i % 4)) + 2.39 * i
-            r = 0.24 + 0.09 * (i % 5)
-            put(o, (0.92 + 1.15 * r * C(a), -0.06 - 0.02 * (i % 3), 2.72 + r * S(a)), (PI / 2, 0, 0), pop(fr, 1.0 + 0.05 * i, 0.2) if fr > 1 else 0.0)
+            g, j_, n_ = (0, i, 4) if i < 4 else (1, i - 4, 9)      # two rings, walking head first over the brain
+            way = 1 if g == 0 else -1
+            a = way * t * 1.5 + 2 * PI * j_ / n_
+            rx, rz = ((0.18, 0.12), (0.40, 0.27))[g]
+            dx, dz = rx * C(a), rz * S(a)
+            dd = min(0.33, math.hypot(abs(dx) - 0.18, dz))
+            y_ = 0.35 - math.sqrt(0.34 ** 2 - dd ** 2) - 0.055     # on its skin
+            put(o, (0.92 + dx, y_, 2.72 + dz), (PI / 2, math.atan2(way * rx * S(a), -way * rz * C(a)), 0), 0.62 * pop(fr, 1.0 + 0.05 * i, 0.2) if fr > 1 and i < 13 else 0.0)
         pul = 1 + 0.03 * S(t * 6) + (0.05 * S(t * 25) if fr > 0.8 else 0.0)
         put(O["br"], (0.92, 0, 2.72 * (1 - pul)), None, pul)
         return {"pts": {"p": (-0.95, -0.4, 0.92) if m < 0 else (-1.0, -0.4, 0.86), "b": (0.40, -0.3, 2.62), "n": (-0.42, -0.3, 1.62), "s": (0.42, -0.4, 1.02), "k": (0.03, -0.6, z + 0.42)}, "m": m, "k": k, "q": q, "fr": fr}
@@ -129,18 +136,20 @@ def pose(st, O, t):
         a = t - T_ANTS
         O["ft"].matrix_basis = T((0.02 * S(t * 31), 0, 0.03)) @ R(-0.10 * smooth(a / 0.4) + 0.015 * S(t * 27), 4, "X")
         for i, o in enumerate(O["an3"]):
-            u = i * 0.618 % 1
-            if i % 3 == 0:                                        # on top of the foot
-                x, yy = 0.28 * S(t * 1.3 + 2 * i), lerp(-0.55, 0.0, u) + 0.10 * C(t * 1.7 + i)
-                p, rot = V((x, yy, 0.545 + 0.035)), (0, 0, t * 2 + i)
-            elif i % 3 == 1:                                      # on its front
-                x, z = 0.27 * S(t * 1.1 + 2 * i), lerp(0.16, 0.42, u)
-                p, rot = V((x, -0.735, z + 0.03)), (PI / 2, t * 1.5 + i, 0)
-            else:                                                 # up the leg
-                v = (u + t * 0.16) % 1
-                x, z = 0.24 * S(t * 0.9 + 1.7 * i), 0.66 + 0.95 * v
-                p, rot = V((x, 0.035 if z < 0.80 else 0.075, z)), (PI / 2, 0.4 * S(t * 2 + i), 0)
-            put(o, tuple(p), rot, pop(a, 0.05 * i, 0.2) * (smooth(min(v, 1 - v) / 0.09) if i % 3 == 2 else 1.0))
+            if i < 12:                                            # on top of the foot, four lanes, up and down in turns
+                k, d = i % 4, 1 if i % 2 else -1
+                v = (0.33 * (i // 4) + 0.08 * k + t * 0.28) % 1
+                p, rot = V((-0.24 + 0.16 * k, d * lerp(-0.31, 0.31, v) - 0.30, 0.538)), (0, 0, PI if d > 0 else 0.0)
+            elif i < 18:                                          # across its front, two lanes
+                k, d = i % 2, 1 if i % 2 else -1
+                v = (((i - 12) // 2) / 3 + 0.15 * k + t * 0.28) % 1
+                p, rot = V((d * lerp(-0.27, 0.27, v), -0.735 + 0.025 * abs(lerp(-1, 1, v)) ** 3, 0.19 + 0.15 * k)), (PI / 2, -d * PI / 2, 0)
+            else:                                                 # up the leg, head first
+                k = (i - 18) % 4
+                v = (((i - 18) // 4) / 4 + 0.13 * (k % 2) + t * 0.16) % 1
+                z = 0.62 + 0.95 * v
+                p, rot = V((-0.24 + 0.16 * k, 0.020 if z < 0.86 else lerp(0.020, 0.075, smooth((z - 0.86) / 0.08)), z)), (PI / 2, PI + 0.15 * S(t * 5 + i), 0)
+            o.matrix_basis = O["ft"].matrix_basis @ T(p) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Scale(max(1e-4, 0.60 * pop(a, 0.045 * i, 0.2) * min(1.0, smooth(min(v, 1 - v) / 0.09))), 4)
         return {"pts": {"a": (0.0, -0.9, 0.92)}, "a": a}
     return {}
 

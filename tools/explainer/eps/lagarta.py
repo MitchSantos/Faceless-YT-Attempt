@@ -71,7 +71,7 @@ def build(st):
     st.set("dez", 5.8, 4.8, (0.90, 0.80, 0.62), (0.28, 0.42, 0.52))
     O["ten"] = [Moth(M, (0.90, 0.72, 0.46), (0.62, 0.30, 0.18), n="l") for _ in range(10)]
     O["puff"] = [blob("pf", (0, 0, 0), (0.26, 0.20, 0.22), mat("smell", (0.66, 0.38, 0.78), 0.6), 18) for _ in range(5)]
-    O["wa"], O["wb"] = Worm(M, r=0.060), Worm(M, r=0.115)
+    O["wa"], O["wb"] = Worm(M, r=0.115), Worm(M, r=0.115)
     O["st"] = [tube("ts", bez([(x - w, 0.0, z - 0.02), (x - 0.3 * w, 0, z + 0.02), (x + 0.4 * w, 0, z - 0.01), (x + w, 0, z + 0.03)], 12), r, tw) for x, z, w, r in ((-0.62, 1.74, 0.50, 0.028), (0.25, 0.77, 0.85, 0.045))]
     O["you"] = Boneco(M, you=True, s=1.1)
     return O
@@ -161,16 +161,16 @@ def pose(st, O, t):
         for i, o in enumerate(O["puff"]):
             put(o, (-0.80 + 0.17 * C(2 * PI * i / 5 + t * 0.7), 0.10, 2.10 + 0.26 * S(2 * PI * i / 5 + t * 0.7)), None, 1.0 if l < 0 else 0.0)
         for i, m in enumerate(O["ten"]):
-            g = smooth((c - 0.25 - 0.10 * i) / 0.8)
+            g = smooth((c - 0.20 - (0.22 * (2 - i // 3) + 0.05 * (i % 3) if i < 8 else 0.75)) / 0.8)          # they come down from above, the lowest row first
             if i < 8:
-                e = V((0.02 + 0.44 * (i % 3), -0.05 - 0.02 * i, 2.75 - 0.50 * (i // 3)))
+                e = V((0.02 + 0.47 * (i % 3), -0.05 - 0.02 * i, 2.75 - 0.50 * (i // 3)))
             else:
-                e = V((-0.80 + 0.30 * (i - 8.5), -0.35, 2.12 - 0.12 * (i - 8)))
-            s0 = V((-1.0 + 0.22 * i, 0.0, 0.60))
+                e = V((-0.80 + 0.40 * (i - 8.5), -0.40, 2.16 - 0.14 * (i - 8)))
+            s0 = e + V((0.25 if i < 8 else -0.2, 0.0, 2.3))
             p = s0.lerp(e, g) + V((0, 0, 0.05 * S(t * 3 + i)))
-            m.set(T(tuple(p)) @ R(0.3 * S(t * 1.3 + i), 4, "Z") @ R(-1.05, 4, "X"), 0.44 if l < 0 else 0.0, t * 0.7 + i * 0.1)
+            m.set(T(tuple(p)) @ R(0.3 * S(t * 1.3 + i), 4, "Z") @ R(-1.05, 4, "X"), 0.40 if l < 0 else 0.0, t * 0.7 + i * 0.1)
         on = l > 0
-        O["wa"].set([(p[0], 0.0, 1.85 + p[2]) for p in crawl(t, -0.30, 0.0, 0.078, 0.025)], 0.3, 1.0, on)
+        O["wa"].set([(p[0], 0.0, 1.835 + p[2]) for p in crawl(t, -0.30, 0.0, 0.078, 0.025)], 0.3, 0.52, on)
         O["wb"].set([(p[0], 0.0, 1.30 + p[2] - 0.35) for p in crawl(t, 0.86, 0.0, 0.15, 0.05)], 0.3, 1.0, on)
         show(O["st"], on)
         O["you"].set((0.90, -0.75, 0.03), -0.35, s=1.0 if l < 0 else 0.0, armL=(1.6, 0.1), armR=(0.2, 0.1), look=(-0.2, 0.35), mouth="o", brow=0.7, t=t, arrow=True)

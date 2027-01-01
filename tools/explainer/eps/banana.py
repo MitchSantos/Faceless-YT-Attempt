@@ -135,8 +135,9 @@ def pose(st, O, t):
         k = 1.35 * smooth((b - 0.4) / 2.6)
         m = T((-1.15, 0, 1.55))
         P = lay(O["one"], None, 2.3, k, m)
-        cut = [m @ V(p) for p in arc(2.10, k * 0.92)]
-        retube(O["flesh"], [tuple(p + V((0.06, -0.115, 0))) for p in cut])
+        tf = [0.05, 0.28, *TAP[2:14], 0.50, 0.24, 0.05]              # the cut face follows the skin exactly and closes smoothly at both ends
+        out = [-0.03, 0.005, 0.03, *[0.045] * 11, 0.03, 0.0, -0.03]
+        retube(O["flesh"], [tuple(p + V((0, -(0.34 * a_ - 0.27 * b_ + c_), 0))) for p, a_, b_, c_ in zip(P, TAP, tf, out)], tf)
         for i, o in enumerate(O["au"]):
             u = (i * 0.618) % 1
             j = 1 + u * 13.5
@@ -152,11 +153,13 @@ def pose(st, O, t):
         a, y = t - T_BUNCH, t - T_ASK
         rock = 0.05 * S(t * 2.0)
         base = T((-0.62, 0.15, 0.98)) @ R(rock, 4, "Y")
+        LB = 0.98
+        fr = [T((0.10, (i - 2.5) * 0.17 * 0.45, 0.03 * (i % 2))) @ R((i - 2.5) * 0.12, 4, "Z") @ R(0.62 - 0.03 * i, 4, "Y") @ R(0.10 * (i - 2.5), 4, "X") for i in range(6)]
+        low = min((base @ q @ V(p)).z - 0.135 * r_ for q in fr for p, r_ in zip(arc(LB, 1.15), TAP))
+        base = T((0, 0, 0.580 - low)) @ base                      # it rocks on its belly, on the crate
         put(O["cap"], tuple(base @ V((-0.02, 0, 0.0))), None, 1.0)
         for i, (o, tp) in enumerate(O["bun"]):
-            yy = (i - 2.5) * 0.17
-            m = base @ T((0.10, yy * 0.45, 0.03 * (i % 2))) @ R((i - 2.5) * 0.12, 4, "Z") @ R(0.62 - 0.03 * i, 4, "Y") @ R(0.10 * (i - 2.5), 4, "X")
-            lay(o, tp, 1.15, 1.15, m)
+            lay(o, tp, LB, 1.15, base @ fr[i])
         O["y2"].set((-0.98, -0.95, 0.03), 0.35, armL=(0.2, 0.1), armR=(1.5, 0.05) if y < 0 else (2.5, 0.2 + 0.2 * S(t * 8)), look=(0.3 if y < 0 else 0.0, 0.1), mouth="smile" if y < 0 else "laugh", t=t, arrow=True)
         O["mk"].set((0.86, 1.25, 0.03), -0.15, s=1.15, armL=(1.3, 0.1), armR=(0.3, 0.2), look=(-0.25, 0.0), mouth="smile", t=t)
         return {"pts": {"b": (0.05, -0.2, 1.62)}, "a": a, "y": y}
