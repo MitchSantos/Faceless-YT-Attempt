@@ -247,8 +247,9 @@ def pose(st, O, t):
         return {"pts": {"d": (0.30, -0.8, 2.02)}, "a": a}
     if w == "fim":
         a = t - T_ASK
-        O["you6"].set((-0.62, -0.10, 0.03), 0.10, armL=(0.4, 0.3), armR=(0.4, 0.3) if a < 2.2 else (1.3, 0.7), hop=0.05 * abs(S(t * 5)) * (a > 1.0), look=(0.35, -0.15) if a < 2.2 else (0.0, 0.0), mouth="smile" if a < 1.2 else "laugh", t=t)
-        O["p6"].set((0.72, -0.10, 0.03), -0.25, 1.35, t=t, look=(-0.3, -0.2) if a < 1.0 else (0.12 * S(t * 2), 0.0), wings=0.14 + 0.75 * abs(S(t * 5)) * (a > 1.0))
+        g = smooth((a - 1.0) / 0.35)
+        O["you6"].set((-0.62, -0.10, 0.03), 0.10, armL=(0.4, 0.3), armR=(0.4, 0.3) if a < 2.2 else (1.3, 0.7), hop=0.05 * abs(S(t * 5)) * g, look=(0.35, -0.15) if a < 2.2 else (0.0, 0.0), mouth="smile" if a < 1.2 else "laugh", t=t)
+        O["p6"].set((0.72, -0.10, 0.03), -0.25, 1.35, t=t, look=(lerp(-0.3, 0.12 * S(t * 2), g), lerp(-0.2, 0.0, g)), wings=0.14 + 0.75 * abs(S(t * 5)) * g)
         k = pop(a, 0.5, 0.4)
         F = T((0.72, -0.10, 0.03)) @ R(-0.25, 4, "Z")
         for i, q in enumerate((-1, 1)):
