@@ -32,7 +32,7 @@ def lock(M, col, name="lk", cut=False, hole=True):
 
 def key(M, name="key"):
     y = mat("keym", (0.96, 0.76, 0.28), 0.25)
-    return merge(name, [ring("y0", (0, 0, -0.42), 0.17, 0.055, y, (0, 0, 0), 32), box("y1", (0, 0, 0.02), (0.10, 0.045, 0.60), y, 0.012), *[box("y2", (0.065, 0, 0.08 + 0.085 * k), (0.06 + 0.03 * (k % 2), 0.045, 0.045), y, 0.006) for k in range(3)]])
+    return merge(name, [ring("y0", (0, 0, -0.42), 0.17, 0.055, y, (PI / 2, 0, 0), 32), box("y1", (0, 0, 0.02), (0.10, 0.045, 0.60), y, 0.012), *[box("y2", (0.065, 0, 0.08 + 0.085 * k), (0.06 + 0.03 * (k % 2), 0.045, 0.045), y, 0.006) for k in range(3)]])
 
 
 def build(st):
@@ -91,56 +91,58 @@ def pose(st, O, t):
         return {"pts": {"h": tuple(h + V((0.42, -0.2, -0.36)))}, "g": t - T_GUESS, "r": r, "y": y, "k": k}
     if w == "corte":
         f, n, ru, ic, ho, oi = t - T_FILL, t - T_NOH, t - T_RUST, t - T_ICE, t - T_HOLE, t - T_OIL
-        both = f > 0
+        Z = 0.85                                              # how high the locks hang: room for a key below them
         oil = oi > 0
         ax, bx = -0.70, 0.70
         if oil:
             bx = lerp(0.70, 0.0, smooth(oi / 0.6))
             ax = lerp(-0.70, -3.4, smooth(oi / 0.6))
         shake = 0.02 * S(t * 34) if 1.2 < ic < 2.6 else 0.0
-        put(O["a"], (ax + shake, 0, 0.55), None, 1.0)
-        put(O["b"], (bx, 0, 0.55), None, 1.0)
+        put(O["a"], (ax + shake, 0, Z), None, 1.0)
+        put(O["b"], (bx, 0, Z), None, 1.0)
         # the water level in each
         la = 0.62 * smooth(f / 3.0) if ru < 0 else 0.62
         lb = 0.20 * smooth(f / 1.2) * (0.7 + 0.3 * S(t * 5)) * (1 - smooth((n - 1.0) / 1.2))
         frozen = smooth((ic - 0.2) / 0.8)
         for o, x, l in ((O["wa"], ax + shake, la), (O["wb"], bx, lb)):
-            put(o, (x, -0.02, 0.55 + 0.11 + l / 2), None, (1, 1, max(0.001, l)) if l > 0.012 else 0.0)
+            put(o, (x, -0.02, Z + 0.11 + l / 2), None, (1, 1, max(0.001, l)) if l > 0.012 else 0.0)
         for i, o in enumerate(O["dr"]):
             u = (t * 1.25 + i * 0.217) % 1
             if i < 10:                                            # rain running in along the shackle
                 on = n < 0.6 and f > -0.3
                 x = (ax if i % 2 else bx) + (0.36 if i % 4 < 2 else -0.36)
-                p = (x, -0.10, lerp(3.0, 1.0, u * u))
+                p = (x, -0.10, lerp(3.3, Z + 0.45, u * u))
             else:                                                 # and out of the hole
                 on = 0.3 < f and n < 2.2
-                p = (bx + 0.20, -0.02, lerp(0.60, 0.05, u * u))
+                p = (bx + 0.20, -0.02, lerp(Z + 0.05, 0.05, u * u))
             put(o, p, None, 1.0 + 0.012 * (i % 10) if on else 0.0)
         put(O["pud"], (bx + 0.20, -0.05, 0.045), None, max(1e-4, smooth(f / 2.0) * (1 - smooth((oi) / 0.4))))
         rr = random.Random(3)
         for i, o in enumerate(O["ru"]):
             x, z = rr.uniform(-0.42, 0.44), rr.uniform(0.10, 0.80)
-            put(o, (ax + shake + x, -0.145 if abs(x + 0.2) < 0.12 else 0.09, 0.55 + z), (0, rr.uniform(0, 3), 0), pop(ru, 0.05 * i, 0.25) * (0.0 if oi > 0.6 else 1.0))
+            put(o, (ax + shake + x, -0.145 if abs(x + 0.2) < 0.12 else 0.09, Z + z), (0, rr.uniform(0, 3), 0), pop(ru, 0.05 * i, 0.25) * (0.0 if oi > 0.6 else 1.0))
         for i, o in enumerate(O["ice"]):
-            put(o, (ax + shake - 0.32 + 0.08 * i, -0.10 - 0.006 * i, 0.55 + 0.37 + 0.09 * (i % 3)), (0, 0.45 * S(2.4 * i), 0), 0.80 * frozen if oi < 0.6 else 0.0)
+            put(o, (ax + shake - 0.32 + 0.08 * i, -0.10 - 0.006 * i, Z + 0.37 + 0.09 * (i % 3)), (0, 0.45 * S(2.4 * i), 0), 0.80 * frozen if oi < 0.6 else 0.0)
         for i, o in enumerate(O["sn"]):
             u = (t * 0.30 + i / 34) % 1
-            put(o, (-1.6 + 3.2 * ((i * 0.618) % 1) + 0.2 * S(3 * u + i), -0.8 + 1.4 * ((i * 0.381) % 1), 3.7 - 3.7 * u), None, 1.0 if ic > 0 and ho < 0 else 0.0)
-        # the keys come from below
-        ka = smooth((ic - 0.9) / 0.4) if ho < 0 else 0.0
-        put(O["k1"], (ax - 0.20 + shake * 2, -0.02, lerp(-0.5, 0.42, ka)), (0, 0, 0), 1.0 if ka > 0.02 else 0.0)
-        kb = smooth((ho - 0.5) / 0.5) if not oil else max(1 - smooth((oi - 0.2) / 0.35), smooth((oi - 2.4) / 0.4))
-        tw = smooth((ho - 1.2) / 0.4) if not oil else max(1 - smooth(oi / 0.22), smooth((oi - 2.9) / 0.35))
-        put(O["k2"], (bx - 0.20, -0.02, lerp(-0.5, 0.42, kb)), (0, 0, 1.3 * tw), 1.0 if kb > 0.02 else 0.0)
+            put(o, (-1.6 + 3.2 * ((i * 0.618) % 1) + 0.2 * S(3 * u + i), -0.8 + 1.4 * ((i * 0.381) % 1), 3.7 - 3.7 * u), None, max(0.0, smooth(ic / 0.3) * (1 - smooth(ho / 0.4))))
+        # the keys wait under the locks, clear of the table, and go in
+        ka = smooth((ic - 0.9) / 0.4)
+        k = smooth((ic - 0.5) / 0.3) * (1 - smooth(ho / 0.35))
+        put(O["k1"], (ax - 0.20 + shake * 2, -0.02, Z + lerp(-0.28, -0.13, ka)), (0, 0, 0), 0.80 * k)
+        kb = smooth((ho - 0.65) / 0.4) if not oil else max(1 - smooth((oi - 0.1) / 0.22), smooth((oi - 2.5) / 0.35))
+        tw = smooth((ho - 1.2) / 0.4) if not oil else max(1 - smooth(oi / 0.15), smooth((oi - 2.9) / 0.35))
+        k = smooth((ho - 0.3) / 0.3) if not oil else max(1 - smooth((oi - 0.25) / 0.2), smooth((oi - 2.25) / 0.25))
+        put(O["k2"], (bx - 0.20, -0.02, Z + lerp(-0.28, -0.04, kb)), (0, 0, 1.3 * tw), 0.80 * k)
         up = 0.34 * smooth((ho - 1.6) / 0.15) if not oil else 0.34 * max(1 - smooth(oi / 0.2), smooth((oi - 3.25) / 0.15))
         bpy.data.objects["lkcs"].location = (0, 0, up)
         # upside down for the oil: the can comes to the hole
         fl = smooth((oi - 0.5) / 0.5) * (1 - smooth((oi - 2.0) / 0.4)) if oil else 0.0
         if oil:
-            O["b"].matrix_basis = T((bx, 0, 0.55 + 0.62 * fl)) @ R(PI * fl, 4, "Y") @ T((0, 0, -1.10 * fl)) if fl > 0 else T((bx, 0, 0.55))
+            O["b"].matrix_basis = T((bx, 0, Z + 0.40 * fl)) @ R(PI * fl, 4, "Y") @ T((0, 0, -1.10 * fl)) if fl > 0 else T((bx, 0, Z))
         c = smooth((oi - 0.9) / 0.35) * (1 - smooth((oi - 1.9) / 0.35))
-        put(O["can"], (0.72 + 1.8 * (1 - c), -0.05, 2.72), (0, -2.05, 0), 0.72 if c > 0.01 else 0.0)
-        return {"pts": {"a": (ax, -0.3, 0.30), "b": (bx, -0.3, 0.30), "h": (bx + 0.42, -0.3, 0.38)}, "f": f, "n": n, "ru": ru, "ic": ic, "ho": ho, "oi": oi}
+        put(O["can"], (0.72 + 1.8 * (1 - c), -0.05, 2.80), (0, -2.05, 0), 0.72 if c > 0.01 else 0.0)
+        return {"pts": {"a": (ax, -0.3, 0.42), "b": (bx, -0.3, 0.42), "h": (bx + 0.42, -0.3, 0.38)}, "f": f, "n": n, "ru": ru, "ic": ic, "ho": ho, "oi": oi}
     return {}
 
 
@@ -165,10 +167,10 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("PRA QUE SERVE O FURINHO", "DO CADEADO?"), counter=counter, fstop=3.3,
-    shots=[(0, "portao", (0.0, 0, 1.70), 4.5, -4, 5), (T_GUESS, "portao", (0.05, 0, 1.70), 3.7, 3, 4), (T_RAIN, "portao", (0.0, 0, 1.65), 4.4, -3, 5), (T_FILL, "portao", (0.0, 0, 1.65), 4.1, 3, 5), (T_FILL, "corte", (0, 0, 1.45), 5.2, -3, 6, "cut"), (T_RUST, "corte", (0.0, 0, 1.42), 5.0, 3, 6), (T_HOLE, "corte", (0.0, 0, 1.42), 5.05, -3, 6), (T_OIL, "corte", (0.0, 0, 1.45), 5.0, 3, 6),
-           (T_OIL + 0.6, "corte", (0.0, 0, 1.55), 4.7, 0, 6), (T_ASK, "corte", (0.0, 0, 1.50), 4.4, -3, 6), (T_ASK, "portao", (0.0, 0, 1.70), 4.4, 3, 5, "cut"), (T_CARD - 0.1, "portao", (0.0, 0, 1.68), 4.2, -3, 5), (T_CARD + 1.2, "portao", (0, 0, 1.00), 7.4, -3, 6)],
+    shots=[(0, "portao", (0.0, 0, 1.70), 4.5, -4, 5), (T_GUESS, "portao", (0.05, 0, 1.70), 3.7, 3, 4), (T_RAIN, "portao", (0.0, 0, 1.65), 4.4, -3, 5), (T_FILL, "portao", (0.0, 0, 1.65), 4.1, 3, 5), (T_FILL, "corte", (0, 0, 1.66), 5.2, -3, 6, "cut"), (T_RUST, "corte", (0.0, 0, 1.66), 5.1, 3, 6), (T_HOLE, "corte", (0.0, 0, 1.68), 5.15, -3, 6), (T_OIL, "corte", (0.0, 0, 1.68), 5.1, 3, 6),
+           (T_OIL + 0.6, "corte", (0.0, 0, 1.72), 4.8, 0, 6), (T_ASK, "corte", (0.0, 0, 1.68), 4.6, -3, 6), (T_ASK, "portao", (0.0, 0, 1.70), 4.4, 3, 5, "cut"), (T_CARD - 0.1, "portao", (0.0, 0, 1.68), 4.2, -3, 5), (T_CARD + 1.2, "portao", (0, 0, 1.00), 7.4, -3, 6)],
     caps=[(0.0, "TODO CADEADO TEM O BURACO DA CHAVE"), (2.0, "MAS E ESSE OUTRO, PEQUENININHO?", GOLD, INK), (T_RAIN, "CADEADO MORA NA CHUVA"), (T_RAIN + 1.8, "E A ÁGUA ENTRA PELA ARGOLA", RED, CREAM), (T_FILL, "OLHA DENTRO DOS DOIS"), (T_NOH, "NUM, A ÁGUA FICA PRESA"), (T_NOH + 1.7, "NO OUTRO, ELA PINGA PRA FORA", GOLD, INK), (T_RUST, "ÁGUA PARADA ENFERRUJA TUDO", RED, CREAM), (T_ICE, "E NO FRIO ELA CONGELA LÁ DENTRO"), (T_ICE + 2.0, "A CHAVE NEM GIRA", RED, CREAM), (T_HOLE, "COM O FURINHO: SEQUINHO"), (T_HOLE + 1.6, "CLIC!", GOLD, INK), (T_OIL, "MUITA GENTE PINGA ÓLEO POR ALI"), (T_OIL + 2.2, "E ELE VOLTA A ABRIR MACIO", GOLD, INK), (T_ASK, "VAI LÁ VER O DA SUA CASA"), (T_ASK + 2.0, "E CONTA: TEM OU NÃO TEM?")],
-    tags=[(2.4, T_RAIN, "h", "ESSE AQUI", RED, CREAM, 0, 32), (T_FILL + 0.4, T_OIL, "a", "SEM FURO", RED, CREAM, 0, 32), (T_FILL + 0.7, T_OIL, "b", "COM FURO", TEAL, CREAM, 0, 32)],
+    tags=[(2.4, T_RAIN, "h", "ESSE AQUI", RED, CREAM, 0, 32), (T_FILL + 0.4, T_ICE + 0.4, "a", "SEM FURO", RED, CREAM, 0, 32), (T_FILL + 0.7, T_ICE + 0.4, "b", "COM FURO", TEAL, CREAM, 0, 32)],
     card=(T_CARD, [(RED, "A CHUVA ENTRA PELA ARGOLA", "e ficaria presa lá dentro"), (GOLD, "O FURINHO DEIXA A ÁGUA SAIR", "sem ferrugem e sem gelo"), (TEAL, "E SERVE PRA PÔR ÓLEO", "uma gota e ele abre macio")], "PRÓXIMO: A MARIPOSA LEMBRA DE QUANDO ERA LAGARTA?"),
     cues=[(0.1, "chains_fall.wav", 0.3), (1.0, "squeak.wav", 0.3), (2.2, "ding.wav", 0.4), (T_GUESS, "clonk.wav", 0.25), (T_GUESS + 1.9, "clonk.wav", 0.25), (T_RAIN, "rain_short.wav", 0.35), (T_FILL, "drip.wav", 0.35), *[(T_FILL + 0.5 + 0.45 * i, "drip.wav", 0.22) for i in range(8)], (T_NOH + 1.7, "ding.wav", 0.35), (T_RUST, "squeak.wav", 0.35), (T_ICE, "sparkle.wav", 0.35), (T_ICE + 1.2, "clonk.wav", 0.4), (T_ICE + 1.7, "clonk.wav", 0.4), (T_HOLE, "boing.wav", 0.3), (T_HOLE + 1.6, "clink.wav", 0.7), (T_OIL + 1.3, "drip.wav", 0.4), (T_OIL + 1.6, "drip.wav", 0.4), (T_OIL + 3.25, "clink.wav", 0.7), (T_ASK, "chains_fall.wav", 0.25), (T_ASK + 2.0, "ding.wav", 0.35), (T_CARD, "sparkle.wav", 0.5)],
 )
