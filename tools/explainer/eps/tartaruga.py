@@ -149,6 +149,13 @@ def build(st):
     return O
 
 
+Z_UP = 0.95
+
+
+def ramp01(k):
+    return max(0.0, min(1.0, k))
+
+
 def S0(k):
     return math.sin(k * 0.9)
 
@@ -159,19 +166,22 @@ def pose(st, O, t):
     if w == "jardim":
         y = t - T_ASK
         if y < 0:                                               # you pull: the whole animal comes along
-            u = smooth((t - 1.2) / 0.7) - (smooth((t - 3.6) / 0.5) if t < T_GUESS + 0.2 else 1.0)
+            u = ramp01((t - 1.2) / 0.85) - (ramp01((t - 3.55) / 0.6) if t < T_GUESS + 0.2 else 1.0)
             u = max(0.0, u)
-            z = 1.20 * u
-            tr_ = 0.03 * S(t * 24) * (1 if 1.0 < t < 3.6 else 0)
-            O["tu"].set((0.06 + tr_, -0.55 + 0.72 * u - 0.35 * S(PI * u), 0.03 + z), 0.75, 1.12, kick=smooth((z - 0.02) / 0.35), t=t, look=-0.5 * S(t * 3) if t > 1.2 else 0.0, walk=None)
+            up, over = smooth(u / 0.55), smooth((u - 0.40) / 0.60)      # first straight up in front of him, then back until it rests on his head
+            z = Z_UP * up
+            tr_ = 0.03 * S(t * 24) * (1 if 1.0 < t < 3.6 else 0) * (1 - up)
+            O["tu"].set((lerp(0.06, -0.02, up) + tr_, -0.55 + 1.00 * over - 0.10 * S(PI * up), 0.03 + z), lerp(0.75, PI / 2, up), 1.12, kick=0.8 * smooth((z - 0.02) / 0.35), t=t, look=-0.5 * S(t * 3) if t > 1.2 else 0.0, walk=None)
+            for i in (0, 2):                                    # the two legs in his hands keep still
+                O["tu"].leg[i].rotation_euler = (O["tu"].leg[i].rotation_euler[0] * (1 - over), 0, 0)
             m = smooth((t - 0.30) / 0.75) * (1 - smooth((t - 4.05) / 0.60))      # he walks round behind it, and back when it did not work
             hold = m > 0.6
             go = 0.02 < m < 0.98
-            aw = lerp(0.2, 1.05 + 1.75 * u, m)
-            O["you"].set((lerp(-0.82, -0.02, m), lerp(0.10, 0.12, m), 0.03), 0.45 * (1 - m) + (1.1 if t < 2 else -1.5) * S(PI * m) * go, walk=t * 1.7 if go else None, armL=(lerp(1.9, 1.05 + 1.75 * u, m), lerp(0.4, 0.18 + 0.12 * u, m)), armR=(aw, lerp(0.1, 0.18 + 0.12 * u, m)), look=(0, -0.22), mouth="o" if z > 0.1 else "flat", brow=0.9 if z > 0.1 else -0.4, lean=0.10 * (1 - u) * m, t=t, arrow=not hold)
+            aw = lerp(0.2, 1.05 + 2.05 * u, m)
+            O["you"].set((lerp(-0.82, -0.02, m), lerp(0.10, 0.12, m), 0.03), 0.45 * (1 - m) + (1.1 if t < 2 else -1.5) * S(PI * m) * go, walk=t * 1.7 if go else None, armL=(lerp(1.9, 1.05 + 2.05 * u, m), lerp(0.4, 0.18 + 0.42 * u, m)), armR=(aw, lerp(0.1, 0.18 + 0.42 * u, m)), look=(0, -0.22), mouth="o" if z > 0.1 else "flat", brow=0.9 if z > 0.1 else -0.4, lean=0.10 * (1 - u) * m, t=t, arrow=not hold)
             for i, o in enumerate(O["exc"]):
                 o.rotation_euler = (PI / 2, 0, 0.0)
-                put(o, (0.62 + 0.16 * i, -0.4, 1.20 + 0.03 * S(t * 12 + i)), None, 1.0 if z > 0.15 else 0.0)
+                put(o, (-0.98 + 0.16 * i, -0.2, 1.62 + 0.03 * S(t * 12 + i)), None, 1.0 if z > 0.15 else 0.0)
             put(O["leaf"], None, None, 0.0)
         else:
             O["tu"].set((0.30, -0.55, 0.03), -0.35, 1.12, t=t, nod=0.18 * S(y * 6), out=1.0, look=-0.35)
