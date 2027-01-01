@@ -95,7 +95,7 @@ EP = dict(
         # this time he didn't wait until it was dark
         *place("b8-0.10", "street", "nic", "f1", "f2", things=("sckA",)), *street("b8-0.10"), ("b8-0.09", "strs", dict(vis=0.0), 0.01), ("b8-0.09", "warm", dict(vis=0.0), 0.01), *who("b8-0.10", "nic", -0.30, 0.0, 0.25, s=1.02, arms="carry"), *held("b8-0.10", "sckA", "nic.robe", 0.0, -0.34, 0.42, 0.80), *who("b8-0.10", "f1", 0.62, 1.0, -0.7), *who("b8-0.10", "f2", 1.10, 1.25, -0.8), ("m:this+0.1", "nic", dict(head=(-0.12, 0, 0), proud=0.8), 0.35), ("m:wait-0.2", "nic", dict(x=0.05), 1.6),
         # what would you ask him, if nobody was watching?
-        *place("b9-0.10", "roof", "pip", things=("lmp", "fl1", "moonA")), *roof("b9-0.10"), *thing("b9-0.10", "moonA", -0.55, 4.2, 0.0, 1.0, 2.35), *thing("b9-0.10", "lmp", -0.50, -0.30, 0.0, 1.9, 0.02), *thing("b9-0.10", "fl1", -0.50, -0.50, 0.0, 1.5, 0.10), *pip("b9-0.10", 0.05, -0.30, 0.0, s=0.75), ("m:watch-0.9", "pip", dict(face=0.8), 0.3), ("m:watch-0.3", "pip", dict(face=-0.8), 0.35), ("m:watch+0.3", "pip", dict(face=0.0), 0.3),
+        *place("b9-0.10", "roof", "pip", things=("lmp", "fl1", "moonA")), *roof("b9-0.10"), *thing("b9-0.10", "moonA", -0.55, 4.2, 0.0, 1.0, 2.35), *thing("b9-0.10", "lmp", -0.50, -0.30, 0.0, 1.9, 0.06), *thing("b9-0.10", "fl1", -0.50, -0.50, 0.0, 1.5, 0.10), *pip("b9-0.10", 0.05, -0.30, 0.0, s=0.75), ("m:watch-0.9", "pip", dict(face=0.8), 0.3), ("m:watch-0.3", "pip", dict(face=-0.8), 0.35), ("m:watch+0.3", "pip", dict(face=0.0), 0.3),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.1, 1.00), -90, 6, 4.8, 45, 0.06),

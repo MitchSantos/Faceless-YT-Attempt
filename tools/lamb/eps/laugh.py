@@ -42,7 +42,7 @@ def giggle(t, n, k=5, d=0.15):
 
 def meal(t):
     """The three guests sit under the tree with bread."""
-    return camp(t) + who(t, "t1", 0.0, 0.42, 0.0, kneel=0.75, arms=(-0.9, 0.15)) + who(t, "t2", -0.72, 0.10, PI2 - 0.55, kneel=0.75, arms=(-1.1, -0.1)) + who(t, "t3", 0.72, 0.10, -PI2 + 0.55, kneel=0.75, arms=(-1.1, -0.1)) + thing(t, "bas", 0.0, -0.12, 0.0, 1.1) + thing(t, "lf1", -0.24, -0.26, 0.4, 0.9) + thing(t, "jugA", 0.28, -0.20, 0.0, 0.8)
+    return camp(t) + who(t, "t1", 0.0, 0.42, 0.0, kneel=0.75, arms=(-0.9, 0.15)) + who(t, "t2", -0.72, 0.10, PI2 - 0.55, kneel=0.75, arms=(-1.1, -0.1)) + who(t, "t3", 0.72, 0.10, -PI2 + 0.55, kneel=0.75, arms=(-1.1, -0.1)) + thing(t, "bas", 0.0, -0.12, 0.0, 1.1) + thing(t, "lf1", -0.33, -0.26, 0.4, 0.9, 0.062) + thing(t, "jugA", 0.32, -0.20, 0.0, 0.8, 0.16)
 
 
 EP = dict(

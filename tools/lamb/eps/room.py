@@ -31,7 +31,7 @@ def room(t):
 def inside(t, lamp=True):
     """Everything she put in: bed, table, chair, lamp."""
     return (thing(t, "bed", -0.62, 0.72, 0.0, 0.95) + thing(t, "plw", -1.05, 0.72, 0.0, 0.9, 0.26) + thing(t, "tb2", 0.58, 0.78, 0.0, 0.72) + thing(t, "sto", 0.50, 0.32, 0.0, 1.0)
-            + thing(t, "lmp", 0.98, 0.45, 0.0, 1.05) + thing(t, "fl1", 0.98, 0.45, 0.0, 0.9 if lamp else 0.0, 0.75) + thing(t, "jug2", 0.52, 0.78, 0.0, 0.7, 0.32))
+            + thing(t, "lmp", 0.98, 0.45, 0.0, 1.05) + thing(t, "fl1", 0.98, 0.45, 0.0, 0.9 if lamp else 0.0, 0.75) + thing(t, "jug2", 0.52, 0.78, 0.0, 0.7, 0.458))
 
 
 FULL = ("warm", "bed", "plw", "tb2", "sto", "lmp", "fl1", "jug2")
