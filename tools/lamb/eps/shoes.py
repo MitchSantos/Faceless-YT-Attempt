@@ -44,6 +44,11 @@ def meet(t, **ch):
     return camp(t) + n(t, 1, -0.42, -0.05, PI2 - 0.45, **ch) + n(t, 2, -0.86, 0.45, PI2 - 0.35, s=0.88) + josh(t, 0.50, -0.05, -PI2 + 0.45) + who(t, "m1", 0.88, 0.50, -PI2 + 0.35, s=0.88)
 
 
+def shakehands(t):
+    """Both right arms go up and down together: the deal is made."""
+    return tuple((f"{t}+{0.17 * k:.2f}", w, dict([(a, (-1.45 - (0.16 if k % 2 == 0 else 0.0), 0.05))]), 0.16) for k in range(5) for w, a in (("josh", "armR"), ("n1", "armL")))
+
+
 EP = dict(
     slug="shoes", title="OLD SHOES ON PURPOSE", ref="Joshua 9",
     verse=["\u201cWe have sworn unto them", "by the LORD God of Israel: now therefore", "we may not touch them.\u201d"],
@@ -101,7 +106,7 @@ EP = dict(
         # Joshua's men looked at the bread
         *place("b5-0.10", "camp", "josh", "m1", "m2", things=("bread",)), *camp("b5-0.10"), *josh("b5-0.10", 0.0, 0.10, 0.0, arms=(-1.25, -0.25), head=(0.25, 0, 0)), *thing("b5-0.10", "bread", 0.0, -0.40, 0.0, 1.0, 0.80, hold="josh.robe"), *who("b5-0.10", "m1", -0.66, 0.0, PI2 - 0.6, lean=-0.14, head=(0.25, 0, 0)), *who("b5-0.10", "m2", 0.66, 0.0, -PI2 + 0.6, lean=-0.14, head=(0.25, 0, 0)), *nod("m:looked+0.4", "m1", 4), *nod("m:looked+0.5", "m2", 4),
         *place("m:forgot-0.12", "camp", "josh"), *camp("m:forgot-0.12"), *josh("m:forgot-0.12", 0.0, 0.0, 0.0, armR=(-2.05, -0.35)), ("m:forgot+0.8", "josh", dict(head=(0, 0, 0.4)), 0.35), ("m:ask-0.05", "josh", dict(armR=(-0.4, 0.2), head=(-0.1, 0, 0)), 0.35), *shake("m:ask+0.6", "josh", 5, 0.24, 0.14),
-        *place("m:promised-0.12", "camp", "n1", "n2", "josh", "m1"), *meet("m:promised-0.12", arms="pray"), ("m:promised-0.05", "josh", dict(armR=(-2.7, 0.15)), 0.35), ("m:promised+0.6", "n1", dict(arms=(-2.4, 0.4), joy=1.0), 0.25),
+        *place("m:promised-0.12", "camp", "n1", "n2", "josh", "m1"), *camp("m:promised-0.12"), *n("m:promised-0.12", 1, -0.378, -0.05, PI2 - 0.10, head=(0, 0, -0.40)), *n("m:promised-0.12", 2, -0.88, 0.45, PI2 - 0.35, s=0.88), *josh("m:promised-0.12", 0.378, -0.05, -PI2 + 0.10, head=(0, 0, 0.40)), *who("m:promised-0.12", "m1", 0.88, 0.50, -PI2 + 0.35, s=0.88), ("m:promised-0.05", "josh", dict(armR=(-1.45, 0.05)), 0.35), ("m:promised-0.05", "n1", dict(armR="down", armL=(-1.45, 0.05)), 0.35), ("m:promised+0.45", "n1", dict(joy=1.0), 0.25), *shakehands("m:promised+0.42"),
         # three days later: they were his neighbors!
         *place("b6-0.10", "home", "josh", "m1"), *homes("b6-0.10"), *josh("b6-0.10", -0.80, 0.0, PI2 - 0.4), *who("b6-0.10", "m1", -1.45, 0.55, PI2 - 0.4, s=0.0), *run("b6+0.0", "josh", -0.80, 0.0, -0.20, 0.0, 1.8, 0.04, 0.22), ("m:days+1.9", "josh", dict(lean=0.10, arms=(-0.9, 0.7)), 0.25), ("b6-0.05", "m1", dict(s=0.0), 0.04), *n("m:neigh-0.35", 1, 0.55, 0.20, -0.25, s=0.0),
         *place("m:neigh-0.12", "home", "josh", "n1", "n4"), *homes("m:neigh-0.12", 2.2), *josh("m:neigh-0.12", -0.50, -0.10, PI2 - 0.5, lean=0.12, arms=(-1.7, 0.7)), *n("m:neigh-0.12", 1, 0.40, 0.25, -0.35, joy=0.5, armL=(-2.4, 0.3)), *n("m:neigh-0.12", 4, 0.84, 0.75, -0.3, s=0.84), *[(f"m:neigh+{0.15 + 0.2 * i:.2f}", "n1", dict(armL=(-2.6 if i % 2 else -2.2, 0.35)), 0.18) for i in range(5)],
