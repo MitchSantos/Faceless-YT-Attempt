@@ -159,7 +159,7 @@ def pose(st, O, t):
     if w == "aqui":
         b = t - T_HERE
         O["re"].rotation_euler = (0, turned(b - 1.4), 0)
-        put(O["al"], (-0.40, 0.0, 2.50), None, max(1e-4, pop(b, 0.7, 0.3)))
+        put(O["al"], (-0.40, 0.0, 2.57), None, max(1e-4, pop(b, 0.7, 0.3)))
         O["you2"].set((-0.88, -0.95, 0.03), 0.35, armR=(1.9, 0.3), armL=(0.2, 0.1), look=(0.1, 0.15), mouth="o" if b > 4.4 else "smile", brow=0.8 if b > 4.4 else 0.2, t=t, arrow=True)
         return {"pts": {}, "b": b}
     return {}
