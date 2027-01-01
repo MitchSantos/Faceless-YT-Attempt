@@ -1,1 +1,1 @@
-{"script": "eps/mosquito", "overlay": "eps/mosquito", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_104_mosquito.mp4", "rev": 2}
+{"script": "eps/mosquito", "overlay": "eps/mosquito", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_104_mosquito_v2.mp4", "rev": 3, "only": ["566-599", "600-633", "634-667", "668-701", "702-735", "736-769", "770-803", "804-837", "838-871", "872-905", "906-939", "940-973", "974-1007", "1008-1008"], "from_run": "53090202349"}

@@ -42,6 +42,24 @@ class Mosca:
             e.rotation_euler = (0, (1 if i else -1) * (0.15 if still else -0.25 + 0.75 * math.sin(t * 61 + i * 0)), 0)
 
 
+def small(name, up):
+    """The same mosquito in one piece for the cloud of a hundred: thicker legs, wings up or down."""
+    S, C = math.sin, math.cos
+    d, g, w = mat("mqd", (0.22, 0.20, 0.26), 0.45), mat("mqg", (0.62, 0.56, 0.62), 0.5), mat("mqs", (0.86, 0.92, 1.0), 0.4)
+    k = 0.30
+    q = [blob("q0", (0, 0.36 * k, -0.06 * k), (0.105 * k, 0.34 * k, 0.105 * k), g, 12), ball("q1", (0, 0, 0.05 * k), 0.165 * k, d, 12), ball("q2", (0, -0.20 * k, 0), 0.125 * k, d, 12)]
+    q.append(tube("q3", [(0, -0.28 * k, -0.04 * k), (0, -0.66 * k, -0.22 * k)], 0.022 * k, d))
+    for s in (-1, 1):
+        q.append(ball("q4", (s * 0.075 * k, -0.28 * k, 0.04 * k), 0.055 * k, mat("mqe", (0.95, 0.95, 0.95), 0.3), 10))
+        for j, y in enumerate((-0.07, 0.02, 0.11)):
+            q.append(tube("q5", [(s * 0.09 * k, y * k, 0), (s * 0.34 * k, (y + (j - 1) * 0.16) * k, 0.17 * k), (s * 0.46 * k, (y + (j - 1) * 0.28) * k, -0.38 * k)], 0.020 * k, d))
+        a = 0.95 if up else 0.10
+        o = blob("q6", (0, 0, 0), (0.34 * k, 0.125 * k, 0.012 * k), w, 12)
+        o.location, o.rotation_euler = (s * (0.07 + 0.30 * C(a)) * k, 0.12 * k, (0.17 + 0.30 * S(a)) * k), (0, -s * a, s * 0.30)
+        q.append(o)
+    return merge(name, q)
+
+
 def stocking(name, m, m2):
     """An empty nylon stocking standing up like a sleeve."""
     q = [lathe("sk", [(0.0, 0.0), (0.10, 0.01), (0.19, 0.08), (0.21, 0.30), (0.19, 0.62), (0.235, 0.98), (0.21, 0.98), (0.0, 0.94)], m, seg=36)]
@@ -89,8 +107,8 @@ def build(st):
     # ---- 100 against 1
     st.set("cem", 5.8, 5.4, (0.42, 0.50, 0.56), (0.26, 0.34, 0.52))
     O["pa"], O["pb"] = Boneco(M, you=True, s=1.3), Boneco(M, shirt=2, skin=0, hair=1, s=1.3)
-    b = merge("mqs", [blob("q0", (0, 0.05, 0), (0.030, 0.095, 0.034), mat("mqd", (0.22, 0.20, 0.26)), 12), *[blob("q1", (s * 0.075, 0.03, 0.04), (0.075, 0.032, 0.006), mat("mqs", (0.86, 0.92, 1.0)), 10) for s in (-1, 1)]])
-    O["b"], O["sw"] = b, [copy(b) for _ in range(101)]
+    b, b2 = small("mqs", True), small("mqt", False)
+    O["b"], O["b2"], O["sw"] = b, b2, [copy(b) for _ in range(101)]
     return O
 
 
@@ -152,15 +170,17 @@ def pose(st, O, t):
         O["pb"].set((0.80, 0.1, 0.03), -0.15, armL=(0.1, 0.1), armR=(0.1, 0.1), mouth="laugh" if du and (t * 2.2) % 1 < 0.6 else "smile", look=(-0.2, 0.05), t=t + 2, arrow=False)
         n = 0
         for i, o in enumerate(O["sw"]):
+            o.data = O["b"].data if math.sin(t * 61 + i) > 0 else O["b2"].data      # the wings beat
             on = pop(a, 0.2 + 0.022 * i, 0.25) if i < 100 else pop(a, 1.2, 0.3)
             n += on > 0.5 and i < 100
             c = -0.80 if i < 100 else 0.80
             h = (i * 0.618) % 1
-            r = 0.52 + 0.30 * ((i * 0.37) % 1)
-            an = t * (1.1 + 0.5 * h) * (1 if i % 2 else -1) + i * 2.4
-            p = (c + r * C(an), 0.1 + r * S(an), 0.45 + 1.75 * h + 0.06 * S(3 * t + i)) if i < 100 else (c + 0.60 * C(t * 1.4), 0.1 + 0.55 * S(t * 1.4), 1.72 + 0.08 * S(3 * t))
-            put(o, p, (0, 0.3 * S(t * 40 + i), an + (0 if i % 2 else PI)), 1.15 * on)
+            r = 0.50 + 0.42 * ((i * 0.755) % 1)
+            an = t * (0.8 + 1.1 * ((i * 0.5698) % 1)) * (1 if i % 2 else -1) + i * 2.4
+            p = (c + r * C(an), 0.1 + r * S(an), 0.45 + 1.95 * h + 0.10 * S((2 + 2 * ((i * 0.43) % 1)) * t + i)) if i < 100 else (c + 0.60 * C(t * 1.4), 0.1 + 0.55 * S(t * 1.4), 1.72 + 0.08 * S(3 * t))
+            put(o, p, (0, 0.10 * S(t * 7 + i), an + (PI if i % 2 else 0)), (0.68 if i < 100 else 0.9) * on)
         show(O["b"], False)
+        show(O["b2"], False)
         return {"pts": {"a": (-0.80, -0.7, 2.42), "b": (0.80, -0.7, 2.42)}, "n": n, "a": a, "yr": yr, "du": du}
     return {}
 
