@@ -1,5 +1,5 @@
 """The little stage directions every Little Lamb episode uses: put somebody there, cut to a place, nod, hop."""
-ZERO = dict(kneel=0.0, lean=0.0, lie=0.0, arms="down", head=(0, 0, 0), joy=0.0, sad=0.0, eyes=0.0, proud=0.0, wave=0.0)
+ZERO = dict(kneel=0.0, lean=0.0, lie=0.0, arms="down", head=(0, 0, 0), joy=0.0, sad=0.0, eyes=0.0, proud=0.0, wave=0.0, walk=None)
 
 
 def arm(d, ch):
