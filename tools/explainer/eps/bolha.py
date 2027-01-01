@@ -200,12 +200,16 @@ def pose(st, O, t):
         k = smooth((a - 0.9) / 1.6)
         g = smooth(a / 0.9)
         z = 1.62 + 0.07 * S(t * 1.8)
-        x = lerp(-0.05, 0.42, smooth(a / 2.0))
+        up = smooth((a - 2.2) / 0.35)
+        O["you2"].set((-0.98, 0.0, 0.03), 0.95, armL=(lerp(0.3, 2.7, up), lerp(0.3, 0.35, up)), armR=(1.6, 0.10), look=(0.0, 0.18), mouth="o" if a < 2.2 else "laugh", brow=1.0, hop=0.08 * abs(S(t * 6)) * up, t=t)
+        h = O["you2"].hand(1, (0, 0, -0.33)).translation                     # the same grip as in the last scene, all the way through
+        tip = R(0.16 + 0.04 * S(t * 3), 3, "Y")
+        ring_ = h + V((0, -0.03, 0)) + tip @ V((0, 0, 0.60))
+        put(O["wa2"], ring_, (tip @ R(0.75, 3, "Z")).to_euler(), 0.86)
+        x = lerp(-0.12, 0.56, smooth(a / 1.1))
         wob = 0.10 * math.exp(-0.75 * max(0.0, a - 0.5)) * g
-        O["m2"].set((x, -0.35, z), k, lerp(0.30, 0.72, g), (0.10 * S(t), 0.35 * (1 - k) * S(t * 2), 0.4 + 0.2 * t), 1.0, wob, t)
+        O["m2"].set((x, -0.35, z), k, lerp(0.24, 0.72, g), (0.10 * S(t), 0.35 * (1 - k) * S(t * 2), 0.4 + 0.2 * t), 1.0, wob, t)
         put(O["sh2"], (x, -0.35, z), (0, 0, 0), 0.72 * smooth((a - 2.0) / 0.5))
-        O["you2"].set((-0.92, 0.0, 0.03), 0.6, armL=(0.3, 0.3) if a < 2.2 else (2.7, 0.35), armR=(1.6, -0.1) if a < 2.2 else (2.7, 0.35), look=(0.2, 0.25), mouth="o" if a < 2.2 else "laugh", brow=1.0, hop=0.08 * abs(S(t * 6)) * (a > 2.2), t=t)
-        put(O["wa2"], (-0.42, -0.42, 1.18), (0, 0.35, -0.2), 0.9 if a < 2.2 else 0.0)
         return {"pts": {}, "a": a}
     if w == "puxa":
         a = t - T_PULL

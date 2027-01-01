@@ -1,1 +1,1 @@
-{"script": "eps/bolha", "overlay": "eps/bolha", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_102_bolha.mp4", "rev": 2}
+{"script": "eps/bolha", "overlay": "eps/bolha", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_102_bolha_v2.mp4", "rev": 3, "only": ["131-147", "148-164", "165-181", "182-198", "199-215", "216-231"], "from_run": "53075426827"}

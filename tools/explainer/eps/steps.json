@@ -11,7 +11,7 @@
  "POR QUE A BALA DE MENTA EXPLODE O REFRI?": [[1, "armL", 0, 32, 2.4], [1, "armR", 1, 32, 0.557], [1, "armL", 0, 805, 2.4], [1, "armR", 1, 805, 0.394]],
  "POR QUE A BANANA É TORTA?": [[1, "armL", 1, 58, 0.35], [1, "armR", 1, 58, 0.35], [2, "armR", 0, 783, 1.0], [2, "look", 0, 783, -0.3]],
  "POR QUE A BICICLETA NÃO CAI ANDANDO?": [[1, "armL", 0, 231, 2.0], [1, "armR", 0, 231, 2.0], [2, "armL", 0, 586, 2.4], [2, "armR", 0, 586, 2.4], [3, "armL", 0, 586, 2.4], [3, "armR", 0, 586, 2.4]],
- "POR QUE A BOLHA É SEMPRE REDONDA?": [[2, "armL", 0, 183, 2.4], [2, "armR", 0, 183, 1.1], [2, "armR", 1, 183, 0.45], [2, "hop", 0, 183, 0.078], [3, "hop", 0, 821, 0.049]],
+ "POR QUE A BOLHA É SEMPRE REDONDA?": [[3, "hop", 0, 821, 0.049]],
  "POR QUE A ESPUMA É SEMPRE BRANCA?": [[1, "look", 0, 39, 0.35], [3, "armL", 0, 762, 1.8], [3, "armR", 0, 762, 0.4], [3, "armR", 1, 762, 0.45], [3, "armL", 0, 884, -1.8], [3, "armR", 0, 884, -0.4], [3, "armR", 1, 884, -0.45]],
  "POR QUE A ESTRADA PARECE MOLHADA?": [[1, "face", 0, 327, 0.6], [1, "armR", 0, 495, 1.0], [3, "armL", 0, 778, -2.05], [3, "armR", 1, 778, 0.532], [3, "face", 0, 778, -2.6]],
  "POR QUE A JANELA DO AVIÃO É REDONDA?": [[5, "armR", 0, 586, 1.7]],
