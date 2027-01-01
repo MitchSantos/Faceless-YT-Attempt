@@ -21,7 +21,7 @@ def machinery(st, t):
         P.jenny_pose(st.A["jenny"]["root"], c, t, mouth=0.0, wide=c["look"], lids=c["eyes"])
         bare = t < st.T("m:this-0.13")                # nobody ever rode it: no saddle cloth yet
         for o in st.family(st.A["jenny"]["root"]):
-            if "blanket" in o.name or "saddle" in o.name:
+            if any(k in o.name for k in ("blanket", "saddle", "tassel")):
                 o.hide_render = o.hide_viewport = bare
     if st.state["horse"]["vis"] > 0.5:
         P.horse_pose(st.A["horse"]["root"], t, 0.35)
