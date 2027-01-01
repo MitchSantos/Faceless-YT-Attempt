@@ -10,24 +10,27 @@ from acts import each_of, held, hop, nod, pip, places, run, shake, thing, who  #
 PI2, PI = math.pi / 2, math.pi
 SETS = dict(room=("wrm",), gate=("gt",), wall=("wh",), road=("rkA", "ol"), out=())
 WHO = ("pau", "f1", "f2", "f3", "a1", "a2", "w1", "w2", "pip")
-THINGS = ("lft", "rope", "bsk", "moonA", "strs", "trA", "trB", "spA", "spB", "chn", "warm", "crw", "lgt")
+THINGS = ("lft", "rope", "rope2", "bsk", "moonA", "strs", "trA", "trB", "spA", "spB", "chn", "warm", "crw", "lgt")
 place = places(SETS, WHO, THINGS)
 
 
 def machinery(st, t):
-    """The rope runs from the window to the knot of the basket."""
+    """The rope runs from the knot of the basket up to the window sill, over it, and into the room: into the friend's hands, or off to the side where they pull."""
     if st.state["rope"]["vis"] > 0.5 and st.state["lft"]["vis"] > 0.5:
-        a, b = st.A["lft"]["root"], st.A["rope"]["root"]
-        z = a.location.z + 1.48 * a.scale.z
-        b.location, b.rotation_euler, b.scale = (0, 0, 0), (0, 0, 0), (1, 1, 1)
-        st.P.pullrope_pose(b, (a.location.x, a.location.y, z), (st.A["wh"]["root"].location.x, WY, max(WZ, z + 0.01)))
+        a, b, c = st.A["lft"]["root"], st.A["rope"]["root"], st.A["rope2"]["root"]
+        z, x = a.location.z + 1.48 * a.scale.z, st.A["wh"]["root"].location.x
+        for o in (b, c):
+            o.location, o.rotation_euler, o.scale = (0, 0, 0), (0, 0, 0), (1, 1, 1)
+        st.P.pullrope_pose(b, (a.location.x, a.location.y, z), (x, WY, max(WZ, z + 0.01)))
+        st.P.pullrope_pose(c, (x, WY - 0.012, WZ - 0.006), HANDS if st.state["f1"]["s"] > 0.01 else (x + 0.75, 1.0, WZ + 0.30))
     elif st.state["rope"]["vis"] > 0.5:
         b = st.A["rope"]["root"]
         b.location, b.rotation_euler, b.scale = (0, 0, 0), (0, 0, 0), (1, 1, 1)
-        st.P.pullrope_pose(b, (-1.9, -0.26, 0.79), (0.98, -0.18, 0.62 + 0.012 * math.sin(3.0 * t)))
+        st.P.pullrope_pose(b, (-1.9, -0.18, 0.60), (1.25, -0.18, 0.53 + 0.008 * math.sin(3.0 * t)))
 
 
-WY, WZ = 0.26, 3.02
+WY, WZ = 0.20, 2.962          # the front edge of the sill
+HANDS = (0.0, 0.72, 3.23)     # where the friend at the window holds it
 
 
 def night(t):
@@ -77,12 +80,12 @@ EP = dict(
         pau=dict(preset="man4", robe=(0.34, 0.42, 0.50), beard=True, brows=True, s=0.0), f1=dict(preset="man2", robe=(0.62, 0.46, 0.24), brows=True, s=0.0), f2=dict(preset="man4", robe=(0.36, 0.50, 0.36), hair=(0.40, 0.21, 0.10), brows=True, s=0.0), f3=dict(preset="woman2", robe=(0.56, 0.30, 0.40), brows=True, s=0.0), a1=dict(preset="man1", robe=(0.44, 0.22, 0.20), brows=True, s=0.0), a2=dict(preset="man3", robe=(0.34, 0.26, 0.40), brows=True, s=0.0), w1=dict(preset="soldier", s=0.0), w2=dict(preset="soldier", s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
     ),
     props=dict(
-        wrm=dict(kind="openhouse", vis=0.0, args=dict(hole=False)), gt=dict(kind="citygate", vis=0.0), wh=dict(kind="wallhouse", vis=0.0), rkA=dict(kind="rocks", vis=0.0), ol=dict(kind="olive", vis=0.0), lft=dict(kind="liftbasket", vis=0.0), rope=dict(kind="pullrope", vis=0.0, args=dict(r=0.022)), bsk=dict(kind="openbasket", vis=0.0), moonA=dict(kind="moon", vis=0.0), strs=dict(kind="stars", vis=0.0), trA=dict(kind="torch", vis=0.0), trB=dict(kind="torch", vis=0.0), spA=dict(kind="spear", vis=0.0), spB=dict(kind="spear", vis=0.0), chn=dict(kind="ironchain", vis=0.0), crw=dict(kind="guests", vis=0.0, args=dict(rows=((0.0, 5), (0.44, 6), (0.88, 5)))), lgt=dict(kind="glow", vis=0.0, args=dict(power=22.0, r=0.01, count=0, size=0.7)),
+        wrm=dict(kind="openhouse", vis=0.0, args=dict(hole=False)), gt=dict(kind="citygate", vis=0.0), wh=dict(kind="wallhouse", vis=0.0), rkA=dict(kind="rocks", vis=0.0), ol=dict(kind="olive", vis=0.0), lft=dict(kind="liftbasket", vis=0.0), rope=dict(kind="pullrope", vis=0.0, args=dict(r=0.022)), rope2=dict(kind="pullrope", vis=0.0, args=dict(r=0.022)), bsk=dict(kind="openbasket", vis=0.0), moonA=dict(kind="moon", vis=0.0), strs=dict(kind="stars", vis=0.0), trA=dict(kind="torch", vis=0.0), trB=dict(kind="torch", vis=0.0), spA=dict(kind="spear", vis=0.0), spB=dict(kind="spear", vis=0.0), chn=dict(kind="ironchain", vis=0.0), crw=dict(kind="guests", vis=0.0, args=dict(rows=((0.0, 5), (0.44, 6), (0.88, 5)))), lgt=dict(kind="glow", vis=0.0, args=dict(power=22.0, r=0.01, count=0, size=0.7)),
         warm=dict(kind="glow", x=0.0, y=-1.5, z=1.75, vis=0.0, args=dict(power=26.0, r=0.01, count=0, size=0.8)), fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),
     keys=[
         # that's not the laundry
-        *place("0", "wall", "pau", things=("lgt", "lft", "rope", "strs", "moonA")), *wall("0"), *night("0"), *thing("0", "lft", 0.0, -0.05, 0.0, 1.0, 1.10), *thing("0", "rope", 0.0, 0.0), ("0.05", "lft", dict(z=0.62), 2.6), *who("0", "pau", 0.0, -0.04, 0.0, s=0.80, z=1.16, arms=(-0.9, 0.30), eyes=0.0), ("0.05", "pau", dict(z=0.68), 2.6), ("m:man-0.1", "pau", dict(armL=(-2.4, 0.3)), 0.25), *[(f"m:man+{0.15 + 0.17 * i:.2f}", "pau", dict(armL=(-2.4, 0.1 if i % 2 else 0.55)), 0.16) for i in range(5)],
+        *place("0", "wall", "pau", things=("lgt", "lft", "rope", "rope2", "strs", "moonA")), *wall("0"), *night("0"), *thing("0", "lft", 0.0, -0.05, 0.0, 1.0, 1.10), *thing("0", "rope", 0.0, 0.0), *thing("0", "rope2", 0.0, 0.0), ("0.05", "lft", dict(z=0.62), 2.6), *who("0", "pau", 0.0, -0.04, 0.0, s=0.80, z=1.16, arms=(-0.9, 0.30), eyes=0.0), ("0.05", "pau", dict(z=0.68), 2.6), ("m:man-0.1", "pau", dict(armL=(-2.4, 0.3)), 0.25), *[(f"m:man+{0.15 + 0.17 * i:.2f}", "pau", dict(armL=(-2.4, 0.1 if i % 2 else 0.55)), 0.16) for i in range(5)],
         # his name was Paul
         *place("b1-0.10", "road", "pau"), *thing("b1-0.10", "rkA", -1.35, 2.0, 0.4, 1.1), *thing("b1-0.10", "ol", 1.30, 2.1, 0.0, 1.2), *who("b1-0.10", "pau", 0.0, 0.0, 0.0, s=1.02),
         *place("m:hunt-0.12", "road", "pau", "f2", "f3", things=("chn",)), *thing("m:hunt-0.12", "rkA", -1.35, 2.0, 0.4, 1.1), *thing("m:hunt-0.12", "ol", 1.30, 2.1, 0.0, 1.2), *who("m:hunt-0.12", "pau", -0.70, 0.0, PI2 - 0.4, armR=(-1.5, 0.1), sad=0.6), *held("m:hunt-0.12", "chn", "pau.R", 0.0, -0.05, 0.0, 1.0), *who("m:hunt-0.12", "f2", 0.35, 0.10, PI2 - 0.2, arms=(-1.6, 0.5)), *who("m:hunt-0.12", "f3", 1.05, 0.55, PI2 - 0.2, arms=(-1.6, 0.5)), ("m:hunt-0.05", "pau", dict(x=-0.25), 1.8), ("m:hunt-0.05", "f2", dict(x=0.95), 1.8), ("m:hunt-0.05", "f3", dict(x=1.70), 1.8),
@@ -97,14 +100,14 @@ EP = dict(
         # you want me to get in that?
         *place("b5-0.10", "room", "pau", "f1", "f2", things=("warm", "bsk")), *room("b5-0.10"), *thing("b5-0.10", "bsk", 0.0, -0.42, 0.0, 1.9), *who("b5-0.10", "pau", 0.0, 0.32, 0.0, s=0.98, head=(0.35, 0, 0)), *who("b5-0.10", "f1", -0.72, 0.30, 0.5, joy=1.0), *who("b5-0.10", "f2", 0.72, 0.30, -0.5, joy=1.0), ("m:you+0.1", "pau", dict(armL=(-1.2, 0.1), head=(0.2, 0, 0)), 0.3), ("m:you+0.8", "pau", dict(head=(0, 0.1, 0.35), arms=(-0.75, 0.9)), 0.3), *nod("m:you+0.9", "f1", 6), *nod("m:you+1.0", "f2", 6),
         # in the middle of the night, they let him down
-        *place("b6-0.10", "wall", "pau", "f1", things=("lgt", "lft", "rope", "strs", "moonA")), *wall("b6-0.10"), *night("b6-0.10"), *who("b6-0.10", "f1", 0.0, 1.05, 0.0, s=0.92, z=2.60, arms=(-1.2, 0.05), head=(0.30, 0, 0)), *thing("b6-0.10", "lft", 0.0, -0.10, 0.0, 1.0, 1.50), *thing("b6-0.10", "rope", 0.0, 0.0), *who("b6-0.10", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.56, arms=(-0.9, 0.30)), ("b6-0.05", "lft", dict(z=0.70), 3.4), ("b6-0.05", "pau", dict(z=0.76), 3.4),
-        *place("m:slow-0.12", "wall", "pau", things=("lgt", "lft", "rope")), *wall("m:slow-0.12"), *thing("m:slow-0.12", "lft", 0.0, -0.10, 0.0, 1.0, 0.95), *thing("m:slow-0.12", "rope", 0.0, 0.0), *who("m:slow-0.12", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.01, arms=(-0.9, 0.30), head=(0.30, 0, 0)), ("m:slow-0.05", "lft", dict(z=0.62, rz=0.12), 1.6), ("m:slow-0.05", "pau", dict(z=0.68), 1.6), ("m:slow+0.9", "pau", dict(arms=(-2.1, -0.28)), 0.3),
-        *place("m:nobody-0.12", "wall", "pau", "w1", "w2", things=("lgt", "lft", "rope", "strs", "spA", "spB")), *wall("m:nobody-0.12", 0.50), *thing("m:nobody-0.12", "strs", 0.0, 6.0), *thing("m:nobody-0.12", "lft", 0.50, -0.02, 0.0, 0.85, 1.35), *thing("m:nobody-0.12", "rope", 0.0, 0.0), *who("m:nobody-0.12", "pau", 0.50, -0.01, 0.0, s=0.70, z=1.40, arms=(-2.1, -0.28), head=(0.3, 0, 0)), *who("m:nobody-0.12", "w1", -0.75, -0.35, PI2 - 0.5), *who("m:nobody-0.12", "w2", -0.05, -0.35, -PI2 + 0.5), *held("m:nobody-0.12", "spA", "w1.R", 0.0, -0.04, 0.05, 0.95), *held("m:nobody-0.12", "spB", "w2.L", 0.0, -0.04, 0.05, 0.95), ("m:nobody+0.1", "w1", dict(armL=(-1.0, 0.4)), 0.3),
+        *place("b6-0.10", "wall", "pau", "f1", things=("lgt", "lft", "rope", "rope2", "strs", "moonA")), *wall("b6-0.10"), *night("b6-0.10"), *who("b6-0.10", "f1", 0.0, 1.05, 0.0, s=0.92, z=2.60, arms=(-1.2, -0.30), head=(0.30, 0, 0)), *thing("b6-0.10", "lft", 0.0, -0.10, 0.0, 1.0, 1.50), *thing("b6-0.10", "rope", 0.0, 0.0), *thing("b6-0.10", "rope2", 0.0, 0.0), *who("b6-0.10", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.56, arms=(-0.9, 0.30)), ("b6-0.05", "lft", dict(z=0.70), 3.4), ("b6-0.05", "pau", dict(z=0.76), 3.4),
+        *place("m:slow-0.12", "wall", "pau", things=("lgt", "lft", "rope", "rope2")), *wall("m:slow-0.12"), *thing("m:slow-0.12", "lft", 0.0, -0.10, 0.0, 1.0, 0.95), *thing("m:slow-0.12", "rope", 0.0, 0.0), *thing("m:slow-0.12", "rope2", 0.0, 0.0), *who("m:slow-0.12", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.01, arms=(-0.9, 0.30), head=(0.30, 0, 0)), ("m:slow-0.05", "lft", dict(z=0.62, rz=0.12), 1.6), ("m:slow-0.05", "pau", dict(z=0.68), 1.6), ("m:slow+0.9", "pau", dict(arms=(-2.1, -0.28)), 0.3),
+        *place("m:nobody-0.12", "wall", "pau", "w1", "w2", things=("lgt", "lft", "rope", "rope2", "strs", "spA", "spB")), *wall("m:nobody-0.12", 0.50), *thing("m:nobody-0.12", "strs", 0.0, 6.0), *thing("m:nobody-0.12", "lft", 0.50, -0.02, 0.0, 0.85, 1.35), *thing("m:nobody-0.12", "rope", 0.0, 0.0), *thing("m:nobody-0.12", "rope2", 0.0, 0.0), *who("m:nobody-0.12", "pau", 0.50, -0.01, 0.0, s=0.70, z=1.40, arms=(-2.1, -0.28), head=(0.3, 0, 0)), *who("m:nobody-0.12", "w1", -0.75, -0.35, PI2 - 0.5), *who("m:nobody-0.12", "w2", -0.05, -0.35, -PI2 + 0.5), *held("m:nobody-0.12", "spA", "w1.R", 0.0, -0.04, 0.05, 0.95), *held("m:nobody-0.12", "spB", "w2.L", 0.0, -0.04, 0.05, 0.95), ("m:nobody+0.1", "w1", dict(armL=(-1.0, 0.4)), 0.3),
         # and he told half the world. It was all hanging on one rope
         *place("b7-0.10", "road", "pau", things=("crw",)), *thing("b7-0.10", "rkA", -1.35, 2.4, 0.4, 1.1), *thing("b7-0.10", "ol", 1.30, 2.6, 0.0, 1.2), *who("b7-0.10", "pau", 0.0, -0.25, 0.0, s=0.98, joy=0.8, arms=(-1.3, 0.6)), *thing("b7-0.10", "crw", 0.0, 0.75), ("b7+1.4", "pau", dict(arms=(-2.0, 0.6)), 0.4),
-        *place("m:that-0.12", "wall", "pau", things=("lgt", "lft", "rope", "strs")), *wall("m:that-0.12"), *thing("m:that-0.12", "strs", 0.0, 6.0), *thing("m:that-0.12", "lft", 0.0, -0.10, 0.0, 1.0, 1.25), *thing("m:that-0.12", "rope", 0.0, 0.0), *who("m:that-0.12", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.31, arms=(-0.9, 0.30)), ("m:that-0.05", "lft", dict(z=1.0), 3.0), ("m:that-0.05", "pau", dict(z=1.06), 3.0),
+        *place("m:that-0.12", "wall", "pau", things=("lgt", "lft", "rope", "rope2", "strs")), *wall("m:that-0.12"), *thing("m:that-0.12", "strs", 0.0, 6.0), *thing("m:that-0.12", "lft", 0.0, -0.10, 0.0, 1.0, 1.25), *thing("m:that-0.12", "rope", 0.0, 0.0), *thing("m:that-0.12", "rope2", 0.0, 0.0), *who("m:that-0.12", "pau", 0.0, -0.09, 0.0, s=0.80, z=1.31, arms=(-0.9, 0.30)), ("m:that-0.05", "lft", dict(z=1.0), 3.0), ("m:that-0.05", "pau", dict(z=1.06), 3.0),
         # we don't even know who was holding it
-        *place("b8-0.10", "room", "f1", "f2", "f3", things=("warm", "rope")), *room("b8-0.10"), *[k for i, n in enumerate(("f1", "f2", "f3")) for k in who("b8-0.10", n, -0.52 + 0.60 * i, 0.12, -PI2 + 0.75, arms=(-1.05, -0.12), lean=-0.10)], *[(f"b8+{0.2 + 0.5 * i:.1f}", n, dict(lean=-0.18 if i % 2 == 0 else -0.08), 0.45) for i in range(9) for n in ("f1", "f2", "f3")], ("m:says-0.1", "f1", dict(joy=1.0), 0.3), ("m:says+0.1", "f2", dict(joy=1.0), 0.3), ("m:says+0.3", "f3", dict(joy=1.0), 0.3),
+        *place("b8-0.10", "room", "f1", "f2", "f3", things=("warm", "rope")), *room("b8-0.10"), *[k for i, n in enumerate(("f1", "f2", "f3")) for k in who("b8-0.10", n, -0.52 + 0.60 * i, 0.12, -PI2 + 0.75, armR=(-1.05, -0.12), armL=(-1.08, -0.28), lean=-0.10)], *[(f"b8+{0.2 + 0.5 * i:.1f}", n, dict(lean=-0.18 if i % 2 == 0 else -0.08), 0.45) for i in range(9) for n in ("f1", "f2", "f3")], ("m:says-0.1", "f1", dict(joy=1.0), 0.3), ("m:says+0.1", "f2", dict(joy=1.0), 0.3), ("m:says+0.3", "f3", dict(joy=1.0), 0.3),
         # who's holding your rope?
         *place("b9-0.10", "road", "pip", things=("bsk",)), *thing("b9-0.10", "rkA", -1.35, 2.0, 0.4, 1.1), *thing("b9-0.10", "ol", 1.30, 2.1, 0.0, 1.2), *thing("b9-0.10", "bsk", 0.10, -0.15, 0.0, 1.45), *pip("b9-0.10", 0.10, -0.13, 0.0, s=0.62, z=0.10), *nod("m:your+0.1", "pip", 3),
     ],
