@@ -148,7 +148,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["ps"]):
             u = (max(0.0, b) / 1.35) % 3
             on = b > 0 and int(u) == i
-            put(o, (0, -0.52, 2.92), None, 1.9 * pop(u % 1, 0.0, 0.18) if on else 0.0)
+            put(o, (0, -0.52, 2.95), None, 1.55 * pop(u % 1, 0.0, 0.18) if on else 0.0)
         return {"pts": {}, "a": a, "b": b}
     if w == "cerebro":
         a, b = t - T_BRAIN, t - T_REC

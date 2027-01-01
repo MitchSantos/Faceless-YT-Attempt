@@ -187,7 +187,7 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE A LATINHA TEM", "O FUNDO PRA DENTRO?"), counter=counter, fstop=3.2,
-    shots=[(0, "lata", (0.08, 0, 1.25), 5.3, -5, 8), (T_IN, "lata", (0.08, 0, 1.25), 4.9, 4, 7), (T_IN, "corte", (0, 0, 1.45), 5.3, -5, 8, "cut"), (T_THIN, "corte", (0, 0, 1.45), 4.8, 3, 8), (T_THIN + 1.0, "corte", (0.34, 0, 1.30), 4.0, 6, 8), (T_FLAT, "corte", (0.38, 0, 1.28), 3.8, 8, 8),
+    shots=[(0, "lata", (0.08, 0, 1.25), 5.3, -5, 8), (T_IN, "lata", (0.08, 0, 1.25), 4.9, 4, 7), (T_IN, "corte", (0, 0, 1.45), 5.3, -5, 8, "cut"), (T_THIN, "corte", (0, 0, 1.45), 4.8, 3, 8), (T_THIN + 1.0, "corte", (0.16, 0, 1.34), 4.3, 6, 8), (T_FLAT, "corte", (0.20, 0, 1.33), 4.1, 8, 8),
            (T_FLAT, "reta", (0.05, 0, 1.25), 5.4, -5, 7, "cut"), (T_ARCH, "reta", (0.05, 0, 1.22), 5.1, 4, 7), (T_ARCH, "arco", (0, 0, 1.28), 5.6, -5, 7, "cut"), (T_DOME, "arco", (0, 0, 1.28), 5.2, 4, 7),
            (T_DOME, "fundo", (0, 0, 1.50), 5.2, -4, 5, "cut"), (T_ASK, "fundo", (0, 0, 1.50), 4.8, 3, 5), (T_ASK, "fundo", (0, 0, 1.30), 5.6, -4, 8, "cut"), (T_CARD - 0.1, "fundo", (0, 0, 1.28), 5.3, 4, 8), (T_CARD + 1.2, "fundo", (0, 0, 0.85), 7.9, 4, 7)],
     caps=[(0.0, "JÁ OLHOU EMBAIXO DA LATINHA?"), (2.0, "POR QUE NÃO É RETO?", GOLD, INK), (T_IN, "LÁ DENTRO O GÁS EMPURRA TUDO"), (T_SIX, "ATÉ CERCA DE 6 VEZES MAIS FORTE", RED, CREAM), (T_THIN, "E A PAREDE É FININHA"), (T_FLAT, "COM O FUNDO RETO…"), (T_POP, "ELE ESTUFA E A LATA DANÇA!", GOLD, INK), (T_ARCH, "SOLUÇÃO: A MESMA DAS PONTES"), (T_ARCH + 2.4, "UM ARCO ESPALHA A FORÇA", GOLD, INK), (T_DOME, "O FUNDO É UM ARCO AO CONTRÁRIO"), (T_DOME + 2.2, "O GÁS EMPURRA E ELE SEGURA"), (T_ASK, "AGORA A DÚVIDA QUE DIVIDE TODOS"), (T_ASK + 2.0, "VOCÊ AMASSA A LATINHA?", GOLD, INK)],
