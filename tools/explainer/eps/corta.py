@@ -107,17 +107,17 @@ def pose(st, O, t):
         Y = O["you"].set((0, 0.42, 0.03 + (0.16 * S(PI * min(1.0, a / 0.35)) if 0 < a < 0.35 else 0)), 0.0, armL=(1.45, -0.05) if not hurt else (1.95 + 0.10 * S(t * 22) * (a < 1.6), 0.15), armR=(1.35, 0.0) if not hurt else (0.9, 0.0), look=(0.15, -0.20) if not hurt else (0.18, 0.02), mouth="smile" if not hurt else ("o" if a < 1.8 else "sad"), brow=0.0 if not hurt else 1.0, eyes=1.0 if not hurt else 1.2 if a < 1.8 else 0.9, t=t, arrow=1.9 < t < 4.6)
         h = Y.hand(1).translation
         if not hurt:
-            p = V((h.x - 0.36 + 0.10 * S(PI * t / T_AI), h.y - 0.16, h.z + 0.10 + 0.30 * smooth(t / T_AI)))
+            p = V((h.x - 0.36 + 0.10 * S(PI * t / T_AI), h.y - 0.16, h.z + 0.02 + 0.08 * smooth(t / T_AI)))
             q = (0.0, 0.10, 0.0)
             P = p
         else:
             p0 = V((-0.30, -0.55, 1.75))
             u = min(a, 1.5)
             P = p0 + V((-0.42 * u, -0.35 * u, 0.55 * u - 0.95 * u * u + 0.10 * S(5 * u)))
-            P = V((h.x - 0.36, h.y - 0.16, h.z + 0.40)).lerp(P, smooth(a / 0.22))             # it flies out of the hand
+            P = V((h.x - 0.36, h.y - 0.16, h.z + 0.10)).lerp(P, smooth(a / 0.22))             # it flies out of the hand
             P.z = max(0.86, P.z)
             q = (1.35 * smooth(a / 1.1), 0.10 + 0.5 * S(4 * u) * (1 - smooth(a / 1.4)), 0.3 * smooth(a))
-        put(O["sh"], P, q)
+        put(O["sh"], P, q, 0.80)                                         # small enough to leave his eyes free
         for i, o in enumerate(O["bo"]):
             b = 0.6 + i * 0.75
             r = 0.20 + 0.28 * smooth(a / 0.3)
