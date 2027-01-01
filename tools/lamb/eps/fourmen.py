@@ -35,13 +35,13 @@ def machinery(st, t):
             o.rotation_euler.y = 0.10 * math.sin(6.0 * t + 1.7 * i)
 
 
-def camp(t, warm=0.8, night=True):
+def camp(t, warm=0.8, night=True, sx=0.0):
     k = thing(t, "t1", -1.05, 1.55, 0.18, 1.15) + thing(t, "t2", 1.10, 1.70, -0.2, 1.15) + thing(t, "t3", 0.05, 2.75, 0.0, 1.15) + [(t, "warm", dict(vis=1.0, x=0.0, y=-0.2, z=0.75, lit=warm), 0.04)]
-    return k + (stars(t) if night else [])
+    return k + (stars(t, sx) if night else [])
 
 
-def stars(t):
-    return thing(t, "starsP", 0.0, 3.9)
+def stars(t, x=0.0):
+    return thing(t, "starsP", x, 3.9)
 
 
 def gate(t):
@@ -61,6 +61,7 @@ def food(t, y=-0.15):
     return thing(t, "fst", 0.0, y) + thing(t, "bn1", -0.55, y, 0.0, 0.62, 0.34) + thing(t, "gb1", 0.20, y - 0.05, 0.0, 1.0, 0.416) + thing(t, "gb2", 0.62, y + 0.05, 0.0, 1.0, 0.416) + thing(t, "brd", 0.90, y, 0.3, 1.1, 0.34)
 
 
+SX = -1.45                                  # the stars stand clear of the words at the top
 LINE = ((-1.75, -0.30, PI2), (-2.45, -0.10, PI2), (-3.10, -0.35, PI2), (-3.75, -0.10, PI2))
 
 EP = dict(
@@ -103,20 +104,20 @@ EP = dict(
     ),
     keys=[
         # food, and nobody there
-        *place("0", "camp", things=("fst", "bn1", "gb1", "gb2", "brd", "warm", "fireC", "starsP")), *camp("0", 1.2), *food("0"), *thing("0", "fireC", 0.0, 0.72, 0.0, 1.0),
+        *place("0", "camp", things=("fst", "bn1", "gb1", "gb2", "brd", "warm", "fireC", "starsP")), *camp("0", 1.2, sx=SX), *food("0"), *thing("0", "fireC", 0.0, 0.72, 0.0, 1.0),
         # an army round the city
         *place("m:army-0.12", "gate", things=("legS",)), *gate("m:army-0.12"), *thing("m:army-0.12", "legS", 0.0, -0.10, 0.0, 1.0, wave=1.0),
         *place("m:starv-0.12", "room", "mom", "kid", things=("roomL", "bowlE")), *thing("m:starv-0.12", "loft", 0.0, 0.62), *thing("m:starv-0.12", "lamp", 1.24, 1.10, 0.0, 1.0, 0.95), ("m:starv-0.12", "bed", dict(vis=0.0), 0.04), ("m:starv-0.12", "roomL", dict(vis=1.0, lit=0.5), 0.04), *who("m:starv-0.12", "mom", -0.30, 0.0, 0.35, s=0.90, sad=1.0, arms=(-1.10, -0.32), head=(0.25, 0, 0)), *held("m:starv-0.12", "bowlE", "mom.robe", 0.0, -0.36, 0.60, 1.0), ("m:starv+0.8", "bowlE", dict(rx=0.75), 0.4), *who("m:starv-0.12", "kid", 0.38, -0.10, -0.75, s=0.72, sad=1.0, arms=(-1.0, -0.42)), ("m:starv+1.2", "kid", dict(head=(0.3, 0, 0)), 0.4),
         # four sick men at the gate
         *place("m:four-0.12", "gate", *FOUR, things=("crut",)), *gate("m:four-0.12"), *four("m:four-0.12", ((-0.66, 0.10, 0.30), (-0.05, 0.35, 0.05), (0.62, 0.10, -0.30), (0.98, 0.70, -0.45)), kneel=0.90, sad=0.9, head=(0.15, 0, 0)), *thing("m:four-0.12", "crut", 0.32, -0.25, 0.4, 0.8, 0.03, ry=1.5),
         ("m:let-0.1", "a2", dict(head=(-0.05, 0, 2.2)), 0.5), ("m:let+0.9", "a2", dict(head=(0.25, 0, 0)), 0.5), ("m:one+0.1", "a1", dict(kneel=0.0, sad=0.0, head=(0, 0, 0)), 0.45),
-        *place("m:why-0.12", "gate", *FOUR), *gate("m:why-0.12"), *four("m:why-0.12", ((-0.48, -0.10, PI2 - 0.6), (0.18, 0.40, -0.45), (0.62, 0.0, -0.75), (1.05, 0.65, -0.75)), kneel=0.90, sad=0.6, head=(-0.10, 0, 0)), ("m:why-0.12", "a1", dict(kneel=0.0, sad=0.0, arms=(-1.2, 0.8)), 0.04), ("m:enemy-0.1", "a1", dict(armL=(-0.5, 0.2), armR=(-1.6, 0.85)), 0.3), *shake("m:enemy+0.4", "a3", 5, 0.25, 0.14), ("m:feed-0.05", "a1", dict(armR=(-1.75, -0.32), armL=(-0.9, 0.0)), 0.3), ("m:feed+0.7", "a2", dict(kneel=0.0, sad=0.0), 0.4), ("m:feed+0.9", "a4", dict(kneel=0.0, sad=0.0), 0.4), ("m:feed+1.1", "a3", dict(kneel=0.0, sad=0.0), 0.4),
+        *place("m:why-0.12", "gate", *FOUR, things=("crut",)), *gate("m:why-0.12"), *thing("m:why-0.12", "crut", 0.32, -0.42, 0.4, 0.8, 0.03, ry=1.5), *four("m:why-0.12", ((-0.48, -0.10, PI2 - 0.6), (0.18, 0.40, -0.45), (0.62, 0.0, -0.75), (1.05, 0.65, -0.75)), kneel=0.90, sad=0.6, head=(-0.10, 0, 0)), ("m:why-0.12", "a1", dict(kneel=0.0, sad=0.0, arms=(-1.2, 0.8)), 0.04), ("m:enemy-0.1", "a1", dict(armL=(-0.5, 0.2), armR=(-1.6, 0.85)), 0.3), *shake("m:enemy+0.4", "a3", 5, 0.25, 0.14), ("m:feed-0.05", "a1", dict(armR=(-1.75, -0.32), armL=(-0.9, 0.0)), 0.3), ("m:feed+0.7", "a2", dict(kneel=0.0, sad=0.0), 0.4), ("m:feed+0.9", "a4", dict(kneel=0.0, sad=0.0), 0.4), ("m:feed+1.1", "a3", dict(kneel=0.0, sad=0.0), 0.4),
         # it was too quiet
         ("m:dark-0.12", "fill", dict(lit=2.4), 0.04), ("m:quiet-0.12", "fill", dict(lit=1.6), 0.04), ("m:noise-0.12", "fill", dict(lit=1.0), 0.04), *place("m:dark-0.12", "field", *FOUR, things=("starsP", "moonP", "crut")), *stars("m:dark-0.12"), *thing("m:dark-0.12", "moonP", 0.80, 3.6, 0.0, 0.8, 2.75), *four("m:dark-0.12", tuple((x + 0.85, y, f) for x, y, f in LINE)), *walk4("m:dark-0.05", tuple((x + 0.85, y, f) for x, y, f in LINE), 2.2, 3.4), ("m:dark-0.12", "crut", dict(vis=0.0), 0.04),
         *place("m:quiet-0.12", "camp", *FOUR, things=("warm", "fireC", "starsP")), *camp("m:quiet-0.12", 1.1), *thing("m:quiet-0.12", "fireC", 0.55, 0.55, 0.0, 1.0), *four("m:quiet-0.12", ((-0.55, -0.35, PI2 - 0.4), (-1.05, 0.05, PI2 - 0.4), (-1.40, -0.55, PI2 - 0.4), (-1.75, 0.0, PI2 - 0.4)), lean=-0.10, arms=(-0.6, 0.35)), ("m:quiet+0.3", "a1", dict(head=(0, 0, 0.5)), 0.4), ("m:quiet+0.6", "a2", dict(head=(0, 0, -0.6)), 0.4), ("m:too-0.1", "a1", dict(head=(0, 0, -0.6)), 0.4), ("m:too+0.4", "a1", dict(face=0.1, head=(0, 0, 0), arms=(-1.2, 0.8)), 0.35),
         # the noise
-        *place("m:noise-0.12", "camp", things=("legR", "warm", "fireC", "starsP")), *camp("m:noise-0.12", 1.2), *thing("m:noise-0.12", "legR", 0.0, 0.15, look=0.0, wave=0.0), *thing("m:noise-0.12", "fireC", 0.0, -0.55, 0.0, 0.8), ("m:horses-0.1", "legR", dict(look=1.0), 0.15),
-        *place("m:giant-0.12", "camp", things=("legR", "warm", "fireC", "starsP", "helmA", "spA")), *camp("m:giant-0.12", 1.2), *thing("m:giant-0.12", "legR", 0.0, 0.15, look=1.0, wave=0.0), *thing("m:giant-0.12", "fireC", 0.0, -0.75, 0.0, 0.7), ("m:giant+0.2", "legR", dict(wave=1.45), 0.6), ("m:ran-0.1", "legR", dict(x=4.4), 1.5), ("m:ran+1.45", "legR", dict(vis=0.0), 0.04), ("m:giant-0.12", "helmA", dict(vis=0.0), 0.04), ("m:giant-0.12", "spA", dict(vis=0.0), 0.04), ("m:ran+0.2", "helmA", dict(vis=1.0, x=-0.50, y=-0.30, z=0.55, s=1.0, ry=0.4), 0.04), ("m:ran+0.24", "helmA", dict(z=0.06, x=-0.62, y=-0.45), 0.3), ("m:ran+0.2", "spA", dict(vis=1.0, x=0.45, y=-0.25, z=0.45, s=0.75, ry=1.0, rz=0.3), 0.04), ("m:ran+0.24", "spA", dict(z=0.04, ry=1.52), 0.3),
+        *place("m:noise-0.12", "camp", things=("legR", "warm", "fireC", "starsP")), *camp("m:noise-0.12", 1.2, sx=SX), *thing("m:noise-0.12", "legR", 0.0, 0.15, look=0.0, wave=0.0), *thing("m:noise-0.12", "fireC", 0.0, -0.55, 0.0, 0.8), ("m:horses-0.1", "legR", dict(look=1.0), 0.15),
+        *place("m:giant-0.12", "camp", things=("legR", "warm", "fireC", "starsP", "helmA", "spA")), *camp("m:giant-0.12", 1.2, sx=SX), *thing("m:giant-0.12", "legR", 0.0, 0.15, look=1.0, wave=0.0), *thing("m:giant-0.12", "fireC", 0.0, -0.75, 0.0, 0.7), ("m:giant+0.2", "legR", dict(wave=1.45), 0.6), ("m:ran-0.1", "legR", dict(x=4.4), 1.5), ("m:ran+1.45", "legR", dict(vis=0.0), 0.04), ("m:giant-0.12", "helmA", dict(vis=0.0), 0.04), ("m:giant-0.12", "spA", dict(vis=0.0), 0.04), ("m:giant+0.3", "helmA", dict(vis=1.0, x=-1.90, y=-0.45, z=0.62, s=1.0, ry=-0.9, rz=0.5), 0.04), ("m:ran+0.20", "helmA", dict(x=-1.02, z=0.20, ry=-0.45), 0.26), ("m:ran+0.46", "helmA", dict(x=-0.80, z=0.30, ry=0.20), 0.14), ("m:ran+0.60", "helmA", dict(x=-0.62, z=0.045, ry=0.0), 0.15), ("m:giant+0.3", "spA", dict(vis=1.0, x=2.70, y=-0.46, z=0.90, s=0.60, ry=-1.0, rz=0.1), 0.04), ("m:ran+0.30", "spA", dict(x=1.05, z=0.035, ry=-1.55), 0.34),
         # they ate, they drank, they found gold
         *place("b5-0.10", "camp", *FOUR, things=("fst", "bn1", "gb1", "gb2", "brd", "warm", "starsP")), *camp("b5-0.10", 1.3), *food("b5-0.10", -0.30), *four("b5-0.10", ((-0.72, 0.30, 0.15), (-0.12, 0.32, 0.0), (0.45, 0.32, 0.0), (1.02, 0.30, -0.15)), joy=0.8, kneel=0.5), *[(f"m:ate+{0.0 + 0.22 * i:.2f}", n, dict(arms=(-1.75, -0.32) if (i + j) % 2 == 0 else (-1.0, 0.0)), 0.2) for i in range(7) for j, n in enumerate(("a1", "a2"))], ("m:drank-0.15", "gb1", dict(hold="a3.R", x=0.0, y=-0.05, z=0.02, vis=1.0), 0.04), ("m:drank-0.1", "a3", dict(armR=(-1.95, -0.28), head=(-0.2, 0, 0)), 0.25), ("m:drank-0.05", "a4", dict(armR=(-1.8, -0.30)), 0.25),
         *place("m:gold-0.12", "camp", "a1", "a2", things=("gold", "digP", "warm", "starsP")), ("m:gold-0.12", "gb1", dict(hold=None), 0.04), *camp("m:gold-0.12", 1.3), *thing("m:gold-0.12", "gold", 0.0, -0.15, 0.0, 1.0), *thing("m:gold-0.12", "digP", 0.0, -0.15, 0.0, 0.001), *who("m:gold-0.12", "a1", -0.62, 0.05, PI2 - 0.5, s=0.88, arms=(-1.8, 0.6), joy=1.0), *who("m:gold-0.12", "a2", 0.62, 0.05, -PI2 + 0.5, s=0.88, arms=(-1.8, 0.6), joy=1.0), ("m:hid-0.1", "digP", dict(s=1.1), 0.25), ("m:hid+0.1", "gold", dict(z=-0.40), 0.7), ("m:hid-0.05", "a1", dict(arms=(-0.9, 0.0), kneel=0.6, face=PI2 - 0.2), 0.3), ("m:hid-0.05", "a2", dict(arms=(-0.9, 0.0), kneel=0.6, head=(0, 0, 1.0)), 0.3),
