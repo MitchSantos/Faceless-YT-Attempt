@@ -94,7 +94,7 @@ def build(st):
             if (i + j) % 2:
                 box("ck", (-2.4 + 0.6 * i, -1.9 + 0.6 * j, 0.004), (0.6, 0.6, 0.008), mat("chk", (0.96, 0.92, 0.84), 0.9), 0.0)
     O["b"], O["p"] = Box("a"), pizza("pz")
-    O["you"] = Boneco(M, you=True, s=1.25)
+    O["you"] = Boneco(M, you=True, s=1.05)
     # ---- one sheet, four folds
     st.set("dobra", 5.8, 5.2, (0.30, 0.52, 0.56), (0.94, 0.76, 0.50))
     O["b2"] = Box("b")
@@ -128,17 +128,19 @@ def pose(st, O, t):
     if w == "mesa":
         y = t - T_ASK
         lid = 1.0 - 1.18 * smooth((t - 0.15) / 0.8) if y < 0 else -0.18
-        O["b"].set(T((0, -0.55, 0.03)), 1.0, max(-0.18, lid))
+        bx = -0.32                                                 # box to the left, so that he stays in view beside the open lid
+        O["b"].set(T((bx, -0.55, 0.03)), 1.0, max(-0.18, lid))
         k = smooth((t - 2.5) / 0.6) if y < 0 else 0.5 + 0.5 * S((y - 0.8) * 2.6)
         if y < 0 and t > T_GUESS:
             k = 1.0
         for i, o in enumerate(O["p"]):
             a = 2 * PI * (i + 0.5) / 8
             if i == 5:                                                 # the slice that comes out towards us
-                o.matrix_basis = T((0.0 + 0.36 * k * C(a), -0.55 + 0.36 * k * S(a), 0.045 + 0.34 * k)) @ R(0.45 * k, 4, V((-S(a), C(a), 0)))
+                up, out = smooth(k / 0.5), smooth((k - 0.35) / 0.65)       # first up, then out over the wall
+                o.matrix_basis = T((bx + 0.36 * out * C(a), -0.55 + 0.36 * out * S(a), 0.045 + 0.42 * up)) @ R(0.38 * out, 4, V((-S(a), C(a), 0)))
             else:
-                put(o, (0, -0.55, 0.045), None, 1.0)
-        O["you"].set((0, 1.15, 0.03), 0.0, armL=(1.1, 0.3), armR=(1.1, 0.3), mouth="laugh" if t < T_GUESS or y > 0 else "flat", look=(0, -0.35), brow=0.5, t=t, arrow=True)
+                put(o, (bx, -0.55, 0.045), None, 1.0)
+        O["you"].set((0.84, 0.10, 0.03), -0.45, armL=(0.5 + 0.9 * smooth((t - 2.5) / 0.4), 0.3), armR=(0.5 + 0.9 * smooth((t - 2.5) / 0.4), 0.3), mouth="laugh" if t < T_GUESS or y > 0 else "flat", look=(-0.15, -0.30), tilt=0.06 * S(t * 2.6), brow=0.5, t=t, arrow=True)
         return {"pts": {"s": (-0.62, -1.5, 0.66), "p": (0.58, -0.2, 0.42), "b": (0.86, 0.10, 0.50)}, "g": t - T_GUESS, "y": y}
     if w == "dobra":
         a = t - T_FOLD
@@ -180,12 +182,12 @@ def pose(st, O, t):
         a, s = t - T_CORNER, t - T_SAUCE
         O["b3"].set(T((0, -0.35, 0.03)), 1.0, -0.12)
         g = smooth((a - 1.8) / 0.6) * (1 - smooth((s - 0.0) / 0.5))
-        lift = smooth((a - 2.5) / 0.7) * (1 - smooth((s + 0.3) / 0.5) * 0.0)
+        up, lift = smooth((a - 2.5) / 0.4), smooth((a - 2.75) / 0.55)
         an = 2 * PI * (6 + 0.5) / 8 + 0.0
         for i, o in enumerate(O["p3"]):
             if i == 6:
                 k = lift
-                o.matrix_basis = T((0.30 * k * C(an), -0.35 + 0.30 * k * S(an), 0.045 + 0.30 * k)) @ R(0.30 * k, 4, V((-S(an), C(an), 0)))
+                o.matrix_basis = T((0.30 * k * C(an), -0.35 + 0.30 * k * S(an), 0.045 + 0.40 * up)) @ R(0.28 * k, 4, V((-S(an), C(an), 0)))
             else:
                 put(o, (0, -0.35, 0.045), None, 1.0)
         for i, o in enumerate(O["co"]):
@@ -193,7 +195,7 @@ def pose(st, O, t):
             rz = (PI, -PI / 2, 0, PI / 2)[i]
             put(o, (sx * (W / 2 - 0.03), -0.35 + sy * (W / 2 - 0.03), 0.045), (0, 0, rz), pop(a, 0.25 + 0.16 * i, 0.25) * (1 + 0.06 * S(t * 6)))
         d = V((C(an), S(an), 0))
-        tip = V((0.30 * lift * C(an), -0.35 + 0.30 * lift * S(an), 0.045 + 0.30 * lift)) + d * (0.60 + 0.55 * (1 - g)) + V((0, 0, 0.07 + 0.5 * (1 - g)))
+        tip = V((0.30 * lift * C(an), -0.35 + 0.30 * lift * S(an), 0.045 + 0.40 * up - 0.12 * lift)) + d * (0.60 + 0.55 * (1 - g)) + V((0, 0, 0.07 + 0.5 * (1 - g)))
         O["hand"].matrix_basis = T(tip) @ R(math.atan2(d.y, d.x) - PI / 2, 4, "Z")
         show(O["hand"], g > 0.02)
         c = smooth((s - 0.4) / 0.5)
@@ -221,8 +223,8 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE A PIZZA É REDONDA", "E A CAIXA QUADRADA?"), counter=counter, fstop=3.6,
-    shots=[(0, "mesa", (0, -0.35, 0.70), 4.0, -4, 32), (T_GUESS, "mesa", (0, -0.35, 0.72), 3.6, 4, 34), (T_FOLD, "mesa", (0, -0.30, 0.75), 3.8, -4, 32), (T_FOLD, "dobra", (0, 0.05, 0.55), 4.9, -8, 40, "cut"), (T_FOLD + 2.4, "dobra", (0, 0.0, 0.60), 4.5, 0, 34), (T_ROUND, "dobra", (0, -0.1, 0.60), 3.9, 8, 28), (T_ROUND, "redonda", (0.05, -0.3, 1.22), 4.5, -6, 18, "cut"), (T_STACK, "redonda", (0.05, -0.3, 0.98), 4.0, 6, 20),
-           (T_STACK, "pilha", (0, 0, 1.08), 5.0, -4, 12, "cut"), (T_CORNER, "pilha", (0, 0, 1.06), 4.9, 4, 11), (T_CORNER, "canto", (0, -0.40, 0.42), 3.5, -4, 44, "cut"), (T_SAUCE, "canto", (0, -0.42, 0.40), 3.3, 3, 42), (T_ASK, "canto", (-0.05, -0.45, 0.42), 3.1, -3, 40), (T_ASK, "mesa", (0, -0.35, 0.70), 3.8, 4, 32, "cut"), (T_CARD - 0.1, "mesa", (0, -0.35, 0.72), 3.7, -3, 31), (T_CARD + 1.2, "mesa", (0, -0.2, 0.30), 6.6, -3, 28)],
+    shots=[(0, "mesa", (0.04, -0.35, 0.70), 4.5, -4, 32), (T_GUESS, "mesa", (0.04, -0.35, 0.72), 4.3, 2, 34), (T_FOLD, "mesa", (0.04, -0.30, 0.75), 4.4, -4, 32), (T_FOLD, "dobra", (0, 0.05, 0.55), 4.9, -8, 40, "cut"), (T_FOLD + 2.4, "dobra", (0, 0.0, 0.60), 4.5, 0, 34), (T_ROUND, "dobra", (0, -0.1, 0.60), 3.9, 8, 28), (T_ROUND, "redonda", (0.05, -0.3, 1.22), 4.5, -6, 18, "cut"), (T_STACK, "redonda", (0.05, -0.3, 0.98), 4.0, 6, 20),
+           (T_STACK, "pilha", (0, 0, 1.08), 5.0, -4, 12, "cut"), (T_CORNER, "pilha", (0, 0, 1.06), 4.9, 4, 11), (T_CORNER, "canto", (0, -0.40, 0.42), 3.5, -4, 44, "cut"), (T_SAUCE, "canto", (0, -0.42, 0.40), 3.3, 3, 42), (T_ASK, "canto", (-0.05, -0.45, 0.42), 3.1, -3, 40), (T_ASK, "mesa", (0.04, -0.35, 0.70), 4.5, 3, 32, "cut"), (T_CARD - 0.1, "mesa", (0.04, -0.35, 0.72), 4.4, -3, 31), (T_CARD + 1.2, "mesa", (0, -0.2, 0.30), 6.6, -3, 28)],
     caps=[(0.0, "A PIZZA É REDONDA"), (1.3, "A CAIXA É QUADRADA"), (2.6, "E A FATIA É UM TRIÂNGULO", GOLD, INK), (T_GUESS, "QUEM INVENTOU ISSO?"), (T_FOLD, "PEGA UMA FOLHA DE PAPELÃO"), (T_FOLD + 1.6, "DOBRA OS LADOS, FECHA A TAMPA"), (T_FOLD + 3.4, "UMA FOLHA SÓ, E PRONTO", GOLD, INK), (T_ROUND, "AGORA TENTA UMA REDONDA"), (T_ROUND + 1.6, "PRECISA DE VÁRIAS PEÇAS", RED, CREAM), (T_ROUND + 3.8, "MAIS TRABALHO, MAIS CARA", GOLD, INK), (T_STACK, "NA PIZZARIA, ELAS FICAM PLANAS"), (T_STACK + 2.0, "CHEIAS, EMPILHAM SEM CAIR"), (T_STACK + 3.7, "A REDONDA SAI ROLANDO", RED, CREAM), (T_CORNER, "E SOBRAM QUATRO CANTOS"), (T_CORNER + 2.0, "ESPAÇO PRA SUA MÃO ENTRAR", GOLD, INK), (T_SAUCE, "E PRO POTINHO DE MOLHO"), (T_SAUCE + 2.0, "CANTO TAMBÉM TEM TRABALHO", GOLD, INK), (T_ASK, "AGORA A PERGUNTA SÉRIA:"), (T_ASK + 1.8, "A BORDA, VOCÊ COME OU DEIXA?", GOLD, INK)],
     tags=[(T_ROUND + 0.9, T_ROUND + 2.6, "a", "TAMPA", CREAM, INK, 0, 32), (T_ROUND + 0.9, T_ROUND + 2.6, "b", "ARO", CREAM, INK, 0, 32), (T_ROUND + 1.0, T_ROUND + 2.6, "c", "OUTRO ARO", CREAM, INK, 0, 32), (T_ROUND + 0.6, T_ROUND + 2.6, "d", "FUNDO", CREAM, INK, 0, 32), (T_STACK + 0.9, T_STACK + 3.7, "f", "16 CAIXAS!", GOLD, INK, 0, 32), (T_SAUCE + 0.9, T_ASK, "c", "MOLHO", GOLD, INK, 0, 34)],
     card=(T_CARD, [(RED, "UMA FOLHA SÓ", "a quadrada é só dobrar"), (GOLD, "EMPILHA FÁCIL", "plana antes, firme depois"), (TEAL, "CANTO ÚTIL", "cabe a mão e cabe o molho")], "PRÓXIMO: POR QUE O PRATO DO MICRO-ONDAS GIRA?"),
