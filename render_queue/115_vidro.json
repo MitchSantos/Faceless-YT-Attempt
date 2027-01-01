@@ -1,1 +1,1 @@
-{"script": "eps/vidro", "overlay": "eps/vidro", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_115_vidro.mp4", "rev": 2}
+{"script": "eps/vidro", "overlay": "eps/vidro", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_115_vidro_v2.mp4", "rev": 3, "only": ["558-599", "600-641", "642-682"], "from_run": "53193575973"}

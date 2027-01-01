@@ -125,7 +125,7 @@ def build(st):
                 O["ed"].append((copy(e0), V((x0 + i * CS * k, 0.155, z0 + (j + 0.5) * CS * k)), 0.0))
             if i < NX and 0 < j < NZ:
                 O["ed"].append((copy(e0), V((x0 + (i + 0.5) * CS * k, 0.155, z0 + j * CS * k)), PI / 2))
-    O["nail"] = cyl("nail", (0, 0, 0), 0.04, 0.5, M["dark"], 14, (0, PI / 2, 0))
+    O["nail"] = hammer(M)
     # ---- four times as strong
     st.set("forca", 5.8, 4.6, (0.72, 0.60, 0.48), (0.36, 0.56, 0.52))
     for x in (-0.80, 0.80):
@@ -229,10 +229,11 @@ def pose(st, O, t):
         return {"pts": {"s": (0.66, -0.7, 0.42), "m": (0.0, -0.7, 2.42)}, "a": a}
     if w == "trinca":
         a, b = t - T_CRACK, t - T_GO
-        c0 = V((-0.87, 0, 0.62))
+        c0 = V((-0.87, 0, 1.42))
         go = b > 1.05
         show(O["p4"], not go)
-        put(O["nail"], (-1.16 - 0.35 * (1 - smooth((b + 0.35) / 0.35)) - 0.5 * smooth((b - 0.3) / 0.6), 0.2, 0.62), None, pop(a, 0.2, 0.3))
+        kh = smooth((b + 0.35) / 0.35) * (1 - 0.7 * smooth((b - 0.06) / 0.3))
+        put(O["nail"], (-1.095 - 0.16 * (1 - kh) - 1.1 * smooth((b - 0.35) / 0.5), 0.2, 1.36), (-0.32 * (1 - kh), 0, PI / 2), pop(a, 0.1, 0.3))
         for i, (o, h, r) in enumerate(O["ed"]):
             d = math.hypot(h.x - c0.x, h.z - c0.z)
             f = d + 0.22 * S(i * 2.7) - 2.6 * b
@@ -286,7 +287,7 @@ EP = dict(
     caps=[(0.0, "OLHA A BOLA NO VIDRO DO CARRO…"), (T_HIT + 0.3, "VIROU UM MONTE DE CUBINHO!", GOLD, INK), (T_TWO, "VIDRO COMUM × ESSE VIDRO"), (T_SM + 1.4, "UM CORTA, O OUTRO NÃO TEM PONTA"), (T_OVEN, "O SEGREDO COMEÇA NO FORNO"), (T_OVEN + 1.8, "PASSA DOS 600 GRAUS", RED, CREAM), (T_COOL, "E LEVA UM VENTO GELADO", TEAL, CREAM), (T_CUT, "A CASCA FICA APERTANDO"), (T_CUT + 2.2, "E O MIOLO FICA PUXANDO", RED, CREAM), (T_CRACK, "ENQUANTO ESTÁ INTEIRO, AGUENTA"), (T_GO, "MAS SE TRINCAR UM PONTO…"), (T_GO + 1.1, "TUDO SE SOLTA", GOLD, INK), (T_STRONG, "E ELE AINDA É MAIS FORTE"), (T_ASK, "NO CARRO E NO BOX DO BANHEIRO"), (T_ASK + 2.2, "JÁ ACONTECEU COM VOCÊ?", GOLD, INK)],
     tags=[(T_TWO + 0.4, T_OVEN, "a", "COMUM", CREAM, INK, 0, 34), (T_TWO + 0.6, T_OVEN, "b", "TEMPERADO", GOLD, INK, 0, 32), (T_CUT + 0.8, T_CRACK, "s", "CASCA", NAVY, CREAM, 0, 32), (T_CUT + 2.4, T_CRACK, "m", "MIOLO", RED, CREAM, 0, 32), (T_STRONG + 0.3, T_ASK, "a", "COMUM", CREAM, INK, 0, 32), (T_STRONG + 0.6, T_ASK, "b", "TEMPERADO", GOLD, INK, 0, 30)],
     card=(T_CARD, [(RED, "FORNO + VENTO FRIO", "a casca aperta, o miolo puxa"), (GOLD, "UMA TRINCA SOLTA TUDO", "vira cubinho sem ponta"), (TEAL, "CERCA DE 4× MAIS FORTE", "que o vidro comum")], "PRÓXIMO: POR QUE VOCÊ ENJOA NO CARRO?"),
-    cues=[(0.1, "boing.wav", 0.3), (T_HIT, "clonk_big.wav", 0.5), (T_HIT + 0.05, "sparkle.wav", 0.4), *[(T_HIT + 0.3 + 0.07 * i, "clink.wav", 0.28) for i in range(14)], (T_TWO, "puff.wav", 0.2), (T_SM, "clonk_big.wav", 0.5), (T_SM + 0.2, "clink.wav", 0.5), *[(T_SM + 0.35 + 0.08 * i, "clink.wav", 0.26) for i in range(12)], (T_OVEN, "fire_roar.wav", 0.18), (T_OVEN + 1.8, "ding.wav", 0.3), (T_COOL + 0.6, "wind_mighty.wav", 0.28), (T_CUT + 0.5, "clonk.wav", 0.35), (T_CUT + 2.2, "boing.wav", 0.35), (T_CRACK + 0.2, "zip-up.wav", 0.25), (T_GO, "clink.wav", 0.5), *[(T_GO + 0.08 * i, "clink.wav", 0.14) for i in range(12)], (T_GO + 1.1, "sparkle.wav", 0.45), *[(T_GO + 1.4 + 0.07 * i, "clink.wav", 0.28) for i in range(14)], *[(T_STRONG + 0.65 + 0.35 * i, "clonk.wav", 0.4) for i in range(5)], (T_STRONG + 2.6, "ding.wav", 0.35), (T_ASK, "drip.wav", 0.35), (T_ASK + 2.2, "ding.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
+    cues=[(0.1, "boing.wav", 0.3), (T_HIT, "clonk_big.wav", 0.5), (T_HIT + 0.05, "sparkle.wav", 0.4), *[(T_HIT + 0.3 + 0.07 * i, "clink.wav", 0.28) for i in range(14)], (T_TWO, "puff.wav", 0.2), (T_SM, "clonk_big.wav", 0.5), (T_SM + 0.2, "clink.wav", 0.5), *[(T_SM + 0.35 + 0.08 * i, "clink.wav", 0.26) for i in range(12)], (T_OVEN, "fire_roar.wav", 0.18), (T_OVEN + 1.8, "ding.wav", 0.3), (T_COOL + 0.6, "wind_mighty.wav", 0.28), (T_CUT + 0.5, "clonk.wav", 0.35), (T_CUT + 2.2, "boing.wav", 0.35), (T_CRACK + 0.2, "zip-up.wav", 0.25), (T_GO, "clonk.wav", 0.35), (T_GO, "clink.wav", 0.5), *[(T_GO + 0.08 * i, "clink.wav", 0.14) for i in range(12)], (T_GO + 1.1, "sparkle.wav", 0.45), *[(T_GO + 1.4 + 0.07 * i, "clink.wav", 0.28) for i in range(14)], *[(T_STRONG + 0.65 + 0.35 * i, "clonk.wav", 0.4) for i in range(5)], (T_STRONG + 2.6, "ding.wav", 0.35), (T_ASK, "drip.wav", 0.35), (T_ASK + 2.2, "ding.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
 )
 
 if __name__ == "__main__":
