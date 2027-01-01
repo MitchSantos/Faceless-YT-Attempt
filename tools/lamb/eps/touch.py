@@ -86,7 +86,7 @@ EP = dict(
         # don't tell anybody
         *place("b8-0.10", "road", "jes", "wel"), *road("b8-0.10"), *who("b8-0.10", "jes", 0.48, 0.0, -PI2 + 0.55), *who("b8-0.10", "wel", -0.48, 0.0, PI2 - 0.55, joy=1.0), ("m:dont-0.05", "jes", dict(armR=(-2.1, -0.15)), 0.3), *nod("m:dont+0.4", "wel", 6),
         *place("m:course-0.12", "town", "wel", "man", "wom", "kid"), *town("m:course-0.12"), *who("m:course-0.12", "wel", -1.35, -0.15, PI2 - 0.3, joy=1.0, arms="up"), ("m:course-0.05", "wel", dict(x=0.0), 1.1), *who("m:course-0.12", "man", -0.82, 0.55, 0.3), *who("m:course-0.12", "wom", 0.80, 0.50, -0.4), *who("m:course-0.12", "kid", 0.52, 0.05, -0.8, s=0.95),
-        ("m:every-0.05", "wel", dict(face=0.0, arms=(-2.4, 0.7)), 0.25), *hop("m:every+0.1", "wel", 5, 0.12), *[(f"m:every+{0.1 + 0.1 * i:.1f}", n, dict(joy=1.0, arms=(-2.0, 0.5)), 0.3) for i, n in enumerate(("man", "wom", "kid"))],
+        ("m:every-0.05", "wel", dict(face=0.0, arms=(-2.75, 0.30)), 0.25), *hop("m:every+0.1", "wel", 5, 0.12), *[(f"m:every+{0.1 + 0.1 * i:.1f}", n, dict(joy=1.0, arms=(-2.0, 0.5)), 0.3) for i, n in enumerate(("man", "wom", "kid"))],
         # who needs you to come a little closer?
         *place("b9-0.10", "road", "jes", "wel"), *road("b9-0.10"), *who("b9-0.10", "jes", 0.33, 0.0, -PI2 + 0.75, s=1.0, armR=(-1.40, 0.0), joy=0.6), *who("b9-0.10", "wel", -0.38, 0.02, PI2 - 0.75, joy=1.0, s=0.94),
         *place("m:who-0.12", "road", "pip", "kid"), *road("m:who-0.12"), *who("m:who-0.12", "kid", 0.45, 0.05, -0.35, s=1.0, kneel=0.5, sad=0.7, head=(0.3, 0, 0)), *pip("m:who-0.12", -0.75, -0.25, PI2 - 0.4, s=0.72), ("m:who+0.1", "pip", dict(x=-0.12), 1.0), ("m:who+1.1", "pip", dict(face=0.0), 0.3), ("m:who+0.9", "kid", dict(sad=0.0, joy=0.8, head=(0.1, 0, 0)), 0.4),
