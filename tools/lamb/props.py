@@ -1188,8 +1188,12 @@ def p_moon(m, rng, W, kit, n, r=0.36):
 def p_stars(m, rng, W, kit, n, count=26, x=2.3, z0=1.9, z1=5.0):
     """Part of the night sky: small round stars and a few with rays."""
     q = [((rng.uniform(-x, x), rng.uniform(-0.05, 0.05), z0 + (z1 - z0) * rng.random() ** 0.9), rng.uniform(0.016, 0.040)) for _ in range(count)]
+    big = []                                                      # the ones with rays keep clear of each other ...
+    for c, r in q:
+        if len(big) < max(1, count // 6) and all(math.hypot(c[0] - d[0], c[2] - d[2]) > 0.42 for d, _ in big):
+            big.append((c, r * 1.25))
+    q = [(c, r) for c, r in q if all(c == d or math.hypot(c[0] - d[0], c[2] - d[2]) > 0.16 for d, _ in big)]      # ... and no small star sits in the rays
     o = [_balls(W, n + "_star", [(c, (r, r * 0.5, r), None) for c, r in q], m["starm"])]
-    big = [(c, r * 1.25) for c, r in q[:max(1, count // 6)]]
     return o + [_balls(W, n + "_ray", [(c, (r * 3.2, r * 0.25, r * 0.30), None) for c, r in big] + [(c, (r * 0.30, r * 0.25, r * 3.2), None) for c, r in big], m["starm"])]
 
 
