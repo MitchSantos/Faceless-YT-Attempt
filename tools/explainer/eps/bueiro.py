@@ -143,9 +143,9 @@ def pose(st, O, t):
         a = t - T_SHAPE
         for i, o in enumerate(O["f"]):
             s = pop(a, 0.2 + 0.35 * i, 0.35)
-            put(o, ((-0.98, 0.0, 0.98)[i], -0.2, 1.95 + (0.05 * S(t * 2 + i))), (0, 0.9 * (t - T_SHAPE) * (0.7 if i < 2 else 1.0), 0), 0.72 * s)          # small enough to turn without touching its neighbour
+            put(o, ((-0.98, 0.0, 0.98)[i], -0.2, 1.95 + (0.05 * S(t * 2 + i))), (0, 0.9 * (t - T_SHAPE) * (0.7 if i < 2 else 1.0), 0), 0.65 * s)          # small enough to turn without touching its neighbour
         O["you4"].set((0.0, -0.1, 0.03), 0.0, armL=(2.0, 0.6), armR=(2.0, 0.6), look=(0.35 * S(t * 1.6), 0.30), mouth="smile", t=t, arrow=False)
-        return {"pts": {"a": (-0.98, -0.5, 1.28), "b": (0.0, -0.5, 1.28), "c": (0.98, -0.5, 1.28)}, "a": a}
+        return {"pts": {"a": (-0.98, -0.5, 2.62), "b": (0.0, -0.5, 2.62), "c": (0.98, -0.5, 2.62)}, "a": a}
     return {}
 
 

@@ -1,1 +1,1 @@
-{"script": "eps/bueiro", "overlay": "eps/bueiro", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_105_bueiro.mp4", "rev": 2}
+{"script": "eps/bueiro", "overlay": "eps/bueiro", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_105_bueiro_v2.mp4", "rev": 3, "only": ["750-801", "802-853", "854-905", "906-957", "958-1008"], "from_run": "53101598582"}
