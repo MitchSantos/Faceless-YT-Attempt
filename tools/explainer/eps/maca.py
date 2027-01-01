@@ -172,7 +172,7 @@ def pose(st, O, t):
     if w == "come":
         a = t - T_ASK
         tone(O["f4"], 0.85)
-        Y = O["y4"].set((-0.18, 0.20, 0.03), 0.10, armL=(1.55, -0.05), armR=(0.3, 0.2), look=(0.22, -0.05 + 0.03 * S(t * 2)), mouth="flat" if (a % 2.4) < 1.5 else "o", brow=0.7, gaze=(0.6, 0), tilt=0.10 * S(t * 1.4), t=t, arrow=False)
+        Y = O["y4"].set((-0.18, 0.20, 0.03), 0.10, armL=(1.55 + 0.30 * S(t * 3.0), -0.05), armR=(0.3 + 0.07 * S(t * 1.5), 0.2), look=(0.26 + 0.17 * S(t * 1.5), -0.07 + 0.11 * S(t * 3.0)), mouth="flat" if (a % 2.4) < 1.5 else "o", brow=0.7, gaze=(0.6, 0), tilt=0.10 * S(t * 1.4), t=t, arrow=False)
         h = Y.hand(1).translation
         put(O["a4"], (h.x + 0.22, h.y - 0.30, h.z + 0.18), (0, 0.10 * S(t * 1.4), -0.10), 0.62)
         return {"pts": {}, "a": a}

@@ -186,7 +186,7 @@ def pose(st, O, t):
         return {"pts": {"l": (0.95, -0.7, 2.82)}, "a": a, "b": b}
     if w == "voce":
         a = t - T_YOU
-        O["y5"].set((-0.35, 0.10, 0.03), 0.12, armL=(2.15, -0.45), armR=(0.3, 0.15), look=(0.28, 0.24), mouth="flat" if a < 2.0 else "smile", brow=0.6, gaze=(0.6, 0.7), t=t, arrow=False)
+        O["y5"].set((-0.35, 0.10, 0.03), 0.12 + 0.05 * S(a * 1.2), armL=(2.15 + 0.07 * S(a * 6.0), -0.45), armR=(0.3 + 0.14 * S(a * 2.2), 0.15), look=(0.24 + 0.13 * S(a * 1.2), 0.20 + 0.09 * S(a * 2.4)), tilt=0.07 * S(a * 1.2), mouth="flat" if a < 2.0 else "smile", brow=0.6, gaze=(0.6, 0.7), t=t, arrow=False)
         Q = (V((0.16, -0.2, 2.02)), V((0.34, -0.2, 2.20)), V((0.52, 0.1, 2.78)))
         for i, o in enumerate(O["cl"]):
             put(o, Q[i] + V((0, 0, 0.02 * S(t * 2 + i))), None, pop(a, 0.3 + 0.2 * i, 0.3) * (1.0 if i < 2 else 0.92))

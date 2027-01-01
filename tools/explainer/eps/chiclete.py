@@ -10,6 +10,7 @@ import cena  # noqa: E402
 from cena import CREAM, GOLD, INK, NAVY, PI, RED, TEAL, R, T, V, Boneco, ball, bez, blob, box, bpy, copy, cyl, empty, glass, join, lathe, lerp, mat, merge, mesh, pop, prism, put, ramp, retube, ring, show, smooth, text, tint, tube  # noqa: E402,F401
 
 END = 42.0
+WAD = (0.0, -0.215, 0.078)                                         # the gum sits on the mouth and turns with the head
 T_GUESS, T_DOWN, T_SUGAR, T_BASE, T_MOVE, T_OUT, T_LOTS, T_ASK, T_CARD = 4.0, 7.6, 10.8, 14.4, 18.4, 23.0, 28.0, 32.8, 36.8
 GUT = [(0.10, 3.55), (0.10, 3.10), (0.10, 2.78), (0.26, 2.56), (0.36, 2.36), (0.20, 2.14), (-0.12, 2.08), (-0.48, 2.02), (-0.70, 1.86), (-0.52, 1.72), (0.0, 1.72), (0.52, 1.70), (0.70, 1.56), (0.52, 1.42), (0.0, 1.42), (-0.52, 1.40), (-0.70, 1.26), (-0.52, 1.12), (0.0, 1.12), (0.52, 1.10), (0.68, 0.94), (0.48, 0.80), (0.0, 0.76), (-0.02, 0.45), (-0.02, 0.10)]
 
@@ -76,12 +77,13 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "boca":
         y = t - T_ASK
-        a = t if y < 0 else y
+        a = t if y < 0 else y % 4.4                              # he blows one bubble after another
+        chew = smooth((a - 2.4) / 0.5) * (1 - smooth((a - 3.9) / 0.4)) if y > 0 else 0.0
         big = smooth((a - 0.2) / 1.3) * (1 if a < 1.75 else 0)
         gulp = 1.9 < a and y < 0
-        P = O["you"].set((0.0, 0.1, 0.03), 0.0, mouth="flat" if a < 1.75 or y > 0 else "o" if t < 4.0 else "flat", eyes=1.0, brow=0.2 + 0.7 * (1 if gulp else 0), look=(0.0, 0.0 if t < 2.3 or y > 0 else -0.12), t=t, arrow=False, armL=(0.2, 0.1) if not gulp else (1.5, -0.25), armR=(0.2, 0.1) if not gulp else (1.5, -0.25), squash=1 + 0.015 * S(t * (9 if a < 1.7 else 3)))
+        P = O["you"].set((0.0, 0.1, 0.03), 0.0, mouth="flat" if a < 1.75 or y > 0 else "o" if t < 4.0 else "flat", eyes=1.0, brow=0.2 + 0.7 * (1 if gulp else 0), look=(0.16 * S(y * 1.7) * chew if y > 0 else 0.0, 0.0 if t < 2.3 and y < 0 else 0.08 * S(y * 5.2) * chew if y > 0 else -0.12), t=t, arrow=False, armL=(0.2 + (0.22 * S(y * 2.6) * chew if y > 0 else 0.0), 0.1) if not gulp else (1.5, -0.25), armR=(0.2 - (0.22 * S(y * 2.6) * chew if y > 0 else 0.0), 0.1) if not gulp else (1.5, -0.25), squash=1 + 0.015 * S(t * (9 if a < 1.7 else 3)))
         m = V((0.0, -0.36, 1.575))
-        r = 0.18 + 0.92 * big + 0.03 * S(t * 11)
+        r = (0.18 + 0.92 * big + 0.03 * S(t * 11)) * (smooth((a - 0.1) / 0.25) if y > 4 else 1.0)
         put(O["bal"], tuple(m + V((0, -0.36 * r - 0.03, 0.0))), None, r if (a < 1.75) else 0.0)
         for i, o in enumerate(O["pop"]):
             u = a - 1.75
@@ -89,7 +91,7 @@ def pose(st, O, t):
             put(o, tuple(m + V(((0.15 + 0.9 * u) * C(an), -0.3 - 0.4 * u, (0.15 + 0.9 * u) * S(an) - 1.6 * u * u))), None, 1.2 * (1 - u / 0.8) if 0 < u < 0.8 else 0.0)
         g = (t - 2.35) / 0.9                                      # gulp: it slides down
         put(O["go"], (0.0, -0.32, lerp(1.575, 0.85, smooth(g))), None, 1.0 if 0 < g < 1.6 and y < 0 else 0.0)
-        put(O["wad"], tuple(m + V((0, 0.02, -0.01))), None, 0.7 if 1.75 < a < 2.35 or y > 1.75 else 0.0)
+        put(O["wad"], tuple(P.at(WAD)), None, 0.7 if 1.75 < a < 2.35 or y > 1.75 else 0.0)
         return {"pts": {"g": (0.55, -0.6, 1.05)}, "g": t - T_GUESS, "y": y, "a": a}
     if w == "barriga":
         d, s, b, v = t - T_DOWN, t - T_SUGAR, t - T_BASE, t - T_MOVE
@@ -175,7 +177,7 @@ EP = dict(
     caps=[(0.0, "VOCÊ ESTÁ LÁ, MASCANDO…"), (2.3, "OPA. ENGOLIU!", RED, CREAM), (T_GUESS, "DIZEM QUE FICA 7 ANOS"), (T_GUESS + 2.2, "FICA NADA!", GOLD, INK), (T_DOWN, "ELE CAI NO SEU ESTÔMAGO"), (T_SUGAR, "O DOCE E O SABOR SE DESMANCHAM"), (T_BASE, "MAS A PARTE DE BORRACHA, NÃO"), (T_BASE + 2.0, "SEU CORPO NÃO SABE DIGERIR", GOLD, INK), (T_MOVE, "SÓ QUE ELE NÃO GRUDA"), (T_MOVE + 2.0, "VAI ANDANDO COM O ALMOÇO", GOLD, INK), (T_OUT, "UNS DIAS DEPOIS…"), (T_OUT + 2.3, "SAIU PELA PORTA DOS FUNDOS", RED, CREAM), (T_LOTS, "SÓ NÃO FAÇA DISSO UM COSTUME"), (T_LOTS + 2.0, "MUITOS DE UMA VEZ PODEM ENTUPIR", RED, CREAM), (T_ASK, "CHICLETE É PRA MASCAR"), (T_ASK + 1.9, "CONTA: JÁ ENGOLIU UM?", GOLD, INK)],
     tags=[(T_DOWN + 1.0, T_MOVE - 0.2, "g", "CHICLETE", RED, CREAM, 0, 30), (T_MOVE, T_OUT, "g", "AQUI", RED, CREAM, 0, 32), (T_DOWN + 0.6, T_SUGAR + 2.5, "s", "ESTÔMAGO", CREAM, INK, 0, 30)],
     card=(T_CARD, [(RED, "7 ANOS É MENTIRA", "ele sai em alguns dias"), (GOLD, "SÓ O DOCE SE DESMANCHA", "a goma passa inteira"), (TEAL, "UM SÓ, SEM SUSTO", "muitos de uma vez podem entupir")], "PRÓXIMO: POR QUE A CORUJA VIRA TANTO A CABEÇA?"),
-    cues=[(0.2, "squeak.wav", 0.2), (0.7, "squeak.wav", 0.2), (1.75, "clonk.wav", 0.5), (2.35, "slide-down.wav", 0.45), *[(T_GUESS + 0.15 + 0.13 * i, "clink.wav", 0.25) for i in range(7)], (T_GUESS + 2.2, "clonk_big.wav", 0.4), (T_DOWN + 0.2, "slide-down.wav", 0.35), (T_DOWN + 1.6, "splash.wav", 0.35), (T_SUGAR + 0.4, "sparkle.wav", 0.35), (T_BASE, "boing.wav", 0.35), (T_BASE + 1.5, "boing.wav", 0.25), (T_MOVE, "zip-up.wav", 0.35), (T_MOVE + 2.0, "slide-down.wav", 0.3), (T_OUT + 0.2, "squeak.wav", 0.3), (T_OUT + 2.45, "clonk.wav", 0.4), (T_OUT + 2.8, "splash.wav", 0.5), (T_OUT + 3.2, "sparkle.wav", 0.35), *[(T_LOTS + 0.15 * i, "drip.wav", 0.2) for i in range(10)], (T_LOTS + 2.0, "clonk_big.wav", 0.4), (T_ASK + 0.3, "squeak.wav", 0.2), (T_ASK + 1.75, "clonk.wav", 0.45), (T_ASK + 1.9, "ding.wav", 0.35), (T_CARD, "sparkle.wav", 0.5)],
+    cues=[(0.2, "squeak.wav", 0.2), (0.7, "squeak.wav", 0.2), (1.75, "clonk.wav", 0.5), (2.35, "slide-down.wav", 0.45), *[(T_GUESS + 0.15 + 0.13 * i, "clink.wav", 0.25) for i in range(7)], (T_GUESS + 2.2, "clonk_big.wav", 0.4), (T_DOWN + 0.2, "slide-down.wav", 0.35), (T_DOWN + 1.6, "splash.wav", 0.35), (T_SUGAR + 0.4, "sparkle.wav", 0.35), (T_BASE, "boing.wav", 0.35), (T_BASE + 1.5, "boing.wav", 0.25), (T_MOVE, "zip-up.wav", 0.35), (T_MOVE + 2.0, "slide-down.wav", 0.3), (T_OUT + 0.2, "squeak.wav", 0.3), (T_OUT + 2.45, "clonk.wav", 0.4), (T_OUT + 2.8, "splash.wav", 0.5), (T_OUT + 3.2, "sparkle.wav", 0.35), *[(T_LOTS + 0.15 * i, "drip.wav", 0.2) for i in range(10)], (T_LOTS + 2.0, "clonk_big.wav", 0.4), (T_ASK + 0.3, "squeak.wav", 0.2), (T_ASK + 1.75, "clonk.wav", 0.45), (T_ASK + 1.9, "ding.wav", 0.35), (T_ASK + 4.65, "squeak.wav", 0.18), (T_ASK + 6.15, "clonk.wav", 0.4), (T_CARD, "sparkle.wav", 0.5)],
 )
 
 if __name__ == "__main__":
