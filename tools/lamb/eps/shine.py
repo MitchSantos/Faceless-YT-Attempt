@@ -84,7 +84,7 @@ EP = dict(
         *place("b7-0.10", "top", "pet", "jam", "joh", things=("cwl", "front", "cl1", "cl2")), *top("b7-0.10"), *thing("b7-0.10", "cwl", 0.0, 1.5, 0.0, 1.0, 0.15), *thing("b7-0.10", "front", 0.2, -1.6, 0.0, 0.5, 1.5), *[k for n, x, y, f in (("jam", -0.68, 0.05, 0.3), ("pet", 0.0, -0.20, 0.0), ("joh", 0.68, 0.05, -0.3)) for k in who("b7-0.10", n, x, y, f, s=0.92, arms=(-2.2, -0.28)) + [("b7+0.1", n, dict(kneel=1.0, lean=0.42, head=(0.45, 0, 0), arms=(-2.6, -0.15)), 0.45)]],
         # somebody touched them: it was just Jesus
         *place("b8-0.10", "top", "pet", "jes", "joh", things=("cl1", "cl2")), *top("b8-0.10"), *who("b8-0.10", "pet", -0.25, -0.15, 0.35, s=0.92, kneel=1.0, lean=0.38, head=(0.42, 0, 0), arms=(-2.5, -0.15)), *who("b8-0.10", "joh", -0.85, 0.30, 0.4, s=0.88, kneel=1.0, lean=0.38, head=(0.42, 0, 0), arms=(-2.5, -0.15)), *who("b8-0.10", "jes", 0.42, 0.10, -0.80, s=0.98), ("m:touch-0.05", "jes", dict(armR=(-0.85, 0.05), lean=0.12), 0.4), ("m:up-0.05", "jes", dict(armR=(-1.3, 0.25), lean=0.0, joy=0.6), 0.4), ("m:up+0.7", "pet", dict(lean=0.0, head=(-0.15, 0, 0.2), arms="down"), 0.5), ("m:up+0.9", "joh", dict(lean=0.0, head=(-0.12, 0, 0.2), arms="down"), 0.5),
-        *place("m:look-0.12", "top", "jes", "pet", "jam", "joh", things=("cl1", "cl2")), *top("m:look-0.12"), *who("m:look-0.12", "jes", 0.0, 0.40, 0.0, s=1.0), *who("m:look-0.12", "pet", -0.62, -0.10, PI2 - 0.3, s=0.88, kneel=0.7, head=(-0.15, 0, 0)), *who("m:look-0.12", "jam", 0.62, -0.05, -PI2 + 0.3, s=0.88, kneel=0.7, head=(-0.15, 0, 0)), *who("m:look-0.12", "joh", 0.80, 0.55, -PI2 + 0.3, s=0.86, kneel=0.7), ("m:look+0.3", "pet", dict(head=(0, 0, 0.7)), 0.3), ("m:look+0.8", "pet", dict(head=(-0.1, 0, 0)), 0.3), ("m:just-0.05", "jes", dict(joy=1.0, arms=(-0.45, 0.65)), 0.4),
+        *place("m:look-0.12", "top", "jes", "pet", "jam", "joh", things=("cl1", "cl2")), *top("m:look-0.12"), *who("m:look-0.12", "jes", 0.0, 0.40, 0.0, s=1.0), *who("m:look-0.12", "pet", -0.62, -0.10, PI2 - 0.3, s=0.88, kneel=0.7, head=(-0.15, 0, 0)), *who("m:look-0.12", "jam", 0.56, -0.15, -PI2 + 0.3, s=0.88, kneel=0.7, head=(-0.15, 0, 0)), *who("m:look-0.12", "joh", 1.04, 0.28, -PI2 + 0.3, s=0.86, kneel=0.7), ("m:look+0.3", "pet", dict(head=(0, 0, 0.7)), 0.3), ("m:look+0.8", "pet", dict(head=(-0.1, 0, 0)), 0.3), ("m:just-0.05", "jes", dict(joy=1.0, arms=(-0.45, 0.65)), 0.4),
         # when do you talk, when you should be listening?
         *place("b9-0.10", "top", "pet", "pip", things=("cl1", "cl2")), *top("b9-0.10"), *who("b9-0.10", "pet", -0.42, 0.05, 0.3, armR=(-2.15, -0.26), armL=(-2.15, -0.26)), *pip("b9-0.10", 0.40, -0.30, -0.6, s=0.72), ("m:when+0.5", "pip", dict(face=0.0), 0.35), *nod("m:should+0.3", "pip", 3),
     ],
@@ -99,7 +99,7 @@ EP = dict(
         ("b6-0.10", (0.0, 0.2, 0.96), -90, 7, 5.6, 45, 0.05),
         ("b7-0.10", (0.0, 0.1, 1.05), -90, 5, 5.0, 45, 0.05),
         ("b8-0.10", (0.0, 0.0, 0.78), -90, 8, 4.6, 45, 0.05),
-        ("m:look-0.12", (-0.10, 0.0, 0.86), -90, 6, 4.4, 45, 0.05),
+        ("m:look-0.12", (0.24, 0.0, 0.90), -90, 6, 5.1, 45, 0.05),
         ("b9-0.10", (0.0, 0.1, 0.92), -90, 5, 4.6, 45, 0.05),
         (None, (0.0, 0.0, 0.79), -90, 6, 4.1, 45, 0.06),
     ],
