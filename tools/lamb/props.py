@@ -6900,10 +6900,10 @@ def p_coinstacks(m, rng, W, kit, n, stacks=10, per=10, r=0.072, t=0.019):
 
 
 # ---------------------------------------------------------------- EP122 to EP142
-def p_stonealtar(m, rng, W, kit, n, wood=True):
+def p_stonealtar(m, rng, W, kit, n, wood=True, stones=True):
     """Elijah's altar: twelve field stones in three rows, and an armful of split wood across the top (its top is at z = 0.62)."""
     o = []
-    for j, (z, w, cnt) in enumerate(((0.11, 1.06, 5), (0.30, 0.90, 4), (0.47, 0.74, 3))):
+    for j, (z, w, cnt) in enumerate(((0.11, 1.06, 5), (0.30, 0.90, 4), (0.47, 0.74, 3)) if stones else ()):
         for i in range(cnt):
             x = (i - (cnt - 1) / 2) * w / cnt
             o.append(W.ball((x, 0.0, z), 1.0, m["rock" if (i + j) % 2 else "rock2"], scale=(w / cnt * 0.62, 0.30 - 0.03 * j, 0.125), rot=(0, 0.10 * ((i * 7 + j * 3) % 5 - 2) / 2, 0.15 * ((i * 5 + j) % 3 - 1)), seg=30, name=n + "_st"))
