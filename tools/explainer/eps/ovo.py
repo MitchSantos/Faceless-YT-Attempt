@@ -38,6 +38,20 @@ def curl(i, k, t=0.0, hot=0.0):
     return out
 
 
+LAY = [(-0.62, 0.0, 1.45, PI / 2 - 0.25), (0.0, 0.0, 1.45, PI / 2 + 0.10), (0.60, 0.0, 1.45, PI / 2 - 0.12), (0.0, 0.0, 0.92, 0.12), (0.0, 0.0, 1.32, -0.10), (0.0, 0.0, 1.72, 0.08), (0.0, 0.0, 2.10, -0.06)]
+
+
+def crossings():
+    """Where each of the three standing threads meets each of the four lying ones in the finished net, from the bottom up."""
+    lines = [[V(l[:3]) + R(-l[3], 4, "Y") @ V((v.x * 1.30, v.y, v.z * 0.55)) for v in curl(i, 1.0)] for i, l in enumerate(LAY)]
+    out = []
+    for h in lines[3:]:
+        for u in lines[:3]:
+            p, q = min(((a, b) for a in u for b in h), key=lambda e: (e[0].x - e[1].x) ** 2 + (e[0].z - e[1].z) ** 2)
+            out.append(((p.x + q.x) / 2, (p.z + q.z) / 2))
+    return out
+
+
 def build(st):
     M = st.M
     O = {}
@@ -69,6 +83,7 @@ def build(st):
     O["f2"] = flame(M)
     # ---- the net
     O["kn"] = [ball("kt", (0, 0, 0), 0.070, mat("knot", (0.92, 0.24, 0.20), 0.4, emit=(1, 0.1, 0.05), strength=0.2), 18) for _ in range(12)]
+    O["xz"] = crossings()
     # ---- cooling down
     st.set("geladeira", 5.8, 4.6, (0.84, 0.84, 0.82), (0.62, 0.80, 0.90))
     fr = mat("frg", (0.90, 0.93, 0.95), 0.35)
@@ -114,7 +129,7 @@ def pose(st, O, t):
         hot = smooth((b - 0.2) / 0.6) if b > 0 else 0.0
         home = [(-0.72, 0.0, 1.92), (0.70, 0.1, 1.98), (0.0, 0.05, 1.48), (-0.74, 0.05, 1.02), (0.76, 0.0, 1.06), (0.02, 0.1, 0.62), (0.02, -0.05, 2.30)]
         # in the net the threads lie across each other like a mat
-        lay = [(-0.62, 0.0, 1.45, PI / 2 - 0.25), (0.0, 0.0, 1.45, PI / 2 + 0.10), (0.60, 0.0, 1.45, PI / 2 - 0.12), (0.0, 0.0, 0.92, 0.12), (0.0, 0.0, 1.32, -0.10), (0.0, 0.0, 1.72, 0.08), (0.0, 0.0, 2.10, -0.06)]
+        lay = LAY
         for i, o in enumerate(O["th"]):
             h = V(home[i]) + V((0.06 * S(t * 0.9 + i * 2), 0, 0.06 * C(t * 1.1 + i))) * (1 - net)
             q = curl(i, k, t * (1 - net), hot * (1 - net))
@@ -134,9 +149,8 @@ def pose(st, O, t):
             x, z = r.uniform(-1.05, 1.05), r.uniform(0.45, 2.45)
             m = 1 - 0.8 * net
             put(o, (x + 0.10 * m * S(t * 1.3 + i), 0.22, z + 0.10 * m * C(t * 1.1 + i * 2)), None, 1.0)
-        X, Z = (-0.60, 0.0, 0.58), (0.94, 1.32, 1.70, 2.08)
         for i, o in enumerate(O["kn"]):
-            put(o, (X[i % 3], -0.10, Z[i // 3]), None, pop(n, 1.6 + 0.12 * i, 0.25) if n > 0 else 0.0)
+            put(o, (O["xz"][i][0], -0.10, O["xz"][i][1]), None, pop(n, 1.6 + 0.12 * i, 0.25) if n > 0 else 0.0)
         for i, o in enumerate(O["f2"]):
             put(o, (-0.96 + 0.32 * i, -0.30, 0.03), None, (1.2 * hot + 1e-4, 1.0 * hot + 1e-4, (1.2 + 0.35 * S(t * 14 + i * 1.7)) * hot + 1e-4))
         return {"pts": {"p": (0.0, -0.5, 1.15), "w": (0.72, -0.4, 1.52), "k": (0.58, -0.4, 0.70)}, "a": a, "b": b, "n": n}
