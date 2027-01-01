@@ -131,8 +131,8 @@ def pose(st, O, t):
         O["kg"].set((0, 0.50, 0.34 + 0.03 * abs(S(t * 16)) * fr), 0.0, legs=(lerp(1.45, 1.2, fr),) * 2, armL=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 + 0.2 * S(t * 14), fr)), armR=(lerp(1.0, 2.6, fr), lerp(0.1, 0.5 - 0.2 * S(t * 14), fr)), look=(0.30 * S(t * 5) * fr, -0.10 * fr), mouth="none", eyes=1.0 + 0.3 * fr, brow=1.0 * fr, t=t, arrow=False)
         for i, o in enumerate(O["nu"]):
             x1 = (-0.98, -0.34, 0.34, 0.98)[i]
-            u = smooth((b - 0.12 * i) / 0.8)
-            x = lerp((-3.0, -2.6, 2.6, 3.0)[i], x1, u)
+            u = smooth((b - (0.16, 0.0, 0.08, 0.24)[i]) / 0.8)          # the inner two come in first
+            x = lerp((-3.6, -2.6, 2.6, 3.6)[i], x1, u)
             put(o, (x, -0.72 + 0.10 * (i % 2), 0.07 + 0.10 * abs(S(t * 7 + i))), (0, 0.12 * S(t * 7 + i), 0), 1.0 if b > 0 else 0.0)
         return {"pts": {"k": (0.78, -0.2, 2.55)}, "b": b}
     if w == "conta":

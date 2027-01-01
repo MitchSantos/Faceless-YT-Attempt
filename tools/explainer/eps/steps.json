@@ -13,7 +13,7 @@
  "POR QUE A BICICLETA NÃO CAI ANDANDO?": [[1, "armL", 0, 231, 2.0], [1, "armR", 0, 231, 2.0], [2, "armL", 0, 586, 2.4], [2, "armR", 0, 586, 2.4], [3, "armL", 0, 586, 2.4], [3, "armR", 0, 586, 2.4]],
  "POR QUE A BOLHA É SEMPRE REDONDA?": [[3, "hop", 0, 821, 0.049]],
  "POR QUE A ESPUMA É SEMPRE BRANCA?": [[1, "look", 0, 39, 0.35], [3, "armL", 0, 762, 1.8], [3, "armR", 0, 762, 0.4], [3, "armR", 1, 762, 0.45], [3, "armL", 0, 884, -1.8], [3, "armR", 0, 884, -0.4], [3, "armR", 1, 884, -0.45]],
- "POR QUE A ESTRADA PARECE MOLHADA?": [[1, "face", 0, 327, 0.6], [1, "armR", 0, 495, 1.0], [3, "armL", 0, 778, -2.05], [3, "armR", 1, 778, 0.532], [3, "face", 0, 778, -2.6]],
+ "POR QUE A ESTRADA PARECE MOLHADA?": [[1, "face", 0, 327, 0.6], [1, "armR", 0, 495, 1.0], [3, "armL", 0, 778, -1.55], [3, "armL", 1, 778, -0.65], [3, "armR", 0, 778, 2.1], [3, "face", 0, 778, -2.3]],
  "POR QUE A JANELA DO AVIÃO É REDONDA?": [[5, "armR", 0, 586, 1.7]],
  "POR QUE A LATINHA TEM O FUNDO PRA DENTRO?": [[2, "armL", 0, 449, 2.2], [2, "armR", 0, 449, 2.2]],
  "POR QUE A LUA PARECE GIGANTE?": [[1, "armR", 0, 29, 1.35], [1, "look", 0, 56, 0.25], [1, "look", 1, 56, -0.2], [1, "face", 0, 56, -2.7]],

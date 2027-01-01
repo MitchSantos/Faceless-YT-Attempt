@@ -123,8 +123,8 @@ def pose(st, O, t):
         a, y = t - T_DES, t - T_ASK
         k = 1 + 0.05 * S(t * 13)
         put(O["p5"], (0.25, 0.55, 0.035), None, (k, 1 / k, 1))
-        B = O["y5"].set((-0.55, -0.35, 0.03), 2.75 if y < 0 else 0.15, armL=(2.35, -0.10) if y < 0 else (0.3, 0.2), armR=(2.35, -0.10) if y < 0 else (2.4, 0.3 + 0.2 * S(t * 7)), look=(0, 0.02), mouth="smile", t=t, arrow=y > 0)
-        top = (B.hand(0).translation + B.hand(1).translation) / 2 + V((0, 0, 0.24))
+        B = O["y5"].set((-0.55, -0.35, 0.03), 2.45 if y < 0 else 0.15, armL=(1.85, 0.85) if y < 0 else (0.3, 0.2), armR=(0.3, 0.2) if y < 0 else (2.4, 0.3 + 0.2 * S(t * 7)), look=(0, 0.02), mouth="smile", t=t, arrow=y > 0)
+        top = B.hand(0, (0, 0, -0.34)).translation + V((0.07, -0.02, 0.30))          # beside his head, so the picture on it can be seen
         put(O["ph"], tuple(top), (0.10, 0, PI - 0.12), 1.25 if y < 0 else 0.0)
         f = max(0.0, 1 - abs(a - 2.3) / 0.12)
         put(O["fl"], tuple(top + V((0, 0.12, 0.1))), None, 1.4 * f)

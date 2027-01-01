@@ -57,7 +57,8 @@ def build(st):
     # ---- when we still had fur
     st.set("pelo", 5.8, 4.6, (0.90, 0.92, 0.94), (0.34, 0.46, 0.62))
     O["me"] = Boneco(M, shirt=mat("furb", (0.44, 0.29, 0.18), 0.95), skin=mat("furb", (0.44, 0.29, 0.18), 0.95), hair=3, pants=mat("furb", (0.44, 0.29, 0.18), 0.95), s=1.75)
-    face = blob("fc", (0, -0.150, 0.165), (0.185, 0.085, 0.165), M["skin"][2], 28)
+    face = lathe("fc", [(0.0, 0.0), (0.150, 0.0), (0.164, 0.003), (0.172, 0.010), (0.172, 0.030)], M["skin"][2], seg=56)          # a flat disc, so eyes and mouth stay in front of it
+    face.location, face.rotation_euler = (0, -0.2075, 0.165), (-PI / 2, 0, 0)
     face.parent = O["me"].head
     fm = [mat("fur%d" % i, c, 0.95) for i, c in enumerate(((0.50, 0.33, 0.20), (0.38, 0.25, 0.16)))]
     tf = [tube("tf", [(0, 0, 0.0), (0, 0, 0.05), (0, 0, 0.10)], 0.017, m, taper=[1, 0.8, 0.15]) for m in fm]
@@ -87,7 +88,7 @@ def build(st):
     hp = mat("hpm", (0.16, 0.16, 0.20), 0.4)
     O["phones"] = join("phn", [tube("p0", [(0.258 * math.copysign(abs(math.cos(a)) ** 0.35, math.cos(a)), 0, 0.20 + 0.268 * math.sin(a) ** 0.35 if math.sin(a) > 1e-6 else 0.20) for a in [PI * k / 40 for k in range(41)]], 0.022, hp), *[cyl("p1", (s * 0.250, 0, 0.18), 0.095, 0.075, hp, rot=(0, PI / 2, 0)) for s in (-1, 1)], *[cyl("p2", (s * 0.292, 0, 0.18), 0.060, 0.012, M["accent"], rot=(0, PI / 2, 0)) for s in (-1, 1)]])
     O["phones"].parent = O["you"].head
-    O["nt"] = [note(M, k) for k in range(7)]
+    O["nt"] = [note(M, k) for k in range(6)]
     th = tube("th", [(0, 0, 0.0), (0, 0, 0.022), (0, 0, 0.045)], 0.0050, dk, taper=[1, 0.8, 0.2])
     O["ah"] = []
     for i in range(44):
@@ -158,9 +159,9 @@ def pose(st, O, t):
         for i, (o, p) in enumerate(O["ah"]):
             o.matrix_basis = T(p) @ turn_to(V((0, -1, 0)) * lerp(0.25, 1.0, k) + V((0, 0, -1)) * lerp(1.0, 0.05, k)) @ cena.Matrix.Scale(lerp(0.7, 1.2, k), 4)
         for i, o in enumerate(O["nt"]):
-            u = (t * 0.26 + i / 7) % 1
+            u = (t * 0.26 + i / 6) % 1
             sd = -1 if i % 2 else 1
-            put(o, (sd * (0.62 + 0.55 * u) + 0.10 * S(5 * u + i) - 0.1, -0.3, 1.25 + 1.75 * u), (0, 0.25 * S(t * 3 + i), 0), 1.05 * min(1.0, 6 * u, 5 * (1 - u)))
+            put(o, (sd * (0.86 + 0.28 * u) + 0.06 * S(5 * u + i) - 0.06, -0.3, 1.15 + 2.0 * u), (0, 0.25 * S(t * 3 + i), 0), 0.86 * min(1.0, 6 * u, 5 * (1 - u)))
         return {"pts": {"a": (0.0, -0.9, 0.42)}, "a": a, "y": y}
     return {}
 
