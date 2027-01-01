@@ -94,7 +94,7 @@ EP = dict(
         # a whole city was watching. And one man helped to carry
         *place("b8-0.10", "gate", "sim", "jes", things=("crs", "crwA")), *thing("b8-0.10", "gt", 0.0, 3.2, 0.0, 1.35), *thing("b8-0.10", "crwA", 0.0, 1.05, 0.0, 1.0), *carry("b8-0.10", "sim", -0.30, s=0.96), *walk("b8-0.05", "sim", 0.05, 5.0), *who("b8-0.10", "jes", 0.62, 0.02, PI2 - 0.6, s=0.94, lean=0.06), ("b8-0.05", "jes", dict(x=0.97), 5.0),
         # who's carrying something heavy, right next to you?
-        *place("b9-0.10", "road", "sim", "pip", things=("sck",)), *road("b9-0.10"), *who("b9-0.10", "sim", -0.42, 0.05, 0.35, joy=0.5), *pip("b9-0.10", 0.38, -0.28, -0.7, s=0.74), *thing("b9-0.10", "sck", 0.40, -0.14, 0.0, 0.72, 0.60, rx=1.45), ("m:who+0.5", "pip", dict(face=0.0), 0.35), *nod("m:next+0.1", "pip", 3),
+        *place("b9-0.10", "road", "sim", "pip", things=("sck",)), *road("b9-0.10"), *who("b9-0.10", "sim", -0.42, 0.05, 0.35, joy=0.5), *pip("b9-0.10", 0.38, -0.28, -0.7, s=0.74), *thing("b9-0.10", "sck", 0.40, -0.10, 1.30, 0.72, 0.60, rx=1.45), ("m:who+0.5", "pip", dict(face=0.0), 0.35), *nod("m:next+0.1", "pip", 3),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.0, 0.94), -90, 5, 4.2, 45, 0.05),
