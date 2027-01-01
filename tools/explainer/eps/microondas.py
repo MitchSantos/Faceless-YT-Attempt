@@ -104,7 +104,7 @@ def pose(st, O, t):
     if w == "cozinha":
         y = t - T_ASK
         O["pl"].matrix_basis = T(O["pl0"]) @ R(t * 1.5, 4, "Z")
-        O["you"].set((0.92, -0.95, 0.03), 0.0 if y > 0 else -2.55 + 0.1 * S(t), look=(-0.55, 0.10) if y > 0 else (0.0, 0.05), mouth="flat" if y < 0 else "smile", armR=(0.3, 0.1), armL=(0.3, 0.1), brow=0.4, tilt=0.12 * S(t * 1.5) if y < 0 else 0.0, t=t, arrow=True)
+        O["you"].set((0.84, -0.95, 0.03), 0.0 if y > 0 else -2.55 + 0.1 * S(t), look=(-0.55, 0.10) if y > 0 else (0.0, 0.05), mouth="flat" if y < 0 else "smile", armR=(0.3, 0.1), armL=(0.3, 0.1), brow=0.4, tilt=0.12 * S(t * 1.5) if y < 0 else 0.0, t=t, arrow=True)
         return {"pts": {"p": (-0.40, -0.3, 1.55)}, "g": t - T_GUESS, "y": y}
     if w == "ondas":
         a, s, m = t - T_WAVE, t - T_SPOT, t - T_MID
@@ -139,7 +139,7 @@ def pose(st, O, t):
             turn = 0.0 if k == 0 else 1.9 * max(0.0, b + 0.4)
             cook = smooth((a - 1.2) / 2.6) if k == 0 else smooth((b - 1.0) / 2.8)
             tilt = 0.95
-            e.matrix_basis = T((0.0, 0.10, 2.06 if k == 0 else 0.86)) @ R(tilt, 4, "X") @ R(turn, 4, "Z") @ cena.Matrix.Scale(0.92 * (pop(a, 0.0, 0.3) if k == 0 else pop(b, 0.0, 0.3)), 4)
+            e.matrix_basis = T((0.0, 0.10, 2.08 if k == 0 else 0.86)) @ R(tilt, 4, "X") @ R(turn, 4, "Z") @ cena.Matrix.Scale(0.85 * (pop(a, 0.0, 0.3) if k == 0 else pop(b, 0.0, 0.3)), 4)
             for wh_, br, x, y in L:
                 h = heat(x, y) if k == 0 else 0.45 + 0.25 * heat(y, x) * 0.5
                 q = min(1.0, 1.7 * h) * cook
@@ -164,7 +164,7 @@ def counter(t, row):
 
 EP = dict(
     end=END, title=("POR QUE O PRATO DO", "MICRO-ONDAS GIRA?"), counter=counter, fstop=3.6,
-    shots=[(0, "cozinha", (0.0, 0, 1.25), 4.4, -5, 8), (T_GUESS, "cozinha", (0.02, 0, 1.25), 4.3, 4, 9), (T_WAVE, "cozinha", (-0.25, 0, 1.22), 3.6, -3, 9), (T_WAVE, "ondas", (0, 0, 0.62), 4.1, -6, 34, "cut"), (T_SPOT, "ondas", (0, 0, 0.55), 3.9, 4, 40), (T_TEST, "ondas", (0, -0.05, 0.42), 3.6, -4, 50), (T_TEST, "teste", (0.02, 0, 1.55), 4.5, -3, 6, "cut"), (T_MID, "teste", (0.02, 0, 1.55), 4.3, 3, 6), (T_MID, "ondas", (0, 0, 0.50), 3.8, 5, 44, "cut"), (T_ASK, "ondas", (0, 0, 0.45), 3.6, -4, 48),
+    shots=[(0, "cozinha", (0.0, 0, 1.25), 4.4, -5, 8), (T_GUESS, "cozinha", (0.02, 0, 1.25), 4.3, 4, 9), (T_WAVE, "cozinha", (0.02, 0, 1.22), 4.1, -3, 9), (T_WAVE, "ondas", (0, 0, 0.62), 4.1, -6, 34, "cut"), (T_SPOT, "ondas", (0, 0, 0.55), 3.9, 4, 40), (T_TEST, "ondas", (0, -0.05, 0.42), 3.6, -4, 50), (T_TEST, "teste", (0.02, 0, 1.55), 4.5, -3, 6, "cut"), (T_MID, "teste", (0.02, 0, 1.55), 4.3, 3, 6), (T_MID, "ondas", (0, 0, 0.50), 3.8, 5, 44, "cut"), (T_ASK, "ondas", (0, 0, 0.45), 3.6, -4, 48),
            (T_ASK, "cozinha", (0.0, 0, 1.25), 4.3, 5, 8, "cut"), (T_CARD - 0.1, "cozinha", (0.0, 0, 1.25), 4.2, -3, 8), (T_CARD + 1.2, "cozinha", (0, 0, 0.8), 7.2, -3, 8)],
     caps=[(0.0, "VOCÊ JÁ FICOU HIPNOTIZADO AQUI"), (2.2, "MAS PRA QUE ELE GIRA?", GOLD, INK), (T_GUESS, "NÃO É PRA FICAR BONITO"), (T_WAVE, "AS ONDAS SAEM DO LADO"), (T_WAVE + 1.7, "E BATEM NAS PAREDES DE METAL", GOLD, INK), (T_SPOT, "ELAS SE ENCONTRAM NO CAMINHO"), (T_SPOT + 1.6, "UNS PONTOS FERVEM, OUTROS NADA", RED, CREAM), (T_TEST, "TESTE: MARSHMALLOW, SEM GIRAR"), (T_TEST + 2.2, "UNS TOSTAM, OUTROS NEM AÍ", RED, CREAM), (T_TURN, "AGORA GIRANDO"), (T_TURN + 1.8, "CADA UM PASSA NOS DOIS", GOLD, INK), (T_MID, "NA BEIRADA, A COMIDA PASSEIA"), (T_MID + 2.0, "BEM NO MEIO, ELA QUASE NÃO ANDA", GOLD, INK), (T_MID + 3.6, "PONHA NA BEIRADA!", TEAL, CREAM), (T_ASK, "FALTA UM SEGUNDO…"), (T_ASK + 1.7, "VOCÊ ESPERA O BIP OU ABRE?", GOLD, INK)],
     tags=[(T_WAVE + 0.6, T_SPOT + 0.4, "s", "ONDAS", GOLD, INK, 0, 34), (T_SPOT + 1.4, T_TEST, "h", "QUENTE", RED, CREAM, 0, 32), (T_SPOT + 1.7, T_TEST, "c", "FRIO", CREAM, INK, 0, 32), (T_TEST + 0.4, T_MID, "p", "PARADO", RED, CREAM, 0, 32), (T_TURN + 0.4, T_MID, "g", "GIRANDO", TEAL, CREAM, 0, 32)],
