@@ -159,7 +159,7 @@ def pose(st, O, t):
         D_ = cena.Matrix.Diagonal
         O["b1"].matrix_basis = B1 @ T((0, 0, 0.45 - 0.39 * 0.14 * bounce)) @ D_((1 + 0.08 * bounce, 1 + 0.08 * bounce, 1 - 0.14 * bounce, 1))
         O["s1"].matrix_basis = B1 @ T((0, 0, 1.75 - 0.52 * bounce))
-        put(O["a1"], (-1.18, -0.62, 1.95 + 0.10 * S(t * 5)), None, 0.72 * pop(a, 0.3, 0.3))
+        put(O["a1"], (-1.29, -0.62, 1.95 + 0.10 * S(t * 5)), None, 0.72 * pop(a, 0.3, 0.3))
         k = smooth((b - 0.4) / 1.6)
         O["b2"].matrix_basis = B2 @ T((0, 0, 0.45))
         O["s2"].matrix_basis = B2 @ T((0, lerp(0.80, -0.22, k), lerp(1.90, 1.00, k))) @ R(0.50, 4, "X")
