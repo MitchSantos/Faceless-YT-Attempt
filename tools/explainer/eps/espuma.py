@@ -30,7 +30,7 @@ def foam(name, spots, m, seed, r=(0.055, 0.115), n=70):
 
 
 def bottle(name, m, cap):
-    return merge(name, [lathe("b0", [(0.0, 0.0), (0.27, 0.0), (0.30, 0.05), (0.30, 0.66), (0.24, 0.80), (0.10, 0.86), (0.0, 0.86)], m, seg=40), lathe("b1", [(0.0, 0.84), (0.12, 0.84), (0.12, 0.96), (0.05, 0.98), (0.05, 1.08), (0.0, 1.08)], cap, seg=24), box("b2", (-0.11, 0, 1.08), (0.28, 0.09, 0.07), cap, 0.02), blob("b3", (0, -0.285, 0.36), (0.17, 0.035, 0.17), cap, 24)])
+    return merge(name, [lathe("b0", [(0.0, 0.0), (0.27, 0.0), (0.30, 0.05), (0.30, 0.66), (0.24, 0.80), (0.10, 0.86), (0.0, 0.86)], m, seg=40), lathe("b1", [(0.0, 0.84), (0.12, 0.84), (0.12, 0.96), (0.05, 0.98), (0.05, 1.08), (0.0, 1.08)], cap, seg=24), box("b2", (-0.235, 0, 1.08), (0.53, 0.09, 0.07), cap, 0.02), blob("b3", (0, -0.285, 0.36), (0.17, 0.035, 0.17), cap, 24)])
 
 
 def build(st):
@@ -73,6 +73,10 @@ def build(st):
                 break
         r = g.uniform(0.10, 0.20)
         O["bb"].append((copy(b0), V((x, -0.55 - g.uniform(0, 0.85), max(r + 0.03, z))), r))
+    g2 = random.Random(5)                                         # and a few more in front of the duck's face: it has to be gone
+    for x, z in ((-0.52, 1.02), (-0.38, 1.10), (-0.24, 1.06), (-0.44, 1.26), (-0.28, 1.28), (-0.58, 1.18), (-0.36, 0.94), (-0.14, 1.18), (-0.50, 1.36), (-0.18, 0.92), (-0.34, 1.20), (-0.46, 1.12)):
+        for y in (-0.75, -1.05, -1.30):
+            O["bb"].append((copy(b0), V((x + g2.uniform(-0.05, 0.05), y, z + g2.uniform(-0.05, 0.05))), g2.uniform(0.13, 0.18)))
     O["ray"] = []
     for i, c in enumerate(((0.96, 0.26, 0.20), (0.99, 0.78, 0.16), (0.24, 0.72, 0.36), (0.26, 0.46, 0.94))):
         m = mat("ray%d" % i, c, 0.4, emit=c, strength=0.9)
@@ -110,8 +114,10 @@ def pose(st, O, t):
         O["fh"].matrix_basis = Y.M @ Y.B @ Y.H @ cena.Matrix.Diagonal((1 + 0.03 * k, 1, 1 - 0.03 * k, 1))
         show(O["fh"], True)
         put(O["bot"], (0.98, -0.45, 0.03), (0, 0, 0.12 * S(t * 1.3)), 1.18)
-        q = t * 0.6 % 1.0
-        put(O["glob"], (0.98 - 0.30, -0.45, 1.12 - 0.92 * q * q), None, min(1.0, 5 * q) * (1.0 if q < 0.97 else 0.0))
+        q = t * 0.6 % 1.0                                         # it drips beside the bottle, lands and spreads
+        z = max(0.075, 1.19 - 2.9 * q * q)
+        f = smooth((q - 0.62) / 0.10)
+        put(O["glob"], (0.98 - 0.525, -0.45, lerp(z, 0.040, f)), None, tuple(0.72 * min(1.0, 7 * q) * c * (1 - smooth((q - 0.80) / 0.18)) + 1e-4 for c in (lerp(0.85, 1.25, f), lerp(0.85, 1.25, f), lerp(1.15, 0.30, f))))
         for i, o in enumerate(O["fly"]):
             u = (t * 0.35 + i / 6) % 1
             put(o, (-0.28 + 0.95 * S(2.4 * i + 1.2 * u), -0.50 - 0.1 * (i % 3), 1.75 + 0.95 * u), None, 0.9 * min(1.0, 5 * u, 5 * (1 - u)))
@@ -129,7 +135,7 @@ def pose(st, O, t):
         a = t - T_MANY
         put(O["duck"], (0.05, 0.35, 0.03 + 0.03 * abs(S(t * 3))))
         for i, (o, p, r) in enumerate(O["bb"]):
-            t0 = 0.5 + 0.35 * (i / 12) if i < 12 else 1.4 + 2.4 * (i - 12) / 288
+            t0 = 0.5 + 0.35 * (i / 12) if i < 12 else 1.4 + 2.4 * (i - 12) / 288 if i < 300 else 2.7 + 0.03 * (i - 300)
             put(o, p, None, r * pop(a, t0, 0.25))
         for i, (o, P) in enumerate(O["ray"]):
             b = (t - T_RAY - 0.25 * i) / 1.7
