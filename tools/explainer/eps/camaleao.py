@@ -164,7 +164,7 @@ def pose(st, O, t):
         g = mix(GREEN, YEL, smooth(far * 1.6)) if far < 0.625 else mix(YEL, ORA, smooth((far - 0.625) / 0.375))
         for o, i, j, k in O["cr"]:
             u = pop(a, 0.03 * (i + 3) + 0.05 * (j + 2.5), 0.3)
-            put(o, ((i + 0.5 * (j % 1 > 0 and int(j + 2.5) % 2)) * d - 0.05, 0.0 + k * d, 1.18 + j * d * 0.92 + 0.012 * S(t * 5 + i + j)), (0, 0, 0), u)
+            put(o, ((i + 0.5 * (j % 1 > 0 and int(j + 2.5) % 2)) * d - 0.05, 0.0 + k * d, 1.18 + 0.09 * far + j * d * lerp(0.92, 0.82, far) + 0.012 * S(t * 5 + i + j)), (0, 0, 0), u)
             o.color = (*c, 1)
         show(O["cb"], False)
         for i in range(3):

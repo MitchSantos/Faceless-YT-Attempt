@@ -1,1 +1,1 @@
-{"script": "eps/camaleao", "overlay": "eps/camaleao", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_107_camaleao.mp4", "rev": 2}
+{"script": "eps/camaleao", "overlay": "eps/camaleao", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_107_camaleao_v2.mp4", "rev": 3, "only": ["425-464", "465-504", "505-543"], "from_run": "53119167584"}
