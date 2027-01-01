@@ -116,12 +116,12 @@ def pose(st, O, t):
             k = 1 + 0.18 * S(t * 17 + 2 * i)
             put(o, (-0.12 - 0.13 * i, 0.20 - 0.01 * i, 2.05 + 0.05 * (-1) ** i), None, (1.1 * k, 1, k))
         for i, (o, f) in enumerate(zip(O["dr"], O["fl"])):
-            u = (t * 0.42 + i / 26) % 1
-            p = V((-0.62 - 1.35 * u, 0.0 + 0.05 * S(i), 2.05 + (0.16 + 0.36 * u) * S(2.39 * i) + 0.03 * S(t * 5 + i)))
+            u = (t * 0.42 + i / 24) % 1
+            p = V((-0.62 - 1.35 * u, 0.0, 2.05 + (0.16 + 0.36 * u) * (-1.0, 0.33, -0.33, 1.0)[i % 4] + 0.02 * S(t * 5 + i % 4)))
             fz = c > 0 and u > max(0.32, 0.95 - 0.5 * c)             # further out it is so cold that the drop freezes
-            on = min(1.0, 8 * u, 8 * (1 - u)) * (1.0 if a > 0.6 else 0.0)
+            on = min(1.0, 8 * u, 8 * (1 - u)) * (1.0 if a > 0.6 and i < 24 else 0.0)
             put(o, tuple(p), None, 0.0 if fz else on)
-            put(f, tuple(p + V((0, -0.03, 0))), (0, t * 1.5 + i, 0), 1.35 * on if fz else 0.0)
+            put(f, tuple(p + V((0, -0.03, 0))), (0, t * 1.5 + i, 0), 1.05 * on if fz else 0.0)
         for i, o in enumerate(O["cloud"]):
             u = (t * 0.16 + i / 34) % 1
             put(o, (-0.95 - 1.2 * u, 0.20 + 0.10 * S(i), 2.05 + (0.18 + 0.42 * u) * S(2.39 * i + 1)), None, (0.6 + 0.8 * u) * pop(d, 0.02 * i, 0.5) if d > 0 else 0.0)

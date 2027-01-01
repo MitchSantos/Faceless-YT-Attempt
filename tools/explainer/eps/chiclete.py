@@ -39,7 +39,11 @@ def build(st):
     # ---- through the belly
     st.set("barriga", 5.8, 4.6, (0.86, 0.66, 0.56), (0.44, 0.22, 0.28))
     gl = glass("gut", (0.99, 0.80, 0.76), 0.17)
-    O["gut"] = tube("gt", [tuple(way(k / 130)) for k in range(12, 131)], 0.135, gl)
+    road = [(0.10, 0.0, 4.6), (0.10, 0.0, 4.0)] + [tuple(way(k / 130)) for k in range(0, 131)]
+    out = [((p[0] - 0.22) / 0.46) ** 2 + ((p[2] - 2.36) / 0.33) ** 2 > 1 for p in road]      # the pipe stops at the wall of the stomach and goes on behind it
+    i0, i1 = out.index(False), len(out) - 1 - out[::-1].index(False)
+    O["gul"] = tube("gl", road[:i0 + 1], 0.180, gl)
+    O["gut"] = tube("gt", road[i1:], 0.135, gl)
     O["sto"] = blob("sto", (0.22, 0.05, 2.36), (0.50, 0.28, 0.36), glass("sto", (0.98, 0.72, 0.68), 0.18), 40)
     O["g"] = blob("g", (0, 0, 0), (0.115, 0.105, 0.105), pink, 22)
     O["food"] = [ball("fd", (0, 0, 0), (0.075, 0.062, 0.070)[i % 3], mat("fd%d" % (i % 3), ((0.90, 0.26, 0.22), (0.50, 0.74, 0.30), (0.96, 0.78, 0.36))[i % 3], 0.5), 16) for i in range(18)]
@@ -109,7 +113,9 @@ def pose(st, O, t):
             if v < -0.2:
                 q = (t * 0.10 + i / 18) % 1
                 an = 2.39 * i + t * 0.8
-                pos = V((0.22 + 0.30 * C(an) * (0.4 + 0.6 * ((i * 0.37) % 1)), 0.05 * S(an), 2.33 + 0.19 * S(an * 1.2)))
+                rr_ = (((i // 2) + 0.5) / 9) ** 0.5                # nine bites, each with its own place, turning together
+                an = 2.39996 * (i // 2) + 0.5 * t
+                pos = V((0.22 + 0.34 * rr_ * C(an), 0.12, 2.32 + 0.24 * rr_ * S(an)))
                 k = pop(d, 0.10 * i * 0.6, 0.2) * max(0.15, 1 - 0.75 * smooth(b / 3.5)) if i % 2 else 0.0
             else:
                 uu = max(0.0, min(1.0, u + 0.030 * (i - 8) / 2 * (1 if i % 2 else -1) * 0.9))

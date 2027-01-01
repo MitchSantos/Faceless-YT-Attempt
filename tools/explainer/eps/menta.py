@@ -51,11 +51,14 @@ def build(st):
     O["pit"] = []
     dk = mat("pit", (0.74, 0.80, 0.78), 0.9)
     for i in range(46):
-        a, b = rr.uniform(-1.15, 1.15), rr.uniform(-0.95, 1.05)
-        n = V((math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b)))
-        p = V((0 + 1.45 * n.x, 0.35 + 0.95 * n.y, 1.35 + 1.05 * n.z))
+        for k in range(400):                                      # every pit has its own place, none grows into another
+            a, b = rr.uniform(-1.15, 1.15), rr.uniform(-0.95, 1.05)
+            n = V((math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b)))
+            p = V((0 + 1.45 * n.x, 0.35 + 0.95 * n.y, 1.35 + 1.05 * n.z))
+            r = rr.uniform(0.05, 0.11 if k < 200 else 0.07)
+            if all((p - p2).length > 1.33 * (r + r2) + 0.02 for p2, _, r2 in O["pit"]):
+                break
         nn = V((n.x / 1.45, n.y / 0.95, n.z / 1.05)).normalized()
-        r = rr.uniform(0.05, 0.11)
         o = ring("pt", (0, 0, 0), r, r * 0.30, dk, (0, 0, 0), 20)
         o.matrix_basis = T(p) @ nn.to_track_quat("Z", "Y").to_matrix().to_4x4()
         c = cyl("pc", (0, 0, 0), r * 0.86, 0.012, mat("pit2", (0.52, 0.60, 0.58), 0.9), 18)
@@ -68,6 +71,9 @@ def build(st):
     st.set("fundo", 5.8, 4.8, (0.80, 0.66, 0.50), (0.34, 0.50, 0.52))
     O["b2"] = bottle(M, "btb", 1.55, (0.42, 0.21, 0.13))
     O["b2"].location = (0, 0.45, 0.03)
+    for o in O["b2"].children:                                    # no band here: we look at what happens inside
+        if o.name.startswith("btbb"):
+            o.scale, o.location = (1e-4, 1e-4, 1e-4), (0, 0, 0.5)
     O["m2"] = mint("m2", mw, 1.45)
     O["b3"] = [ball("b3", (0, 0, 0), 0.055, mat("gasb", (0.99, 0.88, 0.70), 0.4), 12) for _ in range(90)]
     # ---- before and after: the same
@@ -170,7 +176,7 @@ def pose(st, O, t):
             k = smooth((a - 0.5 - 0.9 * i) / 0.35) * (1 - smooth((a - 1.3 - 0.9 * i) / 0.4))
             z = lerp(2.05, 1.02, k)
             put(O["pap"][i], (x, -0.02, z), (0, 0.05 * S(t * 2 + i), 0), 1.0)
-            put(O["wet"][i], (x, -0.02, z - 0.37), (0, 0.05 * S(t * 2 + i), 0), 1.0 if a > 1.3 + 0.9 * i else 0.0)
+            put(O["wet"][i], (x - 0.37 * S(0.05 * S(t * 2 + i)), -0.02, z - 0.37 * C(0.05 * S(t * 2 + i))), (0, 0.05 * S(t * 2 + i), 0), 1.0 if a > 1.3 + 0.9 * i else 0.0)
         put(O["m3"], (0.72, -0.05, 0.32), (0.3, 0.2, 0), 1.0)
         for i, o in enumerate(O["eq"]):
             put(o, (0, -0.1, 2.02 + 0.17 * i), None, pop(a, 2.7, 0.3))

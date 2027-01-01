@@ -68,6 +68,7 @@ def build(st):
             P = []
             for j in range(6):
                 an, zz = a + 0.28 * j * (1 if k % 2 else -1), z + 0.10 * math.sin(2.0 * j + k)
+                an = 1.1 * math.tanh(an / 1.1)                     # the folds stay on the side we see
                 c = math.sqrt(max(0.05, 1 - (zz / 0.74) ** 2))
                 P.append((s * 0.52 * c * math.sin(an) * 1.0, -0.42 * c * abs(math.cos(an)), zz))
             q.append(tube("h1", bez(P, 16), 0.052, m))
@@ -101,7 +102,7 @@ def build(st):
 def sleepers(zs, base, t, on=1.0):
     for i, o in enumerate(zs):
         u = (t * 0.40 + i / 3) % 1
-        put(o, tuple(V(base) + V((0.10 * math.sin(6 * u + i) + 0.35 * u, -0.05, 0.85 * u))), (0, 0.2 * math.sin(4 * u), 0), on * min(1.0, 5 * u, 4 * (1 - u)) * (0.6 + 0.6 * u))
+        put(o, tuple(V(base) + V((0.10 * math.sin(6 * u + i) + 0.35 * u, -0.05, 1.0 * u))), (0, 0.2 * math.sin(4 * u), 0), 0.78 * on * min(1.0, 5 * u, 4 * (1 - u)) * (0.6 + 0.6 * u))
 
 
 def pose(st, O, t):
@@ -148,10 +149,11 @@ def pose(st, O, t):
             put(ln, (x, -0.60, 0.62), None, 1.0 if k > 0.9 else 0.0)
         who = -0.56 if left > 0.5 else 0.56
         sleepers(O["z2"], (who - 0.25, -0.35, 2.45), t, max(left, right) if max(left, right) > 0.5 else 0.0)
-        aw = 0.56 if left > 0.5 else -0.56
+        aw = 0.61 if left > 0.5 else -0.61
         for i, o in enumerate(O["bolt"]):
             an = t * 3.1 + 2.39 * i
-            put(o, (aw + 0.46 * S(an) * C(i), -0.32, 2.00 + 0.60 * C(an * 0.8 + i)), None, 1.0 if max(left, right) > 0.5 and S(t * 9 + 2 * i) > -0.2 else 0.0)
+            qx = 0.44 * S(an) * C(i)                              # the sparks stay on the half that is awake
+            put(o, (aw + qx, -0.32, 2.00 + 0.62 * math.sqrt(1 - (qx / 0.50) ** 2) * C(an * 0.8 + i)), None, 1.0 if max(left, right) > 0.5 and S(t * 9 + 2 * i) > -0.2 else 0.0)
         return {"pts": {"l": (-0.62, -0.6, 1.10), "r": (0.62, -0.6, 1.10)}, "a": a, "l": l, "s": s, "left": left, "right": right}
     if w == "tona":
         a, b = t - T_WHY, t - T_AIR
