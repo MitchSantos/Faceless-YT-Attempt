@@ -165,7 +165,7 @@ def pose(st, O, t):
             q.rotation_euler = (0, x / 0.20, 0)
         for i, o in enumerate(O["smk"]):
             u = (t * 0.9 + i / 12) % 1
-            put(o, (x + 0.60 - 0.75 * u, -0.2, 1.35 + 0.85 * u), None, 0.5 + 1.1 * u if abs(x) < 3.0 else 0.0)
+            put(o, (x + 0.60 - 0.75 * u, -0.2, 1.35 + 0.85 * u), None, (0.5 + 1.1 * u) * smooth((1 - u) / 0.22) if abs(x) < 3.0 else 0.0)
         for i, o in enumerate(O["gls"]):                          # the red glass in front of the lamp: whole, then it falls
             u = max(0.0, d - 1.0 - 0.03 * i)
             ox = 0.86 + (0.25 * (1 if i in (0, 3) else -1)) * u

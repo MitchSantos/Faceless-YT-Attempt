@@ -142,7 +142,7 @@ def pose(st, O, t):
             if u > 0.55:
                 v = (u - 0.55) / 0.45
                 q = q + V((0.06 * S(5 * v + i), -0.10 * v, 2.3 * v * v + 0.2 * v))
-            put(o, tuple(q), None, (0.25 + 1.05 * k) * pop(b, 0.02 * i, 0.3) if b > 0 else 0.0)
+            put(o, tuple(q), None, (0.25 + 1.05 * k) * smooth((1 - u) / 0.07) * smooth(u / 0.05) * pop(b, 0.02 * i, 0.3) if b > 0 else 0.0)
         for i, o in enumerate(O["fr"]):                           # the gas that hides in the drink
             an = 2.39 * i + 0.3 * t
             q = V((1.75 * C(an) * (0.5 + 0.5 * ((i * 0.618) % 1)), -0.95 - 0.15 * S(t + i), 1.5 + 1.35 * S(an * 1.3)))

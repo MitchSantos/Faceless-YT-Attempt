@@ -70,7 +70,8 @@ def pose(st, O, t):
     if w == "estrada":
         v = 1.9
         for i, o in enumerate(O["dash"]):
-            put(o, (0, 3.0 - ((v * t + i * 0.914) % 6.4), 0.068))
+            y = 3.0 - ((v * t + i * 0.914) % 6.4)
+            put(o, (0, y, 0.068), None, max(1e-4, min(1.0, (3.0 - y) * 3, (y + 3.4) * 3)))
         for i, o in enumerate(O["cac"]):
             y = 3.0 - ((v * t + (0.3, 2.6, 4.7)[i]) % 6.2)
             put(o, ((-1.36, 1.36, -1.38)[i], y, 0.03), (0, 0, i), 0.72 * min(1.0, (3.0 - y) * 3, (y + 3.1) * 3))
@@ -94,6 +95,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["wave"]):
             u = (t * 0.7 + i * 0.37) % 1
             retube(o, [(-0.32 + 0.27 * i + 0.045 * S(k * 0.9 + t * 7 + i), -0.55, 0.14 + 0.62 * u + 0.034 * k) for k in range(12)])
+            o.data.bevel_depth = max(1e-4, 0.022 * smooth(min(u, 1 - u) / 0.25) * smooth((a - 0.5) / 0.3) * (1 - smooth(r / 0.2)))      # thin when it starts and when it is gone
             show(o, a > 0.5 and r < 0.2)
             put(o, None, None, 1.0 if (a > 0.5 and r < 0.2) else 0.0)
         P = bez(PATH, 48)

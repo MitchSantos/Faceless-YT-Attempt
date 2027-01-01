@@ -141,7 +141,7 @@ def pose(st, O, t):
             else:
                 u = lerp(0.20, 0.93, smooth((l - 2.0) / 1.7))
                 hd = [way(max(0.0, u - 0.030 * i), 1) for i in range(9)]
-            hd = [tuple(p + V((0.03 * S(5 * t - 0.9 * i), -0.05, -0.035 * i if p.z < 0.75 else 0.0))) for i, p in enumerate(hd)]
+            hd = [tuple(p + V((0.03 * S(5 * t - 0.9 * i), -0.05, -0.035 * i * (1 - smooth((p.z - 0.68) / 0.40))))) for i, p in enumerate(hd)]
             O["w2"].set(hd, 0.0, 1.0, True)
             O["m3"].set((0, 0, -9), 0.0, t)
         else:

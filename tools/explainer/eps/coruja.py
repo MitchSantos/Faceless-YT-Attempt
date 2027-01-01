@@ -163,7 +163,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["cel"]):
             j = ((t * 0.55 + i / 9) % 1) * 30
             p = V(P[int(j)]).lerp(V(P[min(30, int(j) + 1)]), j % 1)
-            put(o, tuple(p + V((0, -0.02, 0))), None, 0.95)
+            put(o, tuple(p + V((0, -0.02, 0))), None, 0.95 * smooth(min(j, 30 - j) / 2.5))
         return {"pts": {"v": (0.36, -0.9, 2.86), "h": (-0.62, -0.9, 0.62)}, "a": a}
     return {}
 

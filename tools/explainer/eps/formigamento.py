@@ -137,9 +137,10 @@ def pose(st, O, t):
                 x, z = 0.27 * S(t * 1.1 + 2 * i), lerp(0.16, 0.42, u)
                 p, rot = V((x, -0.735, z + 0.03)), (PI / 2, t * 1.5 + i, 0)
             else:                                                 # up the leg
-                x, z = 0.24 * S(t * 0.9 + 1.7 * i), 0.66 + (0.95 * ((u + t * 0.16) % 1))
+                v = (u + t * 0.16) % 1
+                x, z = 0.24 * S(t * 0.9 + 1.7 * i), 0.66 + 0.95 * v
                 p, rot = V((x, 0.035 if z < 0.80 else 0.075, z)), (PI / 2, 0.4 * S(t * 2 + i), 0)
-            put(o, tuple(p), rot, pop(a, 0.05 * i, 0.2) * 1.0)
+            put(o, tuple(p), rot, pop(a, 0.05 * i, 0.2) * (smooth(min(v, 1 - v) / 0.09) if i % 3 == 2 else 1.0))
         return {"pts": {"a": (0.0, -0.9, 0.92)}, "a": a}
     return {}
 

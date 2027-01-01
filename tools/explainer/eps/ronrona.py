@@ -19,7 +19,8 @@ def purr(O, key, c, t, k=1.0, y=-0.2):
     """Rings of sound that leave point c."""
     for i, o in enumerate(O[key]):
         u = (t * 1.1 + i / len(O[key])) % 1
-        put(o, (c[0], c[1] + y, c[2]), None, (0.25 + 1.05 * u) * k * (1.0 if u < 0.97 else 0.0) if k > 0 else 0.0)
+        o.data.bevel_depth = max(1e-4, 0.022 * smooth((1 - u) / 0.35) * smooth(u / 0.10))              # it gets thin before it is gone
+        put(o, (c[0], c[1] + y, c[2]), None, (0.25 + 1.05 * u) * k if k > 0 and 0.01 < u < 0.985 else 0.0)
 
 
 def build(st):

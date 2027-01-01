@@ -129,10 +129,10 @@ def pose(st, O, t):
         # the keys come from below
         ka = smooth((ic - 0.9) / 0.4) if ho < 0 else 0.0
         put(O["k1"], (ax - 0.20 + shake * 2, -0.02, lerp(-0.5, 0.42, ka)), (0, 0, 0), 1.0 if ka > 0.02 else 0.0)
-        kb = smooth((ho - 0.5) / 0.5) if not oil else smooth((oi - 2.4) / 0.4)
-        tw = smooth((ho - 1.2) / 0.4) if not oil else smooth((oi - 2.9) / 0.35)
+        kb = smooth((ho - 0.5) / 0.5) if not oil else max(1 - smooth((oi - 0.2) / 0.35), smooth((oi - 2.4) / 0.4))
+        tw = smooth((ho - 1.2) / 0.4) if not oil else max(1 - smooth(oi / 0.22), smooth((oi - 2.9) / 0.35))
         put(O["k2"], (bx - 0.20, -0.02, lerp(-0.5, 0.42, kb)), (0, 0, 1.3 * tw), 1.0 if kb > 0.02 else 0.0)
-        up = 0.34 * smooth((ho - 1.6) / 0.15) if not oil else 0.34 * smooth((oi - 3.25) / 0.15)
+        up = 0.34 * smooth((ho - 1.6) / 0.15) if not oil else 0.34 * max(1 - smooth(oi / 0.2), smooth((oi - 3.25) / 0.15))
         bpy.data.objects["lkcs"].location = (0, 0, up)
         # upside down for the oil: the can comes to the hole
         fl = smooth((oi - 0.5) / 0.5) * (1 - smooth((oi - 2.0) / 0.4)) if oil else 0.0

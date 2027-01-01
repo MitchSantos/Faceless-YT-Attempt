@@ -129,7 +129,7 @@ def pose(st, O, t):
         # the letter comes from BOCA, the postman reads it and brings the answer to TESTA
         x = lerp(-0.78, 0.0, smooth((a - 0.2) / 1.0)) if a < 2.6 else lerp(0.0, 0.20, smooth((a - 2.8) / 0.8))
         go = 0.2 < a < 1.2 or 2.8 < a < 3.6
-        p = O["post"].set((x, -0.70, 0.03), (PI / 2 if go else 0.0) * 0.8, walk=x + 3 if go else None, armR=(1.3, 0.1), armL=(0.2, 0.1) if not 1.3 < a < 2.7 else (2.4, 0.4), look=(0, -0.1), mouth="flat" if a < 2.7 else "smile", brow=0.8 if 1.3 < a < 2.7 else 0.0, tilt=0.18 * S(a * 4) if 1.3 < a < 2.7 else 0.0, t=t, arrow=False)
+        p = O["post"].set((x, -0.70, 0.03), (PI / 2 if go else 0.0) * 0.8, walk=(0.93 * smooth((a - 0.2) / 1.0) if a < 2 else 0.31 * smooth((a - 2.8) / 0.8)) if go else None, armR=(1.3, 0.1), armL=(0.2, 0.1) if not 1.3 < a < 2.7 else (2.4, 0.4), look=(0, -0.1), mouth="flat" if a < 2.7 else "smile", brow=0.8 if 1.3 < a < 2.7 else 0.0, tilt=0.18 * S(a * 4) if 1.3 < a < 2.7 else 0.0, t=t, arrow=False)
         h = p.hand(1).translation
         O["let"].matrix_basis = T(h + V((0.0, -0.10, 0.12))) @ R(0.08 * S(t * 3), 4, "Y") @ cena.Matrix.Scale(1.05, 4)
         put(O["x"], (0.80, 0.15, 0.62), None, max(1e-4, pop(a, 4.0, 0.3)) * (1 + 0.06 * S(t * 8)))
