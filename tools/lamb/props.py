@@ -6469,6 +6469,8 @@ def p_potshelf(m, rng, W, kit, n, w=1.9):
     for r, z in enumerate((1.04, 1.52)):
         o.append(kit.box(n + "_board", (0, 0, z), (w, 0.26, 0.045), m["plank"], 0.012))
         for i in range(5):
+            if r == 0 and i == 2:                                 # nothing right behind the potter's head (it would look like his hat)
+                continue
             sh = ("round", "tall", "crock", "bowl", "round")[(i + 2 * r) % 5]
             q, k = POTS[sh]
             e = 0.20 if sh == "bowl" else 0.27
