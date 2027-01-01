@@ -204,7 +204,7 @@ def pose(st, O, t):
         y = t - T_ASK
         for i, (b, q) in enumerate(O["tri"]):
             h = S(y * 2.2 + i * 2.1)
-            b.set((-0.86 + 0.86 * i, 0.0 if i != 1 else -0.25, 0.03), 0.0, armL=(0.1, 2.1 + 0.2 * h) if i != 1 else (0.2, 0.75), armR=(0.1, 2.1 - 0.2 * h) if i != 1 else (0.2, 0.75), look=(0, -0.15 if i == 1 else 0), mouth="laugh" if i != 1 else "flat", brow=0.7 if i == 1 else 0, t=t + i, arrow=True)
+            b.set((-0.95 + 0.95 * i, 0.0 if i != 1 else -0.25, 0.03), 0.0, armL=(0.1, 2.1 + 0.2 * h) if i != 1 else (0.2, 0.75), armR=(0.1, 2.1 - 0.2 * h) if i != 1 else (0.2, 0.75), look=(0, -0.15 if i == 1 else 0), mouth="laugh" if i != 1 else "flat", brow=0.7 if i == 1 else 0, t=t + i, arrow=True)
             for o in q:
                 put(o, None, None, smooth((y - 0.5) / 1.0) * 1.05)
         return {"pts": {"a": (-0.86, -0.6, 0.0), "b": (0, -0.6, 0.0), "c": (0.86, -0.6, 0.0)}, "y": y}

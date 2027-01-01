@@ -131,10 +131,10 @@ def pose(st, O, t):
             u = tt - 0.5 - 0.25 * i                             # falls in, then runs about on the pan
             q = u * (1.7 + 0.3 * i) + i * 2.1
             r = 0.34 * min(1.0, max(0.0, u - 0.2))
-            x, yy = r * S(q * 1.3), -0.02 + 0.22 * S(q * 2.1 + i)
-            z = 1.135 + (max(0.0, 0.9 - 5.0 * u * u) if u < 0.43 else 0.05 * abs(S(u * 9)))
+            x, yy = r * (1.0 if i == 1 else 0.82) * S(q * 1.3), -0.01 + 0.25 * (i - 1) + 0.02 * S(q * 2.1 + i)      # each one in its own lane: they never run into each other
+            z = 1.165 + (max(0.0, 0.9 - 5.0 * u * u) if u < 0.43 else 0.05 * abs(S(u * 9)))
             sq = 1 + 0.10 * S(t * 16 + i)
-            d.matrix_basis = T((x, yy - 0.10, z)) @ R(0.3 * S(q), 4, "Z") @ cena.Matrix.Diagonal((sq * 1.25, sq * 1.25, 1.25 / sq, 1)) if u > 0 else T((0, 0, -20))
+            d.matrix_basis = T((x, yy + 0.01, z)) @ R(0.3 * S(q), 4, "Z") @ cena.Matrix.Diagonal((sq * 1.25, sq * 1.25, 1.25 / sq, 1)) if u > 0 else T((0, 0, -20))
         puffs(O["pf1"], t, 0.0, -0.05, 1.14, 0.65, 0, 0.30, 0.55)
         O["ch"].set((-0.42, 1.06, 0.03), 0.18, armL=(0.2, 0.1), armR=(2.05 + 0.08 * S(t * 8), 0.10), look=(0.05, -0.28), mouth="smile" if y < 0 else "laugh", t=t, arrow=False)
         O["you"].set((0.90, -0.62 if y < 0 else -0.60, 0.03), -0.50, armL=(0.2, 0.1) if y < 0 else (1.7, 0.2), look=(-0.35, 0.22), mouth="o", brow=0.8, t=t, arrow=True)
