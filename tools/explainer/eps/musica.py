@@ -48,7 +48,7 @@ def build(st):
     box("k2", (1.28, 0.62, 0.32), (0.66, 0.60, 0.60), wd, 0.04)
     x = text("3:07", (1.28, 0.405, 0.71), 0.22, mat("led", (1.0, 0.30, 0.18), emit=(1.0, 0.22, 0.12), strength=2.2, clay=0))
     x.rotation_euler = (PI / 2, 0, 0)
-    O["n1"] = [copy(N[i % 4]) for i in range(8)]
+    O["n1"] = [copy(N[i % 4]) for i in range(6)]
     # ---- a record inside your head: the needle jumps back
     st.set("disco", 5.6, 4.6, (0.62, 0.44, 0.36), (0.94, 0.56, 0.42))
     vin = mat("vin", (0.07, 0.07, 0.09), 0.22)
@@ -75,7 +75,7 @@ def build(st):
     st.set("chiclete", 5.6, 4.4, (0.66, 0.62, 0.66), (0.94, 0.60, 0.66))
     O["you2"] = Boneco(M, you=True, s=1.9)
     O["gum"] = ball("gum", (0, 0, 0), 1.0, glass("gumm", (1.0, 0.46, 0.66), 0.82), 40)
-    O["n4"] = [copy(N[i % 4]) for i in range(12)]
+    O["n4"] = [copy(N[i % 4]) for i in range(9)]
     return O
 
 
@@ -87,8 +87,8 @@ def pose(st, O, t):
     if w == "cama":
         O["you"].set((0, 0.62, 0.42), 0.0, look=(0.25 * S(t * 1.7), 0.10), mouth="flat", brow=-0.6, eyes=1.1, gaze=(0.8 * S(t * 2.6), 0.4), legs=(1.45, 1.45), armL=(1.0, 0.15), armR=(1.0, 0.15), t=t)
         for i, o in enumerate(O["n1"]):
-            a = t * 1.5 + i * PI / 4
-            put(o, (1.02 * C(a) - 0.05, 0.62 + 0.50 * S(a), 2.30 + 0.06 * S(3 * a) - 0.24 * S(a)), (0, 0.25 * S(t * 5 + i), 0), 0.85 * pop(t, 0.05 * i - 0.2, 0.3))
+            a = t * 1.5 + i * PI / 3
+            put(o, (1.08 * C(a) - 0.05, 0.62 + 0.55 * S(a), 2.34 + 0.10 * (-1) ** i - 0.16 * S(a)), (0, 0.25 * S(t * 5 + i), 0), 0.85 * pop(t, 0.05 * i - 0.2, 0.3))
         return {"pts": {"l": (0, -0.2, 2.95)}}
     if w == "disco":
         a = t - T_LOOP
@@ -101,8 +101,8 @@ def pose(st, O, t):
         O["arm"].rotation_euler = (0, 0.0, 0.10 - 0.05 * go - 0.06 * jmp)
         O["arm"].location = (1.18, 0.86, 0.62 + 0.13 * jmp)
         for i, o in enumerate(O["n2"]):
-            u = ((a / 1.05) + i / 6) % 1
-            put(o, (-0.75 + 0.33 * i + 0.1 * S(6 * u + i), -0.10, 0.80 + 1.75 * u), (0, 0.3 * S(5 * u + i), 0), 0.95 * min(1.0, 5 * u, 5 * (1 - u)))
+            u = ((a / 1.05) + (0, 3, 1, 4, 2, 5)[i] / 6) % 1       # neighbours rise half a turn apart and stay clear of the arm
+            put(o, (-0.95 + 0.27 * i + 0.06 * S(6 * u + i), -0.45 + 0.14 * i, 0.80 + 1.75 * u), (0, 0.3 * S(5 * u + i), 0), 0.95 * min(1.0, 5 * u, 5 * (1 - u)))
         O["tiny"].set((1.05, -0.95, 0.37), -0.35, armL=(2.6, 0.3 + 0.2 * S(t * 9)), armR=(2.6, 0.3 + 0.2 * S(t * 9)), look=(-0.2, 0.05), mouth="o", brow=-0.8, t=t, arrow=False)
         return {"pts": {"g": (-0.70, -1.0, 0.62)}, "n": n + 1, "a": a}
     if w == "porque":
@@ -112,7 +112,7 @@ def pose(st, O, t):
         put(O["wheelring"], None, (0, th, 0))
         for i, o in enumerate(O["n3"]):
             b = -th + i * PI / 4
-            put(o, (1.02 * C(b) - 0.05, 0.10, 1.72 + 1.02 * S(b)), (0, 0.18 * S(t * 4 + i), 0), 0.80 * pop(a, 0.06 * i, 0.3))
+            put(o, (1.02 * C(b) - 0.05, -0.30, 1.72 + 1.02 * S(b)), (0, 0.18 * S(t * 4 + i), 0), 0.80 * pop(a, 0.06 * i, 0.3))
         O["run"].set((0.0, 0.10, 0.80 + 0.03), PI / 2 - 0.5 if not kn else 0.0, walk=2.2 * a if not kn else None, armL=(0.2, 0.2) if not kn else (2.5, 0.35 + 0.2 * S(t * 8)), armR=(0.2, 0.2) if not kn else (2.5, 0.35 - 0.2 * S(t * 8)), mouth="smile" if not kn else ("laugh" if (t * 2) % 1 < 0.6 else "smile"), look=(0, 0.1), t=t, arrow=False)
         return {"pts": {"c": (0, -0.5, 3.25)}, "a": a, "kn": kn}
     if w == "chiclete":
@@ -126,15 +126,14 @@ def pose(st, O, t):
         else:
             put(O["gum"], None, None, 0.0)
         for i, o in enumerate(O["n4"]):
-            c = t * 1.0 + i * PI / 6
-            r = 1.12
-            p = V((r * C(c), 0.25 + 0.40 * S(c), 2.42 + 0.55 * S(c * 2 + i) * 0.5 + 0.25 * S(c)))
+            q = b - 0.35 * (i // 3) if i % 3 == 0 else -1.0        # one in three drops out, beside him
+            c = (t - max(0.0, q)) * 1.0 + i * PI * 2 / 9
+            p = V((1.20 * C(c), 0.20 + 0.45 * S(c), 2.66 + 0.13 * (-1) ** i + 0.06 * S(c * 2 + i)))
             s = 0.85
-            if i % 3 == 0:                                      # one in three drops out
-                q = b - 0.35 * (i // 3)
-                if q > 0:
-                    p.z -= 4.0 * q * q
-                    s = 0.85 if p.z > 0.25 else 0.0
+            if q > 0:
+                p.x = lerp(p.x, 1.22 if C(c) > 0 else -1.22, smooth(q / 0.24))
+                p.z -= 4.0 * q * q
+                s = 0.85 if p.z > 0.25 else 0.0
             put(o, p, (0, 0.25 * S(t * 4 + i), 0), s * pop(a, 0.04 * i - 0.3, 0.3))
         return {"pts": {}, "a": a, "b": b, "y": y}
     return {}
