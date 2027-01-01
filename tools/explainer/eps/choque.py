@@ -110,8 +110,8 @@ def pose(st, O, t):
             t0 = 0.5 + 0.12 * i
             u = min(1.0, max(0.0, (a - t0) / 0.7))
             n += u >= 1
-            h, an = (i * 0.618) % 1, i * 2.4 + t * 0.9
-            r = 0.46 + 0.08 * S(i)
+            h, an = (i * 0.7549) % 1, i * 3.5802 + t * 0.9        # two unrelated steps: scattered, never a string of beads
+            r = lerp(0.50, 0.72, smooth((0.30 + 1.60 * h - 0.95) / 0.25)) + 0.05 * S(i)      # round the body, wider round the head
             p = V((x + r * C(an), r * S(an), 0.30 + 1.60 * h))
             q = V((x + 0.2 * S(i), 0.1 * C(i), 0.14))
             put(o, q.lerp(p, smooth(u)), (0, 0, 0), min(1.0, 3 * u))
@@ -128,8 +128,8 @@ def pose(st, O, t):
             put(o, None, None, 1.0 if zap and i <= int(z * 16) % 3 else 0.0)
         for i, o in enumerate(O["q2"]):
             u = smooth((a - 0.10 * i) / 1.6)
-            j, r = i % 6, i // 6
-            p = V((tip.x - 0.32 - 0.25 * r, -0.40 + 0.04 * r, 1.62 + (j - 2.5) * 0.105 * (1.0 if r else 0.85)))
+            dz = 0.52 * (((i * 0.7549 + 0.3) % 1) - 0.5)              # scattered over the fingertip, on its skin
+            p = V((tip.x - 0.20 - 0.72 * ((i * 0.5698) % 1), -math.sqrt(0.34 ** 2 - dz * dz) - 0.05, 1.62 + dz))
             q = p + V((-2.0, 0, 0.1 * S(i * 3)))
             go = smooth((z - 0.03 * i) / 0.22)
             pp = q.lerp(p, u).lerp(V((0.75 + 0.1 * S(i), -0.60, 1.62 + 0.2 * C(i))), go)
@@ -145,8 +145,9 @@ def pose(st, O, t):
             put(o, (0.22 + 1.22 * ((i * 0.37) % 1), -0.75 + 1.3 * ((i * 0.71) % 1), 0.35 + 2.3 * u), None, min(1.0, 6 * u, 6 * (1 - u)) * pop(a, 0.4, 0.4))
         k = smooth(b / 2.6)
         for i, o in enumerate(O["qd"]):
-            h, an = (i * 0.618) % 1, i * 2.4 + t * 0.8
-            put(o, (-0.80 + 0.42 * C(an), -0.25 + 0.42 * S(an), 0.18 + 1.35 * h), None, pop(b, 0.08 * i, 0.25))
+            h, an = (i * 0.7549) % 1, i * 3.5802 + t * 0.8
+            r = lerp(0.42, 0.50, smooth((0.18 + 1.35 * h - 0.62) / 0.2))
+            put(o, (-0.80 + r * C(an), -0.25 + r * S(an), 0.18 + 1.35 * h), None, pop(b, 0.08 * i, 0.25))
         for i, o in enumerate(O["qw"]):
             an = i * 2.4 + t * 0.8
             put(o, (0.80 + 0.42 * C(an), -0.25 + 0.42 * S(an), 0.35 + 0.22 * i), None, pop(b, 0.4 * i, 0.25))

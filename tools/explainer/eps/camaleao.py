@@ -21,7 +21,7 @@ def mix(a, b, u):
 class Cam:
     """A chameleon on a branch along x, about 2 units long, looking to -x; it can change its colour."""
 
-    def __init__(self, M, n):
+    def __init__(self, M, n, ty=-0.25):
         self.root = empty("cam" + n)
         sk, st = tint("cs" + n), tint("ct" + n)
         self.skin, self.stripe, self.lids = [], [], []
@@ -56,10 +56,10 @@ class Cam:
             for s in (-1, 1):
                 A(tube("lg", bez([(x, s * 0.17, 0.34), (x + 0.17 * k, s * 0.30, 0.22), (x + 0.03 * k, s * 0.19, 0.03)], 14), 0.062, sk, taper=[1.15 - 0.35 * i / 14 for i in range(15)]), self.skin)
                 A(blob("ft", (x + 0.03 * k, s * 0.145, 0.0), (0.075, 0.075, 0.115), sk, 18), self.skin)
-        P = [(0.55, 0, 0.42), (0.80, 0, 0.30), (0.98, 0, 0.06)]
-        for k in range(30):
+        P = [(0.55, 0, 0.42), (0.80, 0.30 * ty, 0.32), (0.98, 0.95 * ty, 0.08)]
+        for k in range(30):                                    # the curl hangs beside the branch, never through it
             a, r = -0.2 - k * 0.36, 0.30 * (1 - k / 34)
-            P.append((0.78 + r * math.cos(a) - 0.02, 0, -0.26 + r * math.sin(a)))
+            P.append((0.78 + r * math.cos(a) - 0.02, ty, (-0.34 if ty else -0.26) + r * math.sin(a)))
         A(tube("tl", bez(P, 90), 0.135, sk, taper=[max(0.16, 1 - 0.011 * k) for k in range(91)]), self.skin)
 
     def set(self, p, s=1.0, flip=False, col=GREEN, col2=None, t=0.0, puff=0.0, eye=(0.0, 0.0)):
@@ -116,7 +116,7 @@ def build(st):
     O["rin"] = [tube("ri", [(0, 0, 0), (1, 0, 0)], 0.030, mat("white2", (1.0, 0.98, 0.9), 0.4, emit=(1, 1, 0.95), strength=1.4)) for _ in range(3)]
     rt = tint("rout", 1.2)
     O["rout"] = [tube("ro", [(0, 0, 0), (1, 0, 0)], 0.040, rt) for _ in range(3)]
-    O["mini"] = Cam(M, "m")
+    O["mini"] = Cam(M, "m", 0.0)
     tube("log", [(-0.42, -1.25, 0.085), (0.30, -1.25, 0.095), (1.00, -1.25, 0.08)], 0.075, mat("bark", (0.46, 0.29, 0.18), 0.8))
     # ---- two males, one branch
     st.set("duelo", 5.8, 4.6, (0.52, 0.44, 0.34), (0.40, 0.62, 0.72))
