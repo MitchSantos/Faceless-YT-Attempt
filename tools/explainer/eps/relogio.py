@@ -20,7 +20,7 @@ def nums(c, r, back, m):
     """12, 3, 6 and 9 on a clock's face; on a backwards clock the 3 is on the left."""
     s = -1 if back else 1
     for w, x, y in (("12", 0, 0.52), ("3", 0.54 * s, 0), ("6", 0, -0.54), ("9", -0.54 * s, 0)):
-        o = text(w, (x * r, y * r, 0.058), r * 0.30, m)
+        o = text(w, (x * r, y * r, 0.058), r * 0.30, m, (0, 0, 0))          # flat on the face, not standing on it
         o.parent = c.root
     return c
 

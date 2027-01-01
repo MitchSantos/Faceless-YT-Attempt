@@ -138,7 +138,7 @@ def pose(st, O, t):
             put(o, ((-1.5, 1.4, -0.7, 1.9, -2.0, 0.5, 1.1)[i], (1.6, 2.4, 3.2)[i % 3], z), None, 0.95)
         for i, o in enumerate(O["line"]):
             z = (tr * 1.6 + i * 0.77) % 6.5 - 1.5
-            put(o, (-1.35 + 0.18 * i, -0.4 + 0.12 * (i % 5), z), None, (1, 1, 1.4) if sp > 0.5 else 0.0)
+            put(o, ((1 if i % 2 else -1) * (0.50 + 0.125 * (i // 2)), -0.4 + 0.12 * (i % 5), z), None, (1, 1, 1.4) if sp > 0.5 else 0.0)
         return {"pts": {"y": (0.0, -0.5, 3.0)}, "v": 200 * smooth(a / 3.4) if p < 0 else lerp(200, 20, smooth(p / 0.9)), "p": p}
     if w == "chao":
         a = t - T_LAND

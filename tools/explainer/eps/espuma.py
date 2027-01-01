@@ -91,7 +91,7 @@ def build(st):
     b1 = ball("dd", (0, 0, 0), 1.0, O["dm"], 24)
     O["dd"] = [copy(b1) for _ in range(90)]
     b1.location = (0, 0, -60)
-    O["drop"] = lathe("drp", [(0.0, -0.42), (0.20, -0.38), (0.37, -0.20), (0.42, 0.02), (0.34, 0.24), (0.16, 0.52), (0.0, 0.82)], pk, seg=40)
+    O["drop"] = lathe("drp", [(0.46 * math.sin(a) * math.sin(a / 2) ** 1.5, 0.20 + 0.62 * math.cos(a)) for a in [PI - PI * k / 30 for k in range(31)]], pk, seg=48)
     # ---- what would you make of it?
     st.set("voce", 5.6, 4.4, (0.62, 0.80, 0.82), (0.96, 0.62, 0.66))
     O["y2"] = Boneco(M, you=True, s=2.0)

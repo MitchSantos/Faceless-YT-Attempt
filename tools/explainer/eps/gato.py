@@ -114,7 +114,7 @@ class Cat:
             short = 1 - 0.42 * max(0.0, v) - 0.35 * fold
             g.matrix_basis = self.F[j] @ T((0, q * 0.115, -0.10)) @ R(-swing, 4, "Y") @ R(q * 0.10, 4, "X") @ R(PI / 2, 4, "Z") @ cena.Matrix.Diagonal((1, 1, short, 1))
         b0 = self.F[1]
-        pts = [b0 @ V((-0.02 - lerp(0.62, 0.20, tup) * w_ ** lerp(1.0, 0.7, tup), 0.16 * math.sin(2.6 * w_ + 3.2 * t + tail) * w_, 0.05 + lerp(0.30 + 0.25 * math.cos(tail), 0.52, tup) * w_ ** 1.5)) for w_ in [k_ / 23 for k_ in range(24)]]
+        pts = [b0 @ V((0.07 - lerp(0.62, 0.20, tup) * w_ ** lerp(1.0, 0.7, tup), 0.16 * math.sin(2.6 * w_ + 3.2 * t + tail) * w_, 0.05 + lerp(0.30 + 0.25 * math.cos(tail), 0.52, tup) * w_ ** 1.5)) for w_ in [k_ / 23 for k_ in range(24)]]
         if tw:                                                  # the tail whirls the other way
             pts = [b0 @ (R(tw, 4, "X") @ V((-0.02 - 0.55 * w_, 0, 0.05 + 0.50 * w_ ** 1.3))) for w_ in [k_ / 23 for k_ in range(24)]]
         retube(self.tail, pts)
