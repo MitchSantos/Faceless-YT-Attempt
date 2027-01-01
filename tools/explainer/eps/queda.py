@@ -76,8 +76,8 @@ def build(st):
             for j in range(8):
                 fs.append((i * 9 + j, (i + 1) * 9 + j, (i + 1) * 9 + j + 1, i * 9 + j + 1))
         g.append(mesh("pa", vs, fs, cs[k % 2]))
-    g += [tube("pl", [(1.25 * math.cos(2 * PI * k / n), 1.25 * math.sin(2 * PI * k / n), 0.0), (0.12 * math.cos(2 * PI * k / n), 0.05 * math.sin(2 * PI * k / n), -1.28)], 0.008, M["white"]) for k in range(n)]
     O["par"] = join("par", g)
+    O["cord"] = [tube("pl", [(0, 0, 0), (0, 0, 1)], 0.009, M["white"]) for k in range(n)]    # from the rim to his two hands
     O["pack"] = box("pack", (0, 0, 0), (0.30, 0.16, 0.36), M["dark"], 0.05)
     # ---- down on the pavement
     st.set("chao", 5.8, 4.6, (0.70, 0.68, 0.66), (0.94, 0.70, 0.44))
@@ -104,7 +104,7 @@ def pose(st, O, t):
         put(O["bld"], (0, 0, fall))
         O["ant"].matrix_basis = T((x, -0.45, z)) @ R(0.35 * S(t * 2) if j > 0 else 0.0, 4, "Y") @ R(PI + 0.5 * S(t * 1.1) * (j > 0), 4, "Z") @ cena.Matrix.Scale(1.45, 4)
         for i, o in enumerate(O["c0"]):
-            put(o, ((1.35, 2.2, 0.9, 1.8, 1.2)[i], 1.9, (0.4, -2.6, -5.0, -8.2, -11.0)[i] + fall), None, 0.8)
+            put(o, ((2.5, 1.3, 3.0, 1.6, 2.6)[i], 7.0, (0.9, -2.6, -5.4, -8.6, -12.0)[i] + 1.5 * fall), None, 1.35)      # far back: they come up from behind the desk, not through it
         return {"pts": {"a": (x, -1.0, z + 0.50)}, "v": 6 * v if j > 0 else 0.0, "j": j}
     if w == "ar":
         a = t - T_TOP
@@ -124,21 +124,28 @@ def pose(st, O, t):
         return {"pts": {"u": (-0.95, -0.8, 2.25), "d": (0.95, -0.8, 2.10)}, "a": a}
     if w == "ceu":
         a, p = t - T_YOU, t - T_PARA
-        op = smooth((p + 0.1) / 0.7)
+        op = smooth((p + 0.02) / 0.6)
+        up = smooth((p + 0.42) / 0.42)                          # the arms go up (around the outside of the face) before it opens
         sp = lerp(1.0, 0.13, smooth(p / 0.9))
         z0 = 1.05
         sit = op
-        Y = O["you"].set((0, 0, z0 + 0.25 * op), 0.15 * S(t * 0.9), armL=(lerp(1.6, 2.75, op), lerp(1.2, 0.25, op)), armR=(lerp(1.6, 2.75, op), lerp(1.2, 0.25, op)), legs=(0.25 + 0.2 * S(t * 7) * (1 - op), 0.25 - 0.2 * S(t * 7) * (1 - op)), mouth="o" if p < 0.3 else "smile", eyes=1.2 if p < 0.3 else 1.0, brow=1.0 if p < 0.3 else 0.2, lean=0.25 * (1 - op), t=t, arrow=False)
+        Y = O["you"].set((0, 0, z0 + 0.25 * op), 0.15 * S(t * 0.9), armL=(lerp(1.6, 2.75, up), lerp(1.2, 0.30, up) + 0.55 * S(PI * up)), armR=(lerp(1.6, 2.75, up), lerp(1.2, 0.30, up) + 0.55 * S(PI * up)), legs=(0.25 + 0.2 * S(t * 7) * (1 - op), 0.25 - 0.2 * S(t * 7) * (1 - op)), mouth="o" if p < 0.3 else "smile", eyes=1.2 if p < 0.3 else 1.0, brow=1.0 if p < 0.3 else 0.2, lean=0.25 * (1 - op), t=t, arrow=False)
         O["pack"].matrix_basis = Y.M @ Y.B @ T((0, 0.22, 0.44))
         show(O["pack"], True)
-        put(O["par"], (0, 0.05, z0 + 0.25 + 2.30), (0.04 * S(t * 2), 0.05 * S(t * 1.6), 0), (op, op, lerp(0.3, 1.0, op)) if op > 0.02 else 0.0)
+        put(O["par"], (0, 0.05, z0 + 0.25 + 2.30), (0.04 * S(t * 2), 0.05 * S(t * 1.6), 0), (lerp(0.38, 1.0, op), lerp(0.38, 1.0, op), lerp(0.3, 1.0, op)) if op > 0.02 else 0.0)
+        cena.bpy.context.view_layer.update()
+        for k, o in enumerate(O["cord"]):
+            an = 2 * PI * (k + 0.5) / 12
+            hand = Y.hand(1 if C(an) > 0 else 0).translation
+            retube(o, [tuple(O["par"].matrix_basis @ V((1.245 * C(an), 1.245 * S(an), 0.0))), (hand.x, hand.y, hand.z + 0.02)])
+            show(o, op > 0.02)
         tr = 7.5 * min(a, T_PARA - T_YOU) + (7.5 * 0.13 * max(0.0, p) + 7.5 * 0.35 * (1 - math.exp(-3 * max(0.0, p))))
         for i, o in enumerate(O["cl"]):
-            z = (tr * (0.55 + 0.06 * (i % 3)) + i * 1.9) % 9.5 - 3.0
-            put(o, ((-1.5, 1.4, -0.7, 1.9, -2.0, 0.5, 1.1)[i], (1.6, 2.4, 3.2)[i % 3], z), None, 0.95)
+            z = (tr * 0.85 + i * 1.9) % 13.3 - 1.9
+            put(o, ((-2.6, 2.3, -1.2, 3.0, -3.1, 1.2, 2.0)[i], 7.0, z), None, 1.55)
         for i, o in enumerate(O["line"]):
             z = (tr * 1.6 + i * 0.77) % 6.5 - 1.5
-            put(o, ((1 if i % 2 else -1) * (0.50 + 0.125 * (i // 2)), -0.4 + 0.12 * (i % 5), z), None, (1, 1, 1.4) if sp > 0.5 else 0.0)
+            put(o, ((1 if i % 2 else -1) * (0.50 + 0.125 * (i // 2)), -0.4 + 0.12 * (i % 5), z), None, (1, 1, 1.4 * (1 - smooth((p + 0.34) / 0.30))) if p < -0.05 else 0.0)
         return {"pts": {"y": (0.0, -0.5, 3.0)}, "v": 200 * smooth(a / 3.4) if p < 0 else lerp(200, 20, smooth(p / 0.9)), "p": p}
     if w == "chao":
         a = t - T_LAND
