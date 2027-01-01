@@ -7284,7 +7284,7 @@ def _bone_mesh(W, n, L, r, mat):
     return _merge(W, n, q)
 
 
-def p_bonefield(m, rng, W, kit, n, men=((-0.62, 0.0), (0.62, 0.05), (0.0, 0.75)), extra=0, w=3.4, d=2.6, y0=0.4):
+def p_bonefield(m, rng, W, kit, n, men=((-0.62, 0.0), (0.62, 0.05), (0.0, 0.75)), extra=0, w=3.4, d=2.6, y0=0.4, clear=(), cr=0.44):
     """Dry clay bones lying about. bonefield_pose(u) sends every bone to its own place: at u = 1 they stand there as whole (smiling) skeletons."""
     iv, dk = W.M("boneclay", (0.86, 0.80, 0.66), rough=0.75), W.M("bonedark", (0.20, 0.15, 0.13))
     base = {k: _bone_mesh(W, f"{n}_b{k}", *v, iv) for k, v in dict(leg=(0.205, 0.024), arm=(0.165, 0.019), back=(0.30, 0.026), rib=(0.21, 0.017), hip=(0.17, 0.024)).items()}
@@ -7295,12 +7295,21 @@ def p_bonefield(m, rng, W, kit, n, men=((-0.62, 0.0), (0.62, 0.05), (0.0, 0.75))
     plan += [("arm", (sx * 0.165, 0, z), (0, -sx * 0.10, 0)) for sx in (-1, 1) for z in (0.790, 0.590)] + [("head", (0, -0.01, 1.045), (0, 0, 0))]
     o = []
 
+    def away(x, y):
+        """Bones keep clear of the places where somebody stands."""
+        for _ in range(6):
+            for cx, cy in clear:
+                f = math.hypot(x - cx, y - cy)
+                if f < cr:
+                    x, y = (cx + (x - cx) * cr / f, cy + (y - cy) * cr / f) if f > 1e-3 else (cx + cr, cy)
+        return x, y
+
     def lie():
-        return Matrix.Translation((rng.uniform(-w / 2, w / 2), y0 + rng.uniform(-d / 2, d / 2), 0.030)) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Rotation(X, 4, "Y")
+        return Matrix.Translation((*away(rng.uniform(-w / 2, w / 2), y0 + rng.uniform(-d / 2, d / 2)), 0.030)) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Rotation(X, 4, "Y")
     for j, (mx, my) in enumerate(men):
         for i, (k, p, r) in enumerate(plan):
             q = _again(head if k == "head" else base[k], f"{n}_bn{j}_{i}")
-            A = lie() if k != "head" else Matrix.Translation((mx * 0.75 + rng.uniform(-0.25, 0.25), y0 + rng.uniform(-0.7, 0.2), 0.115)) @ Matrix.Rotation(rng.uniform(-0.6, 0.6), 4, "Z") @ Matrix.Rotation(rng.uniform(-0.5, 0.5), 4, "Y")
+            A = lie() if k != "head" else Matrix.Translation((*away(mx * 0.75 + rng.uniform(-0.25, 0.25), y0 + rng.uniform(-0.7, 0.2)), 0.115)) @ Matrix.Rotation(rng.uniform(-0.6, 0.6), 4, "Z") @ Matrix.Rotation(rng.uniform(-0.5, 0.5), 4, "Y")
             B = Matrix.Translation((mx, my, 0)) @ Matrix.Translation(p) @ Euler(r).to_matrix().to_4x4()
             q["A"], q["B"], q["ph"] = [c for row in A for c in row], [c for row in B for c in row], (0.10 * j + 0.9 * i / len(plan)) / (0.10 * len(men) + 0.9)
             o.append(q)

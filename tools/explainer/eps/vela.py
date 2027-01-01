@@ -76,7 +76,7 @@ def build(st):
     O["f2"] = flame(M, "f2", 0.21)
     b1, b2, b3 = mat("oxy", (0.92, 0.26, 0.22), 0.4), mat("hyd", (0.96, 0.96, 0.94), 0.4), mat("car", (0.16, 0.17, 0.20), 0.5)
     O["h2o"], O["co2"] = [], []
-    for _ in range(7):
+    for _ in range(6):
         O["h2o"].append(join("h2o", [ball("o", (0, 0, 0), 0.095, b1, 20), ball("h", (-0.085, 0, -0.065), 0.058, b2, 16), ball("h", (0.085, 0, -0.065), 0.058, b2, 16)]))
         O["co2"].append(join("co2", [ball("c", (0, 0, 0), 0.085, b3, 20), ball("o", (-0.135, 0, 0), 0.085, b1, 20), ball("o", (0.135, 0, 0), 0.085, b1, 20)]))
     # ---- on the balance
@@ -144,11 +144,11 @@ def pose(st, O, t):
     if w == "saida":
         a = t - T_OUT
         flick(O["f2"], (0, 0, 0.88), t)
-        for L, x0, d in ((O["h2o"], -0.52, 0.0), (O["co2"], 0.52, 0.07)):
+        for L, x0, d in ((O["h2o"], -0.52, 0.0), (O["co2"], 0.52, 1 / 12)):
             for i, o in enumerate(L):
-                c = (t * 0.26 + i / 7 + d) % 1
-                x = lerp(0.0, x0, smooth(c / 0.35)) + 0.16 * S(i * 2.7 + c * 3)
-                put(o, (x, -0.25, 1.36 + 1.42 * c), (0, 0.6 * S(i * 1.7 + t), 0), pop(a, 0.4 + (1.4 if L is O["co2"] else 0), 0.3) * min(1.0, c * 7) * min(1.0, (1 - c) * 7) * 0.92)
+                c = (t * 0.26 + i / 6 + d) % 1
+                x = lerp(0.0, x0, smooth(c / 0.35)) + (0.17 if i % 2 else -0.17) * smooth(c / 0.35)      # two columns, one in front of the other: they never run into each other
+                put(o, (x, -0.35 if i % 2 else -0.15, 1.36 + 1.42 * c), (0, 0.45 * S(i * 1.7 + t), 0), pop(a, 0.4 + (1.4 if L is O["co2"] else 0), 0.3) * min(1.0, c * 7) * min(1.0, (1 - c) * 7) * 0.92)
         return {"pts": {"a": (-0.72, -0.6, 1.16), "b": (0.74, -0.6, 1.16)}, "a": a}
     if w == "balanca":
         a = t - T_SCALE
