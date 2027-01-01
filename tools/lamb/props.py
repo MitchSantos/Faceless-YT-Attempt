@@ -856,8 +856,9 @@ def p_canopy(m, rng, W, kit, n, w=1.9, d=1.0, h=1.72):
 
 def p_wreath(m, rng, W, kit, n, r=0.178):
     """A ring of leaves and flowers, worn on the head."""
-    at = lambda i: (r * math.cos(2 * math.pi * i / 16), r * math.sin(2 * math.pi * i / 16), 0)  # noqa: E731
-    o = [_balls(W, n + "_" + k, [(at(i), (0.030, 0.030, 0.024), None) for i in q], m[k]) for k, q in (("leaf", range(1, 16, 2)), ("petal2", range(0, 16, 4)), ("petal", range(2, 16, 4)))]
+    c = 4 * math.ceil(4 * r / 0.178 - 1e-6)                           # 16 on a head, more on the big ones
+    at = lambda i: (r * math.cos(2 * math.pi * i / c), r * math.sin(2 * math.pi * i / c), 0)  # noqa: E731
+    o = [_balls(W, n + "_" + k, [(at(i), (0.030, 0.030, 0.024), None) for i in q], m[k]) for k, q in (("leaf", range(1, c, 2)), ("petal2", range(0, c, 4)), ("petal", range(2, c, 4)))]
     return o
 
 

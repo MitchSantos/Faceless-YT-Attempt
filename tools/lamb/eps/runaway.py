@@ -95,7 +95,7 @@ EP = dict(
         *place("b8-0.10", "house", "one", things=("ltr",)), *house("b8-0.10", 0.0), *who("b8-0.10", "one", -0.10, -0.55, PI - 0.25, armR=(-0.9, 0.05)), *held("b8-0.10", "ltr", "one.R", 0.0, -0.05, 0.03, 1.3), ("b8+0.9", "one", dict(armL=(-1.9, 0.05)), 0.25), *[(f"b8+{1.2 + 0.24 * i:.2f}", "one", dict(armL=(-1.65 if i % 2 else -1.9, 0.05)), 0.11) for i in range(5)], ("m:door-0.1", "one", dict(armL="down"), 0.3), ("m:door+0.1", "hf", dict(ry=0.75), 1.0),
         *place("m:kept-0.12", "road", things=("opn", "gl")), *road("m:kept-0.12"), *thing("m:kept-0.12", "opn", 0.0, -0.10, 0.0, 2.1, 0.74), *thing("m:kept-0.12", "gl", 0.0, -0.35, 0.0, 0.0, 0.85), ("m:read-0.2", "gl", dict(s=1.0), 0.5),
         # who needs a letter like that from you?
-        *place("b9-0.10", "road", "pip", things=("ltr",)), *road("b9-0.10"), *thing("b9-0.10", "ltr", -0.50, -0.42, 0.35, 1.9, 0.08), *pip("b9-0.10", 0.10, -0.30, -0.7, s=0.75), ("m:from-0.4", "pip", dict(face=0.0), 0.3), *nod("m:from+0.2", "pip", 3),
+        *place("b9-0.10", "road", "pip", things=("ltr",)), *road("b9-0.10"), *thing("b9-0.10", "ltr", -0.50, -0.42, 0.35, 1.9, 0.064), *pip("b9-0.10", 0.10, -0.30, -0.7, s=0.75), ("m:from-0.4", "pip", dict(face=0.0), 0.3), *nod("m:from+0.2", "pip", 3),
     ],
     shots=[
         ("b1-0.10", (0.0, 0.0, 0.98), -90, 5, 4.2, 45, 0.06),
