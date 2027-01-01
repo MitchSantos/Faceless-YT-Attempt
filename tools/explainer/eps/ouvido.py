@@ -45,20 +45,31 @@ def build(st):
     O["tube"] = tube("tb", [(0.42, 0.33, 1.74 - 0.05 * k) for k in range(25)], 0.09, pk)
     O["bore"] = tube("tbi", [(0.42, 0.33, 1.74 - 0.05 * k) for k in range(25)], 0.05, hol)
     O["thr"] = merge("tr", [tube("t0", [(1.22, 0.40, 1.15), (1.22, 0.40, 0.12)], 0.30, pk), tube("t1", [(1.22, 0.26, 1.165), (1.22, 0.26, 0.12)], 0.20, hol)])
-    O["drum"] = lathe("dr", [(0.0, 0.0), (0.12, 0.006), (0.22, 0.004), (0.27, 0.0), (0.27, 0.03), (0.0, 0.03)], mat("drm", (0.99, 0.88, 0.70), 0.35), seg=36)
-    O["bul"] = blob("bu", (0, 0, 0), (0.24, 0.24, 0.24), mat("drm", (0.99, 0.88, 0.70), 0.35), 30)
+    O["mem"] = tube("mem", [(-0.42, 0.085, 1.68 + 0.54 * k / 16) for k in range(17)], 0.034, mat("drm", (0.99, 0.88, 0.70), 0.35), res=8)
     am, ao = mat("airin", (0.98, 0.76, 0.24), 0.4), mat("airout", (0.42, 0.78, 0.92), 0.4)
-    O["ai"] = [ball("ai", (0, 0, 0), 0.058, am, 14) for _ in range(20)]
-    O["ao"] = [ball("ao", (0, 0, 0), 0.058, ao, 14) for _ in range(16)]
+    O["ai"] = [ball("ai", (0, 0, 0), 0.048, am, 14) for _ in range(20)]
+    O["ao"] = [ball("ao", (0, 0, 0), 0.046, ao, 14) for _ in range(16)]
     O["ln"] = [prism("ln", [(0.0, 0.035), (0.30, 0.012), (0.30, -0.012), (0.0, -0.035)], 0.05, mat("popm", (0.98, 0.78, 0.22), 0.4), (0, 0, 0), 0.006) for _ in range(9)]
     return O
 
 
-def walkers(i, t, cx, cz, rx, rz):
-    """A place for a restless ball of air inside an oval."""
-    a = 2.39 * i + 1.3 * math.sin(t * (1.3 + 0.13 * i) + i)
-    r = 0.30 + 0.62 * abs(math.sin(t * (1.9 + 0.17 * (i % 5)) + 1.7 * i))
-    return (cx + rx * r * math.cos(a), 0.20 - 0.02 * (i % 3), cz + rz * r * math.sin(a))
+def sway(x, z, t, k=1.0):
+    """One slow current for all the balls, so neighbours move together and never run into each other."""
+    return x + 0.035 * k * math.sin(3.1 * t + 2.2 * z) + 0.016 * k * math.sin(7.3 * t + 3 * x), 0.19, z + 0.030 * k * math.sin(3.7 * t + 2.4 * x + 1) + 0.014 * k * math.sin(8.1 * t + 3 * z)
+
+
+def inside(i, t, cx, cz, rx, rz):
+    """A place for a ball of air in the round room: a sunflower that turns to and fro."""
+    j = (i * 7) % 20
+    r, a = 0.90 * math.sqrt((j + 0.5) / 20), 2.39996 * j + 0.9 * math.sin(0.8 * t)
+    return sway(cx + rx * r * math.cos(a), cz + rz * r * math.sin(a), t)
+
+
+def outside(i, t, cx, cz, rx, rz):
+    """A place for a ball of air in the ear canal."""
+    j = (i * 5) % 16
+    c, q = j // 3, j % 3
+    return sway(cx + rx * (-0.86 + 0.30 * c + 0.15 * (q % 2)), cz + rz * (-0.52 + 0.52 * q), t, 0.8)
 
 
 def pose(st, O, t):
@@ -102,12 +113,11 @@ def pose(st, O, t):
             b = -0.85 * smooth(dn / 1.6)
             if dn > 2.8:
                 b *= max(0.0, 1 - (dn - 2.8) / 0.12)
-        D = V((-0.42, 0.34, 1.95))
-        O["drum"].matrix_basis = T(D) @ R(-PI / 2, 4, "Y")
-        put(O["bul"], tuple(D), None, (max(0.02, abs(b)) * 0.85, 0.9, 0.95))
-        O["bul"].location.x = D.x - 0.012 * (1 if b > 0 else -1)
-        O["bul"].scale.x = max(0.02, abs(b)) * 0.95
-        show(O["drum"], abs(b) < 0.12)
+        D = V((-0.42, 0.085, 1.95))
+
+        def skin(z):                                              # where the drum stands at height z: a thin skin that bows out or in
+            return D.x - 0.25 * b * max(0.0, 1 - ((z - D.z) / 0.27) ** 2)
+        retube(O["mem"], [(skin(D.z - 0.27 + 0.54 * k / 16), D.y, D.z - 0.27 + 0.54 * k / 16) for k in range(17)], [1.0 - 0.22 * abs(b)] * 17)
         # the tube: shut (thin) and open (wide)
         op = 0.0
         if sw > 0 and dn < 0:
@@ -121,12 +131,14 @@ def pose(st, O, t):
         # air outside: many balls down here, few up there
         few = smooth(a / 2.4) if dn < 0 else 1 - smooth(dn / 1.6)
         for i, o in enumerate(O["ao"]):
-            p = walkers(i, t, -1.02, 1.95, 0.42, 0.17)
-            put(o, p, None, 1.0 if i < 5 else max(0.0, 1 - few * 1.6 + 0.04 * i * (1 - few)) if few < 0.98 else 0.0)
+            p = outside(i, t, -1.02, 1.95, 0.46, 0.20)
+            p = (min(p[0], skin(p[2]) - 0.085), 0.07, p[2])
+            put(o, p, None, 1.0 if i < 5 else min(1.0, max(0.0, 1 - few * 1.6 + 0.04 * i * (1 - few))) if few < 0.98 else 0.0)
         # air inside: it stays, until the tube opens
         for i, o in enumerate(O["ai"]):
             c = (0.12, 1.98)
-            p = V(walkers(i + 3, t, c[0] - 0.10 * max(0.0, b), c[1], 0.36, 0.30))
+            p = V(inside(i, t, c[0] - 0.10 * max(0.0, b), c[1], 0.44, 0.36))
+            p.x, p.y = max(p.x, skin(p.z) + 0.095), 0.10
             k = 1.0
             if i >= 7:                                            # the ones that leave
                 if dn < 0:

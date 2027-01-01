@@ -78,7 +78,7 @@ def orbit(t, r, sp, ph, tilt, h):
     """A place on a wobbly circle round the lamp, and the way it flies."""
     def p(u):
         a = sp * u + ph
-        rr = r * (1 + 0.16 * math.sin(2.3 * u + ph))
+        rr = r * (1 + 0.10 * math.sin(2.3 * u + ph))
         return V((rr * math.cos(a), rr * 0.75 * math.sin(a), h + tilt * math.sin(a + 0.7) + 0.10 * math.sin(5 * u + ph)))
     return p(t), p(t + 0.02) - p(t)
 
@@ -98,7 +98,7 @@ def pose(st, O, t):
             n = next(q for q in g.node_tree.nodes if q.type == "BSDF_PRINCIPLED")
             n.inputs["Emission Strength"].default_value = 5.0 * lit
         for i, m in enumerate(O["mo"] + O["mb"]):
-            P, d = orbit(tt, 0.62 + 0.07 * i, 4.2 - 0.35 * i, 1.7 * i, 0.22, 0.02 * i)
+            P, d = orbit(tt, (0.64, 0.92, 0.70, 0.98, 0.60, 0.86)[i], 3.4, PI / 3 * i + 0.16 * S(1.1 * tt + 2 * i), (0.22, -0.16, 0.20, -0.20, 0.16, -0.22)[i], 0.02 * i)          # one speed for all: nobody flies through another
             P = P + L
             up = P - L
             if off:                                               # the lamp is out: away they go
@@ -162,7 +162,7 @@ def pose(st, O, t):
         O["m3"].set(T((x, -0.28 if land else 0, z)) @ orient(fw, up), 1.05, t * (1.0 if not land else 0.4), still=land and S(t * 9) < 0.4)
         for i, o in enumerate(O["star"]):
             an = t * 4 + 2 * PI * i / 5
-            put(o, (x + 0.36 * C(an), -0.28 + 0.20 * S(an), z + 0.42), (0, 0, 0), 1.0 if land else 0.0)
+            put(o, (x + 0.44 * C(an), -0.28 + 0.24 * S(an), z + 0.44 + 0.13 * S(an)), (0, 0, 0), 0.9 if land else 0.0)
         return {"pts": {"u": (0.15, -0.6, 1.20)}, "a": a, "k": k}
     return {}
 
