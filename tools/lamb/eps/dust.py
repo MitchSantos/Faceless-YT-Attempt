@@ -108,7 +108,7 @@ EP = dict(
         # they read it to the king
         *place("b4-0.10", "hallS", "jos", "scr", things=("crownJ", "scrl")), *sits("b4-0.10"), *who("b4-0.10", "scr", -0.62, -0.05, PI - 0.55, arms=(-1.05, -0.15)), *scroll("b4-0.10", "scr"), *nod("m:read+0.0", "scr", 5, 0.08, 0.2), ("m:read+0.4", "jos", dict(lean=-0.10), 0.5),
         # the king tore his clothes
-        *place("b5-0.10", "hallS", "jos", things=("crownJ", "tearR")), *hall("b5-0.10", False), *jos("b5-0.10", 0.0, 0.0, 0.0, arms=(-1.75, -0.42), sad=0.8), ("m:tore+0.15", "jos", dict(arms=(-1.5, 0.7), sad=1.0), 0.16), *thing("m:tore+0.18", "tearR", 0.0, 0.0, 0.0, 1.0, 0.0, hold="jos.robe"),
+        *place("b5-0.10", "hallS", "jos", things=("crownJ", "tearR")), *hall("b5-0.10", False), *jos("b5-0.10", 0.0, 0.0, 0.0, arms=(-1.75, -0.42), sad=0.8), *thing("b5-0.10", "tearR", 0.0, 0.0, 0.0, 1.0, 0.0, hold="jos.robe"), ("b5-0.10", "tearR", dict(vis=0.0), 0.04), ("m:tore+0.47", "jos", dict(arms=(-1.5, 0.7), sad=1.0), 0.16), ("m:tore+0.52", "tearR", dict(vis=1.0), 0.04),
         *place("m:cried-0.12", "hallS", "jos", things=("crownJ", "tearR", "tL", "tR")), *hall("m:cried-0.12", False), *jos("m:cried-0.12", 0.0, 0.0, 0.0, arms=(-0.8, -0.1), sad=1.0, head=(0.18, 0, 0)), *thing("m:cried-0.12", "tearR", 0.0, 0.0, 0.0, 1.0, 0.0, hold="jos.robe"),
         *place("m:because-0.12", "hallS", "jos", "scr", things=("crownJ", "tearR", "scrl")), *hall("m:because-0.12", False), *jos("m:because-0.12", 0.40, 0.0, -0.45, arms=(-0.8, 0.2), sad=0.9), *thing("m:because-0.12", "tearR", 0.0, 0.0, 0.0, 1.0, 0.0, hold="jos.robe"), *who("m:because-0.12", "scr", -0.46, 0.05, 0.45, arms=(-1.05, -0.15), sad=0.5), *scroll("m:because-0.12", "scr"), ("m:because+0.1", "jos", dict(armR=(-1.5, 0.1)), 0.35), *shake("m:nobody+0.0", "jos", 5, 0.24, 0.15),
         # and God said, I heard you
@@ -142,7 +142,7 @@ EP = dict(
         ("b9-0.10", (0.0, 0.2, 0.96), -90, 7, 4.8, 45, 0.06),
         (None, (0.06, -0.1, 0.36), -90, 8, 3.6, 45, 0.08),
     ],
-    sfx=[("m:found+0.0", "ding.wav", 0.05), ("m:gods-0.55", "puff.wav", 0.07), ("m:gods+0.3", "sparkle.wav", 0.07), ("m:tore+0.15", "zip-up.wav", 0.06), ("m:heart+0.0", "crowd_shout.wav", 0.05)],
+    sfx=[("m:found+0.0", "ding.wav", 0.05), ("m:gods-0.55", "puff.wav", 0.07), ("m:gods+0.3", "sparkle.wav", 0.07), ("m:tore+0.47", "zip-up.wav", 0.06), ("m:heart+0.0", "crowd_shout.wav", 0.05)],
 )
 
 if __name__ == "__main__":
