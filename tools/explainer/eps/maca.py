@@ -123,7 +123,7 @@ def pose(st, O, t):
     if w == "celula":
         a, b, c, d = t - T_IN, t - T_CUT, t - T_AIR, t - T_MIX
         kx = 0.12
-        ky = lerp(4.6, 0.55, smooth((b + 0.2) / 0.75)) + 6.5 * smooth((b - 1.2) / 0.6)
+        ky = lerp(6.8, 1.76, smooth((b + 0.2) / 0.75)) + 5.2 * smooth((b - 1.2) / 0.6)     # out of the picture at first; the tip stops on the table
         put(O["kn"], (kx - 0.02, -0.42, ky), (0, 0.0, 0), 1.0)
         op = smooth((b - 0.25) / 0.5)
         for (o, h), (q, h2), (p, hp, cc), (e, he, _) in zip(O["cw"], O["ce"], O["pp"], O["en"]):
@@ -168,7 +168,7 @@ def pose(st, O, t):
         s = 0.80 * pop(d, 0.0, 0.3)
         put(O["ck2"], cl, (PI / 2, 0, 0), s)
         O["ch2"].matrix_basis = T(cl) @ R(PI / 2, 4, "X") @ R(-(0.4 + 4.2 * min(4.2, max(0.0, d))), 4, "Z") @ T((0, 0.10 * 0.8, 0.055)) @ cena.Matrix.Scale(max(1e-4, s), 4)
-        return {"pts": {"a": (-0.80, -0.6, 1.92), "b": (0.80, -0.6, 1.92)}, "d": d, "min": int(30 * k), "b": b}
+        return {"pts": {"a": (-0.80, -0.80, 0.06), "b": (0.80, -0.80, 0.06)}, "d": d, "min": int(30 * k), "b": b}
     if w == "come":
         a = t - T_ASK
         tone(O["f4"], 0.85)
