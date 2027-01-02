@@ -165,7 +165,7 @@ def pose(st, O, t):
             z = 1.08 + (1.9 + 0.5 * S(i * 1.7)) * f - 5.2 * f * f
             put(o, (v * C(an) * f * 1.5, -0.78 + 0.5 * v * S(an) * f, z), s=1.0 if 0 < f < 0.75 and z > 0.84 else 0.0)
         O["cal"].rotation_euler = (0, 0.03 * S(a * 7), 0)
-        return {"pts": {"h": (0.62, -0.9, 2.72)}, "n": 430 * smooth(a / 4.2), "a": a}
+        return {"pts": {"h": (-0.92, -0.9, 2.30)}, "n": 430 * smooth(a / 4.2), "a": a}
     if w == "fila":
         a = t - T_WHY
         for i, b in enumerate(O["row"]):
