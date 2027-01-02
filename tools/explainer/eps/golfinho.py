@@ -154,7 +154,7 @@ def pose(st, O, t):
             an = t * 3.1 + 2.39 * i
             qx = 0.44 * S(an) * C(i)                              # the sparks stay on the half that is awake
             put(o, (aw + qx, -0.32, 2.00 + 0.62 * math.sqrt(1 - (qx / 0.50) ** 2) * C(an * 0.8 + i)), None, 1.0 if max(left, right) > 0.5 and S(t * 9 + 2 * i) > -0.2 else 0.0)
-        return {"pts": {"l": (-0.62, -0.6, 1.10), "r": (0.62, -0.6, 1.10)}, "a": a, "l": l, "s": s, "left": left, "right": right}
+        return {"pts": {"l": (-0.60, -0.6, 1.47), "r": (0.60, -0.6, 1.47)}, "a": a, "l": l, "s": s, "left": left, "right": right}
     if w == "tona":
         a, b = t - T_WHY, t - T_AIR
         swell(O["wv"][0], t, 1.55, 0.0)

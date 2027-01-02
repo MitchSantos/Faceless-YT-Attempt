@@ -122,13 +122,13 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "mesa":
         a = (t - 0.7) % 3.6
-        for o, x, e in ((O["n"], -0.42, 0.10), (O["o"], 0.46, 0.60)):
+        for o, x, e in ((O["n"], -0.68, 0.10), (O["o"], 0.70, 0.60)):
             z = fall(a, 1.05, e) if a > 0 else 1.05
             if a > 3.0:                                         # back up for the next drop
                 z = 1.05 * smooth((a - 3.0) / 0.5)
             put(o, (x, -0.45, 0.05 + z), (0.0, 0.10 * S(a * 9) * math.exp(-2.5 * a) if e > 0.3 and a > 0.4 else 0.0, 0), 1.0)
         O["you"].set((0.02, 0.85, 0.03), 0.0, look=(0.3 * S(t * 2), 0.0), mouth="o", brow=0.7, armL=(0.2, 0.1), armR=(0.2, 0.1), t=t, arrow=True)
-        return {"pts": {"n": (-0.42, -0.95, 0.02), "o": (0.46, -0.95, 0.02)}, "g": t - T_GUESS}
+        return {"pts": {"n": (-0.68, -0.95, 0.02), "o": (0.70, -0.95, 0.02)}, "g": t - T_GUESS}
     if w == "dentro":
         a, d = t - T_IN, t - T_DROP
         h = 0.55
