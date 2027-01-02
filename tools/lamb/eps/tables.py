@@ -69,7 +69,7 @@ EP = dict(
     endcard_at="b9-0.1",
     push=False, hands=False, each=machinery,
     mood=[("0", "story", 0.04), ("b8-0.10", "morning", 0.04), ("b9-0.10", "story", 0.04)],
-    tags=[("m:cows+0.1", "m:doves-0.1", "cowA", "MOO!", 34, 30), ("m:sheep+0.1", "m:money-0.1", "sh1", "BAAA!", 30, 20), ("m:go-0.1", "m:try+1.6", "cowA", "MOO!", 34, 30), ("m:go+0.3", "m:try+1.6", "sh1", "BAAA!", 30, 20)],
+    tags=[("m:cows+0.1", "m:sheep-0.13", "cowA", "MOO!", 40, 400), ("m:sheep+0.1", "m:doves-0.13", "sh1", "BAAA!", 40, 165), ("m:go-0.1", "b4-0.14", "cowA", "MOO!", 38, 40), ("m:go+0.3", "b4-0.14", "sh1", "BAAA!", 36, 90)],
     clip_ok=[(n, "*") for n in THINGS + ("crt",)],
     touch=[("pet", "jon"), ("jes", "boy")],
     set=dict(road=False, hills=0, stones=0, trees=[(-3.7, 3.2, 1.0), (3.8, 3.3, 1.0)], sun=None, clouds=[(-1.6, 4.4, 4.9, 0.8), (1.7, 4.5, 5.3, 0.7)], clear=[(-2.9, 2.9, -3.0, 3.2)],
