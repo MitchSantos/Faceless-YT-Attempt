@@ -1,1 +1,1 @@
-{"script": "eps/estrada", "overlay": "eps/estrada", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_124_estrada.mp4", "rev": 2}
+{"script": "eps/estrada", "overlay": "eps/estrada", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_124_estrada_v2.mp4", "rev": 3, "only": ["724-733"], "from_run": "53270507212"}

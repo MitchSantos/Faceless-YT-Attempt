@@ -60,7 +60,7 @@ def build(st):
     O["p5"] = blob("p5", (0.25, 0.55, 0.035), (0.95, 0.34, 0.012), blue, 40)
     O["y5"] = Boneco(M, you=True, s=1.10, cap=mat("capd", (0.98, 0.92, 0.80)))
     O["ph"] = merge("ph5", [box("ph", (0, 0, 0), (0.34, 0.035, 0.58), M["dark"], 0.03), box("ps", (0, 0.020, 0), (0.29, 0.008, 0.50), mat("sd2", (0.96, 0.76, 0.46), 0.6), 0.01), box("pq", (0, 0.025, 0.12), (0.29, 0.008, 0.26), mat("ori", (0.98, 0.66, 0.42), 0.6), 0.01), blob("pw", (0, 0.030, -0.06), (0.11, 0.006, 0.035), blue, 20)])
-    O["fl"] = ball("fl", (0, 0, 0), 0.5, glass("flash", (1.0, 1.0, 0.96), 0.55), 24)
+    O["fl"] = prism("fl", [((0.20 if k % 2 == 0 else 0.055) * math.cos(PI * k / 8), (0.20 if k % 2 == 0 else 0.055) * math.sin(PI * k / 8)) for k in range(16)], 0.02, mat("flash", (1.0, 1.0, 0.92), 0.4, emit=(1.0, 0.98, 0.85), strength=2.0), (0, 0, 0), 0.004)
     return O
 
 
@@ -127,7 +127,7 @@ def pose(st, O, t):
         top = B.hand(0, (0, 0, -0.34)).translation + V((0.07, -0.02, 0.30))          # beside his head, so the picture on it can be seen
         put(O["ph"], tuple(top), (0.10, 0, PI - 0.12), 1.25 if y < 0 else 0.0)
         f = max(0.0, 1 - abs(a - 2.3) / 0.12)
-        put(O["fl"], tuple(top + V((0, 0.12, 0.1))), None, 1.4 * f)
+        put(O["fl"], tuple(top + V((0.13, -0.10, 0.25))), None, f)
         return {"pts": {"p": (0.55, 0.2, 0.42)}, "y": y}
     return {}
 
