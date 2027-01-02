@@ -118,11 +118,11 @@ def pose(st, O, t):
     S, C = math.sin, math.cos
     if w == "montanha":
         y = t - T_ASK
-        c = t if y < 0 else y + 0.6
+        c = t if y < 0 else 0.6 + 0.55 * y if y < 3.4545 else y - 0.9545      # a slow climb, so that the drop comes just before the card
         TOP, low = 0.412, 0.17
-        if y > 3.27:                                      # out of the picture on the right: the next ride comes in from the left
-            r = (y - 3.27) % 4.78
-            c, low = (1.9 * r / 2.6 if r < 2.6 else r - 0.7), 0.0
+        if y > 4.72:                                      # out of the picture on the right: the next ride comes in from the left
+            r = (y - 4.72) % 4.78
+            c, low = (1.9 * r / 2.6 if r < 2.6 else r - 0.7), 0.06 if y < 9.4 else 0.0
         if y < 0 and t >= T_GUESS:                       # hanging over the edge, thinking it over
             u = TOP + 0.012 + 0.006 * S(t * 2.6)
         elif c < 1.9:
@@ -182,7 +182,7 @@ def pose(st, O, t):
             z, kg = 0.16, 45
         O["ride"].location = (0.02, 0.0, z)
         fl = 0.0 < c < 2.0
-        O["t"].set((0, -0.02, 0.075 + (0.05 * smooth(c / 0.5) if fl else 0.0)), 0.0, sit=1.0, armL=(2.6, 0.3) if fl else (0.3, 0.2), armR=(2.6, 0.3) if fl else (0.3, 0.2), mouth="o" if fl else "flat" if 2.0 <= c < 2.8 else "smile", brow=0.8 if fl else 0.0, t=t, arrow=True, squash=0.92 if 2.0 <= c < 2.8 else 1.0)
+        O["t"].set((0, -0.02, 0.075 + (0.05 * smooth(c / 0.5) if fl else 0.0)), 0.0, sit=1.0, armL=(2.6, 0.3) if fl else (0.3, 0.2), armR=(2.6, 0.3) if fl else (0.3, 0.2), mouth="o" if fl else "flat" if 2.0 <= c < 2.8 else "smile", brow=0.8 if fl else 0.0, t=t, arrow=False, squash=0.92 if 2.0 <= c < 2.8 else 1.0)
         for i, o in enumerate(O["w2"]):
             r = random.Random(50 + i)
             put(o, (r.uniform(-1.4, 1.4), 0.9, 0.2 + 3.6 * ((r.random() + 1.1 * t) % 1)), None, 1.0 if fl else 0.0)

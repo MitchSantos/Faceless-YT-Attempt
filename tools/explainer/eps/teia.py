@@ -223,14 +223,14 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "teia":
-        if row["y"] > 0:
+        if row["y"] >= 0:
             return ("ELA FICA OU SAI?", None, GOLD, INK, 60)
-        if row["g"] > 0:
+        if row["g"] >= 0:
             return (["SAPATO ANTIADERENTE?", "ANDA NA PONTA DO PÉ?"][min(1, int(row["g"] / 1.8))], None, CREAM, INK, 50)
         return ("BZZZZ…", None, CREAM, INK) if t < 0.75 else ("GRUDOU!", None, RED, CREAM)
     if w == "fios":
         return ("ESTE É SECO", None, CREAM, INK, 64) if row["b"] < 0 else ("ESTE TEM COLA!", None, RED, CREAM, 60)
-    if row["h"] > 0:
+    if row["h"] >= 0:
         return ("PATA LAVADA…", None, CREAM, INK, 60) if row["h"] < 1.6 else ("GRUDOU MAIS!", None, RED, CREAM, 60)
     return ("PELINHOS", None, TEAL, CREAM) if row["o"] < 0 else ("+ UMA CAMADA DE ÓLEO", None, GOLD, INK, 52)
 

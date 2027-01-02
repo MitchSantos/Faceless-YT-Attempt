@@ -114,9 +114,9 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "escada":
-        if row["y"] > 0:
+        if row["y"] >= 0:
             return ("CONFESSA AÍ!", None, GOLD, INK)
-        if row["r"] > 0:
+        if row["r"] >= 0:
             return ("PISA NO MEIO", "LONGE DA LINHA AMARELA", TEAL, CREAM)
         return ("PRA LIMPAR O SAPATO?", None, CREAM, INK, 52)
     if row["a"] < 0:

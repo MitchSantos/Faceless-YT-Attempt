@@ -171,7 +171,7 @@ def counter(t, row):
     if w == "mesa":
         return ("NEM TENTANDO!", None, CREAM, INK) if row["g"] < 0 else (["FALTA DE ESPAÇO?", "NASCEU ASSIM?"][min(1, int(row["g"] / 1.8))], None, CREAM, INK, 58)
     if w == "pe":
-        if row["fp"] > 0:
+        if row["fp"] >= 0:
             return ("TORTA PRA FUGIR DO CHÃO", None, GOLD, INK, 48)
         if row["h"] < 0:
             return ("A FLOR DA BANANEIRA", None, CREAM, INK, 54)

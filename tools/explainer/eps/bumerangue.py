@@ -169,7 +169,7 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "campo":
-        if row["y"] > 0:
+        if row["y"] >= 0:
             return ("VOCÊ JÁ TENTOU?", None, GOLD, INK, 58)
         return ("VAI E VOLTA SOZINHO", None, CREAM, INK, 54) if row["g"] < 0 else (["ÍMÃ?", "VENTO?"][min(1, int(row["g"] / 1.9))], None, CREAM, INK)
     if w == "asas":

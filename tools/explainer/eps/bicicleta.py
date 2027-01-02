@@ -146,7 +146,7 @@ def pose(st, O, t):
         return {"pts": {}, "g": t - T_GUESS, "a": a, "y": y, "run": run}
     if w == "frente":
         a, b = t - T_LEAN, t - T_SO
-        so = b > 0
+        so = b >= 0
         # lean, steer into the fall, come back
         if not so:
             u = a
@@ -193,7 +193,7 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "rua":
-        if row["y"] > 0:
+        if row["y"] >= 0:
             return ("COM QUANTOS ANOS?", None, GOLD, INK, 58)
         if row["run"]:
             return ("PARADA: 0 KM/H", None, CREAM, INK, 60) if row["a"] < 1.9 else ("CAIU!", None, RED, CREAM)
