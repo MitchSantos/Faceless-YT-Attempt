@@ -1,1 +1,1 @@
-{"script": "eps/enruga", "overlay": "eps/enruga", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_65_enruga_v2.mp4", "rev": 3}
+{"script": "eps/enruga", "overlay": "eps/enruga", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_65_enruga_v3.mp4", "rev": 4, "only": ["768-769", "770-771"], "from_run": "53290612102"}

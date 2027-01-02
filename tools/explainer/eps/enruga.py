@@ -142,7 +142,7 @@ def pose(st, O, t):
     w = st.name
     S, C = math.sin, math.cos
     if w == "bacia":
-        end = t > T_END
+        end = t >= T_END - 0.02
         if not end:
             z = 1.55 if t < 0.35 else lerp(1.55, 0.42, smooth((t - 0.35) / 0.55)) if t < 2.6 else lerp(0.42, 1.62, smooth((t - 2.6) / 0.6))
             k = 0.0 if t < 2.2 else 1.0
