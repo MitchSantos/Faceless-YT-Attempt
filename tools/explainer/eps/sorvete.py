@@ -122,7 +122,7 @@ def pose(st, O, t):
             p = along(O["n1"], k / 0.62) if k < 0.62 else along(O["n3"], (k - 0.62) / 0.38)
             put(o, tuple(p + V((0, -0.05, 0))), None, (1.0 if b > 0.2 else 0.0) * (cold if fix else 1.0) * (0.8 + 0.2 * S(t * 16)))
         put(O["q"], (-0.76, -0.05, 2.20), None, (pop(b, 3.4, 0.3) * (1 if not fix else cold)) * (1 + 0.10 * S(t * 9)) if b > 0 else 0.0)
-        return {"pts": {"p": (-0.30, -0.4, 0.70), "n": (0.34, -0.4, 1.24), "f": (-0.56, -0.4, 2.50), "c": (0.24, -0.4, 2.10)}, "a": a, "b": b, "f": f, "fix": fix}
+        return {"pts": {"p": (-0.30, -0.4, 1.42), "n": (0.34, -0.4, 1.24), "f": (-0.56, -0.4, 2.50), "c": (0.24, -0.4, 2.10)}, "a": a, "b": b, "f": f, "fix": fix}
     if w == "correio":
         a = t - T_WRONG
         # the letter comes from BOCA, the postman reads it and brings the answer to TESTA

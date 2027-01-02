@@ -194,7 +194,7 @@ def counter(t, row):
     if w == "cerebro":
         if row["l"] < 0:
             return ("2 METADES", None, CREAM, INK)
-        return ("METADE DORME", "METADE TRABALHA", GOLD, INK, 60) if row["s"] < 0.6 else ("DEPOIS TROCAM", None, TEAL, CREAM, 60)
+        return ("METADE DORME", "CADA LADO CUIDA DO OLHO OPOSTO", GOLD, INK, 60) if row["s"] < 0.6 else ("DEPOIS TROCAM", "CADA LADO CUIDA DO OLHO OPOSTO", TEAL, CREAM, 60)
     if w == "tona":
         return ("PRECISA SUBIR SEMPRE", None, RED, CREAM, 52) if row["b"] < 0 else ("ELE RESPIRA AR, COMO NÓS", None, CREAM, INK, 48)
     return (f"{row['n']} DIAS ACERTANDO TUDO", "TESTE DE 2012", GOLD, INK, 48)
