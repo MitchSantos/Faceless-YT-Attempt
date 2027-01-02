@@ -128,7 +128,7 @@ def pose(st, O, t):
         O["gal"].rotation_euler = (T(V()) @ R(1.02, 4, "X") @ R(0.35 * t, 4, "Z")).to_euler()
         k = S(t * 2.4)
         O["you"].set((0, -1.45, 0.03), 0.0, armL=(0.4 + 2.2 * max(0, k), 0.25), armR=(0.4 + 0.8 * max(0, -k), 0.45), look=(0.0, 0.30 * k), mouth="o" if t < 3.6 else "smile", brow=0.8, t=t)
-        return {"pts": {"g": (0, 0.6, 4.05), "f": (0, -0.65, 0.40)}, "left": max(0, 3 - int(max(0, (t - 2.2)) / 1.1))}
+        return {"pts": {"g": (0, 0.6, 4.05), "f": (-1.05, -0.65, 1.02)}, "left": max(0, 3 - int(max(0, (t - 2.2)) / 1.1))}
     if w == "potes":
         n = 0
         for i, (o, p) in enumerate(O["sj"]):
