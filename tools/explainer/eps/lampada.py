@@ -159,7 +159,9 @@ def pose(st, O, t):
             z += 0.18 * abs(S((f - 0.62) * 7)) * math.exp(-4 * (f - 0.62))
         fw = V((1.0, -0.55, 0))
         up = R(PI * k, 4, fw.normalized()) @ V((0, 0, 1))
-        O["m3"].set(T((x, -0.28 if land else 0, z)) @ orient(fw, up), 1.05, t * (1.0 if not land else 0.4), still=land and S(t * 9) < 0.4)
+        O["m3"].set(T((x, -0.28 if land else 0, z)) @ orient(fw, up), 1.05, t)
+        wing = -0.12 - 0.30 * max(0.0, S(t * 5)) * (0.5 + 0.5 * S(t * 30)) if land else 0.25 + 0.75 * S(t * 34)
+        O["m3"].flap(lerp(wing, min(wing, max(0.0, (z - 0.36) / 0.60)), k))      # on its back the wings must stay above the glass
         for i, o in enumerate(O["star"]):
             an = t * 4 + 2 * PI * i / 5
             put(o, (x + 0.44 * C(an), -0.28 + 0.24 * S(an), z + 0.44 + 0.13 * S(an)), (0, 0, 0), 0.9 if land else 0.0)
