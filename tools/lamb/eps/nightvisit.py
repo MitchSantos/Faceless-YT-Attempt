@@ -76,7 +76,7 @@ EP = dict(
         # he waited until it was dark
         *place("0", "street", "nic", things=("lmp", "fl1")), *street("0"), *who("0", "nic", -0.70, 0.0, PI2 - 0.55, armL=(-1.25, 0.12)), *light("0", "nic.L"), ("0.5", "nic", dict(head=(0, 0, -0.7)), 0.35), ("1.3", "nic", dict(head=(0, 0, 0.5)), 0.35), ("m:went-0.1", "nic", dict(x=0.75, head=(0.05, 0, 0)), 2.6),
         # an important teacher, and maybe he didn't want anybody to see him
-        *place("b1-0.10", "street", "nic", things=("lmp", "fl1")), *street("b1-0.10"), *who("b1-0.10", "nic", 0.0, 0.0, 0.0, s=1.02, armL=(-1.25, 0.12)), *light("b1-0.10", "nic.L"), ("m:teacher-0.3", "nic", dict(proud=0.8, head=(-0.10, 0, 0)), 0.35), ("m:maybe-0.05", "nic", dict(proud=0.0, armR=(-2.35, -0.40), head=(0.05, 0, 0.5)), 0.35), ("m:maybe+1.3", "nic", dict(head=(0.05, 0, -0.5)), 0.35),
+        *place("b1-0.10", "street", "nic", things=("lmp", "fl1")), *street("b1-0.10"), *who("b1-0.10", "nic", 0.0, 0.0, 0.0, s=1.02, armL=(-1.25, 0.12)), *light("b1-0.10", "nic.L"), ("m:teacher-0.3", "nic", dict(proud=0.8, head=(-0.10, 0, 0)), 0.35), ("m:maybe-0.05", "nic", dict(proud=0.0, armR=(-2.05, -0.42), head=(0.05, 0, 0.5)), 0.35), ("m:maybe+1.3", "nic", dict(head=(0.05, 0, -0.5)), 0.35),
         # you have to be born again
         *place("b2-0.10", "room", "nic", "jes"), *room("b2-0.10"), *who("b2-0.10", "nic", -0.46, 0.10, PI2 - 0.55), *who("b2-0.10", "jes", 0.46, 0.05, -PI2 + 0.55, armR=(-0.8, 0.10)), ("m:born-0.05", "jes", dict(armR=(-1.35, 0.15), joy=0.4), 0.35),
         # what? but I'm old!

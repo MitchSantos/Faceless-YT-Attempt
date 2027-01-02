@@ -89,7 +89,7 @@ EP = dict(
         # and they danced around it
         *place("b4-0.10", "camp", things=("calf", "folk")), *camp("b4-0.10"), *thing("b4-0.10", "calf", 0.0, -0.25, 0.0, 1.05), *thing("b4-0.10", "folk", 0.0, 0.62), ("b4+0.0", "folk", dict(look=1.5), 0.2),
         # Moses came down
-        *place("b5-0.10", "mount", "mos", things=("tab1",)), *mount("b5-0.10"), *who("b5-0.10", "mos", 0.15, 1.35, 0.0, armL=(-0.95, -0.15)), *held("b5-0.10", "tab1", "mos.L", -0.12, -0.12, -0.12, 0.95), ("b5+0.0", "mos", dict(y=0.0, x=0.0), 1.9), ("m:saw-0.05", "mos", dict(head=(-0.05, 0, 0.0), armR=(-2.35, -0.20)), 0.25),
+        *place("b5-0.10", "mount", "mos", things=("tab1",)), *mount("b5-0.10"), *who("b5-0.10", "mos", 0.15, 1.35, 0.0, armL=(-0.95, -0.15)), *held("b5-0.10", "tab1", "mos.L", -0.12, -0.12, -0.12, 0.95), ("b5+0.0", "mos", dict(y=0.0, x=0.0), 1.9), ("m:saw-0.05", "mos", dict(head=(-0.05, 0, 0.0), armR=(-2.05, -0.42)), 0.25),
         *place("m:asked-0.12", "camp", "mos", "aar", things=("calf",)), *camp("m:asked-0.12"), *who("m:asked-0.12", "mos", -0.45, 0.0, PI2 - 0.45), *who("m:asked-0.12", "aar", 0.45, 0.05, -PI2 + 0.55, head=(0.18, 0, 0)), *thing("m:asked-0.12", "calf", 0.05, 1.05, 0.0, 0.85), ("m:what-0.05", "mos", dict(armL=(-1.55, 0.25), lean=0.06), 0.3), ("m:what+1.6", "aar", dict(head=(0.12, 0, 0.5)), 0.35),
         # well...
         *place("b6-0.10", "camp", "aar"), *camp("b6-0.10"), *who("b6-0.10", "aar", 0.0, 0.0, 0.0, head=(0.10, 0, -0.55), sad=0.3), ("m:well+0.3", "aar", dict(head=(0.05, 0, 0.55)), 0.35), ("m:well+0.9", "aar", dict(head=(0, 0, 0), arms=(-0.8, 0.45)), 0.3),

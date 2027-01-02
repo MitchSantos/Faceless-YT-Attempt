@@ -104,7 +104,7 @@ EP = dict(
         # they shout, all morning
         *place("b3-0.10", "hill", things=("baal", "altB")), *hill("b3-0.10"), *thing("b3-0.10", "altB", 0.0, -0.20, 0.0, 0.62), *thing("b3-0.10", "baal", 0.0, 0.62), ("m:shout-0.1", "baal", dict(look=0.7), 0.2), ("m:jump-0.05", "baal", dict(look=2.6), 0.3), ("m:nothing-0.15", "baal", dict(look=0.0), 0.15),
         # louder! maybe he's asleep
-        *place("b4-0.10", "hill", "eli"), *hill("b4-0.10"), *who("b4-0.10", "eli", 0.0, 0.0, 0.25, armL=(-2.35, -0.20), armR=(-2.35, -0.20), joy=0.5, lean=0.06),
+        *place("b4-0.10", "hill", "eli"), *hill("b4-0.10"), *who("b4-0.10", "eli", 0.0, 0.0, 0.25, armL=(-2.06, -0.16), armR=(-2.06, -0.16), joy=0.5, lean=0.06),
         *place("m:asleep-0.15", "hill", "eli", things=("altB", "zz")), *hill("m:asleep-0.15"), *who("m:asleep-0.15", "eli", -0.55, 0.10, 0.45, joy=0.6, armL=(-1.3, 0.35)), *thing("m:asleep-0.15", "altB", 0.42, 0.20, 0.0, 0.62), *thing("m:asleep-0.15", "zz", 0.42, 0.10, 0.0, 0.0, 0.62), ("m:asleep+0.1", "zz", dict(s=1.0), 0.4),
         # his turn
         *place("b5-0.10", "hill", "eli", things=("bare", "wod", "trn")), *hill("b5-0.10"), *thing("b5-0.10", "bare", 0.0, 0.0, 0.0, 0.86), *thing("b5-0.10", "trn", 0.0, 0.0, 0.0, 0.86), *who("b5-0.10", "eli", 0.0, 0.74, 0.0, s=1.0, arms=(-1.2, 0.3)), *thing("b5-0.10", "wod", 0.0, 0.0, 0.0, 0.86, 3.2), ("m:wood+0.1", "wod", dict(z=0.0), 0.4),
