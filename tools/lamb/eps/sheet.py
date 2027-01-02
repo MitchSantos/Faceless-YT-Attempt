@@ -18,7 +18,7 @@ place = places(SETS, WHO, THINGS)
 def machinery(st, t):
     P = st.P
     if st.state["snk"]["vis"] > 0.5:
-        P.viper_pose(st.A["snk"]["root"], [((q - 0.5) * 0.55, 0.05 * math.sin(9 * q + 3 * t), 0.03 + (0.16 * max(0.0, q - 0.75) * 4)) for q in [i / 24 for i in range(25)]], (0.2, -1, 0.1))
+        P.viper_pose(st.A["snk"]["root"], [((0.5 - q) * 0.55, 0.05 * math.sin(9 * q + 3 * t), 0.03 + 0.09 * max(0.0, 1 - 2 * q) + (0.16 * max(0.0, q - 0.75) * 4)) for q in [i / 24 for i in range(25)]], (0.2, -1, 0.1))
     c = st.state["crw"]
     if c["vis"] > 0.5:
         P.guests_pose(st.A["crw"]["root"], t, c["look"])
@@ -48,7 +48,7 @@ def pet(t, x, y, face, **ch):
 def sheet(t, x, y, z, s=0.80):
     """The sheet with all the animals in it."""
     k = thing(t, "shA", x, y, 0.0, s, z)
-    for n, ax, ay, rz, q in (("lio", -0.52, 0.10, 0.55, 0.50), ("cam", 0.12, 0.38, -0.30, 0.52), ("pg", 0.50, -0.06, -0.5, 0.85), ("gt", -0.12, 0.05, 0.25, 0.62), ("bd1", -0.42, -0.34, 0.3, 0.9), ("bd2", 0.18, -0.30, -0.2, 0.9), ("bd3", 0.72, 0.28, -0.4, 0.9), ("snk", 0.44, -0.36, 0.0, 0.9), ("frg", -0.08, -0.40, 0.2, 1.0)):
+    for n, ax, ay, rz, q in (("lio", -0.52, 0.10, 0.55, 0.50), ("cam", 0.12, 0.38, -0.30, 0.52), ("pg", 0.50, -0.06, -0.5, 0.85), ("gt", -0.12, 0.05, 0.25, 0.62), ("bd1", -0.42, -0.34, 0.3, 0.9), ("bd2", 0.245, -0.14, -0.2, 0.9), ("bd3", 0.72, 0.28, -0.4, 0.9), ("snk", 0.36, -0.37, 0.0, 0.9), ("frg", -0.08, -0.40, 0.2, 1.0)):
         k += thing(t, n, ax, ay, 0.0, q, 0.03 + 0.10 * (abs(ax) / 0.8) ** 2, hold="shA.robe", face=rz)
     return k
 
@@ -101,7 +101,7 @@ EP = dict(
         *place("m:lunch-0.12", "street", "m1", things=("potA", "smk")), *street("m:lunch-0.12"), *thing("m:lunch-0.12", "potA", 0.30, -0.05, 0.0, 1.1), *thing("m:lunch-0.12", "smk", 0.30, -0.05, 0.0, 0.9, 0.55), *who("m:lunch-0.12", "m1", -0.42, 0.05, PI2 - 0.35, armL=(-1.15, 0.05)), *[(f"m:lunch+{0.1 + 0.3 * i:.2f}", "m1", dict(armL=(-1.15, 0.22 if i % 2 else -0.08)), 0.28) for i in range(5)],
         *place("m:saw-0.12", "roof", "pet"), *roof("m:saw-0.12"), *pet("m:saw-0.12", 0.0, 0.0, 0.0, arms=(-0.6, 0.1)), ("m:saw+0.1", "pet", dict(head=(-0.35, 0, 0.15), arms=(-1.3, 0.8), lean=0.10), 0.3),
         *place("m:big-0.12", "out", things=("shA",) + ZOO), *sheet("m:big-0.12", 0.0, 0.2, 2.2, 0.95), ("m:big+0.0", "shA", dict(z=0.62), 2.6),
-        ("m:birds-0.1", "bd1", dict(z=0.22), 0.14), ("m:birds+0.05", "bd1", dict(z=0.06), 0.14), ("m:birds+0.0", "bd2", dict(z=0.20), 0.14), ("m:birds+0.15", "bd2", dict(z=0.05), 0.14), ("m:birds+0.1", "bd3", dict(z=0.26), 0.14), ("m:birds+0.25", "bd3", dict(z=0.12), 0.14), ("m:snakes-0.05", "snk", dict(s=1.5), 0.2), ("m:snakes+0.5", "snk", dict(s=1.0), 0.25), *[(f"m:all+{0.12 * i:.2f}", n, dict(z=0.14 if i % 2 == 0 else 0.05), 0.11) for i in range(8) for n in ("lio", "pg", "gt", "frg")],
+        ("m:birds-0.1", "bd1", dict(z=0.22), 0.14), ("m:birds+0.05", "bd1", dict(z=0.06), 0.14), ("m:birds+0.0", "bd2", dict(z=0.20), 0.14), ("m:birds+0.15", "bd2", dict(z=0.05), 0.14), ("m:birds+0.1", "bd3", dict(z=0.26), 0.14), ("m:birds+0.25", "bd3", dict(z=0.12), 0.14), ("m:snakes-0.05", "snk", dict(s=1.15), 0.2), ("m:snakes+0.5", "snk", dict(s=1.0), 0.25), *[(f"m:all+{0.12 * i:.2f}", n, dict(z=0.14 if i % 2 == 0 else 0.05), 0.11) for i in range(8) for n in ("lio", "pg", "gt", "frg")],
         # get up, Peter. Eat.
         *place("m:voice-0.12", "roof", "pet", things=("beamL",)), *roof("m:voice-0.12"), *pet("m:voice-0.12", -0.12, 0.05, 0.35, kneel=0.75, head=(-0.25, 0, 0)), *thing("m:voice-0.12", "beamL", 0.55, 0.35, 0.0, 1.0), ("m:voice+1.2", "pet", dict(kneel=0.0), 0.5),
         *place("m:ohno-0.12", "roof", "pet"), *roof("m:ohno-0.12"), *pet("m:ohno-0.12", 0.0, 0.0, 0.0, arms=(-1.35, 0.7), sad=0.6), *shake("m:ohno+0.0", "pet", 6, 0.30, 0.14), ("m:never+0.0", "pet", dict(armL=(-1.95, -0.25), armR=(-0.8, 0.3)), 0.3), ("m:allowed-0.05", "pet", dict(arms=(-1.45, -0.32)), 0.3), *shake("m:allowed+0.1", "pet", 4, 0.28, 0.13),
@@ -109,7 +109,7 @@ EP = dict(
         *place("b3-0.10", "roof", "pet", things=("shA",) + ZOO), *roof("b3-0.10"), *pet("b3-0.10", -0.55, -0.20, PI - 0.6, head=(-0.12, 0, 0)), *sheet("b3-0.10", 0.22, 0.95, 0.95), ("m:clean+1.0", "pet", dict(armR=(-1.95, -0.42)), 0.35),
         *place("m:three-0.12", "out", things=("shA",) + ZOO), *sheet("m:three-0.12", 0.0, 0.2, 0.62, 0.95), ("m:three+0.0", "shA", dict(z=1.15), 0.24), ("m:three+0.24", "shA", dict(z=0.62), 0.24), ("m:three+0.52", "shA", dict(z=1.15), 0.24), ("m:three+0.76", "shA", dict(z=0.62), 0.24), ("m:gone-0.15", "shA", dict(z=4.4), 1.3),
         # Peter had no idea; somebody was at the gate
-        *place("m:gone+1.10", "roof", "pet"), *roof("m:gone+1.10"), *pet("m:gone+1.10", 0.0, 0.0, 0.0, head=(-0.35, 0, 0.1), arms=(-0.8, 0.5), sad=0.3), ("b4-0.1", "pet", dict(armL=(-0.3, 0.1), armR=(-2.3, -0.30), head=(0, 0.16, 0.2)), 0.35), ("b4+1.3", "pet", dict(head=(0, -0.14, -0.2)), 0.4),
+        *place("m:gone+1.10", "roof", "pet"), *roof("m:gone+1.10"), *pet("m:gone+1.10", 0.0, 0.0, 0.0, head=(-0.35, 0, 0.1), arms=(-0.8, 0.5), sad=0.3), ("b4-0.1", "pet", dict(armL=(-0.3, 0.1), armR=(-2.05, -0.42), head=(0, 0.16, 0.2)), 0.35), ("b4+1.3", "pet", dict(head=(0, -0.14, -0.2)), 0.4),
         *place("m:right-0.12", "door", "m2"), *gate("m:right-0.12"), *who("m:right-0.12", "m2", -0.10, -0.12, PI + 0.25, armL=(-1.5, 0.05)), *[(f"m:right+{0.5 + 0.22 * i:.2f}", "m2", dict(armL=(-1.62 if i % 2 else -1.35, 0.05)), 0.12) for i in range(6)],
         # three men, from a Roman soldier called Cornelius
         *place("b5-0.10", "street", "m1", "m2", "sol", things=("helmA",)), *street("b5-0.10"), *who("b5-0.10", "sol", 0.0, 0.0, 0.0), *thing("b5-0.10", "helmA", 0.0, 0.0, 0.0, 1.0, 1.205, hold="sol.robe"), *who("b5-0.10", "m1", -0.68, 0.20, 0.1), *who("b5-0.10", "m2", 0.68, 0.20, -0.1),
