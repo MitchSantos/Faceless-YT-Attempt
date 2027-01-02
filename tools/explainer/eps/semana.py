@@ -98,7 +98,7 @@ def pose(st, O, t):
     w = st.name
     S, C = math.sin, math.cos
     if w == "dias":
-        ask = t > T_ASK
+        ask = t >= T_ASK - 0.02
         a = t - T_ASK if ask else t
         n = int(a / 0.62) % 7
         hopk = S(PI * ((a / 0.62) % 1))

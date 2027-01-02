@@ -1,1 +1,1 @@
-{"script": "eps/semana", "overlay": "eps/semana", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_122_semana_v2.mp4", "rev": 3, "only": ["211-260", "261-310", "311-360"], "from_run": "53256025468"}
+{"script": "eps/semana", "overlay": "eps/semana", "frames": 1008, "end": 42.0, "res": "720x1280", "samples": 16, "chunks": 18, "out": "cubolab_122_semana_v3.mp4", "rev": 4, "only": ["745-746"], "from_run": "53256025468,53266753711"}
