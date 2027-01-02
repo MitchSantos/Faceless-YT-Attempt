@@ -147,7 +147,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["trail"]):
             q = a - 0.10 * (i + 2)
             put(o, tuple(path(q)) if q > 0 else (0, 0, -9), None, (1 - i / 46) if q > 0 else 0.0)
-        return {"pts": {"l": (0.0, -0.6, 2.72)}, "a": a, "b": b}
+        return {"pts": {"l": (0.0, -0.6, 1.53)}, "a": a, "b": b}
     if w == "baixo":
         a = t - T_FLIP
         k = smooth((a - 0.9) / 0.45)
@@ -189,7 +189,7 @@ EP = dict(
     shots=[(0, "noite", (0.10, 0, 1.75), 4.9, -4, 6), (T_CAM, "noite", (0.05, 0, 1.80), 4.4, 4, 6), (T_SKY, "noite", (0.0, 0, 1.75), 4.3, -4, 6), (T_SKY, "campo", (0.05, 0, 1.65), 4.9, -4, 5, "cut"), (T_LAMP, "campo", (0.05, 0, 1.65), 4.5, 4, 5),
            (T_LAMP, "volta", (0, 0, 1.55), 4.7, -3, 5, "cut"), (T_FLIP, "volta", (0, 0, 1.55), 4.2, 3, 5), (T_FLIP, "baixo", (0, 0, 1.25), 4.7, -4, 8, "cut"), (T_TIP, "baixo", (0, 0, 1.05), 4.2, 4, 9), (T_TIP, "noite", (0.10, 0, 1.75), 5.0, -4, 6, "cut"), (T_ASK, "noite", (0.10, 0, 1.73), 4.9, 1, 6), (T_ASK, "noite", (0.12, 0, 1.75), 4.3, 9, 8, "cut"), (T_CARD - 0.1, "noite", (0.12, 0, 1.72), 4.5, 4, 7), (T_CARD + 1.2, "noite", (0.05, 0, 0.95), 7.6, 4, 7)],
     caps=[(0.0, "ELES RODAM, RODAM E NÃO SAEM"), (T_GUESS, "SERÁ QUE ACHAM QUE É A LUA?", GOLD, INK), (T_GUESS + 2.2, "NÃO É BEM ISSO"), (T_CAM, "EM 2024 FILMARAM EM CÂMERA LENTA"), (T_CAM + 1.9, "E A SURPRESA ESTAVA NAS COSTAS", RED, CREAM), (T_SKY, "DE NOITE, O LADO CLARO É O CÉU"), (T_BACK, "O INSETO VOA COM AS COSTAS PRA LUZ"), (T_BACK + 2.0, "ASSIM ELE SABE O QUE É EM CIMA", GOLD, INK), (T_LAMP, "AÍ APARECE UMA LÂMPADA…"), (T_LAMP + 1.6, "ELE VIRA AS COSTAS PRA ELA", RED, CREAM), (T_TURN, "E VAI VIRANDO, VIRANDO…"), (T_TURN + 2.0, "ELE NÃO AMA A LUZ: SE PERDEU", GOLD, INK), (T_FLIP, "SE A LUZ VEM DE BAIXO"), (T_FLIP + 1.2, "ELE VOA DE CABEÇA PRA BAIXO!", RED, CREAM), (T_TIP, "UM CLIQUE RESOLVE"), (T_TIP + 1.4, "E ELES ACHAM O CÉU DE NOVO", GOLD, INK), (T_ASK, "NA SUA CASA, QUEM APARECE MAIS?"), (T_ASK + 2.2, "MARIPOSA, BESOURO, CUPIM…")],
-    tags=[(0.6, T_GUESS, "m", "DE NOVO!", RED, CREAM, 0, 34), (T_BACK + 0.2, T_LAMP, "b", "COSTAS", RED, CREAM, 0, 36), (T_SKY + 0.4, T_LAMP, "s", "CÉU CLARO", CREAM, INK, 0, 30), (T_LAMP + 1.8, T_FLIP, "l", "“CÉU”", CREAM, INK, 0, 36)],
+    tags=[(0.6, T_GUESS, "m", "DE NOVO!", RED, CREAM, 0, 34), (T_BACK + 0.2, T_LAMP, "b", "COSTAS", RED, CREAM, 0, 36), (T_SKY + 0.4, T_LAMP, "s", "CÉU CLARO", CREAM, INK, 0, 30), (T_LAMP + 1.8, T_FLIP, "l", "“CÉU”", TEAL, CREAM, 0, 36)],
     card=(T_CARD, [(RED, "COSTAS PRA LUZ", "é assim que ele sabe o que é em cima"), (GOLD, "A LÂMPADA CONFUNDE", "ele vira, vira e fica preso"), (TEAL, "APAGA QUE ELE VAI", "não é amor: é engano")], "PRÓXIMO: POR QUE O OUVIDO ESTALA NO AVIÃO?"),
     cues=[(0.1, "squeak.wav", 0.2), (1.0, "clink.wav", 0.25), (2.2, "clink.wav", 0.25), (T_GUESS, "ding.wav", 0.35), (T_GUESS + 2.2, "clonk.wav", 0.35), (T_CAM, "power-up.wav", 0.25), (T_CAM + 1.9, "ding.wav", 0.35), (T_SKY, "sparkle.wav", 0.4), (T_BACK, "zip-up.wav", 0.3), (T_LAMP, "power-up.wav", 0.35), (T_LAMP + 1.6, "boing.wav", 0.35), (T_TURN, "slide-down.wav", 0.3), (T_TURN + 1.5, "slide-down.wav", 0.3), (T_FLIP + 0.9, "zip-up.wav", 0.35), (T_FLIP + 1.4, "slide-down.wav", 0.4), (T_FLIP + 1.95, "clonk.wav", 0.5), (T_TIP + 1.2, "clink.wav", 0.6), (T_TIP + 1.4, "puff.wav", 0.3), (T_ASK, "boing.wav", 0.35), (T_ASK + 2.2, "ding.wav", 0.35), (T_CARD, "sparkle.wav", 0.5)],
 )
