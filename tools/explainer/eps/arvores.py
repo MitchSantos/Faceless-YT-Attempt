@@ -184,7 +184,7 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "voto":
-        return (f"VOTE: {row['left']}", None, GOLD, INK) if t > 1.0 and row["left"] else ("QUAL TEM MAIS?", None)
+        return (f"VOTE: {max(1, row['left'])}", None, GOLD, INK) if t > 1.0 else ("QUAL TEM MAIS?", None)
     if w == "potes":
         if t < T_TREE:
             return (f"ESTRELAS: {max(1, row['n']) * 100} BILHÕES", "NA NOSSA GALÁXIA") if row["n"] < 4 else ("100 A 400 BILHÕES", "ESTRELAS NA NOSSA GALÁXIA", GOLD, INK)

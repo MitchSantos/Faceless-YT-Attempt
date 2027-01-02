@@ -176,6 +176,20 @@ def pose(st, O, t):
     return {}
 
 
+def state(a):
+    d, air, g = chest(a)
+    return "hic" if g > 0.5 else "air" if air > 0.5 else "pull" if d > 0.5 and a < 6.9 else "calm" if a < 2.2 else "again"
+
+
+STATE = dict(hic=("HIC!", None, RED, CREAM, 80), air=("O AR ENTRA", None, NAVY, CREAM), pull=("TRANCO!", None, GOLD, INK), calm=("RESPIRANDO NORMAL", None), again=("DE NOVO…", None))
+
+
+def steady(a):
+    """The word for this moment; one that would flash for a picture or two gives way to the next one."""
+    k = state(a)
+    return state(a + 0.095) if state(a - 0.095) != k and state(a + 0.095) != k else k
+
+
 def counter(t, row):
     w = row["set"]
     if w == "fazenda":
@@ -183,7 +197,7 @@ def counter(t, row):
             return ("1990: SILÊNCIO", None, TEAL, CREAM) if row["a"] < 3.7 else ("AH, NÃO…", None, RED, CREAM)
         return (f"ANO: {row['year']}", "SEM PARAR DESDE 1922", CREAM if row["year"] < 1990 else RED, INK if row["year"] < 1990 else CREAM, 76)
     if w == "peito":
-        return ("HIC!", None, RED, CREAM, 80) if row["g"] > 0.5 else ("O AR ENTRA", None, NAVY, CREAM) if row["air"] > 0.5 else ("TRANCO!", None, GOLD, INK) if row["d"] > 0.5 and row["a"] < 6.9 else ("RESPIRANDO NORMAL", None) if row["a"] < 2.2 else ("DE NOVO…", None)
+        return STATE[steady(row["a"])]
     if w == "mesa":
         n = row["n"]
         return (f"{n:.0f} MILHÕES DE SOLUÇOS", None, CREAM, INK, 56) if n < 429 else ("CERCA DE 430 MILHÕES", "DE SOLUÇOS", RED, CREAM)

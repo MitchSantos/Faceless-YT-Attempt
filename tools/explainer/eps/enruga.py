@@ -243,7 +243,7 @@ def pose(st, O, t):
 def counter(t, row):
     w = row["set"]
     if w == "bacia":
-        if t > T_END:
+        if t >= T_END - 0.03:
             return ("A CIÊNCIA AINDA DISCUTE", None, TEAL, CREAM)
         return ("DEDO LISO", None) if t < 2.6 else ("DEDO ENRUGADO", None, GOLD, INK)
     if w == "corte":
