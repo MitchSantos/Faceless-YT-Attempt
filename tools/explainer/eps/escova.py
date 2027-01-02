@@ -72,7 +72,7 @@ def pose(st, O, t):
         else:
             O["you"].set((x, -0.02, 1.041 + x * RISE / RUN), 0.15, armL=(0.4, 0.5), armR=(2.5, 0.25 + 0.2 * S(t * 8)), look=(0, 0.05), mouth="laugh", t=t)
             O["ot"].set((x2, -0.02, 1.041 + x2 * RISE / RUN), 0.25, armL=(0.1, 0.1), armR=(1.6, -0.2), look=(0.3, -0.1), mouth="smile", t=t)
-        return {"pts": {"b": (x + 0.95, 0.45, 1.55 + (x + 0.40) * RISE / RUN), "y": (-0.9, -0.6, 0.62)}, "g": t - T_GUESS, "r": g, "y": y}
+        return {"pts": {"b": (x - 0.42, 0.53, 1.22 + (x - 0.42) * RISE / RUN), "y": (-0.9, -0.6, 0.62)}, "g": t - T_GUESS, "r": g, "y": y}
     if w == "perto":
         n, a, d, c = t - T_NO, t - T_GAP, t - T_DANG, t - T_TOUCH
         near = lerp(-0.30, 0.18, smooth(n / 0.8))
@@ -101,7 +101,8 @@ def pose(st, O, t):
         put(O["arrow"], (0.94, -1.05, 1.95 + 0.05 * S(t * 6)), (0, -PI / 2, 0), pop(a, 1.2, 0.3) if d < 1.9 else 0.0)
         for i, o in enumerate(O["gapg"]):
             u = (t * 1.1 + i / 12) % 1
-            put(o, (lerp(0.55, 0.94, min(1, u * 1.6)), -0.95 + 0.14 * i, 1.12 - 0.7 * max(0.0, u - 0.6)), None, 1.0 if 1.4 < a and d < 1.9 and u < 0.95 else 0.0)
+            j = (i * 5) % 12                     # crumbs here and there, not a string of beads
+            put(o, (lerp(0.50 + 0.03 * (j % 4), 0.94, min(1, u * 1.6)), -0.98 + 0.15 * j + 0.03 * S(i * 7.0), 1.12 - 0.7 * max(0.0, u - 0.6)), None, 1.0 if 1.4 < a and d < 1.9 and u < 0.95 else 0.0)
         ks = pop(n, 0.7, 0.3) if a < 0.2 else 0.0
         for i, o in enumerate(O["bad"]):
             o.location = (-0.42, -1.05 - 0.03 * i, 2.30)
