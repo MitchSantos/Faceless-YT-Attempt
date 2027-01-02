@@ -83,7 +83,7 @@ EP = dict(
     props=dict(
         house1=dict(kind="openhouse", vis=0.0, args=dict(w=3.7, d=2.2, h=1.90, hole=False)), table=dict(kind="feast", vis=0.0, args=dict(L=1.7, w=0.44, h=0.42)), loafA=dict(kind="loaf", vis=0.0), gobA=dict(kind="goblet", vis=0.0), doorA=dict(kind="boltdoor", vis=0.0),
         roomL=dict(kind="glow", vis=0.0, args=dict(power=30.0, r=0.01, count=0)), jar=dict(kind="alabaster", vis=0.0, args=dict(col=(0.72, 0.40, 0.16))), jarO=dict(kind="alabaster", vis=0.0, args=dict(col=(0.72, 0.40, 0.16))), fJ=dict(kind="footpair", vis=0.0), tL=dict(kind="tear", vis=0.0), tR=dict(kind="tear", vis=0.0), stl=dict(kind="stool", vis=0.0), bowlW=dict(kind="washbowl", vis=0.0),
-        pile5=dict(kind="coinstacks", vis=0.0, args=dict(stacks=10, per=14)), pile1=dict(kind="coinstacks", vis=0.0, args=dict(stacks=1, per=14)), purA=dict(kind="purse", vis=0.0), drp1=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)), drp2=dict(kind="mustardseed", vis=0.0, args=dict(r=0.022)),
+        pile5=dict(kind="coinstacks", vis=0.0, args=dict(stacks=10, per=14)), pile1=dict(kind="coinstacks", vis=0.0, args=dict(stacks=1, per=14)), purA=dict(kind="purse", vis=0.0), drp1=dict(kind="tear", vis=0.0, args=dict(r=0.024)), drp2=dict(kind="tear", vis=0.0, args=dict(r=0.024)),
         gleam=dict(kind="glow", vis=0.0, args=dict(power=8.0, r=0.42, count=50, size=0.35)), shine=dict(kind="glow", vis=0.0, args=dict(power=16.0, r=0.55, count=44, size=0.4)),
         fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),

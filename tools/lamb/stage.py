@@ -258,6 +258,9 @@ def pose_person(p, c, t, seed):
     sw = 0.35 * math.sin(t * math.pi * 2 * 1.6) * walk
     wave = c["wave"] * 0.35 * math.sin(t * 9.0)
     aL, aR = c["armL"], c["armR"]
+    # both arms in front with the hands close together: something is being carried, so the arms hardly swing while walking
+    u, v = min(1.0, max(0.0, (-max(aL[0], aR[0]) - 0.55) / 0.25)), min(1.0, max(0.0, (0.20 - max(aL[1], aR[1])) / 0.15))
+    sw *= 1 - 0.88 * u * u * (3 - 2 * u) * v * v * (3 - 2 * v)
     p["sh"]["L"].rotation_euler = (aL[0] + sw, aL[1], 0)          # first outwards, then forwards; the two sides mirror each other
     p["sh"]["R"].rotation_euler = (aR[0] - sw, -aR[1] - wave, 0)
     ph = (t + seed) % 3.7
