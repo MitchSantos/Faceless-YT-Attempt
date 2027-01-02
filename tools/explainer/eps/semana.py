@@ -126,7 +126,7 @@ def pose(st, O, t):
         for i, o in enumerate(O["pl"]):
             on = pop(b, 0.15 + 0.62 * i, 0.35)
             n += on > 0.5
-            x, z = ((-0.86, 2.36), (-0.62, 3.06), (-0.10, 2.20), (0.10, 2.86), (0.48, 2.36), (0.72, 3.02), (1.10, 2.52))[i]
+            x, z = ((-0.84, 1.98), (-0.52, 2.70), (-0.10, 2.12), (0.14, 2.56), (0.42, 2.00), (0.72, 2.68), (1.02, 2.12))[i]
             x += 0.13 * S(0.55 * a + 1.3 * i)
             z += 0.05 * C(0.55 * a + 1.3 * i)
             P.append((x, z))
@@ -166,7 +166,7 @@ def counter(t, row):
             return ("TCHAU, SEGUNDA!", None, TEAL, CREAM) if row["kick"] > 0 else ("QUAL DIA VOCÊ APAGAVA?", None, GOLD, INK, 52)
         return ("7 DIAS. MAS POR QUÊ?", None, CREAM, INK, 56)
     if w == "ceu":
-        return ("CERCA DE 4.000 ANOS ATRÁS", None, CREAM, INK, 50) if row["n"] < 1 else (f"{row['n']} {'LUZ' if row['n'] == 1 else 'LUZES'}", "QUE ANDAM PELO CÉU", GOLD if row["n"] == 7 else CREAM, INK)
+        return ("CERCA DE 4.000 ANOS ATRÁS", None, CREAM, INK, 50) if row["n"] < 1 else (f"{row['n']} {'LUZ' if row['n'] == 1 else 'LUZES'}", "MUDANDO DE LUGAR NO CÉU", GOLD if row["n"] == 7 else CREAM, INK)
     if w == "nomes":
         return ("EM ESPANHOL AINDA DÁ PRA VER", None, CREAM, INK, 46) if not row["m"] else ("TERÇA = MARTES = MARTE", None, RED, CREAM, 52)
     return (f"ROMA: {max(1, row['n'])} DIAS", None, CREAM if row["n"] < 8 else RED, INK if row["n"] < 8 else CREAM)
