@@ -133,7 +133,7 @@ def pose(st, O, t):
             for j, q in enumerate(O["pcl"]):
                 retube(q, [tuple(e + V((0.10 - 0.035 * n, 0.09 * (j - 1) - 0.05, 0.24 - 0.052 * n))) for n in range(7)])
         show([O["paw"], *O["pcl"]], c > 0)
-        return {"pts": {"m": (-0.72, -0.5, 1.12), "g": (0.10, -0.9, 0.95)}, "b": b}
+        return {"pts": {"m": (-0.72, -0.5, 1.12), "g": (0.56, -0.9, 0.52)}, "b": b}
     return {}
 
 
