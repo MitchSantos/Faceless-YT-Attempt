@@ -85,6 +85,12 @@ def build(st):
     # ---- a song
     st.set("musica", 5.8, 4.6, (0.86, 0.62, 0.52), (0.42, 0.26, 0.44))
     O["you"] = Boneco(M, you=True, s=1.65)
+    for arm in O["you"].arm:                                          # a T-shirt: bare arms, so the hairs stand on skin
+        sl = next(c for c in arm.children if "sleeve" in c.name)
+        shirt = sl.material_slots[0].material
+        sl.material_slots[0].material = next(c for c in arm.children if "hand" in c.name).material_slots[0].material
+        q = box("tee", (0, 0, -0.045), (0.116, 0.156, 0.125), shirt, 0.03)
+        q.parent = arm
     hp = mat("hpm", (0.16, 0.16, 0.20), 0.4)
     O["phones"] = join("phn", [tube("p0", [(0.258 * math.copysign(abs(math.cos(a)) ** 0.35, math.cos(a)), 0, 0.20 + 0.268 * math.sin(a) ** 0.35 if math.sin(a) > 1e-6 else 0.20) for a in [PI * k / 40 for k in range(41)]], 0.022, hp), *[cyl("p1", (s * 0.250, 0, 0.18), 0.095, 0.075, hp, rot=(0, PI / 2, 0)) for s in (-1, 1)], *[cyl("p2", (s * 0.292, 0, 0.18), 0.060, 0.012, M["accent"], rot=(0, PI / 2, 0)) for s in (-1, 1)]])
     O["phones"].parent = O["you"].head
@@ -94,7 +100,7 @@ def build(st):
     for i in range(44):
         o = copy(th)
         o.parent = O["you"].arm[i % 2]
-        O["ah"].append((o, V((random.Random(i).uniform(-0.045, 0.045), -0.065, -0.04 - 0.26 * ((i * 0.618) % 1)))))
+        O["ah"].append((o, V((random.Random(i).uniform(-0.045, 0.045), -0.065, -0.125 - 0.18 * ((i * 0.618) % 1)))))
     th.location = (0, 0, -60)
     return O
 
