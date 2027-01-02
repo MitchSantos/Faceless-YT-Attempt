@@ -11,7 +11,7 @@ PI2, PI = math.pi / 2, math.pi
 SETS = dict(camp=("rkA", "ol"), wild=("rkA", "bshA"), out=())
 WHO = ("els", "cook", "p1", "p2", "p3", "p4", "pip")
 BOWLS = ("bw1", "bw2", "bw3", "bw4")
-THINGS = ("pot", "fr", "ldl", "vne", "gd1", "gd2", "gd3", "stk", "smk", "fj", "hnd", "qm") + BOWLS
+THINGS = ("pot", "potc", "stn", "fr", "ldl", "vne", "gd1", "gd2", "gd3", "stk", "smk", "fj", "hnd", "qm") + BOWLS
 place = places(SETS, WHO, THINGS)
 
 
@@ -78,7 +78,7 @@ EP = dict(
         els=dict(preset="elder", robe=(0.56, 0.40, 0.27), cloth=(0.90, 0.84, 0.72), s=0.0), cook=dict(preset="man4", robe=(0.24, 0.44, 0.46), hair=(0.40, 0.21, 0.10), beard=False, brows=True, s=0.0), p1=dict(preset="man1", s=0.0), p2=dict(preset="man4", robe=(0.44, 0.50, 0.34), brows=True, s=0.0), p3=dict(preset="man3", brows=True, s=0.0), p4=dict(preset="man2", s=0.0), pip=dict(kind="pip", x=0.9, y=-0.8, face=0.0, s=0.0),
     ),
     props=dict(
-        rkA=dict(kind="rocks", vis=0.0), ol=dict(kind="olive", vis=0.0), bshA=dict(kind="bush", vis=0.0), pot=dict(kind="cookpot", vis=0.0), fr=dict(kind="fire", vis=0.0, args=dict(spots=((0.02, -0.12, 0.26), (-0.22, 0.05, 0.34), (0.22, 0.04, 0.36)))), ldl=dict(kind="ladle", vis=0.0), vne=dict(kind="gourdvine", vis=0.0), gd1=dict(kind="gourd", vis=0.0), gd2=dict(kind="gourd", vis=0.0, args=dict(r=0.085)), gd3=dict(kind="gourd", vis=0.0, args=dict(r=0.09)),
+        rkA=dict(kind="rocks", vis=0.0), ol=dict(kind="olive", vis=0.0), bshA=dict(kind="bush", vis=0.0), pot=dict(kind="cookpot", vis=0.0), potc=dict(kind="cookpot", vis=0.0, args=dict(fire=False)), stn=dict(kind="cookpot", vis=0.0, args=dict(pot=False)), fr=dict(kind="fire", vis=0.0, args=dict(spots=((0.02, -0.12, 0.26), (-0.22, 0.05, 0.34), (0.22, 0.04, 0.36)))), ldl=dict(kind="ladle", vis=0.0), vne=dict(kind="gourdvine", vis=0.0), gd1=dict(kind="gourd", vis=0.0), gd2=dict(kind="gourd", vis=0.0, args=dict(r=0.085)), gd3=dict(kind="gourd", vis=0.0, args=dict(r=0.09)),
         stk=dict(kind="sticks", vis=0.0), smk=dict(kind="puffs", vis=0.0), fj=dict(kind="flourjar", vis=0.0), hnd=dict(kind="handful", vis=0.0), qm=dict(kind="sack", vis=0.0), **{b: dict(kind="soupbowl", vis=0.0) for b in BOWLS}, fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),
     keys=[
@@ -86,7 +86,9 @@ EP = dict(
         *place("0", "camp", "p2", "p3", things=("pot", "fr", "bw2", "bw3")), *camp("0"), *soup("0", 0.0, -0.10, 1.35), *who("0", "p2", -0.55, 0.40, 0.25, arms=(-0.95, -0.12)), *held("0", "bw2", "p2.robe", 0.0, -0.40, 0.55, 1.15), *who("0", "p3", 0.55, 0.40, -0.25, arms=(-0.95, -0.12)), *held("0", "bw3", "p3.robe", 0.0, -0.40, 0.55, 1.15), ("0.05", "p2", dict(arms=(-2.5, 0.5), z=0.06, face=0.0), 0.2), ("0.25", "bw2", dict(hold=None, x=-0.55, y=-0.10, z=0.18, rx=2.2), 0.04), ("0.4", "p2", dict(z=0.0), 0.12), ("m:dont-0.05", "p3", dict(head=(-0.25, 0, 0), eyes=1.0), 0.25), *shake("m:dont+0.2", "p2", 5, 0.3, 0.12),
         # put on the big pot
         *place("b1-0.10", "camp", "els", things=("stk",)), *camp("b1-0.10"), *who("b1-0.10", "els", 0.0, 0.25, 0.0, arms=(-0.5, 0.8), sad=0.5), ("b1+0.9", "els", dict(head=(0, 0, 0.4)), 0.4), *thing("b1-0.10", "stk", 0.45, -0.25, 0.3, 1.0),
-        *place("m:big-0.12", "camp", "els", "p1", "p4", things=("pot",)), *camp("m:big-0.12"), *who("m:big-0.12", "els", 0.0, 0.72, 0.0, armL=(-1.5, 0.5), joy=0.6), *who("m:big-0.12", "p1", -0.95, 0.30, PI2 - 0.4), *who("m:big-0.12", "p4", 0.95, 0.30, -PI2 + 0.4), *thing("m:big-0.12", "pot", 0.0, -0.05, 0.0, 1.55, 3.4), ("m:big+0.08", "pot", dict(z=0.0), 0.42), *thing("m:big+0.75", "fr", 0.0, -0.02, 0.0, 0.05), ("m:big+0.8", "fr", dict(s=0.75), 0.3), ("m:big+1.1", "p1", dict(joy=1.0, arms=(-2.2, 0.4)), 0.3), ("m:big+1.3", "p4", dict(joy=1.0, arms=(-2.2, 0.4)), 0.3),
+        *place("m:big-0.12", "camp", "els", "p1", "p4", things=("potc", "stn")), *camp("m:big-0.12"), *who("m:big-0.12", "els", 0.0, 0.72, 0.0, armL=(-1.5, 0.5), joy=0.6), *who("m:big-0.12", "p1", -0.76, 0.0, PI2 - 0.15, arms=(-1.25, -0.25)), *who("m:big-0.12", "p4", 0.76, 0.0, -PI2 + 0.15, arms=(-1.25, -0.25)), *thing("m:big-0.12", "stn", 0.0, -0.05, 0.0, 1.55), *thing("m:big-0.12", "potc", 0.0, -0.05, 0.0, 1.55, 0.22),
+        # the two men carry it by its ears and let it down on the stones
+        ("m:big+0.25", "potc", dict(z=0.0), 0.22), ("m:big+0.23", "p1", dict(arms=(-1.1, 0.15), x=-0.84), 0.25), ("m:big+0.23", "p4", dict(arms=(-1.1, 0.15), x=0.84), 0.25), *thing("m:big+0.75", "fr", 0.0, -0.02, 0.0, 0.05), ("m:big+0.8", "fr", dict(s=0.75), 0.3), ("m:big+1.1", "p1", dict(joy=1.0, arms=(-2.2, 0.4)), 0.3), ("m:big+1.3", "p4", dict(joy=1.0, arms=(-2.2, 0.4)), 0.3),
         # a wild vine with strange fruit
         *place("b2-0.10", "wild", "cook"), *wild("b2-0.10"), *who("b2-0.10", "cook", -1.3, 0.0, PI2 - 0.3, armL=(-2.45, -0.15)), ("b2-0.05", "cook", dict(x=0.05), 2.2), ("b2+2.2", "cook", dict(face=0.0, head=(0, 0, 0.5)), 0.3),
         *place("m:found-0.12", "wild", "cook", things=("vne",)), *wild("m:found-0.12"), *thing("m:found-0.12", "vne", 0.0, -0.20, 0.0, 1.15), *who("m:found-0.12", "cook", 0.0, 0.55, 0.0, arms=(-1.6, 0.7), joy=0.6, lean=0.15),

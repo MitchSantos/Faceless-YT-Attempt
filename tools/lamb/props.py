@@ -2448,11 +2448,17 @@ def p_fingertip(m, rng, W, kit, n, col=(0.58, 0.38, 0.25)):
 
 
 # ---------------------------------------------------------------- EP33: Martha's kitchen
-def p_cookpot(m, rng, W, kit, n):
-    """A round clay pot of stew on three stones over the coals."""
+def p_cookpot(m, rng, W, kit, n, pot=True, fire=True):
+    """A round clay pot of stew on three stones over the coals; or only one of the two, for a pot that is being put on."""
     hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
     o = [W.ball((0.19 * math.cos(a), 0.19 * math.sin(a), 0.055), 0.072, m["rock"], scale=(1.1, 1.0, 0.95), seg=20, name=n + "_stone") for a in (0.5, 2.6, 4.7)]
     o += [W.ball((rng.uniform(-0.11, 0.11), rng.uniform(-0.11, 0.11), 0.025), rng.uniform(0.026, 0.040), hot if i % 3 else m["rock2"], scale=(1.1, 0.9, 0.7), seg=14, name=n + "_coal") for i in range(12)]
+    if not fire:
+        for x in o:
+            bpy.data.objects.remove(x, do_unlink=True)
+        o = []
+    if not pot:
+        return o
     prof = [(0.06, 0.105), (0.150, 0.125), (0.205, 0.205), (0.212, 0.285), (0.180, 0.350), (0.168, 0.372), (0.188, 0.398), (0.176, 0.402), (0.154, 0.372), (0.166, 0.340)]
     o.append(_lathe(W, n + "_pot", prof, m["clayjar"], 44))
     o.append(W.cone((0, 0, 0.352), 0.163, 0.163, 0.012, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), name=n + "_stew", bevel=0.003))
