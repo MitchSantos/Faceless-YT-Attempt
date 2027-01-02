@@ -115,7 +115,7 @@ def pose(st, O, t):
         return {"pts": {"m": (0.0, -0.8, 2.62), "c": (-0.95, -0.7, 1.55)}, "g": t - T_GUESS, "c": c, "tip": tip, "off": off, "y": y}
     if w == "campo":
         a, b = t - T_SKY, t - T_BACK
-        put(O["mn"], (0.72, 1.6, 2.92), None, 1.0)
+        put(O["mn"], (0.72, 1.6, 2.54), None, 0.86)
         x = -0.25 + 0.55 * S(a * 0.9)
         P = V((x, 0, 1.42 + 0.07 * S(a * 3.1)))
         roll = 0.75 * S((a - 1.0) * 2.4) * math.exp(-1.2 * max(0.0, (a - 1.0) % 2.4)) if a > 1.0 else 0.0
@@ -124,8 +124,8 @@ def pose(st, O, t):
         O["mc"].set(T(P) @ orient(fw, up), 1.15, t * 0.8)
         for i, o in enumerate(O["beam"]):
             u = (i + (t * 1.6) % 1) / 12
-            put(o, tuple(V((0.62, 1.3, 2.62)).lerp(P + V((0.0, 0.1, 0.12)), u)), None, pop(b, 0.05 * i, 0.2) * (1 if u < 0.96 else 0))
-        return {"pts": {"s": (0.72, 1.2, 2.32), "b": (x + 0.05, -0.4, 1.95)}, "b": b}
+            put(o, tuple(V((0.62, 1.3, 2.28)).lerp(P + V((0.0, 0.1, 0.12)), u)), None, pop(b, 0.05 * i, 0.2) * (1 if u < 0.96 else 0))
+        return {"pts": {"s": (0.72, 1.2, 2.03), "b": (x + 0.05, -0.4, 1.95)}, "b": b}
     if w == "volta":
         a, b = t - T_LAMP, t - T_TURN
         L = V((0, 0, 1.55))

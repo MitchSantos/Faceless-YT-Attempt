@@ -72,12 +72,12 @@ def pose(st, O, t):
         up = smooth((t - 0.9) / 0.35) if tip < 0 else 1.0
         sh = 0.05 * S(t * 34) * (1 if 1.2 < t < T_GUESS + 1.5 and tip < 0 else 0)
         if tip < 0:
-            B = O["you"].set((lerp(-0.10, 0.05, up), lerp(0.24, -0.52, up), lerp(0.30, 0.03, up)), 0.12, legs=(1.45 * (1 - up), 1.45 * (1 - up) + 0.75 * up + sh), armL=(0.3 + 0.9 * up, 0.2 + 0.7 * up), armR=(0.3 + 0.9 * up, 0.2 + 0.7 * up), lean=0.10 * up, side=0.10 * up * S(t * 5), look=(0.0, -0.35 * up), mouth="sad" if t > 1.0 else "smile", brow=-0.8 if t > 1.0 else 0.0, t=t)
+            B = O["you"].set((lerp(-0.10, 0.05, up), lerp(0.24, -0.52, up), lerp(0.30, 0.03, up)), 0.12, legs=(1.45 * (1 - up), 1.45 * (1 - up) + 0.75 * up + sh), armL=(0.3 + 0.9 * up, 0.2 + 0.7 * up), armR=(0.3 + 0.9 * up, 0.2 + 0.7 * up), lean=0.10 * up, side=0.10 * up * S(t * 5), look=(0.0, -0.35 * up), mouth="sad" if t > 1.0 else "smile", brow=-0.8 if t > 1.0 else 0.0, t=t, arrow=False)
         elif y < 0:
             k = tip * 1.0
-            B = O["you"].set((0.55 * S(k * 1.3), -0.55, 0.03), 0.9 * C(k * 1.3), walk=k * 0.75, look=(0, -0.1), mouth="smile", t=t)
+            B = O["you"].set((0.55 * S(k * 1.3), -0.55, 0.03), 0.9 * C(k * 1.3), walk=k * 0.75, look=(0, -0.1), mouth="smile", t=t, arrow=False)
         else:
-            B = O["you"].set((0.0, 0.24, 0.30), 0.10, legs=(1.45, 1.45), armL=(0.4, 0.1), armR=(2.5, 0.2 + 0.2 * S(t * 8)), mouth="laugh", t=t)
+            B = O["you"].set((0.0, 0.24, 0.30), 0.10, legs=(1.45, 1.45), armL=(0.4, 0.1), armR=(2.5, 0.2 + 0.2 * S(t * 8)), mouth="laugh", t=t, arrow=False)
         f = B.M @ V((0.09, -0.24, 0.10)) if tip < 0 else V((0, 0, 0))
         for i, o in enumerate(O["fly"]):
             on = t > 1.4 + 0.08 * i and tip < 0

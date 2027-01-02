@@ -146,13 +146,13 @@ def pose(st, O, t):
     if w == "dois":
         a, d = t - T_DRY, t - T_DAMP
         x = 0.55
-        for p, z in ((O["p1"], 3.0), (O["p2"], 1.62)):
+        for p, z in ((O["p1"], 2.72), (O["p2"], 1.50)):
             p.matrix_basis = T((x + 0.04 * S(t + z), 0.2, z + 0.04 * S(1.3 * t + z))) @ R(-0.28, 4, "Z") @ R(-0.04, 4, "Y") @ cena.Matrix.Scale(0.54, 4)
-        trail(O["t1"], t, (x - 0.32, 0.26, 2.91), 2.4, 0.45, 0.60, gone=0.55)
-        trail(O["t2"], t, (x - 0.32, 0.26, 1.53), 2.4, 0.45, 0.95 + 0.75 * smooth(d / 2.5), spread=0.10 * smooth(d / 2.5), back=1.0)
+        trail(O["t1"], t, (x - 0.32, 0.26, 2.63), 2.4, 0.45, 0.60, gone=0.55)
+        trail(O["t2"], t, (x - 0.32, 0.26, 1.41), 2.4, 0.45, 0.95 + 0.75 * smooth(d / 2.5), spread=0.10 * smooth(d / 2.5), back=1.0)
         for i, o in enumerate(O["mo"]):
-            put(o, (-1.5 + 3.0 * ((random.Random(i).random() + 0.02 * t) % 1), 0.75, 0.98 + 1.15 * random.Random(90 + i).random()), None, pop(d, 0.02 * i, 0.3))
-        return {"pts": {"s": (0.72, -0.5, 2.62), "u": (0.72, -0.5, 1.22)}, "a": a, "d": d}
+            put(o, (-1.5 + 3.0 * ((random.Random(i).random() + 0.02 * t) % 1), 0.75, 0.86 + 1.15 * random.Random(90 + i).random()), None, pop(d, 0.02 * i, 0.3))
+        return {"pts": {"s": (0.72, -0.5, 2.34), "u": (0.72, -0.5, 1.10)}, "a": a, "d": d}
     return {}
 
 
