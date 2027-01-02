@@ -139,7 +139,8 @@ def pose(st, O, t):
     if w == "ponta":
         a = t - T_TIP
         b = t - T_RIDE
-        drift(O["c2"], 0.4, 0.0, 1.6, 0.8)
+        for o, (x, z, k) in zip(O["c2"], ((0.62, 2.48, 0.80), (-0.30, 1.86, 0.60), (-1.0, 0.95, 0.70))):      # below the caption
+            put(o, (x, 1.6, z), None, k)
         m = smooth(b / 1.0)                                     # the camera finds the wingtip, the second bird comes in
         x0, z0 = lerp(0.0, -0.74, m), lerp(1.55, 1.90, m)
         s = lerp(0.80, 0.74, m)

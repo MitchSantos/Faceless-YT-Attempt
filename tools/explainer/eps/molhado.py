@@ -121,7 +121,7 @@ def pose(st, O, t):
     if w == "sala":
         k = smooth((t - 1.05) / 0.35)
         on = t > 1.0
-        b = O["you"].set((-0.42, 0.10, 0.03), 0.10, armL=(0.25, 0.55 * k), armR=(0.25, 0.55 * k), look=(0.10, -0.45 * k), mouth="o" if on else "smile", brow=0.9 * k, t=t, arrow=True)
+        b = O["you"].set((-0.42, 0.10, 0.03), 0.10, armL=(0.25, 0.55 * k), armR=(0.25, 0.55 * k), look=(0.10, -0.45 * k), mouth="o" if on else "smile", brow=0.9 * k, t=t, arrow=False)
         put(O["st"], (0.02, -0.122, 0.20), None, k * (1.0 + 0.15 * smooth((t - 1.4) / 2.5)) * 1.12)
         lean = smooth((t - 0.45) / 0.35) * (1 - 0.55 * smooth((t - 1.9) / 0.5))
         p = O["pal"].set((0.72, -0.28, 0.03), -PI / 2 * 0.80, armL=(1.50, 0.0), armR=(0.2 + 1.5 * k, 0.1), look=(0.15, 0.05), lean=0.16 * lean, mouth="o" if on else "smile", brow=0.7 * k, t=t + 1, arrow=False)

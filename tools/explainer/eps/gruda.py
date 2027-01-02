@@ -147,7 +147,7 @@ def pose(st, O, t):
         up = 0.40 * smooth((a - 2.6) / 0.7) + 0.02 * S(t * 18) * (1 if 2.6 < a < 4.2 else 0)
         h = 0.95 * dn + up
         o_ = V((0.0, -0.05, 1.10 + h))
-        P = [o_ + V((0.42, 0, 1.75)), o_ + V((0.42, 0, 1.0)), o_ + V((0.40, 0, 0.25)), o_ + V((0.22, 0, -0.16)), o_ + V((-0.06, 0, -0.22)), o_ + V((-0.30, 0, -0.04)), o_ + V((-0.34, 0, 0.20))]
+        P = [o_ + V((0.42, 0, 2.60)), o_ + V((0.42, 0, 1.2)), o_ + V((0.40, 0, 0.25)), o_ + V((0.22, 0, -0.16)), o_ + V((-0.06, 0, -0.22)), o_ + V((-0.30, 0, -0.04)), o_ + V((-0.34, 0, 0.20))]
         retube(O["hk"], [tuple(v) for v in bez(P, 24)])
         cat = smooth((a - 1.2) / 0.3)
         for i, o in enumerate(O["lp"]):
@@ -170,7 +170,7 @@ def pose(st, O, t):
         O["up"].matrix_basis = T((-1.15 + pull, 0, z + 0.05 * rip)) @ R(-ang, 4, "Y") @ T((1.15, 0, 0))
         O["lo"].matrix_basis = T((-pull * 0.5, 0, 1.30))
         for i, o in enumerate(O["bz"]):
-            put(o, (0.62 + 0.16 * i, -0.45, 2.42 + 0.10 * (i % 2)), (0, -0.4 + 0.2 * i, 0), 1.0 if 4.7 < a < 6.0 and int(t * 12 + i) % 2 else 0.0)
+            put(o, (0.62 + 0.16 * i, -0.45, 2.42 + 0.10 * (i % 2)), (0, -0.4 + 0.2 * i, 0), 0.0)                 # no loose sticks: they looked like broken hooks
         return {"pts": {"h": (-0.72, -0.6, 2.42), "l": (-0.72, -0.6, 0.92)}, "a": a}
     if w == "oficina":
         a = t - T_TIME
@@ -179,8 +179,11 @@ def pose(st, O, t):
             r = random.Random(i)
             put(o, (r.uniform(-1.0, 0.0), r.uniform(-1.25, -0.55), 0.07 + 0.05 * (i // 5)), (0, 0, r.uniform(0, 3)), 1.0 if i < n else 0.0)
         ok = a > 3.8
-        O["inv"].set((0.05, 0.92, 0.18), 0.0, armL=(2.6, 0.35) if ok else (1.35 + 0.2 * S(t * 8), -0.1), armR=(2.6, 0.35) if ok else (1.35 + 0.2 * S(t * 8 + 2), -0.1), look=(0, 0.0 if ok else -0.25), mouth="laugh" if ok else "flat", brow=0.5 if ok else -0.6, t=t, arrow=False)
-        put(O["win"], (0.05, -0.10, 0.76 + (0.0 if not ok else 0.10 * abs(S((a - 3.8) * 5)))), (0.35, 0, 0.1), pop(a, 3.5, 0.25))
+        ku = smooth((a - 3.45) / 0.30)                          # he holds it out in both hands
+        fw = 1.48 + 0.16 * S(t * 6.5)
+        B = O["inv"].set((0.05, 0.92, 0.18), 0.0, armL=(lerp(1.35 + 0.2 * S(t * 8), fw, ku), -0.1), armR=(lerp(1.35 + 0.2 * S(t * 8 + 2), fw, ku), -0.1), look=(0.10 * S(t * 3.2) * ku, lerp(-0.25, 0.02, ku)), mouth="laugh" if ok else "flat", brow=0.5 if ok else -0.6, t=t, arrow=False)
+        h = (B.hand(0, (0, 0, -0.33)).translation + B.hand(1, (0, 0, -0.33)).translation) / 2
+        put(O["win"], (h.x, h.y - 0.10, h.z - 0.02), (0.30, 0, 0), pop(a, 3.5, 0.25))
         O["dg"].set((0.86, -0.85, 0.03), -0.35, 0.95, t=t, wag=1.0, tilt=0.35 * S(t * 1.5), tongue=True)
         return {"pts": {}, "a": a}
     if w == "tenis":
@@ -189,8 +192,8 @@ def pose(st, O, t):
             o.matrix_basis = T((-0.60 + 1.20 * i, -0.55, 0.019 + 0.05 * abs(S(t * 3 + i * 1.5)))) @ R(0.45 - 0.9 * i, 4, "Z") @ cena.Matrix.Scale(1.12, 4)
         op = 0.5 - 0.5 * C(max(0.0, y - 1.2) * 3.2)
         for j, o in enumerate(O["strap"]):
-            m = O["shoe"][1].matrix_basis @ T((-0.20, -0.250 + 0.150 * j, 0.420 + 0.115 * j)) @ R(0.60, 4, "X")
-            o.matrix_basis = m @ R(-1.3 * op, 4, "Y") @ T((0.22, 0, 0))
+            m = O["shoe"][1].matrix_basis @ T((-0.19, -0.235 + 0.150 * j, 0.405 + 0.115 * j)) @ R(0.60, 4, "X")
+            o.matrix_basis = m @ R(-0.85 * op, 4, "Y") @ T((0.21, 0, 0))
         O["y2"].set((0.0, 0.75, 0.03), 0.0, look=(0.5 * S(y * 2.2), -0.2), armL=(1.7, 0.7), armR=(1.7, 0.7), mouth="laugh", t=t, arrow=True)
         return {"pts": {"a": (-0.62, -1.2, 0.0), "b": (0.62, -1.2, 0.0)}, "y": y}
     return {}

@@ -121,7 +121,7 @@ def pose(st, O, t):
         flick(O["fl"], (0.42, -0.30, 0.06 + h + 0.12), t)
         show(O["gh"], t > 3.0)
         ask = t > 2.9
-        O["you"].set((-0.48, 0.15, 0.03), 0.42, armL=(0.2, 0.1), armR=(1.45, 0.05) if ask else (0.2, 0.1), look=(0.10, lerp(0.15, -0.25, u)), mouth="o" if ask else "smile", brow=0.8 if ask else 0.1, t=t, arrow=True)
+        O["you"].set((-0.48, 0.15, 0.03), 0.42, armL=(0.2, 0.1), armR=(1.45, 0.05) if ask else (0.2, 0.1), look=(0.10, lerp(0.15, -0.25, u)), mouth="o" if ask else "smile", brow=0.8 if ask else 0.1, t=t, arrow=False)
         return {"pts": {"p": (0.42, -0.9, 0.0)}, "g": t - T_GUESS, "u": u}
     if w == "corte":
         a = t - T_CLIMB
