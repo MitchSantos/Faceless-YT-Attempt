@@ -173,12 +173,12 @@ def pose(st, O, t):
             if i == 0:
                 out = 0.025 * pull
             elif i in (1, 2):
-                out = 0.52 * smooth((b - 0.2 - 0.6 * (i - 1)) / 0.35)
+                out = (0.40, 0.74)[i - 1] * smooth((b - 0.2 - 0.6 * (i - 1)) / 0.35)  # the lower one further out, so its cake stands in front of the upper one
             put(o, h + V((0, -out, 0)))
         put(O["lk"], (0.86, -0.02 - 0.03 * pull, 2.18), (0, 0.20 * S(t * 16) * pull, 0), 1.05)
         for i, o in enumerate(O["pg"]):
             u = smooth((b - 0.5 - 0.6 * i) / 0.5)
-            put(o, (0.42 + (-0.18, 0.20)[i], -0.36, (1.70, 1.08)[i] - 0.10 + 0.46 * u + 0.03 * S(t * 3 + i)), None, 1.25 * u)
+            put(o, (0.42 + (-0.18, 0.20)[i], (-0.17, -0.52)[i], (1.70, 1.08)[i] - 0.10 + 0.46 * u + 0.03 * S(t * 3 + i)), None, 1.25 * u)
         if b < 0:
             O["y4"].set((-0.62, -0.42, 0.03), 0.85, armL=(2.35, -0.10), armR=(2.35, -0.10), look=(0.15, 0.28), lean=-0.10 - 0.12 * pull, mouth="flat" if a < 1.4 else "sad", brow=-0.7, t=t, arrow=False)
         else:
