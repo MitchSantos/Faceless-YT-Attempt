@@ -119,7 +119,7 @@ def pose(st, O, t):
     if w == "rua":
         y = t - T_ASK
         up = smooth(t / 1.6) if y < 0 else 1.0
-        put(O["mo"], (-0.10, 1.80, lerp(0.7, 1.72, up)), None, 1.0)
+        put(O["mo"], (-0.10, 1.80, lerp(0.7, 1.57, up)), None, 1.0)
         shot = (1.7 < t) if y < 0 else True
         p = pop(t, 1.9, 0.35) if y < 0 else 1.0
         O["you"].set((-0.62, -0.55, 0.03), 0.0 if shot and (y > 0 or t > 2.3) else 2.7, armR=(1.55, 0.05) if t > 1.2 else (0.2, 0.1), armL=(0.2, 0.1), look=(0.25, 0.0) if t > 2.3 else (0, 0.2), mouth=("laugh" if y > 0 and S(y * 3) > 0 else "flat") if t > 2.3 else "o", brow=0.6 if t < 2.3 else -0.5, t=t, arrow=True)
@@ -128,10 +128,10 @@ def pose(st, O, t):
     if w == "regua":
         a = t - T_SAME
         put(O["m2"][0], (-0.10, 1.05, 1.42), None, 1.0)
-        put(O["m2"][1], (0.62, 1.05, 2.62), None, pop(a, 1.0, 0.35))
+        put(O["m2"][1], (0.62, 1.05, 2.40), None, pop(a, 1.0, 0.35))
         u = smooth((a - 2.9) / 0.9)
-        put(O["fr"], (lerp(-0.10, 0.62, u), 0.95, lerp(1.42, 2.62, u) - 0.25 * S(PI * u)), None, pop(a, 1.9, 0.3) * 0.94)
-        return {"pts": {"l": (-0.10, 0.9, 0.92), "h": (0.62, 0.9, 2.14)}, "a": a}
+        put(O["fr"], (lerp(-0.10, 0.62, u), 0.95, lerp(1.42, 2.40, u) - 0.25 * S(PI * u)), None, pop(a, 1.9, 0.3) * 0.94)
+        return {"pts": {"l": (-0.10, 0.9, 0.92), "h": (0.62, 0.9, 1.92)}, "a": a}
     if w == "trilho":
         a = t - T_RAIL
         put(O["bar"][0], (0, 0.18, 2.12), None, pop(a, 0.2, 0.3))

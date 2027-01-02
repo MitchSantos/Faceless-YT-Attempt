@@ -168,7 +168,7 @@ def pose(st, O, t):
             d = 0.13 * S(t * 2.3 + i)
             k = pop(a, 3.0 + 0.22 * i, 0.3)
             c.set((kx + d, ky, 0.03 if k > 0 else -9), 0.0, 0.40 * max(0.01, k), side=d + 5, t=t + i)
-        return {"pts": {"o": (0.0, -0.3, 1.42)}, "a": a}
+        return {"pts": {"o": (x, -0.3, 1.02)}, "a": a}
     return {}
 
 

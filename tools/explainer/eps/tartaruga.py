@@ -209,7 +209,7 @@ def pose(st, O, t):
         O["t3"].set((0.24, -0.45, 0.03), -0.45 + 0.05 * S(t * 6), 1.25, t=t, look=-0.4 + 0.2 * S(t * 2), nod=-0.15 + 0.10 * S(t * 6))
         x = 0.12 * S(t * 7)
         m = O["me3"].set((-0.80, 0.02, 0.03), 0.85, armR=(1.18, 0.0), armL=(1.10 + 0.10 * S(t * 7), 0.0), look=(0.0, -0.20), mouth="laugh", t=t, arrow=True)
-        O["brush"].matrix_basis = T((0.10 + x, -0.42, 0.97)) @ R(0.15, 4, "Y") @ cena.Matrix.Scale(1.1, 4)
+        O["brush"].matrix_basis = T((0, 0, -9))    # stroked by hand: nobody held the brush
         for i, o in enumerate(O["hrt"]):
             u = (t * 0.45 + i * 0.25) % 1
             put(o, (0.55 + 0.16 * S(i * 2.1 + t), -0.75, 1.05 + 0.95 * u), None, 1.1 * S(PI * u))

@@ -39,7 +39,6 @@ def build(st):
     ice = mat("ice", (0.58, 0.84, 0.98), 0.25)
     # ---- a hot day
     st.set("praca", 5.8, 4.6, (0.60, 0.74, 0.46), (0.56, 0.80, 0.92))
-    cyl("sun", (0.98, 1.9, 2.95), 0.30, 0.06, mat("sunm", (1.0, 0.80, 0.24), 0.4, emit=(1, 0.7, 0.1), strength=0.5), 40, (PI / 2, 0, 0))
     O["you"] = Boneco(M, you=True, s=2.05)
     O["cone"] = cone(M)
     O["bolts"] = [bolt("bl", yel, 1.05) for _ in range(4)]
