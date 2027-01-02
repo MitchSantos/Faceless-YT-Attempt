@@ -10,7 +10,7 @@ from acts import each_of, held, hop, nod, pip, places, run, shake, thing, who  #
 PI2, PI = math.pi / 2, math.pi
 SETS = dict(farm=("hA",), out=(), shed=("barnA",))
 WHO = ("far", "h1", "h2", "bad", "jesus", "pip")
-THINGS = ("fldA", "fldB", "fldC", "whe", "wee", "weH", "shf", "shf2", "bagF", "bagB", "oli", "olj", "sdA", "sdB", "moonP", "starP", "crw", "soilA")
+THINGS = ("fldA", "fldB", "fldC", "whe", "wee", "weH", "shf", "shf2", "bagF", "bagB", "oli", "olj", *[f"sd{c}{i}" for c in "AB" for i in range(8)], "moonP", "starP", "crw", "soilA")
 place = places(SETS, WHO, THINGS)
 
 
@@ -37,12 +37,14 @@ def far(t, x, y, face, **ch):
     return who(t, "far", x, y, face, **ch)
 
 
-def sow(t0, n, who_, x, y, z, k=4, dt=0.42):
-    """Handfuls of seed fly out of his hand and land."""
+def sow(t0, n, who_, hand, land, dt=0.42):
+    """Handfuls of seed fly out of his hand, two at a time, and stay where they land. hand: where the hand is at the top of the swing."""
     q = []
-    for i in range(k):
-        a = f"{t0}+{dt * i:.2f}"
-        q += [(a, who_, dict(armL=(-1.9, 0.7)), 0.16), (f"{t0}+{dt * i + 0.20:.2f}", who_, dict(armL=(-0.9, 0.1)), 0.18), (f"{t0}+{dt * i + 0.08:.2f}", n, dict(vis=1.0, x=x, y=y, z=z, s=0.9), 0.03), (f"{t0}+{dt * i + 0.12:.2f}", n, dict(x=x + (-0.42 if i % 2 else -0.22), y=y - 0.16, z=0.08), 0.24)]
+    for i in range(len(land) // 2):
+        q += [(f"{t0}+{dt * i:.2f}", who_, dict(armL=(-1.9, 0.7)), 0.16), (f"{t0}+{dt * i + 0.20:.2f}", who_, dict(armL=(-0.9, 0.1)), 0.18)]
+        for j in (0, 1):
+            x, y = land[2 * i + j]
+            q += [(f"{t0}+{dt * i + 0.15:.2f}", f"{n}{2 * i + j}", dict(vis=1.0, x=hand[0], y=hand[1], z=hand[2], s=0.9), 0.01), (f"{t0}+{dt * i + 0.17 + 0.02 * j:.2f}", f"{n}{2 * i + j}", dict(x=x, y=y, z=0.050), 0.30)]
     return q
 
 
@@ -80,7 +82,7 @@ EP = dict(
         hA=dict(kind="house", vis=0.0), oli=dict(kind="olive", vis=0.0), olj=dict(kind="olive", vis=0.0), barnA=dict(kind="barn", vis=0.0), moonP=dict(kind="moon", vis=0.0), starP=dict(kind="stars", vis=0.0),
         fldA=dict(kind="mixfield", vis=0.0), fldB=dict(kind="mixfield", vis=0.0, args=dict(rows=3, cols=9, w=2.5, d=0.7)), fldC=dict(kind="mixfield", vis=0.0, args=dict(ripe=1.0)),
         whe=dict(kind="grainplant", vis=0.0), wee=dict(kind="grainplant", vis=0.0, args=dict(weed=True)), weH=dict(kind="grainplant", vis=0.0, args=dict(weed=True)), shf=dict(kind="sheaf", vis=0.0), shf2=dict(kind="sheaf", vis=0.0),
-        bagF=dict(kind="sack", vis=0.0), bagB=dict(kind="sack", vis=0.0), sdA=dict(kind="mustardseed", vis=0.0, args=dict(r=0.026)), sdB=dict(kind="mustardseed", vis=0.0, args=dict(r=0.026)), soilA=dict(kind="mound", vis=0.0, args=dict(at=(0, 0), w=1.8, d=0.6, h=0.10, mat="soil2")),
+        bagF=dict(kind="sack", vis=0.0), bagB=dict(kind="sack", vis=0.0), **{f"sd{c}{i}": dict(kind="mustardseed", vis=0.0, args=dict(r=0.026)) for c in "AB" for i in range(8)}, soilA=dict(kind="mound", vis=0.0, args=dict(at=(0, 0), w=1.8, d=0.6, h=0.10, mat="soil2")),
         crw=dict(kind="guests", vis=0.0, args=dict(rows=((0.0, 4), (0.44, 5)), s=0.80, gap=0.50)),
         fill=dict(kind="glow", x=0.3, y=-2.6, z=1.9, args=dict(power=15.0, r=0.01, count=0, size=0.9)),
     ),
@@ -89,10 +91,10 @@ EP = dict(
         *place("0", "farm", "far"), *farm("0"), *field("0"), *far("0", 0.0, -0.95, 0.0, arms="hips", head=(0, 0, 0.5)), ("0.9", "far", dict(head=(0, 0, -0.5)), 0.6), ("m:said0-0.1", "far", dict(face=0.0, head=(0, 0, 0), arms=(-0.8, 0.9), joy=0.4), 0.35), *nod("m:said0+0.7", "far", 2),
         # Jesus told this story
         *place("b1-0.10", "out", "jesus", things=("crw", "oli")), *thing("b1-0.10", "oli", -1.15, 2.6, 0.0, 1.35), *thing("b1-0.10", "crw", 0.0, 0.85), *who("b1-0.10", "jesus", 0.0, 0.0, 0.0, arms=(-1.2, 0.7), joy=0.4),
-        *place("m:man-0.12", "farm", "far", things=("bagF",)), *farm("m:man-0.12"), *field("m:man-0.12", up=0.0), *far("m:man-0.12", 0.35, 0.20, -0.35, armR=(-0.9, -0.1), joy=0.5), *thing("m:man-0.12", "bagF", 0.0, -0.30, 0.0, 0.70, 0.36, hold="far.robe"), *sow("m:man+0.0", "sdA", "far", 0.34, -0.30, 0.80, 4),
+        *place("m:man-0.12", "farm", "far", things=("bagF",)), *farm("m:man-0.12"), *field("m:man-0.12", up=0.0), *far("m:man-0.12", 0.35, 0.20, -0.35, armR=(-1.2, 0.0), joy=0.5), *thing("m:man-0.12", "bagF", 0.0, -0.02, 0.0, 0.70, -0.26, hold="far.R"), *sow("m:man+0.0", "sdA", "far", (-0.12, 0.08, 0.83), [(-0.42, -0.06), (-0.22, -0.28), (-0.62, -0.16), (-0.08, -0.38), (-0.46, -0.34), (-0.30, -0.14), (-0.70, 0.02), (-0.16, -0.16)]),
         *place("m:asleep-0.12", "farm", things=("moonP", "starP")), *farm("m:asleep-0.12"), *field("m:asleep-0.12", up=0.0), *thing("m:asleep-0.12", "moonP", -0.70, 5.6, 0.0, 1.0, 3.7), *thing("m:asleep-0.12", "starP", 0.0, 0.0),
-        *place("m:sneak-0.12", "farm", "bad", things=("moonP", "starP", "bagB")), *farm("m:sneak-0.12"), *field("m:sneak-0.12", up=0.0), *thing("m:sneak-0.12", "moonP", -0.70, 5.6, 0.0, 1.0, 3.7), *thing("m:sneak-0.12", "starP", 0.0, 0.0), *who("m:sneak-0.12", "bad", -1.50, 0.05, PI2 - 0.2, lean=-0.18, arms=(-1.2, 0.0), sad=-0.8), *thing("m:sneak-0.12", "bagB", 0.0, -0.32, 0.0, 0.70, 0.36, hold="bad.robe"), *run("m:sneak+0.0", "bad", -1.50, 0.05, 0.0, 0.05, 1.3, 0.04, 0.22),
-        ("m:weeds-0.15", "bagB", dict(hold="bad.R", x=0.0, y=-0.02, z=-0.26), 0.04), ("m:weeds-0.15", "bad", dict(face=0.1, lean=0.0, head=(0, 0, 0.5)), 0.2), *sow("m:weeds+0.0", "sdB", "bad", 0.0, -0.40, 0.80, 4, 0.40), ("m:weeds+1.0", "bad", dict(head=(0, 0, -0.5)), 0.25),
+        *place("m:sneak-0.12", "farm", "bad", things=("moonP", "starP", "bagB")), *farm("m:sneak-0.12"), *field("m:sneak-0.12", up=0.0), *thing("m:sneak-0.12", "moonP", -0.70, 5.6, 0.0, 1.0, 3.7), *thing("m:sneak-0.12", "starP", 0.0, 0.0), *who("m:sneak-0.12", "bad", -1.50, 0.05, PI2 - 0.2, lean=-0.18, arms=(-1.2, 0.0), sad=-0.8), *thing("m:sneak-0.12", "bagB", 0.0, -0.02, 0.0, 0.70, -0.26, hold="bad.R"), *run("m:sneak+0.0", "bad", -1.50, 0.05, 0.0, 0.05, 1.3, 0.04, 0.22),
+        ("m:weeds-0.15", "bad", dict(face=0.1, lean=0.0, head=(0, 0, 0.5)), 0.2), *sow("m:weeds+0.0", "sdB", "bad", (-0.38, -0.25, 0.85), [(-0.62, -0.20), (-0.40, -0.42), (-0.76, -0.08), (-0.20, -0.42), (-0.58, -0.34), (-0.36, -0.28), (-0.68, 0.04), (-0.28, -0.36)], 0.40), ("m:weeds+1.0", "bad", dict(head=(0, 0, -0.5)), 0.25),
         # nobody knew, until they came up
         *place("b2-0.10", "farm"), *farm("b2-0.10"), *field("b2-0.10", up=0.0), ("b2+0.2", "fldA", dict(look=1.0), 2.4),
         *place("m:sir-0.12", "farm", "far", "h1", "h2"), *farm("m:sir-0.12"), *field("m:sir-0.12", "fldB", 0.0, 0.95), *far("m:sir-0.12", 0.55, 0.15, -PI2 + 0.45), *who("m:sir-0.12", "h1", -0.55, 0.0, PI2 - 0.45, armL=(-2.4, 0.4)), *who("m:sir-0.12", "h2", -0.98, 0.55, PI2 - 0.5, s=0.88), ("m:sir+0.7", "h1", dict(armL=(-0.6, 0.2), arms=(-1.2, 0.7)), 0.3), ("m:where-0.1", "h1", dict(armR=(-1.7, 0.7), armL=(-1.2, 0.3), sad=0.5), 0.3), *shake("m:where+0.4", "h2", 4, 0.24, 0.15),
