@@ -99,7 +99,7 @@ def pose(st, O, t):
         O["can"].matrix_basis = q @ cena.Matrix.Scale(1.06, 4)
         O["star"].matrix_basis = q @ T((0, -0.665, 1.05))
         O["you"].set((0.98, -0.62, 0.03), -0.62, armL=(0.3, 0.2), armR=(1.9, 0.1), look=(-0.25, 0.18), mouth="o" if t > 0.8 else "smile", brow=0.8, t=t, arrow=t < 3.0)
-        return {"pts": {"c": (-0.55, -1.2, 1.90)}, "g": t - T_GUESS}
+        return {"pts": {"c": (-0.20, -1.2, 0.34)}, "g": t - T_GUESS}
     if w == "corte":
         a, b = t - T_IN, t - T_SIX
         pr = 1 + 5 * smooth(b / 2.4)
@@ -124,9 +124,12 @@ def pose(st, O, t):
             wob = am * S(5.2 * b) * (1 - smooth((b - 2.0) / 0.4))
         else:
             wob = 0.0
-        h = 0.20 * bl
-        fall = 1.50 * smooth((b - 2.2) / 0.60) ** 1.6                  # it tips over towards us
-        q = T((-0.42, 0.05 + 0.45 * S(fall), 0.03 + h * C(fall) + 0.62 * S(fall) + 0.30 * abs(S(wob)))) @ R(fall, 4, "X") @ R(wob, 4, "Y")
+        fall = PI / 2 * smooth((b - 2.2) / 0.60) ** 1.6                # it tips over towards us
+        m = R(fall, 4, "X") @ R(wob, 4, "Y")
+        ux, uy, uz = m[2][0], m[2][1], m[2][2]                         # its lowest point always rests on the table
+        fl, be = math.hypot(ux, uy), max(0.01, 0.20 * bl + 0.01)
+        low = min([0.03 * uz - math.sqrt((0.70 * R0 * fl) ** 2 + (be * uz) ** 2 * (bl > 0))] + [z * uz - r_ * fl for r_, z in ((R0 * 0.72, 0.0), (R0 * 0.80, 0.02), (R0 * 0.97, 0.20), (R0, 0.30), (R0, H0 - 0.30))])
+        q = T((-0.42, 0.05 + 0.45 * S(fall), 0.03 - low)) @ m
         O["fc"].matrix_basis = q
         O["bel"].matrix_basis = q @ T((0, 0, 0.03)) @ cena.Matrix.Diagonal((1, 1, max(0.01, 0.20 * bl + 0.01), 1))
         ex = b > 0.1
@@ -166,7 +169,7 @@ def pose(st, O, t):
             put(O["crush"][0], (-0.92, -0.2, 0.03), (0, 0, 0.3), (0.62 * (1 + 0.16 * k), 0.62 * (1 + 0.16 * k), 0.62 * (1 - 0.70 * k)))
             put(O["crush"][1], (0.92, -0.2, 0.03), (0, 0, -0.3), 0.62)
             O["y5"].set((0, 0.15, 0.03), 0.0, armL=(1.6, 0.6), armR=(1.6, 0.6), look=(0.45 * S(t * 1.8), -0.05), mouth="smile", t=t, arrow=False)
-        return {"pts": {"a": (-0.92, -0.6, 1.52), "b": (0.92, -0.6, 1.52)}, "a": a, "y": y}
+        return {"pts": {"a": (-0.92, -0.6, 0.66), "b": (0.92, -0.6, 1.52)}, "a": a, "y": y}
     return {}
 
 
