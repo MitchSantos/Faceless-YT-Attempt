@@ -2448,8 +2448,8 @@ def p_fingertip(m, rng, W, kit, n, col=(0.58, 0.38, 0.25)):
 
 
 # ---------------------------------------------------------------- EP33: Martha's kitchen
-def p_cookpot(m, rng, W, kit, n, pot=True, fire=True):
-    """A round clay pot of stew on three stones over the coals; or only one of the two, for a pot that is being put on."""
+def p_cookpot(m, rng, W, kit, n, pot=True, fire=True, food=True):
+    """A round clay pot of stew on three stones over the coals; or only one of the two, for a pot that is being put on. food=False: empty."""
     hot = W.M("hotcoal", (0.75, 0.20, 0.06), emit=(1.0, 0.25, 0.04), strength=1.3, clay=0.1)
     o = [W.ball((0.19 * math.cos(a), 0.19 * math.sin(a), 0.055), 0.072, m["rock"], scale=(1.1, 1.0, 0.95), seg=20, name=n + "_stone") for a in (0.5, 2.6, 4.7)]
     o += [W.ball((rng.uniform(-0.11, 0.11), rng.uniform(-0.11, 0.11), 0.025), rng.uniform(0.026, 0.040), hot if i % 3 else m["rock2"], scale=(1.1, 0.9, 0.7), seg=14, name=n + "_coal") for i in range(12)]
@@ -2461,9 +2461,12 @@ def p_cookpot(m, rng, W, kit, n, pot=True, fire=True):
         return o
     prof = [(0.06, 0.105), (0.150, 0.125), (0.205, 0.205), (0.212, 0.285), (0.180, 0.350), (0.168, 0.372), (0.188, 0.398), (0.176, 0.402), (0.154, 0.372), (0.166, 0.340)]
     o.append(_lathe(W, n + "_pot", prof, m["clayjar"], 44))
-    o.append(W.cone((0, 0, 0.352), 0.163, 0.163, 0.012, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), name=n + "_stew", bevel=0.003))
+    if not food:
+        o.append(W.cone((0, 0, 0.300), 0.170, 0.170, 0.012, W.M("potdark", (0.10, 0.045, 0.03), clay=0.1), name=n + "_bottom", bevel=0.003))
+    else:
+        o.append(W.cone((0, 0, 0.352), 0.163, 0.163, 0.012, W.M("stew", (0.62, 0.27, 0.10), rough=0.35, clay=0.1), name=n + "_stew", bevel=0.003))
     veg = [W.M("carrot", (0.90, 0.46, 0.14)), m["leaf"], m["linen"]]
-    o += [W.ball((0.11 * math.cos(a), 0.11 * math.sin(a) * (0.6 + 0.4 * (i % 2)), 0.362), 0.026, veg[i % 3], scale=(1.2, 0.9, 0.55), seg=14, name=n + "_bit") for i, a in enumerate(0.7 + 0.9 * k for k in range(7))]
+    o += [W.ball((0.11 * math.cos(a), 0.11 * math.sin(a) * (0.6 + 0.4 * (i % 2)), 0.362), 0.026, veg[i % 3], scale=(1.2, 0.9, 0.55), seg=14, name=n + "_bit") for i, a in enumerate(0.7 + 0.9 * k for k in range(7 if food else 0))]
     for sx in (-1, 1):
         o.append(W.ball((sx * 0.212, 0, 0.312), 1.0, m["clayjar"], scale=(0.036, 0.050, 0.020), seg=16, name=n + "_ear"))
     return o
